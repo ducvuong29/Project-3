@@ -1,0 +1,17 @@
+id,split,question_type,source,question_date,date_used,file,status_at_date,replaced_by
+civ-ver-013,dev,version,self_written,2025-06-01,2025-06-01,dist_33-2005-QH11_bo-luat-dan-su-2005.pdf,expired,91/2015/QH13
+civ-ver-014,dev,version,self_written,2025-06-01,2025-06-01,dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf,expired,52/2014/QH13
+civ-ver-015,dev,version,self_written,2025-06-01,2025-06-01,dist_33-2005-QH11_bo-luat-dan-su-2005.pdf,expired,91/2015/QH13
+v2-ver-012,dev,version,self_written,2020-06-01,2020-06-01,core_45-2019-QH14_bo-luat-lao-dong.pdf,not_yet_in_force,
+v2-ver-013,dev,version,self_written,2017-12-01,2017-12-01,core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf,not_yet_in_force,
+v2-ver-014,test,version,self_written,2021-03-01,2021-03-01,core_68-2020-QH14_luat-cu-tru.pdf,not_yet_in_force,
+v2-ver-015,test,version,self_written,2026-03-15,2026-03-15,dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf,not_yet_in_force,
+v2-ver-016,test,version,self_written,2026-05-20,2026-05-20,dist_129-2025-QH15_luat-vien-chuc-2025.pdf,not_yet_in_force,
+w3-ver-011,dev,version,self_written,2025-06-01,2025-06-01,dist_33-2005-QH11_bo-luat-dan-su-2005.pdf,expired,91/2015/QH13
+w3-ver-012,test,version,self_written,2025-06-01,2025-06-01,dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf,expired,52/2014/QH13
+w3-ver-013,test,version,self_written,2025-06-01,2025-06-01,dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf,expired,52/2014/QH13
+w3-ver-014,dev,version,self_written,2025-06-01,2025-06-01,dist_33-2005-QH11_bo-luat-dan-su-2005.pdf,expired,91/2015/QH13
+w3-ver-015,dev,version,self_written,2025-06-01,2025-06-01,dist_33-2005-QH11_bo-luat-dan-su-2005.pdf,expired,91/2015/QH13
+w3-ver-016,test,version,self_written,2025-06-01,2025-06-01,dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf,expired,52/2014/QH13
+w3-ver-017,test,version,self_written,2025-06-01,2025-06-01,dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf,expired,52/2014/QH13
+w3-ver-018,dev,version,self_written,2025-06-01,2025-06-01,dist_33-2005-QH11_bo-luat-dan-su-2005.pdf,expired,91/2015/QH13

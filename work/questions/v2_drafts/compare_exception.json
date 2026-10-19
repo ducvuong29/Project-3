@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "v2-cmp-001",
+    "question": "Con gái tôi 14 tuổi, nghỉ hè muốn xin làm phục vụ ở quán ăn. Số giờ làm tối đa mỗi ngày của cháu có giống người lao động bình thường không?",
+    "answer": "Không giống. Người lao động bình thường làm không quá 08 giờ/ngày và 48 giờ/tuần (Điều 105). Người chưa đủ 15 tuổi chỉ được làm không quá 04 giờ/ngày và 20 giờ/tuần, không được làm thêm giờ, không được làm đêm (Điều 146).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Bình thường: không quá 08 giờ/ngày và 48 giờ/tuần",
+      "Chưa đủ 15 tuổi: không quá 04 giờ/ngày và 20 giờ/tuần",
+      "Không được làm thêm giờ, làm việc ban đêm"
+    ],
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "105",
+        "clause": "1",
+        "start_page": 44,
+        "end_page": 44,
+        "quote": "Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần."
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "146",
+        "clause": "1",
+        "start_page": 59,
+        "end_page": 60,
+        "quote": "Thời giờ làm việc của người chưa đủ 15 tuổi không được quá 04 giờ trong 01 ngày và 20 giờ trong 01 tuần; không được làm thêm giờ, làm việc vào ban đêm."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "same_law_two_articles",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 105 vs Điều 146 BLLĐ 2019.",
+    "inspiration_url": "https://baochinhphu.vn/nguoi-lao-dong-chua-du-18-tuoi-tra-luong-the-nao-102152626.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cmp-002",
+    "question": "Công ty tôi định mở dịch vụ lữ hành chỉ đưa khách nước ngoài vào Việt Nam, sau này muốn đưa thêm khách Việt đi nước ngoài. Theo Nghị định 168/2017, tiền ký quỹ mỗi trường hợp là bao nhiêu và Luật Du lịch yêu cầu gì về ký quỹ?",
+    "answer": "Luật Du lịch yêu cầu ký quỹ kinh doanh lữ hành quốc tế tại ngân hàng (Điều 31 khoản 2 điểm b). Theo Điều 14 Nghị định 168/2017: đón khách quốc tế vào Việt Nam ký quỹ 250.000.000 đồng; đưa khách Việt ra nước ngoài 500.000.000 đồng; làm cả hai loại 500.000.000 đồng.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Ký quỹ kinh doanh lữ hành quốc tế tại ngân hàng (Điều 31 Luật Du lịch)",
+      "Khách quốc tế đến Việt Nam: 250.000.000 đồng",
+      "Khách ra nước ngoài: 500.000.000 đồng",
+      "Cả hai: 500.000.000 đồng"
+    ],
+    "evidence": [
+      {
+        "file": "core_09-2017-QH14_luat-du-lich.pdf",
+        "law_id": "09/2017/QH14",
+        "article_id": "31",
+        "clause": "2",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "Ký quỹ kinh doanh dịch vụ lữ hành quốc tế tại ngân hàng"
+      },
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "14",
+        "clause": "2",
+        "start_page": 8,
+        "end_page": 8,
+        "quote": "Kinh doanh dịch vụ lữ hành đối với khách du lịch quốc tế đến Việt Nam: 250.000.000 (hai trăm năm mươi triệu) đồng"
+      },
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "14",
+        "clause": "2",
+        "start_page": 8,
+        "end_page": 8,
+        "quote": "Kinh doanh dịch vụ lữ hành đối với khách du lịch ra nước ngoài: 500.000.000 (năm trăm triệu) đồng"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "law_vs_decree",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Mức ký quỹ lấy từ văn bản gốc NĐ 168/2017; manifest ghi Điều 14 đã được NĐ 94/2021 sửa đổi nên câu hỏi nêu rõ \"văn bản gốc\".",
+    "inspiration_url": null,
+    "question_date": "2021-06-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Adopted counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cmp-003",
+    "question": "Tôi từ quê lên thành phố học và thuê trọ. Theo Luật Cư trú 2020, đăng ký thường trú ở chỗ thuê trọ khác đăng ký tạm trú thế nào về điều kiện diện tích và thời hạn?",
+    "answer": "Đăng ký thường trú tại chỗ ở thuê, mượn, ở nhờ phải có sự đồng ý của chủ sở hữu và bảo đảm diện tích nhà ở tối thiểu do HĐND cấp tỉnh quy định nhưng không thấp hơn 08 m2 sàn/người (Điều 20 khoản 3). Đăng ký tạm trú áp dụng khi đến sinh sống ngoài đơn vị cấp xã nơi thường trú từ 30 ngày trở lên; thời hạn tạm trú tối đa 02 năm và có thể gia hạn nhiều lần (Điều 27).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Thường trú ở nhà thuê/mượn: không thấp hơn 08 m2 sàn/người",
+      "Tạm trú: từ 30 ngày trở lên ngoài đơn vị cấp xã nơi thường trú",
+      "Thời hạn tạm trú tối đa 02 năm, gia hạn nhiều lần"
+    ],
+    "evidence": [
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "20",
+        "clause": "3",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "Bảo đảm điều kiện về diện tích nhà ở tối thiểu do Hội đồng nhân dân cấp tỉnh quy định nhưng không thấp hơn 08 m2 sàn/người"
+      },
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "27",
+        "clause": "1",
+        "start_page": 18,
+        "end_page": 19,
+        "quote": "từ 30 ngày trở lên thì phải thực hiện đăng ký tạm trú"
+      },
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "27",
+        "clause": "2",
+        "start_page": 18,
+        "end_page": 19,
+        "quote": "Thời hạn tạm trú tối đa là 02 năm và có thể tiếp tục gia hạn nhiều lần."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "same_law_two_articles",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 20 khoản 3 vs Điều 27. Câu hỏi nêu \"Luật Cư trú 2020\" vì luật đã được sửa đổi sau đó.",
+    "inspiration_url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-119260414165903409.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cmp-004",
+    "question": "Vợ chồng tôi cùng muốn ly hôn thì Tòa giải quyết khác gì so với khi chỉ một mình tôi muốn ly hôn còn chồng không chịu?",
+    "answer": "Thuận tình ly hôn (Điều 55): Tòa công nhận nếu hai bên thật sự tự nguyện và đã thỏa thuận về chia tài sản, nuôi dạy con, bảo đảm quyền lợi chính đáng của vợ và con. Ly hôn theo yêu cầu một bên (Điều 56): hòa giải không thành thì Tòa cho ly hôn nếu có căn cứ vợ/chồng bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ vợ chồng làm hôn nhân lâm vào tình trạng trầm trọng, đời sống chung không thể kéo dài, mục đích hôn nhân không đạt được.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Thuận tình: hai bên tự nguyện và đã thỏa thuận tài sản, con cái",
+      "Một bên: hòa giải không thành",
+      "Căn cứ: bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ vợ chồng"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "55",
+        "start_page": 16,
+        "end_page": 16,
+        "quote": "nếu xét thấy hai bên thật sự tự nguyện ly hôn và đã thỏa thuận về việc chia tài sản, việc trông nom, nuôi dưỡng, chăm sóc, giáo dục con trên cơ sở bảo đảm quyền lợi chính đáng của vợ và con thì Tòa án công nhận thuận tình ly hôn"
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "56",
+        "clause": "1",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "Khi vợ hoặc chồng yêu cầu ly hôn mà hòa giải tại Tòa án không thành thì Tòa án giải quyết cho ly hôn nếu có căn cứ về việc vợ, chồng có hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ của vợ, chồng"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "same_law_two_articles",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 55 vs Điều 56 Luật HNGĐ 2014.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cmp-005",
+    "question": "Theo Luật Phòng, chống ma túy 2021, người nghiện đăng ký cai nghiện tại gia đình, cộng đồng thì cai trong bao lâu, và người từ đủ 18 tuổi rơi vào trường hợp nào thì bị đưa vào cơ sở cai nghiện bắt buộc?",
+    "answer": "Cai nghiện tự nguyện tại gia đình, cộng đồng kéo dài từ đủ 06 đến 12 tháng (Điều 30). Người nghiện từ đủ 18 tuổi bị đưa vào cơ sở cai nghiện bắt buộc theo xử lý hành chính khi, ví dụ, không đăng ký, không thực hiện hoặc tự ý chấm dứt cai nghiện tự nguyện, hoặc đang cai tự nguyện mà bị phát hiện sử dụng trái phép chất ma túy (Điều 32).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Cai nghiện tự nguyện tại gia đình, cộng đồng: 06 đến 12 tháng",
+      "Bắt buộc khi không đăng ký/không thực hiện/tự ý chấm dứt cai tự nguyện",
+      "Hoặc bị phát hiện sử dụng ma túy trong thời gian cai tự nguyện"
+    ],
+    "evidence": [
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "30",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 17,
+        "quote": "Thời hạn cai nghiện ma túy tự nguyện tại gia đình, cộng đồng là từ đủ 06 tháng đến 12 tháng."
+      },
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "32",
+        "start_page": 17,
+        "end_page": 18,
+        "quote": "Người nghiện ma túy từ đủ 18 tuổi trở lên bị áp dụng biện pháp xử lý hành chính đưa vào cơ sở cai nghiện bắt buộc"
+      },
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "32",
+        "clause": "1",
+        "start_page": 17,
+        "end_page": 18,
+        "quote": "Không đăng ký, không thực hiện hoặc tự ý chấm dứt cai nghiện ma túy tự nguyện"
+      },
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "32",
+        "clause": "2",
+        "start_page": 17,
+        "end_page": 18,
+        "quote": "Trong thời gian cai nghiện ma túy tự nguyện bị phát hiện sử dụng trái phép chất ma túy"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "same_law_two_articles",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 30 vs Điều 32 Luật PCMT 2021 (câu hỏi nêu rõ năm luật).",
+    "inspiration_url": "https://baochinhphu.vn/to-chuc-cai-nghien-ma-tuy-tai-gia-dinh-cong-dong-10237009.htm",
+    "question_date": "2025-03-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cmp-006",
+    "question": "Theo Luật Giáo dục 2019 và Nghị định 238/2025, con tôi học tiểu học và con khác học lớp 9 ở trường công lập thì có phải đóng học phí không?",
+    "answer": "Học sinh tiểu học trong cơ sở giáo dục công lập không phải đóng học phí (Luật Giáo dục Điều 99 khoản 3). Học sinh trung học cơ sở được miễn học phí theo lộ trình Chính phủ quy định (Điều 99 khoản 5); Nghị định 238/2025 Điều 15 khoản 1 quy định học sinh phổ thông trong cơ sở giáo dục công lập thuộc đối tượng được miễn học phí. Vậy cả hai cháu học trường công lập đều không phải đóng học phí.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tiểu học công lập không phải đóng học phí (Luật Giáo dục)",
+      "THCS miễn học phí theo lộ trình do Chính phủ quy định",
+      "Nghị định 238/2025 Điều 15: học sinh phổ thông trường công lập được miễn học phí"
+    ],
+    "evidence": [
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "99",
+        "clause": "3",
+        "start_page": 42,
+        "end_page": 43,
+        "quote": "Học sinh tiểu học trong cơ sở giáo dục công lập không phải đóng học phí"
+      },
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "99",
+        "clause": "5",
+        "start_page": 42,
+        "end_page": 43,
+        "quote": "học sinh trung học cơ sở được miễn học phí theo lộ trình do Chính phủ quy định"
+      },
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "15",
+        "clause": "1",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "Trẻ em mầm non, học sinh phổ thông, người học chương trình giáo dục phổ thông (học viên theo học chương trình giáo dục thường xuyên cấp trung học cơ sở và học viên theo học chương trình giáo dục thường xuyên cấp trung học phổ thông) trong cơ sở giáo dục công lập thuộc hệ thống giáo dục quốc dân."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "law_vs_decree",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật GD 99 + NĐ 238/2025 Điều 15. Luật GD đã được sửa đổi 2025; câu hỏi nêu rõ tên văn bản.",
+    "inspiration_url": "https://baochinhphu.vn/doi-tuong-nao-duoc-mien-giam-ho-tro-hoc-phi-102250904160955275.htm",
+    "question_date": "2025-10-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Adopted counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cmp-007",
+    "question": "Tôi đã làm cho công ty 10 năm, công việc trong điều kiện bình thường. Mỗi năm tôi được nghỉ phép năm bao nhiêu ngày?",
+    "answer": "14 ngày làm việc: 12 ngày nghỉ hằng năm cho công việc điều kiện bình thường (Điều 113 khoản 1 điểm a), cộng thêm 01 ngày cho mỗi đủ 05 năm làm việc cho một người sử dụng lao động (Điều 114), tức 2 ngày với 10 năm.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "12 ngày làm việc/năm (điều kiện bình thường)",
+      "Cứ đủ 05 năm tăng thêm 01 ngày",
+      "10 năm: 14 ngày"
+    ],
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "113",
+        "clause": "1",
+        "start_page": 47,
+        "end_page": 47,
+        "quote": "12 ngày làm việc đối với người làm công việc trong điều kiện bình thường"
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "114",
+        "start_page": 47,
+        "end_page": 47,
+        "quote": "Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động theo quy định tại khoản 1 Điều 113 của Bộ luật này được tăng thêm tương ứng 01 ngày."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "same_law_two_articles",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Tính toán 12 + 2 = 14.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cmp-008",
+    "question": "Hai anh em 15 tuổi và 17 tuổi cùng phạm một tội mà khung hình phạt có mức tù chung thân. Người 15 tuổi có phải chịu trách nhiệm hình sự về mọi tội không, và mức tù cao nhất áp dụng cho mỗi người là bao nhiêu?",
+    "answer": "Người từ đủ 14 đến dưới 16 tuổi chỉ chịu trách nhiệm hình sự về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc các điều nêu tại Điều 12 khoản 2. Nếu điều luật quy định tù chung thân hoặc tử hình thì mức cao nhất không quá 18 năm tù với người từ đủ 16 đến dưới 18 tuổi và không quá 12 năm tù với người từ đủ 14 đến dưới 16 tuổi (Điều 101).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "14-dưới 16 tuổi chỉ chịu TNHS về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc danh sách điều (Điều 12 k2)",
+      "16-dưới 18 tuổi: tối đa 18 năm tù",
+      "14-dưới 16 tuổi: tối đa 12 năm tù"
+    ],
+    "evidence": [
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "12",
+        "clause": "2",
+        "start_page": 7,
+        "end_page": 7,
+        "quote": "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng"
+      },
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "101",
+        "clause": "1",
+        "start_page": 47,
+        "end_page": 47,
+        "quote": "Đối với người từ đủ 16 tuổi đến dưới 18 tuổi khi phạm tội, nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình, thì mức hình phạt cao nhất được áp dụng không quá 18 năm tù"
+      },
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "101",
+        "clause": "2",
+        "start_page": 47,
+        "end_page": 47,
+        "quote": "Đối với người từ đủ 14 tuổi đến dưới 16 tuổi khi phạm tội, nếu điều luật được áp dụng quy định hình phạt tù chung thân hoặc tử hình, thì mức hình phạt cao nhất được áp dụng không quá 12 năm tù"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "same_law_two_articles",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 12 vs Điều 101 BLHS (văn bản hợp nhất 2017).",
+    "inspiration_url": null,
+    "tags": [
+      "alqac_fact_overlap:alqac_0958"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Independent scenario; first half touches alqac_0958 qualitatively, Đ101 half is new -> keep, tagged alqac_fact_overlap."
+    }
+  },
+  {
+    "id": "v2-cmp-009",
+    "question": "Theo Nghị định 115/2020, thi tuyển và xét tuyển viên chức khác nhau thế nào ở vòng 1?",
+    "answer": "Cả hai đều gồm 2 vòng. Thi tuyển, vòng 1 là thi kiểm tra kiến thức chung bằng hình thức trắc nghiệm trên máy vi tính (Điều 9); trường hợp chưa có điều kiện thi trên máy vi tính thì thi trắc nghiệm trên giấy (Điều 9 khoản 1 điểm a). Xét tuyển, vòng 1 chỉ là kiểm tra điều kiện dự tuyển tại Phiếu đăng ký dự tuyển theo yêu cầu vị trí việc làm; nếu đáp ứng thì được dự vòng 2 (Điều 11), vòng 2 thực hiện như vòng 2 của thi tuyển.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Thi tuyển: vòng 1 thi trắc nghiệm kiến thức chung trên máy vi tính",
+      "Xét tuyển: vòng 1 kiểm tra điều kiện dự tuyển tại Phiếu đăng ký",
+      "Cả hai gồm 2 vòng"
+    ],
+    "evidence": [
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "9",
+        "start_page": 7,
+        "end_page": 9,
+        "quote": "Thi tuyển viên chức được thực hiện theo 2 vòng thi như sau"
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "9",
+        "clause": "1",
+        "start_page": 7,
+        "end_page": 9,
+        "quote": "Hình thức thi: Thi trắc nghiệm trên máy vi tính."
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "11",
+        "start_page": 9,
+        "end_page": 10,
+        "quote": "Xét tuyển viên chức được thực hiện theo 2 vòng như sau"
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "11",
+        "clause": "1",
+        "start_page": 9,
+        "end_page": 10,
+        "quote": "Kiểm tra điều kiện dự tuyển tại Phiếu đăng ký dự tuyển theo yêu cầu của vị trí việc làm cần tuyển, nếu đáp ứng đủ thì người dự tuyển được tham dự vòng 2."
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "9",
+        "clause": "1.a",
+        "start_page": 7,
+        "end_page": 9,
+        "quote": "Trường hợp cơ quan, đơn vị có thẩm quyền tuyển dụng chưa có điều kiện tổ chức thi trên máy vi tính thì thi trắc nghiệm trên giấy."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "same_decree_two_articles",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 9 vs Điều 11 NĐ 115/2020. Nêu rõ tên nghị định (văn bản có thể đã được thay thế).",
+    "inspiration_url": "https://baochinhphu.vn/vien-chuc-xin-thoi-viec-co-duoc-huong-tro-cap-khong-102213688.htm",
+    "question_date": "2021-06-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Adopted counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cmp-010",
+    "question": "Theo Nghị định 293/2025, công ty ở vùng II thì lương tối thiểu tháng và giờ là bao nhiêu, và nếu tôi nhận lương khoán thì có bị ràng buộc bởi mức này không?",
+    "answer": "Vùng II: 4.730.000 đồng/tháng và 22.700 đồng/giờ (Điều 3). Với lương theo tuần, ngày, sản phẩm hoặc khoán, mức lương quy đổi theo tháng hoặc theo giờ không được thấp hơn mức lương tối thiểu tháng hoặc giờ (Điều 4 khoản 3).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Vùng II: 4.730.000 đồng/tháng",
+      "Vùng II: 22.700 đồng/giờ",
+      "Lương khoán quy đổi không được thấp hơn mức tối thiểu"
+    ],
+    "evidence": [
+      {
+        "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+        "law_id": "293/2025/NĐ-CP",
+        "article_id": "3",
+        "clause": "1",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Vùng II 4.730.000 22.700"
+      },
+      {
+        "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+        "law_id": "293/2025/NĐ-CP",
+        "article_id": "4",
+        "clause": "3",
+        "start_page": 2,
+        "end_page": 3,
+        "quote": "thì mức lương của các hình thức trả lương này nếu quy đổi theo tháng hoặc theo giờ không được thấp hơn mức lương tối thiểu tháng hoặc mức lương tối thiểu giờ"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "same_decree_two_articles",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 3 vs Điều 4 NĐ 293/2025.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-exc-001",
+    "question": "Vợ tôi đang mang thai tháng thứ 8, công ty xếp cô ấy tăng ca buổi tối. Công ty có được yêu cầu làm thêm giờ không?",
+    "answer": "Không. Nguyên tắc chung, làm thêm giờ phải được người lao động đồng ý (Điều 107). Nhưng ngoại lệ ở Điều 137: người sử dụng lao động không được sử dụng lao động nữ mang thai từ tháng thứ 07 làm thêm giờ, làm đêm hay đi công tác xa.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Làm thêm giờ cần sự đồng ý của người lao động (Điều 107)",
+      "Ngoại lệ: không được sử dụng lao động nữ mang thai từ tháng thứ 07 làm thêm giờ (Điều 137)"
+    ],
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "107",
+        "clause": "2",
+        "start_page": 44,
+        "end_page": 45,
+        "quote": "Phải được sự đồng ý của người lao động"
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "137",
+        "clause": "1",
+        "start_page": 56,
+        "end_page": 56,
+        "quote": "Người sử dụng lao động không được sử dụng người lao động làm việc ban đêm, làm thêm giờ và đi công tác xa trong trường hợp sau đây"
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "137",
+        "clause": "1",
+        "start_page": 56,
+        "end_page": 56,
+        "quote": "Mang thai từ tháng thứ 07 hoặc từ tháng thứ 06 nếu làm việc ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo"
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "45/2019/QH14",
+      "article_id": "137"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Quy tắc Điều 107, ngoại lệ Điều 137 khoản 1.",
+    "inspiration_url": "https://baochinhphu.vn/gio-lam-viec-cua-phu-nu-mang-thai-tu-2021-co-gi-thay-doi-102288060.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-exc-002",
+    "question": "Tôi đang mang thai, công ty bảo tôi thường xuyên không hoàn thành công việc nên cho nghỉ việc. Công ty có quyền chấm dứt hợp đồng với tôi không?",
+    "answer": "Không. Điều 36 cho phép người sử dụng lao động đơn phương chấm dứt hợp đồng khi người lao động thường xuyên không hoàn thành công việc theo quy chế đánh giá, nhưng Điều 37 là ngoại lệ: không được thực hiện quyền này đối với lao động nữ mang thai, đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều 36: quyền chấm dứt khi thường xuyên không hoàn thành công việc",
+      "Ngoại lệ Điều 37: không được chấm dứt với lao động nữ mang thai, nghỉ thai sản, nuôi con dưới 12 tháng"
+    ],
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "36",
+        "clause": "1",
+        "start_page": 16,
+        "end_page": 18,
+        "quote": "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây"
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "36",
+        "clause": "1",
+        "start_page": 16,
+        "end_page": 18,
+        "quote": "Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của người sử dụng lao động"
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "37",
+        "clause": "3",
+        "start_page": 18,
+        "end_page": 18,
+        "quote": "Người lao động nữ mang thai; người lao động đang nghỉ thai sản hoặc nuôi con dưới 12 tháng tuổi."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "45/2019/QH14",
+      "article_id": "37"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 36 khoản 1 điểm a vs ngoại lệ Điều 37 khoản 3.",
+    "inspiration_url": "https://baochinhphu.vn/gio-lam-viec-cua-phu-nu-mang-thai-tu-2021-co-gi-thay-doi-102288060.htm",
+    "tags": [
+      "alqac_fact_overlap:alqac_1184"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Independent scenario wording; shares legal fact with alqac_1184 only -> keep, tagged alqac_fact_overlap."
+    }
+  },
+  {
+    "id": "v2-exc-003",
+    "question": "Em ký hợp đồng 20 ngày làm nhân viên phục vụ, quán nói bắt thử việc 6 ngày trước. Việc thử việc này có đúng luật không?",
+    "answer": "Không. Điều 25 cho phép thử việc không quá 06 ngày làm việc với công việc khác, nhưng ngoại lệ ở Điều 24 khoản 3: không áp dụng thử việc đối với người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều 25: thời gian thử việc tối đa theo loại công việc (06 ngày làm việc với công việc khác)",
+      "Ngoại lệ Điều 24 khoản 3: không thử việc với hợp đồng dưới 01 tháng"
+    ],
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "25",
+        "clause": "4",
+        "start_page": 11,
+        "end_page": 12,
+        "quote": "Không quá 06 ngày làm việc đối với công việc khác."
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "24",
+        "clause": "3",
+        "start_page": 11,
+        "end_page": 11,
+        "quote": "Không áp dụng thử việc đối với người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "45/2019/QH14",
+      "article_id": "24"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Quy tắc Điều 25, ngoại lệ Điều 24 khoản 3.",
+    "inspiration_url": "https://baochinhphu.vn/quy-dinh-ve-hop-dong-thu-viec-102221107140954186.htm",
+    "tags": [
+      "alqac_fact_overlap:alqac_1176"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Independent scenario wording; exception fact = alqac_1176 -> keep, tagged alqac_fact_overlap."
+    }
+  },
+  {
+    "id": "v2-exc-004",
+    "question": "Tôi mua một căn nhà cấp bốn xây trên đất lấn chiếm trái phép toàn bộ và đã có giấy mua bán. Theo Luật Cư trú 2020, tôi có đăng ký thường trú ở đó được không?",
+    "answer": "Không. Nguyên tắc: công dân có chỗ ở hợp pháp thuộc quyền sở hữu của mình thì được đăng ký thường trú (Điều 20 khoản 1). Nhưng Điều 23 khoản 2 là ngoại lệ: không được đăng ký thường trú mới tại chỗ ở mà toàn bộ diện tích nhà ở nằm trên đất lấn, chiếm trái phép.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều 20: có chỗ ở hợp pháp thuộc sở hữu thì được đăng ký thường trú",
+      "Ngoại lệ Điều 23: không đăng ký thường trú mới tại chỗ ở nằm toàn bộ trên đất lấn, chiếm trái phép"
+    ],
+    "evidence": [
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "20",
+        "clause": "1",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "Công dân có chỗ ở hợp pháp thuộc quyền sở hữu của mình thì được đăng ký thường trú tại chỗ ở hợp pháp đó."
+      },
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "23",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 15,
+        "quote": "Chỗ ở mà toàn bộ diện tích nhà ở nằm trên đất lấn, chiếm trái phép"
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "68/2020/QH14",
+      "article_id": "23"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 20 khoản 1 vs Điều 23 khoản 2 Luật Cư trú 2020.",
+    "inspiration_url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-119260414165903409.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-exc-005",
+    "question": "Em 16 tuổi, đang tập bơi chuyên nghiệp, muốn dự tuyển viên chức vào đơn vị sự nghiệp công lập về thể thao. Theo Luật Viên chức 2010 và Nghị định 115/2020, em có được dự tuyển không?",
+    "answer": "Được trong trường hợp này. Luật quy định điều kiện chung là từ đủ 18 tuổi, nhưng Nghị định 115/2020 Điều 5 khoản 2 cho phép người dự tuyển vào vị trí việc làm thuộc lĩnh vực văn hóa, nghệ thuật, thể dục, thể thao thấp hơn 18 tuổi nhưng phải từ đủ 15 tuổi và có sự đồng ý bằng văn bản của người đại diện theo pháp luật.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều kiện chung: từ đủ 18 tuổi (Luật Viên chức Điều 22)",
+      "Ngoại lệ NĐ 115/2020 Điều 5: lĩnh vực văn hóa, nghệ thuật, thể dục, thể thao từ đủ 15 tuổi",
+      "Phải có đồng ý bằng văn bản của người đại diện theo pháp luật"
+    ],
+    "evidence": [
+      {
+        "file": "core_58-2010-QH12_luat-vien-chuc.pdf",
+        "law_id": "58/2010/QH12",
+        "article_id": "22",
+        "clause": "1.b",
+        "start_page": 8,
+        "end_page": 9,
+        "quote": "Từ đủ 18 tuổi trở lên. Đối với một số lĩnh vực hoạt động văn hóa, nghệ thuật, thể dục, thể thao, tuổi dự tuyển có thể thấp hơn theo quy định của pháp luật; đồng thời, phải có sự đồng ý bằng văn bản của người đại diện theo pháp luật;"
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "5",
+        "clause": "2",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Người đăng ký dự tuyển vào vị trí việc làm trong các đơn vị sự nghiệp công lập thuộc lĩnh vực văn hóa, nghệ thuật, thể dục, thể thao có thể thấp hơn 18 tuổi nhưng phải từ đủ 15 tuổi trở lên và được sự đồng ý bằng văn bản của người đại diện theo pháp luật."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "115/2020/NĐ-CP",
+      "article_id": "5"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "needs_human",
+    "notes": "Luật VC Điều 22 và NĐ 115 Điều 5 khoản 2; nêu rõ tên văn bản vì Luật Viên chức 2010 đã được thay thế bằng luật 2025.",
+    "inspiration_url": "https://baochinhphu.vn/vien-chuc-xin-thoi-viec-co-duoc-huong-tro-cap-khong-102213688.htm",
+    "question_date": "2021-06-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "CR2 patch adopted (clause 1.b + 2nd-sentence quote, date 2021-06-01). needs_human: corpus Luật VC text is the pre-52/2019 original; Đ22.1.b not confirmed unchanged by 52/2019."
+    }
+  },
+  {
+    "id": "v2-exc-006",
+    "question": "Cô tôi làm công nhân nghề nặng nhọc, độc hại tổng cộng 16 năm. Theo Nghị định 135/2020, cô có thể nghỉ hưu sớm hơn tuổi nghỉ hưu bình thường không và được nghỉ sớm hơn tối đa bao nhiêu tuổi?",
+    "answer": "Có thể. Tuổi nghỉ hưu bình thường được điều chỉnh theo lộ trình (nam đến 62 tuổi năm 2028, nữ đến 60 tuổi năm 2035) tại Điều 4, nhưng Điều 5 khoản 1 cho phép người có từ đủ 15 năm làm nghề, công việc nặng nhọc, độc hại, nguy hiểm thuộc danh mục của Bộ LĐ-TB&XH nghỉ hưu ở tuổi thấp hơn, không quá 05 tuổi so với tuổi nghỉ hưu tại Điều 4.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều 4: lộ trình tuổi nghỉ hưu bình thường (nam 62 năm 2028, nữ 60 năm 2035)",
+      "Ngoại lệ Điều 5: từ đủ 15 năm làm nghề nặng nhọc, độc hại, nguy hiểm thuộc danh mục",
+      "Được nghỉ hưu sớm hơn nhưng không quá 05 tuổi"
+    ],
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "4",
+        "clause": "1",
+        "start_page": 2,
+        "end_page": 3,
+        "quote": "cứ mỗi năm tăng thêm 03 tháng đối với lao động nam cho đến khi đủ 62 tuổi vào năm 2028 và cứ mỗi năm tăng thêm 04 tháng đối với lao động nữ cho đến khi đủ 60 tuổi vào năm 2035"
+      },
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "5",
+        "clause": "1",
+        "start_page": 3,
+        "end_page": 4,
+        "quote": "có thể nghỉ hưu ở tuổi thấp hơn nhưng không quá 05 tuổi so với tuổi nghỉ hưu quy định tại Điều 4 của Nghị định này tại thời điểm nghỉ hưu"
+      },
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "5",
+        "clause": "1",
+        "start_page": 3,
+        "end_page": 4,
+        "quote": "Người lao động có từ đủ 15 năm trở lên làm nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc đặc biệt nặng nhọc, độc hại, nguy hiểm thuộc danh mục do Bộ Lao động - Thương binh và Xã hội ban hành."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "135/2020/NĐ-CP",
+      "article_id": "5"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 4 vs Điều 5 NĐ 135/2020 (điều kiện đóng BHXH nằm ngoài corpus nên không đưa vào đáp án).",
+    "inspiration_url": "https://baochinhphu.vn/muon-nghi-huu-som-can-dap-ung-dieu-kien-gi-102250324155421593.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-exc-007",
+    "question": "Tôi tự ý nghỉ việc 6 ngày làm việc liên tục không lý do nên công ty chấm dứt hợp đồng. Tôi làm đã 5 năm, có được trợ cấp thôi việc không?",
+    "answer": "Không. Điều 46 quy định người sử dụng lao động trả trợ cấp thôi việc (mỗi năm làm việc một nửa tháng tiền lương) cho người làm từ đủ 12 tháng, nhưng loại trừ trường hợp quy định tại điểm e khoản 1 Điều 36, tức người lao động tự ý bỏ việc không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều 46: trợ cấp thôi việc mỗi năm một nửa tháng tiền lương",
+      "Ngoại lệ: tự ý bỏ việc không lý do chính đáng từ 05 ngày làm việc liên tục (Điều 36 k1 điểm e) thì không được trợ cấp"
+    ],
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "46",
+        "clause": "1",
+        "start_page": 21,
+        "end_page": 21,
+        "quote": "mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ trường hợp đủ điều kiện hưởng lương hưu theo quy định của pháp luật về bảo hiểm xã hội và trường hợp quy định tại điểm e khoản 1 Điều 36 của Bộ luật này"
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "36",
+        "clause": "1",
+        "start_page": 16,
+        "end_page": 18,
+        "quote": "Người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên"
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "45/2019/QH14",
+      "article_id": "36"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 46 khoản 1 loại trừ điểm e khoản 1 Điều 36.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-exc-008",
+    "question": "Hai bên lập văn bản mua bán một tài sản mà luật bắt buộc phải công chứng nhưng chưa đi công chứng, bên mua đã trả hơn hai phần ba giá. Giao dịch này có bị vô hiệu không?",
+    "answer": "Nguyên tắc: luật yêu cầu công chứng, chứng thực thì phải tuân theo (Điều 119 khoản 2) và giao dịch vi phạm hình thức thì vô hiệu. Ngoại lệ ở Điều 129 khoản 2: nếu giao dịch đã lập bằng văn bản nhưng vi phạm quy định bắt buộc về công chứng, chứng thực mà một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ thì theo yêu cầu, Tòa án ra quyết định công nhận hiệu lực và các bên không phải công chứng, chứng thực.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều 119: luật yêu cầu công chứng, chứng thực thì phải tuân theo",
+      "Ngoại lệ Điều 129 khoản 2: đã thực hiện ít nhất hai phần ba nghĩa vụ thì Tòa án có thể công nhận hiệu lực",
+      "Các bên không phải thực hiện công chứng, chứng thực"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "119",
+        "clause": "2",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Trường hợp luật quy định giao dịch dân sự phải được thể hiện bằng văn bản có công chứng, chứng thực, đăng ký thì phải tuân theo quy định đó."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "129",
+        "start_page": 35,
+        "end_page": 36,
+        "quote": "Giao dịch dân sự vi phạm quy định điều kiện có hiệu lực về hình thức thì vô hiệu, trừ trường hợp sau đây"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "129",
+        "clause": "2",
+        "start_page": 35,
+        "end_page": 36,
+        "quote": "Giao dịch dân sự đã được xác lập bằng văn bản nhưng vi phạm quy định bắt buộc về công chứng, chứng thực mà một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ trong giao dịch thì theo yêu cầu của một bên hoặc các bên, Tòa án ra quyết định công nhận hiệu lực của giao dịch đó."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "129"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 119 khoản 2 vs ngoại lệ Điều 129 khoản 2 BLDS 2015.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-exc-010",
+    "question": "Anh tôi là thành viên tổ lái tàu bay, ký hợp đồng lao động không xác định thời hạn. Muốn nghỉ việc anh phải báo trước bao nhiêu ngày, có như mức 45 ngày thông thường không?",
+    "answer": "Không như mức thông thường. Bộ luật Lao động quy định chung người lao động báo trước ít nhất 45 ngày với hợp đồng không xác định thời hạn (Điều 35), nhưng Nghị định 145/2020 Điều 7 là ngoại lệ cho ngành, nghề đặc thù như thành viên tổ lái tàu bay: báo trước ít nhất 120 ngày với hợp đồng không xác định thời hạn.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Chung: ít nhất 45 ngày với hợp đồng không xác định thời hạn (Điều 35)",
+      "Ngoại lệ NĐ 145/2020 Điều 7: thành viên tổ lái tàu bay báo trước ít nhất 120 ngày"
+    ],
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "35",
+        "clause": "1",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn"
+      },
+      {
+        "file": "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong.pdf",
+        "law_id": "145/2020/NĐ-CP",
+        "article_id": "7",
+        "clause": "1",
+        "start_page": 7,
+        "end_page": 7,
+        "quote": "Thành viên tổ lái tàu bay; nhân viên kỹ thuật bảo dưỡng tàu bay"
+      },
+      {
+        "file": "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong.pdf",
+        "law_id": "145/2020/NĐ-CP",
+        "article_id": "7",
+        "clause": "2",
+        "start_page": 7,
+        "end_page": 7,
+        "quote": "Ít nhất 120 ngày đối với hợp đồng lao động không xác định thời hạn hoặc hợp đồng lao động xác định thời hạn từ 12 tháng trở lên"
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "145/2020/NĐ-CP",
+      "article_id": "7"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 35 BLLĐ vs NĐ 145/2020 Điều 7.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  }
+]

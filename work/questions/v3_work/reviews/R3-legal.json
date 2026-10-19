@@ -1,0 +1,611 @@
+{
+ "reviewer": "R3-legal",
+ "created": "2026-10-18",
+ "doc_decisions": {
+  "45/2019/QH14": {
+   "final": {
+    "effective_date": "2021-01-01",
+    "expiry_date": "",
+    "effective_status": "in_force_amended",
+    "amended_by": "71/2025/QH15 (Luật Công nghiệp công nghệ số, hiệu lực 2026-01-01: Điều 154 bổ sung khoản 8a, theo khoản 4 Điều 49); 124/2025/QH15 (Luật GDNN, 2026-01-01: Điều 59 khoản 2 điểm a, Điều 61 khoản 3, theo khoản 1 Điều 43); 113/2025/QH15 (Luật Dân số, 2026-07-01: Điều 139 khoản 1, theo khoản 1 Điều 29). VBHN 18/VBHN-VPQH (Công báo số 131, 28-02-2026)"
+   },
+   "sources": [
+    {
+     "url": "https://legalzone.vn/wp-content/uploads/legal-sources/labor-leasing/vbhn-18-vbhn-vpqh-bo-luat-lao-dong-2026.pdf",
+     "source_kind": "official (nội dung là Công báo số 131 ngày 28-02-2026, ký số Công báo; URL là bản sao trên legalzone)",
+     "quote": "được sửa đổi, bổ sung bởi: 1. Luật Công nghiệp công nghệ số số 71/2025/QH15 ngày 14 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026; 2. Luật Dân số số 113/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026; 3. Luật Giáo dục nghề nghiệp số 124/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026."
+    },
+    {
+     "url": "(cùng file) chú thích 55",
+     "source_kind": "official",
+     "quote": "8a. Nhân lực công nghiệp công nghệ số chất lượng cao theo quy định của pháp luật về công nghiệp công nghệ số. [chú thích 55: Khoản này được bổ sung theo quy định tại khoản 4 Điều 49 của Luật Công nghiệp công nghệ số số 71/2025/QH15, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.] (khoản 8a nằm giữa khoản 8 và khoản 9 của Điều 154)"
+    },
+    {
+     "url": "(cùng file) chú thích 66",
+     "source_kind": "official",
+     "quote": "Điều 50 của Luật Công nghiệp công nghệ số số 71/2025/QH15 ... “1. Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026, trừ trường hợp quy định tại khoản 2 Điều này. 2. Các điều 11, 28 và 29 của Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2025.”"
+    }
+   ],
+   "confidence": "high",
+   "note": "VIỆC 1.1. 71/2025/QH15 = Luật Công nghiệp công nghệ số (A2 đúng về tên). Nó CÓ sửa BLLĐ 2019 (A1 đúng ở điểm này): chỉ bổ sung khoản 8a Điều 154 (trường hợp người lao động nước ngoài không thuộc diện cấp giấy phép lao động), hiệu lực 2026-01-01. Điều 11, 28, 29 của Luật 71/2025 có hiệu lực sớm 2025-07-01 nhưng không phải các điều sửa BLLĐ. Luật Việc làm là 74/2025/QH15, KHÔNG nằm trong danh sách luật sửa BLLĐ của VBHN. 113/2025/QH15 CÓ sửa BLLĐ (Điều 139 khoản 1, nghỉ thai sản; 2026-07-01). Cả ba luật đều sau mốc 2025-06-01: text kho đúng tại mốc. Vì Điều 139 bị 113/2025 sửa từ 2026-07-01, item v2-par-003 phải ghim 2025-06-01. Chú thích 55 xuất hiện sau Điều 156 chỉ do ngắt trang; vị trí khoản 8a là Điều 154."
+  },
+  "91/2015/QH13": {
+   "final": {
+    "effective_date": "2017-01-01",
+    "expiry_date": "",
+    "effective_status": "in_force",
+    "amended_by": "Không có luật sửa đổi trực tiếp. Luật 142/2025/QH15 (Phục hồi, phá sản; hiệu lực 2026-03-01) Điều 86 khoản 5 chỉ thay cụm từ chung 'pháp luật về phá sản' -> 'pháp luật về phục hồi, phá sản' 'tại các luật, nghị quyết của Quốc hội được ban hành trước ngày Luật này có hiệu lực'; không nêu tên BLDS. Cụm từ này xuất hiện trong BLDS tại Điều 95 và Điều 96 khoản 1 điểm b."
+   },
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm",
+     "source_kind": "official (Công báo số 44, 22-01-2026; PDF g7.cdnchinhphu.vn)",
+     "quote": "5. Thay thế cụm từ “áp dụng Luật Phá sản” bằng cụm từ “áp dụng Luật Phục hồi, phá sản”; thay thế cụm từ “pháp luật về phá sản” bằng cụm từ “pháp luật về phục hồi, phá sản”; thay thế cụm từ “Tòa Phá sản” bằng cụm từ “Tòa Phục hồi, phá sản”; thay thế cụm từ “vụ việc phá sản” bằng cụm từ “vụ việc phục hồi, phá sản” tại các luật, nghị quyết của Quốc hội được ban hành trước ngày Luật này có hiệu lực thi hành."
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-142-2025-qh15-468702.htm",
+     "source_kind": "official",
+     "quote": "Điều 87. Hiệu lực thi hành 1. Luật này có hiệu lực thi hành từ ngày 01 tháng 3 năm 2026, trừ trường hợp quy định tại khoản 3 Điều 38 của Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."
+    },
+    {
+     "url": "fulltext_cache core_91-2015-QH13 Điều 95 (dòng 1212) và Điều 96.1.b (dòng 1223)",
+     "source_kind": "official",
+     "quote": "Điều 95. Phá sản pháp nhân: Việc phá sản pháp nhân được thực hiện theo quy định của pháp luật về phá sản."
+    }
+   ],
+   "confidence": "medium",
+   "note": "VIỆC 1.2. Điều sửa đổi là Điều 86 khoản 5 của Luật 142/2025 (đã trích nguyên văn từ Công báo). A1 đúng ở chỗ có hiệu ứng thay cụm từ lên Điều 95 (hiệu lực 2026-03-01) nhưng sai khi nói luật sửa 'Điều 95 BLDS' (luật không nêu BLDS; hiệu ứng còn chạm cả Điều 96.1.b). Ghi chú manifest hiện tại ('NOT a BLDS amendment') đúng theo nghĩa không có điều khoản sửa BLDS trực tiếp. Đề xuất cột amended_by: 'none (direct); 142/2025/QH15 Đ86.5 generic phrase substitution eff 2026-03-01 (Điều 95, 96.1.b)'. Chưa có VBHN BLDS sau 2026 để xác nhận BLDS có được tính là 'luật' theo khoản 5 hay không, nên confidence medium. Không item nào bị ảnh hưởng (sau mốc, chỉ đổi từ ngữ)."
+  },
+  "03/VBHN-VPQH": {
+   "final": {
+    "effective_date": "2014-01-01",
+    "expiry_date": "2021-06-30",
+    "replaced_by": "68/2020/QH14",
+    "original_law_effective_date": "2007-07-01",
+    "effective_status": "expired"
+   },
+   "sources": [
+    {
+     "url": "fulltext_cache dist_03-VBHN-VPQH-2013 (Công báo 441+442, 29/7/2013) trang đầu",
+     "source_kind": "official",
+     "quote": "hiệu lực kể từ ngày 01 tháng 7 năm 2007, được sửa đổi, bổ sung bởi: Luật số 36/2013/QH13 ngày 20 tháng 6 năm 2013 ..."
+    },
+    {
+     "url": "(cùng file) Điều 2 Luật 36/2013",
+     "source_kind": "official",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2014."
+    }
+   ],
+   "confidence": "high",
+   "note": "QUY ƯỚC VBHN (áp dụng chung cho 03, 07, 26): effective_date = ngày hiệu lực của luật sửa đổi GẦN NHẤT mà VBHN đã hợp nhất, tức ngày text VBHN bắt đầu đúng nguyên văn; ngày hiệu lực luật gốc ghi riêng ở original_law_effective_date; expiry_date = ngày cuối cùng trước khi luật thay thế có hiệu lực. Lý do: (1) text VBHN đã chứa nội dung sửa đổi nên trước ngày luật sửa đổi cuối nó chưa phải luật hiệu lực; (2) khớp quy ước đang dùng ở dòng manifest 01/VBHN-VPQH (effective 2018-01-01 = hiệu lực Luật 12/2017); (3) A1 dùng mốc luật sửa đổi cho 03 nhưng mốc luật gốc cho 26 nên không nhất quán. Hệ quả: tại ngày D giữa hiệu lực luật gốc và luật sửa đổi cuối, kho không có text đúng (không có bản gốc) - chấp nhận, không item nào dùng khoảng đó (v2-ver-014 dùng 2021-03-01)."
+  },
+  "07/VBHN-VPQH": {
+   "final": {
+    "effective_date": "2017-01-01",
+    "expiry_date": "2020-06-30",
+    "replaced_by": "43/2019/QH14",
+    "original_law_effective_date": "2006-01-01",
+    "effective_status": "expired"
+   },
+   "sources": [
+    {
+     "url": "fulltext_cache dist_07-VBHN-VPQH-2015 (Công báo 151+152, 02/02/2016) trang đầu",
+     "source_kind": "official",
+     "quote": "Luật giáo dục số 38/2005/QH11 ngày 14 tháng 6 năm 2005 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2006, được sửa đổi, bổ sung bởi: 1. Luật số 44/2009/QH12 ... có hiệu lực kể từ ngày 01 tháng 7 năm 2010; 2. Luật giáo dục nghề nghiệp số 74/2014/QH13 ... có hiệu lực kể từ ngày 01 tháng 7 năm 2015; 3. Luật phí và lệ phí số 97/2015/QH13 ngày 25 tháng 11 năm 2015 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2017."
+    }
+   ],
+   "confidence": "high",
+   "note": "Theo quy ước: luật sửa đổi cuối được hợp nhất là Luật phí và lệ phí 97/2015/QH13 hiệu lực 2017-01-01 -> 2017-01-01 (A2 đúng). Lưu ý: VBHN ban hành 2015-12-31, trước ngày hiệu lực này; sửa đổi từ Luật phí lệ phí chỉ nhỏ. Hiện không item nào cite 07/VBHN."
+  },
+  "26/VBHN-VPQH": {
+   "final": {
+    "effective_date": "2009-10-01",
+    "expiry_date": "2022-12-31",
+    "replaced_by": "05/2022/QH15",
+    "original_law_effective_date": "2007-01-01",
+    "effective_status": "expired"
+   },
+   "sources": [
+    {
+     "url": "fulltext_cache dist_26-VBHN-VPQH-2013 (Công báo 45+46, 08/01/2014) trang đầu",
+     "source_kind": "official",
+     "quote": "Luật điện ảnh số 62/2006/QH11 ngày 29 tháng 6 năm 2006 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2007, được sửa đổi, bổ sung bởi: Luật số 31/2009/QH12 ngày 18 tháng 6 năm 2009 của Quốc hội sửa đổi, bổ sung một số điều của Luật điện ảnh, có hiệu lực kể từ ngày 01 tháng 10 năm 2009."
+    }
+   ],
+   "confidence": "high",
+   "note": "Theo quy ước: 2009-10-01 (A2 đúng; A1 đề xuất 2007-01-01 là mốc luật gốc, không nhất quán với 03/VBHN). Item v2-ver-011 (2022-09-01) nằm trong [2009-10-01, 2022-12-31]. Text VBHN 2013 không phản ánh Luật 35/2018 và 61/2020 (A2); Điều 37 item dùng đã đối chiếu không đổi."
+  },
+  "33/2005/QH11": {
+   "final": {
+    "effective_date": "2006-01-01",
+    "expiry_date": "2016-12-31",
+    "replaced_by": "91/2015/QH13",
+    "effective_status": "expired"
+   },
+   "sources": [
+    {
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2006/07/15226_nq45qh.rtf (trang https://chinhphu.vn/default.aspx?pageid=27160&docid=14767)",
+     "source_kind": "official",
+     "quote": "Bộ luật dân sự được Quốc hội nước Cộng hoà xã hội chủ nghĩa Việt Nam khoá XI, kỳ họp thứ 7 thông qua ngày 14 tháng 6 năm 2005, có hiệu lực từ ngày 01 tháng 01 năm 2006. (Nghị quyết 45/2005/QH11 mục 1; file RTF, đã giải mã, dấu tiếng Việt đọc được một phần nhưng chuỗi ngày tháng rõ)"
+    },
+    {
+     "url": "fulltext_cache core_91-2015-QH13 Điều 689",
+     "source_kind": "official",
+     "quote": "Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017. Bộ luật dân sự số 33/2005/QH11 hết hiệu lực kể từ ngày Bộ luật này có hiệu lực."
+    }
+   ],
+   "confidence": "high",
+   "note": "VIỆC 1.4. Điều 777 BLDS 2005 trong kho là điều cuối và KHÔNG chứa câu hiệu lực (chỉ có câu thông qua ngày 14/6/2005); ngày 2006-01-01 nằm ở Nghị quyết 45/2005/QH11 mục 1, nay đã có nguồn chính thống. Ngày cuối còn hiệu lực 2016-12-31 xác nhận bằng Điều 689 BLDS 2015."
+  },
+  "22/2000/QH10": {
+   "final": {
+    "effective_date": "2001-01-01",
+    "expiry_date": "2014-12-31",
+    "replaced_by": "52/2014/QH13"
+   },
+   "sources": [],
+   "confidence": "high",
+   "note": "Manifest khớp; hết hiệu lực 2014-12-31 vì Luật HNGĐ 2014 hiệu lực 2015-01-01. Không đổi."
+  },
+  "60/2014/QH13": {
+   "final": {
+    "effective_date": "2016-01-01",
+    "expiry_date": "2027-02-28",
+    "replaced_by": "03/2026/QH16",
+    "effective_status": "in_force tại 2026-10-18; hết hiệu lực sau 2027-02-28"
+   },
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-03-2026-qh16-469530/64878.htm",
+     "source_kind": "official",
+     "quote": "Luật số 03/2026/QH16 - Luật Hộ tịch. Ngày ban hành: 23/04/2026. Ngày hiệu lực: 01/03/2027 (metadata trang Công báo)"
+    },
+    {
+     "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-ho-tich-so-03-2026-qh16-119260527163142286.htm",
+     "source_kind": "official (cổng Chính phủ)",
+     "quote": "Luật Hộ tịch số 60/2014/QH13 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành. (Điều 29)"
+    }
+   ],
+   "confidence": "high",
+   "note": "VIỆC 1.5. Luật Hộ tịch 03/2026/QH16 có thật (Quốc hội khóa XVI, ban hành 2026-04-23, hiệu lực 2027-03-01), có nguồn Công báo. Ngày cuối còn hiệu lực của 60/2014 = 2027-02-28. Item civ-un-024 không bị ảnh hưởng (mốc 2025-06-01)."
+  },
+  "100/2015/QH13": {
+   "final": {
+    "effective_date": "2018-01-01",
+    "expiry_date": "2017-12-31",
+    "effective_status": "superseded_text",
+    "replaced_by": "01/VBHN-VPQH",
+    "never_in_force_as_enacted": true
+   },
+   "sources": [
+    {
+     "url": "fulltext_cache core_01-VBHN-VPQH-2017 (Công báo 773+774, 17-10-2017) trang đầu",
+     "source_kind": "official",
+     "quote": "Bộ luật Hình sự số 100/2015/QH13 ngày 27 tháng 11 năm 2015 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2018, được sửa đổi, bổ sung bởi: Luật số 12/2017/QH14 ngày 20 tháng 6 năm 2017 ... có hiệu lực kể từ ngày 01 tháng 01 năm 2018. [chú thích 1] Hiệu lực thi hành của Bộ luật Hình sự số 100/2015/QH13 được quy định tại Điều 1 của Nghị quyết số 41/2017/QH14 ..."
+    }
+   ],
+   "confidence": "high",
+   "note": "VIỆC 1.7. Quyết định: effective_date 2018-01-01 (đúng pháp lý, thay 2016-07-01) và expiry_date 2017-12-31 để khoảng hiệu lực RỖNG (eff > exp). Lý do: văn bản gốc chưa bao giờ được áp dụng nguyên văn (Luật 12/2017 sửa trước ngày hiệu lực, NQ 41/2017 lùi hiệu lực). Nếu expiry trống thì tại 2025-06-01 bộ lọc coi bản gốc là hiện hành song song với 01/VBHN-VPQH và gây nhiễu; nếu giữ 2016-07-01..2017-12-31 thì bản gốc bị coi là hiệu lực trong giai đoạn BLHS 1999 mới đúng. Script lọc cần chấp nhận eff > exp (không bao giờ hợp lệ) hoặc đọc cờ never_in_force_as_enacted. Không item cite làm gold; v2-ver-013 (2017-12-01) vẫn đúng vì 01/VBHN-VPQH eff 2018-01-01."
+  },
+  "52/2019/QH14": {
+   "final": {
+    "issued_date": "2019-11-25",
+    "effective_date": "2020-07-01",
+    "note": "sửa Luật Cán bộ, công chức 22/2008 và Luật Viên chức 58/2010"
+   },
+   "sources": [
+    {
+     "url": "Công báo 313+314 ngày 28-3-2020 (VBHN Luật Viên chức; bản sao https://sonoivu.daklak.gov.vn/van-ban/1664414429-hop-nhat-luat-vien-chuc.pdf)",
+     "source_kind": "official (nội dung Công báo)",
+     "quote": "Điều 3 của Luật số 52/2019/QH14 ... quy định như sau: “Điều 3. Hiệu lực thi hành Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2020.”"
+    },
+    {
+     "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=198543",
+     "source_kind": "official (metadata)",
+     "quote": "Ngày ban hành 25-11-2019; ngày có hiệu lực 01-07-2020"
+    }
+   ],
+   "confidence": "high",
+   "note": "VIỆC 1.6a. Có nguồn chính thống nguyên văn (thay nguồn caselaw.vn của A2). Điều Luật Viên chức bị sửa, đã đọc trực tiếp trong Công báo 313+314: Điều 22.2.b (khoản 12 Đ2: 'cơ sở chữa bệnh' -> 'cơ sở cai nghiện bắt buộc, ... cơ sở giáo dục bắt buộc'), Điều 53 (khoản 7 Đ2: thời hiệu 02 năm/05 năm; thời hạn không quá 90 ngày), Điều 56.2-3 (khoản 8 Đ2; khoản 3 bỏ 'giải quyết nghỉ hưu'), Điều 58.1 (khoản 9 Đ2)."
+  },
+  "58/2010/QH12": {
+   "final": {
+    "effective_date": "2012-01-01",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "129/2025/QH15",
+    "amended_by": "52/2019/QH14 (hiệu lực 2020-07-01)",
+    "text_in_corpus": "bản gốc 2010, chỉ đúng đến hết 2020-06-30"
+   },
+   "sources": [
+    {
+     "url": "Công báo 313+314/2020 (như trên)",
+     "source_kind": "official",
+     "quote": "Luật Viên chức số 58/2010/QH12 ngày 15 tháng 11 năm 2010 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2012, được sửa đổi, bổ sung bởi: Luật số 52/2019/QH14 ... có hiệu lực kể từ ngày 01 tháng 7 năm 2020."
+    }
+   ],
+   "confidence": "high",
+   "note": "Ngày ban hành 15/11/2010 xác nhận bằng Công báo. Text kho là bản gốc nên item cite Đ22, 53, 56, 58 chỉ đúng với question_date <= 2020-06-30."
+  },
+  "57/2022/NĐ-CP": {
+   "final": {
+    "amended_by": "90/2024/NĐ-CP (hiệu lực 2024-07-17, bổ sung Danh mục IIC và III)",
+    "expiry_date": "2026-01-18",
+    "replaced_by": "28/2026/NĐ-CP"
+   },
+   "sources": [
+    {
+     "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=210694 (PDF https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/7/90nd.signed.pdf, scan không có text)",
+     "source_kind": "official (metadata)",
+     "quote": "Nghị định 90/2024/NĐ-CP: ngày ban hành 17-07-2024; ngày có hiệu lực 17-07-2024; sửa đổi, bổ sung danh mục chất ma túy và tiền chất ban hành kèm theo Nghị định số 57/2022/NĐ-CP"
+    }
+   ],
+   "confidence": "medium",
+   "note": "VIỆC 1.6b. Ngày hiệu lực NĐ 90/2024 (2024-07-17) xác nhận bằng metadata trang chính thống; điều khoản hiệu lực không đọc được (PDF scan, chưa OCR) nên không trích nguyên văn Điều; phạm vi (14 chất vào Danh mục IIC, 1 chất vào Danh mục III) lấy từ tiêu đề và tin tiengchuong.chinhphu.vn. Không item nào dùng."
+  }
+ },
+ "item_decisions": [
+  {
+   "id": "civ-ver-009",
+   "group": "A1_fix",
+   "decision": "đồng ý drop",
+   "final_question_date": null,
+   "reason": "Đ8.2 HNGĐ 2014 và Đ10 HNGĐ 2000 cho cùng kết quả (không công nhận), không phân biệt phiên bản; không còn là item version. Có thể đưa sang nhóm câu thường nếu cần nhưng đã trùng chủ đề."
+  },
+  {
+   "id": "civ-ver-011",
+   "group": "A1_fix",
+   "decision": "đồng ý fix",
+   "final_question_date": "2025-06-01",
+   "reason": "Đã đối chiếu kho: Đ56.1 HNGĐ 2014 yêu cầu căn cứ 'bạo lực gia đình hoặc vi phạm nghiêm trọng...'; Đ91 HNGĐ 2000 ('Ly hôn theo yêu cầu của một bên') chỉ nói 'Tòa án xem xét, giải quyết' và căn cứ nằm ở Đ89. Đ91 là distractor đúng chỗ; thêm cả Đ89 làm distractor phụ."
+  },
+  {
+   "id": "civ-ver-013",
+   "group": "A1_fix",
+   "decision": "đồng ý nội dung; KHÔNG đồng ý ngày 2025-06-01",
+   "final_question_date": "2016-06-01",
+   "reason": "Gold là BLDS 2005 Đ609.2 ('không quá ba mươi tháng lương tối thiểu', đã khớp kho), hết hiệu lực 2016-12-31 (Đ689 BLDS 2015). Với 2025-06-01 bộ lọc ngày loại gold và mâu thuẫn RULES (ngày khác khi gold chỉ có hiệu lực ngoài mốc; tiền lệ v2-ver-010 dùng 2016-06-01 cho BLDS 2005). Dùng 2016-06-01; distractor BLDS 2015 Đ590.2. Bỏ ý 'bắt buộc Version Note'; chuyển 'luật đã hết hiệu lực' thành thông tin tùy chọn. Phương án thay thế nếu coordinator muốn giữ nhánh 'hỏi luật đã hết hiệu lực': giữ 2025-06-01 nhưng đánh cờ gold_expired_at_question_date=true và miễn lọc ngày cho gold.",
+   "alt_if_keep_version_note": "2025-06-01 + cờ miễn lọc"
+  },
+  {
+   "id": "civ-ver-014",
+   "group": "A1_fix",
+   "decision": "đồng ý nội dung; KHÔNG đồng ý ngày 2025-06-01",
+   "final_question_date": "2014-06-01",
+   "reason": "Gold là HNGĐ 2000 Đ29.1 (đã khớp kho: đầu tư kinh doanh riêng, nghĩa vụ dân sự riêng, lý do chính đáng khác; lập văn bản), hiệu lực 2001-01-01..2014-12-31. Cùng lập luận như civ-ver-013. Distractor HNGĐ 2014 Đ38.1."
+  },
+  {
+   "id": "civ-ver-015",
+   "group": "A1_fix",
+   "decision": "đồng ý nội dung; KHÔNG đồng ý ngày 2025-06-01",
+   "final_question_date": "2016-06-01",
+   "reason": "Gold BLDS 2005 Đ476.2 (đã khớp: lãi suất cơ bản NHNN tại thời điểm trả nợ); cùng lập luận civ-ver-013. Distractor BLDS 2015 Đ468.2 (50% lãi suất giới hạn 20%/năm = 10%/năm). Lưu ý: v2-ver-010 cũng dùng 2016-06-01 với BLDS 2005 Đ305 (lãi chậm trả) - khác Điều nên không trùng."
+  },
+  {
+   "id": "v2-par-003",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Gold BLLĐ 2019 / Luật Cư trú 2020 đều hiệu lực tại mốc và chưa bị sửa: BLLĐ Đ139 chỉ bị 113/2025 sửa từ 2026-07-01; Luật Cư trú bị 59/2024 (2026-01-01) và 118/2025 (2026-07-01, Điều 2,7,12,20,21,24,26,29,30,31,33,36 theo A2) sửa. Chính vì vậy PHẢI ghim 2025-06-01, không được dùng 2025-10-01 cũ hay ngày 2026."
+  },
+  {
+   "id": "v2-par-005",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Gold BLLĐ 2019 / Luật Cư trú 2020 đều hiệu lực tại mốc và chưa bị sửa: BLLĐ Đ139 chỉ bị 113/2025 sửa từ 2026-07-01; Luật Cư trú bị 59/2024 (2026-01-01) và 118/2025 (2026-07-01, Điều 2,7,12,20,21,24,26,29,30,31,33,36 theo A2) sửa. Chính vì vậy PHẢI ghim 2025-06-01, không được dùng 2025-10-01 cũ hay ngày 2026."
+  },
+  {
+   "id": "v2-par-006",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Gold BLLĐ 2019 / Luật Cư trú 2020 đều hiệu lực tại mốc và chưa bị sửa: BLLĐ Đ139 chỉ bị 113/2025 sửa từ 2026-07-01; Luật Cư trú bị 59/2024 (2026-01-01) và 118/2025 (2026-07-01, Điều 2,7,12,20,21,24,26,29,30,31,33,36 theo A2) sửa. Chính vì vậy PHẢI ghim 2025-06-01, không được dùng 2025-10-01 cũ hay ngày 2026."
+  },
+  {
+   "id": "v2-par-007",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Gold BLLĐ 2019 / Luật Cư trú 2020 đều hiệu lực tại mốc và chưa bị sửa: BLLĐ Đ139 chỉ bị 113/2025 sửa từ 2026-07-01; Luật Cư trú bị 59/2024 (2026-01-01) và 118/2025 (2026-07-01, Điều 2,7,12,20,21,24,26,29,30,31,33,36 theo A2) sửa. Chính vì vậy PHẢI ghim 2025-06-01, không được dùng 2025-10-01 cũ hay ngày 2026."
+  },
+  {
+   "id": "v2-par-008",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật ANM 2018 hiệu lực đến 2026-06-30 (116/2025 thay từ 2026-07-01); không có luật sửa trước mốc. Câu phần 'gap' vẫn trống sau khi có NĐ 53/2022 (xem mục B)."
+  },
+  {
+   "id": "v2-par-009",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật ANM 2018 hiệu lực đến 2026-06-30 (116/2025 thay từ 2026-07-01); không có luật sửa trước mốc. Câu phần 'gap' vẫn trống sau khi có NĐ 53/2022 (xem mục B)."
+  },
+  {
+   "id": "v2-par-010",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật PCMT 2021 (đến 2026-06-30) và BLHS (text kho = VBHN 2017, eff 2018-01-01) đúng tại 2025-06-01: 86/2025 chỉ hiệu lực 2025-07-01, 59/2024 hiệu lực 2026-01-01, 81/2025 2025-07-01 - đều sau mốc. Với 2025-03-01 cũ cũng đúng nhưng đồng nhất mốc chung."
+  },
+  {
+   "id": "v2-par-011",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật PCMT 2021 (đến 2026-06-30) và BLHS (text kho = VBHN 2017, eff 2018-01-01) đúng tại 2025-06-01: 86/2025 chỉ hiệu lực 2025-07-01, 59/2024 hiệu lực 2026-01-01, 81/2025 2025-07-01 - đều sau mốc. Với 2025-03-01 cũ cũng đúng nhưng đồng nhất mốc chung."
+  },
+  {
+   "id": "v2-par-022",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật PCMT 2021 (đến 2026-06-30) và BLHS (text kho = VBHN 2017, eff 2018-01-01) đúng tại 2025-06-01: 86/2025 chỉ hiệu lực 2025-07-01, 59/2024 hiệu lực 2026-01-01, 81/2025 2025-07-01 - đều sau mốc. Với 2025-03-01 cũ cũng đúng nhưng đồng nhất mốc chung."
+  },
+  {
+   "id": "v2-par-023",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật PCMT 2021 (đến 2026-06-30) và BLHS (text kho = VBHN 2017, eff 2018-01-01) đúng tại 2025-06-01: 86/2025 chỉ hiệu lực 2025-07-01, 59/2024 hiệu lực 2026-01-01, 81/2025 2025-07-01 - đều sau mốc. Với 2025-03-01 cũ cũng đúng nhưng đồng nhất mốc chung."
+  },
+  {
+   "id": "v2-par-024",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật PCMT 2021 (đến 2026-06-30) và BLHS (text kho = VBHN 2017, eff 2018-01-01) đúng tại 2025-06-01: 86/2025 chỉ hiệu lực 2025-07-01, 59/2024 hiệu lực 2026-01-01, 81/2025 2025-07-01 - đều sau mốc. Với 2025-03-01 cũ cũng đúng nhưng đồng nhất mốc chung."
+  },
+  {
+   "id": "v2-par-015",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật Giáo dục 2019 Đ72, Đ77 hiệu lực và chưa bị sửa tại mốc (123/2025 hiệu lực 2026-01-01). Ngày cũ 2025-08-01 không có lý do pháp lý."
+  },
+  {
+   "id": "v2-ver-003",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Đ38.3 Luật Cư trú 2020 (sổ hộ khẩu hết giá trị 31/12/2022) đúng tại mốc; 118/2025 (2026-07-01) sửa các Điều 2,7,12,20,21,24,26,29,30,31,33,36 (A2) - không có Điều 38, nhưng do ngày chốt 2025-06-01 vấn đề đó không còn quan trọng. Distractor 03/VBHN Đ24 hợp lệ (hết hiệu lực 2021-06-30)."
+  },
+  {
+   "id": "v2-ver-004",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2026-10-16",
+   "reason": "Gold 120/2025 Đ29.1 (24 tháng/36 tháng, đã khớp kho) hiệu lực 2026-07-01, nên bắt buộc >= 2026-07-01. Cảnh báo distractor: 73/2021 Đ30.2 (6-12 tháng) là thời hạn cai tự nguyện tại gia đình, không cùng loại với Đ29.1 120/2025; nên bổ sung 73/2021 Đ31 (cai tại cơ sở) làm distractor sát nghĩa hơn - chưa đọc nội dung Đ31 nên chỉ khuyến nghị."
+  },
+  {
+   "id": "v2-ver-005",
+   "group": "A1_fix",
+   "decision": "đồng ý fix",
+   "final_question_date": "2026-10-16",
+   "reason": "Đã đối chiếu: 116/2025 Đ25.2.a: 'chậm nhất là 24 giờ ... trường hợp khẩn cấp ... chậm nhất là 03 giờ' (hiệu lực 2026-07-01). Luật ANM 2018 Đ26.2.a chỉ ghi 'khi có yêu cầu bằng văn bản', không kèm số giờ (24 giờ ở Đ26.2.b của 2018 là về xóa bỏ thông tin). Cách viết lại: 'Version Note: Đ26.2.a Luật ANM 2018 chỉ nêu yêu cầu bằng văn bản; thời hạn 24 giờ/03 giờ là quy định mới của Luật 2025'; tránh cụm 'không nêu'/'luật không quy định'; nếu cần câu từ chối dùng đúng 'Không tìm thấy quy định trong các văn bản đã tra cứu'."
+  },
+  {
+   "id": "v2-ver-006",
+   "group": "A1_fix",
+   "decision": "đồng ý fix",
+   "final_question_date": "2026-10-16",
+   "reason": "Gold 129/2025 Đ36.1: 05 năm (khiển trách) / 10 năm (còn lại), hiệu lực 2026-07-01 (đã khớp kho). Đã đọc Công báo 313+314/2020: Đ53 sau 52/2019 là 02 năm/05 năm (từ 2020-07-01); '24 tháng' là chữ gốc 2010 trong kho (Đ53.1) chỉ đúng đến 2020-06-30. Version Note phải ghi 02/05 năm (2020-2026), không ghi 24 tháng."
+  },
+  {
+   "id": "v2-ver-007",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "BLDS Đ357.2, Đ468.2 không đổi giữa hai ngày; 142/2025 Đ86.5 chỉ đổi cụm từ ở Đ95, 96. Mốc chung đúng. Đã khớp Đ468: 20%/năm, 50% = 10%/năm."
+  },
+  {
+   "id": "v2-ver-014",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2021-03-01",
+   "reason": "Ngày nằm trong câu hỏi; 68/2020 eff 2021-07-01 (not_yet_in_force), 03/VBHN hợp lệ trong [2014-01-01, 2021-06-30] theo quy ước VBHN ở mục doc_decisions. Cần cập nhật manifest effective_date 03/VBHN = 2014-01-01."
+  },
+  {
+   "id": "v2-cmp-005",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "Luật PCMT 2021 (eff 2022-01-01) đúng tại mốc; 81/2025/86/2025 sau mốc."
+  },
+  {
+   "id": "v2-cov-010",
+   "group": "A1_fix",
+   "decision": "đồng ý",
+   "final_question_date": "2025-06-01",
+   "reason": "TT 09/2020 chỉ bị TT 08/2023 sửa Đ6.2, không chạm Đ3.6/Đ5.2 (A1). Mốc chung an toàn."
+  },
+  {
+   "id": "alqac_0430",
+   "group": "A2_affected",
+   "decision": "đồng ý (affected)",
+   "final_question_date": "2020-06-01",
+   "reason": "Điều 58.1 bị thay toàn bộ (khoản 9 Đ2 Luật 52/2019): bỏ 'xét chuyển công chức không qua thi tuyển sau 05 năm' - đã đọc trực tiếp Công báo 313+314. Gold đúng theo bản gốc 58/2010 (kho) đến hết 2020-06-30; 58/2010 hiệu lực từ 2012-01-01 nên 2020-06-01 hợp lệ cho bộ lọc. Không nên loại item."
+  },
+  {
+   "id": "alqac_0172",
+   "group": "A2_affected",
+   "decision": "đồng ý (affected)",
+   "final_question_date": "2020-06-01",
+   "reason": "Điều 53 bị thay toàn bộ (khoản 7 Đ2): 24 tháng -> 02 năm/05 năm - đã đọc trực tiếp Công báo 313+314. Gold đúng theo bản gốc 58/2010 (kho) đến hết 2020-06-30; 58/2010 hiệu lực từ 2012-01-01 nên 2020-06-01 hợp lệ cho bộ lọc. Không nên loại item."
+  },
+  {
+   "id": "alqac_0263",
+   "group": "A2_affected",
+   "decision": "đồng ý (affected)",
+   "final_question_date": "2020-06-01",
+   "reason": "Điều 56.3 bị thay (khoản 8 Đ2): bỏ 'giải quyết nghỉ hưu' - đã đọc trực tiếp Công báo 313+314. Gold đúng theo bản gốc 58/2010 (kho) đến hết 2020-06-30; 58/2010 hiệu lực từ 2012-01-01 nên 2020-06-01 hợp lệ cho bộ lọc. Không nên loại item."
+  },
+  {
+   "id": "alqac_0362",
+   "group": "A2_affected",
+   "decision": "chốt unclear -> ghim ngày sớm",
+   "final_question_date": "2020-06-01",
+   "reason": "Công báo 313+314 xác nhận Đ22.2.b hiện hành ghi 'cơ sở cai nghiện bắt buộc, cơ sở giáo dục bắt buộc, trường giáo dưỡng'; phương án đáp án có thuật ngữ 'cơ sở chữa bệnh' không còn nguyên văn tại 2025-06-01. Để tránh tranh cãi dùng 2020-06-01 cùng nhóm 3 item trên. Không dùng needs_human."
+  },
+  {
+   "id": "tbl-001",
+   "group": "NĐ293_238",
+   "decision": "đồng ý với A2",
+   "final_question_date": "2026-10-16",
+   "reason": "NĐ 293/2025 hiệu lực 2026-01-01, thay NĐ 74/2024 (hết hiệu lực 2025-12-31). Số liệu kiểm tra khớp nguồn phụ (Vùng II 4.730.000/22.700; Vùng III 4.140.000/20.000). Tìm không thấy văn bản sửa/thay NĐ 293 đến nay. Với tbl-001/002 câu hỏi nêu 'Từ 01/01/2026' nên mọi ngày >= 2026-01-01 đều hợp lệ.",
+   "confidence": "medium"
+  },
+  {
+   "id": "tbl-002",
+   "group": "NĐ293_238",
+   "decision": "đồng ý với A2",
+   "final_question_date": "2026-10-16",
+   "reason": "NĐ 293/2025 hiệu lực 2026-01-01, thay NĐ 74/2024 (hết hiệu lực 2025-12-31). Số liệu kiểm tra khớp nguồn phụ (Vùng II 4.730.000/22.700; Vùng III 4.140.000/20.000). Tìm không thấy văn bản sửa/thay NĐ 293 đến nay. Với tbl-001/002 câu hỏi nêu 'Từ 01/01/2026' nên mọi ngày >= 2026-01-01 đều hợp lệ.",
+   "confidence": "medium"
+  },
+  {
+   "id": "v2-cmp-010",
+   "group": "NĐ293_238",
+   "decision": "đồng ý với A2",
+   "final_question_date": "2026-10-16",
+   "reason": "NĐ 293/2025 hiệu lực 2026-01-01, thay NĐ 74/2024 (hết hiệu lực 2025-12-31). Số liệu kiểm tra khớp nguồn phụ (Vùng II 4.730.000/22.700; Vùng III 4.140.000/20.000). Tìm không thấy văn bản sửa/thay NĐ 293 đến nay. Với tbl-001/002 câu hỏi nêu 'Từ 01/01/2026' nên mọi ngày >= 2026-01-01 đều hợp lệ.",
+   "confidence": "medium"
+  },
+  {
+   "id": "v2-cov-023",
+   "group": "NĐ293_238",
+   "decision": "đồng ý với A2",
+   "final_question_date": "2026-10-16",
+   "reason": "NĐ 293/2025 hiệu lực 2026-01-01, thay NĐ 74/2024 (hết hiệu lực 2025-12-31). Số liệu kiểm tra khớp nguồn phụ (Vùng II 4.730.000/22.700; Vùng III 4.140.000/20.000). Tìm không thấy văn bản sửa/thay NĐ 293 đến nay. Với tbl-001/002 câu hỏi nêu 'Từ 01/01/2026' nên mọi ngày >= 2026-01-01 đều hợp lệ.",
+   "confidence": "medium"
+  },
+  {
+   "id": "v2-cov-024",
+   "group": "NĐ293_238",
+   "decision": "đồng ý với A2",
+   "final_question_date": "2026-10-16",
+   "reason": "NĐ 293/2025 hiệu lực 2026-01-01, thay NĐ 74/2024 (hết hiệu lực 2025-12-31). Số liệu kiểm tra khớp nguồn phụ (Vùng II 4.730.000/22.700; Vùng III 4.140.000/20.000). Tìm không thấy văn bản sửa/thay NĐ 293 đến nay. Với tbl-001/002 câu hỏi nêu 'Từ 01/01/2026' nên mọi ngày >= 2026-01-01 đều hợp lệ.",
+   "confidence": "medium"
+  },
+  {
+   "id": "v2-para-053",
+   "group": "NĐ293_238",
+   "decision": "đồng ý với A2",
+   "final_question_date": "2026-10-16",
+   "reason": "NĐ 293/2025 hiệu lực 2026-01-01, thay NĐ 74/2024 (hết hiệu lực 2025-12-31). Số liệu kiểm tra khớp nguồn phụ (Vùng II 4.730.000/22.700; Vùng III 4.140.000/20.000). Tìm không thấy văn bản sửa/thay NĐ 293 đến nay. Với tbl-001/002 câu hỏi nêu 'Từ 01/01/2026' nên mọi ngày >= 2026-01-01 đều hợp lệ.",
+   "confidence": "medium"
+  },
+  {
+   "id": "tbl-003",
+   "group": "NĐ293_238",
+   "decision": "KHÔNG đồng ý ngày của A2; đồng ý cần gán ngày",
+   "final_question_date": "2025-10-01",
+   "reason": "NĐ 238/2025 eff 2025-09-03. Dùng 2025-10-01 (cùng v2-cmp-006) thay vì 2026-10-16 vì Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) và dự thảo NĐ sửa Điều 15 NĐ 238 cho năm học 2026-2027 có thể làm đáp án đổi sau 2026-01-01; chưa kiểm được nội dung. Ngày 2025-10-01 nằm trong khoảng hiệu lực, trước Luật 123/2025. Câu hỏi về bảng năm học 2026-2027 (tbl-003, tbl-005) vẫn hợp lệ vì bảng nằm trong NĐ đang hiệu lực. Lưu ý tbl-004 (khung THPT công lập 100-650 nghìn): NĐ 238 Điều 8.1 nói khung là căn cứ cấp bù/hỗ trợ, và Điều 15.1 miễn học phí học sinh phổ thông công lập (theo NQ 217/2025/QH15 từ 2025-2026), nên nên thêm ý này vào answer để không gây hiểu là phải đóng.",
+   "confidence": "medium"
+  },
+  {
+   "id": "tbl-004",
+   "group": "NĐ293_238",
+   "decision": "KHÔNG đồng ý ngày của A2; đồng ý cần gán ngày",
+   "final_question_date": "2025-10-01",
+   "reason": "NĐ 238/2025 eff 2025-09-03. Dùng 2025-10-01 (cùng v2-cmp-006) thay vì 2026-10-16 vì Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) và dự thảo NĐ sửa Điều 15 NĐ 238 cho năm học 2026-2027 có thể làm đáp án đổi sau 2026-01-01; chưa kiểm được nội dung. Ngày 2025-10-01 nằm trong khoảng hiệu lực, trước Luật 123/2025. Câu hỏi về bảng năm học 2026-2027 (tbl-003, tbl-005) vẫn hợp lệ vì bảng nằm trong NĐ đang hiệu lực. Lưu ý tbl-004 (khung THPT công lập 100-650 nghìn): NĐ 238 Điều 8.1 nói khung là căn cứ cấp bù/hỗ trợ, và Điều 15.1 miễn học phí học sinh phổ thông công lập (theo NQ 217/2025/QH15 từ 2025-2026), nên nên thêm ý này vào answer để không gây hiểu là phải đóng.",
+   "confidence": "medium"
+  },
+  {
+   "id": "tbl-005",
+   "group": "NĐ293_238",
+   "decision": "KHÔNG đồng ý ngày của A2; đồng ý cần gán ngày",
+   "final_question_date": "2025-10-01",
+   "reason": "NĐ 238/2025 eff 2025-09-03. Dùng 2025-10-01 (cùng v2-cmp-006) thay vì 2026-10-16 vì Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) và dự thảo NĐ sửa Điều 15 NĐ 238 cho năm học 2026-2027 có thể làm đáp án đổi sau 2026-01-01; chưa kiểm được nội dung. Ngày 2025-10-01 nằm trong khoảng hiệu lực, trước Luật 123/2025. Câu hỏi về bảng năm học 2026-2027 (tbl-003, tbl-005) vẫn hợp lệ vì bảng nằm trong NĐ đang hiệu lực. Lưu ý tbl-004 (khung THPT công lập 100-650 nghìn): NĐ 238 Điều 8.1 nói khung là căn cứ cấp bù/hỗ trợ, và Điều 15.1 miễn học phí học sinh phổ thông công lập (theo NQ 217/2025/QH15 từ 2025-2026), nên nên thêm ý này vào answer để không gây hiểu là phải đóng.",
+   "confidence": "medium"
+  },
+  {
+   "id": "v2-cov-030",
+   "group": "NĐ293_238",
+   "decision": "KHÔNG đồng ý ngày của A2; đồng ý cần gán ngày",
+   "final_question_date": "2025-10-01",
+   "reason": "NĐ 238/2025 eff 2025-09-03. Dùng 2025-10-01 (cùng v2-cmp-006) thay vì 2026-10-16 vì Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) và dự thảo NĐ sửa Điều 15 NĐ 238 cho năm học 2026-2027 có thể làm đáp án đổi sau 2026-01-01; chưa kiểm được nội dung. Ngày 2025-10-01 nằm trong khoảng hiệu lực, trước Luật 123/2025. Câu hỏi về bảng năm học 2026-2027 (tbl-003, tbl-005) vẫn hợp lệ vì bảng nằm trong NĐ đang hiệu lực. Lưu ý tbl-004 (khung THPT công lập 100-650 nghìn): NĐ 238 Điều 8.1 nói khung là căn cứ cấp bù/hỗ trợ, và Điều 15.1 miễn học phí học sinh phổ thông công lập (theo NQ 217/2025/QH15 từ 2025-2026), nên nên thêm ý này vào answer để không gây hiểu là phải đóng.",
+   "confidence": "medium"
+  },
+  {
+   "id": "v2-cov-031",
+   "group": "NĐ293_238",
+   "decision": "KHÔNG đồng ý ngày của A2; đồng ý cần gán ngày",
+   "final_question_date": "2025-10-01",
+   "reason": "NĐ 238/2025 eff 2025-09-03. Dùng 2025-10-01 (cùng v2-cmp-006) thay vì 2026-10-16 vì Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) và dự thảo NĐ sửa Điều 15 NĐ 238 cho năm học 2026-2027 có thể làm đáp án đổi sau 2026-01-01; chưa kiểm được nội dung. Ngày 2025-10-01 nằm trong khoảng hiệu lực, trước Luật 123/2025. Câu hỏi về bảng năm học 2026-2027 (tbl-003, tbl-005) vẫn hợp lệ vì bảng nằm trong NĐ đang hiệu lực. Lưu ý tbl-004 (khung THPT công lập 100-650 nghìn): NĐ 238 Điều 8.1 nói khung là căn cứ cấp bù/hỗ trợ, và Điều 15.1 miễn học phí học sinh phổ thông công lập (theo NQ 217/2025/QH15 từ 2025-2026), nên nên thêm ý này vào answer để không gây hiểu là phải đóng.",
+   "confidence": "medium"
+  },
+  {
+   "id": "v2-para-056",
+   "group": "NĐ293_238",
+   "decision": "KHÔNG đồng ý ngày của A2; đồng ý cần gán ngày",
+   "final_question_date": "2025-10-01",
+   "reason": "NĐ 238/2025 eff 2025-09-03. Dùng 2025-10-01 (cùng v2-cmp-006) thay vì 2026-10-16 vì Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) và dự thảo NĐ sửa Điều 15 NĐ 238 cho năm học 2026-2027 có thể làm đáp án đổi sau 2026-01-01; chưa kiểm được nội dung. Ngày 2025-10-01 nằm trong khoảng hiệu lực, trước Luật 123/2025. Câu hỏi về bảng năm học 2026-2027 (tbl-003, tbl-005) vẫn hợp lệ vì bảng nằm trong NĐ đang hiệu lực. Lưu ý tbl-004 (khung THPT công lập 100-650 nghìn): NĐ 238 Điều 8.1 nói khung là căn cứ cấp bù/hỗ trợ, và Điều 15.1 miễn học phí học sinh phổ thông công lập (theo NQ 217/2025/QH15 từ 2025-2026), nên nên thêm ý này vào answer để không gây hiểu là phải đóng.",
+   "confidence": "medium"
+  },
+  {
+   "id": "v2-cmp-006",
+   "group": "NĐ293_238",
+   "decision": "đồng ý giữ",
+   "final_question_date": "2025-10-01",
+   "reason": "Gold gồm Luật Giáo dục 2019 Đ99.3, 99.5 và NĐ 238/2025 Đ15.1; 2025-10-01 sau NĐ 238 (2025-09-03) và trước Luật 123/2025 (2026-01-01). NĐ 238 Điều 15.1 (đã khớp kho) và căn cứ NQ 217/2025/QH15 nhất quán với kết luận 'không phải đóng học phí'. Không đổi sang 2026."
+  },
+  {
+   "id": "v2-par-008",
+   "group": "new_scan_files",
+   "decision": "GIỮ NGUYÊN câu hỏi và đáp án; sửa notes/tag",
+   "final_question_date": "2025-06-01",
+   "reason": "Phần chưa trả lời được là mức phạt hành chính đối với người đăng tin. NĐ 53/2022 (nay có text) có 0 lần 'phạt', không có mức tiền; kho không có nghị định xử phạt VPHC lĩnh vực ANM (chỉ guid_12/283 là xử phạt lao động). Điều 19 NĐ 53/2022 (yêu cầu xóa bỏ thông tin sai sự thật; Cục An ninh mạng quyết định) có thể thêm làm evidence bổ sung nhưng không bắt buộc và không có thời hạn giờ. Cần: bỏ tag image_only_pdf_unsearched, sửa notes ('6/47 PDF không có text' không còn đúng)."
+  },
+  {
+   "id": "v2-par-009",
+   "group": "new_scan_files",
+   "decision": "GIỮ NGUYÊN; sửa notes/tag",
+   "final_question_date": "2025-06-01",
+   "reason": "Độ tuổi tối thiểu tạo tài khoản MXH: NĐ 53/2022 có 0 hit 'tuổi' và 0 hit 'trẻ em'. Luật ANM 2025 (dist_116) Đ16.2 chỉ yêu cầu cha mẹ/người giám hộ đăng ký tài khoản bằng thông tin của mình cho trẻ em dùng dịch vụ GTGT, không nêu ngưỡng tuổi, và hiệu lực 2026-07-01 (sau mốc). Gap vẫn đúng."
+  },
+  {
+   "id": "v2-par-010",
+   "group": "new_scan_files",
+   "decision": "GIỮ NGUYÊN; sửa notes/tag",
+   "final_question_date": "2025-06-01",
+   "reason": "NĐ 105/2021 (nay có text) không có mức phạt tiền; 2 hit 'xử phạt' chỉ trong biểu mẫu hồ sơ. Mức phạt hành vi sử dụng ma túy không có trong kho (NĐ 144/2021 không trong kho). Phần 6-12 tháng và UBND cấp xã tiếp nhận vẫn đúng Đ30.2, Đ30.5 Luật 73/2021."
+  },
+  {
+   "id": "v2-par-011",
+   "group": "new_scan_files",
+   "decision": "GIỮ NGUYÊN; sửa notes/tag",
+   "final_question_date": "2025-06-01",
+   "reason": "Phần 'ai chi trả chi phí giám định chất ma túy': NĐ 105/2021 chỉ giao Viện Khoa học hình sự tổ chức giám định (Đ14, Mục 3 Chương III) và Điều 39 nói kinh phí XÉT NGHIỆM chất ma túy trong cơ thể (không phải giám định chất ma túy); không đoạn nào quy định chi phí giám định. Gap vẫn đúng, nhưng là near-miss với Đ39: cần đảm bảo đáp án không nhầm hai khái niệm."
+  },
+  {
+   "id": "v2-un-006",
+   "group": "new_scan_files",
+   "decision": "GIỮ NGUYÊN; sửa notes/tag (đã có thể khẳng định)",
+   "final_question_date": null,
+   "reason": "Đã tìm 'ng/ml', 'xét nghiệm nhanh', 'ngưỡng', 'nồng độ', 'test' trong NĐ 105/2021 và NĐ 28/2026: 0 hit liên quan; Đ38 (căn cứ xét nghiệm) và Đ39 (kinh phí xét nghiệm) không nêu ngưỡng. Nhãn unanswerable đúng; bỏ tag image_only_pdf_unsearched và đổi review_status khỏi needs_human sau khi người duyệt đọc lại."
+  },
+  {
+   "id": "civ-un-024",
+   "group": "new_scan_files",
+   "decision": "GIỮ NGUYÊN câu hỏi; sửa câu answer",
+   "final_question_date": null,
+   "reason": "TT 75/2022/TT-BTC chỉ về lệ phí đăng ký CƯ TRÚ (0 hit 'khai sinh'/'hộ tịch'); NQ 326/2016 là án phí, lệ phí Tòa án (0 hit). Mức lệ phí hộ tịch (TT 85/2019/TT-BTC) không có trong kho. Sửa answer 'Tài liệu không có căn cứ để trả lời...' thành câu từ chối chuẩn 'Không tìm thấy quy định trong các văn bản đã tra cứu: mức lệ phí đăng ký khai sinh quá hạn.' Luật Hộ tịch 60/2014 hiệu lực tại mốc 2025-06-01 (03/2026/QH16 chỉ từ 2027-03-01)."
+  },
+  {
+   "id": "v2-un-036",
+   "group": "new_scan_files",
+   "decision": "GIỮ NGUYÊN; sửa notes/tag",
+   "final_question_date": null,
+   "reason": "'VPN', 'mạng riêng ảo' 0 hit trong NĐ 53/2022, NĐ 28/2026, NĐ 105/2021, TT 75/2022 và các file khác; tiền đề sai (Đ8 không cấm VPN) vẫn đúng. Bỏ tag và câu 'chủ đề nằm ngoài phạm vi các văn bản này' trong notes."
+  }
+ ],
+ "summary_counts": {
+  "A1_fix_reviewed": 24,
+  "A1_drop_reviewed": 1,
+  "A2_affected_unclear": 4,
+  "NĐ293_238_items": 12,
+  "extra_scan_items": 7
+ }
+}

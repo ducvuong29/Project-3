@@ -1,0 +1,8 @@
+sample n 46 split Counter({'test': 26, 'dev': 20}) law Counter({'91/2015/QH13': 40, '52/2014/QH13': 6})
+bullet count dist Counter({3: 132, 4: 68, 5: 9, 6: 5})
+ALL extra>=1, majority: (214, 181, 121)
+SAMPLE extra>=1, majority: (46, 38, 24)
+3-bullet short gold stats: n 87 >=1 79 majority 61
+gold len median 44.5
+gold<=25 78 gold>100 61
+gold verbatim substring 206 / 214

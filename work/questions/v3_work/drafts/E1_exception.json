@@ -1,0 +1,344 @@
+[
+  {
+    "id": "e1-001",
+    "question": "Công ty TNHH Minh Phát thế chấp toàn bộ kho hàng phân bón tại Bình Dương cho Ngân hàng V để vay 8 tỷ đồng; hợp đồng thế chấp ghi rõ kho hàng gồm các lô phân bón nhập xuất liên tục và hai bên đã đăng ký biện pháp bảo đảm. Tháng 4/2025, công ty bán 1.200 bao phân bón trị giá 600 triệu đồng cho đại lý H, giao hàng đủ và nhận tiền qua chuyển khoản, không xin ý kiến ngân hàng. Tháng 6/2025, ngân hàng kiểm tra kho, phát hiện số hàng trên đã được bán, cho rằng tài sản đang thế chấp nên giao dịch vô hiệu và yêu cầu đại lý H trả lại hàng. Đại lý H khẳng định mình mua ngay tình, đã trả đủ tiền. Vậy việc công ty bán số phân bón đó có trái pháp luật không và ngân hàng có đòi lại được hàng từ đại lý H không?",
+    "answer": "Không trái pháp luật và ngân hàng không đòi lại được số hàng đó. Điều 320 khoản 8 BLDS 2015 quy định bên thế chấp không được bán, thay thế, trao đổi, tặng cho tài sản thế chấp, trừ trường hợp quy định tại khoản 4 và khoản 5 Điều 321. Khoản 4 Điều 321 cho phép bên thế chấp được bán, thay thế, trao đổi tài sản thế chấp nếu tài sản đó là hàng hóa luân chuyển trong quá trình sản xuất, kinh doanh; khi đó quyền yêu cầu bên mua thanh toán tiền, số tiền thu được, tài sản hình thành từ số tiền thu được, tài sản được thay thế hoặc được trao đổi trở thành tài sản thế chấp. Kho phân bón nhập xuất liên tục là hàng hóa luân chuyển, nên giao dịch bán cho đại lý H có hiệu lực; ngân hàng chỉ có quyền đối với khoản tiền 600 triệu đồng và tài sản hình thành từ khoản tiền đó.",
+    "key_facts": [
+      "Điều 320 khoản 8: nguyên tắc không được bán tài sản thế chấp, trừ khoản 4 và khoản 5 Điều 321",
+      "Ngoại lệ Điều 321 khoản 4: được bán tài sản thế chấp là hàng hóa luân chuyển trong quá trình sản xuất, kinh doanh",
+      "Tiền bán hàng và tài sản hình thành từ tiền thu được trở thành tài sản thế chấp"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "320",
+        "clause": "8",
+        "start_page": 83,
+        "end_page": 83,
+        "quote": "Không được bán, thay thế, trao đổi, tặng cho tài sản thế chấp, trừ trường hợp quy định tại khoản 4 và khoản 5 Điều 321 của Bộ luật này."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "321",
+        "clause": "4",
+        "start_page": 83,
+        "end_page": 84,
+        "quote": "Được bán, thay thế, trao đổi tài sản thế chấp, nếu tài sản đó là hàng hóa luân chuyển trong quá trình sản xuất, kinh doanh. Trong trường hợp này, quyền yêu cầu bên mua thanh toán tiền, số tiền thu được, tài sản hình thành từ số tiền thu được, tài sản được thay thế hoặc được trao đổi trở thành tài sản thế chấp."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "321"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 320 khoản 8 (quy tắc chung cấm bán tài sản thế chấp) vs ngoại lệ Điều 321 khoản 4 (hàng hóa luân chuyển trong sản xuất, kinh doanh). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01"
+  },
+  {
+    "id": "e1-002",
+    "question": "Công ty may A ký hợp đồng cung cấp 12.000 mét vải cho công ty B, giao hàng tại kho B chậm nhất ngày 10/3/2025; B thanh toán trong 30 ngày kể từ khi nhận đủ hàng. Ngày 5/3/2025, nhân viên A đến kho B kiểm tra thì thấy nhà xưởng đã ngừng hoạt động, toàn bộ máy móc bị niêm phong theo quyết định thi hành án của ngân hàng; giám đốc B thừa nhận công ty đang mất khả năng thanh toán và đề nghị A cứ giao hàng rồi sẽ trả sau. A tạm giữ hàng, chưa giao. B viện Điều 410 BLDS 2015 rằng hai bên đã thỏa thuận thời hạn nên A phải giao đúng hạn và không được hoãn chỉ vì B chưa thanh toán. Vậy A có quyền hoãn giao hàng không?",
+    "answer": "Có. Điều 410 khoản 1 BLDS 2015 quy định trong hợp đồng song vụ, khi các bên đã thỏa thuận thời hạn thực hiện nghĩa vụ thì mỗi bên phải thực hiện nghĩa vụ của mình khi đến hạn; không được hoãn thực hiện với lý do bên kia chưa thực hiện nghĩa vụ đối với mình, trừ trường hợp quy định tại Điều 411 và Điều 413. Điều 411 khoản 1 cho phép bên phải thực hiện nghĩa vụ trước được hoãn thực hiện nghĩa vụ nếu khả năng thực hiện nghĩa vụ của bên kia đã bị giảm sút nghiêm trọng đến mức không thể thực hiện được nghĩa vụ như đã cam kết. Thời gian hoãn kéo dài cho đến khi bên kia có khả năng thực hiện được nghĩa vụ hoặc có biện pháp bảo đảm thực hiện nghĩa vụ. Ở đây B đã ngừng sản xuất, máy móc bị niêm phong và mất khả năng thanh toán, nên A có quyền hoãn giao hàng.",
+    "key_facts": [
+      "Điều 410 khoản 1: không được hoãn thực hiện với lý do bên kia chưa thực hiện, trừ Điều 411 và Điều 413",
+      "Ngoại lệ Điều 411 khoản 1: bên thực hiện trước được hoãn nếu khả năng thực hiện của bên kia giảm sút nghiêm trọng đến mức không thể thực hiện",
+      "Hoãn cho đến khi bên kia có khả năng thực hiện hoặc có biện pháp bảo đảm"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "410",
+        "clause": "1",
+        "start_page": 104,
+        "end_page": 105,
+        "quote": "Trong hợp đồng song vụ, khi các bên đã thỏa thuận thời hạn thực hiện nghĩa vụ thì mỗi bên phải thực hiện nghĩa vụ của mình khi đến hạn; không được hoãn thực hiện với lý do bên kia chưa thực hiện nghĩa vụ đối với mình, trừ trường hợp quy định tại Điều 411 và Điều 413 của Bộ luật này."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "411",
+        "clause": "1",
+        "start_page": 105,
+        "end_page": 105,
+        "quote": "Bên phải thực hiện nghĩa vụ trước có quyền hoãn thực hiện nghĩa vụ, nếu khả năng thực hiện nghĩa vụ của bên kia đã bị giảm sút nghiêm trọng đến mức không thể thực hiện được nghĩa vụ như đã cam kết cho đến khi bên kia có khả năng thực hiện được nghĩa vụ hoặc có biện pháp bảo đảm thực hiện nghĩa vụ."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "411"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 410 khoản 1 (quy tắc chung không được hoãn thực hiện hợp đồng song vụ) vs ngoại lệ Điều 411 khoản 1 (quyền hoãn của bên thực hiện trước khi khả năng thực hiện của bên kia giảm sút nghiêm trọng). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01"
+  },
+  {
+    "id": "e1-003",
+    "question": "Tháng 01/2025, bà Lan mua của ông Hưng thửa đất 100 m2 tại Thủ Đức với giá 4,2 tỷ đồng; hợp đồng công chứng ghi diện tích 100 m2, bà đã trả đủ tiền và nhận sổ. Khi đo đạc để xin giấy phép xây dựng, bà phát hiện thửa đất thực tế chỉ có 96 m2; phần 4 m2 chênh lệch nằm ở góc có trụ điện và đã bị trừ khi đo. Ông Hưng thừa nhận sai sót và ngay hôm sau đề nghị hoàn lại tiền chênh lệch theo đơn giá 42 triệu đồng/m2, tổng cộng 168 triệu đồng; bà Lan vẫn muốn khởi kiện yêu cầu tuyên bố hợp đồng vô hiệu vì bị nhầm lẫn để mua lô khác rẻ hơn. Vậy bà Lan có chắc chắn được Tòa án tuyên hợp đồng vô hiệu không?",
+    "answer": "Không chắc chắn, và trong tình huống này Tòa án có căn cứ để không tuyên vô hiệu. Điều 126 khoản 1 BLDS 2015 cho bên bị nhầm lẫn quyền yêu cầu Tòa án tuyên bố giao dịch vô hiệu khi sự nhầm lẫn làm cho một bên hoặc các bên không đạt được mục đích của việc xác lập giao dịch, trừ trường hợp quy định tại khoản 2. Khoản 2 quy định giao dịch được xác lập có sự nhầm lẫn không vô hiệu nếu mục đích xác lập giao dịch của các bên đã đạt được hoặc các bên có thể khắc phục ngay được sự nhầm lẫn làm cho mục đích của việc xác lập giao dịch vẫn đạt được. Việc thiếu 4 m2 đã được ông Hưng nhận và đề nghị hoàn lại ngay 168 triệu đồng, nên sự nhầm lẫn có thể khắc phục ngay và mục đích mua đất để xây nhà của bà Lan vẫn đạt được; chưa đủ căn cứ tuyên hợp đồng vô hiệu.",
+    "key_facts": [
+      "Điều 126 khoản 1: nhầm lẫn làm không đạt mục đích thì có quyền yêu cầu Tòa tuyên vô hiệu, trừ khoản 2",
+      "Ngoại lệ Điều 126 khoản 2: không vô hiệu nếu mục đích đã đạt được hoặc có thể khắc phục ngay sự nhầm lẫn",
+      "Hoàn tiền chênh lệch 4 m2 ngay là biện pháp khắc phục, mục đích xây nhà vẫn đạt được"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "126",
+        "clause": "1",
+        "start_page": 35,
+        "end_page": 35,
+        "quote": "Trường hợp giao dịch dân sự được xác lập có sự nhầm lẫn làm cho một bên hoặc các bên không đạt được mục đích của việc xác lập giao dịch thì bên bị nhầm lẫn có quyền yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu, trừ trường hợp quy định tại khoản 2 Điều này."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "126",
+        "clause": "2",
+        "start_page": 35,
+        "end_page": 35,
+        "quote": "Giao dịch dân sự được xác lập có sự nhầm lẫn không vô hiệu trong trường hợp mục đích xác lập giao dịch dân sự của các bên đã đạt được hoặc các bên có thể khắc phục ngay được sự nhầm lẫn làm cho mục đích của việc xác lập giao dịch dân sự vẫn đạt được."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "126"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 126 khoản 1 (nhầm lẫn dẫn đến vô hiệu) vs ngoại lệ cùng Điều 126 khoản 2 (mục đích đã đạt được hoặc khắc phục ngay được). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01"
+  },
+  {
+    "id": "e1-004",
+    "question": "Tháng 5/2024, ông Quang ký văn bản tặng cho con trai là anh Tuấn chiếc ô tô Toyota đã qua sử dụng; hai bố con giao xe, giao giấy tờ và anh Tuấn sử dụng xe hằng ngày từ ngày 20/5/2024. Anh Tuấn dự định tháng 9/2024 mới đi đăng ký sang tên tại cơ quan cảnh sát giao thông. Ngày 15/7/2024, ông Quang đột ngột qua đời, không để lại di chúc; anh Tuấn và chị Hoa (con gái ông Quang) tranh chấp căn nhà và chiếc xe. Chị Hoa cho rằng xe vẫn là di sản của bố vì chưa đăng ký sang tên, còn anh Tuấn nói mình đã nhận xe từ tháng 5 nên xe đã thuộc về mình. Vậy chiếc xe có thuộc di sản thừa kế của ông Quang không?",
+    "answer": "Có. Điều 458 khoản 1 BLDS 2015 quy định hợp đồng tặng cho động sản có hiệu lực kể từ thời điểm bên được tặng cho nhận tài sản, trừ trường hợp có thỏa thuận khác. Tuy nhiên khoản 2 của cùng Điều 458 là ngoại lệ: đối với động sản mà luật có quy định đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm đăng ký. Ô tô là động sản phải đăng ký quyền sở hữu, nên hợp đồng tặng cho chỉ có hiệu lực khi hoàn tất đăng ký sang tên. Ông Quang mất ngày 15/7/2024 khi chưa có đăng ký, nên chiếc xe vẫn thuộc di sản thừa kế của ông và được chia theo pháp luật.",
+    "key_facts": [
+      "Điều 458 khoản 1: hợp đồng tặng cho động sản có hiệu lực từ khi bên được tặng cho nhận tài sản",
+      "Ngoại lệ Điều 458 khoản 2: động sản phải đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực từ thời điểm đăng ký",
+      "Ô tô là động sản đăng ký; chưa đăng ký trước khi ông Quang mất nên xe vẫn thuộc di sản"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "458",
+        "clause": "1",
+        "start_page": 116,
+        "end_page": 116,
+        "quote": "Hợp đồng tặng cho động sản có hiệu lực kể từ thời điểm bên được tặng cho nhận tài sản, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "458",
+        "clause": "2",
+        "start_page": 116,
+        "end_page": 116,
+        "quote": "Đối với động sản mà luật có quy định đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm đăng ký."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "458"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 458 khoản 1 (tặng cho động sản có hiệu lực khi nhận tài sản) vs ngoại lệ cùng Điều 458 khoản 2 (động sản phải đăng ký quyền sở hữu có hiệu lực từ thời điểm đăng ký). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01"
+  },
+  {
+    "id": "e1-005",
+    "question": "Ba anh em ông Phúc, bà Hòa, ông Tâm được bố mẹ để lại thửa đất 900 m2 mặt tiền đường và đã làm thủ tục chia thừa kế thành ba thửa: ông Phúc giáp đường, bà Hòa ở giữa, ông Tâm ở trong cùng. Khi chia, cả ba không thỏa thuận dành lối đi nên thửa của ông Tâm bị vây bọc, không có lối ra đường. Ông Tâm yêu cầu ông Phúc dành một lối đi rộng 2 m trên thửa giáp đường; ông Phúc đồng ý nhưng đòi 300 triệu đồng đền bù vì cho rằng đất đang có giá 15 triệu đồng/m2 và mình bị mất quyền sử dụng. Ông Tâm cho rằng đất được chia từ thừa kế nên không phải trả tiền. Vậy ông Phúc có quyền đòi đền bù không?",
+    "answer": "Không. Điều 254 khoản 1 BLDS 2015 quy định chủ sở hữu bất động sản bị vây bọc có quyền yêu cầu chủ sở hữu bất động sản vây bọc dành cho mình một lối đi hợp lý; chủ sở hữu bất động sản hưởng quyền về lối đi qua phải đền bù cho chủ sở hữu bất động sản chịu hưởng quyền, trừ trường hợp có thỏa thuận khác. Tuy nhiên khoản 3 Điều 254 là ngoại lệ: trường hợp bất động sản được chia thành nhiều phần cho các chủ sở hữu, chủ sử dụng khác nhau thì khi chia phải dành lối đi cần thiết cho người phía trong theo quy định tại khoản 2 mà không có đền bù. Thửa của ông Tâm là phần được chia từ thửa đất chung của ba anh em, nên lối đi cần thiết phải được dành lại mà không có đền bù; ông Phúc không có quyền đòi 300 triệu đồng.",
+    "key_facts": [
+      "Điều 254 khoản 1: quyền về lối đi qua kèm nghĩa vụ đền bù, trừ khi có thỏa thuận khác",
+      "Ngoại lệ Điều 254 khoản 3: chia bất động sản thành nhiều phần thì phải dành lối đi cần thiết cho người phía trong mà không có đền bù",
+      "Thửa ông Tâm được chia từ thửa đất chung nên lối đi không phải đền bù"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "254",
+        "clause": "1",
+        "start_page": 67,
+        "end_page": 68,
+        "quote": "Chủ sở hữu bất động sản hưởng quyền về lối đi qua phải đền bù cho chủ sở hữu bất động sản chịu hưởng quyền, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "254",
+        "clause": "3",
+        "start_page": 67,
+        "end_page": 68,
+        "quote": "Trường hợp bất động sản được chia thành nhiều phần cho các chủ sở hữu, chủ sử dụng khác nhau thì khi chia phải dành lối đi cần thiết cho người phía trong theo quy định tại khoản 2 Điều này mà không có đền bù."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "254"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 254 khoản 1 (lối đi qua có đền bù) vs ngoại lệ cùng Điều 254 khoản 3 (chia bất động sản thành nhiều phần thì dành lối đi cần thiết không đền bù). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01"
+  },
+  {
+    "id": "e1-006",
+    "question": "Anh Nam mang chiếc máy ảnh chuyên nghiệp trị giá 120 triệu đồng đến cửa hàng của ông Dũng để sửa; phiếu nhận sửa ghi rõ máy thuộc sở hữu của anh Nam. Trong thời gian chờ linh kiện, ông Dũng tự ý bán chiếc máy cho anh Khoa với giá 110 triệu đồng. Anh Khoa xem máy, thấy máy còn tốt, trả tiền mặt và không biết chiếc máy không phải của ông Dũng. Hai tháng sau anh Nam mới phát hiện và yêu cầu anh Khoa trả lại máy; anh Khoa không đồng ý vì đã mua ngay tình, trả giá thị trường. Anh Nam cho rằng chủ sở hữu có quyền đòi lại tài sản từ người chiếm hữu không có căn cứ pháp luật. Vậy anh Nam có đòi lại được máy ảnh từ anh Khoa không?",
+    "answer": "Không. Điều 166 khoản 1 BLDS 2015 quy định chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền đòi lại tài sản từ người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật. Tuy nhiên Điều 167 là quy định riêng đối với động sản không phải đăng ký quyền sở hữu: chủ sở hữu có quyền đòi lại từ người chiếm hữu ngay tình nếu người này có được động sản qua hợp đồng không có đền bù; nếu hợp đồng có đền bù thì chỉ được đòi lại khi động sản bị lấy cắp, bị mất hoặc bị chiếm hữu ngoài ý chí của chủ sở hữu. Máy ảnh là động sản không đăng ký; anh Khoa mua có đền bù và ngay tình; anh Nam tự giao máy cho ông Dũng nên không thuộc trường hợp bị lấy cắp, bị mất hoặc bị chiếm hữu ngoài ý chí. Vì vậy anh Nam không có quyền đòi lại máy ảnh từ anh Khoa.",
+    "key_facts": [
+      "Điều 166 khoản 1: chủ sở hữu có quyền đòi lại tài sản từ người chiếm hữu không có căn cứ pháp luật",
+      "Điều 167: với động sản không đăng ký mua ngay tình qua hợp đồng có đền bù, chỉ đòi lại được nếu bị lấy cắp, bị mất hoặc bị chiếm hữu ngoài ý chí",
+      "Máy ảnh không đăng ký, anh Khoa mua ngay tình có trả tiền, không bị lấy cắp/mất nên anh Nam không đòi lại được"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "166",
+        "clause": "1",
+        "start_page": 47,
+        "end_page": 47,
+        "quote": "Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền đòi lại tài sản từ người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "167",
+        "start_page": 47,
+        "end_page": 48,
+        "quote": "trường hợp hợp đồng này là hợp đồng có đền bù thì chủ sở hữu có quyền đòi lại động sản nếu động sản đó bị lấy cắp, bị mất hoặc trường hợp khác bị chiếm hữu ngoài ý chí của chủ sở hữu."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "167"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 166 khoản 1 (quyền đòi lại tài sản) vs quy định riêng Điều 167 (động sản không đăng ký từ người chiếm hữu ngay tình qua hợp đồng có đền bù). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json (alqac_0341, alqac_0342 chỉ là câu đúng/sai phát biểu nguyên văn Điều 166).",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01"
+  },
+  {
+    "id": "e1-007",
+    "question": "Hợp tác xã vận tải Hòa Bình giao anh Sơn lái xe tải chở 8 tấn gạo từ kho An Giang về Bình Dương. Tối 12/5/2025, khi xe đang chạy trên đường tránh thì trời mưa rất lớn, một khối đất đá từ ta luy dương bất ngờ sạt xuống đè vào cabin; anh Sơn đánh lái để tránh, xe lao vào hàng rào và đâm thủng bể nước của nhà ông Tư bên đường, làm vỡ bể và hư hỏng một số cây cảnh, thiệt hại khoảng 180 triệu đồng. Cơ quan khí tượng xác nhận khu vực có mưa kỷ lục, sạt lở bất thường chưa từng xảy ra và không có cảnh báo trước; xe cùng tài sản của hợp tác xã cũng bị hư hỏng nặng. Ông Tư yêu cầu hợp tác xã bồi thường toàn bộ 180 triệu đồng vì xe đã gây thiệt hại. Vậy hợp tác xã có phải bồi thường không?",
+    "answer": "Không phải bồi thường nếu chứng minh được thiệt hại phát sinh do sự kiện bất khả kháng. Điều 584 khoản 1 BLDS 2015 quy định người nào có hành vi xâm phạm tài sản, quyền, lợi ích hợp pháp khác của người khác mà gây thiệt hại thì phải bồi thường, trừ trường hợp Bộ luật này hoặc luật khác có liên quan quy định khác. Khoản 2 của cùng Điều 584 là ngoại lệ: người gây thiệt hại không phải chịu trách nhiệm bồi thường trong trường hợp thiệt hại phát sinh do sự kiện bất khả kháng hoặc hoàn toàn do lỗi của bên bị thiệt hại, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác. Mưa kỷ lục và sạt lở bất thường không lường trước, không thể khắc phục bằng khả năng của mình là sự kiện bất khả kháng, nên hợp tác xã không phải bồi thường 180 triệu đồng cho ông Tư.",
+    "key_facts": [
+      "Điều 584 khoản 1: gây thiệt hại phải bồi thường, trừ trường hợp Bộ luật hoặc luật khác quy định khác",
+      "Ngoại lệ Điều 584 khoản 2: không phải bồi thường nếu thiệt hại do sự kiện bất khả kháng hoặc hoàn toàn do lỗi của bên bị thiệt hại",
+      "Mưa kỷ lục, sạt lở bất thường không lường trước là sự kiện bất khả kháng"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "584",
+        "clause": "1",
+        "start_page": 144,
+        "end_page": 145,
+        "quote": "Người nào có hành vi xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, quyền, lợi ích hợp pháp khác của người khác mà gây thiệt hại thì phải bồi thường, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "584",
+        "clause": "2",
+        "start_page": 144,
+        "end_page": 145,
+        "quote": "Người gây thiệt hại không phải chịu trách nhiệm bồi thường thiệt hại trong trường hợp thiệt hại phát sinh là do sự kiện bất khả kháng hoặc hoàn toàn do lỗi của bên bị thiệt hại, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "584"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 584 khoản 1 (căn cứ phát sinh trách nhiệm bồi thường) vs ngoại lệ cùng Điều 584 khoản 2 (sự kiện bất khả kháng hoặc hoàn toàn do lỗi của bên bị thiệt hại). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01"
+  },
+  {
+    "id": "e1-008",
+    "question": "Ông Bình là chú ruột và là người giám hộ của cháu Minh (12 tuổi, bố mẹ đều đã mất), được UBND xã công nhận; bà Nội của cháu là người giám sát việc giám hộ, đã đăng ký tại UBND xã. Cháu Minh được thừa kế một thửa đất 120 m2 và một căn nhà cấp 4 tại quê. Tháng 3/2025, cháu bị bệnh nặng phải mổ gấp với chi phí khoảng 500 triệu đồng; ông Bình muốn mua lại thửa đất của cháu với giá 1,2 tỷ đồng, cao hơn giá thị trường khoảng 150 triệu, để lấy tiền chữa bệnh và lo cho cháu ăn học. Bà Nội đồng ý bằng văn bản có công chứng. Một số họ hàng phản đối, cho rằng giao dịch giữa người giám hộ và người được giám hộ liên quan đến tài sản của cháu là đương nhiên vô hiệu. Vậy hợp đồng mua bán đó có vô hiệu không?",
+    "answer": "Không đương nhiên vô hiệu. Điều 59 khoản 1 BLDS 2015 quy định người giám hộ không được đem tài sản của người được giám hộ tặng cho người khác; các giao dịch dân sự giữa người giám hộ với người được giám hộ có liên quan đến tài sản của người được giám hộ đều vô hiệu. Tuy nhiên ngay trong khoản 1 có ngoại lệ: trừ trường hợp giao dịch được thực hiện vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ. Nếu chứng minh được việc mua bán nhằm lấy tiền chữa bệnh, bảo đảm cuộc sống cho cháu Minh với giá cao hơn thị trường và bà Nội đã đồng ý bằng văn bản thì giao dịch không vô hiệu theo Điều 59 khoản 1.",
+    "key_facts": [
+      "Điều 59 khoản 1: giao dịch giữa người giám hộ và người được giám hộ liên quan đến tài sản của người được giám hộ đều vô hiệu",
+      "Ngoại lệ: giao dịch vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ",
+      "Mua giá cao hơn thị trường để lấy tiền chữa bệnh cho cháu, có văn bản đồng ý của bà Nội"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "59",
+        "clause": "1",
+        "start_page": 18,
+        "end_page": 18,
+        "quote": "Các giao dịch dân sự giữa người giám hộ với người được giám hộ có liên quan đến tài sản của người được giám hộ đều vô hiệu, trừ trường hợp giao dịch được thực hiện vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "59"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 59 khoản 1, câu cuối: quy tắc chung giao dịch giữa người giám hộ và người được giám hộ đều vô hiệu, ngoại lệ ngay trong câu (vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01"
+  }
+]

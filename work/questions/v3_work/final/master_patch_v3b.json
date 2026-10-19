@@ -1,0 +1,183 @@
+{
+ "tbl-003": {
+  "set": {
+   "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (ký ban hành 2025-09-03; hiệu lực kể từ ngày ký theo Điều 29 khoản 1), chưa có hiệu lực tại mốc chung 2025-06-01; chọn 2025-10-01. Đã kiểm: Luật 123/2025/QH15 (thông qua 2025-12-10; hiệu lực 2026-01-01 theo Điều 2 khoản 1; khoản 24 Điều 1 sửa Điều 99 Luật Giáo dục 2019 không thuộc ngoại lệ 2026-07-01 tại Điều 2 khoản 2) không sửa NĐ 238/2025 và không quy định mức học phí; NĐ 66/2026/NĐ-CP (hiệu lực 2026-03-15) chỉ sửa điểm b khoản 3 Điều 4 NĐ 238; NĐ 347/2025/NĐ-CP (hiệu lực 2026-01-01) chỉ bãi bỏ khoản 2 Điều 20 NĐ 238. Các thay đổi đều sau 2025-10-01 và không ảnh hưởng đáp án. Điều 10 khoản 1 điểm a đã có cột 'Năm học 2026 - 2027' với mức 2.090 nghìn đồng/người học/tháng, có hiệu lực cùng NĐ 238 từ 2025-09-03."
+  },
+  "drop": false,
+  "reason": "[S1] Giữ đáp án 2.090 (Điều 10.1.a, cột 2026-2027); NĐ 238 hiệu lực 2025-09-03, có trước question_date. Chỉ sửa date_rationale vì lý do cũ ghi sai Luật 123/2025 sửa Điều 15 NĐ 238 và cho rằng có thay đổi cho 2026-2027.",
+  "source": "S1"
+ },
+ "tbl-004": {
+  "set": {
+   "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (ký ban hành 2025-09-03; hiệu lực kể từ ngày ký theo Điều 29 khoản 1), chưa có hiệu lực tại mốc chung 2025-06-01; chọn 2025-10-01. Đã kiểm: Luật 123/2025/QH15 (thông qua 2025-12-10; hiệu lực 2026-01-01 theo Điều 2 khoản 1; khoản 24 Điều 1 sửa Điều 99 Luật Giáo dục 2019 không thuộc ngoại lệ 2026-07-01 tại Điều 2 khoản 2) không sửa NĐ 238/2025 và không quy định mức học phí; NĐ 66/2026/NĐ-CP (hiệu lực 2026-03-15) chỉ sửa điểm b khoản 3 Điều 4 NĐ 238; NĐ 347/2025/NĐ-CP (hiệu lực 2026-01-01) chỉ bãi bỏ khoản 2 Điều 20 NĐ 238. Các thay đổi đều sau 2025-10-01 và không ảnh hưởng đáp án. Điều 8 khoản 2 điểm a quy định khung 2025-2026 cho THPT là 100-650 nghìn đồng/người học/tháng; Điều 15 khoản 1 miễn học phí cho học sinh phổ thông công lập."
+  },
+  "drop": false,
+  "reason": "[S1] Giữ đáp án 100-650 (Điều 8.2.a, cột THPT); NĐ 238 hiệu lực 2025-09-03, năm học 2025-2026 đang áp dụng. Chỉ sửa date_rationale vì lý do cũ ghi sai Luật 123/2025 sửa Điều 15 NĐ 238.",
+  "source": "S1"
+ },
+ "tbl-005": {
+  "set": {
+   "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (ký ban hành 2025-09-03; hiệu lực kể từ ngày ký theo Điều 29 khoản 1), chưa có hiệu lực tại mốc chung 2025-06-01; chọn 2025-10-01. Đã kiểm: Luật 123/2025/QH15 (thông qua 2025-12-10; hiệu lực 2026-01-01 theo Điều 2 khoản 1; khoản 24 Điều 1 sửa Điều 99 Luật Giáo dục 2019 không thuộc ngoại lệ 2026-07-01 tại Điều 2 khoản 2) không sửa NĐ 238/2025 và không quy định mức học phí; NĐ 66/2026/NĐ-CP (hiệu lực 2026-03-15) chỉ sửa điểm b khoản 3 Điều 4 NĐ 238; NĐ 347/2025/NĐ-CP (hiệu lực 2026-01-01) chỉ bãi bỏ khoản 2 Điều 20 NĐ 238. Các thay đổi đều sau 2025-10-01 và không ảnh hưởng đáp án. Điều 9 khoản 1 điểm a đã có cột 'Năm học 2026 - 2027' với mức 2.400 nghìn đồng/người học/tháng, có hiệu lực cùng NĐ 238 từ 2025-09-03."
+  },
+  "drop": false,
+  "reason": "[S1] Giữ đáp án 2.400 (Điều 9.1.a, cột 2026-2027); NĐ 238 hiệu lực 2025-09-03, có trước question_date. Chỉ sửa date_rationale vì lý do cũ ghi sai Luật 123/2025 sửa Điều 15 NĐ 238 và cho rằng có thay đổi cho 2026-2027.",
+  "source": "S1"
+ },
+ "v2-cov-030": {
+  "set": {
+   "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (ký ban hành 2025-09-03; hiệu lực kể từ ngày ký theo Điều 29 khoản 1), chưa có hiệu lực tại mốc chung 2025-06-01; chọn 2025-10-01. Đã kiểm: Luật 123/2025/QH15 (thông qua 2025-12-10; hiệu lực 2026-01-01 theo Điều 2 khoản 1; khoản 24 Điều 1 sửa Điều 99 Luật Giáo dục 2019 không thuộc ngoại lệ 2026-07-01 tại Điều 2 khoản 2) không sửa NĐ 238/2025 và không quy định mức học phí; NĐ 66/2026/NĐ-CP (hiệu lực 2026-03-15) chỉ sửa điểm b khoản 3 Điều 4 NĐ 238; NĐ 347/2025/NĐ-CP (hiệu lực 2026-01-01) chỉ bãi bỏ khoản 2 Điều 20 NĐ 238. Các thay đổi đều sau 2025-10-01 và không ảnh hưởng đáp án. Điều 15 khoản 3 NĐ 238 là căn cứ trực tiếp."
+  },
+  "drop": false,
+  "reason": "[S1] Giữ đáp án (Điều 15.3 NĐ 238: người khuyết tật học nghề nghiệp/đại học được miễn học phí). Chỉ sửa date_rationale vì lý do cũ ghi sai Luật 123/2025 sửa Điều 15 NĐ 238.",
+  "source": "S1"
+ },
+ "v2-cov-031": {
+  "set": {
+   "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (ký ban hành 2025-09-03; hiệu lực kể từ ngày ký theo Điều 29 khoản 1), chưa có hiệu lực tại mốc chung 2025-06-01; chọn 2025-10-01. Đã kiểm: Luật 123/2025/QH15 (thông qua 2025-12-10; hiệu lực 2026-01-01 theo Điều 2 khoản 1; khoản 24 Điều 1 sửa Điều 99 Luật Giáo dục 2019 không thuộc ngoại lệ 2026-07-01 tại Điều 2 khoản 2) không sửa NĐ 238/2025 và không quy định mức học phí; NĐ 66/2026/NĐ-CP (hiệu lực 2026-03-15) chỉ sửa điểm b khoản 3 Điều 4 NĐ 238; NĐ 347/2025/NĐ-CP (hiệu lực 2026-01-01) chỉ bãi bỏ khoản 2 Điều 20 NĐ 238. Các thay đổi đều sau 2025-10-01 và không ảnh hưởng đáp án. Điều 17 khoản 1 NĐ 238 là căn cứ trực tiếp."
+  },
+  "drop": false,
+  "reason": "[S1] Giữ đáp án (Điều 17.1 NĐ 238: trẻ mồ côi cả cha lẫn mẹ được hỗ trợ chi phí học tập). Chỉ sửa date_rationale vì lý do cũ ghi sai Luật 123/2025 sửa Điều 15 NĐ 238.",
+  "source": "S1"
+ },
+ "v2-para-056": {
+  "set": {
+   "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (ký ban hành 2025-09-03; hiệu lực kể từ ngày ký theo Điều 29 khoản 1), chưa có hiệu lực tại mốc chung 2025-06-01; chọn 2025-10-01. Đã kiểm: Luật 123/2025/QH15 (thông qua 2025-12-10; hiệu lực 2026-01-01 theo Điều 2 khoản 1; khoản 24 Điều 1 sửa Điều 99 Luật Giáo dục 2019 không thuộc ngoại lệ 2026-07-01 tại Điều 2 khoản 2) không sửa NĐ 238/2025 và không quy định mức học phí; NĐ 66/2026/NĐ-CP (hiệu lực 2026-03-15) chỉ sửa điểm b khoản 3 Điều 4 NĐ 238; NĐ 347/2025/NĐ-CP (hiệu lực 2026-01-01) chỉ bãi bỏ khoản 2 Điều 20 NĐ 238. Các thay đổi đều sau 2025-10-01 và không ảnh hưởng đáp án. Điều 15 khoản 3 NĐ 238 là căn cứ trực tiếp."
+  },
+  "drop": false,
+  "reason": "[S1] Giữ đáp án (Điều 15.3 NĐ 238, paraphrase của v2-cov-030). Chỉ sửa date_rationale vì lý do cũ ghi sai Luật 123/2025 sửa Điều 15 NĐ 238.",
+  "source": "S1"
+ },
+ "w2-par-028": {
+  "set": {
+   "evidence": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "66",
+     "clause": "2",
+     "start_page": 19,
+     "end_page": 20,
+     "quote": "Khi có yêu cầu về chia di sản thì tài sản chung của vợ chồng được chia đôi, trừ trường hợp vợ chồng có thỏa thuận về chế độ tài sản."
+    },
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "651",
+     "clause": "1",
+     "start_page": 162,
+     "end_page": 162,
+     "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+    },
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "651",
+     "clause": "2",
+     "start_page": 162,
+     "end_page": 162,
+     "quote": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau."
+    },
+    {
+     "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+     "law_id": "326/2016/UBTVQH14",
+     "article_id": "27",
+     "clause": "7",
+     "start_page": 10,
+     "end_page": 12,
+     "quote": "Khi các bên đương sự không xác định được phần tài sản của mình hoặc mỗi người xác định phần tài sản của mình trong khối tài sản chung, phần di sản của mình trong khối di sản thừa kế là khác nhau và có một trong các bên yêu cầu Tòa án giải quyết chia tài sản chung, di sản thừa kế đó thì mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần tài sản mà họ được chia, được hưởng trong khối tài sản chung hoặc trong khối di sản thừa kế."
+    },
+    {
+     "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+     "law_id": "326/2016/UBTVQH14",
+     "article_id": "Danh mục án phí - mục A.II.1.3 (tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch)",
+     "start_page": 17,
+     "end_page": 17,
+     "quote": "1.3 Đối với tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch a Từ 6.000.000 đồng trở xuống 300.000 đồng b Từ trên 6.000.000 đồng đến 400.000.000 đồng 5% giá trị tài sản có tranh chấp"
+    }
+   ],
+   "parts": [
+    {
+     "part_id": "p1",
+     "text": "Phần nhà vợ giữ lại và phần di sản chia cho những người thừa kế",
+     "answerable": true,
+     "answer": "Tài sản chung của vợ chồng được chia đôi khi có yêu cầu chia di sản (Điều 66 khoản 2), vợ giữ 1 tỷ đồng; nửa còn lại là di sản, chia cho hàng thừa kế thứ nhất gồm vợ và hai con (bố mẹ chồng đã mất), mỗi người được phần bằng nhau, khoảng 333 triệu đồng (Điều 651 khoản 1 điểm a, khoản 2).",
+     "key_facts": [
+      "tài sản chung của vợ chồng được chia đôi, vợ giữ 1 tỷ đồng",
+      "di sản 1 tỷ đồng chia đều cho vợ và hai con, mỗi người khoảng 333 triệu đồng"
+     ],
+     "evidence": [
+      {
+       "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+       "law_id": "52/2014/QH13",
+       "article_id": "66",
+       "clause": "2",
+       "start_page": 19,
+       "end_page": 20,
+       "quote": "Khi có yêu cầu về chia di sản thì tài sản chung của vợ chồng được chia đôi, trừ trường hợp vợ chồng có thỏa thuận về chế độ tài sản."
+      },
+      {
+       "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+       "law_id": "91/2015/QH13",
+       "article_id": "651",
+       "clause": "1",
+       "start_page": 162,
+       "end_page": 162,
+       "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+      },
+      {
+       "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+       "law_id": "91/2015/QH13",
+       "article_id": "651",
+       "clause": "2",
+       "start_page": 162,
+       "end_page": 162,
+       "quote": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau."
+      }
+     ]
+    },
+    {
+     "part_id": "p2",
+     "text": "Án phí khi Tòa án giải quyết chia di sản thừa kế",
+     "answerable": true,
+     "answer": "Mỗi đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần di sản mình được hưởng (Nghị quyết 326/2016/UBTVQH14 Điều 27 khoản 7 điểm a). Với phần giá trị từ trên 6 triệu đến 400 triệu đồng, mức án phí là 5% giá trị tài sản có tranh chấp (Danh mục án phí, tranh chấp dân sự, hôn nhân và gia đình có giá ngạch), nên mỗi người khoảng 16,7 triệu đồng.",
+     "key_facts": [
+      "mỗi bên chịu án phí theo mức tương ứng giá trị phần di sản được hưởng",
+      "5% giá trị tài sản có tranh chấp đối với phần từ trên 6 triệu đến 400 triệu đồng",
+      "khoảng 16,7 triệu đồng mỗi người"
+     ],
+     "evidence": [
+      {
+       "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+       "law_id": "326/2016/UBTVQH14",
+       "article_id": "27",
+       "clause": "7",
+       "start_page": 10,
+       "end_page": 12,
+       "quote": "Khi các bên đương sự không xác định được phần tài sản của mình hoặc mỗi người xác định phần tài sản của mình trong khối tài sản chung, phần di sản của mình trong khối di sản thừa kế là khác nhau và có một trong các bên yêu cầu Tòa án giải quyết chia tài sản chung, di sản thừa kế đó thì mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần tài sản mà họ được chia, được hưởng trong khối tài sản chung hoặc trong khối di sản thừa kế."
+      },
+      {
+       "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+       "law_id": "326/2016/UBTVQH14",
+       "article_id": "Danh mục án phí - mục A.II.1.3 (tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch)",
+       "start_page": 17,
+       "end_page": 17,
+       "quote": "1.3 Đối với tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch a Từ 6.000.000 đồng trở xuống 300.000 đồng b Từ trên 6.000.000 đồng đến 400.000.000 đồng 5% giá trị tài sản có tranh chấp"
+      }
+     ]
+    },
+    {
+     "part_id": "p3",
+     "text": "Lệ phí trước bạ khi sang tên căn nhà thừa kế",
+     "answerable": false,
+     "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về lệ phí trước bạ khi sang tên nhà.",
+     "key_facts": [],
+     "evidence": []
+    }
+   ],
+   "notes": "[F2] Theo R2: p2 cũ (án phí chia di sản) chuyển thành part trả lời được từ NQ 326/2016/UBTVQH14 (Điều 27 khoản 7 điểm a, tr.11-12; Danh mục án phí mục A.II.1.3, tr.17: dân sự/HNGĐ có giá ngạch, từ trên 6 triệu đến 400 triệu: 5% giá trị tài sản có tranh chấp), có thêm giá trị nhà 2 tỷ để tính số; giả định nửa nhà của người vợ đã tách riêng, chỉ tranh chấp nửa di sản (tránh cách tính án phí trên phần tài sản chung). p1 làm khó hơn (thêm hàng thừa kế thứ nhất, chia đều, Điều 651) để không còn giống alqac_0322 (chỉ hỏi tài sản chung có thuộc vợ hay không). Gap mới p3 (lệ phí trước bạ khi sang tên): tìm 'truoc ba', 'sang ten', 'khai nhan' trên 49 file kể cả 6 file mới có chữ: không có hit liên quan (khai nhận chỉ là 'bản khai nhân khẩu' và mẫu khai của NĐ 105). Danh mục án phí là phụ lục nên article_id ghi dạng 'Danh mục án phí - mục ...' như các phụ lục khác trong master."
+  },
+  "drop": false,
+  "reason": "[S1] Kiểm lại phép tính án phí: nhà 2 tỷ → vợ 1 tỷ (Điều 66.2 LHNGĐ), di sản 1 tỷ; 3 người thừa kế (vợ + 2 con, Điều 651.1.a + 651.2) mỗi người 333.333.333 đồng; Điều 27.7.a NQ 326 tính theo phần mỗi người; khung A.II.1.3.b (trên 6 triệu đến 400 triệu) = 5% → 16.666.667 đồng ≈ 16,7 triệu/người. Đáp án và key_facts đúng, giữ nguyên. Chỉ sửa nhãn article_id Danh mục từ \"II.1.1.3\" thành \"A.II.1.3\" (đúng cấu trúc A → II → 1 → 1.3) trong evidence và parts[1], kèm notes.",
+  "source": "S1"
+ }
+}

@@ -1,0 +1,271 @@
+[
+  {
+    "id": "v2-ver-001",
+    "question": "Hiện nay, thời gian thử việc tối đa đối với người quản lý doanh nghiệp là bao nhiêu ngày?",
+    "question_date": "2026-10-16",
+    "answer": "Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp theo Luật Doanh nghiệp, Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp (Điều 25 khoản 1 Bộ luật Lao động 2019). Bộ luật Lao động 2012 không có mức riêng này (mức cao nhất chỉ 60 ngày).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "180 ngày",
+      "người quản lý doanh nghiệp"
+    ],
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "25",
+        "clause": "1",
+        "start_page": 11,
+        "end_page": 11,
+        "quote": "Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp theo quy định của Luật Doanh nghiệp, Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp;"
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_10-2012-QH13_bo-luat-lao-dong-2012.pdf",
+        "law_id": "10/2012/QH13",
+        "article_id": "27",
+        "clause": "1",
+        "start_page": 11,
+        "end_page": 11,
+        "quote": "Không quá 60 ngày đối với công việc có chức danh nghề cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;"
+      }
+    ],
+    "question_type": "version",
+    "subtype": "current",
+    "source": "self_written",
+    "split": null,
+    "notes": "BLLĐ 2019 (hiệu lực 2021-01-01) thay BLLĐ 2012. Cần kiểm tra Điều 25 không bị sửa bởi luật 2025 (manifest ghi BLLĐ 2019 đã được sửa đổi bởi 71/2025/QH15 - phạm vi chưa xác minh).",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "dropped",
+    "inspiration_url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-45-2019-qh14-30232-29070?format=pdf",
+    "dropped_from": "version_trap.json",
+    "drop_reason": "Near-paraphrase of alqac_1178 (BLLĐ 2019 Đ25.1, 180 ngày, người quản lý doanh nghiệp); no lighter rewrite keeps a version trap.",
+    "drop_decided_by": "R2+CR2 agree; verifier confirmed",
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "agree -> drop",
+      "verifier": "R2+CR2 agree; verifier confirmed"
+    }
+  },
+  {
+    "id": "v2-ver-002",
+    "question": "Vào tháng 6 năm 2018, người 15 tuổi phạm tội thì theo Bộ luật Hình sự đang có hiệu lực chỉ phải chịu trách nhiệm hình sự về những tội phạm nào?",
+    "question_date": "2018-06-01",
+    "answer": "Chỉ phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng thuộc một trong các điều 123, 134, 141, 142, 143, 144, 150, 151, 168, 169, 170, 171, 173, 178, 248, 249, 250, 251, 252, 265, 266, 286, 287, 289, 290, 299, 303 và 304 (Điều 12 khoản 2 BLHS 2015 đã sửa đổi bởi Luật 12/2017/QH14, hiệu lực từ 01/01/2018). Cách liệt kê trong văn bản gốc 100/2015/QH13 (giết người, cố ý gây thương tích, hiếp dâm...) đã được thay thế.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "rất nghiêm trọng, đặc biệt nghiêm trọng",
+      "điều 123, 134, 141, 142, 143, 144, 150"
+    ],
+    "evidence": [
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "12",
+        "clause": "2",
+        "start_page": 7,
+        "end_page": 7,
+        "quote": "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng quy định tại một trong các điều 123, 134, 141, 142, 143, 144, 150, 151, 168, 169, 170, 171, 173, 178, 248, 249, 250, 251, 252, 265, 266, 286, 287, 289, 290, 299, 303 và 304 của Bộ luật này."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_100-2015-QH13_bo-luat-hinh-su-2015-goc.pdf",
+        "law_id": "100/2015/QH13",
+        "article_id": "12",
+        "clause": "2",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "Người từ đủ 14 tuổi trở lên, nhưng chưa đủ 16 tuổi chỉ phải chịu trách nhiệm hình sự về tội giết người, tội cố ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác, tội hiếp dâm, tội hiếp dâm người dưới 16 tuổi, tội cưỡng dâm người từ đủ 13 tuổi đến dưới 16 tuổi, tội cướp tài sản, tội bắt cóc nhằm chiếm đoạt tài sản;"
+      }
+    ],
+    "question_type": "version",
+    "subtype": "past_date",
+    "source": "self_written",
+    "split": null,
+    "notes": "Chọn mốc 2018-06 vì VBHN 01/2017 (BLHS đã sửa bởi 12/2017) đúng thời điểm này; hiện nay BLHS còn bị sửa bởi 59/2024/QH15 và 86/2025/QH15 nên KHÔNG hỏi 'hiện nay' với bản VBHN 2017.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "dropped",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-01-vbhn-vpqh-24866.htm",
+    "dropped_from": "version_trap.json",
+    "drop_reason": "Re-asks alqac_0958 (BLHS Đ12.2, identical article list 123,134,...,304 for 14-<16 tuổi); distractor (BLHS 100/2015 original Đ12.2) never took effect (effective date moved to 2018-01-01 by Luật 12/2017). Any Đ12.2 question collides with alqac_0958.",
+    "drop_decided_by": "CR2 (R2 had fix); verifier sided with CR2 after comparing alqac_0914/0958 wording and gold",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "disagree -> drop",
+      "verifier": "CR2 (R2 had fix); verifier sided with CR2 after comparing alqac_0914/0958 wording and gold"
+    }
+  },
+  {
+    "id": "v2-exc-009",
+    "question": "Hợp đồng của công ty tôi có điều khoản giải quyết tranh chấp bằng trọng tài, nhưng đối tác lại kiện thẳng ra Tòa án. Tòa án có thụ lý không?",
+    "answer": "Thông thường là không. Tranh chấp được giải quyết bằng Trọng tài nếu các bên có thỏa thuận trọng tài (Điều 5) nên Tòa án phải từ chối thụ lý (Điều 6), trừ ngoại lệ khi thỏa thuận trọng tài vô hiệu hoặc không thể thực hiện được.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Có thỏa thuận trọng tài thì tranh chấp giải quyết bằng Trọng tài (Điều 5)",
+      "Tòa án phải từ chối thụ lý (Điều 6)",
+      "Ngoại lệ: thỏa thuận trọng tài vô hiệu hoặc không thể thực hiện được"
+    ],
+    "evidence": [
+      {
+        "file": "core_54-2010-QH12_luat-trong-tai-thuong-mai.pdf",
+        "law_id": "54/2010/QH12",
+        "article_id": "5",
+        "clause": "1",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "Tranh chấp được giải quyết bằng Trọng tài nếu các bên có thỏa thuận trọng tài."
+      },
+      {
+        "file": "core_54-2010-QH12_luat-trong-tai-thuong-mai.pdf",
+        "law_id": "54/2010/QH12",
+        "article_id": "6",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "Tòa án phải từ chối thụ lý, trừ trường hợp thỏa thuận trọng tài vô hiệu hoặc thỏa thuận trọng tài không thể thực hiện được."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "54/2010/QH12",
+      "article_id": "6"
+    },
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "dropped",
+    "notes": "Điều 5 khoản 1 vs Điều 6 Luật Trọng tài thương mại 2010.",
+    "inspiration_url": null,
+    "dropped_from": "compare_exception.json",
+    "drop_reason": "Rule and exception sit in the same sentence of Luật TTTM Đ6 (not exception_other_article) and the scenario re-asks alqac_0349 (two firms, arbitration clause, Tòa án phải từ chối thụ lý) plus alqac_0153/0069.",
+    "drop_decided_by": "R2+CR2 agree; verifier confirmed",
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "agree -> drop",
+      "verifier": "R2+CR2 agree; verifier confirmed"
+    }
+  },
+  {
+    "id": "v2-un-019",
+    "question": "Người gây tai nạn làm chết người phải bồi thường tiền mai táng phí tối đa là bao nhiêu tiền?",
+    "answer": "Không tìm thấy trong các văn bản đã tra cứu: mức tiền mai táng phí tối đa được bồi thường.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "domain": "dan_su",
+    "source": "self_written",
+    "split": null,
+    "notes": "Tìm trên toàn bộ 47 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'tien mai tang' (0); 'mai tang phi' (0); 'muc mai tang' (0); 'chi phi mai tang' (0). Kết luận: Điều 591 BLDS 2015 chỉ nêu thiệt hại do tính mạng bị xâm phạm gồm 'chi phí hợp lý cho việc mai táng', không có mức cố định hay mức tối đa; 'tiền mai táng' 0 hit, 'mai táng phí' 0 hit, 'mức mai táng' 0 hit (5 hit 'mai táng' còn lại là BLDS 2015, BLDS 2005, TT 09/2020 trong ngữ cảnh khác, không có số tiền). Lưu ý: 6/47 PDF không có lớp văn bản nên không tìm kiếm được (guid_53 ND 53/2022, guid_105 ND 105/2021, guid_75 TT 75/2022, guid_326 NQ 326/2016, dist_28, dist_74); chủ đề của câu hỏi nằm ngoài phạm vi các văn bản này.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "dropped",
+    "inspiration_url": null,
+    "dropped_from": "unanswerable.json",
+    "drop_reason": "Not cleanly unanswerable: BLDS 2015 Đ591.1.b lists 'Chi phí hợp lý cho việc mai táng' (p147) with no cap; the only cap in Đ591.2 (100 lần lương cơ sở) is for moral damage. A correct answer ('không có mức tối đa cố định, bồi thường chi phí hợp lý') would be scored as failing to abstain.",
+    "drop_decided_by": "CR1 (R1 had pass); verifier read Đ591 and agreed",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "disagree -> drop",
+      "verifier": "CR1 (R1 had pass); verifier read Đ591 and agreed"
+    }
+  },
+  {
+    "id": "v2-un-021",
+    "question": "Sau khi ly hôn phải chờ bao nhiêu tháng mới được đăng ký kết hôn với người khác?",
+    "answer": "Không tìm thấy trong các văn bản đã tra cứu: quy định về thời gian chờ để kết hôn lại sau khi ly hôn.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "split": null,
+    "notes": "Tìm trên toàn bộ 47 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi gian cho' gần 'ket hon' (0); 'phai cho bao lau' (0); 'sau khi ly hôn' gần 'kết hôn' (5: core_52-2014-Q 3, dist_22-2000-Q 1, guid_126-2014- 1); 'ket hon lai' (1: dist_22-2000-Q 1). Kết luận: Luật HNGĐ 2014 chỉ quy định vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì phải đăng ký kết hôn (Điều 9 khoản 2) và các điều kiện kết hôn (Điều 8); không có quy định về thời gian chờ sau ly hôn; 'thời gian chờ' gần 'kết hôn' 0 hit; các hit 'sau khi ly hôn' gần 'kết hôn' chỉ nói về quyền, nghĩa vụ với con (Điều 58) và chấm dứt cấp dưỡng khi bên được cấp dưỡng sau ly hôn đã kết hôn (Điều 118), không phải thời gian chờ. Lưu ý: 6/47 PDF không có lớp văn bản nên không tìm kiếm được (guid_53 ND 53/2022, guid_105 ND 105/2021, guid_75 TT 75/2022, guid_326 NQ 326/2016, dist_28, dist_74); chủ đề của câu hỏi nằm ngoài phạm vi các văn bản này.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "dropped",
+    "inspiration_url": null,
+    "dropped_from": "unanswerable.json",
+    "drop_reason": "Not cleanly unanswerable: Luật HNGĐ 2014 Đ8.1 is the exhaustive list of marriage conditions (no waiting period) and Đ9.2 only requires re-registration for divorced spouses; 'không phải chờ' follows directly from the corpus. R1 itself had confidence low.",
+    "drop_decided_by": "CR1 (R1 had pass); verifier read Đ8-9 and agreed",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "disagree -> drop",
+      "verifier": "CR1 (R1 had pass); verifier read Đ8-9 and agreed"
+    }
+  },
+  {
+    "id": "v2-para-039",
+    "paraphrase_of": "sup-008",
+    "question": "Nghị định 74/2024 quy định mức lương tối thiểu giờ ở vùng I là bao nhiêu đồng?",
+    "answer": "23.800 đồng/giờ",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "74/2024/NĐ-CP",
+        "article_id": "3",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "dropped",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi sup-008 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "dropped_from": "paraphrase.json",
+    "drop_reason": "Source sup-008 (NĐ 74/2024) is an image-only PDF: no text layer, quote/pages cannot be machine-checked. Reinstate only after OCR text is added to the cache (evidence dist_74, article 3, pp1-2, 'Vùng I 4.960.000 23.800', question_date 2025-06-01).",
+    "drop_decided_by": "R3+CR3 agree; verifier confirmed (dist_74 cache is 335 bytes)",
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "agree -> drop",
+      "verifier": "R3+CR3 agree; verifier confirmed (dist_74 cache is 335 bytes)"
+    }
+  },
+  {
+    "id": "v2-para-042",
+    "paraphrase_of": "sup-021",
+    "question": "Nộp hồ sơ đăng ký tạm trú online thì lệ phí mỗi lần là bao nhiêu tiền?",
+    "answer": "7.000 đồng/lần đăng ký (nộp trực tuyến); nộp trực tiếp là 15.000 đồng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "75/2022/TT-BTC",
+        "article_id": "Biểu mức thu",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "dropped",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi sup-021 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "dropped_from": "paraphrase.json",
+    "drop_reason": "Source sup-021 (TT 75/2022) is an image-only PDF with no text layer; paraphrase also silently dropped 'hiện nay' and TT 75/2022 status after TT 117/2026 is unverified. Hold until OCR + currency check.",
+    "drop_decided_by": "R3+CR3 agree; verifier confirmed",
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "agree -> drop",
+      "verifier": "R3+CR3 agree; verifier confirmed"
+    }
+  }
+]

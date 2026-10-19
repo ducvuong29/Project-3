@@ -1,0 +1,111 @@
+{
+  "e1-001": {
+    "verdict": "fix",
+    "issues": [
+      "Mốc thời gian không nhất quán với question_date: câu hỏi đặt ngày 2025-06-01 nhưng tình huống có sự kiện 'Tháng 6/2025, ngân hàng kiểm tra kho' — sự kiện nằm sau (hoặc cùng ngày nhưng không xác định) ngày hỏi, không đúng quy ước toàn bộ dữ kiện phải trước question_date.",
+      "Không có lỗi pháp lý: Điều 320 khoản 8 và ngoại lệ Điều 321 khoản 4 được áp dụng đúng; quote và trang khớp fulltext/article_index."
+    ],
+    "proposed_fix": "Đổi 'Tháng 6/2025' thành 'Ngày 20/5/2025' (hoặc 'Tháng 5/2025') để sự kiện kiểm tra kho nằm trước question_date 2025-06-01; giữ nguyên toàn bộ nội dung còn lại."
+  },
+  "e1-002": {
+    "verdict": "accept",
+    "issues": [],
+    "proposed_fix": "—"
+  },
+  "e1-003": {
+    "verdict": "fix",
+    "issues": [
+      "Đáp án khẳng định 'mục đích mua đất để xây nhà của bà Lan vẫn đạt được' nhưng đề không nói 96 m2 vẫn đủ điều kiện xây dựng hoặc đã được cấp phép xây dựng; đây là suy đoán ngoài dữ kiện, trong khi ngoại lệ Điều 126 khoản 2 đòi hỏi mục đích vẫn đạt được hoặc khắc phục ngay được sự nhầm lẫn.",
+      "Chi tiết 'bà Lan vẫn muốn khởi kiện ... để mua lô khác rẻ hơn' cho thấy mục đích thực tế là mua được lô rẻ hơn, không phải xây nhà; chi tiết này làm lập luận 'mục đích đã đạt được' thêm mâu thuẫn."
+    ],
+    "proposed_fix": "Thêm dữ kiện chứng minh mục đích vẫn đạt được, ví dụ: 'Bà Lan đã được cấp giấy phép xây dựng trên diện tích thực tế 96 m2' hoặc '96 m2 vẫn đủ theo quy hoạch để xây căn nhà bà dự định'; đồng thời bỏ/đổi chi tiết 'để mua lô khác rẻ hơn' thành 'vì tiếc khoản tiền chênh lệch'. Giữ nguyên Điều 126 khoản 1/2 và số liệu 4 m2/168 triệu."
+  },
+  "e1-004": {
+    "verdict": "fix",
+    "issues": [
+      "Tiền đề 'ô tô là động sản phải đăng ký quyền sở hữu' là quy định pháp luật ngoài BLDS 2015: không có trong fulltext BLDS và không có văn bản nào về đăng ký xe trong corpus/manifest. Vì vậy đáp án không suy ra được hoàn toàn từ text kho.",
+      "Nếu giữ nguyên, người trả lời chỉ đọc corpus sẽ không có căn cứ xác định ô tô thuộc loại phải đăng ký quyền sở hữu, nên bẫy Điều 458 khoản 2 không vận hành chắc chắn."
+    ],
+    "proposed_fix": "Đưa tiền đề vào đề bài như một dữ kiện: 'Chiếc xe có giấy chứng nhận đăng ký xe; theo quy định của pháp luật về đăng ký xe, ô tô là tài sản mà luật quy định phải đăng ký quyền sở hữu.' (Hoặc bổ sung một văn bản về đăng ký xe vào corpus và evidence related_evidence — nhưng corpus hiện không có.) Giữ nguyên Điều 458 khoản 1/2 làm evidence gold."
+  },
+  "e1-005": {
+    "verdict": "fix",
+    "issues": [
+      "Lỗi logic vị trí: ba thửa xếp hàng Phúc (giáp đường) – Hòa (giữa) – Tâm (trong cùng). Lối đi rộng 2 m chỉ trên thửa ông Phúc không thể nối tới thửa ông Tâm vì còn thửa bà Hòa ở giữa; tình huống bất khả thi về mặt vật lý.",
+      "Hệ quả: câu hỏi 'ông Phúc có quyền đòi đền bù không' chưa xác định được lối đi hợp lý nào; đáp án 'không' vẫn đúng về luật nhưng dựa trên tình huống không thực tế."
+    ],
+    "proposed_fix": "Sắp xếp lại vị trí: 'ông Phúc giáp đường, ông Tâm ở giữa, bà Hòa ở trong cùng' để thửa ông Tâm tiếp giáp thửa ông Phúc và lối đi 2 m trên thửa ông Phúc nối được ra đường; hoặc giữ thứ tự cũ và thêm 'bà Hòa đồng ý dành lối đi qua thửa của mình, lối đi chạy qua cả thửa bà Hòa và ông Phúc'. Khi đó giữ nguyên kết luận khoản 3 Điều 254: không đền bù."
+  },
+  "e1-006": {
+    "verdict": "accept",
+    "issues": [],
+    "proposed_fix": "—"
+  },
+  "e1-007": {
+    "verdict": "fix",
+    "issues": [
+      "Đáp án dùng ngôn ngữ có điều kiện 'Không phải bồi thường nếu chứng minh được...' trong khi đề đã có đủ dữ kiện (mưa kỷ lục, sạt lở bất thường, không cảnh báo trước, xe và tài sản của hợp tác xã cũng bị hư hỏng). Gold answer phải dứt khoát.",
+      "Sai/thiếu căn cứ pháp lý: xe tải là 'phương tiện giao thông vận tải cơ giới' — nguồn nguy hiểm cao độ theo Điều 601 khoản 1. Trách nhiệm của chủ sở hữu và ngoại lệ bất khả kháng nằm ở Điều 601 khoản 2, 3 điểm b, không phải Điều 584. Điều 584 là quy định chung về căn cứ phát sinh trách nhiệm; nếu dùng Điều 584 thì còn thiếu Điều 597 (trách nhiệm của pháp nhân do người của mình gây ra) để giải thích vì sao hợp tác xã phải chịu trách nhiệm cho hành vi của tài xế.",
+      "Định nghĩa 'sự kiện bất khả kháng' ở Điều 156 khoản 1 (khách quan, không lường trước, không thể khắc phục dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép) không có trong evidence; cần thêm để chứng minh mưa kỷ lục/sạt lở là bất khả kháng."
+    ],
+    "proposed_fix": "Chuyển gold sang Điều 601: thêm evidence Điều 601 khoản 1 (đoạn 'Nguồn nguy hiểm cao độ bao gồm phương tiện giao thông vận tải cơ giới...'), khoản 2 và khoản 3 điểm b; thêm Điều 156 khoản 1 (định nghĩa bất khả kháng, file core_91-2015-QH13_bo-luat-dan-su.pdf, trang 44-45). Sửa đáp án thành dứt khoát: 'Hợp tác xã là chủ sở hữu xe tải — nguồn nguy hiểm cao độ; theo Điều 601 khoản 2, 3, chủ sở hữu phải bồi thường cả khi không có lỗi, trừ trường hợp bất khả kháng. Mưa kỷ lục, sạt lở bất thường, không lường trước, không thể khắc phục dù đã áp dụng mọi biện pháp là bất khả kháng theo Điều 156 khoản 1, nên hợp tác xã không phải bồi thường 180 triệu đồng.' Nếu muốn giữ Điều 584, phải thêm Điều 597 và vẫn phải dứt khoát; nhưng Điều 601 là căn cứ đúng và cụ thể hơn. Lưu ý: Điều 601 đã xuất hiện trong w2-par-016 (xe máy trượt bánh sau mưa) — tình huống khác (xe tải, sạt lở, thiệt hại tài sản) nên không trùng câu hỏi, nhưng cần nêu rõ khác biệt."
+  },
+  "e1-008": {
+    "verdict": "fix",
+    "issues": [
+      "Đáp án dùng ngôn ngữ có điều kiện 'Không đương nhiên vô hiệu' và 'Nếu chứng minh được...' trong khi đề đã nêu đủ hai điều kiện của ngoại lệ: giao dịch vì lợi ích của người được giám hộ (mua giá cao hơn thị trường 150 triệu để lấy tiền chữa bệnh và lo cho cháu) và có sự đồng ý của người giám sát việc giám hộ (bà Nội, văn bản có công chứng). Gold answer nên dứt khoát 'không vô hiệu'."
+    ],
+    "proposed_fix": "Sửa câu mở và kết luận: 'Không. Giao dịch mua bán không vô hiệu theo Điều 59 khoản 1...'; nêu rõ hai điều kiện đã được thỏa mãn trong đề; giữ nguyên evidence và key_facts (có thể thêm key_fact 'hai điều kiện của ngoại lệ đã được thỏa mãn')."
+  },
+  "e2-001": {
+    "verdict": "drop",
+    "issues": [
+      "Gần trùng civ-ev-040 và v2-para-022 (master, everyday): cùng tình huống 'sau ly hôn, nhà là tài sản riêng của chồng, người vợ không có chỗ ở khác, hỏi có được lưu cư không'; cùng Điều 63 HNGĐ và cùng đáp án 06 tháng. Item mới chỉ thêm mốc bản án 10/03/2025 và phép tính ngày 10/09/2025.",
+      "Summary của writer ghi 'Gold pair 52/2014/QH13 - Điều 63 chưa dùng trong exception cũ' — đúng với exception nhưng bỏ sót hai item everyday nói trên đã dùng cùng Điều 63 và cùng tình huống."
+    ],
+    "proposed_fix": "Không đưa item này vào bộ (drop). Nếu cần giữ chủ đề Điều 63, thay bằng nhánh ngoại lệ 'trừ trường hợp các bên có thỏa thuận khác': ví dụ trước khi ly hôn hai bên đã thỏa thuận bằng văn bản rằng chị chỉ được ở thêm 02 tháng (hoặc được ở 12 tháng); câu hỏi: chị có được hưởng 06 tháng theo luật không? Đáp án: không, thỏa thuận khác được áp dụng. Tình huống này không trùng civ-ev-040/v2-para-022."
+  },
+  "e2-002": {
+    "verdict": "accept",
+    "issues": [],
+    "proposed_fix": "—"
+  },
+  "e2-003": {
+    "verdict": "fix",
+    "issues": [
+      "Đáp án dựa vào nội dung Điều 88 khoản 1 ('con sinh ra trong thời kỳ hôn nhân là con chung của vợ chồng') nhưng evidence không có Điều 88; Điều 93 khoản 1 chỉ dẫn chiếu sang Điều 88, không chứa nội dung đó. Chuỗi lập luận chưa được evidence chống đỡ đầy đủ."
+    ],
+    "proposed_fix": "Thêm một evidence: file core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf, law_id 52/2014/QH13, article_id 88, clause 1, start_page 27, end_page 27, quote 'Con sinh ra trong thời kỳ hôn nhân hoặc do người vợ có thai trong thời kỳ hôn nhân là con chung của vợ chồng.' Giữ nguyên Điều 89 khoản 1 và Điều 93 khoản 1, 3."
+  },
+  "e2-004": {
+    "verdict": "accept",
+    "issues": [],
+    "proposed_fix": "—"
+  },
+  "e2-005": {
+    "verdict": "fix",
+    "issues": [
+      "Sai tuổi so với question_date: sinh 15/08/2001, tại 2025-06-01 mới 23 tuổi 9 tháng (tròn 24 vào 15/08/2025), nhưng đề nói 'Nay tôi 24 tuổi' và đáp án nói 'đến năm 2025 chị đã 24 tuổi'. Đây là mâu thuẫn ngày/tuổi.",
+      "Không ảnh hưởng đến kết luận pháp lý (người đã trưởng thành, hậu quả vi phạm tuổi đã khắc phục), nhưng cần sửa để item nhất quán với mốc 2025-06-01."
+    ],
+    "proposed_fix": "Đổi 'Nay tôi 24 tuổi' thành 'Nay tôi 23 tuổi' (hoặc 'đã 23 tuổi, sang tháng 8/2025 tròn 24') và đổi 'đến năm 2025 chị đã 24 tuổi' trong đáp án thành 'đến năm 2025 chị đã 23 tuổi/đã trưởng thành'. Không đổi ngày sinh 15/08/2001 vì sẽ làm mất dữ kiện 17 tuổi khi kết hôn năm 2018."
+  },
+  "e2-006": {
+    "verdict": "accept",
+    "issues": [],
+    "proposed_fix": "—"
+  },
+  "e2-007": {
+    "verdict": "accept",
+    "issues": [],
+    "proposed_fix": "—",
+    "domain_conclusion": "Giữ domain 'dan_su' cho nhất quán với item mẫu w2-exc-025 (cùng Luật Hộ tịch, cùng là exception) và với đa số item Hộ tịch trong master (w2-par-025, w2-par-026, w2-par-027, w2-exc-024, w2-exc-025 đều để 'dan_su'). Manifest ghi 'cu_tru' là phân loại corpus, không phải domain của câu hỏi. Nếu nhóm muốn phân loại theo luật điều chỉnh thì 'hon_nhan_gia_dinh' cũng có thể biện luận, nhưng sẽ lệch item mẫu; khuyến nghị giữ 'dan_su'."
+  },
+  "e2-008": {
+    "verdict": "fix",
+    "issues": [
+      "Notes của item và summary của writer ghi 'Gold pair 326/2016/UBTVQH14 - Điều 11 chưa dùng' là không chính xác: w2-par-001 (partial, master) phần p2 đã dùng Điều 11 khoản 2 điểm d NQ 326 cho yêu cầu hủy việc kết hôn trái pháp luật. Tình huống của e2-008 (Hội LHPN yêu cầu cấp dưỡng) khác nên không trùng câu hỏi, nhưng note cần phản ánh đúng để tránh kết luận trùng lặp sai sau này."
+    ],
+    "proposed_fix": "Sửa notes: thay 'Gold pair 326/2016/UBTVQH14 - Điều 11 chưa dùng' bằng 'Điều 11 khoản 2 điểm d NQ 326 chưa dùng làm exception_article; điểm d này đã xuất hiện trong w2-par-001 p2 (yêu cầu hủy kết hôn trái pháp luật), nhưng tình huống cấp dưỡng của item này khác nên không trùng.' Không cần đổi question/answer/evidence."
+  }
+}

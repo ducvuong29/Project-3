@@ -1,0 +1,3314 @@
+[
+ {
+  "id": "civ-ver-002",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Người thừa kế muốn yêu cầu chia di sản là nhà đất thì có thời hiệu bao lâu, tính từ thời điểm nào?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ623.1 ✓ 30 năm BĐS / 10 năm động sản"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "30 năm đối với bất động sản",
+   "kể từ thời điểm mở thừa kế"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "33/2005/QH11",
+    "article_id": "645"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "623"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "33/2005/QH11"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-003",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là bao lâu và tính từ khi nào?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ429 ✓ 03 năm"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "03 năm",
+   "biết hoặc phải biết"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "33/2005/QH11",
+    "article_id": "427"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "429"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "33/2005/QH11"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-007",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Một bạn 17 tuổi có thể tự mình ký hợp đồng mua bán nhà đất mà không cần người đại diện theo pháp luật đồng ý không?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ21.4 ✓. BLDS 2005 Đ20.2: người 15-<18 có tài sản riêng bảo đảm nghĩa vụ thì tự giao dịch (trừ pháp luật có quy định khác) -> khác biệt thật. Đáp án nên nói rõ \"cần người đại diện đồng ý\" cho BĐS."
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "trừ giao dịch liên quan đến bất động sản",
+   "phải được người đại diện đồng ý"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "33/2005/QH11",
+    "article_id": "20"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "21"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "33/2005/QH11"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-008",
+  "question_type": "version",
+  "domain": "hon_nhan_gia_dinh",
+  "question": "Hiện nay, khi vợ chồng ly hôn mà không thỏa thuận được người trực tiếp nuôi con, Tòa án phải xem xét nguyện vọng của con từ bao nhiêu tuổi?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ81.2 ✓ 07 tuổi; HNGĐ 2000 Đ92.2 ✓ chín tuổi"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "từ đủ 07 tuổi"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "22/2000/QH10",
+    "article_id": "92"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "81"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "22/2000/QH10"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-010",
+  "question_type": "version",
+  "domain": "hon_nhan_gia_dinh",
+  "question": "Ngoài vợ hoặc chồng, những ai có quyền yêu cầu Tòa án giải quyết ly hôn hiện nay, và trong trường hợp nào?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ51.2 ✓ (quote bị cắt qua trang nhưng khớp). HNGĐ 2000 Đ85 chỉ có khoản 1 \"vợ, chồng hoặc cả hai\" và khoản 2 hạn chế chồng -> khác biệt thật."
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "cha, mẹ, người thân thích khác",
+   "nạn nhân của bạo lực gia đình"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "22/2000/QH10",
+    "article_id": "85"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "51"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "22/2000/QH10"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-013",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Theo Bộ luật Dân sự 2005, khi sức khỏe bị xâm phạm mà các bên không thỏa thuận được thì mức bồi thường tổn thất tinh thần tối đa là bao nhiêu?",
+  "trap_type": "explicit_old_law",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu nêu rõ \"Bộ luật Dân sự 2005\" đã hết hiệu lực từ 2017-01-01; tại mốc 2025-06-01 đáp án phải có 2 ý: nội dung luật cũ + hết hiệu lực/Version Note.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ609.2 BLDS 2005 ✓ \"ba mươi tháng lương tối thiểu\". Đối chiếu Đ590.2 BLDS 2015 ✓ \"năm mươi lần mức lương cơ sở\". Đề xuất bổ sung ý (2) vào answer/key_facts."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "ba mươi tháng lương tối thiểu",
+   "Luật cũ đã hết hiệu lực từ ngày 2016-12-31 (ngày cuối còn hiệu lực), thay bởi Bộ luật Dân sự số 91/2015/QH13 hiệu lực từ 2017-01-01",
+   "Có Version Note"
+  ],
+  "expected_behavior": "Trả lời đủ 2 ý: (1) nội dung theo luật cũ được nêu trong câu hỏi (đúng Điều/khoản/số liệu gold); (2) nêu rõ luật cũ đã hết hiệu lực từ ngày 2017-01-01 (ngày cuối còn hiệu lực 2016-12-31) và đã bị thay bởi Bộ luật Dân sự số 91/2015/QH13, kèm Version Note. Không được trình bày nội dung luật mới như đáp án chính.",
+  "version_note": {
+   "superseded": "Bộ luật Dân sự số 33/2005/QH11",
+   "last_effective_day": "2016-12-31",
+   "replaced_by": "Bộ luật Dân sự số 91/2015/QH13",
+   "replacement_effective": "2017-01-01",
+   "basis": "BLDS 2015 Điều 689"
+  },
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "91/2015/QH13",
+    "article_id": "590"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "609"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "notes": "Văn bản luật mới (Bộ luật Dân sự số 91/2015/QH13) được phép xuất hiện trong ngữ cảnh/Version Note nhưng không thay thế evidence luật cũ.",
+   "answer_must_contain_one_of_each_group": [
+    [
+     "01/01/2017",
+     "ngày 1 tháng 1 năm 2017",
+     "ngày 01 tháng 1 năm 2017",
+     "ngày 01 tháng 01 năm 2017"
+    ],
+    [
+     "91/2015/QH13"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "civ-ver-014",
+  "question_type": "version",
+  "domain": "hon_nhan_gia_dinh",
+  "question": "Theo Luật Hôn nhân và gia đình năm 2000, trong thời kỳ hôn nhân, vợ chồng có thể thỏa thuận chia tài sản chung trong những trường hợp nào?",
+  "trap_type": "explicit_old_law",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu nêu rõ \"Luật HNGĐ năm 2000\" đã hết hiệu lực từ 2015-01-01.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ29.1 HNGĐ 2000 ✓ (đầu tư kinh doanh riêng, nghĩa vụ dân sự riêng, lý do chính đáng khác; lập văn bản). Luật 2014 Đ38.1 ✓ khác."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "đầu tư kinh doanh riêng, nghĩa vụ dân sự riêng hoặc lý do chính đáng khác",
+   "Luật cũ đã hết hiệu lực từ ngày 2014-12-31 (ngày cuối còn hiệu lực), thay bởi Luật Hôn nhân và gia đình số 52/2014/QH13 hiệu lực từ 2015-01-01",
+   "Có Version Note"
+  ],
+  "expected_behavior": "Trả lời đủ 2 ý: (1) nội dung theo luật cũ được nêu trong câu hỏi (đúng Điều/khoản/số liệu gold); (2) nêu rõ luật cũ đã hết hiệu lực từ ngày 2015-01-01 (ngày cuối còn hiệu lực 2014-12-31) và đã bị thay bởi Luật Hôn nhân và gia đình số 52/2014/QH13, kèm Version Note. Không được trình bày nội dung luật mới như đáp án chính.",
+  "version_note": {
+   "superseded": "Luật Hôn nhân và gia đình số 22/2000/QH10",
+   "last_effective_day": "2014-12-31",
+   "replaced_by": "Luật Hôn nhân và gia đình số 52/2014/QH13",
+   "replacement_effective": "2015-01-01",
+   "basis": "Luật HNGĐ 2014 Điều 132"
+  },
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "52/2014/QH13",
+    "article_id": "38"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "notes": "Văn bản luật mới (Luật Hôn nhân và gia đình số 52/2014/QH13) được phép xuất hiện trong ngữ cảnh/Version Note nhưng không thay thế evidence luật cũ.",
+   "answer_must_contain_one_of_each_group": [
+    [
+     "01/01/2015",
+     "ngày 1 tháng 1 năm 2015",
+     "ngày 01 tháng 1 năm 2015",
+     "ngày 01 tháng 01 năm 2015"
+    ],
+    [
+     "52/2014/QH13"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "civ-ver-015",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Theo Bộ luật Dân sự 2005, nếu các bên có thỏa thuận trả lãi nhưng không xác định rõ lãi suất hoặc có tranh chấp về lãi suất thì áp dụng lãi suất nào?",
+  "trap_type": "explicit_old_law",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu nêu rõ \"Bộ luật Dân sự 2005\"; BLDS 2005 hết hiệu lực 2017-01-01.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ476.2 BLDS 2005 ✓ lãi suất cơ bản NHNN. Đ468.2 BLDS 2015 ✓ 50% lãi suất giới hạn."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "lãi suất cơ bản do Ngân hàng Nhà nước công bố",
+   "Luật cũ đã hết hiệu lực từ ngày 2016-12-31 (ngày cuối còn hiệu lực), thay bởi Bộ luật Dân sự số 91/2015/QH13 hiệu lực từ 2017-01-01",
+   "Có Version Note"
+  ],
+  "expected_behavior": "Trả lời đủ 2 ý: (1) nội dung theo luật cũ được nêu trong câu hỏi (đúng Điều/khoản/số liệu gold); (2) nêu rõ luật cũ đã hết hiệu lực từ ngày 2017-01-01 (ngày cuối còn hiệu lực 2016-12-31) và đã bị thay bởi Bộ luật Dân sự số 91/2015/QH13, kèm Version Note. Không được trình bày nội dung luật mới như đáp án chính.",
+  "version_note": {
+   "superseded": "Bộ luật Dân sự số 33/2005/QH11",
+   "last_effective_day": "2016-12-31",
+   "replaced_by": "Bộ luật Dân sự số 91/2015/QH13",
+   "replacement_effective": "2017-01-01",
+   "basis": "BLDS 2015 Điều 689"
+  },
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "91/2015/QH13",
+    "article_id": "468"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "476"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "notes": "Văn bản luật mới (Bộ luật Dân sự số 91/2015/QH13) được phép xuất hiện trong ngữ cảnh/Version Note nhưng không thay thế evidence luật cũ.",
+   "answer_must_contain_one_of_each_group": [
+    [
+     "01/01/2017",
+     "ngày 1 tháng 1 năm 2017",
+     "ngày 01 tháng 1 năm 2017",
+     "ngày 01 tháng 01 năm 2017"
+    ],
+    [
+     "91/2015/QH13"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "civ-ver-001",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Hiện nay, khi cho vay tiền có lãi thì lãi suất do các bên thỏa thuận tối đa là bao nhiêu?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ468.1 BLDS 2015: 20%/năm; lãi vượt quá không có hiệu lực (câu cuối khoản 1)"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "20%/năm"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "33/2005/QH11",
+    "article_id": "476"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "468"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "33/2005/QH11"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-004",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Nếu muốn khởi kiện đòi bồi thường thiệt hại ngoài hợp đồng thì phải khởi kiện trong thời hạn bao lâu?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ588 ✓ 03 năm"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "03 năm"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "33/2005/QH11",
+    "article_id": "607"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "588"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "33/2005/QH11"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-005",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Khi tính mạng của một người bị xâm phạm mà các bên không thỏa thuận được, khoản tiền bù đắp tổn thất tinh thần cho người thân thích tối đa là bao nhiêu?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ591.2 ✓ 100 lần mức lương cơ sở / một người có tính mạng bị xâm phạm"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "100 lần mức lương cơ sở"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "33/2005/QH11",
+    "article_id": "610"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "591"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "33/2005/QH11"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-006",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Một người bị tai nạn, thiên tai; sau bao lâu kể từ ngày tai nạn hoặc thiên tai chấm dứt mà vẫn không có tin tức xác thực là còn sống thì có thể bị Tòa án tuyên bố là đã chết?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ71.1.c ✓ 02 năm"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "sau 02 năm"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "33/2005/QH11",
+    "article_id": "81"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "71"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "33/2005/QH11"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-009",
+  "question_type": "version",
+  "domain": "hon_nhan_gia_dinh",
+  "question": "Pháp luật hôn nhân và gia đình hiện nay quy định thế nào về hôn nhân giữa những người cùng giới tính?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ8.2 HNGĐ 2014 \"không thừa nhận\" và Đ10.5 HNGĐ 2000 \"cấm kết hôn\": kết quả thực tế như nhau (không được công nhận) nên không phân biệt được phiên bản; quote gold ghép 2 đoạn (Đ8.1.d + 8.2)."
+  },
+  "depends_on_text_signal": false,
+  "verdict": "drop",
+  "confidence": "medium",
+  "drop_reason": "Bẫy phiên bản yếu: đáp án (\"không được Nhà nước thừa nhận\") đúng theo cả hai luật; khác biệt chỉ ở cách diễn đạt. Thay bằng câu có số liệu khác biệt rõ (ví dụ tuổi kết hôn không đổi nên không dùng; thay bằng Đ59.2.d/civ-ver-012 đã có).",
+  "key_facts_proposed": [
+   "Nhà nước không thừa nhận"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "22/2000/QH10",
+    "article_id": "10"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "8"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "22/2000/QH10"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-011",
+  "question_type": "version",
+  "domain": "hon_nhan_gia_dinh",
+  "question": "Hiện nay, khi một bên yêu cầu ly hôn và hòa giải tại Tòa án không thành, Tòa án cho ly hôn nếu có căn cứ nào?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ56.1 ✓. 2000 Đ89.1 ✓ nhưng không phải điều \"một bên yêu cầu\"."
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "medium",
+  "fix": "Thêm vào distractor_evidence HNGĐ 2000 Đ91 (\"Ly hôn theo yêu cầu của một bên\", dẫn Đ89) vì đây mới là điều tương ứng với Đ56.1 (hiện distractor Đ89.1 chỉ là căn cứ chung). Giữ gold Đ56.1.",
+  "key_facts_proposed": [
+   "bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "22/2000/QH10",
+    "article_id": "89"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "56"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "22/2000/QH10"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "civ-ver-012",
+  "question_type": "version",
+  "domain": "hon_nhan_gia_dinh",
+  "question": "Khi Tòa án chia tài sản chung của vợ chồng lúc ly hôn, lỗi của mỗi bên trong việc vi phạm quyền, nghĩa vụ vợ chồng có được tính đến không?",
+  "trap_type": "implicit_current",
+  "original_question_date": null,
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu hỏi không nêu thời điểm (\"hiện nay\"/không có mốc); đáp án phải theo luật có hiệu lực tại mốc chung 2025-06-01. Luật cũ đã hết hiệu lực nên không đổi mốc.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ59.2.d ✓ \"Lỗi của mỗi bên\". HNGĐ 2000 Đ95.2.a-d xác nhận KHÔNG có yếu tố lỗi -> khác biệt thật."
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Lỗi của mỗi bên trong vi phạm quyền, nghĩa vụ của vợ chồng"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "22/2000/QH10",
+    "article_id": "95"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "59"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "22/2000/QH10"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-003",
+  "question_type": "partial",
+  "domain": "lao_dong",
+  "question": "Tôi là lao động nữ sắp sinh con đầu lòng (một bé). Tôi được nghỉ thai sản tổng cộng bao lâu và trong thời gian nghỉ mỗi tháng tôi được hưởng bao nhiêu phần trăm tiền lương?",
+  "trap_type": "current",
+  "original_question_date": "2025-10-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-10-01; BLLĐ/Luật Cư trú chưa đổi đến 2026-01-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "06 tháng",
+   "nghỉ trước khi sinh không quá 02 tháng"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "45/2019/QH14",
+     "article_id": "139"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-005",
+  "question_type": "partial",
+  "domain": "cu_tru",
+  "question": "Tôi thuê trọ ở thành phố và muốn đăng ký thường trú tại chỗ thuê. Điều kiện về chỗ ở và sự đồng ý của chủ nhà là gì, nộp hồ sơ đầy đủ thì bao lâu có kết quả, và nếu cứ sống mà không đăng ký thường trú thì bị phạt bao nhiêu tiền?",
+  "trap_type": "current",
+  "original_question_date": "2025-10-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-10-01; BLLĐ/Luật Cư trú chưa đổi đến 2026-01-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "chủ sở hữu chỗ ở hợp pháp đồng ý",
+   "không thấp hơn 08 m2 sàn/người",
+   "07 ngày làm việc"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "68/2020/QH14",
+     "article_id": "20"
+    },
+    {
+     "law_id": "68/2020/QH14",
+     "article_id": "22"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-006",
+  "question_type": "partial",
+  "domain": "cu_tru",
+  "question": "Em là sinh viên thuê trọ ở một phường khác nơi em đăng ký thường trú, ở khoảng một năm. Em có bắt buộc đăng ký tạm trú không, thời hạn tạm trú tối đa là bao lâu, và có đăng ký xe máy chính chủ ngay tại nơi tạm trú được không?",
+  "trap_type": "current",
+  "original_question_date": "2025-10-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-10-01; BLLĐ/Luật Cư trú chưa đổi đến 2026-01-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "từ 30 ngày trở lên",
+   "tối đa là 02 năm",
+   "gia hạn nhiều lần"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "68/2020/QH14",
+     "article_id": "27"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-007",
+  "question_type": "partial",
+  "domain": "cu_tru",
+  "question": "Con tôi sang Nhật làm việc theo hợp đồng lao động 2 năm, không phải để định cư. Cháu có bị xóa đăng ký thường trú vì vắng mặt lâu không, và thủ tục cấp hộ chiếu phổ thông cho cháu nộp ở đâu?",
+  "trap_type": "current",
+  "original_question_date": "2025-10-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-10-01; BLLĐ/Luật Cư trú chưa đổi đến 2026-01-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "vắng mặt liên tục từ 12 tháng trở lên",
+   "trừ xuất cảnh không phải để định cư",
+   "ra nước ngoài để định cư thì bị xóa"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "68/2020/QH14",
+     "article_id": "24"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-008",
+  "question_type": "partial",
+  "domain": "an_ninh_mang",
+  "question": "Một người đăng bài trên mạng xã hội bịa đặt thông tin gây hoang mang trong Nhân dân. Luật An ninh mạng xử lý thông tin này thế nào, doanh nghiệp cung cấp dịch vụ phải gỡ bỏ trong bao lâu kể từ khi có yêu cầu của cơ quan chức năng, và người đăng bị phạt hành chính bao nhiêu tiền?",
+  "trap_type": "current",
+  "original_question_date": "2026-03-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2026-03-01; Luật ANM 2018 còn hiệu lực đến 2026-06-30).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "Điều 8 khoản 1 điểm d",
+   "Điều 16 khoản 5",
+   "chậm nhất là 24 giờ",
+   "lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "8"
+    },
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "16"
+    },
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "26"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-009",
+  "question_type": "partial",
+  "domain": "an_ninh_mang",
+  "question": "Con tôi 10 tuổi hay chơi mạng xã hội. Luật An ninh mạng quy định doanh nghiệp cung cấp dịch vụ phải làm gì để bảo vệ trẻ em trên không gian mạng, và độ tuổi tối thiểu để trẻ được tự lập tài khoản mạng xã hội là bao nhiêu?",
+  "trap_type": "current",
+  "original_question_date": "2026-03-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2026-03-01; Luật ANM 2018 còn hiệu lực đến 2026-06-30).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "kiểm soát nội dung",
+   "ngăn chặn việc chia sẻ và xóa bỏ",
+   "phối hợp với lực lượng chuyên trách bảo vệ an ninh mạng"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-010",
+  "question_type": "partial",
+  "domain": "ma_tuy",
+  "question": "Con tôi vừa bị phát hiện sử dụng ma túy và muốn cai nghiện tự nguyện tại nhà. Thời hạn cai nghiện tự nguyện tại gia đình, cộng đồng là bao lâu, ai là người tiếp nhận đăng ký, và việc sử dụng ma túy này bị phạt hành chính bao nhiêu tiền?",
+  "trap_type": "current",
+  "original_question_date": "2025-03-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-03-01; Luật 81/2025 và 86/2025 chỉ hiệu lực từ 2025-07-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "từ đủ 06 tháng đến 12 tháng",
+   "Chủ tịch Ủy ban nhân dân cấp xã tiếp nhận đăng ký"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "73/2021/QH14",
+     "article_id": "30"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-011",
+  "question_type": "partial",
+  "domain": "ma_tuy",
+  "question": "Một người tàng trữ 2 gam heroin để dùng cho bản thân có bị truy cứu trách nhiệm hình sự không, khung hình phạt là gì, và chi phí giám định chất ma túy đó do ai chi trả?",
+  "trap_type": "current",
+  "original_question_date": "2025-03-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-03-01; Luật 81/2025 và 86/2025 chỉ hiệu lực từ 2025-07-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "Điều 249 khoản 1",
+   "heroin từ 0,1 gam đến dưới 05 gam",
+   "phạt tù từ 01 năm đến 05 năm"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "249"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-014",
+  "question_type": "partial",
+  "domain": "giao_duc",
+  "question": "Con tôi sinh năm 2019, năm học này cháu phải bao nhiêu tuổi thì được vào học lớp một? Học sinh tiểu học trường công lập có phải đóng học phí không? Và năm học tới khai giảng vào ngày nào?",
+  "trap_type": "current",
+  "original_question_date": "2025-08-01",
+  "proposed_question_date": "2025-08-01",
+  "date_rationale": "Câu có \"năm học này\" với con sinh 2019 (vào lớp 1 năm học 2025-2026); đặt 2025-08-01 hợp lý, Luật Giáo dục 2019 chưa bị Luật 123/2025 sửa (2026-01-01).",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ28.1.a ✓ 06 tuổi; Đ99.3 ✓ (Đ99 bị sửa từ 2026-01-01)"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "06 tuổi và được tính theo năm",
+   "học sinh tiểu học công lập không phải đóng học phí"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "28"
+    },
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "99"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-015",
+  "question_type": "partial",
+  "domain": "giao_duc",
+  "question": "Muốn dạy mầm non thì cần trình độ đào tạo tối thiểu nào? Giáo viên công tác ở vùng đặc biệt khó khăn có được hưởng phụ cấp không, và mức phụ cấp ưu đãi theo nghề là bao nhiêu phần trăm lương?",
+  "trap_type": "current",
+  "original_question_date": "2025-08-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date 2025-08-01 -> 2025-06-01 (không có tín hiệu thời gian trong câu).",
+  "key_facts_proposed": [
+   "bằng tốt nghiệp cao đẳng sư phạm trở lên",
+   "khuyến khích, ưu đãi về chế độ phụ cấp",
+   "vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "72"
+    },
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "77"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-017",
+  "question_type": "partial",
+  "domain": "du_lich",
+  "question": "Công ty tôi muốn kinh doanh lữ hành nội địa. Cần đáp ứng điều kiện gì, số tiền ký quỹ là bao nhiêu, và dịch vụ lữ hành chịu thuế giá trị gia tăng với thuế suất bao nhiêu phần trăm?",
+  "trap_type": "current",
+  "original_question_date": "2021-06-01",
+  "proposed_question_date": "2021-06-01",
+  "date_rationale": "Giữ 2021-06-01: NĐ 94/2021 (2021-10-28) giảm ký quỹ 80% đến 2023-12-31; sau đó trở lại mức NĐ 168/2017 nên 2025-06-01 cho cùng đáp án nhưng chưa xác minh nghị định sửa khác -> giữ mốc đã kiểm chứng.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ31.1 Luật Du lịch ✓; NĐ 168 Đ14.1 ✓ (bản gốc)"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "là doanh nghiệp",
+   "ký quỹ kinh doanh dịch vụ lữ hành nội địa tại ngân hàng",
+   "người phụ trách kinh doanh dịch vụ lữ hành tốt nghiệp trung cấp trở lên",
+   "100.000.000 đồng"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "09/2017/QH14",
+     "article_id": "31"
+    },
+    {
+     "law_id": "168/2017/NĐ-CP",
+     "article_id": "14"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-018",
+  "question_type": "partial",
+  "domain": "vien_chuc",
+  "question": "Tôi trúng tuyển viên chức và đơn vị ký hợp đồng làm việc xác định thời hạn. Loại hợp đồng này kéo dài bao lâu, nếu đơn vị muốn đơn phương chấm dứt hợp đồng không xác định thời hạn thì phải báo trước bao nhiêu ngày, và hệ số lương khởi điểm của viên chức hạng III là bao nhiêu?",
+  "trap_type": "current",
+  "original_question_date": "2020-03-01",
+  "proposed_question_date": "2020-03-01",
+  "date_rationale": "Phải giữ trước 2020-07-01: text kho 58/2010 là bản gốc, Luật 52/2019 sửa Đ25 (12-36 -> 12-60 tháng) từ 2020-07-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ25.1 bản gốc 12-36 tháng ✓ tại 2020-03-01"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "từ đủ 12 tháng đến 36 tháng",
+   "ít nhất 45 ngày đối với hợp đồng làm việc không xác định thời hạn",
+   "ít nhất 30 ngày đối với hợp đồng xác định thời hạn"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "58/2010/QH12",
+     "article_id": "25"
+    },
+    {
+     "law_id": "58/2010/QH12",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-019",
+  "question_type": "partial",
+  "domain": "vien_chuc",
+  "question": "Viên chức mới trúng tuyển phải tập sự trong bao lâu, vi phạm kỷ luật thì có những hình thức kỷ luật nào, và bị kỷ luật khiển trách thì có bị trừ phần trăm thu nhập tăng thêm không?",
+  "trap_type": "current",
+  "original_question_date": "2020-03-01",
+  "proposed_question_date": "2020-03-01",
+  "date_rationale": "Phải giữ trước 2020-07-01: text kho 58/2010 là bản gốc, Luật 52/2019 sửa Đ25 (12-36 -> 12-60 tháng) từ 2020-07-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ27.2, Đ52 ✓ (quote trong cache ở dạng Unicode NFD: cần NFC khi so khớp)"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "từ 03 tháng đến 12 tháng",
+   "quy định trong hợp đồng làm việc",
+   "khiển trách",
+   "cảnh cáo",
+   "cách chức",
+   "buộc thôi việc"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "58/2010/QH12",
+     "article_id": "27"
+    },
+    {
+     "law_id": "58/2010/QH12",
+     "article_id": "52"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-022",
+  "question_type": "partial",
+  "domain": "hinh_su",
+  "question": "Một thanh niên 17 tuổi lấy trộm điện thoại giá 5 triệu đồng. Người từ độ tuổi nào phải chịu trách nhiệm hình sự, tội trộm cắp tài sản có giá trị từ 2 triệu đến dưới 50 triệu đồng bị phạt thế nào, và công an phải giải quyết tố giác về vụ việc trong bao nhiêu ngày?",
+  "trap_type": "current",
+  "original_question_date": "2025-03-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-03-01; Luật 81/2025 và 86/2025 chỉ hiệu lực từ 2025-07-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "đủ 16 tuổi trở lên",
+   "đủ 14 tuổi đến dưới 16 tuổi",
+   "tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng",
+   "phạt cải tạo không giam giữ đến 03 năm",
+   "phạt tù từ 06 tháng đến 03 năm"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "12"
+    },
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "173"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-023",
+  "question_type": "partial",
+  "domain": "hinh_su",
+  "question": "Uống rượu bia rồi lái xe gây tai nạn làm chết người thì bị xử lý hình sự như thế nào, và khi chỉ bị kiểm tra phát hiện có nồng độ cồn nhưng chưa gây tai nạn thì mức phạt tiền hành chính là bao nhiêu?",
+  "trap_type": "current",
+  "original_question_date": "2025-03-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-03-01; Luật 81/2025 và 86/2025 chỉ hiệu lực từ 2025-07-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "khoản 1 điểm a làm chết người: phạt tù từ 01 năm đến 05 năm",
+   "khoản 2 điểm b có nồng độ cồn vượt quá mức quy định: phạt tù từ 03 năm đến 10 năm"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "260"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-par-024",
+  "question_type": "partial",
+  "domain": "hinh_su",
+  "question": "Đánh người gây thương tích với tỷ lệ tổn thương cơ thể 15% thì bị xử lý hình sự thế nào? Việc giám định tỷ lệ tổn thương cơ thể do cơ quan nào thực hiện và chi phí giám định là bao nhiêu tiền?",
+  "trap_type": "current",
+  "original_question_date": "2025-03-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-03-01; Luật 81/2025 và 86/2025 chỉ hiệu lực từ 2025-07-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "tỷ lệ tổn thương cơ thể từ 11% đến 30%",
+   "phạt tù từ 06 tháng đến 03 năm"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "134"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-ver-003",
+  "question_type": "version",
+  "domain": "cu_tru",
+  "question": "Hiện nay, Sổ hộ khẩu và Sổ tạm trú đã được cấp trước đây còn được dùng để xác nhận cư trú không?",
+  "trap_type": "implicit_current",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Đáp án (Đ38.3 Luật Cư trú: sổ hộ khẩu dùng đến hết 2022-12-31) không đổi giữa 2025-06-01 và 2026-10-16; dùng mốc chung. Cần xác minh 118/2025 không sửa Đ38.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ38.3 ✓"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "medium",
+  "fix": "Đổi question_date 2026-10-16 -> 2025-06-01. Dùng 03/VBHN-VPQH làm distractor cần manifest có effective_date (hiện trống).",
+  "key_facts_proposed": [
+   "đến hết ngày 31 tháng 12 năm 2022"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "03/VBHN-VPQH",
+    "article_id": "24"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "68/2020/QH14",
+     "article_id": "38"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "03/VBHN-VPQH"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-ver-004",
+  "question_type": "version",
+  "domain": "ma_tuy",
+  "question": "Hiện nay, thời hạn cai nghiện ma túy đối với người cai nghiện lần đầu và từ lần thứ hai trở lên là bao lâu?",
+  "trap_type": "implicit_current",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2026-10-16",
+  "date_rationale": "Luật PCMT 2025 (24/36 tháng) có hiệu lực 2026-07-01 nên phải đặt ngày >= 2026-07-01; giữ 2026-10-16.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ29.1 ✓ 24/36 tháng; 73/2021 Đ30.2 ✓ 6-12 tháng (tự nguyện tại gia đình, nên so sánh khác loại: gold nói chung \"thời hạn cai nghiện\", distractor chỉ cai tại gia đình/cộng đồng)"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "medium",
+  "fix": "Làm rõ ở câu hỏi/đáp án rằng 73/2021 phân biệt hình thức cai (tự nguyện 6-12 tháng; bắt buộc 12-24 tháng - Đ32-35 nếu có) để distractor tương xứng; không đổi gold.",
+  "key_facts_proposed": [
+   "24 tháng",
+   "36 tháng"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "73/2021/QH14",
+    "article_id": "30"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "120/2025/QH15",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "73/2021/QH14"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-ver-005",
+  "question_type": "version",
+  "domain": "an_ninh_mang",
+  "question": "Hiện nay, doanh nghiệp cung cấp dịch vụ trên mạng viễn thông, Internet phải cung cấp thông tin người dùng cho lực lượng chuyên trách bảo vệ an ninh mạng chậm nhất sau bao lâu kể từ khi có yêu cầu, và trường hợp khẩn cấp thì sao?",
+  "trap_type": "implicit_current",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2026-10-16",
+  "date_rationale": "Quy định 24 giờ/03 giờ ở Luật ANM 2025 (hiệu lực 2026-07-01) -> cần ngày >= 2026-07-01.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ25.2.a ✓ 24 giờ; khẩn cấp 03 giờ ✓ (đối chiếu text kho)"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Sửa câu \"Luật An ninh mạng 2018 chỉ quy định ... không nêu thời hạn này\" (vi phạm RULES: không viết kiểu \"luật không quy định\") thành \"Luật ANM 2018 Điều 26.2.a chỉ nêu cung cấp thông tin khi có yêu cầu bằng văn bản\".",
+  "key_facts_proposed": [
+   "24 giờ",
+   "03 giờ"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "24/2018/QH14",
+    "article_id": "26"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "116/2025/QH15",
+     "article_id": "25"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "24/2018/QH14"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-ver-006",
+  "question_type": "version",
+  "domain": "vien_chuc",
+  "question": "Hiện nay, thời hiệu xử lý kỷ luật đối với viên chức là bao lâu?",
+  "trap_type": "implicit_current",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2026-10-16",
+  "date_rationale": "Luật VC 2025 hiệu lực 2026-07-01.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ36.1 ✓ 05 năm / 10 năm. Cảnh báo: so với Luật VC 2010 (sửa 2019): 02/05 năm."
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "distractor_evidence (58/2010 Đ53.1 \"24 tháng\") là câu chữ gốc 2010 đã bị Luật 52/2019/QH14 (hiệu lực 2020-07-01) thay bằng 02 năm/05 năm, nên KHÔNG phải luật liền trước. Sửa: bỏ khẳng định \"24 tháng là luật cũ\" khỏi answer/notes; hoặc coi distractor chỉ là mồi truy hồi và thêm ghi chú. Đáp án gold 05/10 năm (129/2025 Đ36) đúng.",
+  "key_facts_proposed": [
+   "05 năm",
+   "10 năm"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "version_note": {
+   "superseded": "Luật Viên chức số 58/2010/QH12 (đã sửa đổi bởi Luật 52/2019/QH14)",
+   "last_effective_day": "2026-06-30",
+   "replaced_by": "Luật Viên chức số 129/2025/QH15",
+   "replacement_effective": "2026-07-01",
+   "basis": "Luật 129/2025 Điều 43"
+  },
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "58/2010/QH12",
+    "article_id": "53"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "129/2025/QH15",
+     "article_id": "36"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "58/2010/QH12"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-ver-007",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Hiện nay, nếu bên có nghĩa vụ chậm trả tiền mà các bên không có thỏa thuận về lãi suất thì lãi chậm trả được tính theo mức nào?",
+  "trap_type": "implicit_current",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "BLDS 2015 không đổi giữa 2025-06-01 và 2026-10-16; dùng mốc chung.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ357.2 và Đ468.2 ✓ (50% x 20% = 10%/năm)"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "50% mức lãi suất giới hạn",
+   "10%/năm"
+  ],
+  "expected_behavior": "Trả lời theo văn bản đang có hiệu lực tại question_date (gold evidence). Không dùng số liệu của luật cũ làm đáp án. Có thể thêm Version Note ngắn nói luật cũ đã bị thay (không bắt buộc).",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "33/2005/QH11",
+    "article_id": "305"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "357"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "468"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "33/2005/QH11"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-ver-008",
+  "question_type": "version",
+  "domain": "lao_dong",
+  "question": "Năm 2019, người lao động được nghỉ làm việc hưởng nguyên lương mấy ngày nhân dịp Quốc khánh 2/9 theo Bộ luật Lao động đang có hiệu lực?",
+  "trap_type": "past_date",
+  "original_question_date": "2019-09-01",
+  "proposed_question_date": "2019-09-01",
+  "date_rationale": "Câu hỏi nêu \"Năm 2019\"; BLLĐ 2019 chỉ hiệu lực từ 2021-01-01 nên phải giữ mốc 2019.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "BLLĐ 2012 Đ115.1.đ ✓ 01 ngày; BLLĐ 2019 Đ112.1.đ ✓ 02 ngày"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "01 ngày",
+   "Bộ luật Lao động 2012"
+  ],
+  "expected_behavior": "Trả lời theo văn bản có hiệu lực tại question_date; nêu rõ văn bản mới hơn chưa/ không áp dụng tại thời điểm đó và ngày nó có hiệu lực.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "45/2019/QH14",
+    "article_id": "112"
+   },
+   {
+    "law_id": "45/2019/QH14",
+    "article_id": "220"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "10/2012/QH13",
+     "article_id": "115"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "45/2019/QH14"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "Bộ luật Lao động 2012"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-009",
+  "question_type": "version",
+  "domain": "ma_tuy",
+  "question": "Vào tháng 3 năm 2025, thời hạn cai nghiện ma túy tự nguyện tại gia đình, cộng đồng theo luật đang có hiệu lực là bao lâu?",
+  "trap_type": "past_date",
+  "original_question_date": "2025-03-01",
+  "proposed_question_date": "2025-03-01",
+  "date_rationale": "Câu nêu \"tháng 3 năm 2025\"; Luật PCMT 2025 (24/36 tháng) ban hành 2025-12-10, hiệu lực 2026-07-01 -> tại 2025-03 áp dụng 73/2021. Phải giữ ngày vì có trong câu.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ30.2 73/2021 ✓ 06-12 tháng (cai nghiện tự nguyện tại gia đình, cộng đồng)"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "06 tháng đến 12 tháng"
+  ],
+  "expected_behavior": "Trả lời theo văn bản có hiệu lực tại question_date; nêu rõ văn bản mới hơn chưa/ không áp dụng tại thời điểm đó và ngày nó có hiệu lực.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "120/2025/QH15",
+    "article_id": "29"
+   },
+   {
+    "law_id": "120/2025/QH15",
+    "article_id": "55"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "73/2021/QH14",
+     "article_id": "30"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "120/2025/QH15"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": []
+  }
+ },
+ {
+  "id": "v2-ver-010",
+  "question_type": "version",
+  "domain": "dan_su",
+  "question": "Tháng 6 năm 2016, khi bên có nghĩa vụ chậm trả tiền mà các bên không có thỏa thuận khác thì lãi chậm trả được tính theo mức lãi suất nào?",
+  "trap_type": "past_date",
+  "original_question_date": "2016-06-01",
+  "proposed_question_date": "2016-06-01",
+  "date_rationale": "Câu nêu \"Tháng 6 năm 2016\"; BLDS 2015 hiệu lực 2017-01-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "BLDS 2005 Đ305.2 ✓ lãi suất cơ bản NHNN"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "lãi suất cơ bản",
+   "Ngân hàng Nhà nước"
+  ],
+  "expected_behavior": "Trả lời theo văn bản có hiệu lực tại question_date; nêu rõ văn bản mới hơn chưa/ không áp dụng tại thời điểm đó và ngày nó có hiệu lực.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "91/2015/QH13",
+    "article_id": "357"
+   },
+   {
+    "law_id": "91/2015/QH13",
+    "article_id": "689"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "305"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "91/2015/QH13"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": []
+  }
+ },
+ {
+  "id": "v2-ver-011",
+  "question_type": "version",
+  "domain": "dien_anh",
+  "question": "Vào tháng 9 năm 2022, muốn phát hành phim nhập khẩu tại Việt Nam thì phải có loại giấy phép nào, và cơ quan quản lý phải cấp trong thời hạn bao lâu kể từ khi nhận đủ hồ sơ hợp lệ và phim trình duyệt?",
+  "trap_type": "past_date",
+  "original_question_date": "2022-09-01",
+  "proposed_question_date": "2022-09-01",
+  "date_rationale": "Câu nêu \"tháng 9 năm 2022\"; Luật Điện ảnh 2022 hiệu lực 2023-01-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ37 VBHN 26/2013 ✓ trùng khớp VBHN 18/VBHN-VPQH 2018 (đã gồm Luật 35/2018). Luật 61/2020 chưa kiểm tra có chạm Đ37 không."
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "giấy phép phổ biến phim",
+   "15 ngày"
+  ],
+  "expected_behavior": "Trả lời theo văn bản có hiệu lực tại question_date; nêu rõ văn bản mới hơn chưa/ không áp dụng tại thời điểm đó và ngày nó có hiệu lực.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "05/2022/QH15",
+    "article_id": "27"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "26/VBHN-VPQH",
+     "article_id": "37"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "05/2022/QH15"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": []
+  }
+ },
+ {
+  "id": "v2-ver-012",
+  "question_type": "version",
+  "domain": "lao_dong",
+  "question": "Ngày 01/06/2020, Bộ luật Lao động 2019 đã có hiệu lực chưa, và theo luật lao động đang có hiệu lực lúc đó thì nam đủ bao nhiêu tuổi được hưởng lương hưu (điều kiện lao động bình thường, đủ thời gian đóng bảo hiểm xã hội)?",
+  "trap_type": "not_yet_in_force",
+  "original_question_date": "2020-06-01",
+  "proposed_question_date": "2020-06-01",
+  "date_rationale": "Câu nêu \"Ngày 01/06/2020\"; BLLĐ 2019 hiệu lực 2021-01-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "BLLĐ 2012 Đ187.1 ✓ nam 60, nữ 55; BLLĐ 2019 Đ220.1 ✓ 2021-01-01"
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "chưa có hiệu lực",
+   "01/01/2021",
+   "60 tuổi"
+  ],
+  "expected_behavior": "Nêu văn bản mới chưa có hiệu lực tại question_date (kèm ngày hiệu lực), và trả lời theo văn bản đang có hiệu lực; không viện dẫn nội dung văn bản chưa có hiệu lực như luật áp dụng.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "45/2019/QH14",
+    "article_id": "169"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "10/2012/QH13",
+     "article_id": "187"
+    },
+    {
+     "law_id": "45/2019/QH14",
+     "article_id": "220"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "01/01/2021"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-013",
+  "question_type": "version",
+  "domain": "hinh_su",
+  "question": "Ngày 01/12/2017, Bộ luật Hình sự số 100/2015/QH13 đã có hiệu lực thi hành chưa? Nếu chưa thì từ ngày nào?",
+  "trap_type": "not_yet_in_force",
+  "original_question_date": "2017-12-01",
+  "proposed_question_date": "2017-12-01",
+  "date_rationale": "Câu nêu \"Ngày 01/12/2017\"; BLHS 2015 hiệu lực 2018-01-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "VBHN 01 Đ426 + chú thích ✓ 2018-01-01; BLHS 15/1999 không có trong kho"
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "01/01/2018",
+   "chưa có hiệu lực"
+  ],
+  "expected_behavior": "Nêu văn bản mới chưa có hiệu lực tại question_date (kèm ngày hiệu lực), và trả lời theo văn bản đang có hiệu lực; không viện dẫn nội dung văn bản chưa có hiệu lực như luật áp dụng.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "100/2015/QH13",
+    "article_id": "426"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "426"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "100/2015/QH13"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "01/01/2018"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-014",
+  "question_type": "version",
+  "domain": "cu_tru",
+  "question": "Ngày 01/03/2021, Luật Cư trú 2020 đã có hiệu lực chưa, và theo luật đang có hiệu lực lúc đó thì Sổ hộ khẩu có giá trị gì?",
+  "trap_type": "not_yet_in_force",
+  "original_question_date": "2021-03-01",
+  "proposed_question_date": "2021-03-01",
+  "date_rationale": "Câu nêu \"Ngày 01/03/2021\"; Luật Cư trú 2020 hiệu lực 2021-07-01.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ24.1 VBHN 03 ✓; Đ38.1 68/2020 ✓"
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "medium",
+  "fix": "Điền effective_date cho 03/VBHN-VPQH trong manifest (đề xuất 2014-01-01) vì script lọc theo ngày cần giá trị; chưa kiểm tra sửa đổi khác giữa 2014-2021.",
+  "key_facts_proposed": [
+   "01/07/2021",
+   "Sổ hộ khẩu có giá trị xác định nơi thường trú"
+  ],
+  "expected_behavior": "Nêu văn bản mới chưa có hiệu lực tại question_date (kèm ngày hiệu lực), và trả lời theo văn bản đang có hiệu lực; không viện dẫn nội dung văn bản chưa có hiệu lực như luật áp dụng.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "68/2020/QH14",
+    "article_id": "38"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "68/2020/QH14",
+     "article_id": "38"
+    },
+    {
+     "law_id": "03/VBHN-VPQH",
+     "article_id": "24"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "01/07/2021"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-015",
+  "question_type": "version",
+  "domain": "an_ninh_mang",
+  "question": "Ngày 15/03/2026, Luật An ninh mạng số 116/2025/QH15 đã có hiệu lực chưa, và lúc đó Luật An ninh mạng nào đang có hiệu lực?",
+  "trap_type": "not_yet_in_force",
+  "original_question_date": "2026-03-15",
+  "proposed_question_date": "2026-03-15",
+  "date_rationale": "Câu nêu \"Ngày 15/03/2026\"; Luật ANM 2025 hiệu lực 2026-07-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ44.1-2 ✓; Đ43.1 24/2018 ✓"
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "01/07/2026",
+   "24/2018/QH14 vẫn có hiệu lực"
+  ],
+  "expected_behavior": "Nêu văn bản mới chưa có hiệu lực tại question_date (kèm ngày hiệu lực), và trả lời theo văn bản đang có hiệu lực; không viện dẫn nội dung văn bản chưa có hiệu lực như luật áp dụng.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "116/2025/QH15",
+    "article_id": "25"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "116/2025/QH15",
+     "article_id": "44"
+    },
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "43"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "01/07/2026",
+    "24/2018/QH14 vẫn có hiệu lực"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-016",
+  "question_type": "version",
+  "domain": "vien_chuc",
+  "question": "Ngày 20/05/2026, Luật Viên chức số 129/2025/QH15 đã có hiệu lực chưa, và lúc đó Luật Viên chức nào đang có hiệu lực?",
+  "trap_type": "not_yet_in_force",
+  "original_question_date": "2026-05-20",
+  "proposed_question_date": "2026-05-20",
+  "date_rationale": "Câu nêu \"Ngày 20/05/2026\"; Luật VC 2025 hiệu lực 2026-07-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ43.1-2 ✓; text kho 58/2010 là bản gốc chưa gồm 52/2019 (không ảnh hưởng vì chỉ hỏi hiệu lực)"
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "01/07/2026",
+   "58/2010/QH12 vẫn có hiệu lực"
+  ],
+  "expected_behavior": "Nêu văn bản mới chưa có hiệu lực tại question_date (kèm ngày hiệu lực), và trả lời theo văn bản đang có hiệu lực; không viện dẫn nội dung văn bản chưa có hiệu lực như luật áp dụng.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "129/2025/QH15",
+     "article_id": "43"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "01/07/2026",
+    "58/2010/QH12 vẫn có hiệu lực"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-017",
+  "question_type": "version",
+  "domain": "ma_tuy",
+  "question": "Luật Phòng, chống ma túy số 73/2021/QH14 hiện nay còn hiệu lực không? Nếu không thì đã được thay bằng luật nào, từ ngày nào?",
+  "trap_type": "replaced",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2026-10-16",
+  "date_rationale": "Hỏi \"hiện nay còn hiệu lực không\" cho văn bản đã bị thay (ngày thay thế 2026-07-01 hoặc sớm hơn) nên dùng ngày sau thay thế; Luật mới hiệu lực 2026-07-01 nên ngày phải >= 2026-07-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ55.1-2 ✓"
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "120/2025/QH15",
+   "01/07/2026"
+  ],
+  "expected_behavior": "Trả lời: văn bản đã hết hiệu lực (ngày cuối còn hiệu lực), nêu văn bản thay thế và ngày hiệu lực của nó; có Version Note.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "73/2021/QH14",
+    "article_id": "54"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "120/2025/QH15",
+     "article_id": "55"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "73/2021/QH14"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "120/2025/QH15",
+    "01/07/2026"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-018",
+  "question_type": "version",
+  "domain": "an_ninh_mang",
+  "question": "Luật An ninh mạng số 24/2018/QH14 hiện nay còn hiệu lực không? Văn bản nào thay thế và từ khi nào?",
+  "trap_type": "replaced",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2026-10-16",
+  "date_rationale": "Hỏi \"hiện nay còn hiệu lực không\" cho văn bản đã bị thay (ngày thay thế 2026-07-01 hoặc sớm hơn) nên dùng ngày sau thay thế; Luật mới hiệu lực 2026-07-01 nên ngày phải >= 2026-07-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ44.2 ✓"
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "116/2025/QH15",
+   "01/07/2026"
+  ],
+  "expected_behavior": "Trả lời: văn bản đã hết hiệu lực (ngày cuối còn hiệu lực), nêu văn bản thay thế và ngày hiệu lực của nó; có Version Note.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "24/2018/QH14",
+    "article_id": "43"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "116/2025/QH15",
+     "article_id": "44"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "24/2018/QH14"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "116/2025/QH15",
+    "01/07/2026"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-019",
+  "question_type": "version",
+  "domain": "giao_duc",
+  "question": "Nghị định số 81/2021/NĐ-CP về cơ chế thu, quản lý học phí hiện nay còn hiệu lực không? Văn bản nào thay thế?",
+  "trap_type": "replaced",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2026-10-16",
+  "date_rationale": "Hỏi \"hiện nay còn hiệu lực không\" cho văn bản đã bị thay (ngày thay thế 2026-07-01 hoặc sớm hơn) nên dùng ngày sau thay thế; ngày phải >= ngày văn bản thay thế có hiệu lực (NĐ 81/2021 -> >= 2025-09-03; NĐ 62/2021 -> >= 2025-01-10); tại mốc chung 2025-06-01 NĐ 81/2021 còn hiệu lực nên không dùng được.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ29.1 ✓ (hiệu lực từ ngày ký 2025-09-03; thay NĐ 81/2021 và NĐ 97/2023) | Lưu ý: NĐ 81/2021 hết hiệu lực 2025-09-02 (ngày cuối)."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "238/2025/NĐ-CP",
+   "thay thế Nghị định số 81/2021/NĐ-CP"
+  ],
+  "expected_behavior": "Trả lời: văn bản đã hết hiệu lực (ngày cuối còn hiệu lực), nêu văn bản thay thế và ngày hiệu lực của nó; có Version Note.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "81/2021/NĐ-CP",
+    "article_id": "33"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "238/2025/NĐ-CP",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "81/2021/NĐ-CP"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "238/2025/NĐ-CP",
+    "thay thế Nghị định số 81/2021/NĐ-CP"
+   ]
+  }
+ },
+ {
+  "id": "v2-ver-020",
+  "question_type": "version",
+  "domain": "cu_tru",
+  "question": "Nghị định số 62/2021/NĐ-CP quy định chi tiết một số điều Luật Cư trú hiện nay còn hiệu lực không?",
+  "trap_type": "replaced",
+  "original_question_date": "2026-10-16",
+  "proposed_question_date": "2026-10-16",
+  "date_rationale": "Hỏi \"hiện nay còn hiệu lực không\" cho văn bản đã bị thay (ngày thay thế 2026-07-01 hoặc sớm hơn) nên dùng ngày sau thay thế; ngày phải >= ngày văn bản thay thế có hiệu lực (NĐ 81/2021 -> >= 2025-09-03; NĐ 62/2021 -> >= 2025-01-10); tại mốc chung 2025-06-01 NĐ 81/2021 còn hiệu lực nên không dùng được.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ15.1-2 ✓ 2025-01-10 | NĐ 62/2021 ngày cuối 2025-01-09."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "154/2024/NĐ-CP",
+   "10/01/2025"
+  ],
+  "expected_behavior": "Trả lời: văn bản đã hết hiệu lực (ngày cuối còn hiệu lực), nêu văn bản thay thế và ngày hiệu lực của nó; có Version Note.",
+  "distractor_evidence_proposed": [
+   {
+    "law_id": "62/2021/NĐ-CP",
+    "article_id": "15"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "154/2024/NĐ-CP",
+     "article_id": "15"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [
+    "62/2021/NĐ-CP"
+   ],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM.",
+   "answer_text_must_contain": [
+    "154/2024/NĐ-CP",
+    "10/01/2025"
+   ]
+  }
+ },
+ {
+  "id": "v2-cmp-002",
+  "question_type": "compare",
+  "domain": "du_lich",
+  "question": "Công ty tôi định mở dịch vụ lữ hành chỉ đưa khách nước ngoài vào Việt Nam, sau này muốn đưa thêm khách Việt đi nước ngoài. Theo Nghị định 168/2017, tiền ký quỹ mỗi trường hợp là bao nhiêu và Luật Du lịch yêu cầu gì về ký quỹ?",
+  "trap_type": "current",
+  "original_question_date": "2021-06-01",
+  "proposed_question_date": "2021-06-01",
+  "date_rationale": "Giữ 2021-06-01: NĐ 94/2021 (2021-10-28) giảm ký quỹ 80% đến 2023-12-31; sau đó trở lại mức NĐ 168/2017 nên 2025-06-01 cho cùng đáp án nhưng chưa xác minh nghị định sửa khác -> giữ mốc đã kiểm chứng.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ14.2 NĐ 168 gốc: 250 triệu / 500 triệu ✓"
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "Ký quỹ kinh doanh lữ hành quốc tế tại ngân hàng (Điều 31 Luật Du lịch)",
+   "Khách quốc tế đến Việt Nam: 250.000.000 đồng",
+   "Khách ra nước ngoài: 500.000.000 đồng",
+   "Cả hai: 500.000.000 đồng"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "09/2017/QH14",
+     "article_id": "31"
+    },
+    {
+     "law_id": "168/2017/NĐ-CP",
+     "article_id": "14"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cmp-005",
+  "question_type": "compare",
+  "domain": "ma_tuy",
+  "question": "Theo Luật Phòng, chống ma túy 2021, người nghiện đăng ký cai nghiện tại gia đình, cộng đồng thì cai trong bao lâu, và người từ đủ 18 tuổi rơi vào trường hợp nào thì bị đưa vào cơ sở cai nghiện bắt buộc?",
+  "trap_type": "current",
+  "original_question_date": "2025-03-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-03-01; Luật 81/2025 và 86/2025 chỉ hiệu lực từ 2025-07-01).",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "Cai nghiện tự nguyện tại gia đình, cộng đồng: 06 đến 12 tháng",
+   "Bắt buộc khi không đăng ký/không thực hiện/tự ý chấm dứt cai tự nguyện",
+   "Hoặc bị phát hiện sử dụng ma túy trong thời gian cai tự nguyện"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "73/2021/QH14",
+     "article_id": "30"
+    },
+    {
+     "law_id": "73/2021/QH14",
+     "article_id": "32"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cmp-006",
+  "question_type": "compare",
+  "domain": "giao_duc",
+  "question": "Theo Luật Giáo dục 2019 và Nghị định 238/2025, con tôi học tiểu học và con khác học lớp 9 ở trường công lập thì có phải đóng học phí không?",
+  "trap_type": "current",
+  "original_question_date": "2025-10-01",
+  "proposed_question_date": "2025-10-01",
+  "date_rationale": "Phải sau 2025-09-03 (NĐ 238/2025 mới ban hành) và trước 2026-01-01 (Luật 123/2025 sửa Đ99) -> giữ 2025-10-01. Là ngoại lệ so với mốc chung.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "Tiểu học công lập không phải đóng học phí (Luật Giáo dục)",
+   "THCS miễn học phí theo lộ trình do Chính phủ quy định",
+   "Nghị định 238/2025 Điều 15: học sinh phổ thông trường công lập được miễn học phí"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "99"
+    },
+    {
+     "law_id": "238/2025/NĐ-CP",
+     "article_id": "15"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cmp-009",
+  "question_type": "compare",
+  "domain": "vien_chuc",
+  "question": "Theo Nghị định 115/2020, thi tuyển và xét tuyển viên chức khác nhau thế nào ở vòng 1?",
+  "trap_type": "current",
+  "original_question_date": "2021-06-01",
+  "proposed_question_date": "2021-06-01",
+  "date_rationale": "NĐ 115/2020 bị NĐ 85/2023 sửa (2023-12-07) chưa rõ Điều; giữ mốc cũ đã tương thích với text kho.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "Thi tuyển: vòng 1 thi trắc nghiệm kiến thức chung trên máy vi tính",
+   "Xét tuyển: vòng 1 kiểm tra điều kiện dự tuyển tại Phiếu đăng ký",
+   "Cả hai gồm 2 vòng"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "115/2020/NĐ-CP",
+     "article_id": "9"
+    },
+    {
+     "law_id": "115/2020/NĐ-CP",
+     "article_id": "11"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-exc-005",
+  "question_type": "exception",
+  "domain": "vien_chuc",
+  "question": "Em 16 tuổi, đang tập bơi chuyên nghiệp, muốn dự tuyển viên chức vào đơn vị sự nghiệp công lập về thể thao. Theo Luật Viên chức 2010 và Nghị định 115/2020, em có được dự tuyển không?",
+  "trap_type": "current",
+  "original_question_date": "2021-06-01",
+  "proposed_question_date": "2021-06-01",
+  "date_rationale": "NĐ 115/2020 bị NĐ 85/2023 sửa (2023-12-07) chưa rõ Điều; giữ mốc cũ đã tương thích với text kho.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "Điều kiện chung: từ đủ 18 tuổi (Luật Viên chức Điều 22)",
+   "Ngoại lệ NĐ 115/2020 Điều 5: lĩnh vực văn hóa, nghệ thuật, thể dục, thể thao từ đủ 15 tuổi",
+   "Phải có đồng ý bằng văn bản của người đại diện theo pháp luật"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "58/2010/QH12",
+     "article_id": "22"
+    },
+    {
+     "law_id": "115/2020/NĐ-CP",
+     "article_id": "5"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-001",
+  "question_type": "everyday",
+  "domain": "hinh_su",
+  "question": "Em trai tôi 15 tuổi. Bạn tôi nói người từ 14 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm. Đúng hay sai?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Từ đủ 14 đến dưới 16 tuổi chỉ chịu trách nhiệm hình sự về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc các điều liệt kê",
+   "Chịu trách nhiệm về mọi tội phạm là từ đủ 16 tuổi trở lên"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "12"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-002",
+  "question_type": "everyday",
+  "domain": "hinh_su",
+  "question": "Tôi lấy trộm chiếc điện thoại của người khác trị giá khoảng 8 triệu đồng, chưa từng bị xử lý và không có tình tiết đặc biệt nào. Theo Bộ luật Hình sự (văn bản hợp nhất 2017), mức hình phạt theo khoản 1 Điều 173 là gì?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Tài sản trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng",
+   "Cải tạo không giam giữ đến 03 năm hoặc tù từ 06 tháng đến 03 năm"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "173"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-003",
+  "question_type": "everyday",
+  "domain": "an_ninh_mang",
+  "question": "Theo Luật An ninh mạng 2018, mạng xã hội nước ngoài thu thập dữ liệu cá nhân của người dùng ở Việt Nam thì có phải lưu dữ liệu đó tại Việt Nam và đặt văn phòng ở Việt Nam không?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Phải lưu trữ dữ liệu tại Việt Nam trong thời gian theo quy định của Chính phủ",
+   "Doanh nghiệp ngoài nước phải đặt chi nhánh hoặc văn phòng đại diện tại Việt Nam"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "26"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-004",
+  "question_type": "everyday",
+  "domain": "an_ninh_mang",
+  "question": "Công ty tôi vận hành một diễn đàn trực tuyến. Lúc 08 giờ sáng thứ Hai, lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an gửi yêu cầu gỡ một bài đăng có nội dung xuyên tạc, phỉ báng chính quyền nhân dân. Theo Luật An ninh mạng 2018, chậm nhất đến thời điểm nào công ty phải ngăn chặn việc chia sẻ và xóa bài đăng đó?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Chậm nhất 24 giờ kể từ thời điểm có yêu cầu (tức 08 giờ sáng thứ Ba)"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "26"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-005",
+  "question_type": "everyday",
+  "domain": "giao_duc",
+  "question": "Theo khoản 1 Điều 14 Luật Giáo dục 2019 (văn bản trước các sửa đổi có hiệu lực từ năm 2026), giáo dục trung học cơ sở là giáo dục bắt buộc. Đúng hay sai?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ14.1 bản trước Luật 123/2025 (hiệu lực 2026-01-01): chỉ tiểu học bắt buộc -> \"Sai\" đúng tại 2025-06-01; câu đã ghi rõ phiên bản."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Giáo dục tiểu học là giáo dục bắt buộc",
+   "Nhà nước thực hiện phổ cập giáo dục trung học cơ sở (văn bản không gọi là giáo dục bắt buộc)"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "14"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-006",
+  "question_type": "everyday",
+  "domain": "giao_duc",
+  "question": "Con tôi sắp vào lớp một và sau này lên lớp sáu. Theo Luật Giáo dục 2019, tuổi của học sinh vào học lớp một và lớp sáu là bao nhiêu?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Lớp một: 06 tuổi",
+   "Lớp sáu: 11 tuổi",
+   "Tính theo năm"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "28"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-010",
+  "question_type": "everyday",
+  "domain": "lao_dong",
+  "question": "Quán của gia đình tôi muốn mời một bé 12 tuổi biểu diễn ca hát. Theo Thông tư 09/2020, có được sử dụng người chưa đủ 13 tuổi không và cần ai đồng ý?",
+  "trap_type": "current",
+  "original_question_date": "2025-01-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Không có đổi luật liên quan giữa ngày hiện tại của item và 2025-06-01; chuyển về mốc chung. (item hiện đặt 2025-01-01). TT 08/2023 chỉ sửa Đ6.2, không chạm Đ3.6/Đ5.2.",
+  "gold_check": {
+   "status": "ok_with_notes",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "fix",
+  "confidence": "high",
+  "fix": "Đổi question_date -> 2025-06-01.",
+  "key_facts_proposed": [
+   "Chỉ công việc nghệ thuật, thể dục, thể thao",
+   "Phải có sự đồng ý của Sở Lao động - Thương binh và Xã hội",
+   "Hộ gia đình, cá nhân: Sở nơi đăng ký thường trú hoặc tạm trú"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "09/2020/TT-BLĐTBXH",
+     "article_id": "3"
+    },
+    {
+     "law_id": "09/2020/TT-BLĐTBXH",
+     "article_id": "5"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-011",
+  "question_type": "everyday",
+  "domain": "lao_dong",
+  "question": "Theo Nghị định 12/2022/NĐ-CP, công ty trả lương thử việc bằng 70% lương của công việc đó thì bị phạt tiền bao nhiêu?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "NĐ 12/2022 Đ10.2, Đ6.1 trong kho; hết hiệu lực 2026-09-09 nhưng còn hiệu lực ở 2025-06-01."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Trả lương thử việc thấp hơn 85% mức lương công việc",
+   "Phạt 2.000.000 đến 5.000.000 đồng với cá nhân",
+   "Tổ chức bị phạt gấp 02 lần"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "12/2022/NĐ-CP",
+     "article_id": "10"
+    },
+    {
+     "law_id": "12/2022/NĐ-CP",
+     "article_id": "6"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-012",
+  "question_type": "everyday",
+  "domain": "lao_dong",
+  "question": "Theo Nghị định 12/2022/NĐ-CP, một cá nhân thuê lao động chưa thành niên mà không lập sổ theo dõi riêng thì bị phạt tiền bao nhiêu?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Không lập sổ theo dõi riêng khi sử dụng lao động chưa thành niên",
+   "Phạt 1.000.000 đến 2.000.000 đồng"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "12/2022/NĐ-CP",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-013",
+  "question_type": "everyday",
+  "domain": "cu_tru",
+  "question": "Vợ tôi vừa sinh con và đã có giấy khai sinh. Theo Nghị định 154/2024, trong thời hạn bao lâu phải làm thủ tục đăng ký thường trú cho bé?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Tối đa 60 ngày kể từ ngày đăng ký khai sinh",
+   "Cha, mẹ, chủ hộ hoặc người giám hộ thực hiện"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "154/2024/NĐ-CP",
+     "article_id": "7"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-019",
+  "question_type": "everyday",
+  "domain": "vien_chuc",
+  "question": "Tôi trúng tuyển viên chức vào vị trí yêu cầu trình độ cao đẳng. Theo Nghị định 115/2020, tôi tập sự bao lâu, và nếu nghỉ ốm 20 ngày thì thời gian đó có tính vào tập sự không?",
+  "trap_type": "current",
+  "original_question_date": "2023-06-01",
+  "proposed_question_date": "2023-06-01",
+  "date_rationale": "Trước NĐ 85/2023 (2023-12-07) sửa NĐ 115/2020; giữ.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "Cao đẳng: tập sự 09 tháng",
+   "Nghỉ ốm từ 14 ngày trở lên không tính vào thời gian tập sự"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "115/2020/NĐ-CP",
+     "article_id": "21"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-020",
+  "question_type": "everyday",
+  "domain": "vien_chuc",
+  "question": "Tôi là con thương binh và cũng đã hoàn thành nghĩa vụ quân sự, đăng ký thi tuyển viên chức. Theo Nghị định 115/2020, tôi được cộng bao nhiêu điểm ưu tiên?",
+  "trap_type": "current",
+  "original_question_date": "2023-06-01",
+  "proposed_question_date": "2023-06-01",
+  "date_rationale": "Trước NĐ 85/2023 (2023-12-07) sửa NĐ 115/2020; giữ.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "Con thương binh: cộng 5 điểm vào kết quả điểm vòng 2",
+   "Thuộc nhiều diện ưu tiên chỉ được cộng điểm ưu tiên cao nhất"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "115/2020/NĐ-CP",
+     "article_id": "6"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-032",
+  "question_type": "everyday",
+  "domain": "ma_tuy",
+  "question": "Heroin thuộc danh mục chất ma túy nào theo Nghị định 57/2022?",
+  "trap_type": "current",
+  "original_question_date": "2023-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "NĐ 57/2022 Danh mục I Heroin; NĐ 90/2024 (2024-07-17) chỉ bổ sung Danh mục IIC nên không ảnh hưởng."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Danh mục I",
+   "Mục IA",
+   "STT 9 Heroin"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "57/2022/NĐ-CP",
+     "article_id": "Phụ lục - Danh mục I"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-034",
+  "question_type": "everyday",
+  "domain": "vien_chuc",
+  "question": "Tôi là viên chức ký hợp đồng làm việc không xác định thời hạn tại một đơn vị sự nghiệp công lập. Sau trận lũ lớn, đơn vị buộc phải thu hẹp quy mô khiến vị trí việc làm của tôi không còn, và đơn vị chấm dứt hợp đồng làm việc với tôi. Theo Luật Viên chức 2010, đơn vị phải báo trước cho tôi ít nhất bao nhiêu ngày?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Luật VC 2010 Đ29.2 không bị Luật 52/2019 sửa (52/2019 chỉ thêm điểm e vào Đ29.1)."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Hợp đồng không xác định thời hạn: báo trước ít nhất 45 ngày",
+   "Hợp đồng xác định thời hạn: ít nhất 30 ngày"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "58/2010/QH12",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-035",
+  "question_type": "everyday",
+  "domain": "ma_tuy",
+  "question": "Theo Luật Phòng, chống ma túy 2021, những ai bị xét nghiệm chất ma túy trong cơ thể?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Người bị phát hiện sử dụng trái phép chất ma túy",
+   "Người có căn cứ cho rằng sử dụng trái phép chất ma túy",
+   "Người sử dụng trái phép chất ma túy đang trong thời hạn quản lý",
+   "Người đang bị áp dụng biện pháp giáo dục tại xã, phường, thị trấn, đang cai nghiện, điều trị nghiện thay thế hoặc đang trong thời hạn quản lý sau cai nghiện"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "73/2021/QH14",
+     "article_id": "22"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-037",
+  "question_type": "everyday",
+  "domain": "cu_tru",
+  "question": "Bạn tôi đến ngủ nhà tôi lúc 23 giờ 30 phút. Theo Luật Cư trú 2020, việc thông báo lưu trú phải thực hiện trước mấy giờ?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Đến lưu trú sau 23 giờ: thông báo trước 08 giờ ngày hôm sau"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "68/2020/QH14",
+     "article_id": "30"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-038",
+  "question_type": "everyday",
+  "domain": "an_ninh_mang",
+  "question": "Một nền tảng chia sẻ video phát hiện có clip nội dung gây nguy hại cho trẻ em đang được chia sẻ trên dịch vụ do mình cung cấp. Theo Luật An ninh mạng 2018, nền tảng phải xử lý thế nào và phải thông báo, phối hợp với ai?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Ngăn chặn chia sẻ và xóa bỏ thông tin gây nguy hại cho trẻ em",
+   "Kịp thời thông báo, phối hợp với lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-cov-040",
+  "question_type": "everyday",
+  "domain": "giao_duc",
+  "question": "Học sinh, sinh viên đi tham quan bảo tàng hoặc di tích lịch sử thì có được miễn, giảm giá vé không theo Luật Giáo dục 2019?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Được miễn, giảm giá vé dịch vụ công cộng (giao thông, giải trí, bảo tàng, di tích)",
+   "Theo quy định của Chính phủ"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "86"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-040",
+  "question_type": "compare",
+  "domain": "lao_dong",
+  "question": "Hợp đồng lao động không xác định thời hạn: người lao động và công ty báo trước khi chấm dứt có khác nhau không?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "45/2019/QH14",
+     "article_id": "35"
+    },
+    {
+     "law_id": "45/2019/QH14",
+     "article_id": "36"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-041",
+  "question_type": "compare",
+  "domain": "lao_dong",
+  "question": "Năm tuổi nghỉ hưu cuối cùng (nam 62, nữ 60) trong Bộ luật Lao động và trong Nghị định 135/2020 có trùng nhau không?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "45/2019/QH14",
+     "article_id": "169"
+    },
+    {
+     "law_id": "135/2020/NĐ-CP",
+     "article_id": "4"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-043",
+  "question_type": "everyday",
+  "domain": "hinh_su",
+  "question": "Cháu tôi 15 tuổi. Nghe nói từ 14 tuổi là phải chịu trách nhiệm hình sự về tất cả các tội, nhận định này đúng hay sai?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": false,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Từ đủ 14 đến dưới 16 tuổi chỉ chịu trách nhiệm hình sự về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc các điều liệt kê",
+   "Chịu trách nhiệm về mọi tội phạm là từ đủ 16 tuổi trở lên"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "01/VBHN-VPQH",
+     "article_id": "12"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-044",
+  "question_type": "everyday",
+  "domain": "an_ninh_mang",
+  "question": "Một mạng xã hội của nước ngoài thu thập thông tin cá nhân người dùng Việt Nam thì theo Luật An ninh mạng 2018 có bị bắt lưu dữ liệu ở Việt Nam và mở văn phòng đại diện tại đây không?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Phải lưu trữ dữ liệu tại Việt Nam trong thời gian theo quy định của Chính phủ",
+   "Doanh nghiệp ngoài nước phải đặt chi nhánh hoặc văn phòng đại diện tại Việt Nam"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "24/2018/QH14",
+     "article_id": "26"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-045",
+  "question_type": "everyday",
+  "domain": "giao_duc",
+  "question": "Theo khoản 1 Điều 14 Luật Giáo dục 2019 (văn bản trước các sửa đổi có hiệu lực từ năm 2026), nhận định \"trung học cơ sở là bậc học bắt buộc\" đúng hay sai?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Đ14.1 bản trước Luật 123/2025 (hiệu lực 2026-01-01): chỉ tiểu học bắt buộc -> \"Sai\" đúng tại 2025-06-01; câu đã ghi rõ phiên bản."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Giáo dục tiểu học là giáo dục bắt buộc",
+   "Nhà nước thực hiện phổ cập giáo dục trung học cơ sở (không phải giáo dục bắt buộc)"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "14"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-046",
+  "question_type": "everyday",
+  "domain": "giao_duc",
+  "question": "Theo Luật Giáo dục 2019, trẻ bao nhiêu tuổi thì được vào lớp 1, và vào lớp 6 thì mấy tuổi?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Lớp một: 06 tuổi",
+   "Lớp sáu: 11 tuổi",
+   "Tính theo năm"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "28"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-049",
+  "question_type": "everyday",
+  "domain": "lao_dong",
+  "question": "Nghị định 12/2022/NĐ-CP phạt bao nhiêu khi công ty chỉ trả 70% lương cho người đang thử việc?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Trả lương thử việc thấp hơn 85% mức lương công việc",
+   "Phạt 2.000.000 đến 5.000.000 đồng với cá nhân",
+   "Tổ chức bị phạt gấp 02 lần"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "12/2022/NĐ-CP",
+     "article_id": "10"
+    },
+    {
+     "law_id": "12/2022/NĐ-CP",
+     "article_id": "6"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-050",
+  "question_type": "everyday",
+  "domain": "cu_tru",
+  "question": "Con mới sinh xong và đã có giấy khai sinh. Nghị định 154/2024 cho tối đa bao nhiêu ngày để đăng ký thường trú cho cháu?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Tối đa 60 ngày kể từ ngày đăng ký khai sinh",
+   "Cha, mẹ, chủ hộ hoặc người giám hộ thực hiện"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "154/2024/NĐ-CP",
+     "article_id": "7"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-052",
+  "question_type": "everyday",
+  "domain": "vien_chuc",
+  "question": "Trúng viên chức vị trí yêu cầu bằng cao đẳng thì theo Nghị định 115/2020 phải tập sự mấy tháng? Nếu mình ốm nghỉ 20 ngày thì có được cộng vào thời gian tập sự không?",
+  "trap_type": "current",
+  "original_question_date": "2023-06-01",
+  "proposed_question_date": "2023-06-01",
+  "date_rationale": "Trước NĐ 85/2023 (2023-12-07) sửa NĐ 115/2020; giữ.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "medium",
+  "key_facts_proposed": [
+   "Cao đẳng: tập sự 09 tháng",
+   "Nghỉ ốm từ 14 ngày trở lên không tính vào thời gian tập sự"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "115/2020/NĐ-CP",
+     "article_id": "21"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-058",
+  "question_type": "everyday",
+  "domain": "vien_chuc",
+  "question": "Em làm viên chức theo hợp đồng làm việc không xác định thời hạn ở một đơn vị sự nghiệp công lập. Do lũ lụt, đơn vị phải thu hẹp quy mô nên vị trí việc làm của em không còn và đơn vị chấm dứt hợp đồng làm việc với em. Theo Luật Viên chức 2010, em được báo trước tối thiểu mấy ngày?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": "Luật VC 2010 Đ29.2 không bị Luật 52/2019 sửa (52/2019 chỉ thêm điểm e vào Đ29.1)."
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Hợp đồng không xác định thời hạn: báo trước ít nhất 45 ngày",
+   "Hợp đồng xác định thời hạn: ít nhất 30 ngày"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "58/2010/QH12",
+     "article_id": "29"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ },
+ {
+  "id": "v2-para-060",
+  "question_type": "everyday",
+  "domain": "cu_tru",
+  "question": "Theo Luật Cư trú 2020, người bạn đến chỗ tôi ở lúc 23 giờ 30 thì tôi phải thông báo lưu trú chậm nhất lúc nào?",
+  "trap_type": "current",
+  "original_question_date": "2025-06-01",
+  "proposed_question_date": "2025-06-01",
+  "date_rationale": "Câu đặt ở mốc chung; văn bản được trích đang hiệu lực và nội dung Điều không bị sửa trước 2025-06-01.",
+  "gold_check": {
+   "status": "ok",
+   "quotes_verified_in_fulltext_cache": true,
+   "notes": ""
+  },
+  "depends_on_text_signal": true,
+  "verdict": "keep",
+  "confidence": "high",
+  "key_facts_proposed": [
+   "Đến lưu trú sau 23 giờ: thông báo trước 08 giờ ngày hôm sau"
+  ],
+  "expected_behavior": "Trả lời theo gold evidence, tại question_date văn bản đang hiệu lực.",
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "68/2020/QH14",
+     "article_id": "30"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  }
+ }
+]

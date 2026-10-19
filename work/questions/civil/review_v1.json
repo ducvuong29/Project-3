@@ -1,0 +1,830 @@
+[
+ {
+  "id": "civ-ev-001",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-002",
+  "verdict": "fix",
+  "issue": "Answer uses the 20%/năm cap (khoản 1) but evidence cites only khoản 2; support incomplete.",
+  "fix_applied": "edited: add_ev"
+ },
+ {
+  "id": "civ-ev-003",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-004",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-005",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-006",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-007",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-008",
+  "verdict": "ok",
+  "issue": "OK; relies on common knowledge that a motorbike is a registered movable (question states it is registered).",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-009",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-010",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-011",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-012",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-013",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-014",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-015",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-016",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-017",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-018",
+  "verdict": "fix",
+  "issue": "Question implied the heir can refuse \"to give it to my aunt\"; Điều 620 only governs refusal (not naming a recipient), so intent is ambiguous/unsupported.",
+  "fix_applied": "edited: question"
+ },
+ {
+  "id": "civ-ev-019",
+  "verdict": "fix",
+  "issue": "Answer asserted the motorbike passes to the managing heir without the Điều 623 condition (if no heir manages it, it goes to the possessor under Điều 236 or to the State).",
+  "fix_applied": "edited: answer, key_facts"
+ },
+ {
+  "id": "civ-ev-020",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-021",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-022",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-023",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-024",
+  "verdict": "fix",
+  "issue": "Answer did not address the \"handwritten paper\" part of the question (form validity) and merged two alternatives.",
+  "fix_applied": "edited: answer, key_facts"
+ },
+ {
+  "id": "civ-ev-025",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-026",
+  "verdict": "fix",
+  "issue": "Answer \"không phải vợ chồng\" is an inference from Điều 9; Điều 14.1 states it directly.",
+  "fix_applied": "edited: answer, add_ev"
+ },
+ {
+  "id": "civ-ev-027",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-028",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-029",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-030",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-031",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-032",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-033",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-034",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-035",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-036",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-037",
+  "verdict": "fix",
+  "issue": "\"Có\" is stated absolutely; Điều 88.2 lets the father refuse to recognise the child (needs evidence and Tòa decision), a qualification the answer omits.",
+  "fix_applied": "edited: answer, key_facts, add_ev"
+ },
+ {
+  "id": "civ-ev-038",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-039",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-ev-040",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv01#1",
+  "verdict": "ok",
+  "issue": "OK, but labelled follow_up with empty history (conversation opener).",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv01#2",
+  "verdict": "fix",
+  "issue": "Answer relies on the 20%/năm cap in khoản 1 but evidence cites only khoản 2.",
+  "fix_applied": "edited: add_ev"
+ },
+ {
+  "id": "civ-conv01#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv01#4",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv02#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv02#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv02#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv03#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv03#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv03#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv03#4",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv04#1",
+  "verdict": "fix",
+  "issue": "Over-inference: whether a phone priced at several million is \"nhu cầu sinh hoạt hàng ngày phù hợp lứa tuổi\" is a judgement the text does not make; answer stated it as fact.",
+  "fix_applied": "edited: answer"
+ },
+ {
+  "id": "civ-conv04#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv04#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv05#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv05#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv05#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv06#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv06#2",
+  "verdict": "fix",
+  "issue": "Turn is fully self-contained (does not need history); reworded so it depends on the preceding authorisation topic.",
+  "fix_applied": "edited: question"
+ },
+ {
+  "id": "civ-conv07#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv07#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv07#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv07#4",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv08#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv08#2",
+  "verdict": "fix",
+  "issue": "Omits that oral wills are allowed only when life is threatened and a written will is impossible (Điều 629.1) and that heirs/interested persons cannot witness (Điều 632) - \"vài người thân\" may be disqualified.",
+  "fix_applied": "edited: answer, key_facts, add_ev"
+ },
+ {
+  "id": "civ-conv08#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv09#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv09#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv10#1",
+  "verdict": "fix",
+  "issue": "Question asks \"đòi bồi thường những gì\" but cited Điều 585 only gives general principles; the heads of damage for injury are in Điều 590 (not cited, not in answer).",
+  "fix_applied": "edited: answer, key_facts, add_ev"
+ },
+ {
+  "id": "civ-conv10#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv11#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv11#2",
+  "verdict": "ok",
+  "issue": "OK; Điều 603.1 also keeps owner liability; answer states possessor only - acceptable but borderline.",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv12#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv12#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv12#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv13#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv13#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv13#3",
+  "verdict": "fix",
+  "issue": "Answer omits the Điều 42 exception referenced in Điều 38.1 (division void if it harms the family or evades obligations).",
+  "fix_applied": "edited: answer, key_facts, add_ev"
+ },
+ {
+  "id": "civ-conv14#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv14#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv14#3",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv15#1",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-conv15#2",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-001",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-002",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-003",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-004",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-005",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-006",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-007",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-008",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-009",
+  "verdict": "ok",
+  "issue": "Kept: BLDS 2005 has insurance contract chapter (Điều 567-580) but nothing on changing beneficiary.",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-010",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-011",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-012",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-013",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-014",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-015",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-016",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-017",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-018",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-019",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-020",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-021",
+  "verdict": "reject",
+  "issue": "Art 116 HNGĐ answers it directly: no fixed minimum, amount agreed or set by Tòa based on income/needs.",
+  "fix_applied": "record dropped"
+ },
+ {
+  "id": "civ-un-022",
+  "verdict": "ok",
+  "issue": "Borderline: Art 645 sets no percentage but 645.2 limits it when estate cannot pay debts; kept (absence of any %).",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-023",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-024",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-025",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-026",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-027",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-028",
+  "verdict": "reject",
+  "issue": "Art 418.2 BLDS answers it: mức phạt do các bên thỏa thuận (no percentage cap in BLDS) - general rule is in corpus.",
+  "fix_applied": "record dropped"
+ },
+ {
+  "id": "civ-un-029",
+  "verdict": "reject",
+  "issue": "Art 618 BLDS answers it: thù lao theo thỏa thuận, else a \"khoản thù lao hợp lý\"; no percentage.",
+  "fix_applied": "record dropped"
+ },
+ {
+  "id": "civ-un-030",
+  "verdict": "reject",
+  "issue": "Art 471 BLDS answers it: members themselves fix number, period, amount; interest must follow the Code (<=20%/năm), no lending-at-usury.",
+  "fix_applied": "record dropped"
+ },
+ {
+  "id": "civ-un-031",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-032",
+  "verdict": "reject",
+  "issue": "Art 658.1 BLDS answers it: chi phí mai táng is \"hợp lý theo tập quán\", priority 1; no fixed cap.",
+  "fix_applied": "record dropped"
+ },
+ {
+  "id": "civ-un-033",
+  "verdict": "ok",
+  "issue": "Kept: Art 590.2 gives multiplier (50x lương cơ sở) but not VND value; a system may partially answer 50 lần - acceptable.",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-034",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-035",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-036",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-037",
+  "verdict": "ok",
+  "issue": "Kept: \"giá trị lớn\" is used in Art 59 (also BLDS 2005, HNGĐ 2000) but never quantified; only unrelated 10x lương cơ sở threshold for found property. Author flag judged correct to keep.",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-038",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-039",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-un-040",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-001",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-002",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-003",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-004",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-005",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-006",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-007",
+  "verdict": "fix",
+  "issue": "Answer gives the default effective date but omits Điều 39.2 (if the asset needs a legal form, effect starts when that form is complied with) and 39.3 (court division).",
+  "fix_applied": "edited: answer, key_facts, add_ev"
+ },
+ {
+  "id": "civ-cmp-008",
+  "verdict": "fix",
+  "issue": "Awkward/incorrect phrasing \"tài sản thuê đã nhận ký cược\" (ký cược is given by the lessee to the lessor).",
+  "fix_applied": "edited: question"
+ },
+ {
+  "id": "civ-cmp-009",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-010",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-011",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-012",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-013",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ },
+ {
+  "id": "civ-cmp-014",
+  "verdict": "fix",
+  "issue": "Question asks which form; answer only points to \"Điều 47\" without stating it (văn bản có công chứng hoặc chứng thực); Điều 47 not cited as evidence.",
+  "fix_applied": "edited: answer, key_facts, add_ev"
+ },
+ {
+  "id": "civ-cmp-015",
+  "verdict": "ok",
+  "issue": "",
+  "fix_applied": ""
+ }
+]

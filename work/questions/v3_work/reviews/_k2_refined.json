@@ -1,0 +1,284 @@
+{
+ "gold_low": [
+  [
+   "alqac_1021",
+   "dev",
+   0.923,
+   "03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm",
+   [
+    "kể"
+   ]
+  ],
+  [
+   "alqac_1385",
+   "dev",
+   0.971,
+   "1. Người thành niên do tình trạng thể chất hoặc tinh thần mà không đủ khả năng nhận thức, làm chủ hành vi nhưng chưa đến mức mất năng lực hành vi dân sự thì theo yêu cầu của người này, người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, trên cơ sở kết luận giám định pháp y tâm thần, Tòa án ra quyết định tuyên bố người này là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ, xác định quyền, nghĩa vụ của người giám hộ.",
+   [
+    "khó",
+    "khăn"
+   ]
+  ],
+  [
+   "alqac_1397",
+   "dev",
+   0.963,
+   "a) Hình ảnh được sử dụng vì lợi ích quốc gia, dân tộc, lợi ích công cộng;\n\nb) Hình ảnh được sử dụng từ các hoạt động công cộng, bao gồm hội nghị, hội thảo, hoạt động thi đấu thể thao, biểu diễn nghệ thuật và hoạt động công cộng khác mà không làm tổn hại đến danh dự, nhân phẩm, uy tín của người có hình ảnh.",
+   [
+    "bao",
+    "gồm"
+   ]
+  ],
+  [
+   "alqac_1404",
+   "dev",
+   0.86,
+   "Việc đại diện cho Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở trung ương, ở địa phương tham gia quan hệ dân sự được thực hiện theo quy định của pháp luật về chức năng, nhiệm vụ, quyền hạn và tổ chức bộ máy của cơ quan nhà nước. Việc đại diện thông qua cá nhân, pháp nhân khác chỉ được thực hiện trong các trường hợp và theo trình tự, thủ tục do pháp luật quy định.",
+   [
+    "cộng",
+    "hòa",
+    "xã",
+    "hội",
+    "chủ",
+    "nghĩa",
+    "việt",
+    "nam"
+   ]
+  ],
+  [
+   "alqac_1411",
+   "test",
+   0.878,
+   "Một tổ chức được công nhận là pháp nhân khi có đủ các điều kiện sau đây:\n\na) Được thành lập theo quy định của Bộ luật này, luật khác có liên quan;\n\nb) Có cơ cấu tổ chức theo quy định tại Điều 83 của Bộ luật này;\n\nc) Có tài sản độc lập với cá nhân, pháp nhân khác và tự chịu trách nhiệm bằng tài sản của mình;\n\nd) Nhân danh mình tham gia quan hệ pháp luật một cách độc lập.",
+   [
+    "công",
+    "nhận",
+    "đủ",
+    "kiện",
+    "sau",
+    "đây"
+   ]
+  ],
+  [
+   "alqac_1413",
+   "test",
+   0.935,
+   "Bất động sản bao gồm:\n\na) Đất đai;\n\nb) Nhà, công trình xây dựng gắn liền với đất đai;\n\nc) Tài sản khác gắn liền với đất đai, nhà, công trình xây dựng;\n\nd) Tài sản khác theo quy định của pháp luật.",
+   [
+    "bao",
+    "gồm"
+   ]
+  ],
+  [
+   "alqac_1423",
+   "test",
+   0.931,
+   "Pháp nhân giải thể trong trường hợp sau đây:\n\na) Theo quy định của điều lệ;\n\nb) Theo quyết định của cơ quan nhà nước có thẩm quyền;\n\nc) Hết thời hạn hoạt động được ghi trong điều lệ hoặc trong quyết định của cơ quan nhà nước có thẩm quyền;\n\nd) Trường hợp khác theo quy định của pháp luật.",
+   [
+    "sau",
+    "đây"
+   ]
+  ],
+  [
+   "alqac_1424",
+   "test",
+   0.933,
+   "1. Pháp nhân chấm dứt tồn tại trong trường hợp sau đây:\n\na) Hợp nhất, sáp nhập, chia, chuyển đổi hình thức, giải thể pháp nhân theo quy định tại các điều 88, 89, 90, 92 và 93 của Bộ luật này;\n\nb) Bị tuyên bố phá sản theo quy định của pháp luật về phá sản.",
+   [
+    "sau",
+    "đây"
+   ]
+  ],
+  [
+   "alqac_1425",
+   "test",
+   0.932,
+   "1. Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở Trung ương, ở địa phương chịu trách nhiệm về nghĩa vụ dân sự do mình xác lập với nhà nước, pháp nhân, cá nhân nước ngoài trong trường hợp sau đây:\n\na) Điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định về việc từ bỏ quyền miễn trừ;\n\nb) Các bên trong quan hệ dân sự có thỏa thuận từ bỏ quyền miễn trừ;\n\nc) Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở Trung ương, ở địa phương từ bỏ quyền miễn trừ.",
+   [
+    "chịu",
+    "mình",
+    "xác",
+    "lập",
+    "sau",
+    "đây"
+   ]
+  ]
+ ],
+ "weak_bullets": [
+  [
+   "alqac_0400",
+   3,
+   0.48,
+   0.52,
+   "Tài sản chung được chia đôi nhưng có tính đến hoàn cảnh gia đình, công sức đóng góp, lợi ích chính đáng và lỗi của mỗi bên (Điều 59 khoản 2)"
+  ],
+  [
+   "alqac_0456",
+   2,
+   0.44,
+   0.56,
+   "Đối tượng áp dụng: vợ, chồng có yêu cầu ly hôn (Điều 52)"
+  ],
+  [
+   "alqac_0492",
+   2,
+   0.13,
+   0.13,
+   "Áp dụng vào tình huống: anh Nguyễn Văn C thường xuyên chung sống với mẹ tại Tuyên Quang nên nơi cư trú là Tuyên Quang (Điều 41 khoản 1)"
+  ],
+  [
+   "alqac_0543",
+   3,
+   0.31,
+   0.54,
+   "Trước khi xác định quyền sở hữu, phải trừ chi phí tìm kiếm, bảo quản (Điều 229 khoản 2)"
+  ],
+  [
+   "alqac_1012",
+   1,
+   0.46,
+   0.54,
+   "Thành viên chậm thực hiện góp tiền theo thỏa thuận phải trả lãi đối với phần tiền chậm trả theo Điều 357 và phải bồi thường thiệt hại (Điều 506 khoản 1)"
+  ],
+  [
+   "alqac_1022",
+   2,
+   0.38,
+   0.5,
+   "Trách nhiệm bồi thường chỉ phát sinh khi hành vi vượt quá giới hạn phòng vệ chính đáng (Điều 594)"
+  ],
+  [
+   "alqac_1027",
+   2,
+   0.42,
+   0.42,
+   "Người lập di chúc phải minh mẫn, sáng suốt khi lập di chúc; không bị lừa dối, đe dọa, cưỡng ép (Điều 630 khoản 1 điểm a)"
+  ],
+  [
+   "alqac_1078",
+   1,
+   0.19,
+   0.19,
+   "Thời hiệu tính từ các mốc quy định tại các điểm a đến đ khoản 1 Điều 132 (Điều 132 khoản 1)"
+  ],
+  [
+   "alqac_1080",
+   1,
+   0.43,
+   0.43,
+   "Giao dịch quy định tại các Điều 125, 126, 127, 128 và 129 có thời hiệu yêu cầu tuyên bố vô hiệu là 02 năm (Điều 132 khoản 1)"
+  ],
+  [
+   "alqac_1109",
+   0,
+   0.57,
+   0.57,
+   "Đất đai, tài nguyên nước, tài nguyên khoáng sản, nguồn lợi ở vùng biển, vùng trời, tài nguyên thiên nhiên khác là tài sản công thuộc sở hữu toàn dân (Điều 197 BLDS 2015)"
+  ],
+  [
+   "alqac_1145",
+   1,
+   0.42,
+   0.53,
+   "Gia súc không phải thả rông theo tập quán: thời hạn là 06 tháng kể từ ngày thông báo công khai (Điều 231 khoản 1)"
+  ],
+  [
+   "alqac_1150",
+   2,
+   0.36,
+   0.57,
+   "Thời điểm chấm dứt là thời điểm quyết định trưng mua có hiệu lực pháp luật (Điều 243)"
+  ],
+  [
+   "alqac_1151",
+   1,
+   0.24,
+   0.35,
+   "Căn cứ chấm dứt: phạm tội hoặc vi phạm hành chính dẫn đến tịch thu, sung quỹ nhà nước (Điều 244)"
+  ],
+  [
+   "alqac_1355",
+   1,
+   0.45,
+   0.45,
+   "Vì lý do an ninh quốc gia, trật tự, an toàn xã hội (Điều 2 khoản 2)"
+  ],
+  [
+   "alqac_1358",
+   2,
+   0.22,
+   0.35,
+   "Áp dụng tương tự pháp luật là biện pháp được áp dụng khi thiếu thỏa thuận, thiếu quy định pháp luật và thiếu tập quán (Điều 6 khoản 1)"
+  ],
+  [
+   "alqac_1360",
+   2,
+   0.44,
+   0.44,
+   "Phải bảo đảm tình đoàn kết, tương thân, tương ái, mỗi người vì cộng đồng, cộng đồng vì mỗi người (Điều 7 khoản 1)"
+  ],
+  [
+   "alqac_1379",
+   1,
+   0.42,
+   0.58,
+   "Năng lực hành vi dân sự gắn với khả năng tự mình xác lập, thực hiện quyền, nghĩa vụ dân sự (Điều 19)"
+  ],
+  [
+   "alqac_1390",
+   0,
+   0.58,
+   0.58,
+   "Cá nhân có quyền có họ, tên (bao gồm cả chữ đệm, nếu có) (Điều 26 khoản 1 BLDS 2015)"
+  ],
+  [
+   "alqac_1396",
+   3,
+   0.42,
+   0.47,
+   "Không cần sự đồng ý khi sử dụng hình ảnh vì lợi ích quốc gia, dân tộc, lợi ích công cộng (Điều 32 khoản 2 điểm a)"
+  ],
+  [
+   "alqac_1396",
+   4,
+   0.33,
+   0.42,
+   "Không cần sự đồng ý khi sử dụng hình ảnh từ hoạt động công cộng mà không làm tổn hại danh dự, nhân phẩm, uy tín (Điều 32 khoản 2 điểm b)"
+  ],
+  [
+   "alqac_1401",
+   1,
+   0.5,
+   0.5,
+   "Yêu cầu cải chính công khai (Điều 34 khoản 5)"
+  ],
+  [
+   "alqac_1413",
+   0,
+   0,
+   0,
+   "Đất đai (Điều 107 khoản 1 điểm a BLDS 2015)"
+  ],
+  [
+   "alqac_1414",
+   2,
+   0.18,
+   0.36,
+   "Hoa lợi và lợi tức là các khoản thu được từ tài sản (Điều 109)"
+  ],
+  [
+   "alqac_1424",
+   0,
+   0.59,
+   0.59,
+   "Hợp nhất, sáp nhập, chia, chuyển đổi hình thức, giải thể pháp nhân theo quy định tại các điều 88, 89, 90, 92 và 93 của Bộ luật này (Điều 96 khoản 1 điểm a BLDS 2015)"
+  ],
+  [
+   "alqac_1427",
+   2,
+   0.18,
+   0.36,
+   "Hoa lợi và lợi tức là các khoản thu được từ tài sản (Điều 109)"
+  ]
+ ]
+}

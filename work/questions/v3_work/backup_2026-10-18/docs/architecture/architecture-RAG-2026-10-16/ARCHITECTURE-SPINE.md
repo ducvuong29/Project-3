@@ -1,0 +1,466 @@
+---
+name: 'Vietnamese Legal RAG with Trust Labels'
+type: architecture-spine
+purpose: build-substrate
+altitude: initiative
+paradigm: 'Pipeline-and-ports: one config-driven RAG pipeline in the API; model and index adapters behind ports; the web app is a pure renderer'
+scope: 'Whole system: web/, api/, eval/, scripts/, Supabase schema, Qdrant index, the API and event-stream contract'
+status: final
+created: '2026-10-16'
+updated: '2026-10-18'
+binds: [FR-1, FR-2, FR-3, FR-5, FR-6, FR-9, FR-10, FR-11, FR-12, FR-14, FR-16, FR-17, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-30, FR-31, FR-32, FR-33, FR-34, FR-35, FR-36, FR-37, FR-38, NFR-1, NFR-2, NFR-5, NFR-6, NFR-8]
+sources:
+  - _bmad-output/planning-artifacts/prds/prd-RAG-2026-10-14/prd.md
+  - _bmad-output/planning-artifacts/prds/prd-RAG-2026-10-14/addendum.md
+  - _bmad-output/planning-artifacts/project-compass.md
+  - work/tools (textutil, article_pages, manifest, schema, eval_retrieval, check_pdf) and work/corpus/manifest.csv
+  - work/reports/07_corpus_currency_audit.md (read only) and work/questions/v2_drafts/reviews/VERIFY-report.md (read only)
+companions: []
+---
+
+# Architecture Spine: Vietnamese Legal RAG with Trust Labels
+
+Written non-interactively. Every inference is tagged `[ASSUMPTION]`. Undecided items the PRD marks "chưa chốt" stay in Open Questions. Out of this document by the owner's decision: rate limiting and a cost cap.
+
+## Design Paradigm
+
+**Pipeline-and-ports.** `api/rag/pipeline.py` is the only place that turns a question into an answer. It is driven entirely by a frozen `RungConfig`. Every Rung and Baseline Arm (B0, V0 to V5b, `B_thr`, `B_prompt`) is a preset of flags, never a branch of code. Models, the search index and the store are ports with adapters.
+
+```mermaid
+flowchart LR
+  subgraph Vercel
+    WEB[web: Next.js, renders events only]
+  end
+  subgraph CloudRun[Google Cloud Run]
+    API[api service: FastAPI]
+    JOB[ingest job: same image]
+  end
+  EVAL[eval/ and scripts/: Python CLIs]
+  SB[(Supabase: Auth, Storage, Postgres)]
+  QD[(Qdrant Cloud free: search index)]
+  LLM[Model APIs: generator, checker, embed, rerank]
+  WEB -- "SSE and REST, JWT only for admin" --> API
+  EVAL -- "same /v1/ask endpoint" --> API
+  API --> SB
+  API -- "read-only search" --> QD
+  API --> LLM
+  API -- "jobs.run" --> JOB
+  JOB --> SB
+  JOB -- "only writer of the index" --> QD
+  JOB --> LLM
+  EVAL --> SB
+```
+
+Dependency rule (who may import whom, inside `api/`):
+
+```mermaid
+flowchart TD
+  routes --> pipeline
+  pipeline --> stages
+  stages --> ports
+  ingest --> ports
+  ingest --> text
+  stages --> text
+  pipeline --> contracts
+  routes --> contracts
+  adapters -. implements .-> ports
+  eval_pkg[eval/] -. "HTTP + contracts + text only" .-> contracts
+```
+
+`web/` depends on generated types only. `eval/` and `scripts/` never import `pipeline` or `stages`.
+
+## Invariants & Rules
+
+### AD-1 — One pipeline, one config, Rungs are presets [ADOPTED]
+- **Binds:** FR-24, FR-25, FR-26, FR-32, FR-38, NFR-5, every Rung
+- **Prevents:** eval measuring a different system than the UI; a Rung implemented as a code fork
+- **Rule:** `RungConfig` (Pydantic, frozen) holds: `layout` (`fixed` | `article` | `article_bc`), `dense` (bool), `sparse` (`off` | `bm25`), `tokenizer` (`word` | `syllable`), `fusion` (`none` | `rrf`), `rerank`, `rewrite`, `grounding` (`off` | `observe` | `enforce`), `refusal_gate` (`off` | `score_threshold`) with `refusal_threshold` (float, set only when the gate is on), `abstain_prompt` (bool), `features` {`split_parts`, `exceptions_prompt`, `xref`, `version_select`}, pool sizes, `top_k`, `context_token_budget`, model ids, temperature 0, prompt-set hash. Presets live in `api/config/rungs.yaml`: B0, V0, V1a, V1b, V2, V3, V4, V5a, V5b, plus `prod` (alias of the production Rung, `grounding=enforce`), and the named variants the PRD needs: `B2` (general chatbot, no retrieval, other generator), `B_thr` and `B_prompt` (the PRD's B-thr and B-prompt refusal baselines, FR-38, AD-19; presets use underscores), `V1a_nofeat` (V1a with `xref` and `version_select` off), `V2_syl` (V2 with `tokenizer=syllable`; the flag-only Dev run that isolates word segmentation), `V5a_v4` and `V5b_v4` (thesis phase, on V4). `/v1/ask` takes a preset name only; `eval/` may request only named presets, never ad-hoc flags. Fusion parameters (RRF `k`) belong to the preset and to `config_hash`. A component absent at a Rung is `off`/`none`, so `V2=V1b+sparse bm25+rrf`, `V3=V2+rerank`, `V5a/V5b=V3(or V4)+grounding observe/enforce`, `B_thr=V3+refusal_gate=score_threshold`, `B_prompt=V3+abstain_prompt=true`. The resolved config, its hash, `git_commit`, `corpus_version` and `question_date` (AD-18) are returned in the first event and written to `pipeline_log`. Until a git repository exists, `git_commit` is `nogit:` plus the SHA-256 of the `api/` source tree `[ASSUMPTION]`. Every preset has a `description` string in `rungs.yaml`. V2's reads "V1b + one BM25 sparse leg + RRF fusion; bundles sparse leg, fusion and word segmentation (V2a and V2b merged, 2026-10-16)", and `V2_syl`'s reads "V2 with syllable tokens instead of underthesea; flag-only Dev run".
+
+### AD-2 — The backend decides content; the web renders [ADOPTED]
+- **Binds:** FR-10, FR-14, FR-16, FR-17, FR-32
+- **Prevents:** the UI rewording, relabelling or re-citing; unchecked text becoming visible
+- **Rule:** the API sends Vietnamese answer text, gap texts, the Trust Summary text and emoji, and the display string of each Citation. `web/` may style them but never create, edit, reorder claims within a part, or recompute status. Status-step events carry codes only; UI wording is owned by `bmad-ux`. A `prod` request never emits a claim whose `verdict != grounded`. A contract test fails if the `prod` preset has `grounding != enforce`.
+
+### AD-3 — Contract defined once in Pydantic [ADOPTED]
+- **Binds:** FR-32, `web/`, `eval/`
+- **Prevents:** hand-written TS types and eval schemas drifting from the API
+- **Rule:** all request, response and stream-event models live in `api/rag/contracts.py`. The stream is a discriminated union `AskEvent` (field `type`) exposed in OpenAPI through a documentation-only route so that types are generated. `scripts/export_openapi.py` writes `openapi.json`; `web/lib/api-types.ts` is generated from it with `openapi-typescript`. CI fails on a diff. Every SSE `data:` JSON object includes `type` (equal to the SSE `event:` name), `schema_version` (integer, bumped on any breaking change), `request_id` and one global `seq` (1-based, increasing across all event types). Stream grammar: `meta`; then `status` and `parts` events; then, after the check, `claim` and `gap` events; then exactly one terminal event, `final` or `error` (`debug`, if any, precedes `final`). No `error` follows the first `claim`. `pipeline_log` is written before the terminal event. `eval/` imports `contracts.py` to validate responses.
+
+### AD-4 — Claims stream only after the grounding check
+- **Binds:** FR-10, FR-14, FR-16, FR-17
+- **Prevents:** a draft claim visible even briefly; citations taken from the generator
+- **Rule:** stage order is split, retrieve, generate draft, ground (one batch call, one retry), compose, emit. `claim` and `gap` events are emitted only by `compose`, after the check returned. Draft text never leaves the process except in `pipeline_log`. The generator returns structured claims `{part_id, text, cited_chunk_ids}`; `cited_chunk_ids` are hints. With `grounding=off` (B0, V0 to V3, `B_thr`, `B_prompt`) `ground` is a pass-through: claims are `verdict=unchecked` and the hints are exposed as eval-only citations marked `source=generator`; this combination is rejected for `prod`. With `observe` or `enforce`, a Citation is built only from the `support_chunk_ids` (and optional `clause`) returned by the checker and generator hints are discarded; under `enforce` a claim with no support id is dropped. Gap kinds `domain_limited` and `pages_unindexed` are notes and do not count as gaps in `status.compute`; only `part_not_found` and `claim_dropped` do. A Citation's `display` comes from one function, `format_citation()` in `api/rag/citations.py`, using `documents.title_vi`, `documents.law_id`, `documents.effective_date`, `chunks.article_title` and the clause. If the check is unavailable after one retry, emit a single `error{code: grounding_unavailable}` and no claim. `answer_status` is a pure function `status.compute(parts, claims, gaps)` in `api/rag/status.py`, with no model call.
+
+### AD-5 — Supabase is the source of truth; Qdrant is a derived, disposable index
+- **Binds:** FR-3, FR-9, NFR-8
+- **Prevents:** data that exists only in Qdrant; a dangling citation; an unrecoverable suspended cluster
+- **Rule:** text, embeddings, term counts, vocabulary and metadata are written to Supabase first. Qdrant payload holds filter fields and ids only (no chunk text); the ask path hydrates text from Supabase by `chunk_id` after fusion. Write order on upload: Supabase rows, then Qdrant points, then `documents.status=ready`. Delete order: Qdrant points first, then Supabase rows and the Storage object. Only `ingest` and `scripts/` write to Qdrant; the ask path is read-only. A hit whose chunk is missing in Supabase is dropped and logged as `sync_fault`. `scripts/rebuild_index.py` recreates any collection from Supabase with no embedding call; `scripts/sync_check.py` diffs ids and payload (all documents, or one `--doc-id`; the worker uses the scoped form) and runs after every upload, delete, replace and rebuild. The Qdrant payload field `lifecycle` (`staging`, `ready` or `retired`) is set `ready` only by the last ingest stage, and `build_filter` always requires `lifecycle=ready`; points written earlier are invisible to search.
+
+### AD-6 — All search goes through `SearchIndex`
+- **Binds:** FR-12, FR-31, NFR-8
+- **Prevents:** Qdrant calls scattered through stages; a pgvector fallback that behaves differently
+- **Rule:** port `SearchIndex.search(SearchQuery) -> list[Hit]` with `SearchQuery{collection, dense_vec?, sparse_vec?, sparse_name?, fusion, filter, limit_per_leg, limit}` and `upsert/delete/count/ids`. Adapters: `QdrantIndex` (primary), `PgVectorIndex` (fallback, dense plus Postgres FTS, not required for MVP). Hybrid is one Query API call: two `prefetch` legs (dense, one sparse) and `query=RrfQuery(rrf=Rrf(k=...))` with `k` from the preset. The domain filter, the question-date window (AD-18; active wherever `version_select` is on, from V1a), `lifecycle=ready` and the collection's layout are always in the Qdrant `filter` when they apply, never applied after retrieval. One filter builder, `build_filter(ctx)`, serves FR-18, FR-31 and FR-37.
+
+### AD-7 — One text function for everything; NFC first
+- **Binds:** FR-2, FR-11, V2, NFR-5
+- **Prevents:** ingest and query tokenizing differently; normalization mismatches in ids and regexes
+- **Rule:** `api/rag/text.py` owns `nfc()`, `norm_law_id()`, `norm_article_id()` (promoted unchanged from `work/tools/textutil.py`) and `tokenize(text, tokenizer) -> list[str]` (NFC, lowercase, then underthesea word segmentation for `word` or `[0-9a-zà-ỹđ]+` syllables for `syllable`). Ingest, query building and `scripts/validate_bm25.py` all call it. No other module imports `underthesea` or calls `unicodedata`. All ids stored in Supabase and Qdrant are already normalized.
+
+### AD-8 — Sparse vector: one `sparse_bm25` named vector, counts in Supabase, weights derived
+- **Binds:** V2, NFR-8
+- **Prevents:** a second sparse leg confounding V2; weights that cannot be recomputed; collisions in term ids
+- **Rule:** each hybrid collection has one named sparse vector, `sparse_bm25`, with `modifier: idf`; its weight is `tf·(k1+1) / (tf + k1·(1 − b + b·dl/avgdl))`, computed by the client from the `chunk_terms(chunk_id, tokenizer, dl, counts)` rows. There is no raw-count vector: `sparse_tf` was removed on 2026-10-16 when V2a and V2b were merged into V2. Qdrant applies IDF; the client never multiplies by IDF. The query vector is the unique query terms with weight 1 `[ASSUMPTION]`. Term ids come from the append-only `vocab(tokenizer, term, term_id)` table (no hashing; ids never change, so frozen versions stay valid). Vocabulary ids come from a database sequence inside an upsert (`INSERT ... ON CONFLICT DO NOTHING`, then re-read), so concurrent jobs never give one term two ids; workers re-read terms missing from a cache. `k1`, `b`, `avgdl` are stored per `(corpus_version, layout, tokenizer)` in `corpus_versions` (one row each); defaults 1.2 and 0.75, tuned on the Dev Set only. Changing them means rerunning the rebuild script (counts to weights), never re-embedding. A live upload after a freeze uses the live version's stored `avgdl`; the next rebuild recomputes all weights. The sparse vector is queried only at Rungs with `sparse=bm25`.
+
+### AD-9 — One collection per layout and corpus version
+- **Binds:** V0, V1a, V1b, FR-3, NFR-4
+- **Prevents:** IDF and avgdl polluted by chunks of another layout; mixed chunk granularities in one result list
+- **Rule:** chunking and breadcrumb change the embedded text, so `fixed`, `article` and `article_bc` are separate chunk sets (`chunks.layout`). A collection holds exactly one layout and one tokenizer: `{version}__{layout}__{tokenizer}` (e.g. `live__article_bc__word`, `v1__fixed__word`, `v1__article_bc__syllable`). The `prod` preset pins layout `article_bc` and `tokenizer=word`. The product serves only the production layout (`article_bc`) from `live__article_bc__word`. This still honors "one collection, no multi-collection fusion": a request touches exactly one collection. Experiment layouts are built from Supabase by `scripts/rebuild_index.py --layout`, kept one at a time, and dropped after measurement. Qdrant IDF is computed over the whole collection, so the domain filter does not change IDF.
+
+### AD-10 — Corpus version = fingerprint + snapshot + git tag
+- **Binds:** FR-3, FR-24, FR-29, NFR-5
+- **Prevents:** eval silently running on a changed corpus; unreproducible numbers
+- **Rule:** `corpus_versions(name, fingerprint, tokenizer, k1, b, avgdl, snapshot_names, snapshot_paths, snapshot_sha256, git_tag, freeze_manifest_sha256, frozen_at)` (`git_tag` is null until a repository exists) and `corpus_version_docs(name, doc_id)` written at freeze. `fingerprint` = SHA-256 over the sorted `(doc_id, content_hash, metadata)` of the member Documents plus the chunking config hash. Freeze runs in a quiet window (no queued or running job). After a freeze, deleting or replacing a member Document only tombstones it (`documents.deleted_at`: it leaves search and the UI, but rows, chunks and file stay) so the version stays rebuildable; physical purge happens only when no frozen version references it. A frozen version must contain every layout the Rungs under test need, else `error{layout_unavailable}`. `scripts/freeze_corpus.py <name>` takes a Qdrant snapshot of each used collection, downloads it and uploads the file to Supabase Storage (snapshots live on a free cluster that can be deleted), records its path and SHA-256, writes the version rows, copies `corpus/manifest.csv` to a git tag (or writes the SHA-256 freeze manifest below), and records the fingerprint in the collection's metadata. A request with `corpus_version` other than `live` restores or addresses the named collection and returns 409 `corpus_mismatch` if the fingerprint differs. `corpus_version` defaults to `live` and is accepted only on eval requests (AD-12). The snapshot is part of the freeze (owner decision 2026-10-16: most retrieval state lives in Qdrant): a freeze is complete only when each snapshot file is in Storage with its checksum recorded, and restore reads that file. Rebuild from Supabase into the named collection, accepted only if the fingerprint matches, is the fallback when the snapshot is missing, corrupt or fails to restore. Supabase Free caps a Storage file at 50 MB: a larger snapshot is gzip-compressed and, if still too large, split into parts `[ASSUMPTION: verify in week 2]`. Restore uses multipart snapshot upload rather than recover-from-URL `[ASSUMPTION: verify one round trip in week 2]`. **Git prerequisite (2026-10-18):** the project folder is not a git repository yet. `git init` and a first commit come before the first freeze (OQ-10). Until then `scripts/freeze_corpus.py` writes `freeze_manifest.json` (path and SHA-256 of `corpus/manifest.csv` and of the question and split files, a timestamp and the script hash) and stores its SHA-256 in `corpus_versions.freeze_manifest_sha256`; every rule in this spine that names a git tag (`freeze-test-*`, AD-15 and AD-16) accepts that manifest hash in its place. Freeze timing and the eval Document set are open (OQ-1).
+
+### AD-11 — Ingest is a job row plus a Cloud Run Job
+- **Binds:** FR-1, FR-6, FR-9, NFR-7
+- **Prevents:** background work frozen by Cloud Run CPU throttling; lost uploads; leftovers after failure
+- **Rule:** `POST /v1/documents` validates JWT, role and metadata, inserts `ingest_jobs(state=queued)`, (and creates the `documents` row, status `processing`, after the duplicate-hash check; no other component creates it), then calls the Cloud Run Jobs `run` API for the job `ingest` with no override. The job claims the oldest `queued` row, so the API's service account needs only `roles/run.invoker`. The job claims the row with `FOR UPDATE SKIP LOCKED`, runs the stages in the Ingest Pipeline, writes `stage` and `progress`, and ends in `done` or `failed`. If the trigger call fails the row stays `queued` and `scripts/run_pending_ingest.py` (or the next trigger) picks it up. Every stage is idempotent: `chunk_id = uuid5(doc_id, layout, ordinal)`, so identical content in two Documents never shares ids, and cleanup deletes by `doc_id` only. On any failure a `finally` cleanup removes the Document row, chunks, Qdrant points and Storage object, leaving only the failed job row (`ingest_jobs.doc_id` has no foreign key) with its reason. `DELETE /documents/{id}` returns 409 while a job for that document is `queued` or `running`. Rejected: FastAPI `BackgroundTasks` (CPU is throttled after the response unless instance-based billing is paid for the whole service), Cloud Tasks (a third service for one queue). The seed script runs the same worker code locally against the same stages.
+
+### AD-12 — Access model: public ask, admin write, privileged eval switches
+- **Binds:** FR-5, FR-6, FR-9, NFR-1, FR-24
+- **Prevents:** a client writing to Storage or tables directly; anonymous callers choosing Rungs or corpus versions
+- **Rule:** `/v1/ask`, `/v1/domains`, `/v1/articles/{chunk_id}` are public. Admin routes verify the Supabase JWT signature and the `role` claim (`admin` or `editor`, same rights `[ASSUMPTION]`) in one dependency `require_admin`. Postgres has RLS enabled on every table with no policy for `anon` or `authenticated`, and the Storage bucket is private; only the API's service-role key reads or writes. (This is deny-by-default for NFR-1, not per-user RLS.) The browser uploads the PDF directly to Storage with a signed upload URL issued by `require_admin`, then posts metadata (the 4.5 MB Vercel limit never applies). `rung` other than `prod`, `corpus_version`, `question_date`, `debug`, `eval_mode`, `stop_after` and `stage_cache` are honored only when the request carries `X-Eval-Key` (a secret held by `eval/`) or an admin JWT `[ASSUMPTION]`. A public request that carries `question_date` has it ignored and always gets today's date (AD-18).
+
+### AD-13 — Document lifecycle and replacement
+- **Binds:** FR-6, FR-8, FR-9, FR-4
+- **Prevents:** searchable half-ingested files; a replace that loses the old law on failure; stale citations
+- **Rule:** `documents.status`: `processing`, `ready`, `failed`, `replaced`, plus `deleted_at` for tombstones (AD-10). Search sees only points whose payload `lifecycle=ready`, set by the last stage (AD-5). `law_id` (normalized document number) is unique among live documents (partial unique index `WHERE status='ready' AND deleted_at IS NULL`). Replace: the form sends `replaces_doc_id`; the new Document's points are written with `lifecycle=staging`, then in one database transaction the old row becomes `replaced` and the new row `ready`; afterwards the old points are set `retired` and deleted, and the new points are set `ready`; on failure the old one is untouched. Duplicate content hash returns the existing document. Effective status is not entered and not stored: the Admin enters `effective_date`, an optional `expiry_date` (last day in force, inclusive) and an optional `replaced_by`, and the status is computed from them for a question date (AD-18). `documents.status=replaced` is the file replacement above (same `law_id`); legal succession by another law is `replaced_by`, and both Documents stay `ready`. Deletion writes `doc_events` (who, when) and removes file, chunks and points.
+
+### AD-14 — Reuse the offline tooling; do not fork it
+- **Binds:** FR-1, FR-2, FR-12, FR-27, FR-30
+- **Prevents:** two article parsers, two normalizers, a second retrieval scorer
+- **Rule:** `work/tools/` is promoted, not copied: `textutil.py` becomes `api/rag/text.py`; `article_pages.py` becomes `api/rag/ingest/article_index.py` (its `Article` gains the line span `start_line`/`end_line` into the cleaned stream, which the chunker needs); `check_pdf.py` becomes the text-layer gate in `api/rag/ingest/parse.py`; `manifest.py`, `schema.py`, `split.py`, `map_labels.py`, `load_zalo_vire.py`, `eval_retrieval.py` move to `eval/tools/`. Their tests move with them. `eval_retrieval.py` gains an **article mode**, which is the primary scoring: the gold unit is `(law_id, article_id)` and a debug chunk covers every Article in its `article_ids`. The PDF mode (file plus page-overlap) stays only as a secondary diagnostic, because a page often holds several Articles, and is never reported as Recall@k. Each debug chunk carries `file` (the manifest `file` name, stored as `documents.source_file`), `start_page`, `end_page`, `law_id`, `article_ids`. Seeding reads `corpus/manifest.csv`; it must gain the columns `domain`, `expiry_date` and `replaced_by` (OQ-4); `effective_date` is already there and is checked against the currency audit. `role` (core/guidance/distractor) is an informational manifest column: it stays eval-side, never enters the product schema, and is never read by retrieval, status or scoring (AD-18). Any `effective_status` label kept in the manifest is a dated annotation that no code reads.
+
+### AD-15 — Eval uses the product endpoint; everything is logged
+- **Binds:** FR-24, FR-25, FR-26, FR-33, NFR-5
+- **Prevents:** a private eval path; unreproducible rows
+- **Rule:** `eval/runner.py` calls `POST /v1/ask` and parses `AskEvent`s; it never imports `pipeline`. `debug=true` appends one `debug` event (retrieved chunk list per stage with rank and score); it adds data only. `eval_mode{options}` changes only prompt framing and adds `final.eval.choice`. Every ask, from UI or eval, writes one `pipeline_log` row (provenance: config hash, commit, corpus version and `question_date`; parts, claims with verdicts, status, degraded flag, timings, tokens). `eval_results` rows reference `pipeline_log.request_id`. Metrics, paired bootstrap and McNemar come from `eval/tools/eval_retrieval.py` and `eval/metrics.py`. The four tiers (smoke, dev, retrieval gate, test) are a `tier` field on `eval_runs` (definitions and split in AD-16); the Test tier refuses to run unless the git tag `freeze-test-*` exists on the current commit lineage (or, until a repository exists, unless the SHA-256 freeze manifest recorded in `eval_runs` matches the files, AD-10). Each run also records `cost_usd` and cache hits.
+
+### AD-16 — Eval protocol: cluster split, tiers, stage cache, `stop_after`
+- **Binds:** FR-24, FR-26, FR-29, FR-30, FR-33, FR-34, FR-36, NFR-5
+- **Prevents:** Dev/Test leakage; tuning that touches the Test set; paying twice for an unchanged stage; LLM calls in a retrieval-only run
+- **Rule:** the split is data, not code. `eval/tools/build_split.py` builds clusters (shared gold `(law_id, article_id)`, near-duplicates at token Jaccard ≥ 0.85, manually merged repeated topics; paraphrases, follow-up turns and version pairs inherit their source's cluster) and assigns clusters to sides with a recorded seed, writing `split_manifest.json` with the script hash and its SHA-256. `verify_split.py` runs in CI and fails on any shared gold Article, shared cluster or near-duplicate pair across sides, or a smoke id outside Dev. `verify_dates.py` runs in CI and fails when an item has no `question_date`, when a gold Document is not in force on the item's `question_date` (except items with `depends_on_text_signal`, whose key facts must carry the Version Note facts), or when a `distractor_evidence` Document is in force, using `effective_status_at` of AD-18. Frozen items carry an explicit date, default 2025-06-01 (PRD FR-39). `schema.py` carries the FR-36 gold fields (including an optional ISO `question_date`), accepts `split` in {dev, test} only, and rejects items whose `review_status` is `draft` from any tier. Tiers (field `tier`): `smoke` (20–30 ids, subset of Dev), `dev`, `retrieval_gate` (= the Dev id list, run with `stop_after=retrieve`), `test` (once, retrieval included; gated by the `freeze-test-*` tag, or the SHA-256 freeze manifest until a repository exists, AD-10). Eval-only request fields, honored only with `X-Eval-Key` (AD-12): `stop_after` in {`retrieve`, `rerank`, `context`}, which ends the pipeline after that stage and returns `final` with `answer_status=null` and `stopped_after` (the `debug` event is still sent), and `stage_cache` (bool, default false). The pipeline wraps each stage in one cache helper, so there is still one code path. Cache key = SHA-256 of (stage, **prefix config hash**, question id, corpus fingerprint, and from `retrieve` on the resolved `question_date`; the Question-Part split does not depend on it), where the prefix hash covers only the `RungConfig` fields, prompt hashes and model ids that the stage and the stages before it consume; the global `config_hash` is not used because it would invalidate everything on any change. The `refusal_gate` fields enter only the `gate` stage's own key, so `B_thr` reuses the V3 cache for the questions it lets through (AD-19). Cached payloads, in table `stage_cache(key, stage, payload, created_at)`: the Question-Part split (so a retrieval-only run makes no LLM call), query embeddings, the top-100 list of each retrieval leg, rerank order, the draft, and Grounding Check verdicts. V5b replays V5a: verdicts are cached by (draft hash, chunk-set hash), so V5b makes no model call. The cache is off for the product (`prod` without `X-Eval-Key`) and off for latency runs. Offline sweeps of RRF `k` and pool size use the saved legs; `k1` and `b` use `scripts/validate_bm25.py` (`bm25s`) followed by one rebuild. Run cadence is policy in the addendum §E4, not code. Each run also records a `scope`: `all` for retrieval-only runs (`stop_after=retrieve` or `rerank`) and `civil_family` (domains `dan_su`, `hon_nhan_gia_dinh`) for runs that call an LLM; the runner refuses an LLM run on `all` without an explicit override (PRD FR-39).
+
+### AD-17 — Stage timings and structured-output robustness
+- **Binds:** FR-24, FR-35, NFR-2
+- **Prevents:** latency that cannot be attributed to a stage; a parse failure scored as an unsupported Claim
+- **Rule:** `usage.timings_ms` has a fixed key set defined in `contracts.py`: `lang_check, split, tokenize, embed, qdrant, hydrate, xref, rerank, gate, context, generate_ttft, generate, ground, compose, total`, plus `time_to_first_status_ms`; `usage.tokens` is per LLM stage and `cache_hits` per stage. The clock is monotonic and server-side. `generate_ttft` is measured on the provider stream (the generator is called in streaming mode and buffered, so AD-4 still holds: draft text never leaves the process). Percentiles are computed by `eval/cost_latency.py` over sequential runs on the deployed service with `stage_cache=false`; cold start is measured separately by `eval/latency.py` against a scaled-to-zero service and is excluded from p50 and p95. Every structured model output goes through one helper, `call_structured(port, schema, prompt)`, that validates with Pydantic and retries once; after the second failure it returns a `ParseFailure`. Counts go to `usage.parse_failures` by stage and to `pipeline_log`. The pipeline maps a `ParseFailure` to a path, never to a verdict: split → single-part fallback (FR-11); ground → `error{grounding_unavailable}`; generate → `error{generation_failed}`. A `ParseFailure` is never recorded as `unsupported`, and eval keeps those items out of the SM-1, SM-2 and SM-C1 counts and lists them beside them.
+
+### AD-18 — Question date: Effective Status is computed per question, never stored or inferred from role
+- **Binds:** FR-4, FR-8, FR-18, FR-24, FR-32, FR-37, SM-6
+- **Prevents:** a historical question answered with today's law, or a current one with an expired law; a stored status label that is wrong on another date; the manifest `role` leaking into retrieval or scoring; an eval run whose date cannot be reproduced
+- **Rule:**
+  - **Data:** `documents.effective_date` (required), `documents.expiry_date` (the last calendar day in force, inclusive; null means no known end), `documents.replaced_by` (the successor's `law_id`, nullable; needs an `expiry_date`). Nothing stores or accepts a status. One pure function, `effective_status_at(doc, d)` in `api/rag/effective.py`, returns `not_yet_in_force` if `d < effective_date`, `replaced_repealed` if `expiry_date` is not null and `d > expiry_date`, else `in_force`. The Qdrant payload holds `effective_date` and `expiry_date` (datetime indexes) and no status field. A unit test checks that `build_filter` and `effective_status_at` agree on a table of boundary dates.
+  - **One name:** `question_date` is the field in the eval items, in `AskRequest`, in `meta` and in `pipeline_log`. `resolve_question_date()` takes the request value only for an eval-privileged request (AD-12); otherwise it returns today's date in Asia/Ho_Chi_Minh `[ASSUMPTION]`, and a public request that carried one has `question_date_source=today` and `ignored=true` logged. `eval/runner.py` sends the item's `question_date`; every frozen item has one (default 2025-06-01, PRD FR-39), and the run date is only a fallback for unfrozen items. The run date is fixed once per run and stored in `eval_runs.run_date`.
+  - **Filter:** where `version_select` is on (V1a onward and `prod`), `build_filter(ctx)` adds `effective_date <= question_date AND (expiry_date IS NULL OR expiry_date >= question_date)` to the Qdrant `filter`. At V0 and B0 there is no window filter, but the status of every cited Document at `question_date` is still computed and logged, so SM-6 is scorable at every Rung.
+  - **Historical context:** a Document outside the window is never retrieved by default. Only the FR-18 explicit-signal path (a stated year, an old-law name or number) may admit it, and its Citation then carries a `version_note`. The question date decides what is current and never disables the signal (changed 2026-10-18). Detection is rule-based in `effective.py` (`detect_version_signal(question, documents)` over manifest names, years and numbers), adds the matched repealed Document to the filter as an extra allowed id, and is logged, so it is scorable at `stop_after=retrieve`.
+  - **Logging:** `meta` and the `pipeline_log` row carry `question_date` and `question_date_source` (`request` | `today`) next to the rung config hash, `git_commit` and `corpus_version`.
+  - **Scoring:** SM-6, the version stratum and `verify_dates.py` call `effective_status_at` with the logged date. `role` is never read. Retrieval credit goes to the item's gold `(law_id, article_id)`.
+  - **Cache:** the resolved `question_date` is part of the stage-cache key from `retrieve` on (AD-16).
+
+### AD-19 — Refusal baselines `B_thr` and `B_prompt` are presets of the one pipeline
+- **Binds:** FR-38, FR-17, FR-24, SM-2
+- **Prevents:** a baseline built as a second pipeline; a threshold tuned on Test; a baseline that cannot reuse the stage cache
+- **Rule:**
+  - **`B_thr`** = V3 + `refusal_gate=score_threshold`. The `gate` stage runs after `rerank` and before `context`. Its score is the highest reranked score over the hits of all Question Parts `[ASSUMPTION]`. Below `refusal_threshold` it ends the run: no `generate`, no `ground`, one `gap{kind: part_not_found}` per Question Part and no claim, so `status.compute` returns `refused`. At or above it nothing changes and the run is V3. The gate works on the whole Question and cannot refuse some parts only. If rerank is unavailable (`degraded=true`) the gate is skipped and the item is listed apart.
+  - **Threshold:** `eval/tools/tune_refusal_threshold.py` reads the Dev side's top reranked scores from a `stop_after=rerank` run (cached), tries every distinct score as a threshold, and keeps the one that maximizes the F1 of refusal (Dev unanswerable = positive class, Dev answerable = negative class; partial-gold items left out `[ASSUMPTION]`; ties go to the lowest threshold). It refuses to read Test items. The value is committed in the `B_thr` preset, hash-covered, and frozen with the split.
+  - **`B_prompt`** = V3 + `abstain_prompt=true`: a separate prompt file in `api/prompts/` (hash-covered) tells the generator to say "không tìm thấy trong các văn bản đã tra cứu" when the documents are insufficient. Under this flag only, the structured output gains a per-part `insufficient` boolean, which `compose` maps to `gap{kind: part_not_found}` with the standard Gap text. All other claims stay `verdict=unchecked`. There is no `ground` stage.
+  - **Guards:** both presets have `grounding=off`, are rejected for `prod` at config load by the check that rejects V0 to V3, and are reachable only with `X-Eval-Key`.
+  - **Cost:** the `refusal_gate` fields enter only the gate's own cache key (AD-16), so `B_thr` replays V3's cached drafts for the questions it lets through and costs about zero. `B_prompt` has a new prompt hash, so only generation is paid again.
+  - The pre-registered comparisons V5b vs `B_thr` and V5b vs `B_prompt` (PRD FR-38) use the usual paired bootstrap in `eval/`.
+
+## Ingest Pipeline (stages)
+
+`fetch → gate → parse → chunk → tokenize → embed → persist → index → verify → ready`
+
+| Stage | Does | Failure |
+| --- | --- | --- |
+| fetch | read PDF from Storage; verify SHA-256 equals `content_hash`; dedupe | job failed |
+| gate | size ≤ 50 MB; ≥ 90% of non-blank pages have a text layer (`check_pdf`); list unindexed pages | reject with reason |
+| parse | PyMuPDF lines, NFC, header/footer removal, Article index (`article_index.py`), chapter/section breadcrumb | job failed |
+| chunk | per layout: `fixed` (token window, ignores Articles), `article` (one Article; long ones split by Khoản, tiny ones merged and the merge recorded), `article_bc` (same plus breadcrumb in embedded text). Deterministic `chunk_id = uuid5(doc_id, layout, ordinal)` | failed |
+| tokenize | `tokenize()` for each needed tokenizer; upsert `vocab`; write `chunk_terms` | failed |
+| embed | batch embedding API; cache by text hash | retry x2 then failed |
+| persist | one transaction: chunks (with `article_title`), chunk_terms | rollback |
+| index | compute sparse weights from counts and the version's `k1,b,avgdl`; upsert points | cleanup |
+| verify | `sync_check` for this document; compare counts and article count against the Article index | cleanup |
+| ready | flip `documents.status`; if replacing, retire the old document | — |
+
+Uploaded Documents build only the production layout. `scripts/seed_corpus.py` builds every layout for the seed Corpus.
+
+## Ask Pipeline per Rung
+
+Stages run in this order; a stage whose flag is off is skipped. `retrieve` runs per Question Part and the hits are unioned and deduplicated `[ASSUMPTION]`.
+
+`lang_check → rewrite(V4) → split_parts → retrieve → hydrate → xref → rerank → gate(B_thr) → context → generate → ground → compose → emit`
+
+| Rung | layout | dense | sparse | fusion | rerank | rewrite | grounding | Features on |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| B0 | none (no retrieval) | – | – | – | – | – | off | split_parts, exceptions_prompt |
+| V0 | fixed | yes | off | none | off | off | off | split_parts, exceptions_prompt |
+| V1a | article | yes | off | none | off | off | off | + xref, version_select |
+| V1b | article_bc | yes | off | none | off | off | off | same |
+| V2 | article_bc | yes | bm25 | rrf | off | off | off | same |
+| V2_syl (Dev run) | article_bc | yes | bm25, tokenizer=syllable | rrf | off | off | off | same |
+| V3 | article_bc | yes | bm25 | rrf | on | off | off | same |
+| V4 (thesis) | article_bc | yes | bm25 | rrf | on | on | off | same |
+| V5a | as V3 | yes | bm25 | rrf | on | off | observe | same |
+| V5b = prod | as V3 | yes | bm25 | rrf | on | off | enforce | same |
+| B_thr (outside the ladder) | as V3 | yes | bm25 | rrf | on | off | off | same, `refusal_gate=score_threshold` |
+| B_prompt (outside the ladder) | as V3 | yes | bm25 | rrf | on | off | off | same, `abstain_prompt=true` |
+
+- Fixed across V0 to V1b: the same `context_token_budget`; chunks are added in rank order until it is full.
+- Eval-only `stop_after` ends the run after the named stage (AD-16); the stage cache applies only to evaluation requests.
+- `rerank` failure sets `degraded=true` and continues with the fused order (FR-23). `split_parts` failure falls back to one part and is logged (FR-11). Empty retrieval refuses without calling the generator (FR-17). Invalid structured output is retried once, then `error{generation_failed}`.
+- `xref` adds same-Document Articles named by "Điều X" in retrieved Articles, one hop `[ASSUMPTION]`, logged. `version_select` is the question-date window of `build_filter` (AD-18): the Document is in force on `question_date`, which is today for a real user; an explicit year, old-law name or number admits the matching repealed Document and adds a Version Note, whether or not a `question_date` was supplied (AD-18).
+- FR-19 before V4: retrieval query = current question plus the previous user questions from the last 3 turns, which the client sends. The server holds no conversation state.
+- V5a emits every draft claim with its verdict (`observe_only=true` in the first event); V5b emits only grounded claims. V0 to V3, `B_thr` and `B_prompt` claims carry `verdict=unchecked`; they exist for eval only.
+
+## Contract
+
+REST (all JSON, snake_case, `/v1`):
+
+| Route | Auth | Purpose |
+| --- | --- | --- |
+| `POST /ask` (SSE) | public | body `AskRequest{question, history[≤3], domain?, rung="prod", corpus_version="live", question_date?, debug=false, eval_mode?, stop_after?, stage_cache=false}` (`rung` other than `prod`, `corpus_version`, `question_date` and the last four are eval-only, AD-12); `question_date` is an ISO date and absent means today (AD-18); `domain=null` means "Tất cả" |
+| `GET /domains` | public | domains present in the Corpus |
+| `GET /articles/{chunk_id}` | public | Article text with the cited Clause span; 404 for a deleted Document |
+| `POST /documents/upload-url` | admin | signed Storage upload URL and `doc_id` |
+| `POST /documents` | admin | metadata and `replaces_doc_id?`; returns 202 `{job_id}` |
+| `GET /documents`, `GET /documents/{id}`, `GET /jobs/{job_id}` | admin | list, status, progress |
+| `DELETE /documents/{id}` | admin | delete |
+| `GET /documents/check?law_id=` | admin | duplicate document number (drives "Thay thế văn bản cũ?") |
+| `GET /healthz` | public | liveness, also wakes the instance |
+
+Stream events (`event:` name equals `type`; each `data:` is JSON with `schema_version`, `request_id`, `seq`):
+
+| type | Payload | Notes |
+| --- | --- | --- |
+| `meta` | `rung`, `config_hash`, `git_commit`, `corpus_version`, `question_date`, `question_date_source`, `observe_only` | first event; provenance |
+| `status` | `step` in {`split`,`retrieve`,`rerank`,`generate`,`check`} | code only |
+| `parts` | `parts[{part_id, text}]` | |
+| `retrieved` | `articles[{chunk_id, law_id, article_id, title, doc_number}]` | titles of retrieved Articles, sent before the check; no answer text |
+| `claim` | `claim_id`, `part_id`, `text`, `verdict`, `citations[{chunk_id, doc_id, law_id, article_id, clause?, doc_number, effective_date, display, version_note?}]` | `prod`: grounded only |
+| `gap` | `part_id?`, `kind` in {`part_not_found`,`claim_dropped`,`domain_limited`,`pages_unindexed`}, `text` | text begins "Không tìm thấy quy định trong các văn bản đã tra cứu" |
+| `final` | `answer_status` in {`fully`,`partial`,`refused`,null}, `trust_summary{emoji,text}`, `suggestions[]`, `degraded`, `usage{timings_ms, tokens, parse_failures, cache_hits}`, `stopped_after?`, `eval?{choice}` | |
+| `debug` | `chunks[{chunk_id, file, law_id, article_ids, start_page, end_page, rank, score, stage}]` | only with `debug=true` |
+| `error` | `code`, `message_vi`, `retryable` | `grounding_unavailable`, `generation_failed`, `corpus_mismatch`, `internal` |
+
+`claim` events are ordered by part order, then `seq`. A client that sees `error` discards nothing it showed, because nothing was shown before `claim` events. The UI keeps conversation history in the browser (FR-20); a stored Citation whose `GET /articles` returns 404 is shown as "Tài liệu đã bị xóa".
+
+## Consistency Conventions
+
+| Concern | Convention |
+| --- | --- |
+| Naming | JSON keys and DB columns `snake_case`; enum values lowercase snake; event `type` equals SSE `event:`; Rung names as in the PRD (`V2`), baseline presets `B_thr` and `B_prompt` (PRD B-thr, B-prompt); collections `{version}__{layout}` |
+| Ids | `doc_id`, `request_id`: UUID; `chunk_id`: deterministic UUIDv5 (Ingest Pipeline, chunk stage); `law_id` via `norm_law_id`; `article_id` via `norm_article_id` (string, e.g. `15a`); `part_id`, `claim_id`: `p1`, `c1` scoped to the request |
+| Dates and text | ISO 8601 (`YYYY-MM-DD` for document dates and `question_date`, UTC timestamps; "today" is the date in Asia/Ho_Chi_Minh); all text NFC at every boundary; Vietnamese user-facing strings only in `api/` message catalog `api/rag/messages_vi.py` (answer text, gaps, trust summary, errors) |
+| Errors | RFC 7807-like `{code, message_vi, retryable}`; stream failures use the `error` event; HTTP 4xx for validation and auth, 409 for `corpus_mismatch` |
+| Models | each provider behind a port in `adapters/` (generator, checker, embedder, reranker); checker family must differ from the generator, enforced at config load; structured output validated by Pydantic, retried once; temperature 0 |
+| Prompts | files in `api/prompts/`, versioned in git, hashed into `config_hash`; document text is always passed as quoted data |
+| Config and secrets | presets in `api/config/*.yaml`; secrets only in environment (Cloud Run secrets, Vercel env); service-role key never reaches `web/` |
+| Logging | one `pipeline_log` row per ask (AD-15); one `doc_events` row per upload, replace, delete; no Langfuse in MVP |
+| Tests | `eval/tools/tests` and `api/tests` run in CI; contract diff check (AD-3); `sync_check` against a `test__` collection prefix |
+
+## Stack
+
+Seed, verified against PyPI and npm on 2026-10-16. The code owns this once it exists.
+
+| Name | Version |
+| --- | --- |
+| Python (api, eval, scripts) | 3.12 `[ASSUMPTION: pinned for image and CI parity; underthesea 9.5.0 supports 3.10 to 3.14]` |
+| FastAPI / uvicorn | 0.143.2 / 0.54.0 |
+| Pydantic | 2.14.1 |
+| qdrant-client | 1.19.1 |
+| supabase-py | 2.32.0 |
+| PyMuPDF (dual: AGPL-3.0 or Artifex commercial; AGPL has no non-commercial exemption, see OQ-7) | 1.28.2 |
+| underthesea | 9.5.0 |
+| bm25s (validation only) | 0.3.13 |
+| Next.js | 16.4.1 |
+| Tailwind CSS | 4.3.3 |
+| shadcn/ui CLI | 4.21.5 |
+| openapi-typescript | 7.13.0 |
+| uv (Python env, workspace of `api/` and `eval/`) | current |
+| Model candidates (bake-off, weeks 1 to 2) | per addendum §B, behind adapters |
+| Hosting | Vercel Hobby; Cloud Run service plus Cloud Run Job (one image); Supabase Free; Qdrant Cloud Free |
+
+## Structural Seed
+
+Data model (Supabase Postgres). Names and relations only; columns that are invariants are in the ADs.
+
+```mermaid
+erDiagram
+  documents ||--o{ chunks : has
+  chunks ||--o{ chunk_terms : has
+  documents ||--o{ ingest_jobs : processed_by
+  documents ||--o{ doc_events : audited_by
+  corpus_versions ||--o{ eval_runs : pins
+  eval_runs ||--o{ eval_results : has
+  pipeline_log ||--o| eval_results : recorded_as
+  vocab ||--o{ chunk_terms : term_ids
+  domains ||--o{ documents : classifies
+  documents {
+    uuid doc_id PK
+    text law_id "unique among ready"
+    text source_file
+    text title_vi
+    timestamp deleted_at
+    text domain
+    date effective_date "required"
+    date expiry_date "last day in force, nullable"
+    text replaced_by "law_id of successor, nullable"
+    text content_hash "unique"
+    text status "processing ready failed replaced"
+    uuid uploaded_by
+    int pages_unindexed
+  }
+  chunks {
+    uuid chunk_id PK
+    uuid doc_id FK
+    text layout "fixed article article_bc"
+    text article_ids "array"
+    text breadcrumb
+    text article_title
+    text text
+    int start_page
+    int end_page
+    halfvec dense "dimension set by bake-off"
+  }
+```
+
+Qdrant payload per point (no text), point id = `chunk_id`:
+
+```text
+doc_id, law_id, article_ids[], domain (keyword index),
+lifecycle (staging|ready|retired), effective_date, expiry_date (datetime indexes; the question-date window, AD-18)
+vectors: dense (cosine), sparse_bm25 (idf)
+```
+
+Deployment and environments: one production stack (Vercel project, Cloud Run service and job in one region near Singapore `[ASSUMPTION]`, one Supabase project, one Qdrant cluster). Development uses a second free Supabase project (`dev`) and the same Qdrant cluster with collection prefixes `dev__` and `test__`, so dev ingest can never touch live `law_id` uniqueness or Storage; no local Supabase (rejected for RAM). Operations: migrations are SQL files in `api/db/migrations/` applied by a script before deploy; CI builds one image (with `GIT_COMMIT`), deploys the service and the job, and runs the contract-diff and unit tests; Supabase Free has no point-in-time backup, so `scripts/` includes a nightly-on-demand `pg_dump` of metadata plus the Storage PDFs and `corpus/manifest.csv` in git are the recovery set; Storage objects with no `documents` row (orphans from abandoned signed uploads) are purged by `scripts/sync_check.py --purge-orphans`; `pipeline_log` is purged after the thesis defense and on request by `request_id` (PRD §8). Demo readiness (NFR-7) is `scripts/wake_services.py`: ping Supabase, check or recreate the Qdrant cluster and run `rebuild_index.py` plus `sync_check.py`, set Cloud Run min-instances to 1. CORS allows only the Vercel origin and local dev.
+
+Repository layout:
+
+```text
+web/                    Next.js app; lib/api-types.ts is generated, lib/sse.ts parses AskEvent
+api/
+  app/                  FastAPI: routes/, deps/auth.py
+  rag/                  contracts.py, config.py, pipeline.py, stages/, status.py, text.py, messages_vi.py
+    ingest/             parse.py, article_index.py, chunk.py, sparse.py, worker.py (job entrypoint)
+  adapters/             llm, embed, rerank, search_index (qdrant, pgvector), store (supabase)
+  config/               rungs.yaml, models.yaml
+  prompts/              versioned prompt files
+  db/migrations/        SQL
+  tests/  Dockerfile
+eval/                   runner.py, metrics.py, cost_latency.py, latency.py, prices.yaml, grading/ (sample, agreement), questions/, runs/ ;
+                        tools/ = promoted work/tools plus build_split.py and verify_split.py
+scripts/                seed_corpus, rebuild_index, sync_check, freeze_corpus, validate_bm25,
+                        export_openapi, run_pending_ingest, wake_services
+corpus/                 manifest.csv (git-tagged at each freeze; SHA-256 freeze manifest until a repository exists)
+work/                   existing offline workspace, kept as history after promotion
+_bmad-output/           planning artifacts
+```
+
+## Capability → Architecture Map
+
+| Capability | Lives in | Governed by |
+| --- | --- | --- |
+| Corpus seed, FR-1 | `scripts/seed_corpus.py`, `api/rag/ingest/` | AD-11, AD-14 |
+| Chunking, FR-2 | `ingest/chunk.py`, `article_index.py` | AD-9, AD-14 |
+| Freeze, FR-3 | `scripts/freeze_corpus.py`, `corpus_versions` | AD-10 |
+| Admin auth and upload, FR-5, FR-6 | `deps/auth.py`, `routes/documents.py`, `worker.py` | AD-11, AD-12, AD-13 |
+| Effective status and versions, FR-4, FR-8, FR-18, FR-37 | `build_filter`, `effective.py`, `documents` | AD-13, AD-18, Ask Pipeline |
+| Refusal baselines, FR-38 | `stages/gate.py`, `rungs.yaml`, `tune_refusal_threshold.py` | AD-1, AD-19 |
+| Delete, FR-9 | `routes/documents.py` | AD-5, AD-13 |
+| Ask, parts, retrieve, FR-10 to FR-13 | `pipeline.py`, `stages/` | AD-1, AD-6 |
+| Domain filter, FR-31 | `build_filter` | AD-6 |
+| Citations, grounding, status, FR-14 to FR-17 | `stages/ground.py`, `compose.py`, `status.py` | AD-2, AD-4 |
+| Degraded mode, FR-23 | `stages/rerank.py` | AD-1 |
+| Eval harness and metrics, FR-24 to FR-30, FR-33 to FR-36 | `eval/`, `stage_cache` | AD-14 to AD-17 |
+| One contract, FR-32 | `contracts.py`, `web/lib/api-types.ts` | AD-2, AD-3 |
+| Rebuildable index, NFR-8 | `scripts/rebuild_index.py`, `sync_check.py` | AD-5, AD-6, AD-8 |
+| Model portability, NFR-6 | `adapters/` | Consistency Conventions |
+
+## Open Issues
+
+### V2 rung (V2a and V2b merged, 2026-10-16)
+
+Result: the owner merged the pair into one Rung. V2 is implementable on Qdrant with a single sparse vector. Conditions, encoded in AD-1, AD-8 and AD-9:
+1. **One named vector, `sparse_bm25`.** No `sparse_tf`, no raw-count leg, so no second set of weights to keep consistent.
+2. **Query side:** unique query terms with weight 1 `[ASSUMPTION]`; Qdrant applies IDF. RRF is rank-based, so the score scale is harmless.
+3. **V1b → V2 is not one component.** It bundles a sparse leg, RRF fusion and word segmentation (segmentation touches only the sparse leg). The owner accepts this; the report states it and does not credit the gain to BM25 alone. The flag-only Dev run `V2_syl` (`tokenizer=syllable`, otherwise V2) isolates segmentation and is compared with V2 only. The tokenizer is a `RungConfig` field and vocabulary rows are keyed by tokenizer (AD-8).
+4. **Not comparable to earlier V2a/V2b figures** (none exist under the Qdrant design).
+5. **Verification needed before any V2 claim:** confirm that Qdrant's IDF formula equals the Lucene-style `ln(1 + (N − n + 0.5)/(n + 0.5))` and validate the ranking against `bm25s` with `method="lucene"` on identical tokens, same `k1`, `b`, no filter `[ASSUMPTION]`. Report rank agreement. If it does not match, either accept and document the IDF difference, or switch to a client-computed full BM25 weight with `modifier` off (a larger change that the PRD's "Qdrant applies only IDF" framing excludes).
+6. **Obsolete:** the V2b timebox, the "V2b slips, `bm25` rejected by config, V3 and V5 use `sparse=tf`" fallback, and the `V2a`/`V2b` sub-arm comparisons. `bm25` is always valid.
+
+### Open questions
+
+- **OQ-1** Freeze timing: open (PRD OQ11). The eval Document set and legal reference date were decided on 2026-10-18: all 49 manifest Documents, law as of 2025-06-01 (PRD FR-39). Owner: Vượng, before the first V5 run. The mechanism is fixed (AD-10).
+- **OQ-2** Embedding model and dimension (affects `halfvec` size and `dense` vector config); the bake-off ends week 2. NFR-4 budget to be recomputed then.
+- **OQ-3** Snapshots on the free tier are supported (manual, via API). Still to confirm in week 2: one upload-restore round trip, that the snapshot file fits the 50 MB Supabase Storage limit (compress or split if not, AD-10), and that the free cluster runs Qdrant 1.16 or later (collection metadata). If metadata is unavailable, the fingerprint is stored in `corpus_versions` only.
+- **OQ-4** `corpus/manifest.csv` has no `domain`, `expiry_date` or `replaced_by`; the 47 rows must be filled before seeding. Proposed dates and successors are in `work/reports/07_corpus_currency_audit.md` §3 and are not yet applied; the audit's `effective_status` column is informational and no code reads it. `domain` values come from the `domains` table (12 seeded values; adding one is an Operator migration) `[ASSUMPTION]`.
+- **OQ-5** Exact context token budget, pool sizes and `top_k`; set at the week-4 checkpoint and then fixed per AD-1.
+- **OQ-6** Closed: Supabase Free allows 50 MB per file and signed upload URLs last 2 hours, matching FR-6.
+- **OQ-7** PyMuPDF licence: AGPL-3.0 applies to a publicly reachable service. Options are to publish the repository under AGPL-compatible terms (the project is open source), buy the Artifex licence, or swap the parser for pypdfium2 or pdfplumber behind `parse.py`. Decide before any public launch (PRD §8 already flags it); no AD depends on PyMuPDF specifics except `article_index.py` using its text order.
+- **OQ-8** Resolved 2026-10-18: all domains are split; retrieval-only tiers run on all questions, LLM tiers on the Civil–Family slice (PRD OQ13, FR-39; AD-16). The merge of the v2 drafts, the schema update, the re-split and the manifest update are in progress under `work/` (2026-10-18); final counts: see `work/questions/README_eval_v2.md`.
+- **OQ-9** Resolved 2026-10-18 (owner): both baselines are adopted as the presets `B_thr` and `B_prompt` (PRD OQ14, FR-38; AD-1, AD-19). Still open inside them: the `B_thr` threshold value, which is tuned on Dev when V3 runs.
+- **OQ-10** The project folder is not a git repository. Initialise one and commit before the first freeze (AD-10); until then freezes are recorded by the SHA-256 freeze manifest. Owner: Vượng, before the re-split is frozen (PRD OQ15).
+
+## Deferred
+
+- Langfuse tracing; pgvector fallback adapter implementation (the port exists, the adapter is built only if Qdrant fails).
+- Citation presentation, status-step wording, reminder text: `bmad-ux`.
+- Clause-level highlight format returned by `GET /articles` (field names beyond `clause?`).
+- Tiny-Article merge and long-Article split thresholds: set in week 3 against the Article index; recorded per merge.
+- Table handling (vision LLM), V4 internals, cross-law references: thesis phase. (OCR of the 6 scanned files is no longer needed: text-layer copies replaced them on 2026-10-18.)
+- RAGAS and AI-judge wiring: `eval/grading/`. The sampling and agreement tooling is specified in addendum §E2 (FR-28); the second human grader is a required person, not a tool.
+- Observability beyond `pipeline_log`: out of scope for MVP.
+
+## Assumptions Index
+
+- Retrieval runs per Question Part, hits unioned.
+- Query sparse vector: unique terms, weight 1, identical for V2 and V2_syl.
+- `X-Eval-Key` or admin JWT gates `rung`, `corpus_version`, `debug`, `eval_mode`.
+- Admin and editor roles have the same rights (PRD).
+- Qdrant IDF formula confirmed as Lucene-style in the 1.10 release notes; the rank-agreement test against `bm25s` still runs in week 6.
+- One snapshot upload-restore round trip works on the free tier (week 2).
+- Python 3.12 pinned for image and CI parity.
+- Region near Singapore for Cloud Run, Supabase and Qdrant.
+- One-hop cross-reference expansion (PRD).
+- Domain values come from a seeded `domains` table.
+- Fixed `avgdl` per corpus version; live uploads reuse it until the next rebuild.
+- A corpus snapshot fits the 50 MB Storage limit, or can be compressed or split (week 2).
+- Near-duplicate threshold of token Jaccard ≥ 0.85 for the cluster build.
+- Cached stage outputs are the outputs of record, because DeepSeek is not strictly deterministic at temperature 0.
+- Stage-cache keys use a prefix config hash per stage, not the global `config_hash`.
+- "Today" for `question_date` is the date in Asia/Ho_Chi_Minh; a public request carrying `question_date` has it ignored.
+- `expiry_date` is the last day in force, inclusive; `replaced_by` needs an `expiry_date`.
+- *Replaced 2026-10-18:* explicit old-law signals are honored whether or not a `question_date` is supplied; detection is rule-based (AD-18).
+- `B_thr` gates at the Question level on the highest reranked score; partial-gold items are left out of its tuning; ties go to the lowest threshold.
+- `B_prompt` reports insufficiency in a structured per-part field, not by string match.
+- Until a repository exists, `git_commit` is `nogit:` plus the SHA-256 of the `api/` source tree.
+
+## Changelog
+
+- **2026-10-18 (b)** — PRD FR-39 and FR-18 change. AD-18: explicit old-law signals no longer depend on the absence of `question_date`; rule-based `detect_version_signal`. AD-16: `verify_dates.py` requires a date on every frozen item and exempts `depends_on_text_signal` items; LLM tiers use the Civil–Family slice, retrieval tiers all questions. OQ-1 partly and OQ-8 fully resolved. The 6 scanned files were replaced by text-layer copies, so OCR leaves the Deferred list.
+
+- **2026-10-18** — amended after the owner decisions of 2026-10-18 (PRD §14, FR-37, FR-38); the memlog has the matching entries.
+  - **New AD-18:** `question_date` and Effective Status computed per question from `effective_date`, `expiry_date` and `replaced_by`; the Qdrant filter by date is explicit; `role` is informational; the date is eval-gated, logged and part of the cache key.
+  - **New AD-19:** `B_thr` and `B_prompt` are presets (gate stage, Dev-only threshold tuning, prompt flag). **AD-1:** new `RungConfig` fields and presets. **OQ-9 resolved.**
+  - **Amended in place:** AD-6 (filter wording), AD-10 (git prerequisite, `freeze_manifest_sha256`), AD-12 (`question_date` is eval-only), AD-13 (status no longer entered), AD-14 (manifest columns), AD-15 and AD-16 (freeze fallback, `question_date` in logs, schema, `verify_dates.py`, cache key), AD-17 (`gate` timing key). Ask Pipeline, Contract, data model, payload, capability map and open questions updated. **New OQ-10** (git repository). Rate limiting and a cost cap remain out of the document.
+
+- **2026-10-16 (b)** — amended after the stack and eval review (`reviews/stack-eval-review-2026-10-16/`) and owner decisions.
+  - **AD-1, AD-7, AD-8, Ask Pipeline, Contract, payload, Open Issues:** V2a and V2b merged into V2; `sparse` is `off | bm25`; `sparse_tf` removed; presets `V2` and `V2_syl`; `rungs.yaml` descriptions; the V2b timebox/fallback text is obsolete.
+  - **AD-10:** the Qdrant snapshot stays in the freeze and its file is stored in Supabase Storage (path and SHA-256 recorded); rebuild plus fingerprint is the fallback; 50 MB file-size check added to OQ-3.
+  - **AD-12, AD-14, AD-15:** `stop_after` and `stage_cache` are eval-only switches; article-id scoring is primary and the page mode is a diagnostic; runs record `cost_usd` and cache hits.
+  - **New AD-16:** cluster split, tiers, stage cache keyed by prefix config hash, `stop_after`, V5b replay. **New AD-17:** fixed per-stage timing keys, TTFT, cold start measured apart, `call_structured` with one retry, parse failures never scored as unsupported.
+  - **Open questions added:** OQ-8 (re-split scope), OQ-9 (two proposed baselines, awaiting decision). Rate limiting and a cost cap remain out of the document.

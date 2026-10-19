@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge Report</title>
+<style>
+:root{--bg:#f7f3ea;--ink:#2a2420;--muted:#6b6058;--card:#fffdf8;--line:#e3d9c8;--seal:#8f1d1d;--ok:#2f6b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1916;--ink:#ece6dc;--muted:#a89d90;--card:#24211d;--line:#3a352e;--seal:#c0392b;--ok:#6fbf7d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,serif}
+main{max-width:900px;margin:0 auto;padding:32px 16px}
+header{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:28px}h2{border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:32px}
+.sub{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+ul{padding-left:20px}.kill{color:var(--seal)}.p{display:inline-block;margin:4px 8px 4px 0;padding:4px 10px;border:1px solid var(--line);border-radius:16px;font-size:14px}
+</style></head><body><main>
+<header>
+<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Seal HARDENED">
+<circle cx="70" cy="70" r="64" fill="var(--seal)"/><circle cx="70" cy="70" r="54" fill="none" stroke="#f7e9d7" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="70" y="64" text-anchor="middle" fill="#f7e9d7" font-size="17" font-weight="bold" font-family="Georgia">HARDENED</text>
+<text x="70" y="84" text-anchor="middle" fill="#f7e9d7" font-size="11" font-family="Georgia">14 · 10 · 2026</text></svg>
+<div><h1>RAG hỏi đáp pháp luật tiếng Việt có nhãn tin cậy</h1>
+<div class="sub">Forge của Vượng · Project 3 (IT3943) và đồ án tốt nghiệp · Mảng Dân sự – Gia đình</div></div>
+</header>
+
+<h2>Kết quả</h2>
+<div class="card">Ý tưởng đã <b>vững</b>. Hệ thống trả lời trung thực từng ý của câu hỏi: ý nào có căn cứ thì trả lời kèm trích dẫn, ý nào không có thì nói rõ là không tìm thấy, tuyệt đối không bịa. Mỗi câu trả lời có nhãn tin cậy. Thang ablation chứng minh mức cải thiện của từng kỹ thuật, và kỹ thuật nào cũng ghi rõ tradeoff: không có phương án hoàn hảo, chỉ có phương án phù hợp với mức chấp nhận được.</div>
+
+<h2>Quyết định đã chốt</h2>
+<table>
+<tr><th>Nhánh</th><th>Quyết định</th></tr>
+<tr><td>Nhãn tin cậy</td><td>Đầy đủ căn cứ / Thiếu một phần (chỉ rõ ý nào thiếu) / Từ chối. Không hiển thị điểm %</td></tr>
+<tr><td>Thang ablation</td><td>V0 cắt cố định → V1 theo Điều + dòng đường dẫn → V2 tìm kiếm kết hợp (FTS, rồi BM25 nếu cần) → V3 rerank → V4 viết lại câu hỏi → V5 kiểm tra căn cứ</td></tr>
+<tr><td>Chunking</td><td>Chunker theo cấu trúc pháp luật + chunker chung làm fallback; chấm khâu tìm kiếm theo (luật, điều)</td></tr>
+<tr><td>Phiên bản luật</td><td>Mặc định luật hiện hành; luật cũ chỉ dùng khi có tín hiệu; có ghi chú phiên bản và gợi ý câu hỏi tiếp</td></tr>
+<tr><td>Model</td><td>deepseek-flash (sinh câu trả lời) · gpt-5.4-nano (kiểm tra căn cứ) · embedding và rerank qua API, chọn bằng thử nghiệm</td></tr>
+<tr><td>Đánh giá</td><td>Script cho khâu tìm kiếm, câu Đúng/Sai, trắc nghiệm và từ chối · LLM chấm câu tự luận · RAGAS ở các mốc · Vượng + Claude chấm để hiệu chỉnh</td></tr>
+<tr><td>Mục tiêu</td><td>Bịa ≤5% · từ chối đúng ≥16/18 · từ chối nhầm ≤10% · trích dẫn ≥90% · Recall@5 ≥0,80 · luật hết hiệu lực = 0</td></tr>
+<tr><td>Stack</td><td>Next.js (UI/UX chỉn chu) · Supabase cloud free · Vercel Hobby · Python chỉ dùng để đánh giá</td></tr>
+<tr><td>Giai đoạn</td><td>Project 3: V0–V5 + UI trong 10 tuần · Đồ án tốt nghiệp: bảng biểu, chạy bộ test, 1.091 câu, các thử nghiệm phụ</td></tr>
+</table>
+
+<h2>Phương án bị loại</h2>
+<ul>
+<li class="kill">Điểm tin cậy % — phải hiệu chỉnh mới có nghĩa, overengineer</li>
+<li class="kill">Mặc định hỏi lại về phiên bản luật — đáp án chuẩn kỳ vọng trả lời theo luật hiện hành</li>
+<li class="kill">Tự host rerank — không tiết kiệm được tiền mà thêm hạ tầng</li>
+<li class="kill">Elasticsearch — không có gói free, thêm một kho dữ liệu phải đồng bộ</li>
+<li class="kill">PGroonga — chỉ tính điểm theo TF, không phải BM25</li>
+<li class="kill">Đếm từ trùng làm thước đo chính cho câu tự luận</li>
+<li class="kill">Dùng LLM để rerank · chạy Supabase local bằng Docker</li>
+</ul>
+
+<h2>Điểm yếu vẫn còn</h2>
+<ul>
+<li>Nhóm câu không có căn cứ chỉ có 18 câu trên dev, nên khoảng tin cậy rộng</li>
+<li>Không tìm được số liệu chất lượng tiếng Việt cho từng model, nên thử nghiệm sẽ quyết định</li>
+<li>Supabase cloud chưa có extension BM25 thật đã được kiểm chứng</li>
+<li>File civil_review.xlsx chưa duyệt xong; sẽ review lại toàn bộ tài liệu sau khi chốt kiến trúc</li>
+<li>Tuần 5–6 (phần lõi) sát nút; nếu trễ thì đẩy V4 sang giai đoạn sau, không cắt V5</li>
+</ul>
+
+<h2>Những người đã phản biện</h2>
+<div>
+<span class="p">🏗️ Winston — Kiến trúc sư</span><span class="p">📋 John — PM</span><span class="p">🧪 Murat — Test Architect</span>
+<span class="p">💻 Amelia — Dev</span><span class="p">🎨 Sally — UX</span><span class="p">📊 Mary — Analyst</span>
+<span class="p">⚖️ PGS. Hoàng — hội đồng chấm (vai tạo thêm)</span><span class="p">💸 Tuấn — sinh viên "cháy túi" (vai tạo thêm)</span>
+</div>
+</main></body></html>

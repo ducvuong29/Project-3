@@ -1,0 +1,2283 @@
+[
+  {
+    "id": "v2-para-001",
+    "paraphrase_of": "civ-ev-001",
+    "question": "Cho bạn vay 50 triệu, tụi mình chốt lãi 3% một tháng. Luật có cho phép mức lãi đó không?",
+    "answer": "Không hoàn toàn. Lãi thỏa thuận không được vượt quá 20%/năm; 3%/tháng tức 36%/năm nên phần lãi vượt quá 20%/năm không có hiệu lực.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "20%/năm",
+      "không có hiệu lực"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "1",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "1",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "Trường hợp lãi suất theo thỏa thuận vượt quá lãi suất giới hạn được quy định tại khoản này thì mức lãi suất vượt quá không có hiệu lực."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-001 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-002",
+    "paraphrase_of": "civ-ev-003",
+    "question": "Mình đặt cọc 100 triệu để mua nhà mà bên bán giờ bỏ không bán nữa thì mình đòi được những khoản nào?",
+    "answer": "Chủ nhà phải trả lại tiền cọc và thêm một khoản tiền tương đương giá trị tiền cọc (tức thêm 100 triệu), trừ khi hai bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "trả lại tiền cọc",
+      "một khoản tiền tương đương giá trị tiền cọc"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "328",
+        "clause": "2",
+        "start_page": 85,
+        "end_page": 86,
+        "quote": "nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-003 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-003",
+    "paraphrase_of": "civ-ev-005",
+    "question": "toi thue may phat dien cua mot cua hang, hai ben khong thoa thuan thoi han thue va cung khong suy ra duoc tu muc dich thue. Luc nao moi ben duoc cham dut hop dong?",
+    "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "bất cứ lúc nào",
+      "trước một thời gian hợp lý"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "474",
+        "clause": "2",
+        "start_page": 120,
+        "end_page": 120,
+        "quote": "2. Trường hợp các bên không thỏa thuận về thời hạn thuê và thời hạn thuê không thể xác định được theo mục đích thuê thì mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-005 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-004",
+    "paraphrase_of": "civ-ev-008",
+    "question": "Cháu họ tôi mới 16 tuổi, chiếc xe máy đã đăng ký đứng tên cháu, giờ cháu muốn bán thì có tự quyết được hay phải xin phép bố mẹ?",
+    "answer": "Phải có người đại diện theo pháp luật (cha mẹ) đồng ý, vì người từ đủ 15 đến dưới 18 tuổi không được tự mình giao dịch đối với động sản phải đăng ký như xe máy.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "động sản phải đăng ký",
+      "người đại diện theo pháp luật (cha mẹ) đồng ý"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "21",
+        "clause": "4",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "4. Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi tự mình xác lập, thực hiện giao dịch dân sự, trừ giao dịch dân sự liên quan đến bất động sản, động sản phải đăng ký và giao dịch dân sự khác theo quy định của luật phải được người đại diện theo pháp luật đồng ý."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-008 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-005",
+    "paraphrase_of": "civ-ev-010",
+    "question": "Mẹ tôi tuổi cao, có lúc minh mẫn có lúc lẫn, không tự lo liệu hết mọi việc nhưng chưa mất hoàn toàn khả năng nhận thức. Pháp luật có cơ chế nào giúp bà không?",
+    "answer": "Theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án dựa trên kết luận giám định pháp y tâm thần có thể tuyên bố bà là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "giám định pháp y tâm thần",
+      "chỉ định người giám hộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "23",
+        "clause": "1",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "theo yêu cầu của người này, người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, trên cơ sở kết luận giám định pháp y tâm thần, Tòa án ra quyết định tuyên bố người này là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ, xác định quyền, nghĩa vụ của người giám hộ."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-010 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-006",
+    "paraphrase_of": "civ-ev-012",
+    "question": "Cành mít nhà hàng xóm vươn sang sân nhà mình, che hết nắng. Phần cành vượt qua ranh giới thì xử lý ra sao theo luật?",
+    "answer": "Phần rễ, cành cây vượt quá ranh giới phải được xén, cắt, tỉa bỏ, trừ khi hai bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "xén, cắt, tỉa"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "175",
+        "clause": "2",
+        "start_page": 49,
+        "end_page": 49,
+        "quote": "Người sử dụng đất chỉ được trồng cây và làm các việc khác trong khuôn viên đất thuộc quyền sử dụng của mình và theo ranh giới đã được xác định; nếu rễ cây, cành cây vượt quá ranh giới thì phải xén rễ, cắt, tỉa cành phần vượt quá, trừ trường hợp có thỏa thuận khác."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-012 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-007",
+    "paraphrase_of": "civ-ev-014",
+    "question": "Ông A qua đời mà không để lại di chúc, người thân còn lại gồm vợ, hai con, mẹ đẻ và một người anh. Ai thuộc hàng thừa kế thứ nhất?",
+    "answer": "Hàng thứ nhất gồm vợ, chồng, cha mẹ đẻ, cha mẹ nuôi, con đẻ, con nuôi của người chết; nên vợ, hai con và mẹ ruột thuộc hàng thứ nhất, còn anh trai thuộc hàng thứ hai.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "vợ, hai con và mẹ ruột thuộc hàng thứ nhất",
+      "anh trai thuộc hàng thứ hai"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "651",
+        "clause": "1.a",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "a) Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "651",
+        "clause": "1.b",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "b) Hàng thừa kế thứ hai gồm: ông nội, bà nội, ông ngoại, bà ngoại, anh ruột, chị ruột, em ruột của người chết;"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-014 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-008",
+    "paraphrase_of": "civ-ev-016",
+    "question": "Ba mình lập di chúc cho hết tài sản cho chú ruột, mẹ mình không được gì. Mẹ mình có còn được chia chút nào không?",
+    "answer": "Có. Vợ vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật, nếu không được cho hưởng hoặc được cho ít hơn mức đó.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "hai phần ba suất"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "644",
+        "clause": "1",
+        "start_page": 160,
+        "end_page": 160,
+        "quote": "Những người sau đây vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật nếu di sản được chia theo pháp luật, trong trường hợp họ không được người lập di chúc cho hưởng di sản hoặc chỉ cho hưởng phần di sản ít hơn hai phần ba suất đó: a) Con chưa thành niên, cha, mẹ, vợ, chồng; b) Con thành niên mà không có khả năng lao động."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-016 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-009",
+    "paraphrase_of": "civ-ev-018",
+    "question": "ba ngoai mat de lai can nha, toi khong muon nhan phan thua ke cua minh. Toi phai lam thu tuc gi va phai xong truoc luc nao?",
+    "answer": "Phải lập văn bản từ chối gửi đến người quản lý di sản, những người thừa kế khác, người được giao phân chia di sản; và phải thể hiện trước thời điểm phân chia di sản.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "lập văn bản",
+      "trước thời điểm phân chia di sản"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "620",
+        "clause": "2-3",
+        "start_page": 154,
+        "end_page": 154,
+        "quote": "2. Việc từ chối nhận di sản phải được lập thành văn bản và gửi đến người quản lý di sản, những người thừa kế khác, người được giao nhiệm vụ phân chia di sản để biết. 3. Việc từ chối nhận di sản phải được thể hiện trước thời điểm phân chia di sản."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-018 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "tags": [
+      "alqac_fact_overlap_source"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-010",
+    "paraphrase_of": "civ-ev-019",
+    "question": "Ông nội mất đã 12 năm, để lại một mảnh đất với chiếc xe máy mà cả nhà chưa chia. Bây giờ đòi chia thì có quá hạn chưa?",
+    "answer": "Mảnh đất (bất động sản) còn kịp vì thời hiệu yêu cầu chia di sản là 30 năm, mới qua 12 năm. Chiếc xe máy (động sản) thì thời hiệu 10 năm đã hết; khi đó di sản thuộc về người thừa kế đang quản lý nó, còn nếu không có người thừa kế nào đang quản lý thì thuộc người đang chiếm hữu theo Điều 236 hoặc thuộc về Nhà nước.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "30 năm",
+      "10 năm",
+      "người thừa kế đang quản lý di sản"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "623",
+        "clause": "1",
+        "start_page": 154,
+        "end_page": 155,
+        "quote": "Thời hiệu để người thừa kế yêu cầu chia di sản là 30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế. Hết thời hạn này thì di sản thuộc về người thừa kế đang quản lý di sản đó."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-019 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "tags": [
+      "alqac_fact_overlap_source"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-011",
+    "paraphrase_of": "civ-ev-020",
+    "question": "Xe tôi bị người ta gây tai nạn làm hỏng, tôi biết rõ ai gây ra. Tôi phải kiện đòi bồi thường chậm nhất khi nào, đếm từ lúc nào?",
+    "answer": "Thời hiệu khởi kiện là 03 năm, kể từ ngày người bị thiệt hại biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "03 năm",
+      "biết hoặc phải biết"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "588",
+        "start_page": 146,
+        "end_page": 146,
+        "quote": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-020 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "tags": [
+      "alqac_fact_overlap_source"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-012",
+    "paraphrase_of": "civ-ev-021",
+    "question": "Thằng bé nhà tôi 12 tuổi đá bóng văng trúng kính nhà bên cạnh làm vỡ. Ai phải chịu tiền đền?",
+    "answer": "Con chưa đủ 15 tuổi mà còn cha, mẹ thì cha, mẹ phải bồi thường toàn bộ; nếu tài sản của cha mẹ không đủ mà con có tài sản riêng thì lấy tài sản đó bồi thường phần còn thiếu.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "cha, mẹ phải bồi thường toàn bộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "586",
+        "clause": "2",
+        "start_page": 145,
+        "end_page": 146,
+        "quote": "Người chưa đủ mười lăm tuổi gây thiệt hại mà còn cha, mẹ thì cha, mẹ phải bồi thường toàn bộ thiệt hại; nếu tài sản của cha, mẹ không đủ để bồi thường mà con chưa thành niên gây thiệt hại có tài sản riêng thì lấy tài sản đó để bồi thường phần còn thiếu, trừ trường hợp quy định tại Điều 599 của Bộ luật này."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-021 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "tags": [
+      "alqac_fact_overlap_source"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-013",
+    "paraphrase_of": "civ-ev-024",
+    "question": "bo toi muon tang toi can nha da co so do bang mot to giay viet tay hai ben deu ky. Viec tang cho nhu vay co hieu luc khong va co hieu luc tu khi nao?",
+    "answer": "Giấy viết tay không có công chứng, chứng thực thì chưa đáp ứng yêu cầu hình thức: tặng cho bất động sản phải lập thành văn bản có công chứng, chứng thực hoặc phải đăng ký nếu bất động sản phải đăng ký quyền sở hữu (nhà đã có sổ đỏ thuộc trường hợp này). Hợp đồng tặng cho có hiệu lực kể từ thời điểm đăng ký.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "văn bản có công chứng, chứng thực hoặc phải đăng ký",
+      "hiệu lực từ thời điểm đăng ký"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "459",
+        "clause": "1",
+        "start_page": 116,
+        "end_page": 117,
+        "quote": "1. Tặng cho bất động sản phải được lập thành văn bản có công chứng, chứng thực hoặc phải đăng ký, nếu bất động sản phải đăng ký quyền sở hữu theo quy định của luật."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "459",
+        "clause": "2",
+        "start_page": 116,
+        "end_page": 117,
+        "quote": "2. Hợp đồng tặng cho bất động sản có hiệu lực kể từ thời điểm đăng ký; nếu bất động sản không phải đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm chuyển giao tài sản."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-024 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-014",
+    "paraphrase_of": "civ-ev-025",
+    "question": "Chàng trai 19 tuổi và cô gái 18 tuổi, cả hai đều tự nguyện, muốn đi đăng ký kết hôn. Xét riêng về tuổi thì đã đủ điều kiện chưa?",
+    "answer": "Chưa. Nam phải từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên; cháu trai mới 19 tuổi nên chưa đủ điều kiện.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Nam phải từ đủ 20 tuổi",
+      "nữ từ đủ 18 tuổi"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "clause": "1.a",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "1. Nam, nữ kết hôn với nhau phải tuân theo các điều kiện sau đây: a) Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên;"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-025 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-015",
+    "paraphrase_of": "civ-ev-027",
+    "question": "Hai vợ chồng đang cãi nhau về khoản tiền gửi tiết kiệm, chồng bảo là tiền riêng nhưng chẳng có giấy tờ nào chứng minh. Tòa án sẽ xem số tiền đó là tài sản gì?",
+    "answer": "Nếu không có căn cứ chứng minh là tài sản riêng của mỗi bên thì khoản tiền đang tranh chấp được coi là tài sản chung của vợ chồng.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "được coi là tài sản chung"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "33",
+        "clause": "3",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "3. Trong trường hợp không có căn cứ để chứng minh tài sản mà vợ, chồng đang có tranh chấp là tài sản riêng của mỗi bên thì tài sản đó được coi là tài sản chung."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-027 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "tags": [
+      "alqac_fact_overlap_source"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-016",
+    "paraphrase_of": "civ-ev-029",
+    "question": "Vợ tôi mới mang bầu 5 tháng, giờ tôi làm đơn xin ly hôn được không?",
+    "answer": "Không. Chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "chồng không có quyền yêu cầu ly hôn",
+      "vợ đang có thai"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "clause": "3",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "3. Chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-029 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-017",
+    "paraphrase_of": "civ-ev-032",
+    "question": "Ly hôn xong hai vợ chồng không thống nhất được ai nuôi đứa con 9 tuổi. Tòa dựa vào đâu để quyết định, và có hỏi con muốn ở với ai không?",
+    "answer": "Tòa giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "quyền lợi về mọi mặt của con",
+      "từ đủ 07 tuổi"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "81",
+        "clause": "2",
+        "start_page": 24,
+        "end_page": 24,
+        "quote": "trường hợp không thỏa thuận được thì Tòa án quyết định giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; nếu con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-032 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-018",
+    "paraphrase_of": "civ-ev-034",
+    "question": "sau ly hon toi phai cap duong cho con. Neu hai ben khong thong nhat thi muc cap duong se duoc xac dinh nhu the nao?",
+    "answer": "Hai bên thỏa thuận dựa trên thu nhập, khả năng thực tế của người cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng; không thỏa thuận được thì yêu cầu Tòa án giải quyết.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "thu nhập, khả năng thực tế",
+      "yêu cầu Tòa án giải quyết"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "116",
+        "clause": "1",
+        "start_page": 34,
+        "end_page": 34,
+        "quote": "1. Mức cấp dưỡng do người có nghĩa vụ cấp dưỡng và người được cấp dưỡng hoặc người giám hộ của người đó thỏa thuận căn cứ vào thu nhập, khả năng thực tế của người có nghĩa vụ cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng; nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-034 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-019",
+    "paraphrase_of": "civ-ev-036",
+    "question": "Sau khi ly hôn tôi thất nghiệp, sức khỏe yếu, đời sống rất khó khăn. Tôi có quyền đòi chồng cũ hỗ trợ tiền không?",
+    "answer": "Có thể. Nếu bên khó khăn, túng thiếu yêu cầu cấp dưỡng và có lý do chính đáng thì bên kia có nghĩa vụ cấp dưỡng theo khả năng của mình.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "lý do chính đáng",
+      "cấp dưỡng theo khả năng của mình"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "115",
+        "start_page": 34,
+        "end_page": 34,
+        "quote": "Khi ly hôn nếu bên khó khăn, túng thiếu có yêu cầu cấp dưỡng mà có lý do chính đáng thì bên kia có nghĩa vụ cấp dưỡng theo khả năng của mình."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-036 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-020",
+    "paraphrase_of": "civ-ev-037",
+    "question": "Ly hôn được 8 tháng thì chị ấy sinh con. Em bé đó có được xem là con chung của hai vợ chồng cũ không?",
+    "answer": "Có, về nguyên tắc. Con sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân nên là con chung của vợ chồng (8 tháng sau ly hôn nằm trong 300 ngày); nếu người cha không thừa nhận thì phải có chứng cứ và phải được Tòa án xác định.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "300 ngày",
+      "con chung của vợ chồng",
+      "không thừa nhận thì phải có chứng cứ và được Tòa án xác định"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "88",
+        "clause": "1",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Con sinh ra trong thời kỳ hôn nhân hoặc do người vợ có thai trong thời kỳ hôn nhân là con chung của vợ chồng. Con được sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "88",
+        "clause": "2",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Trong trường hợp cha, mẹ không thừa nhận con thì phải có chứng cứ và phải được Tòa án xác định."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-037 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "tags": [
+      "alqac_fact_overlap_source"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-021",
+    "paraphrase_of": "civ-ev-038",
+    "question": "Năm nay tôi 25 tuổi, muốn nhận cha ruột nhưng mẹ không chịu. Nhận cha thì có bắt buộc phải được mẹ đồng ý không?",
+    "answer": "Không. Con đã thành niên nhận cha thì không cần sự đồng ý của mẹ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "không cần sự đồng ý của mẹ"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "90",
+        "clause": "1-2",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Con có quyền nhận cha, mẹ của mình, kể cả trong trường hợp cha, mẹ đã chết. 2. Con đã thành niên nhận cha, không cần phải có sự đồng ý của mẹ; nhận mẹ, không cần phải có sự đồng ý của cha."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-038 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "tags": [
+      "alqac_fact_overlap_source"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-022",
+    "paraphrase_of": "civ-ev-040",
+    "question": "Sau ly hon can nha la tai san rieng cua chong cu, toi khong con cho nao khac de o. Toi co duoc o nho tam thoi khong?",
+    "answer": "Có thể: người có khó khăn về chỗ ở được lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ khi các bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "06 tháng",
+      "từ ngày quan hệ hôn nhân chấm dứt"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "63",
+        "start_page": 19,
+        "end_page": 19,
+        "quote": "Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp các bên có thỏa thuận khác."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-ev-040 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-023",
+    "paraphrase_of": "civ-cmp-001",
+    "question": "Muốn yêu cầu chia di sản thừa kế thì phải làm trong thời hạn bao lâu, và thời hạn đó có trùng với thời hạn khởi kiện khi tranh chấp hợp đồng hay không?",
+    "answer": "Không giống. Yêu cầu chia di sản: 30 năm với bất động sản, 10 năm với động sản kể từ thời điểm mở thừa kế (Điều 623). Khởi kiện tranh chấp hợp đồng: 03 năm kể từ ngày biết hoặc phải biết quyền và lợi ích hợp pháp bị xâm phạm (Điều 429).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Chia di sản: 30 năm (bất động sản), 10 năm (động sản)",
+      "Khởi kiện hợp đồng: 03 năm",
+      "Điều 623 và Điều 429 BLDS"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "623",
+        "clause": "1",
+        "start_page": 154,
+        "end_page": 155,
+        "quote": "Thời hiệu để người thừa kế yêu cầu chia di sản là 30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "429",
+        "start_page": 109,
+        "end_page": 109,
+        "quote": "Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-001 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Explicit page value end_page 155 (not 'inherit'); source civ-cmp-001 fixed too."
+    }
+  },
+  {
+    "id": "v2-para-024",
+    "paraphrase_of": "civ-cmp-002",
+    "question": "Nam 19 tuổi, không bị mất năng lực hành vi dân sự, đã đủ điều kiện kết hôn chưa và có tính là người thành niên không?",
+    "answer": "Anh ta là người thành niên vì đã đủ 18 tuổi (Điều 20 BLDS), nhưng chưa đủ điều kiện kết hôn vì nam phải từ đủ 20 tuổi trở lên (Điều 8 khoản 1 điểm a Luật HNGĐ).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Người thành niên: từ đủ 18 tuổi (BLDS Điều 20)",
+      "Điều kiện kết hôn: nam từ đủ 20 tuổi, nữ từ đủ 18 tuổi (HNGĐ Điều 8)",
+      "Nam 19 tuổi: thành niên nhưng chưa đủ tuổi kết hôn"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "clause": "1",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "Nam, nữ kết hôn với nhau phải tuân theo các điều kiện sau đây: a) Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên; b) Việc kết hôn do nam và nữ tự nguyện quyết định;"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "20",
+        "clause": "1-2",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "Người thành niên là người từ đủ mười tám tuổi trở lên. 2. Người thành niên có năng lực hành vi dân sự đầy đủ, trừ trường hợp quy định tại các điều 22, 23 và 24 của Bộ luật này."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-002 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Adopted counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-025",
+    "paraphrase_of": "civ-cmp-003",
+    "question": "Nếu một bên vợ chồng bị bệnh tâm thần và đang bị bên còn lại bạo hành thì những ai được nộp đơn xin Tòa cho ly hôn, và khi nào Tòa chấp nhận cho ly hôn?",
+    "answer": "Cha, mẹ hoặc người thân thích khác có quyền yêu cầu Tòa án giải quyết ly hôn (Điều 51 khoản 2). Tòa án cho ly hôn nếu có căn cứ chồng, vợ có hành vi bạo lực gia đình làm ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần của người kia (Điều 56 khoản 3).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Người có quyền yêu cầu: cha, mẹ, người thân thích khác (Điều 51 khoản 2)",
+      "Điều kiện cho ly hôn: có hành vi bạo lực gia đình ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần (Điều 56 khoản 3)"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Cha, mẹ, người thân thích khác có quyền yêu cầu Tòa án giải quyết ly hôn khi một bên vợ, chồng do bị bệnh tâm thần hoặc mắc bệnh khác mà không thể"
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "56",
+        "clause": "3",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "Trong trường hợp có yêu cầu ly hôn theo quy định tại khoản 2 Điều 51 của Luật này thì Tòa án giải quyết cho ly hôn nếu có căn cứ về việc chồng, vợ có hành vi bạo lực gia đình làm ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần của người kia."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-003 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Explicit pages 15-16 / 16-17; source civ-cmp-003 fixed too."
+    }
+  },
+  {
+    "id": "v2-para-026",
+    "paraphrase_of": "civ-cmp-004",
+    "question": "Cha mẹ phải cấp dưỡng cho những người con nào, còn con đã thành niên (đủ 18 tuổi) có phải cấp dưỡng lại cho cha mẹ không?",
+    "answer": "Cha mẹ cấp dưỡng cho con chưa thành niên hoặc con thành niên không có khả năng lao động và tài sản tự nuôi mình, khi không sống chung hoặc vi phạm nghĩa vụ nuôi (Điều 110). Con thành niên không sống chung phải cấp dưỡng cho cha mẹ không có khả năng lao động và tài sản (Điều 111).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều 110: cha mẹ cấp dưỡng cho con chưa thành niên hoặc con thành niên không có khả năng lao động",
+      "Điều 111: con thành niên cấp dưỡng cho cha mẹ không có khả năng lao động và không có tài sản"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "110",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Cha, mẹ có nghĩa vụ cấp dưỡng cho con chưa thành niên, con đã thành niên không có khả năng lao động và không có tài sản để tự nuôi mình trong trường hợp không sống chung với con hoặc sống chung với con nhưng vi phạm nghĩa vụ nuôi dưỡng con."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "111",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Con đã thành niên không sống chung với cha, mẹ có nghĩa vụ cấp dưỡng cho cha, mẹ trong trường hợp cha, mẹ không có khả năng lao động và không có tài sản để tự nuôi mình."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-004 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-027",
+    "paraphrase_of": "civ-cmp-005",
+    "question": "khi toa an xet yeu cau huy ket hon trai phap luat thi truong hop nao toa cong nhan quan he hon nhan, va neu bi huy thi quan he giua hai ben va voi con duoc giai quyet the nao?",
+    "answer": "Nếu tại thời điểm Tòa giải quyết cả hai bên đã đủ điều kiện kết hôn và cùng yêu cầu công nhận thì Tòa công nhận quan hệ hôn nhân (Điều 11 khoản 2). Nếu bị hủy, hai bên chấm dứt quan hệ vợ chồng; quyền, nghĩa vụ cha mẹ và con giải quyết như khi ly hôn (Điều 12).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Công nhận hôn nhân nếu hai bên đã đủ điều kiện và cùng yêu cầu (Điều 11 khoản 2)",
+      "Bị hủy: chấm dứt quan hệ như vợ chồng (Điều 12 khoản 1)",
+      "Quyền, nghĩa vụ cha mẹ - con giải quyết như khi ly hôn (Điều 12 khoản 2)"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "11",
+        "clause": "2",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "Trong trường hợp tại thời điểm Tòa án giải quyết yêu cầu hủy việc kết hôn trái pháp luật mà cả hai bên kết hôn đã có đủ các điều kiện kết hôn theo quy định tại Điều 8 của Luật này và hai bên yêu cầu công nhận quan hệ hôn nhân thì Tòa án công nhận quan hệ hôn nhân đó."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "12",
+        "clause": "1-2",
+        "start_page": 6,
+        "end_page": 7,
+        "quote": "Khi việc kết hôn trái pháp luật bị hủy thì hai bên kết hôn phải chấm dứt quan hệ như vợ chồng. 2. Quyền, nghĩa vụ của cha, mẹ, con được giải quyết theo quy định về quyền, nghĩa vụ của cha, mẹ, con khi ly hôn."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-005 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Explicit page end_page 7; source civ-cmp-005 fixed too."
+    }
+  },
+  {
+    "id": "v2-para-028",
+    "paraphrase_of": "civ-cmp-007",
+    "question": "Thỏa thuận chia tài sản chung của vợ chồng khi còn đang trong hôn nhân phải lập thành hình thức nào, và có hiệu lực từ lúc nào?",
+    "answer": "Thỏa thuận chia tài sản chung phải lập thành văn bản, được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2). Hiệu lực từ thời điểm vợ chồng thỏa thuận và ghi trong văn bản; nếu không ghi thì tính từ ngày lập văn bản (Điều 39 khoản 1). Nếu tài sản được chia mà pháp luật yêu cầu giao dịch phải theo hình thức nhất định thì việc chia có hiệu lực từ thời điểm thỏa thuận tuân thủ hình thức đó (Điều 39 khoản 2); nếu Tòa án chia thì hiệu lực từ ngày bản án, quyết định có hiệu lực pháp luật (Điều 39 khoản 3).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Hình thức: văn bản, công chứng theo yêu cầu hoặc theo luật (Điều 38 khoản 2)",
+      "Hiệu lực: theo thời điểm ghi trong văn bản, nếu không ghi thì từ ngày lập văn bản (Điều 39 khoản 1)",
+      "Điều 39 khoản 2: tài sản phải theo hình thức nhất định thì hiệu lực từ khi tuân thủ hình thức đó"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "38",
+        "clause": "2",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "39",
+        "clause": "1",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Thời điểm có hiệu lực của việc chia tài sản chung của vợ chồng là thời điểm do vợ chồng thỏa thuận và được ghi trong văn bản; nếu trong văn bản không xác định thời điểm có hiệu lực thì thời điểm có hiệu lực được tính từ ngày lập văn bản."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "39",
+        "clause": "2",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "thì việc chia tài sản chung của vợ chồng có hiệu lực từ thời điểm việc thỏa thuận tuân thủ hình thức mà pháp luật quy định"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-007 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "tags": [
+      "alqac_fact_overlap_source"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-029",
+    "paraphrase_of": "civ-cmp-008",
+    "question": "Bên nhận cọc mà không chịu ký hợp đồng thì phải xử lý ra sao; còn nếu người thuê đã ký cược mà tài sản thuê mất, không trả lại được thì tài sản ký cược thuộc về bên nào?",
+    "answer": "Bên nhận đặt cọc từ chối giao kết phải trả lại tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đó, trừ khi có thỏa thuận khác (Điều 328). Với ký cược, nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê (Điều 329).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Đặt cọc: bên nhận từ chối phải trả lại tài sản cọc và một khoản tương đương giá trị đó",
+      "Ký cược: tài sản thuê không còn thì tài sản ký cược thuộc bên cho thuê",
+      "Điều 328 và Điều 329 BLDS"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "328",
+        "clause": "2",
+        "start_page": 85,
+        "end_page": 86,
+        "quote": "nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "329",
+        "clause": "2",
+        "start_page": 86,
+        "end_page": 86,
+        "quote": "Trường hợp tài sản thuê được trả lại thì bên thuê được nhận lại tài sản ký cược sau khi trả tiền thuê; nếu bên thuê không trả lại tài sản thuê thì bên cho thuê có quyền đòi lại tài sản thuê; nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-008 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Explicit pages 85-86 and scope drift 'tiền ký cược' fixed; source civ-cmp-008 fixed too."
+    }
+  },
+  {
+    "id": "v2-para-030",
+    "paraphrase_of": "civ-cmp-010",
+    "question": "Ai nằm trong hàng thừa kế thứ nhất theo pháp luật, và khi con của người chết đã mất trước thì các cháu có được nhận phần di sản đó không?",
+    "answer": "Hàng thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết (Điều 651). Nếu con chết trước hoặc cùng thời điểm với người để lại di sản thì cháu hưởng phần mà cha hoặc mẹ của cháu được hưởng nếu còn sống (Điều 652).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Hàng thứ nhất: vợ, chồng, cha mẹ đẻ, cha mẹ nuôi, con đẻ, con nuôi (Điều 651)",
+      "Con chết trước: cháu được hưởng phần của cha/mẹ mình (thế vị, Điều 652)"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "651",
+        "clause": "1.a",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "652",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "Trường hợp con của người để lại di sản chết trước hoặc cùng một thời điểm với người để lại di sản thì cháu được hưởng phần di sản mà cha hoặc mẹ của cháu được hưởng nếu còn sống;"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-010 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-031",
+    "paraphrase_of": "civ-cmp-012",
+    "question": "Ly hôn rồi, đứa con chưa đủ 36 tháng tuổi thường ở với ai, và người không trực tiếp nuôi có những trách nhiệm gì?",
+    "answer": "Con dưới 36 tháng tuổi giao cho mẹ trực tiếp nuôi, trừ khi mẹ không đủ điều kiện hoặc cha mẹ thỏa thuận khác phù hợp lợi ích của con (Điều 81 khoản 3). Người không trực tiếp nuôi phải tôn trọng quyền của con được sống chung với người nuôi và cấp dưỡng cho con (Điều 82).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Con dưới 36 tháng tuổi giao cho mẹ, trừ ngoại lệ (Điều 81 khoản 3)",
+      "Người không trực tiếp nuôi: tôn trọng quyền của con và cấp dưỡng (Điều 82 khoản 1, 2)"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "81",
+        "clause": "3",
+        "start_page": 24,
+        "end_page": 24,
+        "quote": "Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "82",
+        "clause": "1-2",
+        "start_page": 24,
+        "end_page": 25,
+        "quote": "Cha, mẹ không trực tiếp nuôi con có nghĩa vụ tôn trọng quyền của con được sống chung với người trực tiếp nuôi. 2. Cha, mẹ không trực tiếp nuôi con có nghĩa vụ cấp dưỡng cho con."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-012 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Explicit page end_page 25; source civ-cmp-012 fixed too."
+    }
+  },
+  {
+    "id": "v2-para-032",
+    "paraphrase_of": "civ-cmp-015",
+    "question": "Lãi vay thỏa thuận tối đa là bao nhiêu, và lãi tính cho khoản tiền trả chậm được xác định thế nào?",
+    "answer": "Lãi suất theo thỏa thuận không được vượt 20%/năm của khoản vay, trừ khi luật khác quy định (Điều 468 khoản 1). Lãi chậm trả tiền theo thỏa thuận cũng không vượt mức đó; không có thỏa thuận thì áp dụng khoản 2 Điều 468 (Điều 357 khoản 2).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Trần lãi suất vay: 20%/năm (Điều 468 khoản 1)",
+      "Lãi chậm trả theo thỏa thuận, không vượt trần (Điều 357 khoản 2)",
+      "Không có thỏa thuận: áp dụng khoản 2 Điều 468"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "1",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "357",
+        "clause": "2",
+        "start_page": 92,
+        "end_page": 92,
+        "quote": "Lãi suất phát sinh do chậm trả tiền được xác định theo thỏa thuận của các bên nhưng không được vượt quá mức lãi suất được quy định tại khoản 1 Điều 468 của Bộ luật này; nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này."
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-cmp-015 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Explicit page end_page 119; source civ-cmp-015 fixed too."
+    }
+  },
+  {
+    "id": "v2-para-033",
+    "paraphrase_of": "civ-un-001",
+    "question": "Được thừa kế nhà đất của bố mẹ thì có bị đánh thuế thu nhập cá nhân không, mức thuế là mấy phần trăm?",
+    "answer": "Tài liệu không có căn cứ để trả lời: quy định về thuế đối với thu nhập từ thừa kế hoặc thuế suất liên quan.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-un-001 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-034",
+    "paraphrase_of": "civ-un-004",
+    "question": "Làm sổ đỏ lần đầu phải trải qua những bước nào, cơ quan nào xử lý và mất bao nhiêu ngày?",
+    "answer": "Tài liệu không có căn cứ để trả lời: trình tự, thủ tục, cơ quan và thời hạn cấp Giấy chứng nhận quyền sử dụng đất lần đầu.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-un-004 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-035",
+    "paraphrase_of": "civ-un-008",
+    "question": "ca nhan het kha nang tra no thi co nop don yeu cau mo thu tuc pha san duoc khong, toa an thu ly trong bao nhieu ngay?",
+    "answer": "Tài liệu không có căn cứ để trả lời: thủ tục phá sản đối với cá nhân và thời hạn thụ lý.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-un-008 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-036",
+    "paraphrase_of": "civ-un-017",
+    "question": "Sau khi tòa sơ thẩm tuyên án ly hôn, tôi có bao nhiêu ngày để kháng cáo tính từ ngày tuyên?",
+    "answer": "Tài liệu không có căn cứ để trả lời: thời hạn và thủ tục kháng cáo bản án sơ thẩm.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-un-017 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-037",
+    "paraphrase_of": "civ-un-023",
+    "question": "Tòa án phải hòa giải vụ án ly hôn tối đa mấy ngày kể từ lúc nhận đơn thụ lý?",
+    "answer": "Tài liệu không có căn cứ để trả lời: thời hạn (số ngày) hòa giải của Tòa án trong vụ ly hôn.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-un-023 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-038",
+    "paraphrase_of": "civ-un-034",
+    "question": "Theo luật thì tiền đặt cọc được phép chiếm tối đa bao nhiêu phần trăm giá trị hợp đồng?",
+    "answer": "Tài liệu không có căn cứ để trả lời: giới hạn tối đa (tỷ lệ phần trăm) của tiền đặt cọc.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi civ-un-034 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-040",
+    "paraphrase_of": "sup-016",
+    "question": "Hợp đồng lao động không xác định thời hạn: người lao động và công ty báo trước khi chấm dứt có khác nhau không?",
+    "answer": "Không khác. Cả hai đều phải báo trước ít nhất 45 ngày (Điều 35 k1 a với người lao động; Điều 36 k2 a với người sử dụng lao động, khi chấm dứt theo các trường hợp tại điểm a, b, c, đ, g khoản 1 Điều 36).",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "35",
+        "clause": "1.a",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn"
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "36",
+        "clause": "2.a",
+        "start_page": 16,
+        "end_page": 18,
+        "quote": "Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi sup-016 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "R3/CR3 evidence completion adopted (file/pages/quotes filled)."
+    }
+  },
+  {
+    "id": "v2-para-041",
+    "paraphrase_of": "sup-018",
+    "question": "Năm tuổi nghỉ hưu cuối cùng (nam 62, nữ 60) trong Bộ luật Lao động và trong Nghị định 135/2020 có trùng nhau không?",
+    "answer": "Có. Cả hai đều ghi nam đủ 62 tuổi vào năm 2028 và nữ đủ 60 tuổi vào năm 2035, với mốc khởi đầu từ năm 2021 là nam 60 tuổi 03 tháng, nữ 55 tuổi 04 tháng.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "169",
+        "clause": "2",
+        "start_page": 67,
+        "end_page": 68,
+        "quote": "cho đến khi đủ 62 tuổi đối với lao động nam vào năm 2028 và đủ 60 tuổi đối với lao động nữ vào năm 2035"
+      },
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "4",
+        "clause": "1",
+        "start_page": 2,
+        "end_page": 3,
+        "quote": "cứ mỗi năm tăng thêm 03 tháng đối với lao động nam cho đến khi đủ 62 tuổi vào năm 2028 và cứ mỗi năm tăng thêm 04 tháng đối với lao động nữ cho đến khi đủ 60 tuổi vào năm 2035"
+      }
+    ],
+    "question_type": "compare",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi sup-018 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "R3/CR3 evidence completion adopted (file/pages/quotes filled)."
+    }
+  },
+  {
+    "id": "v2-para-043",
+    "paraphrase_of": "v2-cov-001",
+    "question": "Cháu tôi 15 tuổi. Nghe nói từ 14 tuổi là phải chịu trách nhiệm hình sự về tất cả các tội, nhận định này đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "key_facts": [
+      "Từ đủ 14 đến dưới 16 tuổi chỉ chịu trách nhiệm hình sự về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc các điều liệt kê",
+      "Chịu trách nhiệm về mọi tội phạm là từ đủ 16 tuổi trở lên"
+    ],
+    "evidence": [
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "12",
+        "clause": "1",
+        "start_page": 7,
+        "end_page": 7,
+        "quote": "Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật này có quy định khác."
+      },
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "12",
+        "clause": "2",
+        "start_page": 7,
+        "end_page": 7,
+        "quote": "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi v2-cov-001 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "tags": [
+      "alqac_same_fact:alqac_0914,alqac_0958"
+    ],
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "disagree -> pass",
+      "verifier": "CR3 over R3 drop, same reasoning as cov-001."
+    }
+  },
+  {
+    "id": "v2-para-044",
+    "paraphrase_of": "v2-cov-003",
+    "question": "Một mạng xã hội của nước ngoài thu thập thông tin cá nhân người dùng Việt Nam thì theo Luật An ninh mạng 2018 có bị bắt lưu dữ liệu ở Việt Nam và mở văn phòng đại diện tại đây không?",
+    "answer": "Có. Doanh nghiệp trong nước và ngoài nước cung cấp dịch vụ trên mạng viễn thông, Internet, dịch vụ gia tăng tại Việt Nam có thu thập, khai thác, phân tích, xử lý dữ liệu cá nhân, dữ liệu về mối quan hệ của người dùng hoặc dữ liệu do người dùng tại Việt Nam tạo ra phải lưu trữ dữ liệu này tại Việt Nam trong thời gian theo quy định của Chính phủ; doanh nghiệp ngoài nước phải đặt chi nhánh hoặc văn phòng đại diện tại Việt Nam.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Phải lưu trữ dữ liệu tại Việt Nam trong thời gian theo quy định của Chính phủ",
+      "Doanh nghiệp ngoài nước phải đặt chi nhánh hoặc văn phòng đại diện tại Việt Nam"
+    ],
+    "evidence": [
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "26",
+        "clause": "3",
+        "start_page": 24,
+        "end_page": 25,
+        "quote": "phải lưu trữ dữ liệu này tại Việt Nam trong thời gian theo quy định của Chính phủ"
+      },
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "26",
+        "clause": "3",
+        "start_page": 24,
+        "end_page": 25,
+        "quote": "Doanh nghiệp ngoài nước quy định tại khoản này phải đặt chi nhánh hoặc văn phòng đại diện tại Việt Nam."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi v2-cov-003 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-045",
+    "paraphrase_of": "v2-cov-005",
+    "question": "Theo khoản 1 Điều 14 Luật Giáo dục 2019 (văn bản trước các sửa đổi có hiệu lực từ năm 2026), nhận định \"trung học cơ sở là bậc học bắt buộc\" đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "key_facts": [
+      "Giáo dục tiểu học là giáo dục bắt buộc",
+      "Nhà nước thực hiện phổ cập giáo dục trung học cơ sở (không phải giáo dục bắt buộc)"
+    ],
+    "evidence": [
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "14",
+        "clause": "1",
+        "start_page": 6,
+        "end_page": 7,
+        "quote": "Giáo dục tiểu học là giáo dục bắt buộc. Nhà nước thực hiện phổ cập giáo dục mầm non cho trẻ em 05 tuổi và phổ cập giáo dục trung học cơ sở."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://baochinhphu.vn/doi-tuong-nao-duoc-mien-giam-ho-tro-hoc-phi-102250904160955275.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-005 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Adopted counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-046",
+    "paraphrase_of": "v2-cov-006",
+    "question": "Theo Luật Giáo dục 2019, trẻ bao nhiêu tuổi thì được vào lớp 1, và vào lớp 6 thì mấy tuổi?",
+    "answer": "Lớp một: 06 tuổi; lớp sáu: 11 tuổi (tính theo năm).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Lớp một: 06 tuổi",
+      "Lớp sáu: 11 tuổi",
+      "Tính theo năm"
+    ],
+    "evidence": [
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "28",
+        "clause": "1",
+        "start_page": 11,
+        "end_page": 12,
+        "quote": "Tuổi của học sinh vào học lớp một là 06 tuổi và được tính theo năm"
+      },
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "28",
+        "clause": "1",
+        "start_page": 11,
+        "end_page": 12,
+        "quote": "Tuổi của học sinh vào học lớp sáu là 11 tuổi và được tính theo năm"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi v2-cov-006 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-047",
+    "paraphrase_of": "v2-cov-007",
+    "question": "em tot nghiep cao dang nganh ke toan, muon lam huong dan vien du lich noi dia thi ngoai dieu kien chung con can them bang cap hay chung chi chuyen mon nao?",
+    "answer": "Vì tốt nghiệp chuyên ngành khác (không phải hướng dẫn du lịch) từ trung cấp trở lên, em phải có chứng chỉ nghiệp vụ hướng dẫn du lịch nội địa.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tốt nghiệp trung cấp trở lên chuyên ngành hướng dẫn du lịch",
+      "Nếu tốt nghiệp chuyên ngành khác phải có chứng chỉ nghiệp vụ hướng dẫn du lịch nội địa"
+    ],
+    "evidence": [
+      {
+        "file": "core_09-2017-QH14_luat-du-lich.pdf",
+        "law_id": "09/2017/QH14",
+        "article_id": "59",
+        "clause": "1",
+        "start_page": 31,
+        "end_page": 32,
+        "quote": "Tốt nghiệp trung cấp trở lên chuyên ngành hướng dẫn du lịch; trường hợp tốt nghiệp trung cấp trở lên chuyên ngành khác phải có chứng chỉ nghiệp vụ hướng dẫn du lịch nội địa."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://chinhsachonline.chinhphu.vn/ho-so-dieu-kien-cap-the-huong-dan-vien-du-lich-noi-dia-90204.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-007 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-048",
+    "paraphrase_of": "v2-cov-009",
+    "question": "Doanh nghiệp muốn thuê bạn 14 tuổi làm việc nhẹ; người thay mặt công ty ký hợp đồng cần chuẩn bị những giấy tờ gì về việc chưa từng xâm hại trẻ em theo Thông tư 09/2020?",
+    "answer": "Cần có phiếu lý lịch tư pháp cấp không quá 06 tháng trước ngày giao kết hợp đồng, trong đó không có án tích về hành vi xâm hại trẻ em, và Bản cam kết chưa từng bị truy cứu trách nhiệm hình sự, xử phạt vi phạm hành chính về hành vi xâm hại trẻ em theo Mẫu số 02 Phụ lục I.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Phiếu lý lịch tư pháp cấp không quá 06 tháng, không có án tích xâm hại trẻ em",
+      "Bản cam kết theo Mẫu số 02 Phụ lục I"
+    ],
+    "evidence": [
+      {
+        "file": "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien.pdf",
+        "law_id": "09/2020/TT-BLĐTBXH",
+        "article_id": "4",
+        "clause": "1",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "Có phiếu lý lịch tư pháp được cấp không quá 06 tháng kể từ ngày cấp đến ngày giao kết hợp đồng lao động, trong đó không có án tích về hành vi xâm hại trẻ em"
+      },
+      {
+        "file": "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien.pdf",
+        "law_id": "09/2020/TT-BLĐTBXH",
+        "article_id": "4",
+        "clause": "1",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "Có Bản cam kết chưa từng bị truy cứu trách nhiệm hình sự, xử phạt vi phạm hành chính về hành vi xâm hại trẻ em theo Mẫu số 02 tại Phụ lục I ban hành kèm theo Thông tư này"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://baochinhphu.vn/nguoi-lao-dong-chua-du-18-tuoi-tra-luong-the-nao-102152626.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-009 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-049",
+    "paraphrase_of": "v2-cov-011",
+    "question": "Nghị định 12/2022/NĐ-CP phạt bao nhiêu khi công ty chỉ trả 70% lương cho người đang thử việc?",
+    "answer": "Trả lương thử việc thấp hơn 85% mức lương của công việc là hành vi bị phạt từ 2.000.000 đến 5.000.000 đồng (mức đối với cá nhân); đối với tổ chức như công ty, mức phạt gấp 02 lần, tức 4.000.000 đến 10.000.000 đồng.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Trả lương thử việc thấp hơn 85% mức lương công việc",
+      "Phạt 2.000.000 đến 5.000.000 đồng với cá nhân",
+      "Tổ chức bị phạt gấp 02 lần"
+    ],
+    "evidence": [
+      {
+        "file": "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+        "law_id": "12/2022/NĐ-CP",
+        "article_id": "10",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây"
+      },
+      {
+        "file": "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+        "law_id": "12/2022/NĐ-CP",
+        "article_id": "10",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Trả lương cho người lao động trong thời gian thử việc thấp hơn 85% mức lương của công việc đó"
+      },
+      {
+        "file": "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+        "law_id": "12/2022/NĐ-CP",
+        "article_id": "6",
+        "clause": "1",
+        "start_page": 9,
+        "end_page": 11,
+        "quote": "Mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://baochinhphu.vn/quy-dinh-ve-hop-dong-thu-viec-102221107140954186.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-011 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-050",
+    "paraphrase_of": "v2-cov-013",
+    "question": "Con mới sinh xong và đã có giấy khai sinh. Nghị định 154/2024 cho tối đa bao nhiêu ngày để đăng ký thường trú cho cháu?",
+    "answer": "Trong thời hạn tối đa 60 ngày kể từ ngày người chưa thành niên được đăng ký khai sinh, cha hoặc mẹ hoặc chủ hộ hoặc người giám hộ có trách nhiệm thực hiện thủ tục đăng ký thường trú, đăng ký tạm trú, khai báo thông tin về cư trú cho bé.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tối đa 60 ngày kể từ ngày đăng ký khai sinh",
+      "Cha, mẹ, chủ hộ hoặc người giám hộ thực hiện"
+    ],
+    "evidence": [
+      {
+        "file": "guid_154-2024-ND-CP_quy-dinh-chi-tiet-luat-cu-tru.pdf",
+        "law_id": "154/2024/NĐ-CP",
+        "article_id": "7",
+        "clause": "2",
+        "start_page": 8,
+        "end_page": 9,
+        "quote": "Trong thời hạn tối đa 60 ngày, kể từ ngày người chưa thành niên được đăng ký khai sinh thì cha hoặc mẹ hoặc chủ hộ hoặc người giám hộ có trách nhiệm thực hiện thủ tục đăng ký thường trú, đăng ký tạm trú, khai báo thông tin về cư trú cho người chưa thành niên."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-ve-dang-ky-cu-tru-cho-nguoi-chua-thanh-nien-tu-10-1-2025-119241127165324656.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-013 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-051",
+    "paraphrase_of": "v2-cov-015",
+    "question": "Nghị định 168/2017: muốn khu tham quan của mình được công nhận là điểm du lịch thì phải có bảo vệ trực như thế nào và phải công khai những thông tin liên hệ nào?",
+    "answer": "Phải có bộ phận bảo vệ trực 24 giờ mỗi ngày và công khai số điện thoại, địa chỉ của tổ chức, cá nhân quản lý điểm du lịch.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Bộ phận bảo vệ trực 24 giờ mỗi ngày",
+      "Công khai số điện thoại, địa chỉ của tổ chức, cá nhân quản lý điểm du lịch"
+    ],
+    "evidence": [
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "11",
+        "clause": "3",
+        "start_page": 5,
+        "end_page": 6,
+        "quote": "Có bộ phận bảo vệ trực 24 giờ mỗi ngày"
+      },
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "11",
+        "clause": "3",
+        "start_page": 5,
+        "end_page": 6,
+        "quote": "Công khai số điện thoại, địa chỉ của tổ chức, cá nhân quản lý điểm du lịch"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi v2-cov-015 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-052",
+    "paraphrase_of": "v2-cov-019",
+    "question": "Trúng viên chức vị trí yêu cầu bằng cao đẳng thì theo Nghị định 115/2020 phải tập sự mấy tháng? Nếu mình ốm nghỉ 20 ngày thì có được cộng vào thời gian tập sự không?",
+    "answer": "Thời gian tập sự là 09 tháng. Thời gian nghỉ ốm đau từ 14 ngày trở lên không được tính vào thời gian tập sự, nên 20 ngày nghỉ ốm không được tính.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Cao đẳng: tập sự 09 tháng",
+      "Nghỉ ốm từ 14 ngày trở lên không tính vào thời gian tập sự"
+    ],
+    "evidence": [
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "21",
+        "clause": "2",
+        "start_page": 19,
+        "end_page": 21,
+        "quote": "09 tháng đối với trường hợp tuyển dụng vào chức danh nghề nghiệp có yêu cầu tiêu chuẩn trình độ đào tạo cao đẳng"
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "21",
+        "clause": "2",
+        "start_page": 19,
+        "end_page": 21,
+        "quote": "thời gian nghỉ ốm đau từ 14 ngày trở lên, thời gian nghỉ không hưởng lương"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://baochinhphu.vn/vien-chuc-xin-thoi-viec-co-duoc-huong-tro-cap-khong-102213688.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-019 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2023-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "amend -> pass",
+      "verifier": "Adopted counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-053",
+    "paraphrase_of": "v2-cov-023",
+    "question": "Lương tối thiểu vùng III tính theo tháng và theo giờ là bao nhiêu theo Nghị định 293/2025?",
+    "answer": "Vùng III: 4.140.000 đồng/tháng và 20.000 đồng/giờ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "4.140.000 đồng/tháng",
+      "20.000 đồng/giờ"
+    ],
+    "evidence": [
+      {
+        "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+        "law_id": "293/2025/NĐ-CP",
+        "article_id": "3",
+        "clause": "1",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Vùng III 4.140.000 20.000"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi v2-cov-023 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-054",
+    "paraphrase_of": "v2-cov-025",
+    "question": "Theo Nghị định 135/2020, \"thời điểm nghỉ hưu\" và \"thời điểm bắt đầu hưởng lương hưu\" khác nhau như thế nào?",
+    "answer": "Thời điểm nghỉ hưu là kết thúc ngày cuối cùng của tháng đủ tuổi nghỉ hưu; thời điểm hưởng chế độ hưu trí là bắt đầu ngày đầu tiên của tháng liền kề sau thời điểm nghỉ hưu.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Nghỉ hưu: kết thúc ngày cuối cùng của tháng đủ tuổi",
+      "Hưởng hưu trí: ngày đầu tiên của tháng liền kề sau thời điểm nghỉ hưu"
+    ],
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "3",
+        "clause": "1",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Thời điểm nghỉ hưu là kết thúc ngày cuối cùng của tháng đủ tuổi nghỉ hưu theo quy định."
+      },
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "3",
+        "clause": "2",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Thời điểm hưởng chế độ hưu trí là bắt đầu ngày đầu tiên của tháng liền kề sau thời điểm nghỉ hưu."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://baochinhphu.vn/muon-nghi-huu-som-can-dap-ung-dieu-kien-gi-102250324155421593.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-025 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-055",
+    "paraphrase_of": "v2-cov-026",
+    "question": "ho so cua ba toi chi co nam sinh, khong co ngay thang sinh. Theo Nghi dinh 135/2020 thi lay ngay nao de xac dinh thoi diem nghi huu?",
+    "answer": "Lấy ngày 01 tháng 01 của năm sinh.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Chỉ có năm sinh thì lấy ngày 01 tháng 01 của năm sinh"
+    ],
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "3",
+        "clause": "3",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Trường hợp hồ sơ của người lao động không xác định được ngày, tháng sinh mà chỉ có năm sinh thì lấy ngày 01 tháng 01 của năm sinh"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi v2-cov-026 (kiểu: no_diacritics); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-056",
+    "paraphrase_of": "v2-cov-030",
+    "question": "Sinh viên bị khuyết tật học đại học thì theo Nghị định 238/2025 có được miễn học phí không?",
+    "answer": "Có. Học sinh, sinh viên trong các cơ sở giáo dục nghề nghiệp và giáo dục đại học là người khuyết tật thuộc đối tượng được miễn học phí.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Học sinh, sinh viên giáo dục nghề nghiệp và đại học là người khuyết tật được miễn học phí"
+    ],
+    "evidence": [
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "15",
+        "clause": "3",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "Học sinh, sinh viên trong các cơ sở giáo dục nghề nghiệp và giáo dục đại học là người khuyết tật."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://baochinhphu.vn/hoc-sinh-khuyet-tat-co-duoc-mien-toan-bo-hoc-phi-102251120144548707.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-030 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-057",
+    "paraphrase_of": "v2-cov-033",
+    "question": "Cha tôi đã ký hợp đồng có điều khoản trọng tài và sau đó qua đời. Theo Luật Trọng tài thương mại 2010, tôi là người thừa kế thì thỏa thuận ấy còn ràng buộc tôi không?",
+    "answer": "Còn. Khi một bên là cá nhân chết hoặc mất năng lực hành vi, thỏa thuận trọng tài vẫn có hiệu lực đối với người thừa kế hoặc người đại diện theo pháp luật, trừ khi các bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Vẫn có hiệu lực với người thừa kế",
+      "Trừ trường hợp các bên có thỏa thuận khác"
+    ],
+    "evidence": [
+      {
+        "file": "core_54-2010-QH12_luat-trong-tai-thuong-mai.pdf",
+        "law_id": "54/2010/QH12",
+        "article_id": "5",
+        "clause": "2",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "thỏa thuận trọng tài vẫn có hiệu lực đối với người thừa kế hoặc người đại diện theo pháp luật của người đó, trừ trường hợp các bên có thỏa thuận khác."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi v2-cov-033 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-058",
+    "paraphrase_of": "v2-cov-034",
+    "question": "Em làm viên chức theo hợp đồng làm việc không xác định thời hạn ở một đơn vị sự nghiệp công lập. Do lũ lụt, đơn vị phải thu hẹp quy mô nên vị trí việc làm của em không còn và đơn vị chấm dứt hợp đồng làm việc với em. Theo Luật Viên chức 2010, em được báo trước tối thiểu mấy ngày?",
+    "answer": "Ít nhất 45 ngày đối với hợp đồng làm việc không xác định thời hạn (30 ngày với hợp đồng xác định thời hạn).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Hợp đồng không xác định thời hạn: báo trước ít nhất 45 ngày",
+      "Hợp đồng xác định thời hạn: ít nhất 30 ngày"
+    ],
+    "evidence": [
+      {
+        "file": "core_58-2010-QH12_luat-vien-chuc.pdf",
+        "law_id": "58/2010/QH12",
+        "article_id": "29",
+        "clause": "2",
+        "start_page": 11,
+        "end_page": 13,
+        "quote": "phải báo cho viên chức biết trước ít nhất 45 ngày đối với hợp đồng làm việc không xác định thời hạn hoặc ít nhất 30 ngày đối với hợp đồng làm việc xác định thời hạn"
+      },
+      {
+        "file": "core_58-2010-QH12_luat-vien-chuc.pdf",
+        "law_id": "58/2010/QH12",
+        "article_id": "29",
+        "clause": "1.d",
+        "start_page": 11,
+        "end_page": 13,
+        "quote": "Do thiên tai, hỏa hoạn hoặc những lý do bất khả kháng khác theo quy định của Chính phủ làm cho đơn vị sự nghiệp công lập buộc phải thu hẹp quy mô, khiến vị trí việc làm mà viên chức đang đảm nhận không còn"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://baochinhphu.vn/vien-chuc-xin-thoi-viec-co-duoc-huong-tro-cap-khong-102213688.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-034 (kiểu: synonym); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "tags": [
+      "alqac_same_fact:alqac_0407"
+    ],
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "disagree -> fix",
+      "verifier": "CR3 over R3 drop: rewrite of the reworded cov-034 with 'đơn phương' restored; gold unchanged."
+    }
+  },
+  {
+    "id": "v2-para-059",
+    "paraphrase_of": "v2-cov-036",
+    "question": "Cháu 10 tuổi đi rạp xem phim gắn nhãn K được không theo Luật Điện ảnh 2022?",
+    "answer": "Chỉ được xem khi đi cùng cha, mẹ hoặc người giám hộ: phim loại K được phổ biến đến người xem dưới 13 tuổi với điều kiện xem cùng cha, mẹ hoặc người giám hộ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Phim loại K phổ biến đến người dưới 13 tuổi",
+      "Điều kiện: xem cùng cha, mẹ hoặc người giám hộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_05-2022-QH15_luat-dien-anh.pdf",
+        "law_id": "05/2022/QH15",
+        "article_id": "32",
+        "clause": "1",
+        "start_page": 20,
+        "end_page": 21,
+        "quote": "Loại K: Phim được phổ biến đến người xem dưới 13 tuổi với điều kiện xem cùng cha, mẹ hoặc người giám hộ;"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": null,
+    "notes": "Diễn đạt lại câu hỏi v2-cov-036 (kiểu: colloquial); giữ nguyên đáp án và bằng chứng.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-para-060",
+    "paraphrase_of": "v2-cov-037",
+    "question": "Theo Luật Cư trú 2020, người bạn đến chỗ tôi ở lúc 23 giờ 30 thì tôi phải thông báo lưu trú chậm nhất lúc nào?",
+    "answer": "Vì người đến lưu trú sau 23 giờ nên phải thông báo lưu trú trước 08 giờ ngày hôm sau.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Đến lưu trú sau 23 giờ: thông báo trước 08 giờ ngày hôm sau"
+    ],
+    "evidence": [
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "30",
+        "clause": "4",
+        "start_page": 20,
+        "end_page": 21,
+        "quote": "trường hợp người đến lưu trú sau 23 giờ thì việc thông báo lưu trú được thực hiện trước 08 giờ ngày hôm sau"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "paraphrase",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-119260414165903409.htm",
+    "notes": "Diễn đạt lại câu hỏi v2-cov-037 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  }
+]

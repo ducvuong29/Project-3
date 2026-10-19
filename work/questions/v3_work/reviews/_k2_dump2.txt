@@ -1,0 +1,423 @@
+====================================================================================================
+ID alqac_0305 | split=test | domain=dan_su | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.793 leak=0.345 cite_odd=[]
+QUESTION: Khi thay đổi người giám hộ thì trong thời hạn bao nhiêu ngày, kể từ ngày có người giám hộ mới, người đã thực hiện việc giám hộ phải chuyển giao giám hộ cho người thay thế mình?
+GOLD: 15 ngày
+KEY_FACTS:
+  b0: Trong thời hạn 15 ngày kể từ ngày có người giám hộ mới, người đã thực hiện việc giám hộ phải chuyển giao giám hộ cho người thay thế mình (Điều 61 khoản 1 BLDS 2015)
+  b1: Việc chuyển giao giám hộ phải được lập thành văn bản (Điều 61 khoản 2)
+  b2: Văn bản ghi rõ lý do chuyển giao và tình trạng tài sản, vấn đề khác có liên quan của người được giám hộ tại thời điểm chuyển giao (Điều 61 khoản 2)
+  b3: Cơ quan cử, chỉ định người giám hộ, người giám sát việc giám hộ chứng kiến việc chuyển giao (Điều 61 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "61", "start_page": 19, "end_page": 19}]
+--- ARTICLE 61 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 61. Chuyển giao giám hộ 1. Khi thay đổi người giám hộ thì trong thời hạn 15 ngày, kể từ ngày có người giám hộ mới, người đã thực hiện việc giám hộ phải chuyển giao giám hộ cho người thay thế mình. 2. Việc chuyển giao giám hộ phải được lập thành văn bản, trong đó ghi rõ lý do chuyển giao và tình trạng tài sản, vấn đề khác có liên quan của người được giám hộ tại thời điểm chuyển giao. Cơ quan cử, chỉ định người giám hộ, người giám sát việc giám hộ chứng kiến việc chuyển giao giám hộ. 3. Trường hợp thay đổi người giám hộ quy định tại khoản 1 Điều 60 của Bộ luật này thì cơ quan cử, chỉ định người giám hộ lập biên bản, ghi rõ tình trạng tài sản, vấn đề khác có liên quan của người được giám hộ, quyền, nghĩa vụ phát sinh trong quá trình thực hiện việc giám hộ để chuyển giao cho người giám hộ mới với sự chứng kiến của người giám sát việc giám hộ. 
+
+====================================================================================================
+ID alqac_0992 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.852 leak=0.062 cite_odd=[]
+QUESTION: Giá tài sản được xác định như thế nào nếu không có thoả thuận rõ ràng về giá?
+GOLD: xác định theo giá thị trường
+KEY_FACTS:
+  b0: Giá và phương thức thanh toán do các bên thỏa thuận hoặc do người thứ ba xác định theo yêu cầu của các bên (Điều 433 khoản 1 BLDS 2015)
+  b1: Khi không có thỏa thuận hoặc thỏa thuận không rõ ràng về giá thì giá được xác định theo giá thị trường (Điều 433 khoản 2)
+  b2: Khi không có thỏa thuận hoặc thỏa thuận không rõ ràng về phương thức thanh toán thì phương thức thanh toán được xác định theo tập quán tại địa điểm và thời điểm giao kết hợp đồng (Điều 433 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "433", "start_page": 110, "end_page": 110}]
+--- ARTICLE 433 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 433. Giá và phương thức thanh toán 1. Giá, phương thức thanh toán do các bên thỏa thuận hoặc do người thứ ba xác định theo yêu cầu của các bên. Trường hợp pháp luật quy định giá, phương thức thanh toán phải theo quy định của cơ quan nhà nước có thẩm quyền thì thỏa thuận của các bên phải phù hợp với quy định đó. 2. Trường hợp không có thỏa thuận hoặc thỏa thuận không rõ ràng về giá, phương thức thanh toán thì giá được xác định theo giá thị trường, phương thức thanh toán được xác định theo tập quán tại địa điểm và thời điểm giao kết hợp đồng. 
+
+====================================================================================================
+ID alqac_0994 | split=dev | domain=dan_su | n_bullets=3
+METRICS: gold_recall=0.947 gold_verbatim=False trigram=0.808 leak=0.154 cite_odd=[]
+QUESTION: Nếu hai bên không xác định rõ ràng thời gian thanh toán thì bên mua cần thanh toán lúc nào?
+GOLD: ngay tại thời điểm nhận tài sản mua hoặc nhận giấy tờ chứng nhận quyền sở hữu tài sản
+KEY_FACTS:
+  b0: Không xác định hoặc xác định không rõ ràng thời gian thanh toán thì bên mua phải thanh toán ngay (Điều 434 khoản 3 BLDS 2015)
+  b1: Thời điểm thanh toán là khi nhận tài sản mua hoặc nhận giấy tờ chứng nhận quyền sở hữu tài sản (Điều 434 khoản 3)
+  b2: Thời hạn thực hiện hợp đồng mua bán do các bên thỏa thuận (Điều 434 khoản 1)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "434", "start_page": 110, "end_page": 111}]
+--- ARTICLE 434 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 434. Thời hạn thực hiện hợp đồng mua bán 1. Thời hạn thực hiện hợp đồng mua bán do các bên thỏa thuận. Bên bán phải giao tài sản cho bên mua đúng thời hạn đã thỏa thuận; bên bán chỉ được giao tài sản trước hoặc sau thời hạn nếu được bên mua đồng ý. 2. Khi các bên không thỏa thuận thời hạn giao tài sản thì bên mua có quyền yêu cầu bên bán giao tài sản và bên bán cũng có quyền yêu cầu bên mua nhận tài sản bất cứ lúc nào, nhưng phải báo trước cho nhau một thời gian hợp lý. 3. Bên mua thanh toán tiền mua theo thời gian thỏa thuận. Nếu không xác định hoặc xác định không rõ ràng thời gian thanh toán thì bên mua phải thanh toán ngay tại thời điểm nhận tài sản mua hoặc nhận giấy tờ chứng nhận quyền sở hữu tài sản. 
+
+====================================================================================================
+ID alqac_1002 | split=test | domain=dan_su | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.92 leak=0.168 cite_odd=[]
+QUESTION: Bên mua có quyền gì nếu tài sản mua bán bị người thứ ba tranh chấp do có quyền sở hữu một phần tài sản đó?
+GOLD: quyền hủy bỏ hợp đồng và yêu cầu bên bán bồi thường thiệt hại
+KEY_FACTS:
+  b0: Bên bán có nghĩa vụ bảo đảm quyền sở hữu đối với tài sản đã bán cho bên mua không bị người thứ ba tranh chấp (Điều 444 khoản 1 BLDS 2015)
+  b1: Khi tài sản bị người thứ ba tranh chấp, bên bán phải đứng về phía bên mua để bảo vệ quyền lợi của bên mua (Điều 444 khoản 2)
+  b2: Nếu người thứ ba có quyền sở hữu một phần hoặc toàn bộ tài sản mua bán thì bên mua có quyền hủy bỏ hợp đồng và yêu cầu bên bán bồi thường thiệt hại (Điều 444 khoản 2)
+  b3: Nếu bên mua biết hoặc phải biết tài sản mua bán thuộc sở hữu của người thứ ba mà vẫn mua thì phải trả lại tài sản cho chủ sở hữu và không có quyền yêu cầu bồi thường thiệt hại (Điều 444 khoản 3)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "444", "start_page": 113, "end_page": 113}]
+--- ARTICLE 444 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 444. Bảo đảm quyền sở hữu của bên mua đối với tài sản mua bán 1. Bên bán có nghĩa vụ bảo đảm quyền sở hữu đối với tài sản đã bán cho bên mua không bị người thứ ba tranh chấp. 2. Trường hợp tài sản bị người thứ ba tranh chấp thì bên bán phải đứng về phía bên mua để bảo vệ quyền lợi của bên mua; nếu người thứ ba có quyền sở hữu một phần hoặc toàn bộ tài sản mua bán thì bên mua có quyền hủy bỏ hợp đồng và yêu cầu bên bán bồi thường thiệt hại. 3. Trường hợp bên mua biết hoặc phải biết tài sản mua bán thuộc sở hữu của người thứ ba mà vẫn mua thì phải trả lại tài sản cho chủ sở hữu và không có quyền yêu cầu bồi thường thiệt hại. 
+
+====================================================================================================
+ID alqac_1009 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=0.963 gold_verbatim=False trigram=0.77 leak=0.148 cite_odd=[]
+QUESTION: Bên vay có nghĩa vụ gì nếu không thể trả vật cùng loại đúng số lượng chất lượng?
+GOLD: có thể trả bằng tiền theo trị giá của vật đã vay tại địa điểm và thời điểm trả nợ, nếu được bên cho vay đồng ý
+KEY_FACTS:
+  b0: Bên vay tài sản là vật phải trả vật cùng loại đúng số lượng, chất lượng, trừ trường hợp có thỏa thuận khác (Điều 466 khoản 1 BLDS 2015)
+  b1: Trường hợp bên vay không thể trả vật thì có thể trả bằng tiền theo trị giá của vật đã vay tại địa điểm và thời điểm trả nợ (Điều 466 khoản 2)
+  b2: Việc trả bằng tiền phải được bên cho vay đồng ý (Điều 466 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "466", "start_page": 118, "end_page": 118}]
+--- ARTICLE 466 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 466. Nghĩa vụ trả nợ của bên vay 1. Bên vay tài sản là tiền thì phải trả đủ tiền khi đến hạn; nếu tài sản là vật thì phải trả vật cùng loại đúng số lượng, chất lượng, trừ trường hợp có thỏa thuận khác. 2. Trường hợp bên vay không thể trả vật thì có thể trả bằng tiền theo trị giá của vật đã vay tại địa điểm và thời điểm trả nợ, nếu được bên cho vay đồng ý. 3. Địa điểm trả nợ là nơi cư trú hoặc nơi đặt trụ sở của bên cho vay, trừ trường hợp có thỏa thuận khác. 4. Trường hợp vay không có lãi mà khi đến hạn bên vay không trả nợ hoặc trả không đầy đủ thì bên cho vay có quyền yêu cầu trả tiền lãi với mức lãi suất theo quy định tại khoản 2 Điều 468 của Bộ luật này trên số tiền chậm trả tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác. 5. Trường hợp vay có lãi mà khi đến hạn bên vay không trả hoặc trả không đầy đủ thì bên vay phải trả lãi như sau: a) Lãi trên nợ gốc theo lãi suất thỏa thuận trong hợp đồng tương ứng với thời hạn vay mà đến hạn chưa trả; trường hợp chậm trả thì còn phải trả lãi theo mức lãi suất quy định tại khoản 2 Điều 468 của Bộ luật này; b) Lãi trên nợ gốc quá hạn chưa trả bằng 150% lãi suất vay theo hợp đồng tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác. 
+
+====================================================================================================
+ID alqac_1013 | split=dev | domain=dan_su | n_bullets=4
+METRICS: gold_recall=0.967 gold_verbatim=False trigram=0.847 leak=0.222 cite_odd=[]
+QUESTION: Thành viên rút khỏi hợp đồng hợp tác có quyền gì?
+GOLD: quyền yêu cầu nhận lại tài sản đã đóng góp, được chia phần tài sản trong khối tài sản chung và phải thanh toán các nghĩa vụ theo thỏa thuận
+KEY_FACTS:
+  b0: Thành viên rút khỏi hợp đồng hợp tác có quyền yêu cầu nhận lại tài sản đã đóng góp (Điều 510 khoản 2 BLDS 2015)
+  b1: Thành viên rút khỏi hợp đồng được chia phần tài sản trong khối tài sản chung (Điều 510 khoản 2)
+  b2: Thành viên rút khỏi hợp đồng phải thanh toán các nghĩa vụ theo thỏa thuận (Điều 510 khoản 2)
+  b3: Nếu chia bằng hiện vật làm ảnh hưởng đến hoạt động hợp tác thì tài sản được tính giá trị thành tiền để chia (Điều 510 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "510", "start_page": 127, "end_page": 128}]
+--- ARTICLE 510 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 510. Rút khỏi hợp đồng hợp tác 1. Thành viên có quyền rút khỏi hợp đồng hợp tác trong trường hợp sau đây: a) Theo điều kiện đã thỏa thuận trong hợp đồng hợp tác; b) Có lý do chính đáng và được sự đồng ý của hơn một nửa tổng số thành viên hợp tác. 2. Thành viên rút khỏi hợp đồng hợp tác có quyền yêu cầu nhận lại tài sản đã đóng góp, được chia phần tài sản trong khối tài sản chung và phải thanh toán các nghĩa vụ theo thỏa thuận. Trường hợp việc phân chia tài sản bằng hiện vật làm ảnh hưởng đến hoạt động hợp tác thì tài sản được tính giá trị thành tiền để chia. Việc rút khỏi hợp đồng hợp tác không làm chấm dứt quyền, nghĩa vụ của người này được xác lập, thực hiện trước thời điểm rút khỏi hợp đồng hợp tác. 3. Việc rút khỏi hợp đồng hợp tác không thuộc trường hợp được quy định tại khoản 1 Điều này thì thành viên rút khỏi hợp đồng được xác định là bên vi phạm hợp đồng và phải thực hiện trách nhiệm dân sự theo quy định của Bộ luật này, luật khác có liên quan. 
+
+====================================================================================================
+ID alqac_1019 | split=test | domain=dan_su | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.935 leak=0.163 cite_odd=[]
+QUESTION: Trả thưởng như thế nào nếu nhiều người cùng cộng tác để hoàn thành công việc được hứa thưởng?
+GOLD: mỗi người được nhận một phần của phần thưởng tương ứng với phần đóng góp của mình
+KEY_FACTS:
+  b0: Trường hợp nhiều người cùng cộng tác để thực hiện công việc được hứa thưởng do người hứa thưởng yêu cầu thì mỗi người được nhận một phần của phần thưởng tương ứng với phần đóng góp của mình (Điều 572 khoản 4 BLDS 2015)
+  b1: Trường hợp một công việc được hứa thưởng do một người thực hiện thì khi công việc hoàn thành, người thực hiện công việc đó được nhận thưởng (Điều 572 khoản 1)
+  b2: Khi một công việc được hứa thưởng do nhiều người cùng thực hiện nhưng mỗi người thực hiện độc lập với nhau thì người hoàn thành đầu tiên được nhận thưởng (Điều 572 khoản 2)
+  b3: Trường hợp nhiều người cùng hoàn thành công việc được hứa thưởng vào cùng một thời điểm thì phần thưởng được chia đều cho những người đó (Điều 572 khoản 3)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "572", "start_page": 141, "end_page": 141}]
+--- ARTICLE 572 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 572. Trả thưởng 1. Trường hợp một công việc được hứa thưởng do một người thực hiện thì khi công việc hoàn thành, người thực hiện công việc đó được nhận thưởng. 2. Khi một công việc được hứa thưởng do nhiều người cùng thực hiện nhưng mỗi người thực hiện độc lập với nhau thì người hoàn thành đầu tiên được nhận thưởng. 3. Trường hợp nhiều người cùng hoàn thành công việc được hứa thưởng vào cùng một thời điểm thì phần thưởng được chia đều cho những người đó. 4. Trường hợp nhiều người cùng cộng tác để thực hiện công việc được hứa thưởng do người hứa thưởng yêu cầu thì mỗi người được nhận một phần của phần thưởng tương ứng với phần đóng góp của mình. 
+
+====================================================================================================
+ID alqac_1032 | split=test | domain=dan_su | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.903 leak=0.048 cite_odd=[]
+QUESTION: Có được chia thừa kế di sản cho việc thờ cúng không?
+GOLD: không
+KEY_FACTS:
+  b0: Trường hợp người lập di chúc để lại một phần di sản dùng vào việc thờ cúng thì phần di sản đó không được chia thừa kế (Điều 645 khoản 1 BLDS 2015)
+  b1: Phần di sản dùng vào việc thờ cúng được giao cho người đã được chỉ định trong di chúc quản lý để thực hiện việc thờ cúng (Điều 645 khoản 1)
+  b2: Nếu người được chỉ định không thực hiện đúng di chúc hoặc không theo thỏa thuận của những người thừa kế thì những người thừa kế có quyền giao phần di sản đó cho người khác quản lý để thờ cúng (Điều 645 khoản 1)
+  b3: Trường hợp toàn bộ di sản của người chết không đủ để thanh toán nghĩa vụ tài sản thì không được dành một phần di sản dùng vào việc thờ cúng (Điều 645 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "645", "start_page": 160, "end_page": 160}]
+--- ARTICLE 645 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 645. Di sản dùng vào việc thờ cúng 1. Trường hợp người lập di chúc để lại một phần di sản dùng vào việc thờ cúng thì phần di sản đó không được chia thừa kế và được giao cho người đã được chỉ định trong di chúc quản lý để thực hiện việc thờ cúng; nếu người được chỉ định không thực hiện đúng di chúc hoặc không theo thỏa thuận của những người thừa kế thì những người thừa kế có quyền giao phần di sản dùng vào việc thờ cúng cho người khác quản lý để thờ cúng. Trường hợp người để lại di sản không chỉ định người quản lý di sản thờ cúng thì những người thừa kế cử người quản lý di sản thờ cúng. Trường hợp tất cả những người thừa kế theo di chúc đều đã chết thì phần di sản dùng để thờ cúng thuộc về người đang quản lý hợp pháp di sản đó trong số những người thuộc diện thừa kế theo pháp luật. 2. Trường hợp toàn bộ di sản của người chết không đủ để thanh toán nghĩa vụ tài sản của người đó thì không được dành một phần di sản dùng vào việc thờ cúng. 
+
+====================================================================================================
+ID alqac_1033 | split=dev | domain=dan_su | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.845 leak=0.175 cite_odd=[]
+QUESTION: Ai công bố di chúc nếu di chúc bằng văn bản được lưu tại tổ chức hành nghề công chứng?
+GOLD: công chứng viên
+KEY_FACTS:
+  b0: Di chúc bằng văn bản được lưu giữ tại tổ chức hành nghề công chứng thì công chứng viên là người công bố di chúc (Điều 647 khoản 1 BLDS 2015)
+  b1: Nếu người để lại di chúc chỉ định người công bố di chúc thì người này có nghĩa vụ công bố (Điều 647 khoản 2)
+  b2: Nếu không chỉ định hoặc người được chỉ định từ chối thì những người thừa kế còn lại thỏa thuận cử người công bố di chúc (Điều 647 khoản 2)
+  b3: Sau thời điểm mở thừa kế, người công bố phải sao gửi di chúc tới tất cả những người có liên quan đến nội dung di chúc (Điều 647 khoản 3)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "647", "start_page": 160, "end_page": 161}]
+--- ARTICLE 647 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 647. Công bố di chúc 1. Trường hợp di chúc bằng văn bản được lưu giữ tại tổ chức hành nghề công chứng thì công chứng viên là người công bố di chúc. 2. Trường hợp người để lại di chúc chỉ định người công bố di chúc thì người này có nghĩa vụ công bố di chúc; nếu người để lại di chúc không chỉ định hoặc có chỉ định nhưng người được chỉ định từ chối công bố di chúc thì những người thừa kế còn lại thỏa thuận cử người công bố di chúc. 3. Sau thời điểm mở thừa kế, người công bố di chúc phải sao gửi di chúc tới tất cả những người có liên quan đến nội dung di chúc. 4. Người nhận được bản sao di chúc có quyền yêu cầu đối chiếu với bản gốc của di chúc. 5. Trường hợp di chúc được lập bằng tiếng nước ngoài thì bản di chúc đó phải được dịch ra tiếng Việt và phải có công chứng hoặc chứng thực. 
+
+====================================================================================================
+ID alqac_1089 | split=dev | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.576 leak=0.212 cite_odd=[]
+QUESTION: Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, một tuần được tính là?
+GOLD: bảy ngày
+KEY_FACTS:
+  b0: Một tuần là bảy ngày (Điều 146 khoản 1 điểm đ BLDS 2015)
+  b1: Quy tắc áp dụng khi các bên thỏa thuận thời hạn là một tuần mà khoảng thời gian diễn ra không liền nhau (Điều 146 khoản 1)
+  b2: Một ngày là hai mươi tư giờ (Điều 146 khoản 1 điểm e)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "146", "start_page": 41, "end_page": 42}]
+--- ARTICLE 146 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 146. Quy định về thời hạn, thời điểm tính thời hạn 1. Trường hợp các bên có thỏa thuận về thời hạn là một năm, nửa năm, một tháng, nửa tháng, một tuần, một ngày, một giờ, một phút mà khoảng thời gian diễn ra không liền nhau thì thời hạn đó được tính như sau: a) Một năm là ba trăm sáu mươi lăm ngày; b) Nửa năm là sáu tháng; c) Một tháng là ba mươi ngày; d) Nửa tháng là mười lăm ngày; đ) Một tuần là bảy ngày; e) Một ngày là hai mươi tư giờ; g) Một giờ là sáu mươi phút; h) Một phút là sáu mươi giây. 2. Trường hợp các bên thỏa thuận về thời điểm đầu tháng, giữa tháng, cuối tháng thì thời điểm đó được quy định như sau: a) Đầu tháng là ngày đầu tiên của tháng; b) Giữa tháng là ngày thứ mười lăm của tháng; c) Cuối tháng là ngày cuối cùng của tháng. 3. Trường hợp các bên thỏa thuận về thời điểm đầu năm, giữa năm, cuối năm thì thời điểm đó được quy định như sau: a) Đầu năm là ngày đầu tiên của tháng một; b) Giữa năm là ngày cuối cùng của tháng sáu; c) Cuối năm là ngày cuối cùng của tháng mười hai. 
+
+====================================================================================================
+ID alqac_1101 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.841 leak=0.261 cite_odd=[]
+QUESTION: Việc chủ thể nắm giữ, chi phối tài sản một cách trực tiếp hoặc gián tiếp như chủ thể có quyền đối với tài sản được gọi là gì?
+GOLD: Chiếm hữu
+KEY_FACTS:
+  b0: Chiếm hữu là việc chủ thể nắm giữ, chi phối tài sản một cách trực tiếp hoặc gián tiếp như chủ thể có quyền đối với tài sản (Điều 179 khoản 1 BLDS 2015)
+  b1: Chiếm hữu bao gồm chiếm hữu của chủ sở hữu và chiếm hữu của người không phải là chủ sở hữu (Điều 179 khoản 2)
+  b2: Việc chiếm hữu của người không phải là chủ sở hữu không thể là căn cứ xác lập quyền sở hữu, trừ trường hợp quy định tại các điều 228, 229, 230, 231, 232, 233 và 236 của Bộ luật này (Điều 179 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "179", "start_page": 50, "end_page": 51}]
+--- ARTICLE 179 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 179. Khái niệm chiếm hữu 1. Chiếm hữu là việc chủ thể nắm giữ, chi phối tài sản một cách trực tiếp hoặc gián tiếp như chủ thể có quyền đối với tài sản. 2. Chiếm hữu bao gồm chiếm hữu của chủ sở hữu và chiếm hữu của người không phải là chủ sở hữu. Việc chiếm hữu của người không phải là chủ sở hữu không thể là căn cứ xác lập quyền sở hữu, trừ trường hợp quy định tại các điều 228, 229, 230, 231, 232, 233 và 236 của Bộ luật này. 
+
+====================================================================================================
+ID alqac_1110 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.767 leak=0.302 cite_odd=[]
+QUESTION: Sở hữu của một cá nhân đối với tài sản thuộc loại hình sở hữu nào?
+GOLD: Sở hữu riêng
+KEY_FACTS:
+  b0: Sở hữu riêng là sở hữu của một cá nhân hoặc một pháp nhân (Điều 205 khoản 1 BLDS 2015)
+  b1: Sở hữu của một cá nhân đối với tài sản thuộc sở hữu riêng (Điều 205 khoản 1)
+  b2: Tài sản hợp pháp thuộc sở hữu riêng không bị hạn chế về số lượng, giá trị (Điều 205 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "205", "start_page": 55, "end_page": 55}]
+--- ARTICLE 205 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 205. Sở hữu riêng và tài sản thuộc sở hữu riêng 1. Sở hữu riêng là sở hữu của một cá nhân hoặc một pháp nhân. 2. Tài sản hợp pháp thuộc sở hữu riêng không bị hạn chế về số lượng, giá trị. 
+
+====================================================================================================
+ID alqac_1112 | split=dev | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.875 leak=0.25 cite_odd=[]
+QUESTION: Sở hữu của nhiều chủ thể đối với tài sản thuộc loại hình sở hữu nào?
+GOLD: Sở hữu chung
+KEY_FACTS:
+  b0: Sở hữu chung là sở hữu của nhiều chủ thể đối với tài sản (Điều 207 khoản 1 BLDS 2015)
+  b1: Sở hữu chung bao gồm sở hữu chung theo phần (Điều 207 khoản 2)
+  b2: Sở hữu chung bao gồm sở hữu chung hợp nhất (Điều 207 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "207", "start_page": 55, "end_page": 55}]
+--- ARTICLE 207 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 207. Sở hữu chung và các loại sở hữu chung 1. Sở hữu chung là sở hữu của nhiều chủ thể đối với tài sản. 2. Sở hữu chung bao gồm sở hữu chung theo phần và sở hữu chung hợp nhất. 
+
+====================================================================================================
+ID alqac_1117 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.712 leak=0.11 cite_odd=[]
+QUESTION: Quyền ưu tiên mua tài sản thuộc sở hữu chung của các chủ sở hữu chung đối với động sản kéo dài bao lâu?
+GOLD: 01 tháng
+KEY_FACTS:
+  b0: Thời hạn quyền ưu tiên mua đối với tài sản chung là động sản là 01 tháng, kể từ ngày các chủ sở hữu chung khác nhận được thông báo về việc bán và các điều kiện bán (Điều 218 khoản 3 BLDS 2015)
+  b1: Đối với tài sản chung là bất động sản, thời hạn là 03 tháng (Điều 218 khoản 3)
+  b2: Hết thời hạn mà không có chủ sở hữu chung nào mua thì chủ sở hữu đó được quyền bán cho người khác (Điều 218 khoản 3)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "218", "start_page": 58, "end_page": 58}]
+--- ARTICLE 218 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 218. Định đoạt tài sản chung 1. Mỗi chủ sở hữu chung theo phần có quyền định đoạt phần quyền sở hữu của mình. 2. Việc định đoạt tài sản chung hợp nhất được thực hiện theo thỏa thuận của các chủ sở hữu chung hoặc theo quy định của pháp luật. 3. Trường hợp một chủ sở hữu chung theo phần bán phần quyền sở hữu của mình thì chủ sở hữu chung khác được quyền ưu tiên mua. Trong thời hạn 03 tháng đối với tài sản chung là bất động sản, 01 tháng đối với tài sản chung là động sản, kể từ ngày các chủ sở hữu chung khác nhận được thông báo về việc bán và các điều kiện bán mà không có chủ sở hữu chung nào mua thì chủ sở hữu đó được quyền bán cho người khác. Việc thông báo phải được thể hiện bằng văn bản và các điều kiện bán cho chủ sở hữu chung khác phải giống như điều kiện bán cho người không phải là chủ sở hữu chung. Trường hợp bán phần quyền sở hữu mà có sự vi phạm về quyền ưu tiên mua thì trong thời hạn 03 tháng, kể từ ngày phát hiện có sự vi phạm về quyền ưu tiên mua, chủ sở hữu chung theo phần trong số các chủ sở hữu chung có quyền yêu cầu Tòa án chuyển sang cho mình quyền và nghĩa vụ của người mua; bên có lỗi gây thiệt hại phải bồi thường thiệt hại. 4. Trường hợp một trong các chủ sở hữu chung đối với bất động sản từ bỏ phần quyền sở hữu của mình hoặc khi người này chết mà không có người thừa kế thì phần quyền sở hữu đó thuộc về Nhà nước, trừ trường hợp sở hữu chung của cộng đồng thì thuộc sở hữu chung của các chủ sở hữu chung còn lại. 5. Trường hợp một trong các chủ sở hữu chung đối với động sản từ bỏ phần quyền sở hữu của mình hoặc khi người này chết mà không có người thừa kế
+
+====================================================================================================
+ID alqac_1130 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.662 leak=0.585 cite_odd=[]
+QUESTION: Người sử dụng tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo thỏa thuận kể từ thời điểm nào?
+GOLD: thời điểm thu được hoa lợi, lợi tức đó
+KEY_FACTS:
+  b0: Người sử dụng tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo thỏa thuận (Điều 224 BLDS 2015)
+  b1: Chủ sở hữu tài sản cũng có quyền sở hữu đối với hoa lợi, lợi tức theo thỏa thuận hoặc theo quy định của pháp luật (Điều 224)
+  b2: Quyền sở hữu đối với hoa lợi, lợi tức được xác lập kể từ thời điểm thu được hoa lợi, lợi tức đó (Điều 224)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "224", "start_page": 60, "end_page": 60}]
+--- ARTICLE 224 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 224. Xác lập quyền sở hữu đối với hoa lợi, lợi tức Chủ sở hữu, người sử dụng tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo thỏa thuận hoặc theo quy định của pháp luật, kể từ thời điểm thu được hoa lợi, lợi tức đó. 
+
+====================================================================================================
+ID alqac_1135 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.83 leak=0.255 cite_odd=[]
+QUESTION: Người phát hiện tài sản bị chôn, giấu, bị vùi lấp, chìm đắm mà biết ai là chủ sở hữu thì phải làm gì?
+GOLD: phải thông báo hoặc trả lại ngay cho chủ sở hữu
+KEY_FACTS:
+  b0: Người phát hiện tài sản bị chôn, giấu, bị vùi lấp, chìm đắm mà biết ai là chủ sở hữu thì phải thông báo hoặc trả lại ngay cho chủ sở hữu (Điều 229 khoản 1 BLDS 2015)
+  b1: Nếu không biết ai là chủ sở hữu thì phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất hoặc cơ quan nhà nước có thẩm quyền khác theo quy định của pháp luật (Điều 229 khoản 1)
+  b2: Tài sản tìm thấy thuộc di tích lịch sử - văn hóa thì thuộc về Nhà nước; người tìm thấy được hưởng một khoản tiền thưởng theo quy định của pháp luật (Điều 229 khoản 2 điểm a)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "229", "start_page": 62, "end_page": 62}]
+--- ARTICLE 229 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 229. Xác lập quyền sở hữu đối với tài sản bị chôn, giấu, bị vùi lấp, chìm đắm được tìm thấy 1. Người phát hiện tài sản bị chôn, giấu, bị vùi lấp, chìm đắm phải thông báo hoặc trả lại ngay cho chủ sở hữu; nếu không biết ai là chủ sở hữu thì phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất hoặc cơ quan nhà nước có thẩm quyền khác theo quy định của pháp luật. 2. Tài sản bị chôn, giấu, bị vùi lấp, chìm đắm được tìm thấy mà không có hoặc không xác định được ai là chủ sở hữu thì sau khi trừ chi phí tìm kiếm, bảo quản, quyền sở hữu đối với tài sản này được xác định như sau: a) Tài sản được tìm thấy là tài sản thuộc di tích lịch sử - văn hóa theo quy định của Luật di sản văn hóa thì thuộc về Nhà nước; người tìm thấy tài sản đó được hưởng một khoản tiền thưởng theo quy định của pháp luật; b) Tài sản được tìm thấy không phải là tài sản thuộc di tích lịch sử - văn hóa theo quy định của Luật di sản văn hóa mà có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở do Nhà nước quy định thì thuộc sở hữu của người tìm thấy; nếu tài sản tìm thấy có giá trị lớn hơn mười lần mức lương cơ sở do Nhà nước quy định thì người tìm thấy được hưởng giá trị bằng mười lần mức lương cơ sở do Nhà nước quy định và 50% giá trị của phần vượt quá mười lần mức lương cơ sở do Nhà nước quy định, phần giá trị còn lại thuộc về Nhà nước. 
+
+====================================================================================================
+ID alqac_1141 | split=test | domain=dan_su | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.818 leak=0.142 cite_odd=[]
+QUESTION: Người phát hiện tài sản do người khác đánh rơi, bỏ quên mà không biết địa chỉ của người đánh rơi hoặc bỏ quên thì phải làm gì?
+GOLD: phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất
+KEY_FACTS:
+  b0: Nếu không biết địa chỉ của người đánh rơi hoặc bỏ quên thì phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất để thông báo công khai cho chủ sở hữu biết mà nhận lại (Điều 230 khoản 1 BLDS 2015)
+  b1: Người phát hiện mà biết được địa chỉ của người đánh rơi hoặc bỏ quên thì phải thông báo hoặc trả lại tài sản cho người đó (Điều 230 khoản 1)
+  b2: Sau 01 năm kể từ ngày thông báo công khai mà không xác định được chủ sở hữu hoặc chủ sở hữu không đến nhận thì tài sản có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở thuộc sở hữu của người nhặt được (Điều 230 khoản 2 điểm a)
+  b3: Tài sản là di tích lịch sử - văn hóa thì thuộc về Nhà nước; người nhặt được hưởng một khoản tiền thưởng theo quy định của pháp luật (Điều 230 khoản 2 điểm b)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "230", "start_page": 62, "end_page": 63}]
+--- ARTICLE 230 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 230. Xác lập quyền sở hữu đối với tài sản do người khác đánh rơi, bỏ quên 1. Người phát hiện tài sản do người khác đánh rơi, bỏ quên mà biết được địa chỉ của người đánh rơi hoặc bỏ quên thì phải thông báo hoặc trả lại tài sản cho người đó; nếu không biết địa chỉ của người đánh rơi hoặc bỏ quên thì phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất để thông báo công khai cho chủ sở hữu biết mà nhận lại. Ủy ban nhân dân cấp xã hoặc công an cấp xã đã nhận tài sản phải thông báo cho người đã giao nộp về kết quả xác định chủ sở hữu. 2. Sau 01 năm, kể từ ngày thông báo công khai về tài sản do người khác đánh rơi, bỏ quên mà không xác định được chủ sở hữu hoặc chủ sở hữu không đến nhận thì quyền sở hữu đối với tài sản này được xác định như sau: a) Trường hợp tài sản bị đánh rơi, bỏ quên có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở do Nhà nước quy định thì người nhặt được được xác lập quyền sở hữu đối với tài sản đó theo quy định của Bộ luật này và quy định khác của pháp luật có liên quan; trường hợp tài sản có giá trị lớn hơn mười lần mức lương cơ sở do Nhà nước quy định thì sau khi trừ chi phí bảo quản, người nhặt được được hưởng giá trị bằng mười lần mức lương cơ sở do Nhà nước quy định và 50% giá trị của phần vượt quá mười lần mức lương cơ sở do Nhà nước quy định, phần giá trị còn lại thuộc về Nhà nước; b) Trường hợp tài sản bị đánh rơi, bị bỏ quên là tài sản thuộc di tích lịch sử - văn hóa theo quy định của Luật di sản văn hóa thì tài sản đó thuộc về Nhà nước; người nhặt được tài sản được hưởng một khoản tiền thưởng theo quy 
+
+====================================================================================================
+ID alqac_1361 | split=dev | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=False trigram=0.672 leak=0.362 cite_odd=[]
+QUESTION: Theo Bộ luật dân sự 2015, trong quan hệ dân sự, việc hoà giải giữa các bên phù hợp với quy định của pháp luật có được khuyến khích hay không?
+GOLD: được khuyến khích.
+KEY_FACTS:
+  b0: Trong quan hệ dân sự, việc hòa giải giữa các bên phù hợp với quy định của pháp luật được khuyến khích (Điều 7 khoản 2 BLDS 2015)
+  b1: Việc xác lập, thực hiện, chấm dứt quyền, nghĩa vụ dân sự phải giữ gìn bản sắc dân tộc và các giá trị đạo đức cao đẹp (Điều 7 khoản 1)
+  b2: Hòa giải phải phù hợp với quy định của pháp luật (Điều 7 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "7", "start_page": 2, "end_page": 3}]
+--- ARTICLE 7 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 7. Chính sách của Nhà nước đối với quan hệ dân sự 1. Việc xác lập, thực hiện, chấm dứt quyền, nghĩa vụ dân sự phải bảo đảm giữ gìn bản sắc dân tộc, tôn trọng và phát huy phong tục, tập quán, truyền thống tốt đẹp, tình đoàn kết, tương thân, tương ái, mỗi người vì cộng đồng, cộng đồng vì mỗi người và các giá trị đạo đức cao đẹp của các dân tộc cùng sinh sống trên đất nước Việt Nam. 2. Trong quan hệ dân sự, việc hòa giải giữa các bên phù hợp với quy định của pháp luật được khuyến khích. Chương II XÁC LẬP, THỰC HIỆN VÀ BẢO VỆ QUYỀN DÂN SỰ 
+
+====================================================================================================
+ID alqac_1365 | split=test | domain=dan_su | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=False trigram=0.802 leak=0.198 cite_odd=[]
+QUESTION: Theo Điều 10: Giới hạn việc thực hiện quyền dân sự, trong Bộ luật dân sự 2015, cá nhân, pháp nhân không được lạm dụng quyền dân sự của mình để?
+GOLD: gây thiệt hại cho người khác, để vi phạm nghĩa vụ của mình hoặc thực hiện mục đích khác trái pháp luật.
+KEY_FACTS:
+  b0: Cá nhân, pháp nhân không được lạm dụng quyền dân sự của mình gây thiệt hại cho người khác (Điều 10 khoản 1 BLDS 2015)
+  b1: Không được lạm dụng quyền dân sự để vi phạm nghĩa vụ của mình (Điều 10 khoản 1)
+  b2: Không được lạm dụng quyền dân sự để thực hiện mục đích khác trái pháp luật (Điều 10 khoản 1)
+  b3: Trường hợp không tuân thủ, Tòa án hoặc cơ quan có thẩm quyền khác căn cứ vào tính chất, hậu quả của hành vi vi phạm mà có thể không bảo vệ một phần hoặc toàn bộ quyền của họ, buộc bồi thường nếu gây thiệt hại và có thể áp dụng chế tài khác do luật quy định (Điều 10 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "10", "start_page": 3, "end_page": 3}]
+--- ARTICLE 10 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 10. Giới hạn việc thực hiện quyền dân sự 1. Cá nhân, pháp nhân không được lạm dụng quyền dân sự của mình gây thiệt hại cho người khác, để vi phạm nghĩa vụ của mình hoặc thực hiện mục đích khác trái pháp luật. 2. Trường hợp cá nhân, pháp nhân không tuân thủ quy định tại khoản 1 Điều này thì Tòa án hoặc cơ quan có thẩm quyền khác căn cứ vào tính chất, hậu quả của hành vi vi phạm mà có thể không bảo vệ một phần hoặc toàn bộ quyền của họ, buộc bồi thường nếu gây thiệt hại và có thể áp dụng chế tài khác do luật quy định. 
+
+====================================================================================================
+ID alqac_1376 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=False trigram=0.931 leak=0.328 cite_odd=[]
+QUESTION: Theo Điều 16, Bộ luật dân sự 2015, năng lực pháp luật dân sự của cá nhân tồn tại khi nào?
+GOLD: từ khi người đó sinh ra và chấm dứt khi người đó chết.
+KEY_FACTS:
+  b0: Năng lực pháp luật dân sự của cá nhân có từ khi người đó sinh ra và chấm dứt khi người đó chết (Điều 16 khoản 3 BLDS 2015)
+  b1: Năng lực pháp luật dân sự của cá nhân là khả năng của cá nhân có quyền dân sự và nghĩa vụ dân sự (Điều 16 khoản 1)
+  b2: Mọi cá nhân đều có năng lực pháp luật dân sự như nhau (Điều 16 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "16", "start_page": 4, "end_page": 5}]
+--- ARTICLE 16 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 16. Năng lực pháp luật dân sự của cá nhân 1. Năng lực pháp luật dân sự của cá nhân là khả năng của cá nhân có quyền dân sự và nghĩa vụ dân sự. 2. Mọi cá nhân đều có năng lực pháp luật dân sự như nhau. 3. Năng lực pháp luật dân sự của cá nhân có từ khi người đó sinh ra và chấm dứt khi người đó chết. 
+
+====================================================================================================
+ID alqac_1383 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.877 leak=0.185 cite_odd=[]
+QUESTION: Theo Điều 21, Bộ luật dân sự 2015, giao dịch dân sự của người chưa đủ sáu tuổi do ai xác lập và thực hiện?
+GOLD: người đại diện theo pháp luật của người đó
+KEY_FACTS:
+  b0: Giao dịch dân sự của người chưa đủ sáu tuổi do người đại diện theo pháp luật của người đó xác lập, thực hiện (Điều 21 khoản 2 BLDS 2015)
+  b1: Người chưa thành niên là người chưa đủ mười tám tuổi (Điều 21 khoản 1)
+  b2: Người từ đủ sáu tuổi đến chưa đủ mười lăm tuổi khi xác lập, thực hiện giao dịch dân sự phải được người đại diện theo pháp luật đồng ý, trừ giao dịch dân sự phục vụ nhu cầu sinh hoạt hàng ngày phù hợp với lứa tuổi (Điều 21 khoản 3)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "21", "start_page": 5, "end_page": 5}]
+--- ARTICLE 21 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 21. Người chưa thành niên 1. Người chưa thành niên là người chưa đủ mười tám tuổi. 2. Giao dịch dân sự của người chưa đủ sáu tuổi do người đại diện theo pháp luật của người đó xác lập, thực hiện. 3. Người từ đủ sáu tuổi đến chưa đủ mười lăm tuổi khi xác lập, thực hiện giao dịch dân sự phải được người đại diện theo pháp luật đồng ý, trừ giao dịch dân sự phục vụ nhu cầu sinh hoạt hàng ngày phù hợp với lứa tuổi. 4. Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi tự mình xác lập, thực hiện giao dịch dân sự, trừ giao dịch dân sự liên quan đến bất động sản, động sản phải đăng ký và giao dịch dân sự khác theo quy định của luật phải được người đại diện theo pháp luật đồng ý. 
+
+====================================================================================================
+ID alqac_1389 | split=dev | domain=dan_su | n_bullets=3
+METRICS: gold_recall=0.98 gold_verbatim=False trigram=0.746 leak=0.407 cite_odd=[]
+QUESTION: Theo Điều 25, Bộ luật dân sự 2015, việc xác lập, thực hiện quan hệ dân sự liên quan đến quyền nhân thân của người bị tuyên bố mất tích, người đã chết phải được sự đồng ý của ai?
+GOLD: vợ, chồng hoặc con thành niên của người đó; trường hợp không có những người này thì phải được sự đồng ý của cha, mẹ của người bị tuyên bố mất tích, người đã chết, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.
+KEY_FACTS:
+  b0: Phải được sự đồng ý của vợ, chồng hoặc con thành niên của người bị tuyên bố mất tích, người đã chết (Điều 25 khoản 2 BLDS 2015)
+  b1: Nếu không có những người này thì phải được sự đồng ý của cha, mẹ của người bị tuyên bố mất tích, người đã chết (Điều 25 khoản 2)
+  b2: Trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác (Điều 25 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "25", "start_page": 6, "end_page": 7}]
+--- ARTICLE 25 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 25. Quyền nhân thân 1. Quyền nhân thân được quy định trong Bộ luật này là quyền dân sự gắn liền với mỗi cá nhân, không thể chuyển giao cho người khác, trừ trường hợp luật khác có liên quan quy định khác. 2. Việc xác lập, thực hiện quan hệ dân sự liên quan đến quyền nhân thân của người chưa thành niên, người mất năng lực hành vi dân sự, người có khó khăn trong nhận thức, làm chủ hành vi phải được người đại diện theo pháp luật của người này đồng ý theo quy định của Bộ luật này, luật khác có liên quan hoặc theo quyết định của Tòa án. Việc xác lập, thực hiện quan hệ dân sự liên quan đến quyền nhân thân của người bị tuyên bố mất tích, người đã chết phải được sự đồng ý của vợ, chồng hoặc con thành niên của người đó; trường hợp không có những người này thì phải được sự đồng ý của cha, mẹ của người bị tuyên bố mất tích, người đã chết, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác. 
+
+====================================================================================================
+ID alqac_1400 | split=dev | domain=dan_su | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=False trigram=0.68 leak=0.13 cite_odd=[]
+QUESTION: Theo Điều 34, Bộ luật dân sự 2015, danh dự, nhân phẩm, uy tín của cá nhân là?
+GOLD: bất khả xâm phạm và được pháp luật bảo vệ.
+KEY_FACTS:
+  b0: Danh dự, nhân phẩm, uy tín của cá nhân là bất khả xâm phạm và được pháp luật bảo vệ (Điều 34 khoản 1 BLDS 2015)
+  b1: Cá nhân có quyền yêu cầu Tòa án bác bỏ thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của mình (Điều 34 khoản 2)
+  b2: Việc bảo vệ có thể được thực hiện sau khi cá nhân chết theo yêu cầu của vợ, chồng hoặc con thành niên; nếu không có thì theo yêu cầu của cha, mẹ (Điều 34 khoản 2)
+  b3: Thông tin ảnh hưởng xấu đăng trên phương tiện thông tin đại chúng phải được gỡ bỏ, cải chính bằng chính phương tiện đó (Điều 34 khoản 3)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "34", "start_page": 11, "end_page": 11}]
+--- ARTICLE 34 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 34. Quyền được bảo vệ danh dự, nhân phẩm, uy tín 1. Danh dự, nhân phẩm, uy tín của cá nhân là bất khả xâm phạm và được pháp luật bảo vệ. 2. Cá nhân có quyền yêu cầu Tòa án bác bỏ thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của mình. Việc bảo vệ danh dự, nhân phẩm, uy tín có thể được thực hiện sau khi cá nhân chết theo yêu cầu của vợ, chồng hoặc con thành niên; trường hợp không có những người này thì theo yêu cầu của cha, mẹ của người đã chết, trừ trường hợp luật liên quan có quy định khác. 3. Thông tin ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của cá nhân được đăng tải trên phương tiện thông tin đại chúng nào thì phải được gỡ bỏ, cải chính bằng chính phương tiện thông tin đại chúng đó. Nếu thông tin này được cơ quan, tổ chức, cá nhân cất giữ thì phải được hủy bỏ. 4. Trường hợp không xác định được người đã đưa tin ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của mình thì người bị đưa tin có quyền yêu cầu Tòa án tuyên bố thông tin đó là không đúng. 5. Cá nhân bị thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín thì ngoài quyền yêu cầu bác bỏ thông tin đó còn có quyền yêu cầu người đưa ra thông tin xin lỗi, cải chính công khai và bồi thường thiệt hại. 
+
+====================================================================================================
+ID alqac_1406 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=0.947 gold_verbatim=False trigram=0.87 leak=0.182 cite_odd=[]
+QUESTION: Theo Bộ luật Dân sự năm 2015 tài sản hình thành trong tương lai bao gồm những loại tài sản nào?
+GOLD: Tài sản hình thành trong tương lai bao gồm:
+
+a) Tài sản chưa hình thành;
+
+b) Tài sản đã hình thành nhưng chủ thể xác lập quyền sở hữu tài sản sau thời điểm xác lập giao dịch.
+KEY_FACTS:
+  b0: Tài sản hình thành trong tương lai bao gồm tài sản chưa hình thành (Điều 108 khoản 2 điểm a BLDS 2015)
+  b1: Tài sản hình thành trong tương lai bao gồm tài sản đã hình thành nhưng chủ thể xác lập quyền sở hữu tài sản sau thời điểm xác lập giao dịch (Điều 108 khoản 2 điểm b)
+  b2: Tài sản hiện có là tài sản đã hình thành và chủ thể đã xác lập quyền sở hữu, quyền khác đối với tài sản trước hoặc tại thời điểm xác lập giao dịch (Điều 108 khoản 1)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "108", "start_page": 31, "end_page": 31}]
+--- ARTICLE 108 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 108. Tài sản hiện có và tài sản hình thành trong tương lai 1. Tài sản hiện có là tài sản đã hình thành và chủ thể đã xác lập quyền sở hữu, quyền khác đối với tài sản trước hoặc tại thời điểm xác lập giao dịch. 2. Tài sản hình thành trong tương lai bao gồm: a) Tài sản chưa hình thành; b) Tài sản đã hình thành nhưng chủ thể xác lập quyền sở hữu tài sản sau thời điểm xác lập giao dịch. 
+
+====================================================================================================
+ID alqac_1415 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=False trigram=0.849 leak=0.0 cite_odd=[]
+QUESTION: Bộ luật Dân sự 2015 quy định thế nào về nơi lưu trú cá nhân?
+GOLD: Nơi cư trú của cá nhân là nơi người đó thường xuyên sinh sống.
+KEY_FACTS:
+  b0: Nơi cư trú của cá nhân là nơi người đó thường xuyên sinh sống (Điều 40 khoản 1 BLDS 2015)
+  b1: Trường hợp không xác định được nơi cư trú theo khoản 1 thì nơi cư trú của cá nhân là nơi người đó đang sinh sống (Điều 40 khoản 2)
+  b2: Trường hợp một bên trong quan hệ dân sự thay đổi nơi cư trú gắn với việc thực hiện quyền, nghĩa vụ thì phải thông báo cho bên kia biết về nơi cư trú mới (Điều 40 khoản 3)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "40", "start_page": 12, "end_page": 13}]
+--- ARTICLE 40 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 40. Nơi cư trú của cá nhân 1. Nơi cư trú của cá nhân là nơi người đó thường xuyên sinh sống. 2. Trường hợp không xác định được nơi cư trú của cá nhân theo quy định tại khoản 1 Điều này thì nơi cư trú của cá nhân là nơi người đó đang sinh sống. 3. Trường hợp một bên trong quan hệ dân sự thay đổi nơi cư trú gắn với việc thực hiện quyền, nghĩa vụ thì phải thông báo cho bên kia biết về nơi cư trú mới. 
+
+====================================================================================================
+ID alqac_1420 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=False trigram=0.589 leak=0.11 cite_odd=[]
+QUESTION: Bộ luật Dân sự 2015 quy định thế nào về tài sản của pháp nhân?
+GOLD: Tài sản của pháp nhân bao gồm vốn góp của chủ sở hữu, sáng lập viên, thành viên của pháp nhân và tài sản khác mà pháp nhân được xác lập quyền sở hữu theo quy định của Bộ luật này, luật khác có liên quan.
+KEY_FACTS:
+  b0: Tài sản của pháp nhân bao gồm vốn góp của chủ sở hữu, sáng lập viên, thành viên của pháp nhân (Điều 81 BLDS 2015)
+  b1: Tài sản của pháp nhân bao gồm tài sản khác mà pháp nhân được xác lập quyền sở hữu theo quy định của Bộ luật này, luật khác có liên quan (Điều 81)
+  b2: Pháp nhân có tài sản độc lập với cá nhân, pháp nhân khác và tự chịu trách nhiệm bằng tài sản của mình (Điều 74 khoản 1 điểm c BLDS 2015)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "81", "start_page": 25, "end_page": 25}]
+--- ARTICLE 81 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 81. Tài sản của pháp nhân Tài sản của pháp nhân bao gồm vốn góp của chủ sở hữu, sáng lập viên, thành viên của pháp nhân và tài sản khác mà pháp nhân được xác lập quyền sở hữu theo quy định của Bộ luật này, luật khác có liên quan. 
+--- CITED ARTICLE 74 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 74. Pháp nhân 1. Một tổ chức được công nhận là pháp nhân khi có đủ các điều kiện sau đây: a) Được thành lập theo quy định của Bộ luật này, luật khác có liên quan; b) Có cơ cấu tổ chức theo quy định tại Điều 83 của Bộ luật này; c) Có tài sản độc lập với cá nhân, pháp nhân khác và tự chịu trách nhiệm bằng tài sản của mình; d) Nhân danh mình tham gia quan hệ pháp luật một cách độc lập. 2. Mọi cá nhân, pháp nhân đều có quyền thành lập pháp nhân, trừ trường hợp luật có quy định khác. 
+
+====================================================================================================
+ID alqac_1426 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=0.957 gold_verbatim=False trigram=0.833 leak=0.0 cite_odd=[]
+QUESTION: Theo Bộ luật Dân sự 2015 “tài sản” được hiểu như thế nào và
+bao gồm những gì?
+GOLD: 1. Tài sản là vật, tiền, giấy tờ có giá và quyền tài sản.
+
+2. Tài sản bao gồm bất động sản và động sản. Bất động sản và động sản có thể là tài sản hiện có và tài sản hình thành trong tương lai.
+KEY_FACTS:
+  b0: Tài sản là vật, tiền, giấy tờ có giá và quyền tài sản (Điều 105 khoản 1 BLDS 2015)
+  b1: Tài sản bao gồm bất động sản và động sản (Điều 105 khoản 2)
+  b2: Bất động sản và động sản có thể là tài sản hiện có và tài sản hình thành trong tương lai (Điều 105 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "105", "start_page": 30, "end_page": 31}]
+--- ARTICLE 105 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 105. Tài sản 1. Tài sản là vật, tiền, giấy tờ có giá và quyền tài sản. 2. Tài sản bao gồm bất động sản và động sản. Bất động sản và động sản có thể là tài sản hiện có và tài sản hình thành trong tương lai. 
+
+====================================================================================================
+ID alqac_0096 | split=test | domain=hon_nhan_gia_dinh | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.882 leak=0.235 cite_odd=[]
+QUESTION: Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì cần làm thủ tục gì?
+GOLD: đăng ký kết hôn
+KEY_FACTS:
+  b0: Việc kết hôn phải được đăng ký và do cơ quan nhà nước có thẩm quyền thực hiện (Điều 9 khoản 1 Luật HNGĐ 2014)
+  b1: Kết hôn không được đăng ký theo quy định thì không có giá trị pháp lý (Điều 9 khoản 1)
+  b2: Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì phải đăng ký kết hôn (Điều 9 khoản 2)
+EVIDENCE: [{"file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf", "law_id": "52/2014/QH13", "article_id": "9", "start_page": 5, "end_page": 5}]
+--- ARTICLE 9 (core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf) ---
+Điều 9. Đăng ký kết hôn 1. Việc kết hôn phải được đăng ký và do cơ quan nhà nước có thẩm quyền thực hiện theo quy định của Luật này và pháp luật về hộ tịch. Việc kết hôn không được đăng ký theo quy định tại khoản này thì không có giá trị pháp lý. 2. Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì phải đăng ký kết hôn. 
+
+====================================================================================================
+ID alqac_0401 | split=test | domain=hon_nhan_gia_dinh | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.946 leak=0.5 cite_odd=[]
+QUESTION: Con được sinh ra trong thời hạn bao nhiêu ngày ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân?
+GOLD: 300 ngày
+KEY_FACTS:
+  b0: Con sinh ra trong thời kỳ hôn nhân hoặc do người vợ có thai trong thời kỳ hôn nhân là con chung của vợ chồng (Điều 88 khoản 1 Luật HNGĐ 2014)
+  b1: Con sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân (Điều 88 khoản 1)
+  b2: Con sinh ra trước ngày đăng ký kết hôn và được cha mẹ thừa nhận là con chung của vợ chồng (Điều 88 khoản 1)
+EVIDENCE: [{"file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf", "law_id": "52/2014/QH13", "article_id": "88", "start_page": 27, "end_page": 27}]
+--- ARTICLE 88 (core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf) ---
+Điều 88. Xác định cha, mẹ 1. Con sinh ra trong thời kỳ hôn nhân hoặc do người vợ có thai trong thời kỳ hôn nhân là con chung của vợ chồng. Con được sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân. Con sinh ra trước ngày đăng ký kết hôn và được cha mẹ thừa nhận là con chung của vợ chồng. 2. Trong trường hợp cha, mẹ không thừa nhận con thì phải có chứng cứ và phải được Tòa án xác định. 
+
+====================================================================================================
+ID alqac_0454 | split=dev | domain=hon_nhan_gia_dinh | n_bullets=4
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.817 leak=0.159 cite_odd=[]
+QUESTION: Độ tuổi con có thể tự mình quản lý tài sản riêng là khi nào ?
+GOLD: Từ đủ 15 tuổi trở lên
+KEY_FACTS:
+  b0: Con từ đủ 15 tuổi trở lên có thể tự mình quản lý tài sản riêng (Điều 76 khoản 1 Luật HNGĐ 2014)
+  b1: Con từ đủ 15 tuổi trở lên có thể nhờ cha mẹ quản lý tài sản riêng (Điều 76 khoản 1)
+  b2: Tài sản riêng của con dưới 15 tuổi do cha mẹ quản lý (Điều 76 khoản 2)
+  b3: Tài sản do cha mẹ hoặc người khác quản lý được giao lại cho con khi con từ đủ 15 tuổi trở lên hoặc khôi phục năng lực hành vi dân sự đầy đủ, trừ thỏa thuận khác (Điều 76 khoản 2)
+EVIDENCE: [{"file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf", "law_id": "52/2014/QH13", "article_id": "76", "start_page": 23, "end_page": 23}]
+--- ARTICLE 76 (core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf) ---
+Điều 76. Quản lý tài sản riêng của con 1. Con từ đủ 15 tuổi trở lên có thể tự mình quản lý tài sản riêng hoặc nhờ cha mẹ quản lý. 2. Tài sản riêng của con dưới 15 tuổi, con mất năng lực hành vi dân sự do cha mẹ quản lý. Cha mẹ có thể ủy quyền cho người khác quản lý tài sản riêng của con. Tài sản riêng của con do cha mẹ hoặc người khác quản lý được giao lại cho con khi con từ đủ 15 tuổi trở lên hoặc khi con khôi phục năng lực hành vi dân sự đầy đủ, trừ trường hợp cha mẹ và con có thỏa thuận khác. 3. Cha mẹ không quản lý tài sản riêng của con trong trường hợp con đang được người khác giám hộ theo quy định của Bộ luật dân sự; người tặng cho tài sản hoặc để lại tài sản thừa kế theo di chúc cho người con đã chỉ định người khác quản lý tài sản đó hoặc trường hợp khác theo quy định của pháp luật. 4. Trong trường hợp cha mẹ đang quản lý tài sản riêng của con chưa thành niên, con đã thành niên mất năng lực hành vi dân sự mà con được giao cho người khác giám hộ thì tài sản riêng của con được giao lại cho người giám hộ quản lý theo quy định của Bộ luật dân sự. 
+
+====================================================================================================
+ID alqac_0455 | split=dev | domain=hon_nhan_gia_dinh | n_bullets=3
+METRICS: gold_recall=0.923 gold_verbatim=False trigram=0.754 leak=0.393 cite_odd=[]
+QUESTION: Người mẹ nhờ mang thai hộ được hưởng chế độ thai sản theo quy định của pháp luật về lao động và bảo hiểm xã hội trong bao lâu?
+GOLD: Từ thời điểm nhận 
+con cho đến khi con 
+đủ 06 tháng tuổi
+KEY_FACTS:
+  b0: Người mẹ nhờ mang thai hộ được hưởng chế độ thai sản theo pháp luật về lao động và bảo hiểm xã hội từ thời điểm nhận con (Điều 98 khoản 2 Luật HNGĐ 2014)
+  b1: Thời gian hưởng chế độ thai sản đến khi con đủ 06 tháng tuổi (Điều 98 khoản 2)
+  b2: Quyền, nghĩa vụ của bên nhờ mang thai hộ đối với con phát sinh từ thời điểm con được sinh ra (Điều 98 khoản 2)
+EVIDENCE: [{"file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf", "law_id": "52/2014/QH13", "article_id": "98", "start_page": 30, "end_page": 30}]
+--- ARTICLE 98 (core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf) ---
+Điều 98. Quyền, nghĩa vụ của bên nhờ mang thai hộ vì mục đích nhân đạo 1. Bên nhờ mang thai hộ có nghĩa vụ chi trả các chi phí thực tế để bảo đảm việc chăm sóc sức khỏe sinh sản theo quy định của Bộ Y tế. 2. Quyền, nghĩa vụ của bên nhờ mang thai hộ vì mục đích nhân đạo đối với con phát sinh kể từ thời điểm con được sinh ra. Người mẹ nhờ mang thai hộ được hưởng chế độ thai sản theo quy định của pháp luật về lao động và bảo hiểm xã hội từ thời điểm nhận con cho đến khi con đủ 06 tháng tuổi. 3. Bên nhờ mang thai hộ không được từ chối nhận con. Trong trường hợp bên nhờ mang thai hộ chậm nhận con hoặc vi phạm nghĩa vụ về nuôi dưỡng, chăm sóc con thì phải có nghĩa vụ cấp dưỡng cho con theo quy định của Luật này và bị xử lý theo quy định của pháp luật có liên quan; nếu gây thiệt hại cho bên mang thai hộ thì phải bồi thường. Trong trường hợp bên nhờ mang thai hộ chết thì con được hưởng thừa kế theo quy định của pháp luật đối với di sản của bên nhờ mang thai hộ. 4. Giữa con sinh ra từ việc mang thai hộ với các thành viên khác của gia đình bên nhờ mang thai hộ có các quyền, nghĩa vụ theo quy định của Luật này, Bộ luật dân sự và luật khác có liên quan. 5. Trong trường hợp bên mang thai hộ từ chối giao con thì bên nhờ mang thai hộ có quyền yêu cầu Tòa án buộc bên mang thai hộ giao con. 

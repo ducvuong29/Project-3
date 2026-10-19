@@ -1,0 +1,2486 @@
+[
+ {
+  "id": "w3-ver-001",
+  "question": "Trước khi cưới, chị Hà được bố mẹ tặng riêng một căn nhà. Năm 2022, sau khi đã đăng ký kết hôn, chị bán căn nhà đó rồi dùng đúng số tiền ấy mua một thửa đất, sổ đỏ chỉ đứng tên chị. Nay hai vợ chồng mâu thuẫn, chồng chị nói thửa đất là tài sản chung vì mua trong thời kỳ hôn nhân. Nói như vậy có đúng không?",
+  "question_date": "2025-06-01",
+  "answer": "Chưa chắc đúng. Quyền sử dụng đất vợ, chồng có được sau khi kết hôn là tài sản chung, nhưng trừ trường hợp có được thông qua giao dịch bằng tài sản riêng (Điều 33 khoản 1 Luật HNGĐ 2014). Thửa đất mua bằng tiền bán nhà được tặng cho riêng là tài sản hình thành từ tài sản riêng nên là tài sản riêng của chị Hà (Điều 43 khoản 2), với điều kiện chị chứng minh được nguồn tiền; nếu không chứng minh được thì bị coi là tài sản chung (Điều 33 khoản 3).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "trừ trường hợp có được thông qua giao dịch bằng tài sản riêng",
+   "tài sản hình thành từ tài sản riêng là tài sản riêng",
+   "phải chứng minh được nguồn tiền, nếu không là tài sản chung"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "tai_san_rieng",
+   "quyen_su_dung_dat"
+  ],
+  "date_rationale": "Tình huống xảy ra 2022 (sau 01/01/2015) nên áp dụng HNGĐ 2014; HNGĐ 2000 đã hết hiệu lực từ 01/01/2015.",
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "33",
+    "start_page": 11,
+    "end_page": 11,
+    "clause": "1",
+    "quote": "Quyền sử dụng đất mà vợ, chồng có được sau khi kết hôn là tài sản chung của vợ chồng, trừ trường hợp vợ hoặc chồng được thừa kế riêng, được tặng cho riêng hoặc có được thông qua giao dịch bằng tài sản riêng."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "43",
+    "start_page": 13,
+    "end_page": 13,
+    "clause": "2",
+    "quote": "Tài sản được hình thành từ tài sản riêng của vợ, chồng cũng là tài sản riêng của vợ, chồng."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "27",
+    "start_page": 9,
+    "end_page": 9,
+    "clause": "1",
+    "quote": "Quyền sử dụng đất mà vợ chồng có được sau khi kết hôn là tài sản chung của vợ chồng."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "33"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "43"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "27"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "27",
+     "start_page": 9,
+     "end_page": 9,
+     "clause": "1",
+     "quote": "Quyền sử dụng đất mà vợ chồng có được sau khi kết hôn là tài sản chung của vợ chồng."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "33",
+     "start_page": 11,
+     "end_page": 11,
+     "clause": "1",
+     "quote": "Quyền sử dụng đất mà vợ, chồng có được sau khi kết hôn là tài sản chung của vợ chồng, trừ trường hợp vợ hoặc chồng được thừa kế riêng, được tặng cho riêng hoặc có được thông qua giao dịch bằng tài sản riêng."
+    },
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "43",
+     "start_page": 13,
+     "end_page": 13,
+     "clause": "2",
+     "quote": "Tài sản được hình thành từ tài sản riêng của vợ, chồng cũng là tài sản riêng của vợ, chồng."
+    }
+   ],
+   "difference": "Luật 2014 thêm ngoại lệ 'có được thông qua giao dịch bằng tài sản riêng' cho quyền sử dụng đất có sau kết hôn; Luật 2000 chỉ nêu ngoại lệ cho đất có trước kết hôn/thừa kế riêng, còn đất có sau kết hôn là tài sản chung không kèm ngoại lệ này."
+  },
+  "notes": "Người hỏi không nêu năm luật. Luật 2014 thêm ngoại lệ 'có được thông qua giao dịch bằng tài sản riêng' cho quyền sử dụng đất có sau kết hôn; Luật 2000 chỉ nêu ngoại lệ cho đất có trước kết hôn/thừa kế riêng, còn đất có sau kết hôn là tài sản chung không kèm ngoại lệ này."
+ },
+ {
+  "id": "w3-ver-002",
+  "question": "Anh Tuấn đứng tên chiếc ô tô 7 chỗ mua trong thời gian hai vợ chồng đã cưới. Tháng trước anh tự bán xe cho một người quen, chỉ nói miệng với vợ chứ hai vợ chồng không lập giấy tờ nào về việc này. Vợ anh cho rằng như vậy là sai quy định về định đoạt tài sản chung. Luật yêu cầu điều kiện gì khi vợ chồng bán một chiếc ô tô là tài sản chung?",
+  "question_date": "2025-06-01",
+  "answer": "Ô tô là động sản mà theo pháp luật phải đăng ký quyền sở hữu, nên việc định đoạt (bán) phải có sự thỏa thuận bằng văn bản của vợ chồng (Điều 35 khoản 2 điểm b Luật HNGĐ 2014). Chỉ nói miệng với vợ thì chưa đáp ứng điều kiện thỏa thuận bằng văn bản.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "động sản phải đăng ký quyền sở hữu",
+   "thỏa thuận bằng văn bản của vợ chồng"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "dinh_doat_tai_san_chung"
+  ],
+  "date_rationale": "Tình huống hiện tại (2025), áp dụng HNGĐ 2014; HNGĐ 2000 hết hiệu lực 01/01/2015.",
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "35",
+    "start_page": 11,
+    "end_page": 11,
+    "clause": "2",
+    "quote": "2. Việc định đoạt tài sản chung phải có sự thỏa thuận bằng văn bản của vợ chồng trong những trường hợp sau đây: a) Bất động sản; b) Động sản mà theo quy định của pháp luật phải đăng ký quyền sở hữu; c) Tài sản đang là nguồn tạo ra thu nhập chủ yếu của gia đình."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "28",
+    "start_page": 9,
+    "end_page": 9,
+    "clause": "3",
+    "quote": "3. Việc xác lập, thực hiện và chấm dứt giao dịch dân sự liên quan đến tài sản chung có giá trị lớn hoặc là nguồn sống duy nhất của gia đình, việc dùng tài sản chung để đầu tư kinh doanh phải được vợ chồng bàn bạc, thỏa thuận"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "35"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "28"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "28",
+     "start_page": 9,
+     "end_page": 9,
+     "clause": "3",
+     "quote": "3. Việc xác lập, thực hiện và chấm dứt giao dịch dân sự liên quan đến tài sản chung có giá trị lớn hoặc là nguồn sống duy nhất của gia đình, việc dùng tài sản chung để đầu tư kinh doanh phải được vợ chồng bàn bạc, thỏa thuận"
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "35",
+     "start_page": 11,
+     "end_page": 11,
+     "clause": "2",
+     "quote": "2. Việc định đoạt tài sản chung phải có sự thỏa thuận bằng văn bản của vợ chồng trong những trường hợp sau đây: a) Bất động sản; b) Động sản mà theo quy định của pháp luật phải đăng ký quyền sở hữu; c) Tài sản đang là nguồn tạo ra thu nhập chủ yếu của gia đình."
+    }
+   ],
+   "difference": "Luật 2014 liệt kê bất động sản, động sản phải đăng ký, tài sản tạo thu nhập chủ yếu và đòi hỏi thỏa thuận BẰNG VĂN BẢN; Luật 2000 chỉ đòi 'bàn bạc, thỏa thuận' với tài sản chung giá trị lớn/nguồn sống duy nhất, không yêu cầu văn bản."
+  },
+  "notes": "Người hỏi không nêu năm luật. Luật 2014 liệt kê bất động sản, động sản phải đăng ký, tài sản tạo thu nhập chủ yếu và đòi hỏi thỏa thuận BẰNG VĂN BẢN; Luật 2000 chỉ đòi 'bàn bạc, thỏa thuận' với tài sản chung giá trị lớn/nguồn sống duy nhất, không yêu cầu văn bản."
+ },
+ {
+  "id": "w3-ver-003",
+  "question": "Cô em họ tôi đăng ký kết hôn năm 2023 khi mới 17 tuổi rưỡi (do hai bên gia đình cùng giấu tuổi). Nay cô đã 19 tuổi, vợ chồng sống hòa thuận, đã có con và đều muốn giữ gìn hôn nhân. Giả sử có người gửi đơn yêu cầu hủy việc kết hôn này thì Tòa án có buộc phải hủy không?",
+  "question_date": "2025-06-01",
+  "answer": "Không nhất thiết. Nếu tại thời điểm Tòa án giải quyết yêu cầu hủy kết hôn trái pháp luật mà cả hai bên đã có đủ điều kiện kết hôn theo Điều 8 và hai bên yêu cầu công nhận quan hệ hôn nhân thì Tòa án công nhận quan hệ hôn nhân đó; quan hệ hôn nhân được xác lập từ thời điểm các bên đủ điều kiện kết hôn (Điều 11 khoản 2 Luật HNGĐ 2014), tức là kể từ khi cô đủ 18 tuổi.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "cả hai bên đã đủ điều kiện kết hôn và yêu cầu công nhận thì Tòa án công nhận quan hệ hôn nhân",
+   "xác lập từ thời điểm các bên đủ điều kiện kết hôn"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "huy_ket_hon",
+   "cong_nhan_hon_nhan"
+  ],
+  "date_rationale": "Tình huống 2023-2025, áp dụng HNGĐ 2014.",
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "11",
+    "start_page": 6,
+    "end_page": 6,
+    "clause": "2",
+    "quote": "Trong trường hợp tại thời điểm Tòa án giải quyết yêu cầu hủy việc kết hôn trái pháp luật mà cả hai bên kết hôn đã có đủ các điều kiện kết hôn theo quy định tại Điều 8 của Luật này và hai bên yêu cầu công nhận quan hệ hôn nhân thì Tòa án công nhận quan hệ hôn nhân đó."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "16",
+    "start_page": 7,
+    "end_page": 7,
+    "quote": "Theo yêu cầu của cá nhân, cơ quan, tổ chức quy định tại Điều 15 của Luật này, Tòa án xem xét và quyết định việc hủy kết hôn trái pháp luật"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "11"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "16"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "16",
+     "start_page": 7,
+     "end_page": 7,
+     "quote": "Theo yêu cầu của cá nhân, cơ quan, tổ chức quy định tại Điều 15 của Luật này, Tòa án xem xét và quyết định việc hủy kết hôn trái pháp luật"
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "11",
+     "start_page": 6,
+     "end_page": 6,
+     "clause": "2",
+     "quote": "Trong trường hợp tại thời điểm Tòa án giải quyết yêu cầu hủy việc kết hôn trái pháp luật mà cả hai bên kết hôn đã có đủ các điều kiện kết hôn theo quy định tại Điều 8 của Luật này và hai bên yêu cầu công nhận quan hệ hôn nhân thì Tòa án công nhận quan hệ hôn nhân đó."
+    }
+   ],
+   "difference": "Luật 2014 (Đ11.2) có cơ chế Tòa án công nhận quan hệ hôn nhân khi hai bên đã đủ điều kiện và yêu cầu; Luật 2000 (Đ16) chỉ quy định Tòa án xem xét và quyết định việc hủy kết hôn trái pháp luật, không có cơ chế công nhận."
+  },
+  "notes": "Người hỏi không nêu năm luật. Luật 2014 (Đ11.2) có cơ chế Tòa án công nhận quan hệ hôn nhân khi hai bên đã đủ điều kiện và yêu cầu; Luật 2000 (Đ16) chỉ quy định Tòa án xem xét và quyết định việc hủy kết hôn trái pháp luật, không có cơ chế công nhận."
+ },
+ {
+  "id": "w3-ver-004",
+  "question": "Bé Nam 14 tuổi mồ côi cả cha lẫn mẹ, đang ở với bà ngoại đã 80 tuổi, không còn khả năng lao động và không có tài sản. Em trai ruột của bố bé (chú ruột) làm kỹ sư ở thành phố khác, thu nhập ổn định, không sống chung với bé. Bé không có anh chị em. Người chú này có phải cấp dưỡng cho cháu không?",
+  "question_date": "2025-06-01",
+  "answer": "Có thể phải. Cô, dì, chú, cậu, bác ruột không sống chung với cháu ruột có nghĩa vụ cấp dưỡng cho cháu chưa thành niên mà không có người khác cấp dưỡng theo quy định của Luật (Điều 114 khoản 1 Luật HNGĐ 2014). Bé Nam chưa thành niên, bà ngoại không có khả năng lao động và tài sản nên không có người khác cấp dưỡng; mức cấp dưỡng do các bên thỏa thuận căn cứ thu nhập, khả năng thực tế của người cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng, không thỏa thuận được thì yêu cầu Tòa án (Điều 116).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "chú ruột không sống chung có nghĩa vụ cấp dưỡng cháu chưa thành niên",
+   "trong trường hợp không có người khác cấp dưỡng"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "cap_duong"
+  ],
+  "date_rationale": "Tình huống hiện tại; HNGĐ 2014 là luật hiệu lực tại 2025-06-01.",
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "114",
+    "start_page": 33,
+    "end_page": 33,
+    "clause": "1",
+    "quote": "1. Cô, dì, chú, cậu, bác ruột không sống chung với cháu ruột có nghĩa vụ cấp dưỡng cho cháu trong trường hợp cháu chưa thành niên hoặc cháu đã thành niên"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "116",
+    "start_page": 34,
+    "end_page": 34,
+    "clause": "1",
+    "quote": "Mức cấp dưỡng do người có nghĩa vụ cấp dưỡng và người được cấp dưỡng hoặc người giám hộ của người đó thỏa thuận căn cứ vào thu nhập, khả năng thực tế của người có nghĩa vụ cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng"
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "59",
+    "start_page": 17,
+    "end_page": 17,
+    "clause": "1",
+    "quote": "Ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu trong trường hợp cháu chưa thành niên hoặc cháu đã thành niên không có khả năng lao động, không có tài sản để tự nuôi mình và không có người cấp dưỡng theo quy định tại Điều 58 của Luật này."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "114"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "116"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "59"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "59",
+     "start_page": 17,
+     "end_page": 17,
+     "clause": "1",
+     "quote": "Ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu trong trường hợp cháu chưa thành niên hoặc cháu đã thành niên không có khả năng lao động, không có tài sản để tự nuôi mình và không có người cấp dưỡng theo quy định tại Điều 58 của Luật này."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "114",
+     "start_page": 33,
+     "end_page": 33,
+     "clause": "1",
+     "quote": "1. Cô, dì, chú, cậu, bác ruột không sống chung với cháu ruột có nghĩa vụ cấp dưỡng cho cháu trong trường hợp cháu chưa thành niên hoặc cháu đã thành niên"
+    },
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "116",
+     "start_page": 34,
+     "end_page": 34,
+     "clause": "1",
+     "quote": "Mức cấp dưỡng do người có nghĩa vụ cấp dưỡng và người được cấp dưỡng hoặc người giám hộ của người đó thỏa thuận căn cứ vào thu nhập, khả năng thực tế của người có nghĩa vụ cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng"
+    }
+   ],
+   "difference": "Luật 2014 có Điều 114 (cấp dưỡng giữa cô, dì, chú, cậu, bác ruột và cháu ruột); Luật 2000 chỉ có nghĩa vụ cấp dưỡng giữa anh chị em (Đ58) và ông bà-cháu (Đ59), không có nghĩa vụ giữa chú/bác/cô/dì/cậu và cháu."
+  },
+  "notes": "Người hỏi không nêu năm luật. Luật 2014 có Điều 114 (cấp dưỡng giữa cô, dì, chú, cậu, bác ruột và cháu ruột); Luật 2000 chỉ có nghĩa vụ cấp dưỡng giữa anh chị em (Đ58) và ông bà-cháu (Đ59), không có nghĩa vụ giữa chú/bác/cô/dì/cậu và cháu."
+ },
+ {
+  "id": "w3-ver-005",
+  "question": "Cuối năm 2024 tôi mua một mảnh đất 300m2 của người quen, hai bên chỉ viết giấy tay, không đi công chứng. Tôi đã trả 80% giá tiền, đã nhận đất và xây tường rào. Giờ bên bán đòi hủy, lý do giấy tay không có công chứng nên không có giá trị, không chịu đi sang tên. Giao dịch này có đương nhiên vô hiệu không, tôi còn cách nào bảo vệ mình?",
+  "question_date": "2025-06-01",
+  "answer": "Không đương nhiên vô hiệu. Giao dịch dân sự vi phạm quy định về hình thức thì vô hiệu, trừ trường hợp giao dịch đã được xác lập bằng văn bản nhưng vi phạm quy định bắt buộc về công chứng, chứng thực mà một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ trong giao dịch; khi đó theo yêu cầu của một bên hoặc các bên, Tòa án ra quyết định công nhận hiệu lực của giao dịch và các bên không phải thực hiện việc công chứng, chứng thực (Điều 129 khoản 2 BLDS 2015). Người mua đã trả 80% giá tiền (trên 2/3 nghĩa vụ) nên có thể yêu cầu Tòa án công nhận hiệu lực.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "thực hiện ít nhất hai phần ba nghĩa vụ",
+   "Tòa án ra quyết định công nhận hiệu lực của giao dịch",
+   "các bên không phải thực hiện việc công chứng, chứng thực"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "giao_dich_vo_hieu",
+   "hinh_thuc"
+  ],
+  "date_rationale": "Giao dịch cuối 2024, áp dụng BLDS 2015 (hiệu lực 01/01/2017); BLDS 2005 hết hiệu lực.",
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "129",
+    "start_page": 35,
+    "end_page": 35,
+    "clause": "2",
+    "quote": "2. Giao dịch dân sự đã được xác lập bằng văn bản nhưng vi phạm quy định bắt buộc về công chứng, chứng thực mà một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ trong giao dịch thì theo yêu cầu của một bên hoặc các bên, Tòa án ra quyết định công nhận hiệu lực của giao dịch đó. Trong trường hợp này, các bên không phải thực hiện việc công chứng, chứng thực."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "134",
+    "start_page": 33,
+    "end_page": 33,
+    "quote": "Trong trường hợp pháp luật quy định hình thức giao dịch dân sự là điều kiện có hiệu lực của giao dịch mà các bên không tuân theo thì theo yêu cầu của một hoặc các bên, Toà án, cơ quan nhà nước có thẩm quyền khác quyết định buộc các bên thực hiện quy định về hình thức của giao dịch trong một thời hạn; quá thời hạn đó mà không thực hiện thì giao dịch vô hiệu."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "129"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "134"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "134",
+     "start_page": 33,
+     "end_page": 33,
+     "quote": "Trong trường hợp pháp luật quy định hình thức giao dịch dân sự là điều kiện có hiệu lực của giao dịch mà các bên không tuân theo thì theo yêu cầu của một hoặc các bên, Toà án, cơ quan nhà nước có thẩm quyền khác quyết định buộc các bên thực hiện quy định về hình thức của giao dịch trong một thời hạn; quá thời hạn đó mà không thực hiện thì giao dịch vô hiệu."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "129",
+     "start_page": 35,
+     "end_page": 35,
+     "clause": "2",
+     "quote": "2. Giao dịch dân sự đã được xác lập bằng văn bản nhưng vi phạm quy định bắt buộc về công chứng, chứng thực mà một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ trong giao dịch thì theo yêu cầu của một bên hoặc các bên, Tòa án ra quyết định công nhận hiệu lực của giao dịch đó. Trong trường hợp này, các bên không phải thực hiện việc công chứng, chứng thực."
+    }
+   ],
+   "difference": "BLDS 2015 (Đ129) công nhận hiệu lực giao dịch sai hình thức nếu đã thực hiện ít nhất 2/3 nghĩa vụ; BLDS 2005 (Đ134) chỉ cho Tòa buộc các bên thực hiện hình thức trong một thời hạn, quá hạn thì vô hiệu, không có ngưỡng 2/3."
+  },
+  "notes": "Người hỏi không nêu năm luật. BLDS 2015 (Đ129) công nhận hiệu lực giao dịch sai hình thức nếu đã thực hiện ít nhất 2/3 nghĩa vụ; BLDS 2005 (Đ134) chỉ cho Tòa buộc các bên thực hiện hình thức trong một thời hạn, quá hạn thì vô hiệu, không có ngưỡng 2/3."
+ },
+ {
+  "id": "w3-ver-006",
+  "question": "Nhà tôi đang thuê có một cây xoài lớn ở sân. Tuần trước một cành to gãy rơi xuống đè bẹp chiếc ô tô của hàng xóm đỗ sát hàng rào. Chủ nhà ở nước ngoài, tôi là người đang ở và trông coi nhà. Hàng xóm đòi bồi thường, tôi nói tôi chỉ là người thuê nên không liên quan. Tôi có phải bồi thường không?",
+  "question_date": "2025-06-01",
+  "answer": "Có thể phải. Chủ sở hữu, người chiếm hữu, người được giao quản lý phải bồi thường thiệt hại do cây cối gây ra (Điều 604 BLDS 2015). Người đang thuê, ở và trông coi nhà là người chiếm hữu hoặc người được giao quản lý cây nên thuộc đối tượng phải bồi thường, không thể viện lý do chỉ là người thuê.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "chủ sở hữu, người chiếm hữu, người được giao quản lý phải bồi thường",
+   "người đang thuê và trông coi nhà thuộc đối tượng phải bồi thường"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "boi_thuong_cay_coi"
+  ],
+  "date_rationale": "Tình huống hiện tại (tuần trước so với mốc 2025-06-01), áp dụng BLDS 2015; BLDS 2005 hết hiệu lực từ 01/01/2017.",
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "604",
+    "start_page": 150,
+    "end_page": 150,
+    "quote": "Chủ sở hữu, người chiếm hữu, người được giao quản lý phải bồi thường thiệt hại do cây cối gây ra."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "626",
+    "start_page": 148,
+    "end_page": 148,
+    "quote": "Chủ sở hữu phải bồi thường thiệt hại do cây cối đổ, gẫy gây ra, trừ trường hợp thiệt hại xảy ra hoàn toàn do lỗi của người bị thiệt hại hoặc do sự kiện bất khả kháng."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "604"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "626"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "626",
+     "start_page": 148,
+     "end_page": 148,
+     "quote": "Chủ sở hữu phải bồi thường thiệt hại do cây cối đổ, gẫy gây ra, trừ trường hợp thiệt hại xảy ra hoàn toàn do lỗi của người bị thiệt hại hoặc do sự kiện bất khả kháng."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "604",
+     "start_page": 150,
+     "end_page": 150,
+     "quote": "Chủ sở hữu, người chiếm hữu, người được giao quản lý phải bồi thường thiệt hại do cây cối gây ra."
+    }
+   ],
+   "difference": "BLDS 2015 Đ604: chủ sở hữu, người chiếm hữu, người được giao quản lý phải bồi thường; BLDS 2005 Đ626: chỉ chủ sở hữu phải bồi thường (kèm ngoại lệ lỗi hoàn toàn của người bị thiệt hại/bất khả kháng)."
+  },
+  "notes": "Người hỏi không nêu năm luật. BLDS 2015 Đ604: chủ sở hữu, người chiếm hữu, người được giao quản lý phải bồi thường; BLDS 2005 Đ626: chỉ chủ sở hữu phải bồi thường (kèm ngoại lệ lỗi hoàn toàn của người bị thiệt hại/bất khả kháng)."
+ },
+ {
+  "id": "w3-ver-007",
+  "question": "Một người đăng bài trên Facebook có hàng nghìn người theo dõi, vu khống tôi lừa đảo tiền hụi. Bài viết lan nhanh, tôi mất hai hợp đồng làm ăn và thu nhập giảm rõ rệt. Ngoài chi phí khắc phục và thu nhập bị mất, tôi có đòi được khoản bồi thường cho tổn thất tinh thần không, và nếu hai bên không thỏa thuận được thì tối đa là bao nhiêu?",
+  "question_date": "2025-06-01",
+  "answer": "Có. Người xâm phạm danh dự, nhân phẩm, uy tín phải bồi thường chi phí hợp lý để hạn chế, khắc phục thiệt hại, thu nhập thực tế bị mất hoặc bị giảm sút và một khoản tiền khác bù đắp tổn thất tinh thần. Mức bù đắp do các bên thỏa thuận; nếu không thỏa thuận được thì tối đa không quá mười lần mức lương cơ sở do Nhà nước quy định (Điều 592 khoản 2 BLDS 2015).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "không quá mười lần mức lương cơ sở",
+   "mức bù đắp tổn thất tinh thần do các bên thỏa thuận"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "boi_thuong_tinh_than",
+   "danh_du"
+  ],
+  "date_rationale": "Tình huống hiện tại; BLDS 2015.",
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "592",
+    "start_page": 147,
+    "end_page": 147,
+    "clause": "2",
+    "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thỏa thuận; nếu không thỏa thuận được thì mức tối đa cho một người có danh dự, nhân phẩm, uy tín bị xâm phạm không quá mười lần mức lương cơ sở do Nhà nước quy định."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "611",
+    "start_page": 145,
+    "end_page": 145,
+    "clause": "2",
+    "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thoả thuận; nếu không thoả thuận được thì mức tối đa không quá mười tháng lương tối thiểu do Nhà nước quy định."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "592"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "611"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "611",
+     "start_page": 145,
+     "end_page": 145,
+     "clause": "2",
+     "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thoả thuận; nếu không thoả thuận được thì mức tối đa không quá mười tháng lương tối thiểu do Nhà nước quy định."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "592",
+     "start_page": 147,
+     "end_page": 147,
+     "clause": "2",
+     "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thỏa thuận; nếu không thỏa thuận được thì mức tối đa cho một người có danh dự, nhân phẩm, uy tín bị xâm phạm không quá mười lần mức lương cơ sở do Nhà nước quy định."
+    }
+   ],
+   "difference": "BLDS 2015: tối đa 10 lần mức lương cơ sở; BLDS 2005: tối đa 10 tháng lương tối thiểu."
+  },
+  "notes": "Người hỏi không nêu năm luật. BLDS 2015: tối đa 10 lần mức lương cơ sở; BLDS 2005: tối đa 10 tháng lương tối thiểu."
+ },
+ {
+  "id": "w3-ver-008",
+  "question": "Cha tôi mất năm ngoái. Gần đây một trang tin trên mạng đăng bài đưa thông tin sai sự thật rằng ông từng lừa đảo hùn vốn, làm ảnh hưởng nặng đến danh dự gia đình. Tôi là con đã thành niên. Cha đã mất rồi thì ai còn bảo vệ danh dự cho ông được không, và tòa án có thể buộc gỡ thông tin đó không?",
+  "question_date": "2025-06-01",
+  "answer": "Có. Việc bảo vệ danh dự, nhân phẩm, uy tín có thể được thực hiện sau khi cá nhân chết theo yêu cầu của vợ, chồng hoặc con thành niên; nếu không có những người này thì theo yêu cầu của cha, mẹ của người đã chết (Điều 34 khoản 2 BLDS 2015). Có quyền yêu cầu Tòa án bác bỏ thông tin làm ảnh hưởng xấu đến danh dự; thông tin đăng trên phương tiện thông tin đại chúng nào thì phải được gỡ bỏ, cải chính bằng chính phương tiện đó (khoản 3).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "sau khi chết theo yêu cầu của vợ, chồng hoặc con thành niên",
+   "yêu cầu Tòa án bác bỏ thông tin",
+   "gỡ bỏ, cải chính bằng chính phương tiện thông tin đại chúng đó"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "danh_du",
+   "bac_bo_thong_tin"
+  ],
+  "date_rationale": "Tình huống hiện tại (cha mất năm ngoái, so với mốc 2025-06-01), áp dụng BLDS 2015; BLDS 2005 hết hiệu lực từ 01/01/2017.",
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "34",
+    "start_page": 11,
+    "end_page": 11,
+    "clause": "2",
+    "quote": "2. Cá nhân có quyền yêu cầu Tòa án bác bỏ thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của mình. Việc bảo vệ danh dự, nhân phẩm, uy tín có thể được thực hiện sau khi cá nhân chết theo yêu cầu của vợ, chồng hoặc con thành niên; trường hợp không có những người này thì theo yêu cầu của cha, mẹ của người đã chết, trừ trường hợp luật liên quan có quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "34",
+    "start_page": 11,
+    "end_page": 11,
+    "clause": "3",
+    "quote": "3. Thông tin ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của cá nhân được đăng tải trên phương tiện thông tin đại chúng nào thì phải được gỡ bỏ, cải chính bằng chính phương tiện thông tin đại chúng đó."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "37",
+    "start_page": 9,
+    "end_page": 9,
+    "quote": "Danh dự, nhân phẩm, uy tín của cá nhân được tôn trọng và được pháp luật bảo vệ."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "34"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "37"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "37",
+     "start_page": 9,
+     "end_page": 9,
+     "quote": "Danh dự, nhân phẩm, uy tín của cá nhân được tôn trọng và được pháp luật bảo vệ."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "34",
+     "start_page": 11,
+     "end_page": 11,
+     "clause": "2",
+     "quote": "2. Cá nhân có quyền yêu cầu Tòa án bác bỏ thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của mình. Việc bảo vệ danh dự, nhân phẩm, uy tín có thể được thực hiện sau khi cá nhân chết theo yêu cầu của vợ, chồng hoặc con thành niên; trường hợp không có những người này thì theo yêu cầu của cha, mẹ của người đã chết, trừ trường hợp luật liên quan có quy định khác."
+    },
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "34",
+     "start_page": 11,
+     "end_page": 11,
+     "clause": "3",
+     "quote": "3. Thông tin ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của cá nhân được đăng tải trên phương tiện thông tin đại chúng nào thì phải được gỡ bỏ, cải chính bằng chính phương tiện thông tin đại chúng đó."
+    }
+   ],
+   "difference": "BLDS 2015 Đ34: có quyền yêu cầu Tòa án bác bỏ thông tin, bảo vệ sau khi chết theo yêu cầu vợ/chồng/con thành niên, gỡ bỏ cải chính trên phương tiện đã đăng; BLDS 2005 Đ37 chỉ nêu nguyên tắc chung danh dự được tôn trọng và bảo vệ."
+  },
+  "notes": "Người hỏi không nêu năm luật. BLDS 2015 Đ34: có quyền yêu cầu Tòa án bác bỏ thông tin, bảo vệ sau khi chết theo yêu cầu vợ/chồng/con thành niên, gỡ bỏ cải chính trên phương tiện đã đăng; BLDS 2005 Đ37 chỉ nêu nguyên tắc chung danh dự được tôn trọng và bảo vệ."
+ },
+ {
+  "id": "w3-ver-009",
+  "question": "Tháng 3/2024 tôi cho bạn vay 300 triệu đồng, có hợp đồng, lãi 1%/tháng, hạn trả 31/12/2024. Đến nay bạn vẫn chưa trả. Bạn tôi nói từ sau ngày đến hạn chỉ phải trả lãi theo lãi suất cơ bản của Ngân hàng Nhà nước. Theo luật thì khoản nợ gốc quá hạn tính lãi thế nào?",
+  "question_date": "2025-06-01",
+  "answer": "Không đúng. Trường hợp vay có lãi mà khi đến hạn bên vay không trả hoặc trả không đầy đủ thì bên vay phải trả lãi trên nợ gốc theo lãi suất thỏa thuận trong hợp đồng tương ứng với thời hạn vay mà đến hạn chưa trả, và lãi trên nợ gốc quá hạn chưa trả bằng 150% lãi suất vay theo hợp đồng tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác (Điều 466 khoản 5 BLDS 2015). Với lãi hợp đồng 1%/tháng (12%/năm) thì lãi nợ gốc quá hạn là 150%, tức 18%/năm.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "150% lãi suất vay theo hợp đồng",
+   "tương ứng với thời gian chậm trả",
+   "trừ trường hợp có thỏa thuận khác"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "hop_dong_vay",
+   "lai_qua_han"
+  ],
+  "date_rationale": "Hợp đồng vay 2024, áp dụng BLDS 2015.",
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "466",
+    "start_page": 118,
+    "end_page": 118,
+    "clause": "5",
+    "quote": "b) Lãi trên nợ gốc quá hạn chưa trả bằng 150% lãi suất vay theo hợp đồng tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "474",
+    "start_page": 112,
+    "end_page": 112,
+    "clause": "5",
+    "quote": "5. Trong trường hợp vay có lãi mà khi đến hạn bên vay không trả hoặc trả không đầy đủ thì bên vay phải trả lãi trên nợ gốc và lãi nợ quá hạn theo lãi suất cơ bản do Ngân hàng Nhà nước công bố tương ứng với thời hạn vay tại thời điểm trả nợ."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "466"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "474"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "474",
+     "start_page": 112,
+     "end_page": 112,
+     "clause": "5",
+     "quote": "5. Trong trường hợp vay có lãi mà khi đến hạn bên vay không trả hoặc trả không đầy đủ thì bên vay phải trả lãi trên nợ gốc và lãi nợ quá hạn theo lãi suất cơ bản do Ngân hàng Nhà nước công bố tương ứng với thời hạn vay tại thời điểm trả nợ."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "466",
+     "start_page": 118,
+     "end_page": 118,
+     "clause": "5",
+     "quote": "b) Lãi trên nợ gốc quá hạn chưa trả bằng 150% lãi suất vay theo hợp đồng tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác."
+    }
+   ],
+   "difference": "BLDS 2015 (Đ466.5.b): lãi nợ gốc quá hạn = 150% lãi suất vay theo hợp đồng; BLDS 2005 (Đ474.5): lãi nợ quá hạn theo lãi suất cơ bản do Ngân hàng Nhà nước công bố."
+  },
+  "notes": "Người hỏi không nêu năm luật. BLDS 2015 (Đ466.5.b): lãi nợ gốc quá hạn = 150% lãi suất vay theo hợp đồng; BLDS 2005 (Đ474.5): lãi nợ quá hạn theo lãi suất cơ bản do Ngân hàng Nhà nước công bố."
+ },
+ {
+  "id": "w3-ver-010",
+  "question": "Năm 2023 anh A bán nhà cho chị B bằng hợp đồng công chứng, chị B được cấp sổ đứng tên. Sau đó chị B bán nhà cho anh C, anh C trả đủ tiền theo giá thị trường, không hề biết chuyện trước đó và đã sang tên sổ. Nay Tòa án tuyên hợp đồng giữa A và B vô hiệu vì anh A bị chị B lừa dối. Anh A có đòi lại căn nhà từ anh C được không?",
+  "question_date": "2025-06-01",
+  "answer": "Không. Khi giao dịch dân sự vô hiệu nhưng tài sản đã được đăng ký tại cơ quan nhà nước có thẩm quyền, sau đó được chuyển giao bằng giao dịch khác cho người thứ ba ngay tình và người này căn cứ vào việc đăng ký đó mà xác lập giao dịch thì giao dịch với người thứ ba không bị vô hiệu (Điều 133 khoản 2 BLDS 2015). Chủ sở hữu không có quyền đòi lại tài sản từ người thứ ba ngay tình, nhưng có quyền khởi kiện yêu cầu người có lỗi hoàn trả chi phí hợp lý và bồi thường thiệt hại (khoản 3).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "giao dịch với người thứ ba ngay tình không bị vô hiệu",
+   "chủ sở hữu không có quyền đòi lại tài sản",
+   "được yêu cầu người có lỗi bồi thường thiệt hại"
+  ],
+  "question_type": "version",
+  "subtype": "implicit_current",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "giao_dich_vo_hieu",
+   "nguoi_thu_ba_ngay_tinh"
+  ],
+  "date_rationale": "Giao dịch 2023, áp dụng BLDS 2015.",
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "133",
+    "start_page": 37,
+    "end_page": 37,
+    "clause": "2",
+    "quote": "Trường hợp giao dịch dân sự vô hiệu nhưng tài sản đã được đăng ký tại cơ quan nhà nước có thẩm quyền, sau đó được chuyển giao bằng một giao dịch dân sự khác cho người thứ ba ngay tình và người này căn cứ vào việc đăng ký đó mà xác lập, thực hiện giao dịch thì giao dịch đó không bị vô hiệu."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "133",
+    "start_page": 37,
+    "end_page": 37,
+    "clause": "3",
+    "quote": "Chủ sở hữu không có quyền đòi lại tài sản từ người thứ ba ngay tình"
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "138",
+    "start_page": 34,
+    "end_page": 34,
+    "clause": "2",
+    "quote": "2. Trong trường hợp tài sản giao dịch là bất động sản hoặc là động sản phải đăng ký quyền sở hữu đã được chuyển giao bằng một giao dịch khác cho người thứ ba ngay tình thì giao dịch với người thứ ba bị vô hiệu"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "133"
+    }
+   ],
+   "must_not_appear_as_current": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "138"
+    }
+   ],
+   "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "138",
+     "start_page": 34,
+     "end_page": 34,
+     "clause": "2",
+     "quote": "2. Trong trường hợp tài sản giao dịch là bất động sản hoặc là động sản phải đăng ký quyền sở hữu đã được chuyển giao bằng một giao dịch khác cho người thứ ba ngay tình thì giao dịch với người thứ ba bị vô hiệu"
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "133",
+     "start_page": 37,
+     "end_page": 37,
+     "clause": "2",
+     "quote": "Trường hợp giao dịch dân sự vô hiệu nhưng tài sản đã được đăng ký tại cơ quan nhà nước có thẩm quyền, sau đó được chuyển giao bằng một giao dịch dân sự khác cho người thứ ba ngay tình và người này căn cứ vào việc đăng ký đó mà xác lập, thực hiện giao dịch thì giao dịch đó không bị vô hiệu."
+    },
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "133",
+     "start_page": 37,
+     "end_page": 37,
+     "clause": "3",
+     "quote": "Chủ sở hữu không có quyền đòi lại tài sản từ người thứ ba ngay tình"
+    }
+   ],
+   "difference": "BLDS 2015 (Đ133.2): tài sản đã đăng ký và người thứ ba ngay tình dựa vào đăng ký thì giao dịch với người thứ ba KHÔNG vô hiệu; BLDS 2005 (Đ138.2): bất động sản chuyển cho người thứ ba ngay tình thì giao dịch với người thứ ba BỊ vô hiệu (trừ bán đấu giá hoặc giao dịch với người được bản án xác định là chủ sở hữu)."
+  },
+  "notes": "Người hỏi không nêu năm luật. BLDS 2015 (Đ133.2): tài sản đã đăng ký và người thứ ba ngay tình dựa vào đăng ký thì giao dịch với người thứ ba KHÔNG vô hiệu; BLDS 2005 (Đ138.2): bất động sản chuyển cho người thứ ba ngay tình thì giao dịch với người thứ ba BỊ vô hiệu (trừ bán đấu giá hoặc giao dịch với người được bản án xác định là chủ sở hữu)."
+ },
+ {
+  "id": "w3-ver-011",
+  "question": "Tháng 4/2012 tôi ký hợp đồng chuyển nhượng đất cho người mua vì tin vào thông tin sai sự thật mà họ đưa ra, sau mới biết mình bị lừa dối. Theo Bộ luật Dân sự năm 2005 là luật áp dụng lúc đó, thời hiệu yêu cầu Tòa án tuyên bố giao dịch vô hiệu do bị lừa dối là bao lâu và tính từ ngày nào? Bộ luật đó hiện còn hiệu lực không, và luật hiện hành tính thế nào?",
+  "question_date": "2025-06-01",
+  "answer": "Theo BLDS 2005 (Điều 136 khoản 1) thời hiệu yêu cầu Tòa án tuyên bố giao dịch vô hiệu do bị lừa dối là hai năm, kể từ ngày giao dịch dân sự được xác lập. BLDS 2005 đã hết hiệu lực từ ngày 01/01/2017 (BLDS 2015 có hiệu lực từ ngày này và thay thế). Theo BLDS 2015 (Điều 132 khoản 1 điểm b) thời hiệu vẫn là 02 năm nhưng tính kể từ ngày người bị lừa dối biết hoặc phải biết giao dịch được xác lập do bị lừa dối.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "BLDS 2005: hai năm kể từ ngày giao dịch được xác lập",
+   "BLDS 2005 hết hiệu lực từ 01/01/2017, thay bởi BLDS 2015",
+   "BLDS 2015: 02 năm kể từ ngày biết hoặc phải biết bị lừa dối"
+  ],
+  "question_type": "version",
+  "subtype": "explicit_old_law",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "giao_dich_vo_hieu",
+   "thoi_hieu"
+  ],
+  "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Sự kiện tháng 4/2012 thuộc thời kỳ BLDS 2005 (hiệu lực 01/01/2006 đến 31/12/2016).",
+  "evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "136",
+    "start_page": 34,
+    "end_page": 34,
+    "clause": "1",
+    "quote": "Thời hiệu yêu cầu Toà án tuyên bố giao dịch dân sự vô hiệu được quy định tại các điều từ Điều 130 đến Điều 134 của Bộ luật này là hai năm, kể từ ngày giao dịch dân sự được xác lập."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "132",
+    "start_page": 36,
+    "end_page": 36,
+    "clause": "1",
+    "quote": "Thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu quy định tại các Điều 125, 126, 127, 128 và 129 của Bộ luật này là 02 năm, kể từ ngày:"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "132",
+    "start_page": 36,
+    "end_page": 36,
+    "clause": "1",
+    "quote": "b) Người bị nhầm lẫn, bị lừa dối biết hoặc phải biết giao dịch được xác lập do bị nhầm lẫn, do bị lừa dối;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "689",
+    "start_page": 172,
+    "end_page": 172,
+    "quote": "Bộ luật dân sự số 33/2005/QH11 hết hiệu lực kể từ ngày Bộ luật này có hiệu lực."
+   }
+  ],
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "136"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "132"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "689"
+    }
+   ],
+   "old_law_allowed_only_with_version_note": true,
+   "required_expired_flag": {
+    "law_id": "33/2005/QH11",
+    "effective_date": "2006-01-01",
+    "expiry_date": "2016-12-31",
+    "replaced_by": "91/2015/QH13",
+    "replaced_from": "2017-01-01"
+   },
+   "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "136",
+     "start_page": 34,
+     "end_page": 34,
+     "clause": "1",
+     "quote": "Thời hiệu yêu cầu Toà án tuyên bố giao dịch dân sự vô hiệu được quy định tại các điều từ Điều 130 đến Điều 134 của Bộ luật này là hai năm, kể từ ngày giao dịch dân sự được xác lập."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "132",
+     "start_page": 36,
+     "end_page": 36,
+     "clause": "1",
+     "quote": "Thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu quy định tại các Điều 125, 126, 127, 128 và 129 của Bộ luật này là 02 năm, kể từ ngày:"
+    },
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "132",
+     "start_page": 36,
+     "end_page": 36,
+     "clause": "1",
+     "quote": "b) Người bị nhầm lẫn, bị lừa dối biết hoặc phải biết giao dịch được xác lập do bị nhầm lẫn, do bị lừa dối;"
+    }
+   ],
+   "difference": "BLDS 2005 Đ136: 2 năm kể từ ngày giao dịch được xác lập; BLDS 2015 Đ132: 2 năm kể từ ngày biết hoặc phải biết (đối với lừa dối)."
+  },
+  "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực từ 2017-01-01, thay bởi 91/2015/QH13, nêu quy định hiện hành. BLDS 2005 Đ136: 2 năm kể từ ngày giao dịch được xác lập; BLDS 2015 Đ132: 2 năm kể từ ngày biết hoặc phải biết (đối với lừa dối)."
+ },
+ {
+  "id": "w3-ver-012",
+  "question": "Vợ chồng tôi ly hôn năm 2013. Căn nhà là của riêng chồng (bố mẹ anh cho trước khi cưới) nhưng suốt nhiều năm tôi đã cùng sửa chữa, nâng cấp. Theo Luật Hôn nhân và gia đình năm 2000 lúc đó, nhà riêng của một bên đã đưa vào sử dụng chung thì khi ly hôn được giải quyết thế nào? Luật hiện nay còn quy định như vậy không?",
+  "question_date": "2025-06-01",
+  "answer": "Theo Luật HNGĐ 2000 (Điều 99), nhà ở thuộc sở hữu riêng của một bên đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của chủ nhà, nhưng chủ nhà phải thanh toán cho bên kia một phần giá trị nhà, căn cứ vào công sức bảo dưỡng, nâng cấp, cải tạo, sửa chữa nhà. Luật HNGĐ 2000 đã hết hiệu lực từ ngày 01/01/2015 và được thay bằng Luật HNGĐ 2014. Luật hiện hành (Điều 63) quy định nhà ở riêng đã đưa vào sử dụng chung vẫn thuộc sở hữu riêng của người đó khi ly hôn; bên có khó khăn về chỗ ở được lưu cư 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ khi có thỏa thuận khác; Điều 63 không có quy định thanh toán theo công sức như Điều 99 cũ. Do quan hệ hôn nhân xác lập trước 01/01/2015, Điều 131 khoản 1 Luật 2014 vẫn cho áp dụng luật tại thời điểm xác lập.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Luật 2000 Đ99: nhà vẫn của riêng chủ nhà nhưng phải thanh toán một phần giá trị theo công sức",
+   "Luật HNGĐ 2000 hết hiệu lực từ 01/01/2015, thay bởi Luật HNGĐ 2014",
+   "Luật 2014 Đ63: lưu cư 06 tháng"
+  ],
+  "question_type": "version",
+  "subtype": "explicit_old_law",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "ly_hon",
+   "nha_rieng"
+  ],
+  "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Ly hôn năm 2013 thuộc thời kỳ HNGĐ 2000 (hiệu lực 01/01/2001 đến 31/12/2014).",
+  "evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "99",
+    "start_page": 28,
+    "end_page": 28,
+    "quote": "Trong trường hợp nhà ở thuộc sở hữu riêng của một bên đã được đưa vào sử dụng chung thì khi ly hôn, nhà ở đó vẫn thuộc sở hữu riêng của chủ sở hữu nhà, nhưng phải thanh toán cho bên kia một phần giá trị nhà, căn cứ vào công sức bảo dưỡng, nâng cấp, cải tạo, sửa chữa nhà."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "63",
+    "start_page": 19,
+    "end_page": 19,
+    "quote": "Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp các bên có thỏa thuận khác."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "131",
+    "start_page": 38,
+    "end_page": 38,
+    "clause": "1",
+    "quote": "1. Quan hệ hôn nhân và gia đình được xác lập trước ngày Luật này có hiệu lực thì áp dụng pháp luật về hôn nhân và gia đình tại thời điểm xác lập để giải quyết."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "132",
+    "start_page": 38,
+    "end_page": 38,
+    "quote": "Luật hôn nhân và gia đình số 22/2000/QH10 hết hiệu lực kể từ ngày Luật này có hiệu lực."
+   }
+  ],
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "99"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "63"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "131"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "132"
+    }
+   ],
+   "old_law_allowed_only_with_version_note": true,
+   "required_expired_flag": {
+    "law_id": "22/2000/QH10",
+    "effective_date": "2001-01-01",
+    "expiry_date": "2014-12-31",
+    "replaced_by": "52/2014/QH13",
+    "replaced_from": "2015-01-01"
+   },
+   "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "99",
+     "start_page": 28,
+     "end_page": 28,
+     "quote": "Trong trường hợp nhà ở thuộc sở hữu riêng của một bên đã được đưa vào sử dụng chung thì khi ly hôn, nhà ở đó vẫn thuộc sở hữu riêng của chủ sở hữu nhà, nhưng phải thanh toán cho bên kia một phần giá trị nhà, căn cứ vào công sức bảo dưỡng, nâng cấp, cải tạo, sửa chữa nhà."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "63",
+     "start_page": 19,
+     "end_page": 19,
+     "quote": "Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp các bên có thỏa thuận khác."
+    },
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "131",
+     "start_page": 38,
+     "end_page": 38,
+     "clause": "1",
+     "quote": "1. Quan hệ hôn nhân và gia đình được xác lập trước ngày Luật này có hiệu lực thì áp dụng pháp luật về hôn nhân và gia đình tại thời điểm xác lập để giải quyết."
+    }
+   ],
+   "difference": "Luật 2000 Đ99: chủ nhà riêng phải thanh toán một phần giá trị theo công sức bảo dưỡng, nâng cấp; Luật 2014 Đ63: nhà vẫn riêng, bên khó khăn chỗ ở được lưu cư 06 tháng, không có quy định thanh toán như Đ99."
+  },
+  "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực từ 2015-01-01, thay bởi 52/2014/QH13, nêu quy định hiện hành. Luật 2000 Đ99: chủ nhà riêng phải thanh toán một phần giá trị theo công sức bảo dưỡng, nâng cấp; Luật 2014 Đ63: nhà vẫn riêng, bên khó khăn chỗ ở được lưu cư 06 tháng, không có quy định thanh toán như Đ99."
+ },
+ {
+  "id": "w3-ver-013",
+  "question": "Năm 2012 con trai tôi 16 tuổi được ông nội tặng riêng một chiếc xe máy đứng tên con. Theo Luật Hôn nhân và gia đình năm 2000, cháu có tự bán chiếc xe đó mà không cần cha mẹ đồng ý được không? Quy định bây giờ có giống vậy không?",
+  "question_date": "2025-06-01",
+  "answer": "Theo Luật HNGĐ 2000 (Điều 46 khoản 2), con từ đủ 15 tuổi đến dưới 18 tuổi có quyền định đoạt tài sản riêng; chỉ khi định đoạt tài sản có giá trị lớn hoặc dùng tài sản để kinh doanh thì phải có sự đồng ý của cha mẹ. Luật HNGĐ 2000 đã hết hiệu lực từ 01/01/2015, thay bằng Luật HNGĐ 2014. Hiện hành (Điều 77 khoản 2), con từ đủ 15 đến dưới 18 tuổi có quyền định đoạt tài sản riêng, trừ trường hợp tài sản là bất động sản, động sản có đăng ký quyền sở hữu, quyền sử dụng hoặc dùng tài sản để kinh doanh thì phải có sự đồng ý bằng văn bản của cha mẹ hoặc người giám hộ; xe máy là động sản có đăng ký nên nay cần cha mẹ đồng ý bằng văn bản.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Luật 2000 Đ46.2: phải có đồng ý của cha mẹ khi tài sản có giá trị lớn hoặc dùng để kinh doanh",
+   "Luật HNGĐ 2000 hết hiệu lực từ 01/01/2015, thay bởi Luật HNGĐ 2014",
+   "Luật 2014 Đ77.2: động sản có đăng ký phải có đồng ý bằng văn bản của cha mẹ hoặc người giám hộ"
+  ],
+  "question_type": "version",
+  "subtype": "explicit_old_law",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "tai_san_rieng_cua_con"
+  ],
+  "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Sự kiện năm 2012 thuộc thời kỳ HNGĐ 2000.",
+  "evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "46",
+    "start_page": 14,
+    "end_page": 14,
+    "clause": "2",
+    "quote": "2. Con từ đủ mười lăm tuổi đến dưới mười tám tuổi có quyền định đoạt tài sản riêng; nếu định đoạt tài sản có giá trị lớn hoặc dùng tài sản để kinh doanh thì phải có sự đồng ý của cha mẹ."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "77",
+    "start_page": 23,
+    "end_page": 23,
+    "clause": "2",
+    "quote": "2. Con từ đủ 15 tuổi đến dưới 18 tuổi có quyền định đoạt tài sản riêng, trừ trường hợp tài sản là bất động sản, động sản có đăng ký quyền sở hữu, quyền sử dụng hoặc dùng tài sản để kinh doanh thì phải có sự đồng ý bằng văn bản của cha mẹ hoặc người giám hộ."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "131",
+    "start_page": 38,
+    "end_page": 38,
+    "clause": "1",
+    "quote": "1. Quan hệ hôn nhân và gia đình được xác lập trước ngày Luật này có hiệu lực thì áp dụng pháp luật về hôn nhân và gia đình tại thời điểm xác lập để giải quyết."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "132",
+    "start_page": 38,
+    "end_page": 38,
+    "quote": "Luật hôn nhân và gia đình số 22/2000/QH10 hết hiệu lực kể từ ngày Luật này có hiệu lực."
+   }
+  ],
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "46"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "77"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "131"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "132"
+    }
+   ],
+   "old_law_allowed_only_with_version_note": true,
+   "required_expired_flag": {
+    "law_id": "22/2000/QH10",
+    "effective_date": "2001-01-01",
+    "expiry_date": "2014-12-31",
+    "replaced_by": "52/2014/QH13",
+    "replaced_from": "2015-01-01"
+   },
+   "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "46",
+     "start_page": 14,
+     "end_page": 14,
+     "clause": "2",
+     "quote": "2. Con từ đủ mười lăm tuổi đến dưới mười tám tuổi có quyền định đoạt tài sản riêng; nếu định đoạt tài sản có giá trị lớn hoặc dùng tài sản để kinh doanh thì phải có sự đồng ý của cha mẹ."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "77",
+     "start_page": 23,
+     "end_page": 23,
+     "clause": "2",
+     "quote": "2. Con từ đủ 15 tuổi đến dưới 18 tuổi có quyền định đoạt tài sản riêng, trừ trường hợp tài sản là bất động sản, động sản có đăng ký quyền sở hữu, quyền sử dụng hoặc dùng tài sản để kinh doanh thì phải có sự đồng ý bằng văn bản của cha mẹ hoặc người giám hộ."
+    },
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "131",
+     "start_page": 38,
+     "end_page": 38,
+     "clause": "1",
+     "quote": "1. Quan hệ hôn nhân và gia đình được xác lập trước ngày Luật này có hiệu lực thì áp dụng pháp luật về hôn nhân và gia đình tại thời điểm xác lập để giải quyết."
+    }
+   ],
+   "difference": "Luật 2000 Đ46.2: cần cha mẹ đồng ý khi 'giá trị lớn' hoặc kinh doanh; Luật 2014 Đ77.2: cần cha mẹ/người giám hộ đồng ý BẰNG VĂN BẢN khi là bất động sản, động sản đăng ký hoặc kinh doanh."
+  },
+  "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực từ 2015-01-01, thay bởi 52/2014/QH13, nêu quy định hiện hành. Luật 2000 Đ46.2: cần cha mẹ đồng ý khi 'giá trị lớn' hoặc kinh doanh; Luật 2014 Đ77.2: cần cha mẹ/người giám hộ đồng ý BẰNG VĂN BẢN khi là bất động sản, động sản đăng ký hoặc kinh doanh."
+ },
+ {
+  "id": "w3-ver-014",
+  "question": "Năm 2010 hộ nhà tôi gồm bố mẹ và ba anh chị em 19, 16 và 12 tuổi muốn bán chiếc máy cày là tư liệu sản xuất chính của hộ. Theo Bộ luật Dân sự năm 2005, việc định đoạt tài sản chung này phải được những thành viên nào đồng ý? Quy định này bây giờ còn không, nay thay đổi ra sao?",
+  "question_date": "2025-06-01",
+  "answer": "Theo BLDS 2005 (Điều 109 khoản 2), việc định đoạt tài sản là tư liệu sản xuất, tài sản chung có giá trị lớn của hộ gia đình phải được các thành viên từ đủ mười lăm tuổi trở lên đồng ý, tức bố mẹ, người con 19 tuổi và người con 16 tuổi (không tính người 12 tuổi). BLDS 2005 đã hết hiệu lực từ 01/01/2017, thay bằng BLDS 2015. Theo BLDS 2015 (Điều 212 khoản 2), khi định đoạt tài sản là bất động sản, động sản có đăng ký, tài sản là nguồn thu nhập chủ yếu của gia đình phải có thỏa thuận của tất cả các thành viên gia đình là người thành niên có năng lực hành vi dân sự đầy đủ, nên người 16 tuổi không còn là người phải đồng ý.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "BLDS 2005 Đ109.2: các thành viên từ đủ mười lăm tuổi trở lên đồng ý",
+   "BLDS 2005 hết hiệu lực từ 01/01/2017, thay bởi BLDS 2015",
+   "BLDS 2015 Đ212.2: tất cả thành viên là người thành niên có năng lực hành vi dân sự đầy đủ"
+  ],
+  "question_type": "version",
+  "subtype": "explicit_old_law",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "ho_gia_dinh",
+   "tai_san_chung"
+  ],
+  "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Sự kiện năm 2010 thuộc thời kỳ BLDS 2005.",
+  "evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "109",
+    "start_page": 28,
+    "end_page": 28,
+    "clause": "2",
+    "quote": "2. Việc định đoạt tài sản là tư liệu sản xuất, tài sản chung có giá trị lớn của hộ gia đình phải được các thành viên từ đủ mười lăm tuổi trở lên đồng ý"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "212",
+    "start_page": 56,
+    "end_page": 56,
+    "clause": "2",
+    "quote": "Trường hợp định đoạt tài sản là bất động sản, động sản có đăng ký, tài sản là nguồn thu nhập chủ yếu của gia đình phải có sự thỏa thuận của tất cả các thành viên gia đình là người thành niên có năng lực hành vi dân sự đầy đủ"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "689",
+    "start_page": 172,
+    "end_page": 172,
+    "quote": "Bộ luật dân sự số 33/2005/QH11 hết hiệu lực kể từ ngày Bộ luật này có hiệu lực."
+   }
+  ],
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "109"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "212"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "689"
+    }
+   ],
+   "old_law_allowed_only_with_version_note": true,
+   "required_expired_flag": {
+    "law_id": "33/2005/QH11",
+    "effective_date": "2006-01-01",
+    "expiry_date": "2016-12-31",
+    "replaced_by": "91/2015/QH13",
+    "replaced_from": "2017-01-01"
+   },
+   "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "109",
+     "start_page": 28,
+     "end_page": 28,
+     "clause": "2",
+     "quote": "2. Việc định đoạt tài sản là tư liệu sản xuất, tài sản chung có giá trị lớn của hộ gia đình phải được các thành viên từ đủ mười lăm tuổi trở lên đồng ý"
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "212",
+     "start_page": 56,
+     "end_page": 56,
+     "clause": "2",
+     "quote": "Trường hợp định đoạt tài sản là bất động sản, động sản có đăng ký, tài sản là nguồn thu nhập chủ yếu của gia đình phải có sự thỏa thuận của tất cả các thành viên gia đình là người thành niên có năng lực hành vi dân sự đầy đủ"
+    }
+   ],
+   "difference": "BLDS 2005 Đ109.2: thành viên hộ gia đình từ đủ 15 tuổi đồng ý; BLDS 2015 Đ212.2: tất cả thành viên gia đình là người thành niên có năng lực hành vi dân sự đầy đủ thỏa thuận."
+  },
+  "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực từ 2017-01-01, thay bởi 91/2015/QH13, nêu quy định hiện hành. BLDS 2005 Đ109.2: thành viên hộ gia đình từ đủ 15 tuổi đồng ý; BLDS 2015 Đ212.2: tất cả thành viên gia đình là người thành niên có năng lực hành vi dân sự đầy đủ thỏa thuận."
+ },
+ {
+  "id": "w3-ver-015",
+  "question": "Năm 2013 công ty tôi chụp ảnh em Minh, 12 tuổi, để in lên tờ rơi quảng cáo, và chỉ xin phép cô giáo chủ nhiệm của em. Theo Bộ luật Dân sự năm 2005 như vậy có hợp lệ không? Quy định về sử dụng hình ảnh hiện nay có khác không?",
+  "question_date": "2025-06-01",
+  "answer": "Không hợp lệ theo BLDS 2005 (Điều 31 khoản 2): việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý; trường hợp người đó chưa đủ mười lăm tuổi thì phải được cha, mẹ, vợ, chồng, con đã thành niên hoặc người đại diện của người đó đồng ý, trừ trường hợp vì lợi ích của Nhà nước, lợi ích công cộng hoặc pháp luật có quy định khác; cô giáo chủ nhiệm không thuộc nhóm này. BLDS 2005 đã hết hiệu lực từ 01/01/2017, thay bằng BLDS 2015. Theo BLDS 2015 (Điều 32 khoản 1) việc sử dụng hình ảnh phải được người đó đồng ý, và sử dụng hình ảnh của người khác vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh, trừ trường hợp các bên có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "BLDS 2005 Đ31.2: chưa đủ mười lăm tuổi phải được cha, mẹ hoặc người đại diện đồng ý",
+   "BLDS 2005 hết hiệu lực từ 01/01/2017, thay bởi BLDS 2015",
+   "BLDS 2015 Đ32.1: sử dụng vì mục đích thương mại phải trả thù lao"
+  ],
+  "question_type": "version",
+  "subtype": "explicit_old_law",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "quyen_hinh_anh"
+  ],
+  "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Sự kiện năm 2013 thuộc thời kỳ BLDS 2005.",
+  "evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "31",
+    "start_page": 8,
+    "end_page": 8,
+    "clause": "2",
+    "quote": "2. Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý; trong trường hợp người đó đã chết, mất năng lực hành vi dân sự, chưa đủ mười lăm tuổi thì phải được cha, mẹ, vợ, chồng, con đã thành niên hoặc người đại diện của người đó đồng ý, trừ trường hợp vì lợi ích của Nhà nước, lợi ích công cộng hoặc pháp luật có quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "32",
+    "start_page": 10,
+    "end_page": 10,
+    "clause": "1",
+    "quote": "Việc sử dụng hình ảnh của người khác vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh, trừ trường hợp các bên có thỏa thuận khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "689",
+    "start_page": 172,
+    "end_page": 172,
+    "quote": "Bộ luật dân sự số 33/2005/QH11 hết hiệu lực kể từ ngày Bộ luật này có hiệu lực."
+   }
+  ],
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "31"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "32"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "689"
+    }
+   ],
+   "old_law_allowed_only_with_version_note": true,
+   "required_expired_flag": {
+    "law_id": "33/2005/QH11",
+    "effective_date": "2006-01-01",
+    "expiry_date": "2016-12-31",
+    "replaced_by": "91/2015/QH13",
+    "replaced_from": "2017-01-01"
+   },
+   "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "31",
+     "start_page": 8,
+     "end_page": 8,
+     "clause": "2",
+     "quote": "2. Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý; trong trường hợp người đó đã chết, mất năng lực hành vi dân sự, chưa đủ mười lăm tuổi thì phải được cha, mẹ, vợ, chồng, con đã thành niên hoặc người đại diện của người đó đồng ý, trừ trường hợp vì lợi ích của Nhà nước, lợi ích công cộng hoặc pháp luật có quy định khác."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "32",
+     "start_page": 10,
+     "end_page": 10,
+     "clause": "1",
+     "quote": "Việc sử dụng hình ảnh của người khác vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh, trừ trường hợp các bên có thỏa thuận khác."
+    }
+   ],
+   "difference": "BLDS 2005 Đ31: có quy định riêng về người chưa đủ 15 tuổi, không nêu thù lao thương mại; BLDS 2015 Đ32: thêm thù lao khi sử dụng vì mục đích thương mại và các trường hợp không cần đồng ý (lợi ích quốc gia, công cộng, hoạt động công cộng)."
+  },
+  "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực từ 2017-01-01, thay bởi 91/2015/QH13, nêu quy định hiện hành. BLDS 2005 Đ31: có quy định riêng về người chưa đủ 15 tuổi, không nêu thù lao thương mại; BLDS 2015 Đ32: thêm thù lao khi sử dụng vì mục đích thương mại và các trường hợp không cần đồng ý (lợi ích quốc gia, công cộng, hoạt động công cộng)."
+ },
+ {
+  "id": "w3-ver-016",
+  "question": "Năm 2011 chồng tôi bị Tòa án tuyên bố là đã chết sau khi mất tích; đến năm 2013 anh trở về, Tòa hủy quyết định tuyên bố chết, lúc đó tôi chưa tái hôn. Theo Luật Hôn nhân và gia đình năm 2000, hôn nhân của chúng tôi có tự được khôi phục không? Luật bây giờ quy định thế nào?",
+  "question_date": "2025-06-01",
+  "answer": "Theo Luật HNGĐ 2000 (Điều 26), khi Tòa án hủy bỏ tuyên bố một người là đã chết mà vợ hoặc chồng của người đó chưa kết hôn với người khác thì quan hệ hôn nhân đương nhiên được khôi phục. Luật HNGĐ 2000 đã hết hiệu lực từ 01/01/2015 và được thay bằng Luật HNGĐ 2014. Luật hiện hành (Điều 67 khoản 1) quy định quan hệ hôn nhân được khôi phục kể từ thời điểm kết hôn, và nếu đã có quyết định cho ly hôn của Tòa án theo khoản 2 Điều 56 thì quyết định ly hôn vẫn có hiệu lực pháp luật.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Luật 2000 Đ26: quan hệ hôn nhân đương nhiên được khôi phục nếu vợ/chồng chưa kết hôn với người khác",
+   "Luật HNGĐ 2000 hết hiệu lực từ 01/01/2015, thay bởi Luật HNGĐ 2014",
+   "Luật 2014 Đ67: quyết định cho ly hôn theo khoản 2 Điều 56 vẫn có hiệu lực"
+  ],
+  "question_type": "version",
+  "subtype": "explicit_old_law",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "tuyen_bo_chet"
+  ],
+  "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Sự kiện 2011-2013 thuộc thời kỳ HNGĐ 2000.",
+  "evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "26",
+    "start_page": 8,
+    "end_page": 8,
+    "quote": "Khi Tòa án ra quyết định hủy bỏ tuyên bố một người là đã chết theo quy định tại Điều 93 của Bộ luật dân sự mà vợ hoặc chồng của người đó chưa kết hôn với người khác thì quan hệ hôn nhân đương nhiên được khôi phục"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "67",
+    "start_page": 20,
+    "end_page": 20,
+    "clause": "1",
+    "quote": "Trong trường hợp có quyết định cho ly hôn của Tòa án theo quy định tại khoản 2 Điều 56 của Luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "131",
+    "start_page": 38,
+    "end_page": 38,
+    "clause": "1",
+    "quote": "1. Quan hệ hôn nhân và gia đình được xác lập trước ngày Luật này có hiệu lực thì áp dụng pháp luật về hôn nhân và gia đình tại thời điểm xác lập để giải quyết."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "132",
+    "start_page": 38,
+    "end_page": 38,
+    "quote": "Luật hôn nhân và gia đình số 22/2000/QH10 hết hiệu lực kể từ ngày Luật này có hiệu lực."
+   }
+  ],
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "26"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "67"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "131"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "132"
+    }
+   ],
+   "old_law_allowed_only_with_version_note": true,
+   "required_expired_flag": {
+    "law_id": "22/2000/QH10",
+    "effective_date": "2001-01-01",
+    "expiry_date": "2014-12-31",
+    "replaced_by": "52/2014/QH13",
+    "replaced_from": "2015-01-01"
+   },
+   "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "26",
+     "start_page": 8,
+     "end_page": 8,
+     "quote": "Khi Tòa án ra quyết định hủy bỏ tuyên bố một người là đã chết theo quy định tại Điều 93 của Bộ luật dân sự mà vợ hoặc chồng của người đó chưa kết hôn với người khác thì quan hệ hôn nhân đương nhiên được khôi phục"
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "67",
+     "start_page": 20,
+     "end_page": 20,
+     "clause": "1",
+     "quote": "Trong trường hợp có quyết định cho ly hôn của Tòa án theo quy định tại khoản 2 Điều 56 của Luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật."
+    },
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "131",
+     "start_page": 38,
+     "end_page": 38,
+     "clause": "1",
+     "quote": "1. Quan hệ hôn nhân và gia đình được xác lập trước ngày Luật này có hiệu lực thì áp dụng pháp luật về hôn nhân và gia đình tại thời điểm xác lập để giải quyết."
+    }
+   ],
+   "difference": "Luật 2000 Đ26: quan hệ hôn nhân 'đương nhiên được khôi phục'; Luật 2014 Đ67.1: khôi phục kể từ thời điểm kết hôn và quyết định cho ly hôn theo khoản 2 Điều 56 vẫn có hiệu lực."
+  },
+  "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực từ 2015-01-01, thay bởi 52/2014/QH13, nêu quy định hiện hành. Luật 2000 Đ26: quan hệ hôn nhân 'đương nhiên được khôi phục'; Luật 2014 Đ67.1: khôi phục kể từ thời điểm kết hôn và quyết định cho ly hôn theo khoản 2 Điều 56 vẫn có hiệu lực."
+ },
+ {
+  "id": "w3-ver-017",
+  "question": "Năm 2009 cô con gái hàng xóm bị gia đình gả chồng khi mới 16 tuổi. Theo Luật Hôn nhân và gia đình năm 2000, những ai và cơ quan nào có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật này? Hiện nay quy định đã thay đổi thế nào, Viện kiểm sát còn có quyền đó không?",
+  "question_date": "2025-06-01",
+  "answer": "Theo Luật HNGĐ 2000 (Điều 15), do vi phạm điều kiện tuổi (khoản 1 Điều 9), quyền yêu cầu hủy thuộc về Viện kiểm sát (khoản 2) và vợ, chồng, cha, mẹ, con của các bên kết hôn, Ủy ban bảo vệ và chăm sóc trẻ em, Hội liên hiệp phụ nữ (khoản 3, có thể tự mình yêu cầu Tòa án hoặc đề nghị Viện kiểm sát); cá nhân, cơ quan, tổ chức khác có quyền đề nghị Viện kiểm sát xem xét (khoản 4). Luật HNGĐ 2000 đã hết hiệu lực từ 01/01/2015, thay bằng Luật HNGĐ 2014. Theo Điều 10 khoản 2 Luật 2014, người có quyền yêu cầu gồm vợ, chồng của người đang có vợ, có chồng mà kết hôn với người khác; cha, mẹ, con, người giám hộ hoặc người đại diện theo pháp luật khác của người kết hôn trái pháp luật; cơ quan quản lý nhà nước về gia đình; cơ quan quản lý nhà nước về trẻ em; Hội liên hiệp phụ nữ. Điều 10 không còn liệt kê Viện kiểm sát.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Luật 2000 Đ15: Viện kiểm sát, vợ chồng, cha mẹ, con, Ủy ban bảo vệ và chăm sóc trẻ em, Hội liên hiệp phụ nữ",
+   "Luật HNGĐ 2000 hết hiệu lực từ 01/01/2015, thay bởi Luật HNGĐ 2014",
+   "Luật 2014 Đ10.2: cơ quan quản lý nhà nước về gia đình, về trẻ em, Hội liên hiệp phụ nữ"
+  ],
+  "question_type": "version",
+  "subtype": "explicit_old_law",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "huy_ket_hon"
+  ],
+  "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Sự kiện năm 2009 thuộc thời kỳ HNGĐ 2000.",
+  "evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "15",
+    "start_page": 6,
+    "end_page": 6,
+    "clause": "2",
+    "quote": "2. Viện kiểm sát theo quy định của pháp luật về tố tụng dân sự có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật do vi phạm quy định tại khoản 1 Điều 9 và Điều 10 của Luật này."
+   },
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "15",
+    "start_page": 7,
+    "end_page": 7,
+    "clause": "3",
+    "quote": "a) Vợ, chồng, cha, mẹ, con của các bên kết hôn; b) Ủy ban bảo vệ và chăm sóc trẻ em; c) Hội liên hiệp phụ nữ."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "10",
+    "start_page": 6,
+    "end_page": 6,
+    "clause": "2",
+    "quote": "b) Cơ quan quản lý nhà nước về gia đình; c) Cơ quan quản lý nhà nước về trẻ em; d) Hội liên hiệp phụ nữ."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "132",
+    "start_page": 38,
+    "end_page": 38,
+    "quote": "Luật hôn nhân và gia đình số 22/2000/QH10 hết hiệu lực kể từ ngày Luật này có hiệu lực."
+   }
+  ],
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "15"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "10"
+    },
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "132"
+    }
+   ],
+   "old_law_allowed_only_with_version_note": true,
+   "required_expired_flag": {
+    "law_id": "22/2000/QH10",
+    "effective_date": "2001-01-01",
+    "expiry_date": "2014-12-31",
+    "replaced_by": "52/2014/QH13",
+    "replaced_from": "2015-01-01"
+   },
+   "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "15",
+     "start_page": 6,
+     "end_page": 6,
+     "clause": "2",
+     "quote": "2. Viện kiểm sát theo quy định của pháp luật về tố tụng dân sự có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật do vi phạm quy định tại khoản 1 Điều 9 và Điều 10 của Luật này."
+    },
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "15",
+     "start_page": 7,
+     "end_page": 7,
+     "clause": "3",
+     "quote": "a) Vợ, chồng, cha, mẹ, con của các bên kết hôn; b) Ủy ban bảo vệ và chăm sóc trẻ em; c) Hội liên hiệp phụ nữ."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "10",
+     "start_page": 6,
+     "end_page": 6,
+     "clause": "2",
+     "quote": "b) Cơ quan quản lý nhà nước về gia đình; c) Cơ quan quản lý nhà nước về trẻ em; d) Hội liên hiệp phụ nữ."
+    }
+   ],
+   "difference": "Luật 2000 Đ15: Viện kiểm sát, Ủy ban bảo vệ và chăm sóc trẻ em, Hội LHPN, người thân; Luật 2014 Đ10.2: cơ quan quản lý nhà nước về gia đình, cơ quan quản lý nhà nước về trẻ em, Hội LHPN, người thân/giám hộ; không còn Viện kiểm sát."
+  },
+  "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực từ 2015-01-01, thay bởi 52/2014/QH13, nêu quy định hiện hành. Luật 2000 Đ15: Viện kiểm sát, Ủy ban bảo vệ và chăm sóc trẻ em, Hội LHPN, người thân; Luật 2014 Đ10.2: cơ quan quản lý nhà nước về gia đình, cơ quan quản lý nhà nước về trẻ em, Hội LHPN, người thân/giám hộ; không còn Viện kiểm sát."
+ },
+ {
+  "id": "w3-ver-018",
+  "question": "Một vụ tranh chấp dân sự phát sinh năm 2012. Theo Bộ luật Dân sự năm 2005, thời hiệu khởi kiện vụ án dân sự bắt đầu được tính từ thời điểm nào? Bộ luật đó hiện còn hiệu lực không, và luật hiện hành tính từ lúc nào?",
+  "question_date": "2025-06-01",
+  "answer": "Theo BLDS 2005 (Điều 159 khoản 1), thời hiệu khởi kiện vụ án dân sự được tính từ ngày quyền, lợi ích hợp pháp bị xâm phạm, trừ trường hợp pháp luật có quy định khác. BLDS 2005 đã hết hiệu lực từ 01/01/2017, thay bằng BLDS 2015. Theo BLDS 2015 (Điều 154 khoản 1), thời hiệu được tính từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm, trừ trường hợp pháp luật có quy định khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "BLDS 2005 Đ159.1: từ ngày quyền, lợi ích hợp pháp bị xâm phạm",
+   "BLDS 2005 hết hiệu lực từ 01/01/2017, thay bởi BLDS 2015",
+   "BLDS 2015 Đ154.1: từ ngày biết hoặc phải biết quyền bị xâm phạm"
+  ],
+  "question_type": "version",
+  "subtype": "explicit_old_law",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "thoi_hieu_khoi_kien"
+  ],
+  "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Sự kiện năm 2012 thuộc thời kỳ BLDS 2005.",
+  "evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "159",
+    "start_page": 40,
+    "end_page": 40,
+    "clause": "1",
+    "quote": "1. Thời hiệu khởi kiện vụ án dân sự được tính từ ngày quyền, lợi ích hợp pháp bị xâm phạm, trừ trường hợp pháp luật có quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "154",
+    "start_page": 44,
+    "end_page": 44,
+    "clause": "1",
+    "quote": "1. Thời hiệu khởi kiện vụ án dân sự được tính từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm, trừ trường hợp pháp luật có quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "689",
+    "start_page": 172,
+    "end_page": 172,
+    "quote": "Bộ luật dân sự số 33/2005/QH11 hết hiệu lực kể từ ngày Bộ luật này có hiệu lực."
+   }
+  ],
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "159"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "154"
+    },
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "689"
+    }
+   ],
+   "old_law_allowed_only_with_version_note": true,
+   "required_expired_flag": {
+    "law_id": "33/2005/QH11",
+    "effective_date": "2006-01-01",
+    "expiry_date": "2016-12-31",
+    "replaced_by": "91/2015/QH13",
+    "replaced_from": "2017-01-01"
+   },
+   "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "159",
+     "start_page": 40,
+     "end_page": 40,
+     "clause": "1",
+     "quote": "1. Thời hiệu khởi kiện vụ án dân sự được tính từ ngày quyền, lợi ích hợp pháp bị xâm phạm, trừ trường hợp pháp luật có quy định khác."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "154",
+     "start_page": 44,
+     "end_page": 44,
+     "clause": "1",
+     "quote": "1. Thời hiệu khởi kiện vụ án dân sự được tính từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm, trừ trường hợp pháp luật có quy định khác."
+    }
+   ],
+   "difference": "BLDS 2005 Đ159.1: tính từ ngày quyền bị xâm phạm; BLDS 2015 Đ154.1: tính từ ngày biết hoặc phải biết quyền bị xâm phạm."
+  },
+  "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực từ 2017-01-01, thay bởi 91/2015/QH13, nêu quy định hiện hành. BLDS 2005 Đ159.1: tính từ ngày quyền bị xâm phạm; BLDS 2015 Đ154.1: tính từ ngày biết hoặc phải biết quyền bị xâm phạm."
+ },
+ {
+  "id": "w3-ver-019",
+  "question": "Hôm nay tôi ký hợp đồng cầm cố chiếc xe tải của mình cho anh Long để vay 200 triệu đồng, nhưng đến tuần sau tôi mới giao xe cho anh. Vậy việc cầm cố có hiệu lực từ lúc ký hợp đồng hay từ lúc nào?",
+  "question_date": "2014-03-10",
+  "answer": "Cầm cố tài sản có hiệu lực kể từ thời điểm chuyển giao tài sản cho bên nhận cầm cố (Điều 328 BLDS 2005). Do đó việc cầm cố chưa có hiệu lực khi mới ký hợp đồng mà chỉ có hiệu lực từ khi giao xe cho anh Long.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "hiệu lực kể từ thời điểm chuyển giao tài sản cho bên nhận cầm cố"
+  ],
+  "question_type": "version",
+  "subtype": "past_date",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "cam_co"
+  ],
+  "date_rationale": "question_date 2014-03-10 nằm trong thời kỳ BLDS 2005 có hiệu lực (01/01/2006 đến 31/12/2016); BLDS 2015 (hiệu lực từ 01/01/2017) chưa có hiệu lực nên không được dùng làm luật hiện hành tại ngày này.",
+  "evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "328",
+    "start_page": 80,
+    "end_page": 80,
+    "quote": "Cầm cố tài sản có hiệu lực kể từ thời điểm chuyển giao tài sản cho bên nhận cầm cố."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "310",
+    "start_page": 80,
+    "end_page": 80,
+    "clause": "1",
+    "quote": "1. Hợp đồng cầm cố tài sản có hiệu lực từ thời điểm giao kết, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "328"
+    }
+   ],
+   "must_not_appear": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "310"
+    }
+   ],
+   "note": "Tại question_date luật mới chưa có hiệu lực; bộ lọc ngày phải loại luật mới."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "328",
+     "start_page": 80,
+     "end_page": 80,
+     "quote": "Cầm cố tài sản có hiệu lực kể từ thời điểm chuyển giao tài sản cho bên nhận cầm cố."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "310",
+     "start_page": 80,
+     "end_page": 80,
+     "clause": "1",
+     "quote": "1. Hợp đồng cầm cố tài sản có hiệu lực từ thời điểm giao kết, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác."
+    }
+   ],
+   "difference": "BLDS 2005 Đ328: cầm cố có hiệu lực từ thời điểm chuyển giao tài sản; BLDS 2015 Đ310.1: hợp đồng cầm cố có hiệu lực từ thời điểm giao kết."
+  },
+  "notes": "Câu không nêu năm; luật đúng là luật cũ còn hiệu lực tại question_date. BLDS 2005 Đ328: cầm cố có hiệu lực từ thời điểm chuyển giao tài sản; BLDS 2015 Đ310.1: hợp đồng cầm cố có hiệu lực từ thời điểm giao kết."
+ },
+ {
+  "id": "w3-ver-020",
+  "question": "Tôi nhặt được một chiếc cặp bị bỏ quên có vàng và giấy tờ, trị giá khoảng 120 triệu đồng, đã giao cho công an xã để thông báo công khai. Nếu sau một năm không ai đến nhận thì tôi được hưởng như thế nào?",
+  "question_date": "2012-03-01",
+  "answer": "Vì giá trị vật lớn hơn mười tháng lương tối thiểu do Nhà nước quy định, sau khi trừ chi phí bảo quản, người nhặt được được hưởng giá trị bằng mười tháng lương tối thiểu và 50% giá trị phần vượt quá mười tháng lương tối thiểu đó; phần giá trị còn lại thuộc Nhà nước (Điều 241 khoản 2 BLDS 2005).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "giá trị bằng mười tháng lương tối thiểu",
+   "50% giá trị phần vượt quá",
+   "phần còn lại thuộc Nhà nước"
+  ],
+  "question_type": "version",
+  "subtype": "past_date",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "nhat_duoc_tai_san"
+  ],
+  "date_rationale": "question_date 2012-03-01 nằm trong thời kỳ BLDS 2005 có hiệu lực (01/01/2006 đến 31/12/2016); BLDS 2015 (hiệu lực từ 01/01/2017) chưa có hiệu lực nên không được dùng làm luật hiện hành tại ngày này.",
+  "evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "241",
+    "start_page": 60,
+    "end_page": 60,
+    "clause": "2",
+    "quote": "2. Sau một năm, kể từ ngày thông báo công khai về vật nhặt được mà không xác định được chủ sở hữu hoặc chủ sở hữu không đến nhận, nếu vật có giá trị đến mười tháng lương tối thiểu do Nhà nước quy định thì vật đó thuộc sở hữu của người nhặt được; nếu vật có giá trị lớn hơn mười tháng lương tối thiểu do Nhà nước quy định thì sau khi trừ chi phí bảo quản người nhặt được được hưởng giá trị bằng mười tháng lương tối thiểu do Nhà nước quy định và 50% giá trị của phần vượt quá mười tháng lương tối thiểu do Nhà nước quy định, phần giá trị còn lại thuộc Nhà nước."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "230",
+    "start_page": 63,
+    "end_page": 63,
+    "clause": "2",
+    "quote": "a) Trường hợp tài sản bị đánh rơi, bỏ quên có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở do Nhà nước quy định thì người nhặt được được xác lập quyền sở hữu đối với tài sản đó"
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "241"
+    }
+   ],
+   "must_not_appear": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "230"
+    }
+   ],
+   "note": "Tại question_date luật mới chưa có hiệu lực; bộ lọc ngày phải loại luật mới."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "241",
+     "start_page": 60,
+     "end_page": 60,
+     "clause": "2",
+     "quote": "2. Sau một năm, kể từ ngày thông báo công khai về vật nhặt được mà không xác định được chủ sở hữu hoặc chủ sở hữu không đến nhận, nếu vật có giá trị đến mười tháng lương tối thiểu do Nhà nước quy định thì vật đó thuộc sở hữu của người nhặt được; nếu vật có giá trị lớn hơn mười tháng lương tối thiểu do Nhà nước quy định thì sau khi trừ chi phí bảo quản người nhặt được được hưởng giá trị bằng mười tháng lương tối thiểu do Nhà nước quy định và 50% giá trị của phần vượt quá mười tháng lương tối thiểu do Nhà nước quy định, phần giá trị còn lại thuộc Nhà nước."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "230",
+     "start_page": 63,
+     "end_page": 63,
+     "clause": "2",
+     "quote": "a) Trường hợp tài sản bị đánh rơi, bỏ quên có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở do Nhà nước quy định thì người nhặt được được xác lập quyền sở hữu đối với tài sản đó"
+    }
+   ],
+   "difference": "BLDS 2005 Đ241.2: ngưỡng mười tháng lương tối thiểu; BLDS 2015 Đ230.2: ngưỡng mười lần mức lương cơ sở."
+  },
+  "notes": "Câu không nêu năm; luật đúng là luật cũ còn hiệu lực tại question_date. BLDS 2005 Đ241.2: ngưỡng mười tháng lương tối thiểu; BLDS 2015 Đ230.2: ngưỡng mười lần mức lương cơ sở."
+ },
+ {
+  "id": "w3-ver-021",
+  "question": "Cháu nội tôi 9 tuổi bị bố ruột thường xuyên bỏ đói, đánh đập và còn bán trộm số tiền tiết kiệm riêng của cháu. Tôi là bà nội thì có quyền yêu cầu Tòa án hạn chế quyền làm cha của người này không, và ngoài tôi thì cơ quan, tổ chức nào có thể yêu cầu?",
+  "question_date": "2011-09-20",
+  "answer": "Có. Khi cha, mẹ có hành vi vi phạm nghiêm trọng nghĩa vụ trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc phá tán tài sản của con thì Tòa án có thể ra quyết định không cho cha, mẹ trông nom, chăm sóc, giáo dục con, quản lý tài sản riêng của con hoặc đại diện theo pháp luật cho con trong thời hạn từ một năm đến năm năm (Điều 41 Luật HNGĐ 2000). Cha, mẹ, người thân thích của con chưa thành niên (bà nội là người thân thích) có quyền tự mình yêu cầu Tòa án hoặc đề nghị Viện kiểm sát yêu cầu Tòa án; Viện kiểm sát có quyền yêu cầu; Ủy ban bảo vệ và chăm sóc trẻ em, Hội liên hiệp phụ nữ có quyền tự mình yêu cầu Tòa án hoặc đề nghị Viện kiểm sát; cá nhân, cơ quan, tổ chức khác có quyền đề nghị Viện kiểm sát (Điều 42).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "người thân thích có quyền yêu cầu Tòa án hoặc đề nghị Viện kiểm sát",
+   "Ủy ban bảo vệ và chăm sóc trẻ em, Hội liên hiệp phụ nữ",
+   "thời hạn từ một năm đến năm năm"
+  ],
+  "question_type": "version",
+  "subtype": "past_date",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "han_che_quyen_cha_me"
+  ],
+  "date_rationale": "question_date 2011-09-20 nằm trong thời kỳ Luật HNGĐ 2000 có hiệu lực (01/01/2001 đến 31/12/2014); Luật HNGĐ 2014 (hiệu lực từ 01/01/2015) chưa có hiệu lực nên không được dùng làm luật hiện hành tại ngày này.",
+  "evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "41",
+    "start_page": 12,
+    "end_page": 12,
+    "quote": "thì tùy từng trường hợp cụ thể Tòa án có thể tự mình hoặc theo yêu cầu của cá nhân, cơ quan, tổ chức quy định tại Điều 42 của Luật này ra quyết định không cho cha, mẹ trông nom, chăm sóc, giáo dục con, quản lý tài sản riêng của con hoặc đại diện theo pháp luật cho con trong thời hạn từ một năm đến năm năm."
+   },
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "42",
+    "start_page": 13,
+    "end_page": 13,
+    "clause": "1",
+    "quote": "1. Cha, mẹ, người thân thích của con chưa thành niên theo quy định của pháp luật về tố tụng dân sự có quyền tự mình yêu cầu Tòa án hoặc đề nghị Viện kiểm sát yêu cầu Tòa án hạn chế một số quyền của cha, mẹ đối với con chưa thành niên."
+   },
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "42",
+    "start_page": 13,
+    "end_page": 13,
+    "clause": "3",
+    "quote": "a) Ủy ban bảo vệ và chăm sóc trẻ em; b) Hội liên hiệp phụ nữ."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "86",
+    "start_page": 6,
+    "end_page": 6,
+    "clause": "2",
+    "quote": "b) Cơ quan quản lý nhà nước về gia đình; c) Cơ quan quản lý nhà nước về trẻ em; d) Hội liên hiệp phụ nữ."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "41"
+    },
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "42"
+    }
+   ],
+   "must_not_appear": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "86"
+    }
+   ],
+   "note": "Tại question_date luật mới chưa có hiệu lực; bộ lọc ngày phải loại luật mới."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "41",
+     "start_page": 12,
+     "end_page": 12,
+     "quote": "thì tùy từng trường hợp cụ thể Tòa án có thể tự mình hoặc theo yêu cầu của cá nhân, cơ quan, tổ chức quy định tại Điều 42 của Luật này ra quyết định không cho cha, mẹ trông nom, chăm sóc, giáo dục con, quản lý tài sản riêng của con hoặc đại diện theo pháp luật cho con trong thời hạn từ một năm đến năm năm."
+    },
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "42",
+     "start_page": 13,
+     "end_page": 13,
+     "clause": "1",
+     "quote": "1. Cha, mẹ, người thân thích của con chưa thành niên theo quy định của pháp luật về tố tụng dân sự có quyền tự mình yêu cầu Tòa án hoặc đề nghị Viện kiểm sát yêu cầu Tòa án hạn chế một số quyền của cha, mẹ đối với con chưa thành niên."
+    },
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "42",
+     "start_page": 13,
+     "end_page": 13,
+     "clause": "3",
+     "quote": "a) Ủy ban bảo vệ và chăm sóc trẻ em; b) Hội liên hiệp phụ nữ."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "86",
+     "start_page": 6,
+     "end_page": 6,
+     "clause": "2",
+     "quote": "b) Cơ quan quản lý nhà nước về gia đình; c) Cơ quan quản lý nhà nước về trẻ em; d) Hội liên hiệp phụ nữ."
+    }
+   ],
+   "difference": "Luật 2000 Đ42: Viện kiểm sát, Ủy ban bảo vệ và chăm sóc trẻ em, Hội LHPN, người thân thích; Luật 2014 Đ86: cơ quan quản lý nhà nước về gia đình, về trẻ em, Hội LHPN, người giám hộ, người thân thích."
+  },
+  "notes": "Câu không nêu năm; luật đúng là luật cũ còn hiệu lực tại question_date. Luật 2000 Đ42: Viện kiểm sát, Ủy ban bảo vệ và chăm sóc trẻ em, Hội LHPN, người thân thích; Luật 2014 Đ86: cơ quan quản lý nhà nước về gia đình, về trẻ em, Hội LHPN, người giám hộ, người thân thích."
+ },
+ {
+  "id": "w3-ver-022",
+  "question": "Tòa án vừa tuyên hủy việc kết hôn trái pháp luật của em gái tôi và chồng (hai người cưới khi cô chưa đủ tuổi). Họ có một bé gái 2 tuổi và một căn nhà mua chung. Con và tài sản chung sẽ được giải quyết theo nguyên tắc nào?",
+  "question_date": "2010-05-12",
+  "answer": "Khi việc kết hôn trái pháp luật bị hủy, hai bên phải chấm dứt quan hệ như vợ chồng; quyền lợi của con được giải quyết như trường hợp cha mẹ ly hôn; tài sản riêng của ai vẫn thuộc quyền sở hữu của người đó, tài sản chung được chia theo thỏa thuận của các bên, nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết, có tính đến công sức đóng góp của mỗi bên và ưu tiên bảo vệ quyền lợi chính đáng của phụ nữ và con (Điều 17 Luật HNGĐ 2000).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "quyền lợi của con được giải quyết như trường hợp cha mẹ ly hôn",
+   "tài sản chung chia theo thỏa thuận, không thỏa thuận thì Tòa án, có tính công sức",
+   "ưu tiên bảo vệ quyền lợi chính đáng của phụ nữ và con"
+  ],
+  "question_type": "version",
+  "subtype": "past_date",
+  "domain": "hon_nhan_gia_dinh",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "huy_ket_hon",
+   "tai_san"
+  ],
+  "date_rationale": "question_date 2010-05-12 nằm trong thời kỳ Luật HNGĐ 2000 có hiệu lực (01/01/2001 đến 31/12/2014); Luật HNGĐ 2014 (hiệu lực từ 01/01/2015) chưa có hiệu lực nên không được dùng làm luật hiện hành tại ngày này.",
+  "evidence": [
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "17",
+    "start_page": 7,
+    "end_page": 7,
+    "clause": "2",
+    "quote": "2. Quyền lợi của con được giải quyết như trường hợp cha mẹ ly hôn."
+   },
+   {
+    "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+    "law_id": "22/2000/QH10",
+    "article_id": "17",
+    "start_page": 7,
+    "end_page": 7,
+    "clause": "3",
+    "quote": "3. Tài sản được giải quyết theo nguyên tắc tài sản riêng của ai thì vẫn thuộc quyền sở hữu của người đó; tài sản chung được chia theo thỏa thuận của các bên; nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết, có tính đến công sức đóng góp của mỗi bên; ưu tiên bảo vệ quyền lợi chính đáng của phụ nữ và con."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "12",
+    "start_page": 6,
+    "end_page": 6,
+    "clause": "3",
+    "quote": "3. Quan hệ tài sản, nghĩa vụ và hợp đồng giữa các bên được giải quyết theo quy định tại Điều 16 của Luật này."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "22/2000/QH10",
+     "article_id": "17"
+    }
+   ],
+   "must_not_appear": [
+    {
+     "law_id": "52/2014/QH13",
+     "article_id": "12"
+    }
+   ],
+   "note": "Tại question_date luật mới chưa có hiệu lực; bộ lọc ngày phải loại luật mới."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "17",
+     "start_page": 7,
+     "end_page": 7,
+     "clause": "2",
+     "quote": "2. Quyền lợi của con được giải quyết như trường hợp cha mẹ ly hôn."
+    },
+    {
+     "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+     "law_id": "22/2000/QH10",
+     "article_id": "17",
+     "start_page": 7,
+     "end_page": 7,
+     "clause": "3",
+     "quote": "3. Tài sản được giải quyết theo nguyên tắc tài sản riêng của ai thì vẫn thuộc quyền sở hữu của người đó; tài sản chung được chia theo thỏa thuận của các bên; nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết, có tính đến công sức đóng góp của mỗi bên; ưu tiên bảo vệ quyền lợi chính đáng của phụ nữ và con."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+     "law_id": "52/2014/QH13",
+     "article_id": "12",
+     "start_page": 6,
+     "end_page": 6,
+     "clause": "3",
+     "quote": "3. Quan hệ tài sản, nghĩa vụ và hợp đồng giữa các bên được giải quyết theo quy định tại Điều 16 của Luật này."
+    }
+   ],
+   "difference": "Luật 2000 Đ17.3: chia tài sản chung theo thỏa thuận/Tòa án có tính công sức, ưu tiên phụ nữ và con; Luật 2014 Đ12.3: giải quyết theo Điều 16 (theo thỏa thuận, nếu không thì theo BLDS, bảo đảm quyền lợi của phụ nữ và con)."
+  },
+  "notes": "Câu không nêu năm; luật đúng là luật cũ còn hiệu lực tại question_date. Luật 2000 Đ17.3: chia tài sản chung theo thỏa thuận/Tòa án có tính công sức, ưu tiên phụ nữ và con; Luật 2014 Đ12.3: giải quyết theo Điều 16 (theo thỏa thuận, nếu không thì theo BLDS, bảo đảm quyền lợi của phụ nữ và con)."
+ },
+ {
+  "id": "w3-ver-023",
+  "question": "Căn nhà bên cạnh vừa được thợ xây sửa tầng hai cẩu thả, hôm qua mái đổ sập xuống làm nát chiếc xe máy của tôi. Căn nhà do ông Ba đứng tên sở hữu nhưng cho em ruột là ông Tư ở nhờ và trông nom. Ai phải bồi thường cho tôi theo pháp luật?",
+  "question_date": "2013-08-20",
+  "answer": "Theo Điều 627 BLDS 2005, chủ sở hữu hoặc người được chủ sở hữu giao quản lý, sử dụng nhà cửa, công trình xây dựng phải bồi thường nếu để nhà bị sụp đổ, hư hỏng, sụt lở gây thiệt hại cho người khác, trừ trường hợp thiệt hại xảy ra hoàn toàn do lỗi của người bị thiệt hại hoặc do sự kiện bất khả kháng. Như vậy ông Ba (chủ sở hữu) và ông Tư (người được giao quản lý, sử dụng) thuộc đối tượng phải bồi thường; Điều 627 không quy định riêng trách nhiệm liên đới của người thi công.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "chủ sở hữu, người được chủ sở hữu giao quản lý, sử dụng phải bồi thường",
+   "trừ lỗi hoàn toàn của người bị thiệt hại hoặc bất khả kháng"
+  ],
+  "question_type": "version",
+  "subtype": "past_date",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "boi_thuong_nha_cua"
+  ],
+  "date_rationale": "question_date 2013-08-20 nằm trong thời kỳ BLDS 2005 có hiệu lực (01/01/2006 đến 31/12/2016); BLDS 2015 (hiệu lực từ 01/01/2017) chưa có hiệu lực nên không được dùng làm luật hiện hành tại ngày này.",
+  "evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "627",
+    "start_page": 148,
+    "end_page": 148,
+    "quote": "Chủ sở hữu, người được chủ sở hữu giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại, nếu để nhà cửa, công trình xây dựng khác đó bị sụp đổ, hư hỏng, sụt lở gây thiệt hại cho người khác, trừ trường hợp thiệt hại xảy ra hoàn toàn do lỗi của người bị thiệt hại hoặc do sự kiện bất khả kháng."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "605",
+    "start_page": 150,
+    "end_page": 150,
+    "quote": "Chủ sở hữu, người chiếm hữu, người được giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại do nhà cửa, công trình xây dựng khác đó gây thiệt hại cho người khác. Khi người thi công có lỗi trong việc để nhà cửa, công trình xây dựng khác gây thiệt hại thì phải liên đới bồi thường."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "627"
+    }
+   ],
+   "must_not_appear": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "605"
+    }
+   ],
+   "note": "Tại question_date luật mới chưa có hiệu lực; bộ lọc ngày phải loại luật mới."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "627",
+     "start_page": 148,
+     "end_page": 148,
+     "quote": "Chủ sở hữu, người được chủ sở hữu giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại, nếu để nhà cửa, công trình xây dựng khác đó bị sụp đổ, hư hỏng, sụt lở gây thiệt hại cho người khác, trừ trường hợp thiệt hại xảy ra hoàn toàn do lỗi của người bị thiệt hại hoặc do sự kiện bất khả kháng."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "605",
+     "start_page": 150,
+     "end_page": 150,
+     "quote": "Chủ sở hữu, người chiếm hữu, người được giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại do nhà cửa, công trình xây dựng khác đó gây thiệt hại cho người khác. Khi người thi công có lỗi trong việc để nhà cửa, công trình xây dựng khác gây thiệt hại thì phải liên đới bồi thường."
+    }
+   ],
+   "difference": "BLDS 2005 Đ627: chủ sở hữu, người được chủ giao quản lý/sử dụng, có ngoại lệ lỗi hoàn toàn của nạn nhân/bất khả kháng; BLDS 2015 Đ605: thêm người chiếm hữu và người thi công có lỗi phải liên đới bồi thường."
+  },
+  "notes": "Câu không nêu năm; luật đúng là luật cũ còn hiệu lực tại question_date. BLDS 2005 Đ627: chủ sở hữu, người được chủ giao quản lý/sử dụng, có ngoại lệ lỗi hoàn toàn của nạn nhân/bất khả kháng; BLDS 2015 Đ605: thêm người chiếm hữu và người thi công có lỗi phải liên đới bồi thường."
+ },
+ {
+  "id": "w3-ver-024",
+  "question": "Tôi thuê chiếc máy cày của ông Sáu để làm vụ lúa đông xuân, hai bên chỉ thỏa thuận miệng, không nói thời hạn thuê. Mới giữa vụ ông Sáu đòi lấy lại máy ngay. Hợp đồng thuê không ghi thời hạn thì kết thúc khi nào, ông có quyền đòi lại giữa chừng không?",
+  "question_date": "2013-04-10",
+  "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê (ở đây là làm xong vụ lúa đông xuân); trường hợp không thỏa thuận về thời hạn hoặc không thể xác định được theo mục đích thuê thì hợp đồng thuê hết thời hạn khi bên thuê đã đạt được mục đích thuê (Điều 482 BLDS 2005). Vì vậy ông Sáu không đương nhiên đòi lại máy ngay giữa vụ khi mục đích thuê chưa đạt được.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "nếu không thỏa thuận thì xác định theo mục đích thuê",
+   "hết thời hạn khi bên thuê đã đạt được mục đích thuê"
+  ],
+  "question_type": "version",
+  "subtype": "past_date",
+  "domain": "dan_su",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "split": "test",
+  "tags": [
+   "hop_dong_thue"
+  ],
+  "date_rationale": "question_date 2013-04-10 nằm trong thời kỳ BLDS 2005 có hiệu lực (01/01/2006 đến 31/12/2016); BLDS 2015 (hiệu lực từ 01/01/2017) chưa có hiệu lực nên không được dùng làm luật hiện hành tại ngày này.",
+  "evidence": [
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "482",
+    "start_page": 114,
+    "end_page": 114,
+    "clause": "1",
+    "quote": "1. Thời hạn thuê do các bên thoả thuận; nếu không có thoả thuận thì được xác định theo mục đích thuê."
+   },
+   {
+    "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+    "law_id": "33/2005/QH11",
+    "article_id": "482",
+    "start_page": 114,
+    "end_page": 114,
+    "clause": "2",
+    "quote": "2. Trong trường hợp các bên không thoả thuận về thời hạn thuê hoặc thời hạn thuê không thể xác định được theo mục đích thuê thì hợp đồng thuê hết thời hạn khi bên thuê đã đạt được mục đích thuê."
+   }
+  ],
+  "distractor_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "474",
+    "start_page": 120,
+    "end_page": 120,
+    "clause": "2",
+    "quote": "2. Trường hợp các bên không thỏa thuận về thời hạn thuê và thời hạn thuê không thể xác định được theo mục đích thuê thì mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+   }
+  ],
+  "retrieval_expectation": {
+   "k": 10,
+   "must_include": [
+    {
+     "law_id": "33/2005/QH11",
+     "article_id": "482"
+    }
+   ],
+   "must_not_appear": [
+    {
+     "law_id": "91/2015/QH13",
+     "article_id": "474"
+    }
+   ],
+   "note": "Tại question_date luật mới chưa có hiệu lực; bộ lọc ngày phải loại luật mới."
+  },
+  "version_diff": {
+   "old": [
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "482",
+     "start_page": 114,
+     "end_page": 114,
+     "clause": "1",
+     "quote": "1. Thời hạn thuê do các bên thoả thuận; nếu không có thoả thuận thì được xác định theo mục đích thuê."
+    },
+    {
+     "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+     "law_id": "33/2005/QH11",
+     "article_id": "482",
+     "start_page": 114,
+     "end_page": 114,
+     "clause": "2",
+     "quote": "2. Trong trường hợp các bên không thoả thuận về thời hạn thuê hoặc thời hạn thuê không thể xác định được theo mục đích thuê thì hợp đồng thuê hết thời hạn khi bên thuê đã đạt được mục đích thuê."
+    }
+   ],
+   "new": [
+    {
+     "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+     "law_id": "91/2015/QH13",
+     "article_id": "474",
+     "start_page": 120,
+     "end_page": 120,
+     "clause": "2",
+     "quote": "2. Trường hợp các bên không thỏa thuận về thời hạn thuê và thời hạn thuê không thể xác định được theo mục đích thuê thì mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+    }
+   ],
+   "difference": "BLDS 2005 Đ482.2: không xác định được thời hạn thì hợp đồng hết khi bên thuê đạt được mục đích thuê; BLDS 2015 Đ474.2: mỗi bên được chấm dứt bất cứ lúc nào nhưng phải báo trước một thời gian hợp lý."
+  },
+  "notes": "Câu không nêu năm; luật đúng là luật cũ còn hiệu lực tại question_date. BLDS 2005 Đ482.2: không xác định được thời hạn thì hợp đồng hết khi bên thuê đạt được mục đích thuê; BLDS 2015 Đ474.2: mỗi bên được chấm dứt bất cứ lúc nào nhưng phải báo trước một thời gian hợp lý."
+ }
+]

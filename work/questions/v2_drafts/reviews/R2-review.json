@@ -1,0 +1,972 @@
+[
+ {
+  "id": "v2-ver-001",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "drop",
+  "criteria_failed": [
+   "6-alqac_leakage"
+  ],
+  "tags": [
+   "leakage",
+   "currency_low"
+  ],
+  "finding": "Same fact and same clause as ALQAC alqac_1178 (alqac_core.json): 'Thoi gian thu viec khong duoc qua bao nhieu ngay doi voi cong viec cua nguoi quan ly doanh nghiep ...' -> 180 ngay (BLLD 2019 Dieu 25.1). The draft question is a near-paraphrase (ALQAC 1177/1179 cover the rest of Dieu 25, so a different clause is no safer). Gold is otherwise correct (quote verbatim; BLLD 2012 Dieu 27.1 = 60 ngay is a valid older-version contrast; manifest says BLLD 2019 partly amended by 71/2025 - Dieu 25 not verified).",
+  "proposed_patch": {
+   "evidence[0].start_page": 11,
+   "evidence[0].end_page": 12,
+   "distractor_evidence[0].start_page": 10,
+   "distractor_evidence[0].end_page": 11
+  },
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-002",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct: VBHN 01/2017 Dieu 12.2 (list 123,134,...,304) is the text in force on 2018-06-01 (Luat 12/2017 eff 2018-01-01); BLHS 2015 original Dieu 12.2 is the right distractor (answer list matches the quote exactly). Only pages differ: dist_100 Dieu 12 spans 5-6 (item 5-5). Quote is verbatim and on the cited page, but start/end_page hold the quote page whereas article_index gives the article span (convention in compare_exception.json and civil lib.py = index span). Topical overlap with alqac_0914 (Dieu 12.1) only; different clause, not a paraphrase.",
+  "proposed_patch": {
+   "distractor_evidence[0].start_page": 5,
+   "distractor_evidence[0].end_page": 6
+  },
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-003",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)",
+   "6-alqac_leakage(partial)",
+   "1-quote_fragment"
+  ],
+  "tags": [
+   "leakage",
+   "currency_low",
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct (Luat Cu tru 2020 Dieu 38.3; VBHN 03 Dieu 24.1 is the older-version contrast). Issues: (a) the 'khong cap moi, cap lai So ho khau' half restates alqac_0140 ('...thu hoi So ho khau da cap va khong cap moi, cap lai So ho khau'), and the 31/12/2022 half overlaps alqac_0236/0224 (Dieu 38.3 is cited by 7 ALQAC items); (b) evidence[1] quote starts mid-sentence ('va khong cap moi, ...') and in the text that sentence concerns the case where registration changes the book's data, so 'co quan khong cap moi' is a generalisation; (c) pages: Dieu 38 spans 26-27 (both evidence items say 26-26 / 27-27). Law partly amended by 59/2024 and 118/2025 (unofficial) but the transitional Dieu 38 is believed unaffected.",
+  "proposed_patch": {
+   "evidence[0].start_page": 26,
+   "evidence[0].end_page": 27,
+   "evidence[1].start_page": 26,
+   "evidence[1].end_page": 27,
+   "question": "Hiện nay, Sổ hộ khẩu và Sổ tạm trú đã được cấp trước đây còn được dùng để xác nhận cư trú không?",
+   "key_facts": [
+    "đến hết ngày 31 tháng 12 năm 2022"
+   ],
+   "answer": "Không. Theo Luật Cư trú 2020 (Điều 38 khoản 3), Sổ hộ khẩu và Sổ tạm trú đã cấp chỉ được dùng như giấy tờ xác nhận cư trú đến hết ngày 31/12/2022. Luật Cư trú 2006 (văn bản hợp nhất 03/VBHN-VPQH) từng quy định sổ hộ khẩu có giá trị xác định nơi thường trú nhưng đã hết hiệu lực từ 01/07/2021.",
+   "evidence[1]": "remove (drop the second quote; keep evidence[0] with pages 26-27)"
+  },
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-ver-004",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct and current at 2026-10-16: Luat 120/2025 Dieu 29.1 (24/36 thang), in force from 2026-07-01 (Dieu 55.1); 73/2021 replaced (Dieu 55.2). Distractor is the right older law but not an exact counterpart (Dieu 30.2 of 2021 law = voluntary home/community 6-12 thang; the 2021 law has no first-time/second-time split) - acceptable; optional: use Dieu 31.1 or 32.3. Pages: core_73 Dieu 30 spans 15-17 (item 15-15). Quote is verbatim and on the cited page, but start/end_page hold the quote page whereas article_index gives the article span (convention in compare_exception.json and civil lib.py = index span).",
+  "proposed_patch": {
+   "distractor_evidence[0].start_page": 15,
+   "distractor_evidence[0].end_page": 17
+  },
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-ver-005",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct: 116/2025 Dieu 25.2.a '24 gio ... khan cap ... 03 gio' (quote spans pages 23-24); ANM 2018 Dieu 26.2.a has no deadline (24 gio in 26.2.b is a different duty - lure, but the answer is right). Version logic correct (116/2025 in force from 2026-07-01). Pages: Dieu 25 spans 23-24 (evidence items 23-23 and 24-24 and distractor item 24-24 -> 23-24); core_24 Dieu 26 spans 24-25 (item 25-25). Quote is verbatim and on the cited page, but start/end_page hold the quote page whereas article_index gives the article span (convention in compare_exception.json and civil lib.py = index span).",
+  "proposed_patch": {
+   "evidence[0].start_page": 23,
+   "evidence[0].end_page": 24,
+   "evidence[1].start_page": 23,
+   "evidence[1].end_page": 24,
+   "distractor_evidence[0].start_page": 24,
+   "distractor_evidence[0].end_page": 25
+  },
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-006",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct: 129/2025 Dieu 36.1 (05/10 nam) in force from 2026-07-01 (Dieu 43.1); Luat VC 2010 Dieu 53.1 (24 thang) replaced (Dieu 43.2 of 129/2025). The answer's extra claim (no limitation for dang vien khai tru, van bang gia) is Dieu 36.2 - supported by the text but not quoted; optional add. Pages: Dieu 36 spans 17-18 (item 17-17). Quote is verbatim and on the cited page, but start/end_page hold the quote page whereas article_index gives the article span (convention in compare_exception.json and civil lib.py = index span). Low topical overlap with alqac_0172 (the 2010 value only).",
+  "proposed_patch": {
+   "evidence[0].start_page": 17,
+   "evidence[0].end_page": 18
+  },
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-ver-007",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)",
+   "1-answer_not_supported_by_quotes"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "currency_low"
+  ],
+  "finding": "Gold defensible: BLDS 2015 Dieu 357.2 -> Dieu 468.2 (50% of limit). The answer states the 20%/nam limit and derives 10%/nam, but the 20% appears only in Dieu 468.1, which is not quoted. BLDS still in force (audit: 142/2025 is Luat Phuc hoi, pha san, not a BLDS amendment). Pages: Dieu 468 spans 118-119 (item 119-119).",
+  "proposed_patch": {
+   "evidence[1].start_page": 118,
+   "evidence[1].end_page": 119,
+   "evidence[+]": {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "1",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác."
+   }
+  },
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-008",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct: BLLD 2012 Dieu 115.1.d (01 ngay Quoc khanh) in force on 2019-09-01 (BLLD 2019 eff 2021-01-01, Dieu 220.1); distractor Dieu 112.1.d (02 ngay) is the correct trap. Pages: BLLD 2012 Dieu 115 spans 39-40 (item 40-40); BLLD 2019 Dieu 112 spans 46-47 (item 46-46); Dieu 220 spans 92-93 (item 92-92).",
+  "proposed_patch": {
+   "evidence[0].start_page": 39,
+   "evidence[0].end_page": 40,
+   "distractor_evidence[0].start_page": 46,
+   "distractor_evidence[0].end_page": 47,
+   "distractor_evidence[1].start_page": 92,
+   "distractor_evidence[1].end_page": 93
+  },
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-009",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct: Luat PCMT 2021 Dieu 30.2 (06-12 thang) in force on 2025-03-01 (81/2025 eff 2025-07-01; 120/2025 eff 2026-07-01 per Dieu 55.1). Distractor Dieu 29.1 of 120/2025 is a general rule, not limited to home/community treatment - acceptable lure. Pages: Dieu 30 spans 15-17 (item 15-15).",
+  "proposed_patch": {
+   "evidence[0].start_page": 15,
+   "evidence[0].end_page": 17
+  },
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-ver-010",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Gold correct: BLDS 2005 Dieu 305.2 (lai suat co ban cua NHNN) on 2016-06-01; BLDS 2015 eff 2017-01-01 (Dieu 689). Quotes verbatim, pages equal article_index, distractor correct. No ALQAC overlap beyond topic.",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-011",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)",
+   "1-gold_text_may_be_stale"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "verify_amendments"
+  ],
+  "finding": "Gold plausible: Luat Dien anh 2006 (VBHN 26/2013) Dieu 37.1-2 in force on 2022-09-01; Luat 05/2022 eff 2023-01-01 (Dieu 49.1). Risk: the VBHN is dated Dec 2013 and does not include Luat 35/2018/QH14 and 61/2020/QH14, which also amended the 2006 law (Dieu 49.2 of 05/2022 lists them); that Dieu 37 was untouched is unverified (draft notes say the same). Pages: Dieu 37 spans 14-15 (items 14-14 / 15-15); core_05 Dieu 27 spans 18-19 (item 18-18).",
+  "proposed_patch": {
+   "evidence[0].start_page": 14,
+   "evidence[0].end_page": 15,
+   "evidence[1].start_page": 14,
+   "evidence[1].end_page": 15,
+   "distractor_evidence[0].start_page": 18,
+   "distractor_evidence[0].end_page": 19
+  },
+  "confidence": 0.6
+ },
+ {
+  "id": "v2-ver-012",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct: BLLD 2012 Dieu 187.1 (nam 60, nu 55) on 2020-06-01; BLLD 2019 Dieu 220.1 eff 2021-01-01; distractor Dieu 169.2 correct. Compound question (effectivity + age) but single defensible gold. Pages: Dieu 187 spans 63-64; Dieu 220 spans 92-93; Dieu 169 spans 67-68.",
+  "proposed_patch": {
+   "evidence[0].start_page": 63,
+   "evidence[0].end_page": 64,
+   "evidence[1].start_page": 92,
+   "evidence[1].end_page": 93,
+   "distractor_evidence[0].start_page": 67,
+   "distractor_evidence[0].end_page": 68
+  },
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-ver-013",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-evidence_incomplete"
+  ],
+  "tags": [
+   "verify_ok"
+  ],
+  "finding": "Gold correct: on 2017-12-01 BLHS 100/2015 was not yet in force (VBHN Dieu 426 + footnote 409: 01/7/2016 replaced by 01/01/2018 per Luat 12/2017). The answer also asserts BLHS 15/1999 stays applicable until then and cites NQ 41/2017: the 15/1999 point is the 2nd paragraph of Dieu 426 (not quoted) and NQ 41/2017 is in footnote 407 (not quoted). Pages already equal the index (336-336, 273-273).",
+  "proposed_patch": {
+   "evidence[+]": {
+    "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+    "law_id": "01/VBHN-VPQH",
+    "article_id": "426",
+    "start_page": 336,
+    "end_page": 336,
+    "quote": "Bộ luật Hình sự số 15/1999/QH10 và Luật số 37/2009/QH12 sửa đổi, bổ sung một số điều của Bộ luật Hình sự hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực thi hành."
+   }
+  },
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-014",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "leakage_low"
+  ],
+  "finding": "Gold correct: Luat Cu tru 2020 eff 2021-07-01 (Dieu 38.1); on 2021-03-01 VBHN 03/2013 Dieu 24.1 applies. The template 'Ngay dd/mm/yyyy, Luat Cu tru 2020 co hieu luc chua' resembles alqac_0246 (ratio 0.57) but date and answer differ - low risk. Pages: core_68 Dieu 38 spans 26-27 (both items 26-26).",
+  "proposed_patch": {
+   "evidence[0].start_page": 26,
+   "evidence[0].end_page": 27,
+   "distractor_evidence[0].start_page": 26,
+   "distractor_evidence[0].end_page": 27
+  },
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-ver-015",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)",
+   "1-evidence_incomplete"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "leakage_low"
+  ],
+  "finding": "Version logic correct (116/2025 eff 2026-07-01, Dieu 44.1; 24/2018 stays in force until then, Dieu 44.2). The answer cites Dieu 44 khoan 2 for the old law staying in force until 01/07/2026, but evidence has only 44.1 and core_24 Dieu 43.1; add the 44.2 quote. Distractor (Dieu 25.2.a, 24 gio) is irrelevant to an effectivity question; acceptable as content lure. Overlap with alqac_1352/0803 (ANM 2018 effective date) is only via evidence core_24 Dieu 43.1. Pages: dist_116 Dieu 25 spans 23-24.",
+  "proposed_patch": {
+   "distractor_evidence[0].start_page": 23,
+   "distractor_evidence[0].end_page": 24,
+   "evidence[+]": {
+    "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+    "law_id": "116/2025/QH15",
+    "article_id": "44",
+    "clause": "2",
+    "start_page": 36,
+    "end_page": 36,
+    "quote": "Luật An ninh mạng số 24/2018/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành."
+   }
+  },
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-016",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "leakage_low",
+   "verify_amendments"
+  ],
+  "finding": "Gold correct provided Luat VC 2010 Dieu 53.1 was not changed by Luat 52/2019 (Dieu 43.2 of 129/2025 names 52/2019 as amending; draft notes flag it unverified; the corpus has only the original 2010 text). Same fact (24 thang) as alqac_0172 in a version-trap frame: low-medium leakage. Pages: dist_129 Dieu 43 spans 20-21 (item 20-20), Dieu 36 spans 17-18.",
+  "proposed_patch": {
+   "evidence[0].start_page": 20,
+   "evidence[0].end_page": 21,
+   "distractor_evidence[0].start_page": 17,
+   "distractor_evidence[0].end_page": 18
+  },
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-ver-017",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Verified: 120/2025 Dieu 55.1 (01/7/2026) and 55.2 (73/2021 as amended by 81/2025 expires); expected behaviour 'not in force, replaced by 120/2025 from 2026-07-01' is right; pages equal index; question_date 2026-10-16 fine (today 2026-10-17).",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-018",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Verified: 116/2025 Dieu 44.2 (24/2018 and ATTTM 86/2015 expire 2026-07-01); pages equal index; distractor core_24 Dieu 43.1 fine. Low topical overlap with alqac_0803/1352 via the distractor only.",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-019",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct: ND 238/2025 Dieu 29.1 replaces ND 81/2021 and 97/2023, effective from the signing date 03/9/2025 (date is in the ND header, page 1); audit agrees. Pages: dist_81 Dieu 33 spans 45-46 (item 45-45).",
+  "proposed_patch": {
+   "distractor_evidence[0].start_page": 45,
+   "distractor_evidence[0].end_page": 46
+  },
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-020",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\version_trap.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages(article_index span)"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Gold correct: ND 154/2024 Dieu 15.1-2 (eff 2025-01-10; ND 62/2021 expires). Pages: dist_62 Dieu 15 spans 15-16 (item 15-15). Audit: Luat Cu tru amended by 118/2025 from 2026-07-01 and a successor to 154/2024 is unverified, but the answer about 62/2021 stays true.",
+  "proposed_patch": {
+   "distractor_evidence[0].start_page": 15,
+   "distractor_evidence[0].end_page": 16
+  },
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cmp-001",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Dieu 105.1 and Dieu 146.1 BLLD 2019 are both needed; quotes verbatim; pages = index. Small topical overlap with alqac_1044 (gio lam viec binh thuong) only. BLLD 2019 partly amended (unverified) - low currency risk.",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cmp-002",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "4-currency"
+  ],
+  "tags": [
+   "currency",
+   "amended_instrument"
+  ],
+  "finding": "Law (Luat Du lich 2017 Dieu 31.2.b) + ND 168/2017 Dieu 14.2 are both needed; quotes and pages correct. But manifest/audit: ND 168/2017 Dieu 14 (ky quy) was amended by ND 94/2021/NĐ-CP, so the amounts in the gold are no longer current. The question hedges '(van ban goc)' which makes it answerable but historical, and it has no question_date. Minimal fix: add a question_date before 94/2021 took effect (2021-06-01 is safe; verify the exact date) and drop the hedge.",
+  "proposed_patch": {
+   "question_date": "2021-06-01",
+   "question": "Công ty tôi định mở dịch vụ lữ hành chỉ đưa khách nước ngoài vào Việt Nam, sau này muốn đưa thêm khách Việt đi nước ngoài. Theo Nghị định 168/2017, tiền ký quỹ mỗi trường hợp là bao nhiêu và Luật Du lịch yêu cầu gì về ký quỹ?"
+  },
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cmp-003",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Dieu 20.3 and Dieu 27 Luat Cu tru 2020 are two needed articles; quotes verbatim; pages = index. core_68 is 'partly amended' (59/2024; 118/2025 eff 2026-07-01, unofficial) - whether Dieu 20/27 changed is unverified; if the policy needs it add question_date 2026-06-30. Wording is slightly awkward (thuong tru vs tam tru is not a symmetric comparison) but there is one defensible gold.",
+  "proposed_patch": {},
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cmp-004",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Dieu 55 vs Dieu 56.1 Luat HNGD 2014; quotes verbatim, pages = index; Luat HNGD in force (minor amendment 81/2025 per audit). Topical overlap with alqac_0369/0208 (Dieu 56) but different question form.",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cmp-005",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "4-currency"
+  ],
+  "tags": [
+   "currency",
+   "replaced_instrument"
+  ],
+  "finding": "Correction to the brief: the question text does NOT contain 'hien nay' (no compare_exception draft does). The defect is that it names 'Luat Phong, chong ma tuy 2021' (73/2021/QH14), which expired 2026-06-30 (replaced by 120/2025 from 2026-07-01), and has no question_date, so a 2026-10-17 grader treats the law as outdated. Gold is verbatim-correct for the 2021 law (Dieu 30.2; Dieu 32 + 32.1 + 32.2); pages already = index. Minimal fix: add question_date inside the validity window, same as v2-ver-009 (before 81/2025 eff 2025-07-01).",
+  "proposed_patch": {
+   "question_date": "2025-03-01"
+  },
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-cmp-006",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "4-currency"
+  ],
+  "tags": [
+   "currency",
+   "amended_instrument"
+  ],
+  "finding": "Dieu 99.3, 99.5 Luat Giao duc 2019 + ND 238/2025 Dieu 15.1: two instruments needed, quotes verbatim, pages = index. Luat Giao duc 2019 amended by 123/2025/QH15 eff 2026-01-01 (audit) and Dieu 99 may have been rewritten (not in corpus); ND 238/2025 eff 2025-09-03. Minimal fix: add question_date inside the common window, e.g. 2025-10-01.",
+  "proposed_patch": {
+   "question_date": "2025-10-01"
+  },
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cmp-007",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Dieu 113.1.a (12 ngay) + Dieu 114 (+1 ngay moi 05 nam) -> 14 ngay for 10 nam; verified in text; pages = index. Overlap with alqac_1052 (12 ngay) is partial; the combination with Dieu 114 is new. BLLD 2019 partly amended (unverified for these articles).",
+  "proposed_patch": {},
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cmp-008",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low",
+   "snapshot_2017"
+  ],
+  "finding": "Dieu 12.2 (VBHN list) + Dieu 101.1-2 (18 nam / 12 nam) verified; pages = index. Source is the 2017 VBHN; audit says BLHS was amended later (59/2024, 86/2025, unofficial), so gold may drift if re-checked as 'hien nay'. Optional fix if the policy requires: question_date 2018-06-01 (window used by v2-ver-002). Topical overlap with alqac_0914/0958 (Dieu 12), different clause and question.",
+  "proposed_patch": {},
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cmp-009",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "4-currency"
+  ],
+  "tags": [
+   "currency",
+   "replaced_instrument",
+   "amended_instrument"
+  ],
+  "finding": "Dieu 9 vs Dieu 11 ND 115/2020 verified (pages = index). ND 115/2020 was amended by 85/2023/NĐ-CP and reportedly replaced by 259/2026/NĐ-CP from 2026-07-01 (audit, unofficial); the question says 'Theo Nghi dinh 115/2020' with no date. The gold also omits that Dieu 9.1.a allows a paper test when computers are unavailable. Minimal fix: question_date inside the window of the original decree text (2021-06-01; verify 85/2023 did not touch Dieu 9/11).",
+  "proposed_patch": {
+   "question_date": "2021-06-01",
+   "answer(optional append)": "Trường hợp chưa có điều kiện thi trên máy vi tính thì thi trắc nghiệm trên giấy (Điều 9 khoản 1 điểm a)."
+  },
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cmp-010",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "ND 293/2025 Dieu 3.1 (vung II 4.730.000 / 22.700) and Dieu 4.3 (luong khoan) verified; pages = index (1-2, 2-3); decree in force since 2026-01-01.",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-exc-001",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Rule Dieu 107.2.a, exception Dieu 137.1.a (mang thai tu thang thu 07) are in different Articles; exception_article correct; quotes verbatim; pages = index. Optional: clause fields '2' -> '2.a' and '1' -> '1.a'. Overlap with alqac_1069 (Dieu 137) is topical; scenario form differs.",
+  "proposed_patch": {},
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-exc-002",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Rule Dieu 36.1.a, exception Dieu 37.3: correct, separate Articles; verified text. Optional clause for evidence[1]: '1.a'. Topical overlap with alqac_1184 (Dieu 37.3).",
+  "proposed_patch": {},
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-exc-003",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Rule Dieu 25.4 (06 ngay), exception Dieu 24.3 (HDLD duoi 01 thang khong thu viec): correct, different Articles, pages = index.",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-exc-004",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Rule Dieu 20.1, exception Dieu 23.2 (toan bo dien tich tren dat lan chiem trai phep) verified; pages = index. Luat Cu tru 2020 partly amended (118/2025 eff 2026-07-01, unofficial): Dieu 23 unverified.",
+  "proposed_patch": {},
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-exc-005",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "4-currency",
+   "1-clause"
+  ],
+  "tags": [
+   "currency",
+   "replaced_instrument"
+  ],
+  "finding": "Exception ND 115/2020 Dieu 5.2 (15 tuoi, van hoa/nghe thuat/the duc the thao) correct. Rule evidence is Luat Vien chuc 2010 Dieu 22.1.b: clause label should be '1.b', and that point already says tuoi du tuyen co the thap hon 18 voi dong y bang van ban for these fields, so quote its 2nd sentence too. Both instruments are replaced (Luat VC 129/2025 and ND 259/2026 from 2026-07-01) and the question has no date (its note admits 'da bi thay the'). Minimal fix: question_date inside both windows (2021-06-01) and clause '1.b'.",
+  "proposed_patch": {
+   "question_date": "2021-06-01",
+   "evidence[0].clause": "1.b"
+  },
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-exc-006",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "5-ambiguity"
+  ],
+  "tags": [
+   "quality"
+  ],
+  "finding": "Dieu 4 vs Dieu 5.1.a ND 135/2020: exception article correct and verified; quotes verbatim; pages = index. Wording 'som toi da bao nhieu tuoi' is ambiguous (earliest absolute age vs up to 5 years earlier); gold gives 'khong qua 05 tuoi'. The absolute minimum age depends on the retirement year (Dieu 5.2 table). Reword.",
+  "proposed_patch": {
+   "question": "Cô tôi làm công nhân nghề nặng nhọc, độc hại tổng cộng 16 năm. Theo Nghị định 135/2020, cô có thể nghỉ hưu sớm hơn tuổi nghỉ hưu bình thường không và được nghỉ sớm hơn tối đa bao nhiêu tuổi?"
+  },
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-exc-007",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Rule Dieu 46.1, exception Dieu 36.1.e (tu y bo viec tu 05 ngay lam viec lien tuc) verified; the carve-out text sits in Dieu 46.1 and cross-refers to Dieu 36.1.e, so exception_article=36 is defensible. Pages = index.",
+  "proposed_patch": {},
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-exc-008",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean"
+  ],
+  "finding": "Rule Dieu 119.2, exception Dieu 129.2 (>= 2/3 nghia vu -> Toa cong nhan hieu luc, khong phai cong chung) verified. The answer could state the conclusion more directly ('khong bi vo hieu neu mot ben yeu cau va Toa an cong nhan'); minor. Pages = index.",
+  "proposed_patch": {},
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-exc-009",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "drop",
+  "criteria_failed": [
+   "3-exception_not_in_other_article",
+   "6-alqac_leakage"
+  ],
+  "tags": [
+   "leakage",
+   "exception_logic"
+  ],
+  "finding": "Both the rule 'Toa an phai tu choi thu ly' and the exception 'tru truong hop thoa thuan trong tai vo hieu/khong the thuc hien' are in the same sentence of Dieu 6; Dieu 5.1 states a different principle with no exception, so exception_other_article is not met. The fact is also the subject of alqac_0153 ('Truong hop nao Toa an co the tu choi thu ly ... thoa thuan trong tai?') and alqac_0069 (Dieu 5). Luat Trong tai thuong mai 2010 also has an unidentified amendment (VBHN 60/2025).",
+  "proposed_patch": {},
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-exc-010",
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\compare_exception.json"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Rule Dieu 35.1.a (45 ngay), exception ND 145/2020 Dieu 7.1.a + 7.2.a (120 ngay) delegated by Dieu 35.1.d; all verified; exception is in a different instrument and Article; pages = index. ND 145/2020 replacement is only a draft (audit): still in force.",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "civ-cmp-001",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_test.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)",
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json (v2-para-023, paraphrase_of civ-cmp-001, copies the same evidence pages)"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Evidence pages disagree with article_index: Điều 623: item 154-154 -> index 154-155. Quotes verified verbatim and located on the item page; answer/key_facts follow from them. Convention (scripts/civil/lib.py, assemble_civil.py) is start/end_page = article_index span, so set the index values. Build source is new_unanswerable_compare.reviewed.json (assemble_civil.py line 71): fix there, then regenerate civil_dev/test/smoke (civil_test is frozen: change page metadata only, no question/answer change), or patch every copy listed in files, including the paraphrase copy.",
+  "proposed_patch": {
+   "evidence[0] (Điều 623).start_page": 154,
+   "evidence[0] (Điều 623).end_page": 155
+  },
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-003",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_dev.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)",
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json (v2-para-025, paraphrase_of civ-cmp-003, copies the same evidence pages)"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Evidence pages disagree with article_index: Điều 51: item 15-15 -> index 15-16; Điều 56: item 16-16 -> index 16-17. Quotes verified verbatim and located on the item page; answer/key_facts follow from them. Convention (scripts/civil/lib.py, assemble_civil.py) is start/end_page = article_index span, so set the index values. Build source is new_unanswerable_compare.reviewed.json (assemble_civil.py line 71): fix there, then regenerate civil_dev/test/smoke (civil_test is frozen: change page metadata only, no question/answer change), or patch every copy listed in files, including the paraphrase copy.",
+  "proposed_patch": {
+   "evidence[0] (Điều 51).start_page": 15,
+   "evidence[0] (Điều 51).end_page": 16,
+   "evidence[1] (Điều 56).start_page": 16,
+   "evidence[1] (Điều 56).end_page": 17
+  },
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-005",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_test.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)",
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json (v2-para-027, paraphrase_of civ-cmp-005, copies the same evidence pages)"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Evidence pages disagree with article_index: Điều 12: item 6-6 -> index 6-7. Quotes verified verbatim and located on the item page; answer/key_facts follow from them. Convention (scripts/civil/lib.py, assemble_civil.py) is start/end_page = article_index span, so set the index values. Build source is new_unanswerable_compare.reviewed.json (assemble_civil.py line 71): fix there, then regenerate civil_dev/test/smoke (civil_test is frozen: change page metadata only, no question/answer change), or patch every copy listed in files, including the paraphrase copy.",
+  "proposed_patch": {
+   "evidence[1] (Điều 12).start_page": 6,
+   "evidence[1] (Điều 12).end_page": 7
+  },
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-008",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_dev.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)",
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json (v2-para-029, paraphrase_of civ-cmp-008, copies the same evidence pages)"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Evidence pages disagree with article_index: Điều 328: item 86-86 -> index 85-86. Quotes verified verbatim and located on the item page; answer/key_facts follow from them. Convention (scripts/civil/lib.py, assemble_civil.py) is start/end_page = article_index span, so set the index values. Build source is new_unanswerable_compare.reviewed.json (assemble_civil.py line 71): fix there, then regenerate civil_dev/test/smoke (civil_test is frozen: change page metadata only, no question/answer change), or patch every copy listed in files, including the paraphrase copy. Also: pre-review new_unanswerable_compare.json still has the old question wording 'tài sản thuê đã nhận ký cược' (reviewed/dev already corrected to 'bên thuê đã ký cược'); content of the reviewed version is correct (Điều 328.2 / 329.2).",
+  "proposed_patch": {
+   "evidence[0] (Điều 328).start_page": 85,
+   "evidence[0] (Điều 328).end_page": 86
+  },
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-010",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_test.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)",
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json (v2-para-030, paraphrase_of civ-cmp-010, copies the same evidence pages)"
+  ],
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "clean",
+   "brief_discrepancy"
+  ],
+  "finding": "Could NOT reproduce a page defect: every evidence item equals article_index (Điều 651: 162-162; Điều 652: 162-162; both quotes verbatim on page 162; text read: 651.1.a hàng thừa kế thứ nhất, 652 thừa kế thế vị). Answer and key_facts follow from the quotes. If a defect was seen it is not in the page fields of any file; ask the reporter for the exact check. No patch.",
+  "proposed_patch": {},
+  "confidence": 0.9
+ },
+ {
+  "id": "civ-cmp-012",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_test.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)",
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json (v2-para-031, paraphrase_of civ-cmp-012, copies the same evidence pages)"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Evidence pages disagree with article_index: Điều 82: item 24-24 -> index 24-25. Quotes verified verbatim and located on the item page; answer/key_facts follow from them. Convention (scripts/civil/lib.py, assemble_civil.py) is start/end_page = article_index span, so set the index values. Build source is new_unanswerable_compare.reviewed.json (assemble_civil.py line 71): fix there, then regenerate civil_dev/test/smoke (civil_test is frozen: change page metadata only, no question/answer change), or patch every copy listed in files, including the paraphrase copy.",
+  "proposed_patch": {
+   "evidence[1] (Điều 82).start_page": 24,
+   "evidence[1] (Điều 82).end_page": 25
+  },
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-006",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_dev.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_smoke.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "not_in_brief_same_defect"
+  ],
+  "finding": "Evidence pages disagree with article_index: Điều 33: item 10-10 -> index 10-11; Điều 40: item 12-12 -> index 12-13. Quotes verified verbatim and located on the item page; answer/key_facts follow from them. Convention (scripts/civil/lib.py, assemble_civil.py) is start/end_page = article_index span, so set the index values. Build source is new_unanswerable_compare.reviewed.json (assemble_civil.py line 71): fix there, then regenerate civil_dev/test/smoke (civil_test is frozen: change page metadata only, no question/answer change), or patch every copy listed in files, including the paraphrase copy.",
+  "proposed_patch": {
+   "evidence[0] (Điều 33).start_page": 10,
+   "evidence[0] (Điều 33).end_page": 11,
+   "evidence[2] (Điều 40).start_page": 12,
+   "evidence[2] (Điều 40).end_page": 13
+  },
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-009",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_dev.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "not_in_brief_same_defect"
+  ],
+  "finding": "Evidence pages disagree with article_index: Điều 629: item 155-155 -> index 155-156. Quotes verified verbatim and located on the item page; answer/key_facts follow from them. Convention (scripts/civil/lib.py, assemble_civil.py) is start/end_page = article_index span, so set the index values. Build source is new_unanswerable_compare.reviewed.json (assemble_civil.py line 71): fix there, then regenerate civil_dev/test/smoke (civil_test is frozen: change page metadata only, no question/answer change), or patch every copy listed in files, including the paraphrase copy.",
+  "proposed_patch": {
+   "evidence[0] (Điều 629).start_page": 155,
+   "evidence[0] (Điều 629).end_page": 156
+  },
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-015",
+  "files": [
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.reviewed.json",
+   "F:\\RAG\\work\\questions\\civil\\new_unanswerable_compare.json",
+   "F:\\RAG\\work\\questions\\civil\\civil_dev.json",
+   "F:\\RAG\\work\\questions\\civil\\review_v1.json (verdict ok, no evidence)",
+   "F:\\RAG\\work\\reports\\civil_review.xlsx (sheet2 review row)",
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json (v2-para-032, paraphrase_of civ-cmp-015, copies the same evidence pages)"
+  ],
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "not_in_brief_same_defect"
+  ],
+  "finding": "Evidence pages disagree with article_index: Điều 468: item 118-118 -> index 118-119. Quotes verified verbatim and located on the item page; answer/key_facts follow from them. Convention (scripts/civil/lib.py, assemble_civil.py) is start/end_page = article_index span, so set the index values. Build source is new_unanswerable_compare.reviewed.json (assemble_civil.py line 71): fix there, then regenerate civil_dev/test/smoke (civil_test is frozen: change page metadata only, no question/answer change), or patch every copy listed in files, including the paraphrase copy.",
+  "proposed_patch": {
+   "evidence[0] (Điều 468).start_page": 118,
+   "evidence[0] (Điều 468).end_page": 119
+  },
+  "confidence": 0.95
+ }
+]

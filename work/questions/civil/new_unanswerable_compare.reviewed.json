@@ -1,0 +1,1161 @@
+[
+ {
+  "id": "civ-un-001",
+  "question": "Nhận thừa kế nhà đất từ cha mẹ thì có phải nộp thuế thu nhập cá nhân không, và thuế suất là bao nhiêu?",
+  "answer": "Tài liệu không có căn cứ để trả lời: quy định về thuế đối với thu nhập từ thừa kế hoặc thuế suất liên quan.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thue thu nhap ca nhan' (1); 'thue thu nhap tu thua ke' (0); 'thue thua ke' (0); 'thue suat' (0); 'thue chuyen nhuong' (0). Kết luận: chỉ có 1 hit 'thuế thu nhập cá nhân' nằm trong Bộ luật Lao động 2019 (liệt kê khoản người lao động phải nộp), không liên quan thừa kế; các từ khóa về thuế thừa kế/thuế suất/thuế chuyển nhượng đều 0 hit. Phần thừa kế của BLDS (Điều 609-662) không đề cập thuế."
+ },
+ {
+  "id": "civ-un-002",
+  "question": "Khi công chứng văn bản khai nhận di sản thừa kế, việc niêm yết thông báo được thực hiện công khai trong bao nhiêu ngày?",
+  "answer": "Tài liệu không có căn cứ để trả lời: thủ tục công chứng khai nhận di sản và thời hạn niêm yết thông báo.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'niem yet' (64); 'khai nhan di san' (0); 'van ban khai nhan' (0); 'thu ly cong chung' (0); 'thong bao niem yet' (0). Kết luận: 'niêm yết' có nhiều hit nhưng ở ngữ cảnh khác (niêm yết giá, nội quy, chứng khoán, thông báo tìm người nhận trẻ em làm con nuôi trong Luật Nuôi con nuôi); các cụm 'khai nhận di sản', 'văn bản khai nhận', 'thụ lý công chứng' đều 0 hit. BLDS chỉ quy định chung về phân chia di sản, không có thủ tục niêm yết khi khai nhận."
+ },
+ {
+  "id": "civ-un-003",
+  "question": "Khi sang tên nhà đất nhận tặng cho từ cha mẹ, lệ phí trước bạ phải nộp là bao nhiêu phần trăm?",
+  "answer": "Tài liệu không có căn cứ để trả lời: mức lệ phí trước bạ khi sang tên tài sản.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'le phi truoc ba' (0); 'truoc ba' (0); 'sang ten' (0); 'nop le phi truoc ba' (0). Kết luận: toàn bộ từ khóa 0 hit; bộ tài liệu không có quy định về lệ phí trước bạ."
+ },
+ {
+  "id": "civ-un-004",
+  "question": "Thủ tục cấp Giấy chứng nhận quyền sử dụng đất lần đầu (sổ đỏ) gồm những bước nào và cơ quan nào giải quyết trong bao nhiêu ngày?",
+  "answer": "Tài liệu không có căn cứ để trả lời: trình tự, thủ tục, cơ quan và thời hạn cấp Giấy chứng nhận quyền sử dụng đất lần đầu.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'van phong dang ky dat dai' (0); 'luat dat dai' (6); 'cap giay chung nhan quyen su dung dat' (1); 'so hong' (0); 'giay chung nhan quyen so huu nha o' (0). Kết luận: 'Luật đất đai' chỉ xuất hiện dưới dạng dẫn chiếu trong BLDS (ví dụ 'theo quy định của Luật đất đai') mà không nêu thủ tục; 'cấp giấy chứng nhận quyền sử dụng đất' chỉ có 1 hit trong NĐ 154/2024 (ngữ cảnh cư trú); NĐ 126/2014 chỉ nói đăng ký/cấp lại giấy chứng nhận đối với tài sản chung của vợ chồng, không phải thủ tục cấp lần đầu."
+ },
+ {
+  "id": "civ-un-005",
+  "question": "Người nước ngoài kết hôn với công dân Việt Nam muốn xin thẻ tạm trú thì cần hồ sơ gì và thẻ có thời hạn tối đa bao lâu?",
+  "answer": "Tài liệu không có căn cứ để trả lời: điều kiện, hồ sơ và thời hạn thẻ tạm trú của người nước ngoài.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'the tam tru' (1); 'gia han the tam tru' (0); 'thi thuc nhap canh' (0); 'visa' (0); 'luat xuat nhap canh' (0). Kết luận: NĐ 126/2014 chỉ nhắc 'thẻ tạm trú' như một loại giấy tờ nhân thân trong hồ sơ đăng ký kết hôn; 'nhập cảnh' chỉ xuất hiện trong định nghĩa kết hôn giả tạo (HNGĐ Điều 3), BLHS, Luật Du lịch; không có quy định về cấp, gia hạn, thời hạn thẻ tạm trú hay Luật Xuất nhập cảnh."
+ },
+ {
+  "id": "civ-un-006",
+  "question": "Theo pháp luật Hàn Quốc, vợ chồng thuận tình ly hôn phải chờ bao lâu mới được tòa án xác nhận?",
+  "answer": "Tài liệu không có căn cứ để trả lời: nội dung pháp luật Hàn Quốc về thuận tình ly hôn.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'han quoc' (3); 'phap luat han quoc' (0); 'nhat ban' (36); 'hoa ky' (0); 'thai lan' (0). Kết luận: không văn bản nào nêu pháp luật Hàn Quốc, Nhật Bản, Hoa Kỳ hay Thái Lan; 3 hit 'han quoc' là khớp chuỗi trong cụm 'công nhân quốc phòng' (không liên quan); HNGĐ Điều 127 chỉ quy định ly hôn có yếu tố nước ngoài giải quyết theo pháp luật Việt Nam hoặc dẫn chiếu, không nêu nội dung luật nước ngoài."
+ },
+ {
+  "id": "civ-un-007",
+  "question": "Theo Công ước La Hay 1980, khi một bên cha mẹ đưa con ra nước ngoài trái phép thì thủ tục yêu cầu trả lại trẻ em được thực hiện thế nào?",
+  "answer": "Tài liệu không có căn cứ để trả lời: nội dung Công ước La Hay 1980 và thủ tục yêu cầu trả lại trẻ em.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'hague' (0); 'la hay' (0); 'bat coc tre em' (0); 'tra lai tre em' (0); 'cong uoc ve cac khia canh dan su' (0). Kết luận: toàn bộ từ khóa 0 hit; bộ tài liệu không đề cập công ước này hay cơ chế trả lại trẻ em bị đưa đi trái phép."
+ },
+ {
+  "id": "civ-un-008",
+  "question": "Cá nhân mất khả năng trả nợ có thể nộp đơn yêu cầu mở thủ tục phá sản không, và Tòa án thụ lý trong bao nhiêu ngày?",
+  "answer": "Tài liệu không có căn cứ để trả lời: thủ tục phá sản đối với cá nhân và thời hạn thụ lý.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'pha san ca nhan' (0); 'mo thu tuc pha san' (0); 'luat pha san' (2); 'mat kha nang thanh toan' (0); 'thu tuc pha san' (0). Kết luận: 'Luật phá sản' chỉ là dẫn chiếu trong BLDS (nghĩa vụ chấm dứt khi pháp nhân phá sản) và Luật Điện ảnh; các cụm phá sản cá nhân, mở thủ tục phá sản, mất khả năng thanh toán, thủ tục phá sản đều 0 hit."
+ },
+ {
+  "id": "civ-un-009",
+  "question": "Người mua bảo hiểm nhân thọ muốn đổi người thụ hưởng thì phải làm thủ tục gì và có cần công ty bảo hiểm đồng ý không?",
+  "answer": "Tài liệu không có căn cứ để trả lời: quy định về hợp đồng bảo hiểm nhân thọ và việc thay đổi người thụ hưởng.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'bao hiem nhan tho' (2); 'nguoi thu huong' (3); 'luat kinh doanh bao hiem' (0); 'doanh nghiep bao hiem' (0); 'hop dong bao hiem' (1). Kết luận: 'bảo hiểm nhân thọ' chỉ nằm trong ví dụ phúc lợi ở NĐ 145/2020 (lao động cho thuê lại); 'người thụ hưởng' chỉ là khái niệm người thứ ba hưởng lợi trong hợp đồng (BLDS) và 'hợp đồng bảo hiểm' chỉ xuất hiện ở quy định về tài sản thế chấp trong BLDS; không có Luật Kinh doanh bảo hiểm hay quy định đổi người thụ hưởng."
+ },
+ {
+  "id": "civ-un-010",
+  "question": "Phí thi hành án dân sự khi thi hành bản án chia di sản được tính như thế nào?",
+  "answer": "Tài liệu không có căn cứ để trả lời: mức và cách tính phí thi hành án dân sự.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'phi thi hanh an' (0); 'thi hanh an dan su' (11); 'chap hanh vien' (4); 'luat thi hanh an dan su' (1); 'co quan thi hanh an' (19). Kết luận: 'thi hành án dân sự' chỉ xuất hiện trong Luật Trọng tài thương mại và NĐ 63/2011 (thi hành phán quyết, biện pháp khẩn cấp tạm thời của trọng tài); cụm 'phí thi hành án' 0 hit; không có quy định về phí thi hành án dân sự."
+ },
+ {
+  "id": "civ-un-011",
+  "question": "Hộ gia đình được nhận chuyển nhượng tối đa bao nhiêu héc-ta đất trồng lúa?",
+  "answer": "Tài liệu không có căn cứ để trả lời: hạn mức nhận chuyển nhượng đất nông nghiệp/đất trồng lúa.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'han muc nhan chuyen nhuong' (0); 'dat trong lua' (6); 'hec ta' (0); 'dat nong nghiep' (15); 'nhan chuyen quyen su dung dat' (1). Kết luận: 'đất nông nghiệp' ở HNGĐ Điều 62 chỉ về cách chia quyền sử dụng đất khi ly hôn; 'đất trồng lúa' chỉ nằm trong BLHS (tội hủy hoại đất); 'nhận chuyển quyền sử dụng đất' chỉ ở BLDS về thế chấp tài sản gắn liền với đất; 'hạn mức' và 'héc-ta' 0 hit."
+ },
+ {
+  "id": "civ-un-012",
+  "question": "Người nước ngoài được sở hữu tối đa bao nhiêu căn hộ trong một tòa nhà chung cư tại Việt Nam?",
+  "answer": "Tài liệu không có căn cứ để trả lời: quy định về quyền sở hữu nhà ở của người nước ngoài và giới hạn số căn hộ.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'nguoi nuoc ngoai so huu nha o' (0); 'luat nha o' (4); 'so huu nha o' (5); 'can ho' (15); '30%' (26). Kết luận: 'Luật nhà ở' và 'căn hộ' chỉ xuất hiện trong BLDS về sở hữu chung nhà chung cư (phần sử dụng chung) và hợp đồng mua bán; 'sở hữu nhà ở' không có quy định về người nước ngoài; các hit '30%' thuộc văn bản lao động/học phí, không liên quan."
+ },
+ {
+  "id": "civ-un-013",
+  "question": "Muốn thành lập văn phòng công chứng thì phải đáp ứng điều kiện gì và sau bao nhiêu ngày được cấp quyết định cho phép thành lập?",
+  "answer": "Tài liệu không có căn cứ để trả lời: điều kiện và thủ tục thành lập văn phòng công chứng.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'van phong cong chung' (0); 'cong chung vien' (11); 'luat cong chung' (0); 'dieu kien thanh lap van phong' (0); 'quyet dinh cho phep thanh lap' (3). Kết luận: 'công chứng viên' chủ yếu nằm trong BLDS về lập/chứng nhận di chúc, không quy định thành lập văn phòng công chứng; 'văn phòng công chứng', 'Luật công chứng', 'điều kiện thành lập văn phòng' 0 hit; 'quyết định cho phép thành lập' chỉ thuộc Luật Giáo dục (nhà trường)."
+ },
+ {
+  "id": "civ-un-014",
+  "question": "Người nghèo muốn ly hôn có được trợ giúp pháp lý miễn phí không, và nộp hồ sơ đề nghị trợ giúp ở đâu?",
+  "answer": "Tài liệu không có căn cứ để trả lời: quy định về trợ giúp pháp lý miễn phí và thủ tục đề nghị trợ giúp.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'tro giup phap ly' (3); 'luat su' (43); 'tro giup vien' (8); 'nguoi ngheo' (1); 'mien phi' (0). Kết luận: 'trợ giúp pháp lý' chỉ xuất hiện trong Luật Khiếu nại (người khiếu nại được nhờ trợ giúp viên pháp lý) và NĐ 12/2022 (xử phạt lĩnh vực lao động); 'luật sư' ở các văn bản hình sự/lao động/trọng tài; 'miễn phí' 0 hit; không có điều kiện, đối tượng hay thủ tục trợ giúp pháp lý."
+ },
+ {
+  "id": "civ-un-015",
+  "question": "Mức trợ cấp xã hội hằng tháng cho người khuyết tật đặc biệt nặng đang được người thân nhận nuôi dưỡng là bao nhiêu?",
+  "answer": "Tài liệu không có căn cứ để trả lời: mức trợ cấp xã hội hằng tháng đối với người khuyết tật.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'tro cap xa hoi' (12); 'tro cap hang thang' (3); 'bao tro xa hoi' (6); 'muc chuan tro giup xa hoi' (0); 'nguoi khuyet tat dac biet nang' (7). Kết luận: 'trợ cấp xã hội' và 'trợ cấp hằng tháng' chỉ nằm trong luật/nghị định giáo dục và học phí (trợ cấp cho người học); 'bảo trợ xã hội' ở Luật Nuôi con nuôi chỉ định nghĩa cơ sở nuôi dưỡng; 'mức chuẩn trợ giúp xã hội' 0 hit."
+ },
+ {
+  "id": "civ-un-016",
+  "question": "Khi Nhà nước thu hồi đất của hộ gia đình thì mức bồi thường về đất được tính theo giá nào và có được bố trí tái định cư không?",
+  "answer": "Tài liệu không có căn cứ để trả lời: chính sách bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thu hoi dat' (3); 'boi thuong ve dat' (2); 'tai dinh cu' (5); 'giai phong mat bang' (0); 'bang gia dat' (0). Kết luận: 'thu hồi đất', 'tái định cư' chỉ nằm trong BLHS (tội vi phạm quy định về bồi thường, hỗ trợ, tái định cư) và Luật Cư trú (chỗ ở có quyết định thu hồi đất), không nêu giá bồi thường hay tái định cư; 'giải phóng mặt bằng', 'bảng giá đất' 0 hit."
+ },
+ {
+  "id": "civ-un-017",
+  "question": "Bản án ly hôn sơ thẩm có thể bị kháng cáo trong thời hạn bao nhiêu ngày kể từ ngày tuyên án?",
+  "answer": "Tài liệu không có căn cứ để trả lời: thời hạn và thủ tục kháng cáo bản án sơ thẩm.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'khang cao' (0); 'thoi han khang cao' (0); 'ban an so tham' (0); 'phuc tham' (0); '15 ngay ke tu ngay tuyen an' (0). Kết luận: toàn bộ từ khóa 0 hit (kháng cáo, phúc thẩm, bản án sơ thẩm). HNGĐ Điều 51-56 chỉ quy định quyền yêu cầu và căn cứ giải quyết ly hôn, viện dẫn pháp luật tố tụng dân sự mà không nêu thời hạn kháng cáo."
+ },
+ {
+  "id": "civ-un-018",
+  "question": "Khi phát hiện trẻ em bị bạo hành, tôi có thể gọi tổng đài quốc gia bảo vệ trẻ em theo số nào?",
+  "answer": "Tài liệu không có căn cứ để trả lời: số điện thoại tổng đài quốc gia bảo vệ trẻ em.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'tong dai' (2); 'duong day nong' (0); 'so dien thoai' (15); 'bao ve tre em' (5); 'tong dai quoc gia' (0). Kết luận: 'tổng đài' chỉ nằm trong Thông tư 11/2020 (danh mục nghề độc hại: vận hành tổng đài viễn thông); 'số điện thoại' chỉ ở ngữ cảnh biểu mẫu/thông báo lưu trú; 'đường dây nóng', 'tổng đài quốc gia' 0 hit; HNGĐ chỉ nhắc 'cơ quan quản lý nhà nước về trẻ em' mà không nêu số liên hệ."
+ },
+ {
+  "id": "civ-un-019",
+  "question": "Trẻ em dưới 6 tuổi được hưởng mức bảo hiểm y tế như thế nào khi đi khám chữa bệnh?",
+  "answer": "Tài liệu không có căn cứ để trả lời: quy định về mức hưởng bảo hiểm y tế đối với trẻ em dưới 6 tuổi.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'the bao hiem y te' (12); 'luat bao hiem y te' (2); 'tre em duoi 6 tuoi' (0); 'muc huong bao hiem y te' (0); 'bao hiem y te tre em' (0). Kết luận: 'thẻ bảo hiểm y tế' chỉ nằm trong BLHS (hành vi gian lận) và hồ sơ cư trú; 'Luật bảo hiểm y tế' chỉ là căn cứ dẫn chiếu; 'trẻ em dưới 6 tuổi', 'mức hưởng bảo hiểm y tế' 0 hit."
+ },
+ {
+  "id": "civ-un-020",
+  "question": "Trẻ em dưới 14 tuổi có được cấp thẻ căn cước không và thủ tục cấp lần đầu thực hiện ở đâu?",
+  "answer": "Tài liệu không có căn cứ để trả lời: quy định về cấp thẻ căn cước cho trẻ em dưới 14 tuổi.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "question_type": "unanswerable",
+  "subtype": "out_of_corpus",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'the can cuoc' (35); 'luat can cuoc' (3); 'ma so dinh danh ca nhan' (1); 'cap the can cuoc' (1); 'can cuoc cong dan' (39). Kết luận: 'căn cước công dân' chỉ là loại giấy tờ nhân thân trong hồ sơ cư trú/lao động; 'Luật căn cước' chỉ là căn cứ ban hành NĐ 154/2024 và là văn bản được Luật Cư trú sửa đổi; không có quy định về đối tượng, độ tuổi, thủ tục cấp thẻ căn cước."
+ },
+ {
+  "id": "civ-un-022",
+  "question": "Phần di sản dùng vào việc thờ cúng được để lại tối đa bao nhiêu phần trăm tổng giá trị di sản?",
+  "answer": "Tài liệu không có căn cứ để trả lời: tỷ lệ hoặc giới hạn tối đa của phần di sản dùng vào việc thờ cúng.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "645",
+    "clause": "1",
+    "start_page": 160,
+    "end_page": 160,
+    "quote": "Trường hợp người lập di chúc để lại một phần di sản dùng vào việc thờ cúng thì phần di sản đó không được chia thừa kế và được giao cho người đã được chỉ định trong di chúc quản lý để thực hiện việc thờ cúng;"
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi han thao luan' (0); 'phan tram di san' (0); 'thuoc ve nguoi quan ly' (0); 'thom cung' (0); 'di san dung vao viec tho cung' (4). Kết luận: 'di sản dùng vào việc thờ cúng' 4 hit đều là chính BLDS Điều 645 (tiêu đề và nội dung/dẫn chiếu); BLDS chỉ nêu phần di sản đó không chia thừa kế và người quản lý, không nêu tỷ lệ tối đa; các từ khóa về tỷ lệ/phần trăm 0 hit."
+ },
+ {
+  "id": "civ-un-023",
+  "question": "Tòa án phải tổ chức hòa giải vụ ly hôn trong thời hạn tối đa bao nhiêu ngày kể từ khi thụ lý đơn?",
+  "answer": "Tài liệu không có căn cứ để trả lời: thời hạn (số ngày) hòa giải của Tòa án trong vụ ly hôn.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "54",
+    "start_page": 16,
+    "end_page": 16,
+    "quote": "Sau khi đã thụ lý đơn yêu cầu ly hôn, Tòa án tiến hành hòa giải theo quy định của pháp luật về tố tụng dân sự."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi han hoa giai' (9); 'ngay hoa giai' (1); 'thoi gian hoa giai' (0); 'hoa giai tai toa an' (2); 'trong thoi han ngay ke tu ngay thu ly' (0). Kết luận: 'thời hạn hòa giải' (9 hit) nằm trong Bộ luật Lao động 2019/NĐ 145/2020 (hòa giải tranh chấp lao động), không phải hòa giải ly hôn; HNGĐ Điều 54 chỉ nói hòa giải 'theo quy định của pháp luật về tố tụng dân sự' (văn bản tố tụng không có trong bộ tài liệu)."
+ },
+ {
+  "id": "civ-un-024",
+  "question": "Lệ phí đăng ký khai sinh quá hạn tại Ủy ban nhân dân cấp xã là bao nhiêu tiền?",
+  "answer": "Tài liệu không có căn cứ để trả lời: mức lệ phí cụ thể khi đăng ký khai sinh quá hạn.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "11",
+    "clause": "1.b, 2",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "b) Đăng ký khai sinh, khai tử đúng hạn, giám hộ, kết hôn của công dân Việt Nam cư trú ở trong nước. 2. Cá nhân yêu cầu đăng ký sự kiện hộ tịch khác ngoài quy định tại khoản 1 Điều này, yêu cầu cấp bản sao trích lục hộ tịch phải nộp lệ phí. Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, nộp, chế độ quản lý và sử dụng lệ phí hộ tịch."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'le phi dang ky khai sinh' (0); 'khai sinh qua han' (0); 'muc thu le phi' (0); 'le phi ho tich' (3); 'bo tai chinh quy dinh' (1). Kết luận: Luật Hộ tịch Điều 11 chỉ nêu các trường hợp miễn lệ phí (khai sinh đúng hạn...) và giao Bộ Tài chính quy định mức thu; ND 126/2014 chỉ nhắc 'lệ phí' như điều kiện nhận hồ sơ, không nêu mức; các cụm lệ phí khai sinh quá hạn, mức thu lệ phí 0 hit."
+ },
+ {
+  "id": "civ-un-025",
+  "question": "Tờ khai đăng ký kết hôn theo mẫu quy định có ký hiệu hay số hiệu biểu mẫu là gì?",
+  "answer": "Tài liệu không có căn cứ để trả lời: ký hiệu/số hiệu của mẫu tờ khai đăng ký kết hôn.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+    "law_id": "126/2014/NĐ-CP",
+    "article_id": "20",
+    "clause": "1.a",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "Hồ sơ đăng ký kết hôn được lập thành 01 bộ, gồm các giấy tờ sau đây: a) Tờ khai đăng ký kết hôn của mỗi bên theo mẫu quy định;"
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'TP/HT' (0); 'mau so' (119); 'ky hieu mau' (0); 'bieu mau' (16); 'thong tu 04' (0). Kết luận: 'biểu mẫu' chỉ nằm trong Luật Nuôi con nuôi/Luật Hộ tịch (giao Bộ Tư pháp ban hành thống nhất biểu mẫu); 'mẫu số' (119 hit) thuộc các văn bản lao động/học phí, không liên quan; mã 'TP/HT' và 'thông tư 04' 0 hit; ND 126 Điều 20 chỉ ghi 'theo mẫu quy định'."
+ },
+ {
+  "id": "civ-un-026",
+  "question": "Bên nhờ mang thai hộ vì mục đích nhân đạo phải chi trả cho người mang thai hộ khoản chi phí chăm sóc sức khỏe sinh sản cụ thể là bao nhiêu tiền?",
+  "answer": "Tài liệu không có căn cứ để trả lời: số tiền cụ thể của chi phí chăm sóc sức khỏe sinh sản mà bên nhờ mang thai hộ phải chi trả.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "98",
+    "clause": "1",
+    "start_page": 30,
+    "end_page": 30,
+    "quote": "Bên nhờ mang thai hộ có nghĩa vụ chi trả các chi phí thực tế để bảo đảm việc chăm sóc sức khỏe sinh sản theo quy định của Bộ Y tế."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'chi phi cham soc suc khoe sinh san' (0); 'muc chi phi mang thai ho' (0); 'tien boi duong' (2); 'boi duong nguoi mang thai ho' (0); 'gia mang thai ho' (0). Kết luận: HNGĐ Điều 98 chỉ nêu nghĩa vụ chi trả 'chi phí thực tế' theo quy định của Bộ Y tế; 'tiền bồi dưỡng' (2 hit) nằm ngoài tài liệu dân sự; các cụm về mức chi phí/giá mang thai hộ 0 hit."
+ },
+ {
+  "id": "civ-un-027",
+  "question": "Sau khi ký hợp đồng tặng cho nhà đất, bên được tặng cho phải đăng ký quyền sở hữu trong thời hạn bao nhiêu ngày?",
+  "answer": "Tài liệu không có căn cứ để trả lời: thời hạn (số ngày) phải đăng ký sau khi tặng cho bất động sản.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "459",
+    "clause": "2",
+    "start_page": 117,
+    "end_page": 117,
+    "quote": "Hợp đồng tặng cho bất động sản có hiệu lực kể từ thời điểm đăng ký; nếu bất động sản không phải đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm chuyển giao tài sản."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi han dang ky quyen so huu' (0); 'sang ten sau khi tang cho' (0); 'dang ky quyen so huu bat dong san' (0); 'thoi han dang ky' (2); 'trong thoi han ngay ke tu ngay tang cho' (0). Kết luận: BLDS Điều 459 chỉ nêu hợp đồng tặng cho bất động sản có hiệu lực từ thời điểm đăng ký; 'thời hạn đăng ký' (2 hit) thuộc Luật Cư trú (đăng ký cư trú) và NĐ 145/2020 (hòa giải viên lao động), không liên quan; các cụm còn lại 0 hit."
+ },
+ {
+  "id": "civ-un-031",
+  "question": "Tổ chức hành nghề công chứng được lưu giữ bản di chúc tối đa trong bao nhiêu năm và thu phí lưu giữ là bao nhiêu?",
+  "answer": "Tài liệu không có căn cứ để trả lời: thời hạn lưu giữ tối đa và mức phí lưu giữ bản di chúc.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "641",
+    "clause": "2",
+    "start_page": 159,
+    "end_page": 159,
+    "quote": "Trường hợp tổ chức hành nghề công chứng lưu giữ bản di chúc thì phải bảo quản, giữ gìn theo quy định của Bộ luật này và pháp luật về công chứng."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi han luu giu di chuc' (0); 'phi luu giu' (0); 'luu giu di chuc' (0); 'phi gui giu di chuc' (0); 'gui giu di chuc' (1). Kết luận: BLDS Điều 641 chỉ nêu tổ chức công chứng lưu giữ phải bảo quản theo BLDS và pháp luật về công chứng; 'gửi giữ di chúc' 1 hit là tiêu đề Điều 641; thời hạn/phí lưu giữ 0 hit; Luật Công chứng không nằm trong bộ tài liệu."
+ },
+ {
+  "id": "civ-un-033",
+  "question": "Mức lương cơ sở hiện hành là bao nhiêu đồng, từ đó mức bồi thường tối đa cho tổn thất tinh thần khi sức khỏe bị xâm phạm tính ra là bao nhiêu tiền?",
+  "answer": "Tài liệu không có căn cứ để trả lời: giá trị bằng tiền (đồng) của mức lương cơ sở và mức bồi thường tối đa quy đổi.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "590",
+    "clause": "2",
+    "start_page": 146,
+    "end_page": 146,
+    "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thỏa thuận; nếu không thỏa thuận được thì mức tối đa cho một người có sức khỏe bị xâm phạm không quá năm mươi lần mức lương cơ sở do Nhà nước quy định."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: '1.800.000' (0); '2.340.000' (0); '2.430.000' (0); '1.490.000' (0); 'muc luong co so la' (0). Kết luận: BLDS Điều 590 khoản 2 chỉ ghi 'không quá năm mươi lần mức lương cơ sở do Nhà nước quy định' mà không nêu giá trị mức lương cơ sở; các hit 'mức lương cơ sở' chỉ là cụm dẫn chiếu trong BLDS và hệ số phụ cấp ở NĐ 115/2020, NĐ 145/2020; các số 1.800.000/2.340.000/2.430.000/1.490.000 đều 0 hit; NĐ 293/2025 là lương tối thiểu vùng, không phải lương cơ sở."
+ },
+ {
+  "id": "civ-un-034",
+  "question": "Số tiền đặt cọc tối đa được phép là bao nhiêu phần trăm giá trị hợp đồng?",
+  "answer": "Tài liệu không có căn cứ để trả lời: giới hạn tối đa (tỷ lệ phần trăm) của tiền đặt cọc.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "328",
+    "clause": "1",
+    "start_page": 85,
+    "end_page": 85,
+    "quote": "Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'dat coc toi da' (0); 'tien dat coc toi da' (0); 'phan tram gia tri hop dong' (0); 'muc dat coc' (0); 'gioi han tien dat coc' (0). Kết luận: BLDS Điều 328 chỉ định nghĩa đặt cọc và hậu quả mất cọc/trả lại cộng một khoản tương đương, không giới hạn số tiền đặt cọc; mọi từ khóa về mức đặt cọc tối đa đều 0 hit."
+ },
+ {
+  "id": "civ-un-035",
+  "question": "Theo luật, Tòa án phải giải quyết xong một vụ án ly hôn trong thời hạn bao nhiêu tháng kể từ khi thụ lý?",
+  "answer": "Tài liệu không có căn cứ để trả lời: thời hạn (số tháng) giải quyết vụ án ly hôn của Tòa án.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "56",
+    "clause": "1",
+    "start_page": 16,
+    "end_page": 16,
+    "quote": "Khi vợ hoặc chồng yêu cầu ly hôn mà hòa giải tại Tòa án không thành thì Tòa án giải quyết cho ly hôn nếu có căn cứ về việc vợ, chồng có hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ của vợ, chồng làm cho hôn nhân lâm vào tình trạng trầm trọng, đời sống chung không thể kéo dài, mục đích của hôn nhân không đạt được."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi han giai quyet vu an ly hon' (0); 'thoi han giai quyet vu an' (0); 'thoi han chuan bi xet xu' (0); 'chuan bi xet xu' (0); 'thang ke tu ngay thu ly' (0). Kết luận: HNGĐ Điều 51-56 chỉ quy định quyền yêu cầu, thụ lý, hòa giải và căn cứ cho ly hôn, viện dẫn pháp luật tố tụng dân sự; các cụm thời hạn giải quyết vụ án, thời hạn chuẩn bị xét xử, 'chuẩn bị xét xử' đều 0 hit."
+ },
+ {
+  "id": "civ-un-036",
+  "question": "Chi phí giám định ADN để xác định cha, mẹ, con là bao nhiêu tiền và bên nào phải chịu chi phí đó?",
+  "answer": "Tài liệu không có căn cứ để trả lời: chi phí giám định ADN và bên chịu chi phí trong vụ việc xác định cha, mẹ, con.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "88",
+    "clause": "2",
+    "start_page": 27,
+    "end_page": 27,
+    "quote": "Trong trường hợp cha, mẹ không thừa nhận con thì phải có chứng cứ và phải được Tòa án xác định."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'giam dinh adn' (1); 'adn' (1); 'chi phi giam dinh' (0); 'giam dinh gen' (0); 'phi giam dinh' (1). Kết luận: HNGĐ Điều 88 chỉ nêu cha, mẹ không thừa nhận con thì phải có chứng cứ và Tòa án xác định; 'ADN' chỉ có 1 hit trong Thông tư 11/2020 (nghề độc hại), 'phí giám định' 1 hit trong Luật Trọng tài thương mại (tranh chấp thương mại), không liên quan; 'giám định gen', 'chi phí giám định' 0 hit."
+ },
+ {
+  "id": "civ-un-037",
+  "question": "Tài sản của người được giám hộ có giá trị từ bao nhiêu tiền trở lên thì được coi là 'giá trị lớn' và phải có sự đồng ý của người giám sát việc giám hộ?",
+  "answer": "Tài liệu không có căn cứ để trả lời: ngưỡng giá trị bằng số tiền của 'tài sản có giá trị lớn' đối với tài sản của người được giám hộ.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "59",
+    "clause": "1",
+    "start_page": 18,
+    "end_page": 18,
+    "quote": "Việc bán, trao đổi, cho thuê, cho mượn, cho vay, cầm cố, thế chấp, đặt cọc và giao dịch dân sự khác đối với tài sản có giá trị lớn của người được giám hộ phải được sự đồng ý của người giám sát việc giám hộ."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'tai san co gia tri lon' (2); 'gia tri lon la' (0); 'tu bao nhieu tien' (0); 'gia tri tu' (15); 'muc gia tri lon' (0). Kết luận: BLDS Điều 59 dùng khái niệm 'tài sản có giá trị lớn' nhưng không định nghĩa bằng số tiền; hit còn lại là BLDS (xác lập sở hữu đối với vật bị đánh rơi/tìm thấy) với ngưỡng '10 lần mức lương cơ sở' thuộc ngữ cảnh khác; các cụm 'giá trị lớn là', 'từ bao nhiêu tiền' 0 hit."
+ },
+ {
+  "id": "civ-un-038",
+  "question": "Chủ xe cơ giới gây tai nạn thì công ty bảo hiểm trách nhiệm dân sự bắt buộc phải chi trả tối đa bao nhiêu tiền cho mỗi người chết?",
+  "answer": "Tài liệu không có căn cứ để trả lời: hạn mức chi trả của bảo hiểm trách nhiệm dân sự bắt buộc của chủ xe cơ giới.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "601",
+    "clause": "1",
+    "start_page": 149,
+    "end_page": 149,
+    "quote": "Nguồn nguy hiểm cao độ bao gồm phương tiện giao thông vận tải cơ giới, hệ thống tải điện, nhà máy công nghiệp đang hoạt động, vũ khí, chất nổ, chất cháy, chất độc, chất phóng xạ, thú dữ và các nguồn nguy hiểm cao độ khác do pháp luật quy định."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'bao hiem trach nhiem dan su' (2); 'bao hiem bat buoc' (4); 'muc trach nhiem bao hiem' (0); 'chu xe co gioi' (0); 'bao hiem xe co gioi' (0). Kết luận: BLDS Điều 601 chỉ quy định chủ sở hữu nguồn nguy hiểm cao độ (kể cả phương tiện cơ giới) phải bồi thường; 'bảo hiểm trách nhiệm dân sự' (2 hit) chỉ là nghĩa vụ mua bảo hiểm trong hợp đồng vận chuyển hành khách/tài sản 'theo quy định của pháp luật' không nêu hạn mức; 'bảo hiểm bắt buộc' 4 hit thuộc biểu mẫu lao động/BHXH; 'mức trách nhiệm bảo hiểm', 'chủ xe cơ giới' 0 hit."
+ },
+ {
+  "id": "civ-un-039",
+  "question": "Hồ sơ yêu cầu Tòa án công nhận thuận tình ly hôn phải gồm những giấy tờ nào?",
+  "answer": "Tài liệu không có căn cứ để trả lời: danh mục hồ sơ yêu cầu Tòa án công nhận thuận tình ly hôn.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "55",
+    "start_page": 16,
+    "end_page": 16,
+    "quote": "Trong trường hợp vợ chồng cùng yêu cầu ly hôn, nếu xét thấy hai bên thật sự tự nguyện ly hôn và đã thỏa thuận về việc chia tài sản, việc trông nom, nuôi dưỡng, chăm sóc, giáo dục con trên cơ sở bảo đảm quyền lợi chính đáng của vợ và con thì Tòa án công nhận thuận tình ly hôn;"
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'ho so yeu cau cong nhan thuan tinh ly hon' (0); 'ho so ly hon' (0); 'don yeu cau cong nhan thuan tinh ly hon' (0); 'giay chung nhan ket hon ban chinh' (0); 'ho so khoi kien' (0). Kết luận: HNGĐ Điều 55 chỉ nêu điều kiện để Tòa án công nhận thuận tình ly hôn (tự nguyện, thỏa thuận tài sản và con) và Điều 53 viện dẫn pháp luật tố tụng dân sự; các cụm hồ sơ ly hôn, đơn yêu cầu công nhận thuận tình ly hôn, hồ sơ khởi kiện 0 hit; 'hồ sơ' trong ND 126 chỉ là hồ sơ đăng ký hộ tịch (kết hôn, nhận cha mẹ con, ghi sổ ly hôn đã giải quyết ở nước ngoài), không phải hồ sơ yêu cầu Tòa án."
+ },
+ {
+  "id": "civ-un-040",
+  "question": "Khi trổ cửa sổ nhìn sang nhà hàng xóm thì cửa sổ phải cách ranh giới nhà bên cạnh tối thiểu bao nhiêu mét?",
+  "answer": "Tài liệu không có căn cứ để trả lời: khoảng cách tối thiểu (số mét) khi trổ cửa sổ quay sang nhà bên cạnh.",
+  "answer_type": "unanswerable",
+  "key_facts": [],
+  "evidence": [],
+  "related_evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "178",
+    "clause": "1-2",
+    "start_page": 50,
+    "end_page": 50,
+    "quote": "Chủ sở hữu nhà chỉ được trổ cửa ra vào, cửa sổ quay sang nhà bên cạnh, nhà đối diện và đường đi chung theo quy định của pháp luật về xây dựng. 2. Mặt dưới mái che trên cửa ra vào, mặt dưới mái che cửa sổ quay ra đường đi chung phải cách mặt đất từ 2,5 mét trở lên."
+   }
+  ],
+  "question_type": "unanswerable",
+  "subtype": "near_miss",
+  "source": "self_written",
+  "split": null,
+  "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'khoang cach toi thieu' (0); 'cach ranh gioi' (0); 'khoang cach cua so' (0); 'cach moc gioi' (2); 'mep cua so' (0). Kết luận: BLDS Điều 178 chỉ nói trổ cửa 'theo quy định của pháp luật về xây dựng' và con số 2,5 m là độ cao tối thiểu của mặt dưới mái che so với mặt đất (không phải khoảng cách tới nhà bên cạnh); hit 'cách mốc giới' trong BLDS (nghĩa vụ tôn trọng quy tắc xây dựng) cũng dẫn chiếu 'khoảng cách do pháp luật về xây dựng quy định' mà không nêu số mét."
+ },
+ {
+  "id": "civ-cmp-001",
+  "question": "Thời hiệu để người thừa kế yêu cầu chia di sản là bao lâu, và có giống thời hiệu khởi kiện tranh chấp hợp đồng không?",
+  "answer": "Không giống. Yêu cầu chia di sản: 30 năm với bất động sản, 10 năm với động sản kể từ thời điểm mở thừa kế (Điều 623). Khởi kiện tranh chấp hợp đồng: 03 năm kể từ ngày biết hoặc phải biết quyền và lợi ích hợp pháp bị xâm phạm (Điều 429).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Chia di sản: 30 năm (bất động sản), 10 năm (động sản)",
+   "Khởi kiện hợp đồng: 03 năm",
+   "Điều 623 và Điều 429 BLDS"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "623",
+    "clause": "1",
+    "start_page": 154,
+    "end_page": 155,
+    "quote": "Thời hiệu để người thừa kế yêu cầu chia di sản là 30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "429",
+    "start_page": 109,
+    "end_page": 109,
+    "quote": "Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "So sánh hai thời hiệu trong BLDS (thừa kế vs hợp đồng)."
+ },
+ {
+  "id": "civ-cmp-002",
+  "question": "Một thanh niên nam 19 tuổi, không bị mất năng lực hành vi dân sự, có đủ điều kiện kết hôn không và có được coi là người thành niên không?",
+  "answer": "Anh ta là người thành niên vì đã đủ 18 tuổi (Điều 20 BLDS), nhưng chưa đủ điều kiện kết hôn vì nam phải từ đủ 20 tuổi trở lên (Điều 8 khoản 1 điểm a Luật HNGĐ).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Người thành niên: từ đủ 18 tuổi (BLDS Điều 20)",
+   "Điều kiện kết hôn: nam từ đủ 20 tuổi, nữ từ đủ 18 tuổi (HNGĐ Điều 8)",
+   "Nam 19 tuổi: thành niên nhưng chưa đủ tuổi kết hôn"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "8",
+    "clause": "1",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "Nam, nữ kết hôn với nhau phải tuân theo các điều kiện sau đây: a) Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên; b) Việc kết hôn do nam và nữ tự nguyện quyết định;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "20",
+    "clause": "1-2",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "Người thành niên là người từ đủ mười tám tuổi trở lên. 2. Người thành niên có năng lực hành vi dân sự đầy đủ, trừ trường hợp quy định tại các điều 22, 23 và 24 của Bộ luật này."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Kết hợp HNGĐ Điều 8 và BLDS Điều 20 (tuổi thành niên khác tuổi kết hôn của nam)."
+ },
+ {
+  "id": "civ-cmp-003",
+  "question": "Khi vợ hoặc chồng bị bệnh tâm thần và là nạn nhân bạo lực gia đình do bên kia gây ra, ai có quyền yêu cầu Tòa án giải quyết ly hôn và Tòa án cho ly hôn trong trường hợp đó khi nào?",
+  "answer": "Cha, mẹ hoặc người thân thích khác có quyền yêu cầu Tòa án giải quyết ly hôn (Điều 51 khoản 2). Tòa án cho ly hôn nếu có căn cứ chồng, vợ có hành vi bạo lực gia đình làm ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần của người kia (Điều 56 khoản 3).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Người có quyền yêu cầu: cha, mẹ, người thân thích khác (Điều 51 khoản 2)",
+   "Điều kiện cho ly hôn: có hành vi bạo lực gia đình ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần (Điều 56 khoản 3)"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "51",
+    "clause": "2",
+    "start_page": 15,
+    "end_page": 16,
+    "quote": "Cha, mẹ, người thân thích khác có quyền yêu cầu Tòa án giải quyết ly hôn khi một bên vợ, chồng do bị bệnh tâm thần hoặc mắc bệnh khác mà không thể"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "56",
+    "clause": "3",
+    "start_page": 16,
+    "end_page": 17,
+    "quote": "Trong trường hợp có yêu cầu ly hôn theo quy định tại khoản 2 Điều 51 của Luật này thì Tòa án giải quyết cho ly hôn nếu có căn cứ về việc chồng, vợ có hành vi bạo lực gia đình làm ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần của người kia."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Điều 56 khoản 3 dẫn chiếu Điều 51 khoản 2; cần cả hai để trả lời đủ."
+ },
+ {
+  "id": "civ-cmp-004",
+  "question": "Cha mẹ có nghĩa vụ cấp dưỡng cho những người con nào, và con đã thành niên có phải cấp dưỡng cho cha mẹ không?",
+  "answer": "Cha mẹ cấp dưỡng cho con chưa thành niên hoặc con thành niên không có khả năng lao động và tài sản tự nuôi mình, khi không sống chung hoặc vi phạm nghĩa vụ nuôi (Điều 110). Con thành niên không sống chung phải cấp dưỡng cho cha mẹ không có khả năng lao động và tài sản (Điều 111).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Điều 110: cha mẹ cấp dưỡng cho con chưa thành niên hoặc con thành niên không có khả năng lao động",
+   "Điều 111: con thành niên cấp dưỡng cho cha mẹ không có khả năng lao động và không có tài sản"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "110",
+    "start_page": 33,
+    "end_page": 33,
+    "quote": "Cha, mẹ có nghĩa vụ cấp dưỡng cho con chưa thành niên, con đã thành niên không có khả năng lao động và không có tài sản để tự nuôi mình trong trường hợp không sống chung với con hoặc sống chung với con nhưng vi phạm nghĩa vụ nuôi dưỡng con."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "111",
+    "start_page": 33,
+    "end_page": 33,
+    "quote": "Con đã thành niên không sống chung với cha, mẹ có nghĩa vụ cấp dưỡng cho cha, mẹ trong trường hợp cha, mẹ không có khả năng lao động và không có tài sản để tự nuôi mình."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "So sánh hai chiều nghĩa vụ cấp dưỡng trong HNGĐ."
+ },
+ {
+  "id": "civ-cmp-005",
+  "question": "Khi Tòa án xem xét yêu cầu hủy việc kết hôn trái pháp luật, trường hợp nào Tòa án công nhận quan hệ hôn nhân, và nếu việc kết hôn bị hủy thì quan hệ giữa hai bên và với con được giải quyết ra sao?",
+  "answer": "Nếu tại thời điểm Tòa giải quyết cả hai bên đã đủ điều kiện kết hôn và cùng yêu cầu công nhận thì Tòa công nhận quan hệ hôn nhân (Điều 11 khoản 2). Nếu bị hủy, hai bên chấm dứt quan hệ vợ chồng; quyền, nghĩa vụ cha mẹ và con giải quyết như khi ly hôn (Điều 12).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Công nhận hôn nhân nếu hai bên đã đủ điều kiện và cùng yêu cầu (Điều 11 khoản 2)",
+   "Bị hủy: chấm dứt quan hệ như vợ chồng (Điều 12 khoản 1)",
+   "Quyền, nghĩa vụ cha mẹ - con giải quyết như khi ly hôn (Điều 12 khoản 2)"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "11",
+    "clause": "2",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "Trong trường hợp tại thời điểm Tòa án giải quyết yêu cầu hủy việc kết hôn trái pháp luật mà cả hai bên kết hôn đã có đủ các điều kiện kết hôn theo quy định tại Điều 8 của Luật này và hai bên yêu cầu công nhận quan hệ hôn nhân thì Tòa án công nhận quan hệ hôn nhân đó."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "12",
+    "clause": "1-2",
+    "start_page": 6,
+    "end_page": 7,
+    "quote": "Khi việc kết hôn trái pháp luật bị hủy thì hai bên kết hôn phải chấm dứt quan hệ như vợ chồng. 2. Quyền, nghĩa vụ của cha, mẹ, con được giải quyết theo quy định về quyền, nghĩa vụ của cha, mẹ, con khi ly hôn."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Điều 11 (ngoại lệ công nhận) kết hợp Điều 12 (hậu quả khi hủy)."
+ },
+ {
+  "id": "civ-cmp-006",
+  "question": "Hoa lợi, lợi tức phát sinh từ tài sản riêng của vợ hoặc chồng trong thời kỳ hôn nhân là tài sản chung hay tài sản riêng?",
+  "answer": "Về nguyên tắc là tài sản chung (Điều 33 khoản 1; Điều 43 khoản 2 dẫn chiếu Điều 33 khoản 1). Ngoại lệ: sau khi chia tài sản chung, hoa lợi, lợi tức phát sinh từ tài sản riêng là tài sản riêng, trừ khi vợ chồng thỏa thuận khác (Điều 40 khoản 1).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Nguyên tắc: là tài sản chung (Điều 33 khoản 1)",
+   "Điều 43 khoản 2 dẫn chiếu Điều 33 khoản 1 và Điều 40 khoản 1",
+   "Ngoại lệ: sau khi chia tài sản chung thì là tài sản riêng, trừ khi có thỏa thuận khác (Điều 40 khoản 1)"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "33",
+    "clause": "1",
+    "start_page": 10,
+    "end_page": 11,
+    "quote": "Tài sản chung của vợ chồng gồm tài sản do vợ, chồng tạo ra, thu nhập do lao động, hoạt động sản xuất, kinh doanh, hoa lợi, lợi tức phát sinh từ tài sản riêng"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "43",
+    "clause": "2",
+    "start_page": 13,
+    "end_page": 13,
+    "quote": "Hoa lợi, lợi tức phát sinh từ tài sản riêng trong thời kỳ hôn nhân được thực hiện theo quy định tại khoản 1 Điều 33 và khoản 1 Điều 40 của Luật này."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "40",
+    "clause": "1",
+    "start_page": 12,
+    "end_page": 13,
+    "quote": "Trong trường hợp chia tài sản chung của vợ chồng thì phần tài sản được chia, hoa lợi, lợi tức phát sinh từ tài sản riêng của mỗi bên sau khi chia tài sản chung là tài sản riêng của vợ, chồng, trừ trường hợp vợ chồng có thỏa thuận khác. Phần tài sản còn lại không chia vẫn là tài sản chung của vợ chồng."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Quy tắc (Điều 33) và ngoại lệ (Điều 40) liên kết qua Điều 43 khoản 2."
+ },
+ {
+  "id": "civ-cmp-007",
+  "question": "Vợ chồng muốn chia tài sản chung trong thời kỳ hôn nhân thì thỏa thuận phải lập dưới hình thức nào, và việc chia có hiệu lực từ thời điểm nào?",
+  "answer": "Thỏa thuận chia tài sản chung phải lập thành văn bản, được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2). Hiệu lực từ thời điểm vợ chồng thỏa thuận và ghi trong văn bản; nếu không ghi thì tính từ ngày lập văn bản (Điều 39 khoản 1). Nếu tài sản được chia mà pháp luật yêu cầu giao dịch phải theo hình thức nhất định thì việc chia có hiệu lực từ thời điểm thỏa thuận tuân thủ hình thức đó (Điều 39 khoản 2); nếu Tòa án chia thì hiệu lực từ ngày bản án, quyết định có hiệu lực pháp luật (Điều 39 khoản 3).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Hình thức: văn bản, công chứng theo yêu cầu hoặc theo luật (Điều 38 khoản 2)",
+   "Hiệu lực: theo thời điểm ghi trong văn bản, nếu không ghi thì từ ngày lập văn bản (Điều 39 khoản 1)",
+   "Điều 39 khoản 2: tài sản phải theo hình thức nhất định thì hiệu lực từ khi tuân thủ hình thức đó"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "38",
+    "clause": "2",
+    "start_page": 12,
+    "end_page": 12,
+    "quote": "Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "39",
+    "clause": "1",
+    "start_page": 12,
+    "end_page": 12,
+    "quote": "Thời điểm có hiệu lực của việc chia tài sản chung của vợ chồng là thời điểm do vợ chồng thỏa thuận và được ghi trong văn bản; nếu trong văn bản không xác định thời điểm có hiệu lực thì thời điểm có hiệu lực được tính từ ngày lập văn bản."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "39",
+    "clause": "2",
+    "start_page": 12,
+    "end_page": 12,
+    "quote": "thì việc chia tài sản chung của vợ chồng có hiệu lực từ thời điểm việc thỏa thuận tuân thủ hình thức mà pháp luật quy định"
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Hình thức (Điều 38) và thời điểm có hiệu lực (Điều 39)."
+ },
+ {
+  "id": "civ-cmp-008",
+  "question": "Nếu bên nhận đặt cọc từ chối giao kết hợp đồng thì phải làm gì, và nếu bên thuê đã ký cược mà tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về ai?",
+  "answer": "Bên nhận đặt cọc từ chối giao kết phải trả lại tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đó, trừ khi có thỏa thuận khác (Điều 328). Với ký cược, nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê (Điều 329).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Đặt cọc: bên nhận từ chối phải trả lại tài sản cọc và một khoản tương đương giá trị đó",
+   "Ký cược: tài sản thuê không còn thì tài sản ký cược thuộc bên cho thuê",
+   "Điều 328 và Điều 329 BLDS"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "328",
+    "clause": "2",
+    "start_page": 85,
+    "end_page": 86,
+    "quote": "nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "329",
+    "clause": "2",
+    "start_page": 86,
+    "end_page": 86,
+    "quote": "Trường hợp tài sản thuê được trả lại thì bên thuê được nhận lại tài sản ký cược sau khi trả tiền thuê; nếu bên thuê không trả lại tài sản thuê thì bên cho thuê có quyền đòi lại tài sản thuê; nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "So sánh hậu quả pháp lý của hai biện pháp bảo đảm: đặt cọc và ký cược."
+ },
+ {
+  "id": "civ-cmp-009",
+  "question": "Di chúc miệng chỉ được lập trong trường hợp nào, khi nào thì được coi là hợp pháp và khi nào mặc nhiên bị hủy bỏ?",
+  "answer": "Chỉ lập khi tính mạng bị đe dọa và không thể lập văn bản. Hợp pháp nếu ý chí cuối cùng được thể hiện trước mặt ít nhất hai người làm chứng (Điều 630 khoản 5). Sau 03 tháng mà người lập còn sống, minh mẫn, sáng suốt thì mặc nhiên bị hủy bỏ (Điều 629).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Điều kiện lập: tính mạng bị đe dọa, không thể lập văn bản",
+   "Hợp pháp: trước mặt ít nhất hai người làm chứng (Điều 630 khoản 5)",
+   "Mặc nhiên hủy bỏ sau 03 tháng nếu người lập còn sống, minh mẫn, sáng suốt (Điều 629 khoản 2)"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "629",
+    "clause": "1-2",
+    "start_page": 155,
+    "end_page": 156,
+    "quote": "Trường hợp tính mạng một người bị cái chết đe dọa và không thể lập di chúc bằng văn bản thì có thể lập di chúc miệng. 2. Sau 03 tháng, kể từ thời điểm di chúc miệng mà người lập di chúc còn sống, minh mẫn, sáng suốt thì di chúc miệng mặc nhiên bị hủy bỏ."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "630",
+    "clause": "5",
+    "start_page": 156,
+    "end_page": 156,
+    "quote": "Di chúc miệng được coi là hợp pháp nếu người di chúc miệng thể hiện ý chí cuối cùng của mình trước mặt ít nhất hai người làm chứng"
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Điều 629 (điều kiện lập, hủy bỏ) kết hợp Điều 630 (điều kiện hợp pháp)."
+ },
+ {
+  "id": "civ-cmp-010",
+  "question": "Hàng thừa kế thứ nhất theo pháp luật gồm những ai, và nếu con của người để lại di sản chết trước thì cháu có được hưởng phần di sản không?",
+  "answer": "Hàng thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết (Điều 651). Nếu con chết trước hoặc cùng thời điểm với người để lại di sản thì cháu hưởng phần mà cha hoặc mẹ của cháu được hưởng nếu còn sống (Điều 652).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Hàng thứ nhất: vợ, chồng, cha mẹ đẻ, cha mẹ nuôi, con đẻ, con nuôi (Điều 651)",
+   "Con chết trước: cháu được hưởng phần của cha/mẹ mình (thế vị, Điều 652)"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1.a",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "652",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Trường hợp con của người để lại di sản chết trước hoặc cùng một thời điểm với người để lại di sản thì cháu được hưởng phần di sản mà cha hoặc mẹ của cháu được hưởng nếu còn sống;"
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Quy tắc hàng thừa kế (Điều 651) và thừa kế thế vị (Điều 652)."
+ },
+ {
+  "id": "civ-cmp-011",
+  "question": "Những người nào vẫn được hưởng hai phần ba suất thừa kế theo pháp luật dù di chúc không cho hưởng, và trường hợp nào họ không được hưởng quyền này?",
+  "answer": "Con chưa thành niên, cha, mẹ, vợ, chồng và con thành niên không có khả năng lao động được hưởng hai phần ba suất (Điều 644 khoản 1). Ngoại lệ: người từ chối nhận di sản hoặc không có quyền hưởng di sản theo khoản 1 Điều 621 (Điều 644 khoản 2).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Được hưởng 2/3 suất: con chưa thành niên, cha, mẹ, vợ, chồng, con thành niên không có khả năng lao động (Điều 644)",
+   "Ngoại lệ: người từ chối nhận di sản hoặc người không được quyền hưởng di sản (Điều 644 khoản 2, Điều 621 khoản 1)"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "644",
+    "clause": "1-2",
+    "start_page": 160,
+    "end_page": 160,
+    "quote": "a) Con chưa thành niên, cha, mẹ, vợ, chồng; b) Con thành niên mà không có khả năng lao động. 2. Quy định tại khoản 1 Điều này không áp dụng đối với người từ chối nhận di sản theo quy định tại Điều 620 hoặc họ là những người không có quyền hưởng di sản theo quy định tại khoản 1 Điều 621 của Bộ luật này."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "621",
+    "clause": "1.a",
+    "start_page": 154,
+    "end_page": 154,
+    "quote": "a) Người bị kết án về hành vi cố ý xâm phạm tính mạng, sức khỏe hoặc về hành vi ngược đãi nghiêm trọng, hành hạ người để lại di sản, xâm phạm nghiêm trọng danh dự, nhân phẩm của người đó;"
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Quy tắc (Điều 644 khoản 1) và ngoại lệ dẫn chiếu Điều 621 khoản 1."
+ },
+ {
+  "id": "civ-cmp-012",
+  "question": "Sau khi ly hôn, con dưới 36 tháng tuổi thường được giao cho ai trực tiếp nuôi, và cha hoặc mẹ không trực tiếp nuôi con có những nghĩa vụ gì?",
+  "answer": "Con dưới 36 tháng tuổi giao cho mẹ trực tiếp nuôi, trừ khi mẹ không đủ điều kiện hoặc cha mẹ thỏa thuận khác phù hợp lợi ích của con (Điều 81 khoản 3). Người không trực tiếp nuôi phải tôn trọng quyền của con được sống chung với người nuôi và cấp dưỡng cho con (Điều 82).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Con dưới 36 tháng tuổi giao cho mẹ, trừ ngoại lệ (Điều 81 khoản 3)",
+   "Người không trực tiếp nuôi: tôn trọng quyền của con và cấp dưỡng (Điều 82 khoản 1, 2)"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "81",
+    "clause": "3",
+    "start_page": 24,
+    "end_page": 24,
+    "quote": "Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "82",
+    "clause": "1-2",
+    "start_page": 24,
+    "end_page": 25,
+    "quote": "Cha, mẹ không trực tiếp nuôi con có nghĩa vụ tôn trọng quyền của con được sống chung với người trực tiếp nuôi. 2. Cha, mẹ không trực tiếp nuôi con có nghĩa vụ cấp dưỡng cho con."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Kết hợp quy tắc giao con (Điều 81) và nghĩa vụ của bên không trực tiếp nuôi (Điều 82)."
+ },
+ {
+  "id": "civ-cmp-013",
+  "question": "Thời hạn giải quyết việc đăng ký kết hôn có yếu tố nước ngoài tại Việt Nam và thời hạn giải quyết việc nhận cha, mẹ, con khác nhau thế nào khi cần xác minh thêm?",
+  "answer": "Cả hai đều không quá 25 ngày kể từ ngày nhận đủ hồ sơ hợp lệ và lệ phí. Khi cần xác minh, đăng ký kết hôn tại Việt Nam được kéo dài thêm không quá 10 ngày (Điều 22 khoản 1), còn nhận cha, mẹ, con được kéo dài thêm không quá 10 ngày làm việc (Điều 33).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Cả hai: không quá 25 ngày",
+   "Kết hôn (Điều 22): kéo dài thêm không quá 10 ngày khi xác minh",
+   "Nhận cha, mẹ, con (Điều 33): kéo dài thêm không quá 10 ngày làm việc"
+  ],
+  "evidence": [
+   {
+    "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+    "law_id": "126/2014/NĐ-CP",
+    "article_id": "22",
+    "clause": "1",
+    "start_page": 8,
+    "end_page": 8,
+    "quote": "Thời hạn giải quyết việc đăng ký kết hôn tại Việt Nam không quá 25 ngày, kể từ ngày Sở Tư pháp nhận đủ hồ sơ hợp lệ và lệ phí. Trường hợp Sở Tư pháp yêu cầu cơ quan công an xác minh theo quy định tại Khoản 2 Điều 23 của Nghị định này thì thời hạn được kéo dài thêm không quá 10 ngày."
+   },
+   {
+    "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+    "law_id": "126/2014/NĐ-CP",
+    "article_id": "33",
+    "start_page": 15,
+    "end_page": 15,
+    "quote": "Thời hạn giải quyết việc nhận cha, mẹ, con không quá 25 ngày, kể từ ngày Sở Tư pháp, Cơ quan đại diện nhận đủ hồ sơ hợp lệ và lệ phí. Trường hợp cần xác minh theo quy định tại Khoản 3 Điều 34 hoặc Điểm a Khoản 1 Điều 35 của Nghị định này thì thời hạn trên được kéo dài thêm không quá 10 ngày làm việc."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "So sánh hai thời hạn trong NĐ 126/2014 (cùng 25 ngày nhưng gia hạn tính khác nhau: 'ngày' và 'ngày làm việc')."
+ },
+ {
+  "id": "civ-cmp-014",
+  "question": "Vợ chồng đã có thỏa thuận chế độ tài sản muốn sửa đổi thì làm theo hình thức nào và thỏa thuận sửa đổi có hiệu lực từ khi nào?",
+  "answer": "Thỏa thuận sửa đổi, bổ sung chế độ tài sản áp dụng hình thức như Điều 47 (Điều 49 khoản 2), tức là văn bản có công chứng hoặc chứng thực. Thỏa thuận sửa đổi có hiệu lực từ ngày được công chứng hoặc chứng thực (Điều 18 khoản 1 NĐ 126/2014).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Hình thức theo Điều 47: văn bản có công chứng hoặc chứng thực",
+   "Có hiệu lực từ ngày được công chứng hoặc chứng thực (NĐ 126 Điều 18)"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "49",
+    "clause": "1-2",
+    "start_page": 15,
+    "end_page": 15,
+    "quote": "Vợ chồng có quyền sửa đổi, bổ sung thỏa thuận về chế độ tài sản. 2. Hình thức sửa đổi, bổ sung nội dung của thỏa thuận về chế độ tài sản theo thỏa thuận được áp dụng theo quy định tại Điều 47 của Luật này."
+   },
+   {
+    "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+    "law_id": "126/2014/NĐ-CP",
+    "article_id": "18",
+    "clause": "1",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "Thỏa thuận sửa đổi, bổ sung nội dung của chế độ tài sản của vợ chồng có hiệu lực từ ngày được công chứng hoặc chứng thực."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "47",
+    "clause": null,
+    "start_page": 14,
+    "end_page": 15,
+    "quote": "bằng hình thức văn bản có công chứng hoặc chứng thực"
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Kết hợp HNGĐ Điều 49 và NĐ 126 Điều 18 về sửa đổi thỏa thuận chế độ tài sản."
+ },
+ {
+  "id": "civ-cmp-015",
+  "question": "Lãi suất vay theo thỏa thuận bị giới hạn ở mức nào, và lãi do chậm trả tiền được xác định ra sao?",
+  "answer": "Lãi suất theo thỏa thuận không được vượt 20%/năm của khoản vay, trừ khi luật khác quy định (Điều 468 khoản 1). Lãi chậm trả tiền theo thỏa thuận cũng không vượt mức đó; không có thỏa thuận thì áp dụng khoản 2 Điều 468 (Điều 357 khoản 2).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Trần lãi suất vay: 20%/năm (Điều 468 khoản 1)",
+   "Lãi chậm trả theo thỏa thuận, không vượt trần (Điều 357 khoản 2)",
+   "Không có thỏa thuận: áp dụng khoản 2 Điều 468"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "1",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "357",
+    "clause": "2",
+    "start_page": 92,
+    "end_page": 92,
+    "quote": "Lãi suất phát sinh do chậm trả tiền được xác định theo thỏa thuận của các bên nhưng không được vượt quá mức lãi suất được quy định tại khoản 1 Điều 468 của Bộ luật này; nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này."
+   }
+  ],
+  "question_type": "compare",
+  "source": "self_written",
+  "split": null,
+  "notes": "Điều 357 dẫn chiếu Điều 468; cần cả hai để trả lời."
+ }
+]

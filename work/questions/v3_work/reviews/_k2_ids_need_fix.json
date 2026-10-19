@@ -1,0 +1,2027 @@
+[
+ {
+  "id": "alqac_0305",
+  "split": "test",
+  "gold": "15 ngày",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0306",
+  "split": "test",
+  "gold": "1 năm kể từ thời điểm phát sinh quyền đại diện",
+  "n_bullets": 4,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0400",
+  "split": "test",
+  "gold": "Chia theo giá trị",
+  "n_bullets": 4,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0401",
+  "split": "test",
+  "gold": "300 ngày",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0454",
+  "split": "dev",
+  "gold": "Từ đủ 15 tuổi trở lên",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1,
+   3
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0455",
+  "split": "dev",
+  "gold": "Từ thời điểm nhận \ncon cho đến khi con \nđủ 06 tháng tuổi",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1,
+   2
+  ],
+  "drop": [],
+  "issues": [
+   "gold_split_across_bullets_manual",
+   "gold_split_across_bullets_manual"
+  ]
+ },
+ {
+  "id": "alqac_0456",
+  "split": "test",
+  "gold": "Hòa giải",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0492",
+  "split": "test",
+  "gold": "Tuyên Quang",
+  "n_bullets": 4,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0540",
+  "split": "test",
+  "gold": "Hết cuộc đời của người hưởng dụng đầu tiên",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0542",
+  "split": "dev",
+  "gold": "6 tháng",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0544",
+  "split": "test",
+  "gold": "2,5 mét",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0992",
+  "split": "test",
+  "gold": "xác định theo giá thị trường",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0994",
+  "split": "dev",
+  "gold": "ngay tại thời điểm nhận tài sản mua hoặc nhận giấy tờ chứng nhận quyền sở hữu tài sản",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0995",
+  "split": "test",
+  "gold": "quyền nhận hoặc không nhận phần dôi ra",
+  "n_bullets": 4,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0997",
+  "split": "dev",
+  "gold": "xác định tương ứng với thời hạn giao tài sản",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0998",
+  "split": "dev",
+  "gold": "tại thời điểm nhận tài sản",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_0999",
+  "split": "test",
+  "gold": "kể từ thời điểm hoàn thành thủ tục đăng ký",
+  "n_bullets": 4,
+  "keep": [
+   1,
+   3
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1000",
+  "split": "test",
+  "gold": "cho đến khi hoàn thành thủ tục đăng ký",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1001",
+  "split": "dev",
+  "gold": "xác định theo chi phí đã được công bố, quy định của cơ quan có thẩm quyền hoặc theo tiêu chuẩn ngành nghề",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1002",
+  "split": "test",
+  "gold": "quyền hủy bỏ hợp đồng và yêu cầu bên bán bồi thường thiệt hại",
+  "n_bullets": 4,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1003",
+  "split": "test",
+  "gold": "quyền yêu cầu giảm giá, đổi vật có khuyết tật lấy vật khác hoặc trả lại vật và lấy lại tiền",
+  "n_bullets": 4,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1004",
+  "split": "test",
+  "gold": "nếu chứng minh được thiệt hại xảy ra do lỗi của bên mua",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1007",
+  "split": "test",
+  "gold": "sự thỏa thuận giữa các bên, theo đó các bên giao tài sản và chuyển quyền sở hữu đối với tài sản cho nhau",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1008",
+  "split": "test",
+  "gold": "kể từ thời điểm chuyển giao tài sản",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1009",
+  "split": "test",
+  "gold": "có thể trả bằng tiền theo trị giá của vật đã vay tại địa điểm và thời điểm trả nợ, nếu được bên cho vay đồng ý",
+  "n_bullets": 3,
+  "keep": [
+   1,
+   2
+  ],
+  "drop": [
+   0
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1010",
+  "split": "dev",
+  "gold": "khi trả lại tài sản thuê",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1012",
+  "split": "test",
+  "gold": "tài sản do các thành viên đóng góp, cùng tạo lập và tài sản khác theo quy định của pháp luật",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   2,
+   3
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1014",
+  "split": "test",
+  "gold": "quyền giảm tiền dịch vụ và yêu cầu bồi thường thiệt hại",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "drop": [],
+  "issues": [
+   "gold_split_across_bullets_manual",
+   "gold_split_across_bullets_manual"
+  ]
+ },
+ {
+  "id": "alqac_1015",
+  "split": "test",
+  "gold": "quyền đơn phương chấm dứt thực hiện hợp đồng và yêu cầu bồi thường thiệt hại",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1,
+   2
+  ],
+  "drop": [
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1017",
+  "split": "test",
+  "gold": "bồi thường thiệt hại xảy ra cho bên đặt gia công",
+  "n_bullets": 3,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1018",
+  "split": "test",
+  "gold": "áp dụng mức tiền công trung bình đối với việc tạo ra sản phẩm cùng loại tại địa điểm gia công và vào thời điểm trả tiền",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1022",
+  "split": "dev",
+  "gold": "không",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1023",
+  "split": "test",
+  "gold": "người bị thiệt hại được hưởng bồi thường từ thời điểm mất hoàn toàn khả năng lao động cho đến khi chết, trừ trường hợp có thỏa thuận khác",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1,
+   2
+  ],
+  "drop": [
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1024",
+  "split": "test",
+  "gold": "người đang chiếm hữu, sử dụng, quản lý di sản",
+  "n_bullets": 4,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1025",
+  "split": "dev",
+  "gold": "trước thời điểm phân chia di sản",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1026",
+  "split": "test",
+  "gold": "30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế",
+  "n_bullets": 5,
+  "keep": [
+   0,
+   1,
+   4
+  ],
+  "drop": [
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1027",
+  "split": "dev",
+  "gold": "phải được người làm chứng lập thành văn bản và có công chứng hoặc chứng thực",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1028",
+  "split": "test",
+  "gold": "có chứng nhận của cơ quan lãnh sự, đại diện ngoại giao Việt Nam ở nước đó",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   3
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1029",
+  "split": "dev",
+  "gold": "phần bổ sung",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1030",
+  "split": "test",
+  "gold": "chia lại theo di chúc nếu người thừa kế theo di chúc yêu cầu",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1031",
+  "split": "dev",
+  "gold": "từ thời điểm mở thừa kế",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1,
+   2
+  ],
+  "drop": [
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1032",
+  "split": "test",
+  "gold": "không",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   2,
+   3
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1034",
+  "split": "test",
+  "gold": "di sản được chia đều cho những người được chỉ định trong di chúc, trừ trường hợp có thỏa thuận khác",
+  "n_bullets": 5,
+  "keep": [
+   0,
+   1,
+   2
+  ],
+  "drop": [
+   3,
+   4
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1075",
+  "split": "dev",
+  "gold": "Giao dịch dân sự",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": [
+   "question_restatement_b3",
+   "meaning_split_replace_all"
+  ]
+ },
+ {
+  "id": "alqac_1077",
+  "split": "test",
+  "gold": "Điều 117",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1078",
+  "split": "dev",
+  "gold": "02 năm",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1079",
+  "split": "dev",
+  "gold": "không có yêu cầu tuyên bố giao dịch dân sự vô hiệu",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1080",
+  "split": "dev",
+  "gold": "Điều 123 và Điều 124",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1082",
+  "split": "test",
+  "gold": "Cha, mẹ",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1083",
+  "split": "test",
+  "gold": "Cha, mẹ",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1085",
+  "split": "dev",
+  "gold": "ba trăm sáu mươi lăm ngày",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": [
+   "empty_meta_bullet_b2"
+  ]
+ },
+ {
+  "id": "alqac_1086",
+  "split": "dev",
+  "gold": "sáu tháng",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1087",
+  "split": "dev",
+  "gold": "ba mươi ngày",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1088",
+  "split": "dev",
+  "gold": "mười lăm ngày",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1089",
+  "split": "dev",
+  "gold": "bảy ngày",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1090",
+  "split": "dev",
+  "gold": "hai mươi tư giờ",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1091",
+  "split": "dev",
+  "gold": "sáu mươi phút",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1092",
+  "split": "dev",
+  "gold": "sáu mươi giây",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1093",
+  "split": "dev",
+  "gold": "ngày tiếp theo liền kề của ngày xảy ra sự kiện đó",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1094",
+  "split": "test",
+  "gold": "quyền định đoạt tài sản",
+  "n_bullets": 3,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1095",
+  "split": "test",
+  "gold": "quyền sử dụng",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1096",
+  "split": "test",
+  "gold": "quyền chiếm hữu",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": [
+   "question_restatement_b2"
+  ]
+ },
+ {
+  "id": "alqac_1097",
+  "split": "test",
+  "gold": "Quyền đối với bất động sản liền kề",
+  "n_bullets": 4,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2,
+   3
+  ],
+  "issues": [
+   "question_restatement_b3"
+  ]
+ },
+ {
+  "id": "alqac_1098",
+  "split": "test",
+  "gold": "Quyền hưởng dụng",
+  "n_bullets": 4,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1,
+   3
+  ],
+  "issues": [
+   "question_restatement_b2"
+  ]
+ },
+ {
+  "id": "alqac_1099",
+  "split": "test",
+  "gold": "Quyền bề mặt",
+  "n_bullets": 4,
+  "keep": [
+   1,
+   3
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1100",
+  "split": "dev",
+  "gold": "từ 30 năm trở lên",
+  "n_bullets": 4,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1102",
+  "split": "test",
+  "gold": "Chiếm hữu ngay tình",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": [
+   "inverted_lead_in_b3"
+  ]
+ },
+ {
+  "id": "alqac_1103",
+  "split": "test",
+  "gold": "Chiếm hữu không ngay tình",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": [
+   "inverted_lead_in_b3"
+  ]
+ },
+ {
+  "id": "alqac_1104",
+  "split": "test",
+  "gold": "người chiếm hữu không ngay tình",
+  "n_bullets": 4,
+  "keep": [
+   1,
+   3
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1105",
+  "split": "test",
+  "gold": "phù hợp với mục đích, nội dung của giao dịch",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1106",
+  "split": "test",
+  "gold": "người có năng lực hành vi dân sự",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1108",
+  "split": "test",
+  "gold": "Nhà nước",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1113",
+  "split": "test",
+  "gold": "theo thỏa thuận",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1114",
+  "split": "test",
+  "gold": "theo tập quán",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1115",
+  "split": "test",
+  "gold": "chủ sở hữu chung khác",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   2,
+   3
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1116",
+  "split": "test",
+  "gold": "03 tháng",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1117",
+  "split": "test",
+  "gold": "01 tháng",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1118",
+  "split": "test",
+  "gold": "Nhà nước",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1119",
+  "split": "test",
+  "gold": "các chủ sở hữu còn lại",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1120",
+  "split": "test",
+  "gold": "Nhà nước",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1121",
+  "split": "test",
+  "gold": "các chủ sở hữu còn lại",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1122",
+  "split": "test",
+  "gold": "các chủ sở hữu còn lại",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1123",
+  "split": "test",
+  "gold": "các chủ sở hữu còn lại",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1124",
+  "split": "test",
+  "gold": "thời điểm có được tài sản đó",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1125",
+  "split": "test",
+  "gold": "thời điểm có được tài sản đó",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1126",
+  "split": "test",
+  "gold": "thời điểm có được tài sản đó",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1127",
+  "split": "test",
+  "gold": "thời điểm thu được hoa lợi, lợi tức đó",
+  "n_bullets": 3,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1128",
+  "split": "test",
+  "gold": "thời điểm thu được hoa lợi, lợi tức đó",
+  "n_bullets": 3,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1129",
+  "split": "test",
+  "gold": "thời điểm thu được hoa lợi, lợi tức đó",
+  "n_bullets": 3,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1130",
+  "split": "test",
+  "gold": "thời điểm thu được hoa lợi, lợi tức đó",
+  "n_bullets": 3,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1132",
+  "split": "test",
+  "gold": "Nhà nước",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1133",
+  "split": "test",
+  "gold": "01 năm",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1134",
+  "split": "test",
+  "gold": "05 năm",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1135",
+  "split": "test",
+  "gold": "phải thông báo hoặc trả lại ngay cho chủ sở hữu",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1136",
+  "split": "test",
+  "gold": "phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất hoặc cơ quan nhà nước có thẩm quyền khác theo quy định của pháp luật",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1139",
+  "split": "test",
+  "gold": "người tìm thấy",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1140",
+  "split": "test",
+  "gold": "phải thông báo hoặc trả lại tài sản cho người đó",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1141",
+  "split": "test",
+  "gold": "phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1142",
+  "split": "dev",
+  "gold": "phải nuôi giữ và báo ngay cho Ủy ban nhân dân cấp xã nơi người đó cư trú",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1143",
+  "split": "dev",
+  "gold": "phải thanh toán tiền công nuôi giữ và các chi phí khác cho người bắt được gia súc",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1,
+   3
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1144",
+  "split": "dev",
+  "gold": "06 tháng",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1145",
+  "split": "dev",
+  "gold": "01 năm",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1146",
+  "split": "dev",
+  "gold": "01 tháng",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1148",
+  "split": "test",
+  "gold": "01 tháng",
+  "n_bullets": 3,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1149",
+  "split": "test",
+  "gold": "quyền sở hữu đối với tài sản đó chấm dứt",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1151",
+  "split": "test",
+  "gold": "thời điểm bản án, quyết định của Tòa án, cơ quan nhà nước có thẩm quyền khác có hiệu lực pháp luật",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1152",
+  "split": "test",
+  "gold": "Quyền đối với bất động sản liền kề",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1153",
+  "split": "dev",
+  "gold": "do địa thế tự nhiên, theo quy định của luật, theo thỏa thuận hoặc theo di chúc",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1,
+   2
+  ],
+  "drop": [],
+  "issues": [
+   "gold_split_across_bullets_manual",
+   "gold_split_across_bullets_manual"
+  ]
+ },
+ {
+  "id": "alqac_1154",
+  "split": "test",
+  "gold": "mọi cá nhân, pháp nhân",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1355",
+  "split": "test",
+  "gold": "quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội, đạo đức xã hội, sức khỏe của cộng đồng.",
+  "n_bullets": 4,
+  "keep": [
+   1,
+   2
+  ],
+  "drop": [
+   0,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1357",
+  "split": "test",
+  "gold": "có thể áp dụng tập quán nhưng tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này.",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1361",
+  "split": "dev",
+  "gold": "được khuyến khích.",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1363",
+  "split": "dev",
+  "gold": "Điều 3 và Điều 10",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1,
+   2
+  ],
+  "drop": [],
+  "issues": [
+   "gold_split_across_bullets_manual",
+   "gold_split_across_bullets_manual"
+  ]
+ },
+ {
+  "id": "alqac_1364",
+  "split": "dev",
+  "gold": "luật có quy định khác.",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1368",
+  "split": "dev",
+  "gold": "Điều 3",
+  "n_bullets": 3,
+  "keep": [
+   1,
+   2
+  ],
+  "drop": [
+   0
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1369",
+  "split": "dev",
+  "gold": "luật có quy định khác.",
+  "n_bullets": 3,
+  "keep": [
+   2
+  ],
+  "drop": [
+   0,
+   1
+  ],
+  "issues": [
+   "question_restatement_b1",
+   "question_restatement_b2"
+  ]
+ },
+ {
+  "id": "alqac_1370",
+  "split": "test",
+  "gold": "tôn trọng, bảo vệ quyền dân sự của cá nhân, pháp nhân.",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1371",
+  "split": "test",
+  "gold": "pháp luật tố tụng tại Tòa án hoặc trọng tài.",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1372",
+  "split": "test",
+  "gold": "Điều 5 và Điều 6",
+  "n_bullets": 3,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2
+  ],
+  "issues": [
+   "question_restatement_b1"
+  ]
+ },
+ {
+  "id": "alqac_1375",
+  "split": "test",
+  "gold": "khả năng của cá nhân có quyền dân sự và nghĩa vụ dân sự.",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1376",
+  "split": "test",
+  "gold": "từ khi người đó sinh ra và chấm dứt khi người đó chết.",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1378",
+  "split": "test",
+  "gold": "không bị hạn chế, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1379",
+  "split": "test",
+  "gold": "là khả năng của cá nhân bằng hành vi của mình xác lập, thực hiện quyền, nghĩa vụ dân sự.",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1380",
+  "split": "test",
+  "gold": "người từ đủ mười tám tuổi trở lên.",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1382",
+  "split": "test",
+  "gold": "người chưa đủ mười tám tuổi.",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   2,
+   3
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1383",
+  "split": "test",
+  "gold": "người đại diện theo pháp luật của người đó",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1386",
+  "split": "test",
+  "gold": "người đại diện theo pháp luật",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1390",
+  "split": "test",
+  "gold": "xác định theo họ, tên khai sinh của người đó.",
+  "n_bullets": 5,
+  "keep": [
+   1
+  ],
+  "drop": [
+   0,
+   2,
+   3,
+   4
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1392",
+  "split": "dev",
+  "gold": "không",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1400",
+  "split": "dev",
+  "gold": "bất khả xâm phạm và được pháp luật bảo vệ.",
+  "n_bullets": 4,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2,
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1402",
+  "split": "dev",
+  "gold": "giới tính của người đó bị khuyết tật bẩm sinh hoặc chưa định hình chính xác mà cần có sự can thiệp của y học nhằm xác định rõ giới tính.",
+  "n_bullets": 4,
+  "keep": [
+   0,
+   1,
+   2
+  ],
+  "drop": [
+   3
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1414",
+  "split": "test",
+  "gold": "Lợi tức là khoản lợi thu được từ việc khai thác tài sản.",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1415",
+  "split": "test",
+  "gold": "Nơi cư trú của cá nhân là nơi người đó thường xuyên sinh sống.",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1417",
+  "split": "test",
+  "gold": "Pháp nhân thương mại là pháp nhân có mục tiêu chính là tìm kiếm lợi nhuận và lợi nhuận được chia cho các thành viên.",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1418",
+  "split": "test",
+  "gold": "1. Pháp nhân phi thương mại là pháp nhân không có mục tiêu chính là tìm kiếm lợi nhuận; nếu có lợi nhuận thì cũng không được phân chia cho các thành viên.",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1421",
+  "split": "test",
+  "gold": "Chi nhánh, văn phòng đại diện là đơn vị phụ thuộc của pháp nhân, không phải là pháp nhân.",
+  "n_bullets": 6,
+  "keep": [
+   0,
+   2
+  ],
+  "drop": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1427",
+  "split": "test",
+  "gold": "Hoa lợi là sản vật tự nhiên mà tài sản mang lại.",
+  "n_bullets": 3,
+  "keep": [
+   0
+  ],
+  "drop": [
+   1,
+   2
+  ],
+  "issues": []
+ },
+ {
+  "id": "alqac_1428",
+  "split": "test",
+  "gold": "Vật chính là vật độc lập, có thể khai thác công dụng theo tính năng.",
+  "n_bullets": 3,
+  "keep": [
+   0,
+   1
+  ],
+  "drop": [
+   2
+  ],
+  "issues": []
+ }
+]

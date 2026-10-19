@@ -1,0 +1,427 @@
+[
+ {
+  "law_id": "91/2015/QH13",
+  "name_vi": "Bộ luật Dân sự 2015",
+  "name_source": "corpus first article (2026 corpus)",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 689,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": 202,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": 187,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)",
+   "2026 (law corpus, LJP task)",
+   "ViRE ALQAC.csv (year unknown, matched by text)"
+  ]
+ },
+ {
+  "law_id": "01/VBHN-VPQH",
+  "name_vi": "Bộ luật Hình sự (văn bản hợp nhất 01/VBHN-VPQH năm 2017)",
+  "name_source": "web search",
+  "type": "luat",
+  "type_note": "văn bản hợp nhất",
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 159,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "45/2019/QH14",
+  "name_vi": "Bộ luật Lao động 2019",
+  "name_source": "prior knowledge, not web-verified",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 80,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "24/2018/QH14",
+  "name_vi": "Luật An ninh mạng 2018",
+  "name_source": "prior knowledge, not web-verified",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 79,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "54/2010/QH12",
+  "name_vi": "Luật Trọng tài thương mại 2010",
+  "name_source": "prior knowledge, not web-verified",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 19,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "68/2020/QH14",
+  "name_vi": "Luật Cư trú 2020",
+  "name_source": "web search",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 17,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "52/2014/QH13",
+  "name_vi": "Luật Hôn nhân và gia đình 2014",
+  "name_source": "corpus first article (2026 corpus + VMTEB row)",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 133,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": 16,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": 1,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)",
+   "2026 (law corpus, LJP task)",
+   "ViRE ALQAC.csv (year unknown, matched by text)"
+  ]
+ },
+ {
+  "law_id": "73/2021/QH14",
+  "name_vi": "Luật Phòng, chống ma túy 2021",
+  "name_source": "corpus first article (VMTEB corpus row via WebFetch)",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 13,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "05/2022/QH15",
+  "name_vi": "Luật Điện ảnh 2022",
+  "name_source": "web search",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 12,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "43/2019/QH14",
+  "name_vi": "Luật Giáo dục 2019",
+  "name_source": "prior knowledge, not web-verified",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 12,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "09/2017/QH14",
+  "name_vi": "Luật Du lịch 2017",
+  "name_source": "web search",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 7,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "58/2010/QH12",
+  "name_vi": "Luật Viên chức 2010",
+  "name_source": "prior knowledge, not web-verified",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": null,
+  "n_articles_corpus_source": null,
+  "n_questions_referencing": 4,
+  "n_questions_source": "VMTEB-ALQAC qrels rows (hand-tallied via HF datasets-server)",
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "VMTEB-ALQAC (ALQAC-derived, year(s) unknown)"
+  ]
+ },
+ {
+  "law_id": "02/2011/QH13",
+  "name_vi": "Luật Khiếu nại 2011",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 70,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "100/2015/QH13",
+  "name_vi": "Bộ luật Hình sự 2015",
+  "name_source": "corpus first article (2026 corpus)",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 426,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": 153,
+  "source_years": [
+   "2026 (law corpus, LJP task)",
+   "ViRE ALQAC.csv (year unknown, matched by text)"
+  ]
+ },
+ {
+  "law_id": "19/2011/NĐ-CP",
+  "name_vi": "Nghị định quy định chi tiết thi hành một số điều của Luật Nuôi con nuôi",
+  "name_source": "corpus first article (partly inferred)",
+  "type": "nghi_dinh",
+  "type_note": null,
+  "n_articles_in_corpus": 52,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "24/2012/NĐ-CP",
+  "name_vi": "Nghị định về quản lý hoạt động kinh doanh vàng",
+  "name_source": "corpus first article",
+  "type": "nghi_dinh",
+  "type_note": null,
+  "n_articles_in_corpus": 23,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "26/2008/QH12",
+  "name_vi": "Luật Thi hành án dân sự 2008",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 183,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "326/2016/UBTVQH14",
+  "name_vi": "Nghị quyết 326/2016/UBTVQH14 về án phí, lệ phí Tòa án",
+  "name_source": "corpus first article",
+  "type": "other",
+  "type_note": "Nghị quyết UBTVQH",
+  "n_articles_in_corpus": 48,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "37/2015/NĐ-CP",
+  "name_vi": "Nghị định quy định chi tiết về hợp đồng xây dựng",
+  "name_source": "corpus first article",
+  "type": "nghi_dinh",
+  "type_note": null,
+  "n_articles_in_corpus": 54,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "39/2009/QH12",
+  "name_vi": "Luật Người cao tuổi 2009",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 31,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "45/2013/QH13",
+  "name_vi": "Luật Đất đai 2013",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 212,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "47/2010/QH12",
+  "name_vi": "Luật Các tổ chức tín dụng 2010",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 163,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "50/2014/QH13",
+  "name_vi": "Luật Xây dựng 2014",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 168,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "52/2010/QH12",
+  "name_vi": "Luật Nuôi con nuôi 2010",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 52,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "60/2014/QH13",
+  "name_vi": "Luật Hộ tịch 2014",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 77,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "66/2014/QH13",
+  "name_vi": "Luật Kinh doanh bất động sản 2014",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 82,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "92/2015/QH13",
+  "name_vi": "Bộ luật Tố tụng dân sự 2015",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 517,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ },
+ {
+  "law_id": "93/2015/QH13",
+  "name_vi": "Luật Tố tụng hành chính 2015",
+  "name_source": "corpus first article",
+  "type": "luat",
+  "type_note": null,
+  "n_articles_in_corpus": 372,
+  "n_articles_corpus_source": "ALQAC 2026 corpus_law_pub.json",
+  "n_questions_referencing": null,
+  "n_questions_source": null,
+  "n_questions_vire_alqac_csv_matched": null,
+  "source_years": [
+   "2026 (law corpus, LJP task)"
+  ]
+ }
+]

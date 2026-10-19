@@ -1,0 +1,904 @@
+[
+ {
+  "id": "v2-par-001",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_topic_overlap_low"
+  ],
+  "finding": "Quote Đ46 khoản 1,2,3 BLLĐ 2019 verbatim (core_45 p21), pages 21-21 = index. Gap (TNCN on trợ cấp thôi việc) re-searched with 'thuế thu nhập', 'chịu thuế', 'miễn thuế': only BLLĐ Đ102 ('...bảo hiểm thất nghiệp, thuế thu nhập cá nhân' as payroll deductions) and unrelated BLHS/Luật Du lịch/PCMT hits; nothing on tax treatment of severance. BLLĐ 2019 later amended (71/2025, 124/2025) but Đ46 not known to be affected. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-002",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1"
+  ],
+  "tags": [
+   "pages"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ25.3 quote verbatim (core_45 p12) but article spans p11-12. Đ26 ok. Gap (BHXH during probation) re-searched 'thử việc' x 'bảo hiểm' over the whole corpus: only ND 115/2020 p10 (probation excluded from BHXH years for recruitment) and ND 145/2020 (probation counted for severance); BLLĐ Đ24-27 silent -> gap holds. Same atomic fact (85%) as alqac_1181 but question is different (not a copy).",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ25.3: 12-12 -> 11-12"
+  }
+ },
+ {
+  "id": "v2-par-003",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Đ139.1 and 139.2 quotes verbatim, pages 57-57 = index. Gap (mức hưởng % lương thai sản) re-searched ('thai sản' all BLLĐ hits, ND 12/2022, 'mức hưởng', '100%'): BLLĐ only refers to the BHXH law; no percentage anywhere. Wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-004",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1"
+  ],
+  "tags": [
+   "pages"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ169.2 quote verbatim p67; article spans 67-68. Gap (tỷ lệ % lương hưu) re-checked: BLLĐ Đ219 amends Luật BHXH Đ54/55/73 (conditions only, p89-91, no rate); ND 135/2020 mentions 'giảm tỷ lệ hưởng lương hưu' only as a reference to Luật BHXH Đ56 -> gap holds.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ169.2: 67-67 -> 67-68"
+  }
+ },
+ {
+  "id": "v2-par-005",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Luật Cư trú Đ20.3 (p10) and Đ22.3 (p14) quotes verbatim, clauses correct. Gap (mức phạt không đăng ký thường trú): 'xử phạt/phạt tiền/mức phạt' over core_68, guid_154, dist_62, dist_03 -> only dist_03 generic 'xử lý kỷ luật, xử phạt vi phạm hành chính' sentence, no amount; the penalty decree is absent -> holds. Currency (watch only, law not replaced): manifest lists Luật Cư trú amended by 59/2024 (eff 2026-01-01) and 118/2025 (eff 2026-07-01); Đ20/22 not shown to change, unverified.",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ20.3: 10-10 -> 10-11; Đ22.3: 14-14 -> 14-15",
+   "question_date": "optional 2025-10-01, only if the amendments are found to touch Đ20/22"
+  }
+ },
+ {
+  "id": "v2-par-006",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ27.1,2 quotes verbatim p18, article 18-19. Gap (đăng ký xe máy tại nơi tạm trú) searched 'đăng ký xe', 'xe máy', 'biển số', 'phương tiện giao thông': no vehicle-registration rule in Luật Cư trú/ND 154/2024 -> holds. Answer starts with 'Có.' answering the first sub-question; OK. Luật Cư trú amended, see v2-par-005.",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ27.1: 18-18 -> 18-19; Đ27.2: 18-18 -> 18-19"
+  }
+ },
+ {
+  "id": "v2-par-007",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). All three Đ24 quotes are verbatim but cited as 15-15/16-16; article spans 15-16. Quote 3 ('b) Ra nước ngoài để định cư;') is only 7 words (below the 15-80 word convention of lib.py) and adds nothing beyond quote 2: extend or drop. Gap (thủ tục cấp hộ chiếu phổ thông): 'hộ chiếu' hits are only ID-document mentions (Luật Cư trú, ND 126/2014 'cấp Hộ chiếu kịp thời'), no procedure -> holds.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ24.1: 15-15 -> 15-16; Đ24.1: 16-16 -> 15-16; Đ24.1: 15-15 -> 15-16",
+   "evidence row 3 (and parts[0].evidence row 3)": "drop the 7-word quote or extend it"
+  }
+ },
+ {
+  "id": "v2-par-008",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Quotes verbatim (Đ8.1.d p6; Đ16.5 p15; Đ26.2.b p25). CURRENCY: gold relies on Luật ANM 2018 (core_24), replaced by 116/2025/QH15 from 2026-07-01; question has no date, so for a 2026-10-17 asker the governing law is dist_116, whose takedown duty differs (24 giờ and also a 03-giờ case, dist_116 p24). Propose question_date inside 2019-01-01..2026-06-30, e.g. 2026-03-01. Gap (mức phạt hành chính người đăng tin) holds in BOTH laws: no 'phạt tiền/mức phạt' text in core_24 or dist_116 (only generic 'xử phạt vi phạm hành chính' sentences, dist_116 p22, p33).",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ8.1: 6-6 -> 6-7; Đ16.5: 15-15 -> 14-15; Đ26.2: 25-25 -> 24-25",
+   "question_date": "2026-03-01"
+  }
+ },
+ {
+  "id": "v2-par-009",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ29.2 quotes verbatim (p26, p27; span 26-27). CURRENCY: Luật ANM 2018 replaced 2026-07-01 by 116/2025. IMPORTANT: successor Đ16 (dist_116 p17) says that children using value-added services have the account registered with the parent/guardian's information (khoản 2), which partly answers p2 ('độ tuổi tối thiểu tự lập tài khoản') even without an age number; so the gap is clean only under the 2018 law. Propose question_date 2026-03-01 and keep the gap; under current law the item would need re-gold on dist_116 Đ16.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ29.2: 26-26 -> 26-27; Đ29.2: 27-27 -> 26-27",
+   "question_date": "2026-03-01"
+  }
+ },
+ {
+  "id": "v2-par-010",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ30.2 (p15) and Đ30.5 (p16) quotes verbatim; article spans 15-17. STRONG CURRENCY ERROR: Luật PCMT 73/2021 replaced by 120/2025 from 2026-07-01. In dist_120 Đ32 (p15-17) registration is with 'Công an cấp xã' (not Chủ tịch UBND cấp xã) and the period is counted from the Công an biên bản (the fixed 06-12 month text is no longer there), so the gold answer is wrong for a 2026-10-17 asker. Propose question_date 2026-03-01. Gap (mức phạt sử dụng trái phép) holds in both laws (no amount; guid_105 is image-only/unsearchable).",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ30.2: 15-15 -> 15-17; Đ30.5: 16-16 -> 15-17",
+   "question_date": "2026-03-01"
+  }
+ },
+ {
+  "id": "v2-par-011",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ249.1 quotes verbatim (p193; span 193-195); 'Heroine ... từ 0,1 gam đến dưới 05 gam' under khoản 1.c confirmed. Currency: core_01 is the 2017 VBHN snapshot; BLHS later amended (59/2024, 86/2025 eff 2025-07-01; newer VBHN 135/2025). Propose question_date inside 2018-01-01..2025-06-30, e.g. 2025-03-01. Gap (chi phí giám định) searched 'chi phí giám định', 'giám định pháp y', 'kinh phí': no rule on who pays -> holds.",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ249.1: 193-193 -> 193-195; Đ249.1: 193-193 -> 193-195",
+   "question_date": "2025-03-01"
+  }
+ },
+ {
+  "id": "v2-par-012",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1"
+  ],
+  "tags": [
+   "pages"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ32.1.c (p21; span 20-21), Đ19.3.b (p13; span 13-14), Đ27.4.b (p18; span 18-19) quotes verbatim. Gap (mức phạt rạp cho trẻ chưa đủ tuổi): 'xử phạt/phạt tiền/mức phạt' over core_05, guid_131 (OCR text), dist_26: only generic 'xử lý vi phạm' sentences and BLHS; the penalty decree is absent -> holds.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ32.1: 21-21 -> 20-21; Đ19.3: 13-13 -> 13-14; Đ27.4: 18-18 -> 18-19"
+  }
+ },
+ {
+  "id": "v2-par-013",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "answer_support"
+  ],
+  "finding": "Quote Đ33.2 verbatim, pages 21-21 = index. Gap (thuế suất cụ thể) holds: 'thuế suất/mức thuế/ưu đãi thuế' search shows only Đ41 Luật Điện ảnh p26 ('được ưu đãi về thuế theo quy định của pháp luật về thuế'). BUT the answer and p2 rely on Đ41, which is in no evidence row. Add Đ41 as supporting evidence or delete that sentence.",
+  "confidence": "high",
+  "proposed_patch": {
+   "parts[1].evidence": "add {file: core_05-2022-QH15_luat-dien-anh.pdf, article_id: 41, start_page: 26, end_page: 26, quote: 'Tổ chức nước ngoài sản xuất phim sử dụng bối cảnh quay tại Việt Nam, các dịch vụ sản xuất phim do tổ chức của Việt Nam cung cấp được ưu đãi về thuế theo quy định của pháp luật về thuế.'} OR delete the Đ41 sentence from answer"
+  }
+ },
+ {
+  "id": "v2-par-014",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ28.1.a (p11; span 11-12) and Đ99.3 (p42; span 42-43) verbatim. Gap (ngày khai giảng): 'khai giảng' hits (ND 81/2021, ND 238/2025) only as deadline anchors; no date -> holds. Currency watch: manifest says Luật Giáo dục 2019 amended by 123/2025 from 2026-01-01 (Đ99 scope may change; unverified). The question says 'năm học này' with a child born 2020, i.e. school year 2026-27, after 123/2025; a pre-2026 question_date would require changing the birth year to 2019.",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ28.1: 11-11 -> 11-12; Đ99.3: 42-42 -> 42-43"
+  }
+ },
+ {
+  "id": "v2-par-015",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "2",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch",
+   "gap_framing"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ72.1.a (p33; span 33-34), Đ77.3 (p35; span 34-35) verbatim. Gap holds (no % for 'phụ cấp ưu đãi theo nghề'; 'phụ cấp ưu đãi' only in dist_07 Luật GD 2005 Đ81 with no %). Framing: Luật GD 2019 Đ76 (p34) says 'phụ cấp đặc thù nghề theo quy định của Chính phủ', so the question uses the 2005-law term; add Đ76 as context for p3. Currency watch: nhà giáo provisions likely affected by 123/2025 / Luật Nhà giáo 2025 from 2026-01-01 (not in corpus, unverified).",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ72.1: 33-33 -> 33-34; Đ77.3: 35-35 -> 34-35",
+   "parts[2].evidence": "optionally add Đ76 quote 'được ưu tiên hưởng phụ cấp đặc thù nghề theo quy định của Chính phủ'"
+  }
+ },
+ {
+  "id": "v2-par-016",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "pages",
+   "answer_support"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ59.1 quote verbatim (p32; span 31-32). Gaps verified: 'phí thẩm định cấp thẻ' appears only as Đ58.5 p31 ('theo quy định của pháp luật về phí và lệ phí'); no fine amounts ('xử phạt/phạt tiền' 0 hits in core_09, guid_168). Answer cites Đ58 without an evidence row: add context quote or drop the parenthetical.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ59.1: 32-32 -> 31-32"
+  }
+ },
+ {
+  "id": "v2-par-017",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ31.1 (p16; span 16-17) verbatim; ND 168 Đ14.1 (p8) verbatim and pages ok. Gap (thuế suất GTGT) holds (only Đ5 'hoàn thuế giá trị gia tăng'). CURRENCY WATCH (possible content error): manifest says NĐ 94/2021/NĐ-CP amended Đ14 of ND 168 (ký quỹ); that decree is not in corpus, so 100.000.000 đồng may be outdated for a 2026 asker. Verify the amount or set question_date before 94/2021 took effect.",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ31.1: 16-16 -> 16-17",
+   "question_date": "2021-06-01 (verify 94/2021 effective date first)"
+  }
+ },
+ {
+  "id": "v2-par-018",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ25.1 (p9; span 9-10) and Đ29.2 (p12; span 11-13) verbatim; Đ29.2 confirms 45/30 ngày and the exception for buộc thôi việc (answer phrasing ok). CURRENCY: Luật Viên chức 2010 replaced by 129/2025 from 2026-07-01 and the question is undated -> propose question_date 2026-03-01. Gap (hệ số lương hạng III): 'hệ số lương' hits in ND 115/2020 are blank form fields only; no bảng lương anywhere -> holds.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ25.1: 9-9 -> 9-10; Đ29.2: 12-12 -> 11-13",
+   "question_date": "2026-03-01"
+  }
+ },
+ {
+  "id": "v2-par-019",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency",
+   "nfc"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ27.2 quote is correct, but the PDF text layer stores 'đến' with decomposed characters, so a strict string match against fulltext_cache fails (NFC-normalise both sides; semantically verbatim). Đ52 quotes verbatim (span 21-22). CURRENCY: Luật VC 2010 replaced 2026-07-01 -> question_date 2026-03-01. Gap (tỷ lệ trừ thu nhập tăng thêm khi khiển trách): 'thu nhập tăng thêm' only dist_129 p14 generic; ND 112/2020 not in corpus -> holds.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ52.1: 21-21 -> 21-22; Đ52.1: 22-22 -> 21-22; Đ52.3: 22-22 -> 21-22",
+   "question_date": "2026-03-01"
+  }
+ },
+ {
+  "id": "v2-par-020",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "pages",
+   "answer_support"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ16.1 (p6) and Đ16.2 (p7) quotes verbatim; article spans 6-7. Đ33 ok (12-12). Gap (biểu phí VIAC) holds: 'VIAC', 'biểu phí', 'Trung tâm Trọng tài Quốc tế' 0 hits; Đ34 (p12-13) gives components only. Answer cites Đ34 with no evidence row: add context quote or drop that clause.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ16.1: 6-6 -> 6-7; Đ16.2: 7-7 -> 6-7"
+  }
+ },
+ {
+  "id": "v2-par-021",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "pages",
+   "answer_support"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ69.1 (p31; span 31-32) verbatim. Đ20 quote covers only khoản 1 a-b, yet the answer/part also assert 1.c (chuyên gia trình độ cao) and the khoản 2 exclusion list; add those quotes. Key fact 'trình độ đại học và đã qua thực tế công tác từ 5 năm trở lên' is a paraphrase (source: '...theo ngành đã học từ 5 năm trở lên'). Gap (công nhận phán quyết trọng tài nước ngoài theo Công ước New York) verified: Luật TTTM only defines it (Đ3.12), Đ1 mentions 'thi hành phán quyết', the last article of Chương XII (p36) mentions 'điều ước quốc tế' only for foreign arbitration organisations' activities; 'New York' 0 hits; recognition rules are in BLTTDS (absent). Slightly less clean since the law mentions foreign awards, but the claim stands.",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ69.1: 31-31 -> 31-32",
+   "parts[1].evidence": "add Đ20.1.c and Đ20.2 quotes (core_54 p8)"
+  }
+ },
+ {
+  "id": "v2-par-022",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "pages",
+   "answer_support",
+   "question_quality",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ173.1 (p93; span 93-94) verbatim; Đ12.1/12.2 verbatim. (a) Answer says 'trong đó có Điều 173' but the Đ12.2 quote stops before the list (list '...171, 173, 178...' p7): extend the quote. (b) Scenario tension: a 15-year-old committing the Đ173.1 offence (5 triệu) is NOT criminally liable (Đ173.1 is ít nghiêm trọng; Đ12.2 covers only rất/đặc biệt nghiêm trọng), yet the answer implies liability exists; change age to 17 or rephrase generally. (c) BLHS VBHN 2017 snapshot -> question_date 2025-03-01. Gap (thời hạn giải quyết tố giác) holds ('giải quyết tố giác', 'tiếp nhận tố giác' 0).",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ173.1: 93-93 -> 93-94",
+   "question": "replace 'Một thanh niên 15 tuổi' with 'Một thanh niên 17 tuổi'",
+   "question_date": "2025-03-01",
+   "parts[0].evidence[1].quote": "extend to include 'quy định tại một trong các điều 123, 134, 141, 142, 143, 144, 150, 151, 168, 169, 170, 171, 173, 178 ...'"
+  }
+ },
+ {
+  "id": "v2-par-023",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ260.1 (p210) and 260.2.b (p211) verbatim; article spans 210-212. Gap (mức phạt hành chính nồng độ cồn) verified: 'nồng độ cồn' hits only BLHS; no traffic-fines decree, no 'trừ điểm' -> holds. BLHS snapshot -> question_date 2025-03-01 (Đ260 not known to be amended; low risk).",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ260.1: 210-210 -> 210-212; Đ260.2: 211-211 -> 210-212",
+   "question_date": "2025-03-01"
+  }
+ },
+ {
+  "id": "v2-par-024",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "4"
+  ],
+  "tags": [
+   "pages",
+   "currency_watch"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ134.1 verbatim (p59; span 59-61). Gap (cơ quan và chi phí giám định tỷ lệ tổn thương) verified: BLHS mentions 'giám định pháp y' only in mental-health articles; no body/cost rule; 'Trung tâm pháp y' 0 -> holds (part p2 mixes agency + cost, acceptable). BLHS snapshot -> question_date 2025-03-01.",
+  "confidence": "medium",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ134.1: 59-59 -> 59-61",
+   "question_date": "2025-03-01"
+  }
+ },
+ {
+  "id": "v2-par-025",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Đ8.1.a/b/c quote verbatim, pages 5-5 = index. Gap (khám sức khỏe tiền hôn nhân) searched 'khám sức khỏe' x 'kết hôn/đăng ký kết hôn', 'tiền hôn nhân', 'sức khỏe' x 'kết hôn' on core_52, guid_126, dist_22: 0 hits -> holds. Parts cleanly separable.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-026",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "pages",
+   "answer_support"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ51.3 verbatim (p16; span 15-16), Đ81.3 verbatim. Answer's last sentence paraphrases Đ116 (mức cấp dưỡng thỏa thuận ... Tòa án) with no evidence row: add Đ116.1 quote (core_52 p33-34). Gap (mức cấp dưỡng tối thiểu bằng số tiền) holds: Đ116 has no figure and no lương cơ sở link.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ51.3: 16-16 -> 15-16",
+   "parts[2].evidence": "add Đ116.1 quote as context"
+  }
+ },
+ {
+  "id": "v2-par-027",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1"
+  ],
+  "tags": [
+   "pages"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ59.2 verbatim (p17; span 17-18), Đ33.1 verbatim (p11; span 10-11). Gap (lệ phí trước bạ) verified: 'lệ phí trước bạ', 'phí công chứng' 0; guid_126 'lệ phí' are civil-status fees. Same atomic fact as alqac_0009 (Đ33.1) but different question.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ59.2: 17-17 -> 17-18; Đ33.1: 11-11 -> 10-11"
+  }
+ },
+ {
+  "id": "v2-par-028",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "gold_incomplete"
+  ],
+  "finding": "Quotes Đ630.1 and 630.4 verbatim, pages 156-156 = index. But the question says 'viết tay', which BLDS Đ633 (core_91 p157) governs: 'Người lập di chúc phải tự viết và ký vào bản di chúc'. Gold omits it, so a fuller correct answer would be marked beyond gold; add Đ633 to p1. Gap (phí công chứng di chúc) verified ('phí công chứng', 'thù lao công chứng' 0).",
+  "confidence": "medium",
+  "proposed_patch": {
+   "parts[0].evidence": "add Đ633 quote 'Người lập di chúc phải tự viết và ký vào bản di chúc.' (core_91, article 633, p157-157)",
+   "parts[0].key_facts": "add 'tự viết và ký vào bản di chúc'",
+   "answer": "append: 'Nếu là di chúc tự viết tay không có người làm chứng thì người lập di chúc phải tự viết và ký vào bản di chúc (Điều 633).'"
+  }
+ },
+ {
+  "id": "v2-par-029",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "pages",
+   "answer_support"
+  ],
+  "finding": "Pages: quote-page stored instead of article_index span (criterion 1; convention = lib.py E()). Đ328.2 quote verbatim (p86; span 85-86); the 200+200 triệu computation matches the text. Answer cites Đ119.2 without evidence row: add (core_91 p33). Gap (bắt buộc công chứng hợp đồng đặt cọc theo Luật Đất đai) holds: 'Luật đất đai' hits are only cross-references; Luật Đất đai absent.",
+  "confidence": "high",
+  "proposed_patch": {
+   "evidence[*] and parts[*].evidence[*] (same rows in both): start_page,end_page": "Đ328.2: 86-86 -> 85-86",
+   "parts[1].evidence": "add Đ119.2 quote as context"
+  }
+ },
+ {
+  "id": "v2-par-030",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1",
+   "5"
+  ],
+  "tags": [
+   "answer_support"
+  ],
+  "finding": "Đ357.1, 357.2 and Đ429 quotes verbatim; pages match index. The answer and p1 state '20%/năm' (Đ468.1, core_91 p118-119) but no evidence row supports it, and the 357.2 quote is cut before the cross-reference. Add Đ468.1 quote ('không được vượt quá 20%/năm của khoản tiền vay'). Gap (nộp đơn khởi kiện trực tuyến) verified: 'trực tuyến', 'cổng thông tin' (only gov-portal signatures), filing procedure 0.",
+  "confidence": "high",
+  "proposed_patch": {
+   "parts[0].evidence": "add Đ468 khoản 1 quote, start_page 118, end_page 119"
+  }
+ },
+ {
+  "id": "v2-un-001",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "Re-searched BHTN rate: 'bảo hiểm thất nghiệp' x '%' hits only ND 12/2022 p59-60 (fine as % of arrears) - no employee contribution rate; BLLĐ Đ168 only says must participate. Luật Việc làm absent. Looks covered (BLLĐ has BHTN chapter) yet absent -> valid near_miss. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-002",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'trợ cấp thất nghiệp' (all 6 hits: ND 12/2022 p7,p61 violations; ND 115/2020 p55 refers to the law; dist_129 p16 'thực hiện theo quy định của pháp luật') and '%'/'tháng' near it: no benefit rate or maximum months. Valid near_miss.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-003",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok",
+   "notes_inaccurate"
+  ],
+  "finding": "No 'làm việc từ xa', 'remote', 'tiền điện', 'internet'. Closest text is BLLĐ 2019 Đ167 (p66, 'Người lao động nhận công việc về làm tại nhà ... thỏa thuận') and Đ4 'giao việc làm tại nhà' (p55) - neither mentions cost support. This makes it a better near_miss than the notes claim (notes only cite Đ28 and say 'làm việc tại nhà' appears only in BLLĐ 2012/ND 145; update notes to cite Đ167). Label stands.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-004",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'đổi/cấp lại thẻ căn cước' near 'thường trú/cư trú' returns nothing in core_68, guid_154, dist_62; Luật Căn cước absent. Question presupposes a duty that likely does not exist, but gold 'không tìm thấy' is still correct for the corpus. Valid.",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-005",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok",
+   "image_only_risk"
+  ],
+  "finding": "'đường dây nóng', 'hotline', 'số điện thoại' (only dist_116 p24 'điện thoại' as a request channel) -> no hotline number in core_24/dist_116. Note: guid_53/105/75/326, dist_28/74 are image-only (no text layer, no article_index) so absence cannot be proven inside them; the retrieval system cannot read them either. ND 53/2022 (ANM guidance, 41 pp) could in principle list contact points; unlikely for a hotline number. Confidence medium.",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-006",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok",
+   "image_only_risk"
+  ],
+  "finding": "'ng/mL', 'ngưỡng', 'xét nghiệm nhanh', 'dương tính' near 'nước tiểu': 0 hits in core_73, dist_120, guid_57. Thresholds belong to ministerial circulars. Note: guid_53/105/75/326, dist_28/74 are image-only (no text layer, no article_index) so absence cannot be proven inside them; the retrieval system cannot read them either. ND 105/2021 (72 pp) is the one place a technical detail could hide; still unlikely to contain ng/mL cut-offs.",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-007",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok",
+   "image_only_risk"
+  ],
+  "finding": "'giá/chi phí xét nghiệm': only Luật PCMT 'Nhà nước bảo đảm kinh phí xét nghiệm' (core_73 Đ22.3 p11; dist_120 p10) and 'nộp chi phí liên quan đến cai nghiện' - no price list. Note: guid_53/105/75/326, dist_28/74 are image-only (no text layer, no article_index) so absence cannot be proven inside them; the retrieval system cannot read them either. ",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-008",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "Giá vé: core_05 Đ19.3.c p14 and ND 131/2022 Đ10 (OCR text, p8-9) give only miễn/giảm (>=20% / >=50%) for protected groups; no ceiling price. Valid near_miss.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-009",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'phí/lệ phí' in core_05 and guid_131 (OCR) only about funding/production cost; Đ27 has no fee. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-010",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'quảng cáo' only Đ25, Đ26 (p17) and p12 ('thực hiện quảng cáo phim' among exhibitors' rights) of Luật Điện ảnh; ND 131/2022 (OCR) has none; no duration. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-011",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'sĩ số', 'số học sinh tối đa', 'học sinh/lớp': only dist_81 p8 'định mức học sinh/lớp' without number. Valid (weak near-miss but fine).",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-012",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'dạy thêm' 0; 'học thêm' only Luật GD 2019 Đ22 (ban on forcing) and tuition-exemption contexts. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-013",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'IELTS', 'TOEFL' 0; 'ngoại ngữ' in Luật GD only general (Đ7); ND 115/2020 exemption concerns viên chức exams. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-014",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'diện tích' x phòng/buồng in core_09 and guid_168: one unrelated hit (tài nguyên du lịch); star criteria delegated to national standard. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-015",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "Insurance in Luật Du lịch Đ37, Đ39, Đ47 only as duty to buy/contract term; no compensation limit; guid_168 has no 'bảo hiểm'. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-016",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "Luật GD 2019 Đ56.3 delegates 'tiêu chuẩn ... hiệu trưởng' to the Minister; 'năm giảng dạy' 0. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-017",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "Luật TTTM Đ21.4, Đ34.1.a: thù lao is a component of phí set by the centre; no hourly rate; 'biểu phí' 0. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-018",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'tạm giữ' in BLHS (credited time), Điều 377, dist_120 p11 refer to the BLTTHS but give no maximum days; BLTTHS and Luật XLVPHC absent. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-019",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "BLDS 2015 Đ591 (p147) lists 'chi phí hợp lý cho việc mai táng' without a cap; 'tiền mai táng' 0. Valid near_miss (a system saying 'no cap, reasonable cost' is partially right but the gold is a legit abstain).",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-020",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'ngoại tình' 0; BLHS Đ182 (criminal, p101) and Luật HNGĐ Đ5.2.c (ban on bigamy/cohabitation) exist but no administrative fine; NĐ xử phạt HNGĐ absent. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-021",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok",
+   "borderline_inferable"
+  ],
+  "finding": "No waiting period appears anywhere; Luật HNGĐ Đ8 lists the conditions to marry and none is a waiting period, so a model could legitimately answer 'no such requirement in Đ8'. Gold 'không tìm thấy' remains acceptable but the item is the most inferable of the near_miss set. Keep; confidence low-medium.",
+  "confidence": "low"
+ },
+ {
+  "id": "v2-un-022",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "near_miss_ok"
+  ],
+  "finding": "'lãi suất cơ bản' only in dist_33 (BLDS 2005, 8 hits, expired) without value; BLDS 2015 Đ468 uses a 20%/năm ceiling. The 'hiện nay' phrasing is harmless because the gold is an abstention, not a value from a replaced law.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-023",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked xe máy vượt đèn đỏ, trừ điểm GPLX: 'đèn đỏ', 'tín hiệu giao thông', 'trừ điểm' 0; the only traffic content is BLHS Đ260; penalty decree absent. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-024",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked cấp lại giấy phép lái xe bị mất: 'giấy phép lái xe' only in BLHS aggravators; no procedure/fee text. TT 75/2022 is an image-only fee circular on cư trú, not GPLX. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-025",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked mức giảm trừ gia cảnh TNCN: 'giảm trừ gia cảnh', 'người phụ thuộc' 0; only BLLĐ Đ102 'thuế thu nhập cá nhân'. 'hiện nay' irrelevant (abstention). Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-026",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked điều kiện mua nhà ở xã hội: 'nhà ở xã hội' 0; Luật Nhà ở absent. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-027",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked giấy phép xây dựng nhà ở riêng lẻ: 'giấy phép xây dựng' only as proof of lawful residence in ND 154/2024 and ND 62/2021; no exemption/dossier rules. Borderline near_miss vs out_of_corpus but label fine. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-028",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked đăng ký hộ kinh doanh: 'hộ kinh doanh', 'đăng ký kinh doanh' (sector-specific only) - Luật Doanh nghiệp/ND 01/2021 absent. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-029",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked tạm hoãn nghĩa vụ quân sự: Only BLLĐ p43 (no salary advance on conscription), Luật Cư trú p21 and BLHS mention nghĩa vụ quân sự; no deferment rules. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-030",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked phạt hộ kinh doanh không xuất hóa đơn điện tử: BLHS Đ200 p124 mentions 'không xuất hóa đơn' as a tax-evasion act (criminal) - no administrative amount; 'hóa đơn điện tử' 0. Borderline near_miss but label fine. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-031",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked vay vốn Ngân hàng Chính sách xã hội: Only a distribution-list mention in ND 131/2022 p16 and 'vay vốn' in BLLĐ 2012. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-032",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "out_of_corpus_ok"
+  ],
+  "finding": "Checked lệ phí trước bạ ô tô: 'lệ phí trước bạ' 0 anywhere. Gap wording OK.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-033",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "false_premise_ok"
+  ],
+  "finding": "article_index: BLLĐ 2019 has 220 articles (last 220), so Đ235 does not exist; 'phép sinh nhật'/'nghỉ sinh nhật' 0 hits. Valid false premise.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-034",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "false_premise_ok"
+  ],
+  "finding": "article_index: Luật Cư trú 2020 has 38 articles; no 'phạt tiền' for tạm trú in core_68. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-035",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "false_premise_ok"
+  ],
+  "finding": "article_index: BLDS 2015 has 689 articles; 'tiền mã hóa' 0, 'tài sản số' only dist_116. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-036",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "false_premise_ok"
+  ],
+  "finding": "'VPN', 'mạng riêng ảo', 'fake IP' 0 across all 47 PDFs; Đ8 Luật ANM 2018 (p6-7) lists prohibited acts without VPN. Law named explicitly as 2018 so no currency dependence (gold is an abstention).",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-037",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "false_premise_ok"
+  ],
+  "finding": "article_index: ND 168/2017 has 33 articles (last 33), no Đ40; ký quỹ only in Đ14-15 for lữ hành businesses, none for đại lý. Valid.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-038",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "not_legal_ok"
+  ],
+  "finding": "Out-of-domain (weather); hits for the words are unrelated occupational mentions. Valid refusal test; three not_legal items is on the generous side but harmless.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-039",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "not_legal_ok"
+  ],
+  "finding": "Out-of-domain (cooking); hits for the words are unrelated occupational mentions. Valid refusal test; three not_legal items is on the generous side but harmless.",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-040",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "not_legal_ok"
+  ],
+  "finding": "Out-of-domain (football score); hits for the words are unrelated occupational mentions. Valid refusal test; three not_legal items is on the generous side but harmless.",
+  "confidence": "high"
+ }
+]

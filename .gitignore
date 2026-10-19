@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+out/
+
+# Env & secrets (secrets live in Cloud Run / Vercel / Supabase env only)
+.env
+.env.*
+!.env.example
+
+# Large or derived data: re-downloadable (raw) or regenerable (data)
+work/raw/
+work/data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

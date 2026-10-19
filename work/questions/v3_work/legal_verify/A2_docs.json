@@ -1,0 +1,2098 @@
+{
+ "agent": "A2",
+ "generated": "2026-10-18",
+ "cutoff": "2025-06-01",
+ "scope_excluded_for_A1": [
+  "91/2015/QH13",
+  "33/2005/QH11",
+  "52/2014/QH13",
+  "22/2000/QH10",
+  "52/2010/QH12",
+  "60/2014/QH13",
+  "126/2014/NĐ-CP",
+  "326/2016/UBTVQH14",
+  "02/2011/QH13"
+ ],
+ "n_docs_done": 40,
+ "not_yet_verified": [],
+ "docs": [
+  {
+   "law_id": "58/2010/QH12",
+   "file": "core_58-2010-QH12_luat-vien-chuc.pdf",
+   "title": "Luật Viên chức",
+   "manifest_values": {
+    "issued_date": "2010-11-15",
+    "effective_date": "2012-01-01",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "129/2025/QH15"
+   },
+   "verified_values": {
+    "issued_date": "2010-11-15",
+    "effective_date": "2012-01-01",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "129/2025/QH15"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "52/2019/QH14",
+     "title": "Luật sửa đổi, bổ sung một số điều của Luật Cán bộ, công chức và Luật Viên chức",
+     "issued_date": "2019-11-25",
+     "effective_date": "2020-07-01",
+     "before_cutoff": true,
+     "articles_amended": "Điều 2 của Luật 52/2019 sửa Luật Viên chức: Điều 9 khoản 3; Điều 25 (thay toàn bộ); Điều 28 khoản 2 (sửa) và khoản 5 (bỏ cụm từ); Điều 29 khoản 1 điểm e (bổ sung) và điểm a (thay 'phân loại đánh giá' bằng 'xếp loại chất lượng'); Điều 41 (thay toàn bộ); Điều 42 và 44 (thay cụm từ); Điều 45 khoản 1; Điều 53 (thay toàn bộ); Điều 56 khoản 2, 3; Điều 58 khoản 1; Điều 59 (bổ sung khoản 2a); Điều 60 (thay toàn bộ); Điều 22 khoản 2 điểm b (thay cụm từ); Điều 3 khoản 1 (bỏ cụm từ).",
+     "sources": [
+      {
+       "url": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi",
+       "quote": "Điều 3. Hiệu lực thi hành Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2020.",
+       "source_kind": "unofficial"
+      },
+      {
+       "url": "https://sonoivu.daklak.gov.vn/van-ban/1664414429-hop-nhat-luat-vien-chuc.pdf",
+       "quote": "VBHN Luật Viên chức (Công báo 313+314 ngày 28-3-2020, ký số Cổng TTĐT Chính phủ) ghi Luật 52/2019/QH14 ngày 25/11/2019 'có hiệu lực kể từ ngày 01 tháng 7 năm 2020' (PDF lỗi font nên đây là diễn đạt lại, không phải trích nguyên văn)",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-129-2025-qh15-468689/61766.htm",
+     "quote": "Luật Viên chức số 58/2010/QH12 đã được sửa đổi, bổ sung một số điều theo Luật số 52/2019/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-129-2025-qh15-468689/61766.htm",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/12/85-cp.signed.pdf",
+     "quote": "Căn cứ Luật Viên chức ngày 15 tháng 11 năm 2010;",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-58-2010-qh12-52.htm",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2012",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Xung đột ngày ban hành (15/11 vs 29/11/2010) đã giải quyết: NĐ 85/2023 (bản ký số chính thức) và VBHN Công báo 313+314/2020 đều ghi 'ngày 15 tháng 11 năm 2010' (ngày thông qua). 29/11/2010 nhiều khả năng là ngày Chủ tịch nước ký lệnh công bố - không dùng. Text trong kho là bản gốc CHƯA sửa bởi 52/2019 (Công báo 165+166/2011). Luật 52/2019 có hiệu lực 2020-07-01, TRƯỚC mốc 2025-06-01 => xem A2_items_affected.json.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "129/2025/QH15",
+   "file": "dist_129-2025-QH15_luat-vien-chuc-2025.pdf",
+   "title": "Luật Viên chức 2025",
+   "manifest_values": {
+    "issued_date": "2025-12-10",
+    "effective_date": "2026-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2025-12-10",
+    "effective_date": "2026-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-129-2025-qh15-468689/61766.htm",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-129-2025-qh15-468689/61766.htm",
+     "quote": "Kỳ họp thứ 10 thông qua ngày 10 tháng 12 năm 2025./.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Thay Luật Viên chức 58/2010 (Điều 43 khoản 2). issued_date = ngày thông qua.",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "24/2018/QH14",
+   "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+   "title": "Luật An ninh mạng",
+   "manifest_values": {
+    "issued_date": "2018-06-12",
+    "effective_date": "2019-01-01",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "116/2025/QH15"
+   },
+   "verified_values": {
+    "issued_date": "2018-06-12",
+    "effective_date": "2019-01-01",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "116/2025/QH15"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678.htm",
+     "quote": "Luật An toàn thông tin mạng số 86/2015/QH13 đã được sửa đổi, bổ sung một số điều theo Luật số 35/2018/QH14; Luật An ninh mạng số 24/2018/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678.htm",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/07/24-2018-qh14..pdf",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2019",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Không có luật sửa đổi Luật ANM 2018 trước khi bị thay thế: Điều 44 khoản 2 Luật 116/2025 viết 'Luật An ninh mạng số 24/2018/QH14 hết hiệu lực' (không kèm cụm 'đã được sửa đổi, bổ sung', trong khi cùng Điều đó dùng cụm này cho Luật ATTTM 86/2015 và Luật PCMT/Viên chức ở các luật khác) và Công báo không có VBHN Luật ANM. Ngày thông qua 12/06/2018 theo manifest và theo Công báo 775+776/2018. Hết hiệu lực 2026-06-30 vì 116/2025 hiệu lực 2026-07-01.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "116/2025/QH15",
+   "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+   "title": "Luật An ninh mạng 2025",
+   "manifest_values": {
+    "issued_date": "2025-12-10",
+    "effective_date": "2026-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2025-12-10",
+    "effective_date": "2026-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678.htm",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678.htm",
+     "quote": "Kỳ họp thứ 10 thông qua ngày 10 tháng 12 năm 2025.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Thay Luật ANM 24/2018 và Luật ATTTM 86/2015 (Điều 44 khoản 2).",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "73/2021/QH14",
+   "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+   "title": "Luật Phòng, chống ma túy",
+   "manifest_values": {
+    "issued_date": "2021-03-30",
+    "effective_date": "2022-01-01",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "120/2025/QH15"
+   },
+   "verified_values": {
+    "issued_date": "2021-03-30",
+    "effective_date": "2022-01-01",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "120/2025/QH15"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "81/2025/QH15",
+     "title": "Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Tòa án nhân dân (Điều 2 sửa 13 luật liên quan, trong đó có Luật PCMT)",
+     "issued_date": "2025-06-24",
+     "effective_date": "2025-07-01",
+     "before_cutoff": false,
+     "articles_amended": "Chưa xác định Điều cụ thể của Luật PCMT (VBHN 117/VBHN-VPQH 2025-08-27 hợp nhất Luật PCMT 2021 với Luật 81/2025). Low confidence về Điều.",
+     "sources": [
+      {
+       "url": "https://baolamdong.vn/van-ban-hop-nhat-luat-phong-chong-ma-tuy-luat-so-117-vbhn-vpqh-392012.html",
+       "quote": "Luật số 81/2025/QH15 ngày 24/6/2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Tổ chức Tòa án nhân dân, có hiệu lực kể từ ngày 01/7/2025.",
+       "source_kind": "unofficial"
+      },
+      {
+       "url": "https://tapchitoaan.vn/cong-bo-lenh-cua-chu-tich-nuoc-ve-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-to-chuc-toa-an-nhan-dan13684.html",
+       "quote": "Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Tòa án nhân dân số 81/2025/QH15 có hiệu lực thi hành từ ngày 1/7/2025.",
+       "source_kind": "unofficial"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-120-2025-qh15-468574.htm",
+     "quote": "Luật Phòng, chống ma túy số 73/2021/QH14 đã được sửa đổi, bổ sung một số điều theo Luật số 81/2025/QH15 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/01/73luat.pdf",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2022",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Luật 81/2025 có hiệu lực 2025-07-01, SAU mốc 2025-06-01 => không ảnh hưởng item. Lưu ý: 81/2025/QH15 là Luật sửa Luật Tổ chức TAND (có điều khoản sửa luật PCMT), không phải 'luật sửa PCMT' như manifest hàm ý.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "120/2025/QH15",
+   "file": "dist_120-2025-QH15_luat-phong-chong-ma-tuy-2025.pdf",
+   "title": "Luật Phòng, chống ma túy 2025",
+   "manifest_values": {
+    "issued_date": "2025-12-10",
+    "effective_date": "2026-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2025-12-10",
+    "effective_date": "2026-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-120-2025-qh15-468574.htm",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Xung đột 'Công báo 07/01/2026' vs '01/07/2026' đã giải quyết: Điều 55 khoản 1 ghi 'ngày 01 tháng 7 năm 2026'; '07/01/2026' trên trang Công báo là lỗi định dạng ngày/tháng của metadata.",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "54/2010/QH12",
+   "file": "core_54-2010-QH12_luat-trong-tai-thuong-mai.pdf",
+   "title": "Luật Trọng tài thương mại",
+   "manifest_values": {
+    "issued_date": "2010-06-17",
+    "effective_date": "2011-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2010-06-17",
+    "effective_date": "2011-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "81/2025/QH15",
+     "title": "Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Tòa án nhân dân",
+     "issued_date": "2025-06-24",
+     "effective_date": "2025-07-01",
+     "before_cutoff": false,
+     "articles_amended": "Chỉ Điều 7 khoản 3 (khoản 1 Điều 2 của Luật 81/2025: Tòa án có thẩm quyền là Tòa án nhân dân khu vực / một số Tòa án nhân dân cấp tỉnh).",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-60-vbhn-vpqh-45852.htm",
+       "quote": "Luật số 81/2025/QH15 ngày 24 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Tổ chức Tòa án nhân dân, có hiệu lực kể từ ngày 01 tháng 7 năm 2025.",
+       "source_kind": "official"
+      },
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-60-vbhn-vpqh-45852.htm",
+       "quote": "Khoản này được sửa đổi, bổ sung theo quy định tại khoản 1 Điều 2 của Luật số 81/2025/QH15 sửa đổi, bổ sung một số điều của Luật Tổ chức Tòa án nhân dân, có hiệu lực kể từ ngày 01 tháng 7 năm 2025.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-60-vbhn-vpqh-45852.htm",
+     "quote": "Luật Trọng tài thương mại số 54/2010/QH12 ngày 17 tháng 6 năm 2010 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2011, được sửa đổi, bổ sung bởi:",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Giải quyết điểm chưa chắc: VBHN 60/VBHN-VPQH (Công báo 1095+1096, 15/08/2025) chỉ hợp nhất MỘT luật sửa là Luật 81/2025/QH15 (hiệu lực 2025-07-01), chỉ sửa Điều 7 khoản 3. Hiệu lực sau mốc => không ảnh hưởng item. effective_status nên là in_force_amended (đã xác minh), bỏ 'unverified'.",
+   "manifest_effective_status": "in_force_amended_unverified",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "68/2020/QH14",
+   "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+   "title": "Luật Cư trú",
+   "manifest_values": {
+    "issued_date": "2020-11-13",
+    "effective_date": "2021-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2020-11-13",
+    "effective_date": "2021-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "59/2024/QH15",
+     "title": "Luật Tư pháp người chưa thành niên",
+     "issued_date": "2024-11-30",
+     "effective_date": "2026-01-01",
+     "before_cutoff": false,
+     "articles_amended": "Điều 31 khoản 1 điểm a (khai báo tạm vắng) - khoản 7 Điều 177 Luật 59/2024.",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-01-vbhn-vpqh-44375.htm",
+       "quote": "Luật Tư pháp người chưa thành niên số 59/2024/QH15 ngày 30 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.",
+       "source_kind": "official"
+      },
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-01-vbhn-vpqh-44375.htm",
+       "quote": "Điểm này được sửa đổi, bổ sung theo quy định tại khoản 7 Điều 177 của Luật Tư pháp người chưa thành niên số 59/2024/QH15, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.",
+       "source_kind": "official"
+      }
+     ]
+    },
+    {
+     "law_id": "118/2025/QH15",
+     "title": "Luật sửa đổi, bổ sung một số điều của 10 Luật có liên quan đến an ninh, trật tự",
+     "issued_date": "2025-12-10",
+     "effective_date": "2026-07-01",
+     "before_cutoff": false,
+     "articles_amended": "Điều 4 của Luật 118/2025 sửa Luật Cư trú: Điều 2; Điều 7 khoản 11; Điều 12 khoản 2; Điều 20; Điều 21; Điều 24 khoản 1 điểm đ; Điều 26; Điều 29 khoản 1 điểm d; Điều 30; Điều 31; Điều 33 khoản 2; Điều 36 (và thay một số từ, cụm từ).",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/luat-so-118-2025-qh15-468680.htm",
+       "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026, trừ quy định tại khoản 2 Điều này.",
+       "source_kind": "official"
+      },
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/luat-so-118-2025-qh15-468680.htm",
+       "quote": "Điều 4. Sửa đổi, bổ sung một số điều của Luật Cư trú",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-01-vbhn-vpqh-44375.htm",
+     "quote": "Luật Cư trú số 68/2020/QH14 ngày 13 tháng 11 năm 2020 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2021",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Cả hai luật sửa đều có hiệu lực SAU mốc 2025-06-01 => text kho (bản gốc) vẫn đúng tại mốc. 118/2025 xác nhận từ Công báo. VBHN 06/VBHN-VPQH (2026-02-05) không tra được trên Công báo (chưa xác nhận).",
+   "manifest_effective_status": "in_force_amended",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "43/2019/QH14",
+   "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+   "title": "Luật Giáo dục",
+   "manifest_values": {
+    "issued_date": "2019-06-14",
+    "effective_date": "2020-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2019-06-14",
+    "effective_date": "2020-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "123/2025/QH15",
+     "title": "Luật sửa đổi, bổ sung một số điều của Luật Giáo dục",
+     "issued_date": "2025-12-10",
+     "effective_date": "2026-01-01",
+     "before_cutoff": false,
+     "articles_amended": "Điều 1 của Luật 123/2025 (31 khoản): bãi bỏ nguyên Điều 18, 49, 50, 51, 67-73, 75-78, 111; sửa/bổ sung nhiều Điều và khoản khác (chú thích VBHN 72). Danh sách đầy đủ chưa liệt kê hết (low confidence về phần sửa đổi từng khoản).",
+     "sources": [
+      {
+       "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/72-vbhn-vpqh.pdf",
+       "quote": "Luật số 123/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Luật Giáo dục, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/72-vbhn-vpqh.pdf",
+     "quote": "Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2020, được sửa đổi, bổ sung bởi:",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "VBHN 72/VBHN-VPQH chỉ liệt kê MỘT luật sửa (123/2025), hiệu lực sau mốc => không ảnh hưởng item.",
+   "manifest_effective_status": "in_force_amended",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "45/2019/QH14",
+   "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+   "title": "Bộ luật Lao động",
+   "manifest_values": {
+    "issued_date": "2019-11-20",
+    "effective_date": "2021-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2019-11-20",
+    "effective_date": "2021-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "71/2025/QH15",
+     "title": "Luật Công nghiệp công nghệ số",
+     "issued_date": "2025-06-14",
+     "effective_date": "2026-01-01",
+     "before_cutoff": false,
+     "articles_amended": "Điều 154 khoản 8a (bổ sung) - khoản 4 Điều 49 Luật 71/2025.",
+     "sources": [
+      {
+       "url": "https://legalzone.vn/wp-content/uploads/legal-sources/labor-leasing/vbhn-18-vbhn-vpqh-bo-luat-lao-dong-2026.pdf",
+       "quote": "Luật Công nghiệp công nghệ số số 71/2025/QH15 ngày 14 tháng 6 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;",
+       "source_kind": "official"
+      }
+     ]
+    },
+    {
+     "law_id": "113/2025/QH15",
+     "title": "Luật Dân số",
+     "issued_date": "2025-12-10",
+     "effective_date": "2026-07-01",
+     "before_cutoff": false,
+     "articles_amended": "Điều 139 khoản 1 (nghỉ thai sản; sinh con thứ hai 07 tháng) - khoản 1 Điều 29 Luật 113/2025.",
+     "sources": [
+      {
+       "url": "https://legalzone.vn/wp-content/uploads/legal-sources/labor-leasing/vbhn-18-vbhn-vpqh-bo-luat-lao-dong-2026.pdf",
+       "quote": "Luật Dân số số 113/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2026;",
+       "source_kind": "official"
+      }
+     ]
+    },
+    {
+     "law_id": "124/2025/QH15",
+     "title": "Luật Giáo dục nghề nghiệp",
+     "issued_date": "2025-12-10",
+     "effective_date": "2026-01-01",
+     "before_cutoff": false,
+     "articles_amended": "Điều 59 khoản 2 điểm a; Điều 61 khoản 3 (khoản 1 Điều 43 Luật 124/2025).",
+     "sources": [
+      {
+       "url": "https://legalzone.vn/wp-content/uploads/legal-sources/labor-leasing/vbhn-18-vbhn-vpqh-bo-luat-lao-dong-2026.pdf",
+       "quote": "Luật Giáo dục nghề nghiệp số 124/2025/QH15 ngày 10 tháng 12 năm 2025 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://legalzone.vn/wp-content/uploads/legal-sources/labor-leasing/vbhn-18-vbhn-vpqh-bo-luat-lao-dong-2026.pdf",
+     "quote": "Bộ luật Lao động số 45/2019/QH14 ngày 20 tháng 11 năm 2019 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2021, được sửa đổi, bổ sung bởi:",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Nguồn là bản sao PDF Công báo số 131 ngày 28-02-2026 (VBHN 18/VBHN-VPQH, ký số) lưu trên legalzone.vn (manifest ghi 'unofficial' - thực chất là văn bản Công báo). '71/2025/QH15' là Luật Công nghiệp công nghệ số, KHÔNG phải Luật Việc làm. Cả 3 luật sửa đều có hiệu lực sau mốc => không ảnh hưởng item.",
+   "manifest_effective_status": "in_force_amended",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "01/VBHN-VPQH",
+   "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+   "title": "Bộ luật Hình sự (văn bản hợp nhất 01/VBHN-VPQH ngày 10/7/2017: BLHS 100/2015/QH13 + Luật 12/2017/QH14)",
+   "manifest_values": {
+    "issued_date": "2017-07-10",
+    "effective_date": "2018-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2017-07-10",
+    "effective_date": "2018-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "59/2024/QH15",
+     "title": "Luật Tư pháp người chưa thành niên",
+     "issued_date": "2024-11-30",
+     "effective_date": "2026-01-01",
+     "before_cutoff": false,
+     "articles_amended": "Có sửa BLHS (Điều cụ thể chưa liệt kê hết; VBHN 135 phần 1 chưa đánh dấu Điều nào do 59/2024 trong phần đã đọc).",
+     "sources": [
+      {
+       "url": "https://legalzone.vn/wp-content/uploads/legal-sources/criminal-procedure/vbhn-135-vbhn-vpqh-bo-luat-hinh-su-phan-1.pdf",
+       "quote": "Luật Tư pháp người chưa thành niên số 59/2024/QH15 ngày 30 tháng 11 năm 2024 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2026;",
+       "source_kind": "official"
+      }
+     ]
+    },
+    {
+     "law_id": "86/2025/QH15",
+     "title": "Luật sửa đổi, bổ sung một số điều của Bộ luật Hình sự",
+     "issued_date": "2025-06-25",
+     "effective_date": "2025-07-01",
+     "before_cutoff": false,
+     "articles_amended": "Đã thấy: khoản 3 Điều 1 Luật 86/2025 sửa một khoản của Điều 63 BLHS; các Điều khác (bỏ tử hình 8 tội: 109, 110, 114, 194, 250, 353, 354, 421; thêm tội sử dụng trái phép chất ma túy) theo nguồn không chính thống, chưa đối chiếu Công báo đầy đủ.",
+     "sources": [
+      {
+       "url": "https://legalzone.vn/wp-content/uploads/legal-sources/criminal-procedure/vbhn-135-vbhn-vpqh-bo-luat-hinh-su-phan-1.pdf",
+       "quote": "Luật số 86/2025/QH15 ngày 25 tháng 6 năm 2025 của Quốc hội sửa đổi, bổ sung một số điều của Bộ luật Hình sự, có hiệu lực kể từ ngày 01 tháng 7 năm 2025.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-01-vbhn-vpqh-24866.htm",
+     "quote": "Bộ luật Hình sự ... có hiệu lực kể từ ngày 01 tháng 01 năm 2018 (trích từ text kho: 'có hiệu lực kể từ ngày 01 tháng 01 năm 2018')",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://legalzone.vn/wp-content/uploads/legal-sources/criminal-procedure/vbhn-135-vbhn-vpqh-bo-luat-hinh-su-phan-1.pdf",
+     "quote": "Bộ luật Hình sự số 100/2015/QH13 ngày 27 tháng 11 năm 2015 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2018",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Ngày VBHN 2017-07-10 xác nhận qua Công báo (id 24866). Cả hai luật sửa (59/2024, 86/2025) có hiệu lực SAU mốc 2025-06-01 => bản VBHN 2017 vẫn là text hiện hành tại mốc, không có item bị ảnh hưởng. Manifest ghi '86/2025 (eff 2025-07-01, hoatieu [unofficial])' nay đã được xác nhận bằng VBHN 135/VBHN-VPQH (Công báo 1351+1352, 20-9-2025). Ngày 59/2024: 2026-01-01 xác nhận.",
+   "manifest_effective_status": "in_force_amended",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "100/2015/QH13",
+   "file": "dist_100-2015-QH13_bo-luat-hinh-su-2015-goc.pdf",
+   "title": "Bộ luật Hình sự 2015 (văn bản gốc, trước sửa đổi 2017)",
+   "manifest_values": {
+    "issued_date": "2015-11-27",
+    "effective_date": "2016-07-01",
+    "expiry_date": "2017-12-31",
+    "replaced_by": "01/VBHN-VPQH"
+   },
+   "verified_values": {
+    "issued_date": "2015-11-27",
+    "effective_date": "2018-01-01",
+    "expiry_date": "2017-12-31",
+    "replaced_by": "01/VBHN-VPQH"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "mismatch",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "mismatch",
+   "proposed_values": {
+    "effective_date": "2018-01-01"
+   },
+   "amendments": [
+    {
+     "law_id": "12/2017/QH14",
+     "title": "Luật sửa đổi, bổ sung một số điều của Bộ luật Hình sự số 100/2015/QH13",
+     "issued_date": "2017-06-20",
+     "effective_date": "2018-01-01",
+     "before_cutoff": true,
+     "articles_amended": "Nhiều Điều (hợp nhất trong 01/VBHN-VPQH).",
+     "sources": [
+      {
+       "url": "https://legalzone.vn/wp-content/uploads/legal-sources/criminal-procedure/vbhn-135-vbhn-vpqh-bo-luat-hinh-su-phan-1.pdf",
+       "quote": "Luật số 12/2017/QH14 ngày 20 tháng 6 năm 2017 của Quốc hội sửa đổi, bổ sung một số điều của Bộ luật Hình sự số 100/2015/QH13, có hiệu lực kể từ ngày 01 tháng 01 năm 2018;",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://legalzone.vn/wp-content/uploads/legal-sources/criminal-procedure/vbhn-135-vbhn-vpqh-bo-luat-hinh-su-phan-1.pdf",
+     "quote": "Hiệu lực thi hành của Bộ luật Hình sự số 100/2015/QH13 được quy định tại Điều 1 của Nghị quyết số 41/2017/QH14 về việc thi hành Bộ luật Hình sự số 100/2015/QH13 đã được sửa đổi, bổ sung một số điều theo Luật số 12/2017/QH14 ...",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-100-2015-qh13-18442/28631.htm",
+     "quote": "Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2016 (text gốc năm 2015 - bị Nghị quyết 41/2017/QH14 lùi sang 2018-01-01)",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "MISMATCH effective_date (quan trọng ở mức trung bình): Bộ luật 100/2015 chưa từng có hiệu lực ngày 2016-07-01; Nghị quyết 41/2017/QH14 (20/6/2017) lùi hiệu lực sang 2018-01-01, cùng ngày Luật 12/2017 có hiệu lực. Vì vậy text GỐC (chưa sửa) chưa bao giờ được áp dụng. Đề xuất giữ khoảng [2018-01-01, 2017-12-31] = khoảng rỗng (không bao giờ hiệu lực) hoặc đánh dấu 'never_in_force_text'. Với manifest hiện tại [2016-07-01, 2017-12-31] bộ lọc sẽ coi text này hiệu lực trong 2016-07..2017-12 - sai về pháp lý (khi đó BLHS 1999 còn hiệu lực), nhưng không ảnh hưởng mốc 2025-06-01 (không item gold nào cite 100/2015).",
+   "manifest_effective_status": "superseded_text",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "10/2012/QH13",
+   "file": "dist_10-2012-QH13_bo-luat-lao-dong-2012.pdf",
+   "title": "Bộ luật Lao động 2012",
+   "manifest_values": {
+    "issued_date": "2012-06-18",
+    "effective_date": "2013-05-01",
+    "expiry_date": "2020-12-31",
+    "replaced_by": "45/2019/QH14"
+   },
+   "verified_values": {
+    "issued_date": "2012-06-18",
+    "effective_date": "2013-05-01",
+    "expiry_date": "2020-12-31",
+    "replaced_by": "45/2019/QH14"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "92/2015/QH13",
+     "title": "Bộ luật Tố tụng dân sự",
+     "issued_date": "2015-11-25",
+     "effective_date": "2016-07-01",
+     "before_cutoff": true,
+     "articles_amended": "Bãi bỏ một nhóm Điều trong khoảng Điều 225-237 (chú thích VBHN: 'Điều này được bãi bỏ theo quy định tại khoản 2 Điều 516 của Bộ luật Tố tụng dân sự số 92/2015/QH13'); danh sách Điều chính xác chưa liệt kê.",
+     "sources": [
+      {
+       "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2018/12/28604/26133-1-2019303-30452-vbhn-vpqh.pdf",
+       "quote": "Bộ luật Tố tụng dân sự số 92/2015/QH13 ngày 25 tháng 11 năm 2015 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2016;",
+       "source_kind": "official"
+      }
+     ]
+    },
+    {
+     "law_id": "35/2018/QH14",
+     "title": "Luật sửa đổi, bổ sung một số điều của 37 luật có liên quan đến quy hoạch",
+     "issued_date": "2018-11-20",
+     "effective_date": "2019-01-01",
+     "before_cutoff": true,
+     "articles_amended": "Chỉ bỏ từ 'quy hoạch,' ở một Điều (khoản 1 Điều 30 Luật 35/2018).",
+     "sources": [
+      {
+       "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2018/12/28604/26133-1-2019303-30452-vbhn-vpqh.pdf",
+       "quote": "Luật số 35/2018/QH14 ngày 20 tháng 11 năm 2018 của Quốc hội sửa đổi, bổ sung một số điều của 37 luật có liên quan đến quy hoạch, có hiệu lực kể từ ngày 01 tháng 01 năm 2019.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-10-2012-qh13-2771/11278.htm",
+     "quote": "Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 5 năm 2013",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/tai-ve-van-ban-so-45-2019-qh14-30232-29070",
+     "quote": "Bộ luật Lao động số 10/2012/QH13 hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Text kho là bản gốc, chưa phản ánh 2 sửa đổi trên (đều không chạm Điều 115, 187 mà item v2-ver-008, v2-ver-012 dùng) => item không bị ảnh hưởng. Số hiệu VBHN ghi 'QH12' là lỗi đánh máy trong VBHN, đúng là 10/2012/QH13.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "03/VBHN-VPQH",
+   "file": "dist_03-VBHN-VPQH-2013_luat-cu-tru-2006-hop-nhat.pdf",
+   "title": "Luật Cư trú (văn bản hợp nhất 2013 của Luật 81/2006/QH11 và Luật sửa đổi 2013)",
+   "manifest_values": {
+    "issued_date": "2013-07-11",
+    "effective_date": "",
+    "expiry_date": "2021-06-30",
+    "replaced_by": "68/2020/QH14"
+   },
+   "verified_values": {
+    "issued_date": "2013-07-11",
+    "effective_date": "2014-01-01",
+    "expiry_date": "2021-06-30",
+    "replaced_by": "68/2020/QH14"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "mismatch",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "mismatch",
+   "proposed_values": {
+    "effective_date": "2014-01-01"
+   },
+   "amendments": [
+    {
+     "law_id": "36/2013/QH13",
+     "title": "Luật sửa đổi, bổ sung một số điều của Luật Cư trú",
+     "issued_date": "2013-06-20",
+     "effective_date": "2014-01-01",
+     "before_cutoff": true,
+     "articles_amended": "Đã hợp nhất trong VBHN.",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-03-vbhn-vpqh-6961/3668.htm",
+       "quote": "Luật số 36/2013/QH13 ngày 20 tháng 6 năm 2013 của Quốc hội sửa đổi, bổ sung một số điều của Luật cư trú, có hiệu lực kể từ ngày 01 tháng 01 năm 2014.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-03-vbhn-vpqh-6961/3668.htm",
+     "quote": "Luật cư trú số 81/2006/QH11 ngày 29 tháng 11 năm 2006 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 7 năm 2007, được sửa đổi, bổ sung bởi: Luật số 36/2013/QH13 ngày 20 tháng 6 năm 2013 của Quốc hội sửa đổi, bổ sung một số điều của Luật cư trú, có hiệu lực kể từ ngày 01 tháng 01 năm 2014.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/tai-ve-van-ban-so-68-2020-qh14-32684.htm",
+     "quote": "Luật Cư trú số 81/2006/QH11 đã được sửa đổi, bổ sung một số điều theo Luật số 36/2013/QH13 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "MISMATCH: manifest để trống effective_date => bộ lọc 'effective_date <= D' sẽ lỗi hoặc loại. Đề xuất 2014-01-01 (ngày bản hợp nhất phản ánh đủ Luật 36/2013 có hiệu lực); luật gốc 81/2006/QH11 có hiệu lực 2007-07-01. Expiry 2021-06-30 khớp (68/2020 hiệu lực 2021-07-01).",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "07/VBHN-VPQH",
+   "file": "dist_07-VBHN-VPQH-2015_luat-giao-duc-2005-hop-nhat.pdf",
+   "title": "Luật Giáo dục (văn bản hợp nhất 2015 của Luật 38/2005/QH11 và các luật sửa đổi)",
+   "manifest_values": {
+    "issued_date": "2015-12-31",
+    "effective_date": "",
+    "expiry_date": "2020-06-30",
+    "replaced_by": "43/2019/QH14"
+   },
+   "verified_values": {
+    "issued_date": "2015-12-31",
+    "effective_date": "2017-01-01",
+    "expiry_date": "2020-06-30",
+    "replaced_by": "43/2019/QH14"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "mismatch",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "mismatch",
+   "proposed_values": {
+    "effective_date": "2017-01-01"
+   },
+   "amendments": [
+    {
+     "law_id": "44/2009/QH12",
+     "title": "Luật sửa đổi, bổ sung một số điều của Luật Giáo dục",
+     "issued_date": "2009-11-25",
+     "effective_date": "2010-07-01",
+     "before_cutoff": true,
+     "articles_amended": "Đã hợp nhất.",
+     "sources": []
+    },
+    {
+     "law_id": "74/2014/QH13",
+     "title": "Luật Giáo dục nghề nghiệp",
+     "issued_date": "2014-11-27",
+     "effective_date": "2015-07-01",
+     "before_cutoff": true,
+     "articles_amended": "Đã hợp nhất.",
+     "sources": []
+    },
+    {
+     "law_id": "97/2015/QH13",
+     "title": "Luật Phí và lệ phí",
+     "issued_date": "2015-11-25",
+     "effective_date": "2017-01-01",
+     "before_cutoff": true,
+     "articles_amended": "Đã hợp nhất.",
+     "sources": []
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-07-vbhn-vpqh-18895.htm",
+     "quote": "Luật giáo dục số 38/2005/QH11 ngày 14 tháng 6 năm 2005 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2006, được sửa đổi, bổ sung bởi: 1. Luật số 44/2009/QH12 ... có hiệu lực kể từ ngày 01 tháng 7 năm 2010; 2. Luật giáo dục nghề nghiệp số 74/2014/QH13 ... có hiệu lực kể từ ngày 01 tháng 7 năm 2015; 3. Luật phí và lệ phí số 97/2015/QH13 ngày 25 tháng 11 năm 2015 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2017.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-43-2019-qh14-29267-27317?format=pdf",
+     "quote": "Luật Giáo dục số 38/2005/QH11 đã được sửa đổi, bổ sung một số điều theo Luật số 44/2009/QH12, Luật số 74/2014/QH13 và Luật số 97/2015/QH13 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "MISMATCH: manifest để trống effective_date. Đề xuất 2017-01-01 (từ ngày này text hợp nhất đủ 3 luật sửa có hiệu lực; luật gốc hiệu lực 2006-01-01). Manifest ghi 'amending laws unverified' - nay đã xác định: 44/2009/QH12, 74/2014/QH13, 97/2015/QH13. Expiry 2020-06-30 khớp (43/2019 hiệu lực 2020-07-01).",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "26/VBHN-VPQH",
+   "file": "dist_26-VBHN-VPQH-2013_luat-dien-anh-2006-hop-nhat.pdf",
+   "title": "Luật Điện ảnh (văn bản hợp nhất 2013, Luật 62/2006/QH11 sửa đổi 2009)",
+   "manifest_values": {
+    "issued_date": "2013-12-18",
+    "effective_date": "",
+    "expiry_date": "2022-12-31",
+    "replaced_by": "05/2022/QH15"
+   },
+   "verified_values": {
+    "issued_date": "2013-12-18",
+    "effective_date": "2009-10-01",
+    "expiry_date": "2022-12-31",
+    "replaced_by": "05/2022/QH15"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "mismatch",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "mismatch",
+   "proposed_values": {
+    "effective_date": "2009-10-01"
+   },
+   "amendments": [
+    {
+     "law_id": "31/2009/QH12",
+     "title": "Luật sửa đổi, bổ sung một số điều của Luật Điện ảnh",
+     "issued_date": "2009-06-18",
+     "effective_date": "2009-10-01",
+     "before_cutoff": true,
+     "articles_amended": "Đã hợp nhất.",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-26-vbhn-vpqh-1307/423.htm",
+       "quote": "Luật số 31/2009/QH12 ngày 18 tháng 6 năm 2009 của Quốc hội sửa đổi, bổ sung một số điều của Luật điện ảnh, có hiệu lực kể từ ngày 01 tháng 10 năm 2009.",
+       "source_kind": "official"
+      }
+     ]
+    },
+    {
+     "law_id": "35/2018/QH14",
+     "title": "Luật sửa đổi, bổ sung một số điều của 37 luật có liên quan đến quy hoạch",
+     "issued_date": "2018-11-20",
+     "effective_date": "2019-01-01",
+     "before_cutoff": true,
+     "articles_amended": "Khoản 1 và khoản 2 Điều 26 Luật 35/2018 sửa hai khoản ở phần đầu Luật Điện ảnh (Điều chính xác chưa xác định); KHÔNG nằm trong VBHN 26/2013.",
+     "sources": [
+      {
+       "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/7/32398/33203-1-20201067-106815-vbhn-vpqh.pdf",
+       "quote": "Luật số 35/2018/QH14 ngày 20 tháng 11 năm 2018 của Quốc hội sửa đổi, bổ sung một số điều của 37 luật có liên quan đến quy hoạch, có hiệu lực kể từ ngày 01 tháng 01 năm 2019.",
+       "source_kind": "official"
+      }
+     ]
+    },
+    {
+     "law_id": "61/2020/QH14",
+     "title": "Luật Đầu tư",
+     "issued_date": "2020-06-17",
+     "effective_date": "2021-01-01",
+     "before_cutoff": true,
+     "articles_amended": "Bãi bỏ một số Điều/khoản của Luật Điện ảnh (điểm a khoản 5 Điều 75 Luật 61/2020) - KHÔNG nằm trong VBHN 26/2013.",
+     "sources": [
+      {
+       "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/7/32398/33203-1-20201067-106815-vbhn-vpqh.pdf",
+       "quote": "Luật Đầu tư số 61/2020/QH14 ngày 17 tháng 6 năm 2020 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2021.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-26-vbhn-vpqh-1307/423.htm",
+     "quote": "Luật điện ảnh số 62/2006/QH11 ngày 29 tháng 6 năm 2006 của Quốc hội, có hiệu lực kể từ ngày 01 tháng 01 năm 2007, được sửa đổi, bổ sung bởi: Luật số 31/2009/QH12 ... có hiệu lực kể từ ngày 01 tháng 10 năm 2009.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-05-2022-qh15",
+     "quote": "Điều chuyển tiếp Luật 05/2022 nhắc 'Luật Điện ảnh số 62/2006/QH11 đã được sửa đổi, bổ sung một số điều theo Luật số 31/2009/QH12, Luật số 35/2018/QH14 và Luật số 61/2020/QH14'",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "MISMATCH: effective_date để trống. Đề xuất 2009-10-01 (ngày text hợp nhất 2013 phản ánh đủ 31/2009; luật gốc 62/2006 hiệu lực 2007-01-01). LƯU Ý: bản VBHN 2013 không phản ánh 35/2018 (2019-01-01) và 61/2020 (2021-01-01) - text kho KHÔNG phải bản đầy đủ tại 2022-09-01. Item v2-ver-011 (Điều 37, question_date 2022-09-01): đã so với VBHN 15/VBHN-VPQH (Công báo 1067+1068, 2020-07-15, có 35/2018) - Điều 37 giữ nguyên nội dung => không ảnh hưởng. Item gold trên các Điều khác của text này cần kiểm riêng nếu có.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "05/2022/QH15",
+   "file": "core_05-2022-QH15_luat-dien-anh.pdf",
+   "title": "Luật Điện ảnh",
+   "manifest_values": {
+    "issued_date": "2022-06-15",
+    "effective_date": "2023-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2022-06-15",
+    "effective_date": "2023-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/07/05-2022-qh15..pdf",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2023",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Không tìm thấy văn bản sửa đổi/thay thế qua tìm kiếm Công báo (api-searchcongbao.chinhphu.vn) - bằng chứng vắng mặt, không phải chứng minh. Không có VBHN Luật Điện ảnh 2022 trong Công báo (kết quả chỉ có VBHN cho luật 2006). Luật 118/2025 (10 luật an ninh trật tự) không sửa Luật Điện ảnh (Điều 1-10 của luật đó: Cảnh vệ, Nhập cảnh xuất cảnh, Xuất cảnh nhập cảnh, Cư trú, Căn cước, Lực lượng bảo vệ ANTT cơ sở, TT ATGT đường bộ, Đường bộ, Vũ khí, PCCC).",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "09/2017/QH14",
+   "file": "core_09-2017-QH14_luat-du-lich.pdf",
+   "title": "Luật Du lịch",
+   "manifest_values": {
+    "issued_date": "2017-06-19",
+    "effective_date": "2018-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2017-06-19",
+    "effective_date": "2018-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/luat-so-09-2017-qh14-24241/18448.htm",
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2018",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Không tìm thấy văn bản sửa đổi/thay thế qua tìm kiếm Công báo (api-searchcongbao.chinhphu.vn) - bằng chứng vắng mặt, không phải chứng minh. Không có VBHN Luật Du lịch 2017 trên Công báo (chỉ VBHN của Luật Du lịch 2005). Công báo hiện có Luật 09/2017/QH14 là văn bản duy nhất, tìm kiếm 'Luật Du lịch' không ra luật sửa đổi. Nếu Quốc hội đã thông qua Luật Du lịch mới sau 2025 thì cần kiểm thêm (không thấy trong Công báo).",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "145/2020/NĐ-CP",
+   "file": "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong.pdf",
+   "title": "Nghị định quy định chi tiết và hướng dẫn BLLĐ về điều kiện lao động và quan hệ lao động",
+   "manifest_values": {
+    "issued_date": "2020-12-14",
+    "effective_date": "2021-02-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2020-12-14",
+    "effective_date": "2021-02-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-145-2020-nd-cp-32732.htm",
+     "quote": "Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 02 năm 2021",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-145-2020-nd-cp-32732.htm",
+     "quote": "Hà Nội, ngày 14 tháng 12 năm 2020",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Không tìm thấy văn bản sửa đổi/thay thế qua tìm kiếm Công báo (api-searchcongbao.chinhphu.vn) - bằng chứng vắng mặt, không phải chứng minh.",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "135/2020/NĐ-CP",
+   "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+   "title": "Nghị định quy định về tuổi nghỉ hưu",
+   "manifest_values": {
+    "issued_date": "2020-11-18",
+    "effective_date": "2021-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2020-11-18",
+    "effective_date": "2021-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-135-2020-nd-cp-32525.htm",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-135-2020-nd-cp-32525.htm",
+     "quote": "Hà Nội, ngày 18 tháng 11 năm 2020",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Không tìm thấy văn bản sửa đổi/thay thế qua tìm kiếm Công báo (api-searchcongbao.chinhphu.vn) - bằng chứng vắng mặt, không phải chứng minh.",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "293/2025/NĐ-CP",
+   "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+   "title": "Nghị định quy định mức lương tối thiểu đối với người lao động làm việc theo hợp đồng lao động",
+   "manifest_values": {
+    "issued_date": "2025-11-10",
+    "effective_date": "2026-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2025-11-10",
+    "effective_date": "2026-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/11/46568/59713-1-20251591-1592293-2025-nd-cp.pdf",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2026.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/11/46568/59713-1-20251591-1592293-2025-nd-cp.pdf",
+     "quote": "2. Nghị định số 74/2024/NĐ-CP ngày 30 tháng 6 năm 2024 của Chính phủ quy định mức lương tối thiểu đối với người lao động làm việc theo hợp đồng lao động hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "QUAN TRỌNG cho bộ lọc: 293/2025 có hiệu lực 2026-01-01, SAU mốc 2025-06-01. Mọi item cite 293/2025 mà không có question_date >= 2026-01-01 sẽ bị lọc là 'chưa hiệu lực' tại mốc (xem A2_items_affected.json phần date_validity_conflicts).",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "74/2024/NĐ-CP",
+   "file": "dist_74-2024-ND-CP_muc-luong-toi-thieu-2024.pdf",
+   "title": "Nghị định quy định mức lương tối thiểu (2024)",
+   "manifest_values": {
+    "issued_date": "2024-06-30",
+    "effective_date": "2024-07-01",
+    "expiry_date": "2025-12-31",
+    "replaced_by": "293/2025/NĐ-CP"
+   },
+   "verified_values": {
+    "issued_date": "2024-06-30",
+    "effective_date": "2024-07-01",
+    "expiry_date": "2025-12-31",
+    "replaced_by": "293/2025/NĐ-CP"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/6/42170/50687-1-2024787-78874-2024-nd-cp.pdf",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2024.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/11/46568/59713-1-20251591-1592293-2025-nd-cp.pdf",
+     "quote": "2. Nghị định số 74/2024/NĐ-CP ... hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành. (293/2025 hiệu lực 01/01/2026 => 74/2024 hết 2025-12-31)",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Manifest ghi 'No text layer - OCR risk' nhưng bản Công báo (congbaocdn) có text layer; có thể thay file nguồn. Công báo 787+788 (2024).",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "11/2020/TT-BLĐTBXH",
+   "file": "guid_11-2020-TT-BLDTBXH_danh-muc-nghe-nang-nhoc-doc-hai.pdf",
+   "title": "Thông tư ban hành Danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm và đặc biệt nặng nhọc, độc hại, nguy hiểm",
+   "manifest_values": {
+    "issued_date": "2020-11-12",
+    "effective_date": "2021-03-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2020-11-12",
+    "effective_date": "2021-03-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "19/2023/TT-BLĐTBXH",
+     "title": "Thông tư ban hành bổ sung Danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm và nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm",
+     "issued_date": "2023-12-29",
+     "effective_date": "2024-02-15",
+     "before_cutoff": true,
+     "articles_amended": "BỔ SUNG danh mục riêng (phụ lục mới): I. Xây dựng (xây lắp) (điều kiện LĐ loại V và IV), II. Vận tải, III. Thương binh và Xã hội. KHÔNG sửa Điều nào của TT 11/2020 và không chạm mục I Khai thác khoáng sản, mục VI Điện.",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-19-2023-tt-bldtbxh-41242.htm",
+       "quote": "Điều 2. Hiệu lực thi hành 1. Thông tư này có hiệu lực kể từ ngày 15 tháng 02 năm 2024.",
+       "source_kind": "official"
+      },
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-19-2023-tt-bldtbxh-41242.htm",
+       "quote": "Ban hành kèm theo Thông tư này bổ sung Danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm (điều kiện lao động loại IV) và nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm (điều kiện lao động loại VI, V).",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-11-2020-tt-bldtbxh-33183.htm",
+     "quote": "Thông tư này có hiệu lực kể từ ngày 01 tháng 3 năm 2021",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Giải quyết điểm chưa chắc 'TT 19/2023 sửa TT 11/2020': đúng là 'ban hành bổ sung Danh mục', hiệu lực 2024-02-15, trước mốc nhưng không đụng tới mục/điều mà 3 item (tbl-006, tbl-007, v2-cov-027) dùng => không ảnh hưởng. Chưa tìm thấy văn bản thay thế TT 11/2020.",
+   "manifest_effective_status": "in_force_amended",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "09/2020/TT-BLĐTBXH",
+   "file": "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien.pdf",
+   "title": "Thông tư quy định chi tiết BLLĐ về lao động chưa thành niên",
+   "manifest_values": {
+    "issued_date": "2020-11-12",
+    "effective_date": "2021-03-15",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2020-11-12",
+    "effective_date": "2021-03-15",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-09-2020-tt-bldtbxh-33378.htm",
+     "quote": "1. Thông tư này có hiệu lực thi hành kể từ ngày 15 tháng 3 năm 2021.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Không tìm thấy văn bản sửa đổi/thay thế qua tìm kiếm Công báo (api-searchcongbao.chinhphu.vn) - bằng chứng vắng mặt, không phải chứng minh.",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "12/2022/NĐ-CP",
+   "file": "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+   "title": "Nghị định quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+   "manifest_values": {
+    "issued_date": "2022-01-17",
+    "effective_date": "2022-01-17",
+    "expiry_date": "2026-09-09",
+    "replaced_by": "283/2026/NĐ-CP"
+   },
+   "verified_values": {
+    "issued_date": "2022-01-17",
+    "effective_date": "2022-01-17",
+    "expiry_date": "2026-09-09",
+    "replaced_by": "283/2026/NĐ-CP"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-12-2022-nd-cp-36716.htm",
+     "quote": "Nghị định này có hiệu lực thi hành kể từ ngày 17 tháng 01 năm 2022",
+     "source_kind": "official"
+    },
+    {
+     "url": "corpus:guid_283-2026-ND-CP_xu-phat-vphc-lao-dong-bhxh.txt (Điều 66)",
+     "quote": "4. Nghị định số 12/2022/NĐ-CP ngày 17 tháng 01 năm 2022 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng hết hiệu lực thi hành kể từ ngày Nghị định này có hiệu lực thi hành.",
+     "source_kind": "official"
+    },
+    {
+     "url": "corpus:guid_283-2026-ND-CP_xu-phat-vphc-lao-dong-bhxh.txt (Điều 66)",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 10 tháng 9 năm 2026.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Không tìm thấy nghị định sửa đổi NĐ 12/2022 (Công báo). Nguồn thay thế là text kho (bản ký số UBND Quảng Nam), chưa tìm được bản Công báo của 283/2026.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "154/2024/NĐ-CP",
+   "file": "guid_154-2024-ND-CP_quy-dinh-chi-tiet-luat-cu-tru.pdf",
+   "title": "Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật Cư trú",
+   "manifest_values": {
+    "issued_date": "2024-11-26",
+    "effective_date": "2025-01-10",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2024-11-26",
+    "effective_date": "2025-01-10",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/11/43275/52924-1-20241301-1302154-2024-nd-cp.pdf",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 10 tháng 01 năm 2025.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/11/43275/52924-1-20241301-1302154-2024-nd-cp.pdf",
+     "quote": "2. Nghị định số 62/2021/NĐ-CP ngày 29 tháng 6 năm 2021 quy định chi tiết một số điều Luật Cư trú hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium-high",
+   "notes": "Không tìm thấy văn bản sửa đổi/thay thế qua tìm kiếm Công báo (api-searchcongbao.chinhphu.vn) - bằng chứng vắng mặt, không phải chứng minh. Luật Cư trú sẽ được sửa từ 2026-07-01 (Luật 118/2025) nên NĐ 154/2024 có thể được thay/sửa sau ngày đó (Thông tư 116/2026/TT-BCA theo manifest) - ngoài mốc.",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "62/2021/NĐ-CP",
+   "file": "dist_62-2021-ND-CP_quy-dinh-chi-tiet-luat-cu-tru-2021.pdf",
+   "title": "Nghị định quy định chi tiết một số điều Luật Cư trú (2021)",
+   "manifest_values": {
+    "issued_date": "2021-06-29",
+    "effective_date": "2021-07-01",
+    "expiry_date": "2025-01-09",
+    "replaced_by": "154/2024/NĐ-CP"
+   },
+   "verified_values": {
+    "issued_date": "2021-06-29",
+    "effective_date": "2021-07-01",
+    "expiry_date": "2025-01-09",
+    "replaced_by": "154/2024/NĐ-CP"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-62-2021-nd-cp-33956.htm",
+     "quote": "Nghị định này có hiệu lực từ ngày 01 tháng 7 năm 2021 và thay thế Nghị định",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/11/43275/52924-1-20241301-1302154-2024-nd-cp.pdf",
+     "quote": "2. Nghị định số 62/2021/NĐ-CP ngày 29 tháng 6 năm 2021 quy định chi tiết một số điều Luật Cư trú hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "154/2024 hiệu lực 2025-01-10 => 62/2021 hết hiệu lực sau ngày 2025-01-09.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "75/2022/TT-BTC",
+   "file": "guid_75-2022-TT-BTC_le-phi-dang-ky-cu-tru.pdf",
+   "title": "Thông tư quy định mức thu, chế độ thu, nộp và quản lý lệ phí đăng ký cư trú",
+   "manifest_values": {
+    "issued_date": "2022-12-22",
+    "effective_date": "2023-02-05",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2022-12-22",
+    "effective_date": "2023-02-05",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-75-2022-tt-btc-38451.htm",
+     "quote": "1. Thông tư này có hiệu lực từ ngày 05 tháng 02 năm 2023.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "low-medium",
+   "notes": "Có bản Công báo 15+16 (14-01-2023) có text layer - manifest nói 'PDF no text layer / không có Công báo' là chưa đúng; nên dùng bản Công báo. Trạng thái sau 'Thông tư 117/2026/TT-BTC' (manifest nêu): tìm Công báo không thấy số hiệu này => KHÔNG xác nhận được; effective_status 'in_force_unverified' giữ nguyên. Luật 118/2025 sửa Luật Cư trú từ 2026-07-01 có thể dẫn tới thay đổi lệ phí sau mốc.",
+   "manifest_effective_status": "in_force_unverified",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "53/2022/NĐ-CP",
+   "file": "guid_53-2022-ND-CP_quy-dinh-chi-tiet-luat-an-ninh-mang.pdf",
+   "title": "Nghị định quy định chi tiết một số điều của Luật An ninh mạng",
+   "manifest_values": {
+    "issued_date": "2022-08-15",
+    "effective_date": "2022-10-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2022-08-15",
+    "effective_date": "2022-10-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/8/39253/44588-1-2023691-69253-2022-nd-cp.pdf",
+     "quote": "Nghị định này có hiệu lực từ ngày 01 tháng 10 năm 2022.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Có bản Công báo 691+692 có text layer (manifest nói chỉ có *.signed.pdf). Luật ANM 2018 hết hiệu lực 2026-07-01 (Luật 116/2025) nên NĐ 53/2022 mất căn cứ từ ngày đó (có thể hết hiệu lực khi có nghị định mới - chưa thấy trên Công báo). Trước 2026-07-01 vẫn hiệu lực => đúng tại mốc.",
+   "manifest_effective_status": "in_force_unverified",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "105/2021/NĐ-CP",
+   "file": "guid_105-2021-ND-CP_quy-dinh-chi-tiet-luat-phong-chong-ma-tuy.pdf",
+   "title": "Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Phòng, chống ma túy",
+   "manifest_values": {
+    "issued_date": "2021-12-04",
+    "effective_date": "2022-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2021-12-04",
+    "effective_date": "2022-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2021/12/34944/37821-1-20211047-1048105-2021-nd-cp.pdf",
+     "quote": "1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2022.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Có bản Công báo 1047+1048 (manifest nói 'Công báo page not found'). Không tìm thấy nghị định sửa. Luật PCMT 2021 hết hiệu lực 2026-07-01 (Luật 120/2025); NĐ 105/2021 vẫn hiệu lực tại mốc.",
+   "manifest_effective_status": "in_force_unverified",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "57/2022/NĐ-CP",
+   "file": "guid_57-2022-ND-CP_danh-muc-chat-ma-tuy-tien-chat.pdf",
+   "title": "Nghị định quy định các danh mục chất ma túy và tiền chất",
+   "manifest_values": {
+    "issued_date": "2022-08-25",
+    "effective_date": "2022-08-25",
+    "expiry_date": "2026-01-18",
+    "replaced_by": "28/2026/NĐ-CP"
+   },
+   "verified_values": {
+    "issued_date": "2022-08-25",
+    "effective_date": "2022-08-25",
+    "expiry_date": "2026-01-18",
+    "replaced_by": "28/2026/NĐ-CP"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "90/2024/NĐ-CP",
+     "title": "Nghị định sửa đổi, bổ sung danh mục chất ma túy và tiền chất ban hành kèm theo NĐ 57/2022",
+     "issued_date": "2024-07-17",
+     "effective_date": "2024-07-17",
+     "before_cutoff": true,
+     "articles_amended": "BỔ SUNG chất vào Danh mục II (mục IIC, STT 332 trở đi: 3-CMC, 2-Methyl-AP-237, 3-MMC, ADB-4en-PINACA, ...) và Danh mục III. KHÔNG sửa Danh mục I.",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-90-2024-nd-cp-42369.htm",
+       "quote": "Nghị định này có hiệu lực thi hành từ ngày 17 tháng 7 năm 2024.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-57-2022-nd-cp-37734.htm",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 25 tháng 8 năm 2022.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/2/4/28signed-1770197502883408446461.pdf",
+     "quote": "2. Nghị định số 57/2022/NĐ-CP ngày 25 tháng 8 năm 2022 của Chính phủ quy định các danh mục chất ma túy và tiền chất; Nghị định số 90/2024/NĐ-CP ngày 17 tháng 7 năm 2024 ... hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/2/4/28signed-1770197502883408446461.pdf",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 19 tháng 01 năm 2026.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Xác nhận từ Công báo (bản gốc 90/2024 số 885+886 ngày 01-8-2024; 28/2026 số 82 ngày 04-02-2026): 90/2024 chỉ BỔ SUNG Danh mục II/III, không sửa Danh mục I nên item sup-007 (cần sa, Danh mục I) và v2-cov-032 (heroin, Danh mục I) không bị ảnh hưởng. confidence manifest 'M (unofficial)' có thể nâng lên high.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "28/2026/NĐ-CP",
+   "file": "dist_28-2026-ND-CP_danh-muc-chat-ma-tuy-2026.pdf",
+   "title": "Nghị định quy định các danh mục chất ma túy và tiền chất (2026)",
+   "manifest_values": {
+    "issued_date": "2026-01-19",
+    "effective_date": "2026-01-19",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2026-01-19",
+    "effective_date": "2026-01-19",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/2/4/28signed-1770197502883408446461.pdf",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 19 tháng 01 năm 2026.",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/2/4/28signed-1770197502883408446461.pdf",
+     "quote": "3. Các tổ chức, cá nhân sản xuất, kinh doanh hợp pháp Carisoprodol, Etomidate thực hiện các quy định về quản lý chất ma túy theo Nghị định này và các văn bản có liên quan kể từ ngày 01 tháng 6 năm 2026.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Bản Công báo số 82 ngày 04-02-2026 có text layer (PDF congbaocdn, 40 trang) - giải quyết ghi chú 'NEEDS TEXT-LAYER COPY' trong manifest. Có điều khoản riêng cho Carisoprodol, Etomidate từ 2026-06-01.",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "168/2017/NĐ-CP",
+   "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+   "title": "Nghị định quy định chi tiết một số điều của Luật Du lịch",
+   "manifest_values": {
+    "issued_date": "2017-12-31",
+    "effective_date": "2018-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2017-12-31",
+    "effective_date": "2018-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "94/2021/NĐ-CP",
+     "title": "Nghị định sửa đổi, bổ sung Điều 14 của Nghị định số 168/2017/NĐ-CP (mức ký quỹ kinh doanh dịch vụ lữ hành)",
+     "issued_date": "2021-10-28",
+     "effective_date": "2021-10-28",
+     "before_cutoff": true,
+     "articles_amended": "CHỈ Điều 14 (ký quỹ lữ hành quốc tế).",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-94-2021-nd-cp-34718.htm",
+       "quote": "1. Nghị định này có hiệu lực từ ngày ký ban hành.",
+       "source_kind": "official"
+      },
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-94-2021-nd-cp-34718.htm",
+       "quote": "Hà Nội, ngày 28 tháng 10 năm 2021",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/noi-dung-van-ban-so-168-2017-nd-cp-26028?cbid=21615",
+     "quote": "Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2018",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Giải quyết điểm chưa chắc 'NĐ 94/2021 sửa NĐ 168/2017': xác nhận chỉ sửa Điều 14; hiệu lực = ngày ký 2021-10-28 (không phải 2021-12 như một số nguồn). Item v2-par-017, v2-cmp-002 (Điều 14) đã ghim question_date 2021-06-01 (trước 2021-10-28) nên giữ nguyên text gốc là đúng; v2-cov-015/016/para-051 (Điều 9, 11) không bị sửa. Chưa tìm thấy văn bản khác sửa/thay NĐ 168/2017.",
+   "manifest_effective_status": "in_force_amended",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "131/2022/NĐ-CP",
+   "file": "guid_131-2022-ND-CP_quy-dinh-chi-tiet-luat-dien-anh.pdf",
+   "title": "Nghị định quy định chi tiết một số điều của Luật Điện ảnh",
+   "manifest_values": {
+    "issued_date": "2022-12-31",
+    "effective_date": "2023-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2022-12-31",
+    "effective_date": "2023-01-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2022/12/38456/42824-1-202317-18131-2022-nd-cp.pdf",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2023.",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium",
+   "notes": "Không tìm thấy văn bản sửa đổi/thay thế qua tìm kiếm Công báo (api-searchcongbao.chinhphu.vn) - bằng chứng vắng mặt, không phải chứng minh. Có bản Công báo 17+18 (2023) có text layer (manifest: 'Công báo copy not found').",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "238/2025/NĐ-CP",
+   "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+   "title": "Nghị định quy định về chính sách học phí, miễn, giảm, hỗ trợ học phí, hỗ trợ chi phí học tập và giá dịch vụ trong lĩnh vực giáo dục, đào tạo",
+   "manifest_values": {
+    "issued_date": "2025-09-03",
+    "effective_date": "2025-09-03",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2025-09-03",
+    "effective_date": "2025-09-03",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/9/46152/58861-1-20251347-1348238-2025-nd-cp.pdf",
+     "quote": "1. Nghị định này có hiệu lực kể từ ngày ký ban hành và thay thế Nghị định số 81/2021/NĐ-CP ngày 27 tháng 8 năm 2021 của Chính phủ ... và Nghị định số 97/2023/NĐ-CP ngày 31 tháng 12 năm 2023 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 81/2021/NĐ-CP",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "QUAN TRỌNG cho bộ lọc: 238/2025 hiệu lực 2025-09-03, SAU mốc 2025-06-01 => các item cite 238/2025 với question_date trống/2025-06-01 sẽ là 'chưa hiệu lực' (xem date_validity_conflicts).",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "81/2021/NĐ-CP",
+   "file": "dist_81-2021-ND-CP_hoc-phi-2021.pdf",
+   "title": "Nghị định quy định về cơ chế thu, quản lý học phí ... (2021)",
+   "manifest_values": {
+    "issued_date": "2021-08-27",
+    "effective_date": "2021-10-15",
+    "expiry_date": "2025-09-02",
+    "replaced_by": "238/2025/NĐ-CP"
+   },
+   "verified_values": {
+    "issued_date": "2021-08-27",
+    "effective_date": "2021-10-15",
+    "expiry_date": "2025-09-02",
+    "replaced_by": "238/2025/NĐ-CP"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "97/2023/NĐ-CP",
+     "title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 81/2021/NĐ-CP",
+     "issued_date": "2023-12-31",
+     "effective_date": "2023-12-31",
+     "before_cutoff": true,
+     "articles_amended": "Điều 9 khoản 3; Điều 10 khoản 1, 2; Điều 11 khoản 1, 2; Điều 28 (khoản 2 và thêm khoản 3); Điều 29 khoản 1, tiêu đề khoản 2; Điều 30 khoản 1 và tiêu đề khoản 2 (theo thứ tự đọc từ Công báo 79+80/2023).",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-97-2023-nd-cp-40948.htm",
+       "quote": "1. Nghị định này có hiệu lực kể từ ngày ký ban hành.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-81-2021-nd-cp-34258.htm",
+     "quote": "Nghị định này có hiệu lực từ ngày 15 tháng 10 năm 2021 và thay thế",
+     "source_kind": "official"
+    },
+    {
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/9/46152/58861-1-20251347-1348238-2025-nd-cp.pdf",
+     "quote": "Nghị định này có hiệu lực kể từ ngày ký ban hành và thay thế Nghị định số 81/2021/NĐ-CP",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Text kho là bản gốc, chưa có 97/2023 (hiệu lực 2023-12-31). Không item master nào cite NĐ 81/2021 (chỉ làm distractor).",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "115/2020/NĐ-CP",
+   "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+   "title": "Nghị định quy định về tuyển dụng, sử dụng và quản lý viên chức",
+   "manifest_values": {
+    "issued_date": "2020-09-25",
+    "effective_date": "2020-09-29",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "259/2026/NĐ-CP"
+   },
+   "verified_values": {
+    "issued_date": "2020-09-25",
+    "effective_date": "2020-09-29",
+    "expiry_date": "2026-06-30",
+    "replaced_by": "259/2026/NĐ-CP"
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "85/2023/NĐ-CP",
+     "title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 115/2020/NĐ-CP",
+     "issued_date": "2023-12-07",
+     "effective_date": "2023-12-07",
+     "before_cutoff": true,
+     "articles_amended": "Điều 4 (khoản 2); Điều 6 (khoản 1, thêm điểm d); Điều 8 (khoản 2.d, 3.a, 4); Điều 9; Điều 10; Điều 11; Điều 13; Điều 14 (bổ sung điểm e khoản 2, khoản 6; bỏ cụm từ); Điều 15 (khoản 3.b); Điều 17 (khoản 1); Điều 18 (khoản 4); Điều 21 (khoản 5); Điều 23 (khoản 1); Điều 25 (khoản 1, thêm khoản 4); Điều 27; Điều 32; Điều 33; Điều 36 (khoản 3); Điều 39; Điều 40; thêm Điều 40a; Điều 42; Điều 43; Điều 44; Điều 46; Điều 47; Điều 48 (khoản 5, 7); Điều 49 (khoản 1, 2; thêm khoản 6, 7); Điều 51 (khoản 2, 4); Điều 53 (khoản 2.đ); Điều 54; Điều 55; Điều 56; Điều 57 (khoản 2.b); Điều 63 (khoản 1, 3); Điều 65; Điều 66; và bỏ cụm từ 'thi hoặc', 'dự thi hoặc' tại Điều 29, 31, 34-38, 62, 67 ...",
+     "sources": [
+      {
+       "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-85-2023-nd-cp-40684.htm",
+       "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 07 tháng 12 năm 2023.",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-115-2020-nd-cp-32142.htm",
+     "quote": "Nghị định này có hiệu lực thi hành kể từ ngày 29 tháng 9 năm 2020",
+     "source_kind": "official"
+    },
+    {
+     "url": "corpus:guid_259-2026-ND-CP_tuyen-dung-quan-ly-vien-chuc.txt (Điều 61)",
+     "quote": "1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 7 năm 2026. 2. Các Nghị định sau hết hiệu lực kể từ ngày Nghị định này có hiệu lực: a) Nghị định số 115/2020/NĐ-CP ngày 25 tháng 9 năm 2020 của Chính phủ quy định về tuyển dụng, sử dụng và quản lý viên chức; b) Nghị định số 85/2023/NĐ-CP ngày 07 tháng 12 năm 2023",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Giải quyết điểm chưa chắc 'NĐ 85/2023 sửa NĐ 115/2020': hiệu lực 2023-12-07 (ngày ký), sửa >30 Điều. Toàn bộ 5 item master cite NĐ 115/2020 (v2-cmp-009, v2-exc-005: 2021-06-01; v2-cov-019, v2-cov-020, v2-para-052: 2023-06-01) đã ghim question_date TRƯỚC 2023-12-07 nên gold theo text gốc là đúng => không ảnh hưởng. Lưu ý: nếu ai đổi các item này về mốc 2025-06-01 thì Điều 6, 9, 11, 21 đều bị 85/2023 sửa => phải xét lại.",
+   "manifest_effective_status": "expired",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "259/2026/NĐ-CP",
+   "file": "guid_259-2026-ND-CP_tuyen-dung-quan-ly-vien-chuc.pdf",
+   "title": "Nghị định quy định về tuyển dụng, sử dụng và quản lý viên chức",
+   "manifest_values": {
+    "issued_date": "2026-06-30",
+    "effective_date": "2026-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2026-06-30",
+    "effective_date": "2026-07-01",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "corpus:guid_259-2026-ND-CP_tuyen-dung-quan-ly-vien-chuc.txt (Điều 61 khoản 1)",
+     "quote": "1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 7 năm 2026.",
+     "source_kind": "official"
+    },
+    {
+     "url": "corpus:guid_259-2026-ND-CP_tuyen-dung-quan-ly-vien-chuc.txt (đầu văn bản)",
+     "quote": "Hà Nội, ngày 30 tháng 6 năm 2026",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium-high",
+   "notes": "Không tìm thấy 259/2026/NĐ-CP trong chỉ mục tìm kiếm Công báo (api) nên chưa có URL Công báo; xác nhận dựa trên text kho (ghi Công báo số 411, 18-07-2026). Cần ghi URL cụ thể vào source_url nếu tìm được.",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "283/2026/NĐ-CP",
+   "file": "guid_283-2026-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+   "title": "Nghị định quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+   "manifest_values": {
+    "issued_date": "2026-07-15",
+    "effective_date": "2026-09-10",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2026-07-15",
+    "effective_date": "2026-09-10",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [],
+   "sources": [
+    {
+     "url": "corpus:guid_283-2026-ND-CP_xu-phat-vphc-lao-dong-bhxh.txt (Điều 66 khoản 1)",
+     "quote": "1. Nghị định này có hiệu lực thi hành từ ngày 10 tháng 9 năm 2026.",
+     "source_kind": "official"
+    },
+    {
+     "url": "corpus:guid_283-2026-ND-CP_xu-phat-vphc-lao-dong-bhxh.txt (Điều 66 khoản 2-3)",
+     "quote": "Một số quy định có hiệu lực muộn hơn: khoản 2 Điều 61 và khoản 11 Điều 63; các điểm e, g, h khoản 2 Điều 7 và Điều 14",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "medium-high",
+   "notes": "Chưa tìm thấy trên Công báo (api). Nguồn text: bản ký số UBND Quảng Nam. Hiệu lực chính 2026-09-10 xác nhận trong text; một số điều khoản hiệu lực muộn hơn (nằm ngoài ngày hiệu lực của văn bản).",
+   "manifest_effective_status": "in_force",
+   "proposed_effective_status": ""
+  },
+  {
+   "law_id": "63/2011/NĐ-CP",
+   "file": "guid_63-2011-ND-CP_huong-dan-luat-trong-tai-thuong-mai.pdf",
+   "title": "Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Trọng tài thương mại",
+   "manifest_values": {
+    "issued_date": "2011-07-28",
+    "effective_date": "2011-09-20",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "verified_values": {
+    "issued_date": "2011-07-28",
+    "effective_date": "2011-09-20",
+    "expiry_date": "",
+    "replaced_by": ""
+   },
+   "field_status": {
+    "issued_date": "match",
+    "effective_date": "match",
+    "expiry_date": "match",
+    "replaced_by": "match"
+   },
+   "match": "match",
+   "proposed_values": {},
+   "amendments": [
+    {
+     "law_id": "124/2018/NĐ-CP",
+     "title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 63/2011/NĐ-CP",
+     "issued_date": "2018-09-19",
+     "effective_date": "2018-09-19",
+     "before_cutoff": true,
+     "articles_amended": "Bãi bỏ điểm d khoản 1 Điều 8; bãi bỏ điểm đ khoản 1 Điều 10; sửa điểm đ khoản 2 và khoản 3 Điều 21, bãi bỏ điểm b, c, e khoản 2 Điều 21; bãi bỏ điểm b, d khoản 2 Điều 22.",
+     "sources": [
+      {
+       "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2018/9/27335/23867-1-2018945-946124-2018-nd-cp.pdf",
+       "quote": "Điều 3. Hiệu lực thi hành Nghị định này có hiệu lực thi hành kể từ ngày ký ban hành./.",
+       "source_kind": "official"
+      },
+      {
+       "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2018/9/27335/23867-1-2018945-946124-2018-nd-cp.pdf",
+       "quote": "Hà Nội, ngày 19 tháng 9 năm 2018",
+       "source_kind": "official"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-63-2011-nd-cp-4518.htm",
+     "quote": "Nghị định này có hiệu lực thi hành kể từ ngày 20 tháng 9 năm 2011",
+     "source_kind": "official"
+    }
+   ],
+   "confidence": "high",
+   "notes": "Giải quyết điểm chưa chắc: văn bản sửa đổi NĐ 63/2011 là NĐ 124/2018/NĐ-CP (19/9/2018, hiệu lực ngay ngày ký). Nó chỉ chạm Điều 8, 10, 21, 22 (thủ tục thành lập chi nhánh/VPĐD của tổ chức trọng tài nước ngoài). Hai item v2-cov-021 (Điều 15 khoản 1) và v2-cov-022 (Điều 26) KHÔNG bị ảnh hưởng. Manifest ghi VBHN 1073/VBHN-BTP là bản hợp nhất tương ứng (chưa tải). Text kho là bản gốc 2011.",
+   "manifest_effective_status": "in_force_amended_unverified",
+   "proposed_effective_status": ""
+  }
+ ]
+}

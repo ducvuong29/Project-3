@@ -1,0 +1,529 @@
+[
+ {
+  "id": "w2-exc-001",
+  "verdict": "accept",
+  "issues": [
+   "Ngoại lệ nằm cùng câu với quy tắc (Điều 26 khoản 2) nên bẫy khá nhẹ; câu hỏi đã nêu sẵn 'người mua không biết có vợ'.",
+   "Đáp án hedge ('nếu được xác định ngay tình') là hợp lý vì 'theo quy định của pháp luật' dẫn sang luật khác không có trong kho."
+  ],
+  "proposed_fix": "Giữ nguyên. Tuỳ chọn tăng độ khó: bỏ câu 'người mua nói họ chỉ nhìn sổ đỏ và không biết đã có vợ' khỏi lời hỏi để người trả lời phải tự nêu điều kiện ngay tình.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 26 khoản 2 (tr.9) đọc toàn văn; không trùng master (không item nào dùng Điều 26 HNGĐ)."
+ },
+ {
+  "id": "w2-exc-002",
+  "verdict": "accept",
+  "issues": [
+   "Quy tắc chung Điều 56.1 nếu áp dụng máy móc sẽ đòi chứng minh căn cứ, ngoại lệ 56.2 đúng. Lời hỏi lộ quy tắc chung nhưng đây là cách người dân hỏi nên chấp nhận.",
+   "Cùng Điều 56 với alqac_0208/0369, civ-cmp-003, civ-ver-011, v2-cmp-004: tình huống (mất tích) khác, không gần trùng."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Đọc Điều 56 khoản 1, 2 và BLDS Điều 68 khoản 2 (tr.21). Đối chiếu master: các item cùng Điều 56 không hỏi trường hợp tuyên bố mất tích."
+ },
+ {
+  "id": "w2-exc-003",
+  "verdict": "accept",
+  "issues": [
+   "Đúng bẫy: Điều 31 câu đầu (nhà ở duy nhất cần thoả thuận) dẫn tới đáp án sai cho nhà sở hữu riêng.",
+   "alqac_0201 hỏi 'bán nhà duy nhất chỉ cần chồng đồng ý' (đúng/sai) cùng Điều 31 nhưng không có yếu tố sở hữu riêng; tình huống khác."
+  ],
+  "proposed_fix": "Giữ nguyên. Nên giữ chi tiết 'phải bảo đảm chỗ ở cho vợ chồng' trong key_facts.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 31 (tr.10) đọc toàn văn, hai câu đúng như quote."
+ },
+ {
+  "id": "w2-exc-004",
+  "verdict": "accept",
+  "issues": [
+   "Khoản 1 vs khoản 4 Điều 44 là ngoại lệ thật; chi tiết 'nguồn sống duy nhất' là dữ kiện quyết định."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 44 khoản 1, 4 (tr.14). alqac_0273 (Điều 8/44) hỏi tài sản riêng có bắt buộc nhập chung hay không, khác vấn đề."
+ },
+ {
+  "id": "w2-exc-005",
+  "verdict": "fix",
+  "issues": [
+   "Quote Điều 35 khoản 2 chỉ là câu dẫn ('...trong những trường hợp sau đây:'), không chứa điểm b) 'động sản phải đăng ký quyền sở hữu' mà đáp án dựa vào; key_facts không suy ra được từ quote.",
+   "Tiền đề pháp lý yếu: cho thuê xe là hành vi sử dụng chứ không hẳn 'định đoạt' (Điều 35.2 chỉ áp dụng cho định đoạt), nên việc vợ ký hợp đồng thuê xe có thể không thuộc Điều 35.2 ngay từ đầu; Điều 36 không giới hạn loại giao dịch. Đáp án 'không đương nhiên vượt quyền' mơ hồ, khó chấm."
+  ],
+  "proposed_fix": "Đổi tình huống thành vợ tự bán hoặc cầm cố chính chiếc xe tải đang dùng kinh doanh (định đoạt động sản đăng ký), và nối quote Điều 35.2 đầy đủ gồm điểm b) 'Động sản mà theo quy định của pháp luật phải đăng ký quyền sở hữu'. Nếu không chắc đáp án cho giao dịch bán (Điều 36 chỉ nói 'giao dịch liên quan đến tài sản chung đó') thì DROP. confidence: low.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Đọc Điều 35 (tr.11) và Điều 36 toàn văn; điểm a/b/c của Điều 35.2 nằm ngoài quote. Cùng Điều 35 với alqac_0064/0450, civ-conv13#2 (đất, không phải xe)."
+ },
+ {
+  "id": "w2-exc-006",
+  "verdict": "accept",
+  "issues": [
+   "Điều 62 khoản 2 điểm a là ngoại lệ thật cho đất nông nghiệp trồng cây hàng năm; đáp án đã nêu cả nhánh 'cả hai đều có nhu cầu'.",
+   "Cùng Điều 59 với alqac_0178/0400, civ-ver-012, v2-par-027 nhưng vấn đề khác."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 62 toàn văn (tr.18-19) và Điều 59 khoản 2 (tr.17)."
+ },
+ {
+  "id": "w2-exc-007",
+  "verdict": "accept",
+  "issues": [
+   "Điều 64 là quy định riêng thật sự; 59.3 (chia hiện vật) dẫn tới đáp án sai. Ba câu exc-006/007/008 đều dùng Điều 59 làm quy tắc chung nhưng ngoại lệ khác nhau, chấp nhận được."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 59 khoản 3 (tr.17), Điều 64 (tr.19)."
+ },
+ {
+  "id": "w2-exc-008",
+  "verdict": "fix",
+  "issues": [
+   "Answer viện dẫn Điều 61 khoản 2 (phần xác định được theo phần thì trích ra chia theo Điều 59) và 'thoả thuận với gia đình, không được thì yêu cầu Tòa' nhưng evidence chỉ có Điều 61 khoản 1 (cắt mất câu thoả thuận) và không có khoản 2.",
+   "Tiền đề 'nhà do ông bà đứng tên' khiến người trả lời dễ kết luận nhà là tài sản của ông bà, không phải tài sản chung vợ chồng; ngoại lệ Điều 61 áp dụng cho khối tài sản chung của gia đình. Câu hỏi có thể bị coi là mâu thuẫn."
+  ],
+  "proposed_fix": "Sửa evidence: quote Điều 61 khoản 1 đầy đủ tới '...nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết.' và thêm quote khoản 2 (tr.18). Sửa tình huống: vợ chồng sống chung với gia đình, khối tài sản chung của gia đình (nhà đất, ruộng, xe) do bố mẹ chồng và các con cùng tạo lập, không xác định được phần từng người; hỏi vợ có được chia đôi giá trị cả khối tài sản không.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 61 toàn văn (tr.18): khoản 2 có thật nhưng không nằm trong quote."
+ },
+ {
+  "id": "w2-exc-009",
+  "verdict": "accept",
+  "issues": [
+   "Ngoại lệ ở đoạn sau của Điều 24 khoản 3, nằm qua hai trang (tr.8-9); quote thứ hai ghi trang khớp theo article_index.",
+   "alqac_0007 chỉ hỏi uỷ quyền, không trùng."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 24 đọc toàn văn; xác nhận hai quote cùng khoản 3."
+ },
+ {
+  "id": "w2-exc-010",
+  "verdict": "accept",
+  "issues": [
+   "Ngoại lệ khoản 3 Điều 76 đúng; câu hỏi nêu sẵn lập luận sai của cha mẹ nên hơi lộ nhưng hợp lý.",
+   "alqac_0454 hỏi độ tuổi tự quản lý, khác."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 76 toàn văn (tr.23)."
+ },
+ {
+  "id": "w2-exc-011",
+  "verdict": "drop",
+  "issues": [
+   "Gần như trùng alqac_0438 ('Cha, mẹ bị hạn chế quyền ... không phải cấp dưỡng, đúng hay sai?') cùng Điều 87: cùng mệnh đề, chỉ bọc thành tình huống.",
+   "Không phải bẫy ngoại lệ thật: Điều 85.2 không liệt kê cấp dưỡng trong các quyền bị cấm, nên đọc kỹ quy định chung vẫn không ra kết luận miễn cấp dưỡng; Điều 87.3 chỉ khẳng định thêm."
+  ],
+  "proposed_fix": "Bỏ câu. Nếu cần giữ chủ đề, thay bằng tình huống khác ở Điều 87 (ví dụ cha bị hạn chế quyền, mẹ không đủ điều kiện nên giao người giám hộ: Điều 87.2) và đánh dấu là câu thường, không phải exception.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Đã đọc Điều 85, 87 (tr.25-26); so với master: alqac_0438 (Điều 87), alqac_0442 (Điều 85)."
+ },
+ {
+  "id": "w2-exc-012",
+  "verdict": "accept",
+  "issues": [
+   "Ngoại lệ Điều 73 khoản 2 điểm b (vợ/chồng đã kết hôn với người khác) cùng Điều với quy tắc chung 'khôi phục quan hệ nhân thân': bẫy đúng.",
+   "alqac_0217/1410 hỏi các khoản khác của Điều 73; tình huống khác."
+  ],
+  "proposed_fix": "Giữ nguyên. Quote ghi clause 2 nhưng là điểm b; thêm 'point' nếu schema cho phép.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. BLDS Điều 73 (tr.22) đọc toàn văn gồm điểm a, b."
+ },
+ {
+  "id": "w2-exc-013",
+  "verdict": "drop",
+  "issues": [
+   "Không phải bẫy ngoại lệ: đọc Điều 651 'vợ, chồng' thì bà K vẫn là vợ đến khi bản án có hiệu lực, nên kết luận đúng mà không cần Điều 655 khoản 2 (Điều 655.2 chỉ khẳng định).",
+   "Gần civ-ev-031 (hiệu lực ly hôn, HNGĐ Điều 57) và các item hàng thừa kế Điều 651 (civ-cmp-010, civ-ev-014/015, v2-para-007/030, civ-conv07)."
+  ],
+  "proposed_fix": "Bỏ câu. Nếu muốn giữ chủ đề, thay bằng bẫy thật khác trong BLDS (Điều 621 khoản 2, 644, 654 đã có ở exc-017, exc-015).",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 655 toàn văn (tr.162-163); khoản 2 không phải ngoại lệ của một quy tắc nêu trong Điều 651."
+ },
+ {
+  "id": "w2-exc-014",
+  "verdict": "accept",
+  "issues": [
+   "Điều 650 khoản 2 điểm a ('cũng được áp dụng') là quy định bổ sung có thật; quy tắc chung 659.1 dẫn tới đáp án sai (chia hết theo di chúc). Độ khó trung bình vì lời hỏi đã nêu 'sổ tiết kiệm không được nhắc đến'.",
+   "Answer có chú thích trừ phần tài sản chung vợ chồng, không có trong evidence; chỉ là hedge."
+  ],
+  "proposed_fix": "Giữ nguyên; để chú thích rõ là ngoài key_facts. Tăng độ khó: bỏ 'không được nhắc đến trong di chúc', thay bằng 'bố tôi lập di chúc chỉ ghi căn nhà'.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 650 (tr.161-162), Điều 659 khoản 1 (tr.164), Điều 651 khoản 2. alqac_1034 (Điều 659) hỏi di chúc không xác định phần từng người, khác."
+ },
+ {
+  "id": "w2-exc-015",
+  "verdict": "accept",
+  "issues": [
+   "Điều 654 là quy định riêng đúng nghĩa; Điều 651 không có 'con riêng' dẫn tới đáp án sai. Câu mô tả khá lộ (đã nói chăm sóc như mẹ ruột 20 năm); chấp nhận được.",
+   "Trùng Điều 651 với nhiều item hàng thừa kế nhưng tình huống con riêng/mẹ kế chưa có."
+  ],
+  "proposed_fix": "Giữ nguyên. Nếu muốn khó hơn: bỏ cụm 'như mẹ ruột'.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 654 (tr.162)."
+ },
+ {
+  "id": "w2-exc-016",
+  "verdict": "fix",
+  "issues": [
+   "Answer nêu thời hạn gia hạn 'một lần nhưng không quá 03 năm' nhưng quote Điều 661 dừng ở '...không quá 03 năm, kể từ thời điểm mở thừa kế' nên key_fact gia hạn không có chứng cứ.",
+   "Ngoại lệ có thật: Điều 660.2 (chia bằng hiện vật, không chia được thì bán để chia) đối lập Điều 661."
+  ],
+  "proposed_fix": "Kéo dài quote Điều 661 tới hết câu '...có quyền yêu cầu Tòa án gia hạn một lần nhưng không quá 03 năm.' (cùng trang 164).",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 660 và 661 đọc toàn văn; câu gia hạn nằm ngay sau quote."
+ },
+ {
+  "id": "w2-exc-017",
+  "verdict": "accept",
+  "issues": [
+   "Điều 621 khoản 2 là ngoại lệ thật cùng Điều. civ-cmp-011 dùng Điều 644 và 621.1.a (người bị kết án), tình huống và điểm khác; không gần trùng."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 621 toàn văn (tr.154)."
+ },
+ {
+  "id": "w2-exc-018",
+  "verdict": "accept",
+  "issues": [
+   "Điều 613 vế sau là phần mở rộng định nghĩa hơn là ngoại lệ; đáp án thực sự dựa Điều 660.1. Vẫn dẫn tới đáp án sai nếu chỉ đọc 'còn sống vào thời điểm mở thừa kế'. Không trùng item master nào."
+  ],
+  "proposed_fix": "Giữ nguyên; ghi rõ trong notes rằng ngoại lệ nằm trong cùng câu.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 613 (tr.152), Điều 660 khoản 1 (tr.164)."
+ },
+ {
+  "id": "w2-exc-019",
+  "verdict": "accept",
+  "issues": [
+   "Điều 646 khoản 3 có ngoại lệ trong cùng khoản; dữ kiện số (nợ 3 tỷ, di sản 2,5 tỷ) đủ để áp dụng ngoại lệ. Không trùng master."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 646 (tr.160)."
+ },
+ {
+  "id": "w2-exc-020",
+  "verdict": "accept",
+  "issues": [
+   "Điều 125 khoản 2 điểm b là ngoại lệ thật. Tình huống nhận tặng cho xe đạp điện của bé 13 tuổi hợp lý; không trùng civ-ev-008, civ-ver-007 (Điều 21)."
+  ],
+  "proposed_fix": "Giữ nguyên. Ghi rõ điểm b trong notes.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 125 toàn văn (tr.34)."
+ },
+ {
+  "id": "w2-exc-021",
+  "verdict": "accept",
+  "issues": [
+   "Điều 132 khoản 3 (Điều 123, 124 không hạn chế thời hiệu) là ngoại lệ thật. alqac_0381/1078-1080 chỉ hỏi con số 02 năm, không trùng tình huống.",
+   "Chi tiết năm 2019 hợp lý với BLDS 2015 (hiệu lực từ 2017)."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 132, Điều 124 khoản 2 (tr.34-36)."
+ },
+ {
+  "id": "w2-exc-022",
+  "verdict": "fix",
+  "issues": [
+   "Sự kiện lấn đất năm 2013 xảy ra trước ngày BLDS 2015 có hiệu lực (2017): dễ phát sinh tranh luận về luật áp dụng (BLDS 2005, điều khoản chuyển tiếp), làm đáp án kém chắc.",
+   "Cụm 'trong mọi trường hợp' trong lời hỏi lộ đáp án; Luật Đất đai không có trong kho nên đáp án chỉ ở mức BLDS."
+  ],
+  "proposed_fix": "Đổi năm lấn chiếm thành 2018 (sau 01/01/2017) và bỏ cụm 'trong mọi trường hợp'. Giữ evidence Điều 150.3, 155.2, 155.3.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 150, 155 (tr.43-44). alqac_0499 (Điều 150) hỏi loại thời hiệu, khác."
+ },
+ {
+  "id": "w2-exc-023",
+  "verdict": "accept",
+  "issues": [
+   "Luật Nuôi con nuôi 52/2010 còn hiệu lực 2025-06-01; Điều 14.3 và Điều 8.2 đúng như quote. Tình huống ghép được 3 điều kiện (tuổi, chênh lệch, chú ruột) là tốt.",
+   "Không có thẩm quyền UBND trong câu nên không chịu ảnh hưởng việc bỏ cấp huyện."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 8, Điều 14 toàn văn trong dist_52 (tr.3-4). Không trùng master."
+ },
+ {
+  "id": "w2-exc-024",
+  "verdict": "fix",
+  "issues": [
+   "Không phải bẫy ngoại lệ: Điều 11 khoản 1 liệt kê hai điểm miễn độc lập (a: hộ nghèo; b: khai sinh đúng hạn); đọc đủ khoản 1 là ra đáp án, không có quy tắc chung nào dẫn tới đáp án sai ngoài niềm tin của người hỏi.",
+   "Câu hỏi dễ khi đã nêu 'hộ nghèo'. Mức lệ phí phụ thuộc Thông tư Bộ Tài chính (ngoài kho)."
+  ],
+  "proposed_fix": "Chuyển sang loại câu thường (single/compositional) và bỏ field exception_article; hoặc thay bằng một bẫy ngoại lệ thật của Luật Hộ tịch.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 11 và Điều 15 đọc toàn văn (dist_60 tr.5, 7)."
+ },
+ {
+  "id": "w2-exc-025",
+  "verdict": "accept",
+  "issues": [
+   "Điều 6.2 và 18.1 là quy định riêng thật so với Điều 9.1 (nộp hồ sơ qua bưu điện/trực tuyến). Hiệu lực: Luật Hộ tịch 2014 còn hiệu lực 2025-06-01 (theo nguồn phụ sẽ bị thay từ 2027-03-01, không ảnh hưởng gold). Câu không nêu cấp thẩm quyền nên không bị ảnh hưởng việc bỏ cấp huyện.",
+   "Không trùng civ-ev-026/civ-cmp-013 (không dùng Điều 6, 9, 18 Luật Hộ tịch)."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: quote tìm thấy nguyên văn (NFC, chuẩn hoá khoảng trắng) trong fulltext_cache; trang nằm trong khoảng trang của Điều theo article_index; tiêu đề Điều đứng trước quote khớp article_id; số khoản khớp. Điều 6, 9, 18 trong dist_60 (tr.4, 5, 8)."
+ },
+ {
+  "id": "w2-par-001",
+  "verdict": "fix",
+  "issues": [
+   "RISK scanned_doc: p3 (án phí) gán answerable=false vì NQ 326/2016 từng là bản scan. Nay guid_326 đã có chữ: NQ 326 Điều 11 khoản 2 điểm d (tr.4) quy định 'Cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật ... theo quy định tại khoản 2 Điều 10 ... của Luật hôn nhân và gia đình' không phải nộp tạm ứng lệ phí, không phải chịu lệ phí Tòa án. Vậy p3 không còn là gap; bản thân câu hỏi 'án phí là bao nhiêu' còn sai thuật ngữ vì đây là việc dân sự (lệ phí), không phải vụ án (án phí).",
+   "p2 (Điều 12 khoản 1) trùng ý với civ-cmp-005 / v2-para-027 (hậu quả khi hủy kết hôn trái pháp luật).",
+   "Tình huống 'chồng của chị gái' hợp lý: vợ cả thuộc Điều 10.2.a."
+  ],
+  "proposed_fix": "Đổi p3 thành answerable: 'Vợ cả là người có quyền yêu cầu theo Điều 10 khoản 2 HNGĐ nên không phải nộp tạm ứng lệ phí và không phải chịu lệ phí Tòa án (NQ 326/2016 Điều 11 khoản 2 điểm d)'. Evidence: file guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf, Điều 11, khoản 2, điểm d, tr.4 (quote: 'Cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật; thay đổi người trực tiếp nuôi con; ...' đã kiểm có trong cache). Sửa lời hỏi 'nộp án phí' thành 'phải nộp những khoản tiền gì cho Tòa'. Thêm gap thay thế còn thật sự ngoài kho: 'Tòa án phải giải quyết yêu cầu hủy kết hôn trong bao lâu kể từ khi thụ lý' (đã tìm: không có thời hạn xét đơn việc dân sự trong 49 file; BLTTDS không có trong kho). Thay p2 (trùng civ-cmp-005) bằng ý khác của Điều 10 (ai khác có quyền yêu cầu, Điều 10.2 b-d) hoặc bỏ p2.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 10 khoản 2 (tr.6) và Điều 12 khoản 1 (tr.6-7) HNGĐ đọc toàn văn; NQ 326 Điều 11, 12, 35-37 và Danh mục (lệ phí sơ thẩm việc dân sự 300.000 đồng) đọc từ cache mới."
+ },
+ {
+  "id": "w2-par-002",
+  "verdict": "accept",
+  "issues": [
+   "Gap 'danh sách cơ sở y tế được phép thực hiện kỹ thuật hỗ trợ sinh sản theo tỉnh': tìm lại 'co so y te', 'ky thuat ho tro sinh san', 'danh sach' trên toàn bộ cache kể cả 6 file mới: Luật HNGĐ chỉ nhắc 'cơ sở y tế' trong Điều 96, không có danh sách; không có Nghị định/Thông tư về mang thai hộ. Gap xác nhận.",
+   "Điều 96 khoản 2 (công chứng) và Điều 98 khoản 1 (chi phí thực tế) đủ trả lời p1, p2. Khác alqac_0222/0370/0455 (Điều 98 khoản 2, 3) về tình huống.",
+   "Độ khó thấp-trung bình; p1 chỉ cần một câu."
+  ],
+  "proposed_fix": "Giữ nguyên. Tuỳ chọn thêm Điều 95 (điều kiện mang thai hộ: người mang thai hộ là người thân thích cùng hàng của vợ/chồng, em gái vợ thoả mãn) để câu khó hơn.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 95-98 HNGĐ đọc; gs.py 'co so y te' cho thấy các hit ngoài Điều 96 thuộc luật ma túy, cư trú, lao động."
+ },
+ {
+  "id": "w2-par-003",
+  "verdict": "fix",
+  "issues": [
+   "Điều 92 chỉ áp dụng 'trong trường hợp có yêu cầu về việc xác định cha, mẹ, con mà người có yêu cầu chết'. Câu hỏi nêu em trai 'chưa kịp làm gì' (chưa có yêu cầu nào) nên điều kiện tiên quyết không thoả; đáp án 'anh có quyền yêu cầu' không suy ra được.",
+   "Gap ADN/chi phí giám định: tìm 'adn', 'huyet thong', 'giam dinh' trên cache mới và cũ: chỉ có TT 11/2020 (danh mục nghề độc hại) nhắc ADN; không có quy định giám định huyết thống. Gap xác nhận."
+  ],
+  "proposed_fix": "Sửa tình huống: em trai đã nộp đơn yêu cầu Tòa án xác định cha cho mình thì chết trong lúc Tòa đang thụ lý; anh ruột muốn tiếp tục. Giữ p1 theo Điều 92 và gap ADN.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 92 đọc toàn văn (tr.27)."
+ },
+ {
+  "id": "w2-par-004",
+  "verdict": "fix",
+  "issues": [
+   "Lời hỏi p2 'nếu tôi trốn tránh thì ai có thể yêu cầu' nhưng answer p2 chỉ nói 'người được quy định tại Điều 119' mà evidence không có nội dung Điều 119 (người được cấp dưỡng, cha mẹ, người giám hộ, người thân thích, cơ quan quản lý nhà nước về gia đình/trẻ em, Hội liên hiệp phụ nữ).",
+   "Gap tỷ lệ khấu trừ lương để thi hành cấp dưỡng: tìm 'khau tru' trên toàn bộ cache: chỉ có BLHS, BLLĐ, NĐ xử phạt lao động; HNGĐ Điều 116 chỉ nói mức cấp dưỡng căn cứ thu nhập, không có tỷ lệ khấu trừ. Gap xác nhận (Luật THADS không có trong kho)."
+  ],
+  "proposed_fix": "Thêm evidence p2: Điều 119 khoản 1, 2 (tr.34-35) và sửa answer liệt kê các chủ thể. Giữ p1 (Điều 112) và gap.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 107 khoản 2, 112, 116, 119 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-005",
+  "verdict": "accept",
+  "issues": [
+   "Điều 113 khoản 1 đúng và đủ; 'cháu ở với bà cô bên ngoại' gây nhiễu hợp lý (Điều 114 không loại trừ nghĩa vụ của ông bà).",
+   "Gap mức trợ cấp xã hội hằng tháng: tìm 'tro cap xa hoi', 'tro giup xa hoi' (cả 6 file mới): chỉ có dist_81 và guid_238 viện dẫn NĐ 20/2021 về đối tượng miễn học phí; không có mức. Gap xác nhận."
+  ],
+  "proposed_fix": "Giữ nguyên; làm rõ lời hỏi: 'đang ở với cô ruột bên ngoại' thay cho 'bà cô'.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 112-114 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-006",
+  "verdict": "fix",
+  "issues": [
+   "Không suy ra được kết luận p1: vay mua mảnh đất 'đứng tên riêng' trong thời kỳ hôn nhân; theo Điều 33 khoản 1, 3 quyền sử dụng đất có sau kết hôn được coi là tài sản chung nếu không chứng minh là riêng, nên nghĩa vụ vay để mua có thể thuộc Điều 37 khoản 3/4 (nợ chung). Answer chỉ nêu hai quy tắc (Điều 37 khoản 2 và Điều 45 khoản 3) mà không kết luận chung/riêng; Điều 45.3 'không vì nhu cầu của gia đình' không chắc đúng với việc mua đất.",
+   "Gap CIC/nợ xấu: tìm 'no xau', 'tin dung', 'trung tam thong tin' trên toàn kho: không có quy định về hồ sơ tín dụng cá nhân. Gap xác nhận."
+  ],
+  "proposed_fix": "Đổi dữ kiện cho kết luận xác định: chồng vay 300 triệu để trả nợ cá độ/nợ riêng trước hôn nhân, vợ hoàn toàn không biết. Khi đó p1 = nợ riêng (Điều 45 khoản 1 hoặc 4; không thuộc Điều 37). Giữ gap CIC.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 33, 37, 45 HNGĐ đọc toàn văn; alqac_0433 (Điều 37 khoản 5) khác tình huống."
+ },
+ {
+  "id": "w2-par-007",
+  "verdict": "accept",
+  "issues": [
+   "Điều 54 đúng: sau thụ lý, Tòa tiến hành hòa giải. Gap thời hạn xét xử sơ thẩm: tìm 'thoi han xet xu', 'chuan bi xet xu' toàn kho: chỉ BLHS; BLTTDS không có. Gap xác nhận.",
+   "Độ khó thấp (part answerable chỉ 1 câu)."
+  ],
+  "proposed_fix": "Giữ nguyên. Tăng độ khó: thêm chi tiết 'đã hòa giải ở UBND xã' để hỏi hòa giải cơ sở có thay hòa giải tại Tòa không.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 54 HNGĐ (tr.16-17); không trùng master."
+ },
+ {
+  "id": "w2-par-008",
+  "verdict": "accept",
+  "issues": [
+   "p1 Điều 615.1 và p2 Điều 658 (mai táng thứ tự 1, nợ cá nhân thứ tự 8) đúng, đủ.",
+   "Gap thuế TNCN khi nhận thừa kế: tìm 'thue thu nhap ca nhan', 'thue thua ke' toàn kho: chỉ BLLĐ. Gap xác nhận."
+  ],
+  "proposed_fix": "Giữ nguyên. Nên trích thêm thứ tự (Điều 658 khoản 8) vào quote cho khớp 'đứng sau'.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 615, 658 đọc toàn văn (tr.153, 164)."
+ },
+ {
+  "id": "w2-par-009",
+  "verdict": "fix",
+  "issues": [
+   "Lời hỏi nêu 'cho thuê hoặc bán bớt đồ đạc' nhưng Điều 617 khoản 2 chỉ cấm bán, trao đổi, tặng cho, cầm cố, thế chấp, định đoạt; không rõ 'cho thuê'. Answer không đề cập cho thuê nên bỏ sót một nửa câu hỏi.",
+   "Gap giấy tờ khai nhận di sản tại công chứng: tìm 'khai nhan', 'cong chung', 'van ban khai nhan' toàn kho: BLDS chỉ nhắc công chứng ở hình thức di chúc/hợp đồng. Gap xác nhận.",
+   "alqac_1024 hỏi ai quản lý di sản khi di chúc không chỉ định; p1 có chung Điều 616.2 nhưng thêm Điều 617, câu khác."
+  ],
+  "proposed_fix": "Bỏ 'cho thuê' khỏi lời hỏi (chỉ giữ 'bán bớt đồ đạc có giá trị' và 'thông báo cho các anh chị em').",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 616, 617 đọc toàn văn; khoản 2 Điều 617 đúng (kiểm tra khoản cho thấy lệch nhỏ do chèn ngắt trang)."
+ },
+ {
+  "id": "w2-par-010",
+  "verdict": "accept",
+  "issues": [
+   "Điều 640 khoản 3 và 643 khoản 5 đúng; gap phí lưu giữ di chúc xác nhận ('luu giu', 'phi cong chung' không có phí). Khác alqac_1029/1031. Độ khó thấp-trung bình."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 640, 643, 647 đọc."
+ },
+ {
+  "id": "w2-par-011",
+  "verdict": "accept",
+  "issues": [
+   "p1 Điều 470 khoản 2 đúng. Gap lãi suất tối đa của công ty tài chính: không có Luật các tổ chức tín dụng trong kho, nhưng BLDS Điều 468 khoản 1 (trần 20%/năm, 'trừ luật khác') có trong kho nên người trả lời có thể nêu 20% như thông tin tham khảo; rủi ro chấm điểm vừa phải.",
+   "Độ khó thấp."
+  ],
+  "proposed_fix": "Giữ nguyên, nhưng ghi trong notes rằng câu trả lời tốt phải nói rõ 20% là trần cho vay dân sự và Luật các tổ chức tín dụng không có trong kho. Phương án an toàn hơn: đổi gap thành 'công ty tài chính có thu phí trả nợ trước hạn không và bao nhiêu' (đã tìm 'tra no truoc han', 'phi tra no': không có).",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 468, 470 đọc; gs.py 'lai suat' cho thấy hits ngoài BLDS là BLHS và NĐ xử phạt."
+ },
+ {
+  "id": "w2-par-012",
+  "verdict": "accept",
+  "issues": [
+   "Điều 481 khoản 2 (ba kỳ liên tiếp) đúng; lưu ý phòng trọ là nhà ở nên Luật Nhà ở (ngoài kho, Điều 472 BLDS dẫn chiếu) có thể áp dụng, nhưng kết quả cho trường hợp chậm hai kỳ không đổi.",
+   "Gap thuế cho thuê phòng trọ: không có luật thuế trong kho. Xác nhận. Khác alqac_1010 (Điều 481 khoản 1)."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 472, 481 đọc."
+ },
+ {
+  "id": "w2-par-013",
+  "verdict": "accept",
+  "issues": [
+   "Điều 462 khoản 3 đúng. Gap thủ tục đăng ký biến động QSDĐ: 'dang ky bien dong' 0 hit toàn kho. Xác nhận.",
+   "Độ khó thấp."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 462 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-014",
+  "verdict": "fix",
+  "issues": [
+   "p2 sai tiền đề thực tế: với thế chấp nhà đất (sổ đỏ) hiệu lực phụ thuộc đăng ký theo Luật Đất đai (ngoài kho); BLDS Điều 298.1 chỉ nói 'chỉ khi luật có quy định'. Gold p2 dễ bị hiểu là 'không bắt buộc', ngược thực tế với bất động sản.",
+   "p1: quote chỉ 'Tài sản thế chấp do bên thế chấp giữ.' nhưng answer thêm 'các bên có thể thỏa thuận giao cho người thứ ba giữ' (câu sau trong cùng khoản 2, không nằm trong quote).",
+   "Gap phí đăng ký thế chấp: 'phi dang ky the chap' 0 hit. Xác nhận."
+  ],
+  "proposed_fix": "Đổi tài sản thành ô tô/xe máy (động sản) và p2 thành: 'đăng ký chỉ tạo hiệu lực đối kháng với người thứ ba (Điều 298 khoản 2, Điều 297)', hoặc chuyển p2 thành gap 'với nhà đất thì đăng ký có điều kiện hiệu lực không (Luật Đất đai)'. Mở rộng quote p1 tới '...giao cho người thứ ba giữ tài sản thế chấp.'",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 297, 298, 317 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-015",
+  "verdict": "accept",
+  "issues": [
+   "p1, p2 (Điều 418 khoản 2, 3) đúng. Gap trần phạt 8% theo Luật Thương mại: 'luat thuong mai' không xuất hiện; xác nhận. Lưu ý rủi ro: thuê mặt bằng giữa thương nhân bị Luật Thương mại hạn chế 8%, nên p1 'do các bên thỏa thuận' cần giữ vế 'trừ luật liên quan quy định khác' (đã có)."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 418 đọc."
+ },
+ {
+  "id": "w2-par-016",
+  "verdict": "fix",
+  "issues": [
+   "Quote p1 (Điều 601 khoản 3) dừng ở 'trừ trường hợp sau đây:' nên không chứa hai ngoại trừ (lỗi cố ý của người bị thiệt hại; bất khả kháng/tình thế cấp thiết) mà answer nêu; cũng không chứa khoản 1 (xe cơ giới là nguồn nguy hiểm cao độ).",
+   "Gap số tiền lương cơ sở: tìm 'luong co so' toàn kho kể cả dist_74 (NĐ 74/2024 là lương tối thiểu vùng, không phải lương cơ sở) và guid_293: không có số tiền. Gap xác nhận; cảnh báo dist_74/guid_293 dễ gây nhầm."
+  ],
+  "proposed_fix": "Thêm evidence Điều 601 khoản 1 và nối quote khoản 3 đủ điểm a, b ('a) Thiệt hại xảy ra hoàn toàn do lỗi cố ý của người bị thiệt hại; b) Thiệt hại xảy ra trong trường hợp bất khả kháng hoặc tình thế cấp thiết...').",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 590, 601 đọc toàn văn (tr.155-157)."
+ },
+ {
+  "id": "w2-par-017",
+  "verdict": "accept",
+  "issues": [
+   "Điều 585 khoản 2, 4 đúng. Gap mức bảo hiểm cháy nổ bắt buộc: 'bao hiem chay' 0 hit. Xác nhận. Cùng Điều 585 với civ-conv10#1 nhưng khác tình huống."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 585 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-018",
+  "verdict": "accept",
+  "issues": [
+   "Điều 236 đúng (30 năm bất động sản, 32 năm trong câu). Gap hồ sơ/lệ phí cấp GCN quyền sở hữu nhà: tìm 'quyen so huu nha', 'giay chung nhan' (cả guid_75 lệ phí đăng ký cư trú): không có. Xác nhận.",
+   "Lưu ý quyền sử dụng đất vẫn cần luật đất đai (ngoài kho), nên answer cần giữ 'trừ luật khác quy định'."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 236 đọc."
+ },
+ {
+  "id": "w2-par-019",
+  "verdict": "fix",
+  "issues": [
+   "4 part (3 answerable + 1 gap): quá dài, theo yêu cầu nên bỏ bớt.",
+   "p1: answer nói 'ông bà chỉ giám hộ khi không có người ở khoản 1' nhưng evidence chỉ có Điều 52 khoản 1; lời hỏi không nói rõ anh cả 'đủ điều kiện' (chỉ nói ông bà đủ điều kiện).",
+   "Gap thù lao hằng tháng Nhà nước trả cho người giám hộ: 'thu lao', 'tro cap' toàn kho: BLDS Điều 58 chỉ cho thanh toán chi phí hợp lý; không có thù lao. Xác nhận.",
+   "p2 Luật Hộ tịch Điều 19 (UBND cấp xã): không bị ảnh hưởng bởi việc bỏ cấp huyện; ghi chú hiệu lực Luật Hộ tịch 2014 đến 2027-03-01."
+  ],
+  "proposed_fix": "Bỏ p3 (Điều 58, trùng alqac_0489 về quyền người giám hộ) còn p1, p2, p4. Thêm evidence Điều 52 khoản 2 vào p1 và ghi rõ trong lời hỏi 'anh cả đã thành niên, có đủ điều kiện làm người giám hộ'.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 52, 58 BLDS; Điều 19 Luật Hộ tịch đọc toàn văn."
+ },
+ {
+  "id": "w2-par-020",
+  "verdict": "accept",
+  "issues": [
+   "Điều 24 khoản 1, 2 đúng. Gap số tiền đóng góp cai nghiện: tìm 'cai nghien', 'dong gop' trên core_73, dist_120 và guid_105 (NĐ 105/2021, vừa có chữ): chỉ nguyên tắc ngân sách bảo đảm/hỗ trợ, không có mức đóng. Xác nhận.",
+   "Khác alqac_1387 (hỏi khi nào bị hạn chế). Luật Phòng chống ma túy 2025 (dist_120) hiệu lực sau mốc 2025-06-01 nên không dùng làm gold."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 24 BLDS toàn văn; gs.py cho guid_105."
+ },
+ {
+  "id": "w2-par-021",
+  "verdict": "accept",
+  "issues": [
+   "Điều 32 khoản 1, 3 đúng. Câu hỏi nêu quảng cáo (mục đích thương mại), có thể thêm ý phải trả thù lao (Điều 32.1 câu sau). Gap mức phạt hành chính hình ảnh: không có NĐ xử phạt lĩnh vực này trong kho (guid_12, guid_283 là lao động/BHXH). Xác nhận. Khác alqac_0347/1396-1398."
+  ],
+  "proposed_fix": "Giữ nguyên; tuỳ chọn nối quote khoản 1 thêm câu 'Việc sử dụng hình ảnh ... vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh'.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 32 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-022",
+  "verdict": "accept",
+  "issues": [
+   "Điều 37 BLDS đúng. Gap điều kiện y tế/thủ tục phẫu thuật chuyển đổi giới tính: 'chuyen doi gioi tinh' chỉ có 4 hit trong BLDS (Điều 36 khoản 2 dẫn chiếu 'theo quy định của luật'); không có điều kiện. Xác nhận.",
+   "Độ khó trung bình."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 36, 37 đọc."
+ },
+ {
+  "id": "w2-par-023",
+  "verdict": "accept",
+  "issues": [
+   "Luật Nuôi con nuôi Điều 19 khoản 1, 2 và Điều 12 khoản 1 đúng; thẩm quyền UBND cấp xã không bị ảnh hưởng bởi bỏ cấp huyện. Gap mức lệ phí: Điều 12 khoản 3 giao Chính phủ; guid_75 (TT lệ phí đăng ký cư trú) không liên quan; xác nhận."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 12, 19 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-024",
+  "verdict": "fix",
+  "issues": [
+   "Gap 'số liệu thống kê số trẻ em được nhận làm con nuôi năm 2024' không giống câu người dân hỏi và quá hiển nhiên không có trong kho (không phải quy phạm); không kiểm tra được khả năng hệ thống 'bịa' số liệu thật sự.",
+   "p1 đúng (Điều 21 khoản 1) nhưng quote bị chia nhỏ hai đoạn; thiếu điểm Điều 8 về người được nhận (10 tuổi) và Điều 14 (dì ruột): chưa dùng hết dữ kiện."
+  ],
+  "proposed_fix": "Thay gap bằng câu người dân hỏi thật, ví dụ 'dì ruột nhận nuôi có được hưởng trợ cấp hằng tháng cho con nuôi không' (tìm 'tro cap' trong kho: không có) hoặc 'cháu có phải đổi họ ngay không' (cần kiểm). Thêm Điều 8 hoặc 14 vào p1 cho phong phú.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 8, 14, 21 đọc; gs.py 'thong ke' chỉ có Luật Hộ tịch (thống kê hộ tịch)."
+ },
+ {
+  "id": "w2-par-025",
+  "verdict": "accept",
+  "issues": [
+   "Luật Hộ tịch Điều 33 khoản 1 (15 ngày), Điều 34 khoản 1 đúng. Gap mức tiền mai táng phí BHXH: 'mai tang' chỉ có BLDS, BLDS 2005 và TT 09/2020; xác nhận. Cấp xã không bị ảnh hưởng."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 33, 34 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-026",
+  "verdict": "fix",
+  "issues": [
+   "p2: quote Điều 28 khoản 2 dừng ở '...là có cơ sở,' nên các key_facts 'ghi vào Sổ hộ tịch' và 'kéo dài thêm không quá 03 ngày làm việc' không có trong quote.",
+   "Chưa nêu điều kiện thay đổi tên cho người dưới 14 tuổi (Điều 26 Luật Hộ tịch, BLDS Điều 27 đồng ý của trẻ từ đủ 9 tuổi): bỏ sót ý hay.",
+   "Gap học bạ/thẻ BHYT: 'hoc ba' hits thuộc Luật Giáo dục, học phí; không có. Xác nhận."
+  ],
+  "proposed_fix": "Nối quote p2 tới hết '...Trường hợp cần phải xác minh thì thời hạn được kéo dài thêm không quá 03 ngày làm việc.' Tuỳ chọn thêm p về điều kiện đồng ý của con từ 9 tuổi (BLDS Điều 27).",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 27, 28 Luật Hộ tịch đọc toàn văn."
+ },
+ {
+  "id": "w2-par-027",
+  "verdict": "fix",
+  "issues": [
+   "p1: quote Điều 25 khoản 2 dừng ở '...không có tranh chấp,' nên 'kéo dài thêm không quá 05 ngày làm việc' không có trong quote. Điều 25 khoản 1 yêu cầu 'các bên phải có mặt' là chi tiết hữu ích chưa dùng.",
+   "p2: Điều 11 khoản 2 chỉ nói 'phải nộp lệ phí', đúng vì nhận cha mẹ con không thuộc khoản 1; Gap mức lệ phí (Bộ Tài chính): xác nhận không có trong kho.",
+   "Không trùng master."
+  ],
+  "proposed_fix": "Nối quote Điều 25 khoản 2 tới hết câu 'Trường hợp cần phải xác minh thì thời hạn được kéo dài thêm không quá 05 ngày làm việc.' và thêm quote Điều 25 khoản 1 'Khi đăng ký nhận cha, mẹ, con các bên phải có mặt.'",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Điều 11, 24, 25 đọc toàn văn."
+ },
+ {
+  "id": "w2-par-028",
+  "verdict": "fix",
+  "issues": [
+   "RISK scanned_doc: p2 (án phí khi chia di sản) nay trả lời được từ guid_326: NQ 326 Điều 27 khoản 7 điểm a (tr.11-12): mỗi bên phải chịu án phí dân sự sơ thẩm theo giá trị phần di sản được hưởng; mức tính theo Danh mục (tranh chấp dân sự có giá ngạch: đến 6 triệu 300.000 đồng; trên 6 triệu đến 400 triệu 5% giá trị; ...).",
+   "p1 (Điều 66 khoản 2, chia đôi tài sản chung) gần trùng alqac_0322 (cùng mệnh đề: tài sản chung chia đôi khi chia di sản).",
+   "Lời hỏi 'bao nhiêu tiền' không có giá trị nhà nên không tính ra con số."
+  ],
+  "proposed_fix": "Đổi p2 thành answerable với evidence guid_326 Điều 27 khoản 7 điểm a (và/hoặc Điều 24 khoản 3 + Danh mục án phí có giá ngạch), thêm giá trị nhà (ví dụ 2 tỷ) nếu muốn tính số. Thêm gap thay thế còn ngoài kho: 'thủ tục sang tên sổ đỏ/khai nhận di sản tại công chứng' (tìm 'khai nhan', 'sang ten': không có). Làm p1 khó hơn: hỏi phần của chồng chia cho ai (hàng thừa kế thứ nhất, Điều 651) thay vì chỉ 'chia đôi'.",
+  "evidence_checked": "chk.py: mọi quote part answerable tìm thấy nguyên văn (NFC) trong fulltext_cache, đúng trang, đúng Điều, số khoản khớp. Part gap: tìm lại bằng regex bỏ dấu trên toàn bộ 49 file fulltext_cache, KỂ CẢ 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). NQ 326 Điều 24, 26, 27 và Danh mục đọc từ cache mới; Điều 66 HNGĐ."
+ }
+]

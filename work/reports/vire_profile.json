@@ -1,0 +1,4716 @@
+{
+ "files": {
+  "ALQAC.csv": {
+   "bytes": 797051,
+   "columns": [
+    "context",
+    "question",
+    "answer"
+   ],
+   "rows": 530,
+   "distinct_question": 530,
+   "nonempty_question": 530,
+   "distinct_context": 304,
+   "nonempty_context": 530,
+   "distinct_answer": 415,
+   "nonempty_answer": 530
+  },
+  "CSConDa.csv": {
+   "bytes": 12271718,
+   "columns": [
+    "qid",
+    "question",
+    "answer",
+    "context"
+   ],
+   "rows": 8349,
+   "distinct_question": 7432,
+   "nonempty_question": 8349,
+   "distinct_qid": 8349,
+   "nonempty_qid": 8349,
+   "distinct_context": 8349,
+   "nonempty_context": 8349,
+   "distinct_answer": 7732,
+   "nonempty_answer": 8349
+  },
+  "EduCoQA.csv": {
+   "bytes": 800940,
+   "columns": [
+    "qid",
+    "question",
+    "answer",
+    "context"
+   ],
+   "rows": 511,
+   "distinct_question": 511,
+   "nonempty_question": 511,
+   "distinct_qid": 511,
+   "nonempty_qid": 511,
+   "distinct_context": 262,
+   "nonempty_context": 511,
+   "distinct_answer": 450,
+   "nonempty_answer": 500
+  },
+  "UIT-ViQuAD2.csv": {
+   "bytes": 36272578,
+   "columns": [
+    "id",
+    "title",
+    "question",
+    "context",
+    "answer"
+   ],
+   "rows": 29080,
+   "distinct_question": 29071,
+   "nonempty_question": 29080,
+   "distinct_context": 5317,
+   "nonempty_context": 29080,
+   "distinct_answer": 20128,
+   "nonempty_answer": 21891
+  },
+  "ViMedAQA_v2.csv": {
+   "bytes": 908874,
+   "columns": [
+    "idx",
+    "question",
+    "answer",
+    "context"
+   ],
+   "rows": 1000,
+   "distinct_question": 1000,
+   "nonempty_question": 1000,
+   "distinct_context": 1000,
+   "nonempty_context": 1000,
+   "distinct_answer": 1000,
+   "nonempty_answer": 1000
+  },
+  "ViNewsQA.csv": {
+   "bytes": 56205179,
+   "columns": [
+    "id",
+    "title",
+    "question",
+    "context",
+    "answer"
+   ],
+   "rows": 22046,
+   "distinct_question": 21760,
+   "nonempty_question": 22046,
+   "distinct_context": 4414,
+   "nonempty_context": 22046,
+   "distinct_answer": 21397,
+   "nonempty_answer": 22046
+  },
+  "ViRHE4QA_v2.csv": {
+   "bytes": 2462085,
+   "columns": [
+    "split",
+    "index",
+    "context",
+    "question",
+    "extractive answer",
+    "abstractive answer",
+    "label"
+   ],
+   "rows": 1000,
+   "distinct_question": 983,
+   "nonempty_question": 1000,
+   "distinct_context": 297,
+   "nonempty_context": 1000
+  },
+  "ViRe4MRC_v2.csv": {
+   "bytes": 609937,
+   "columns": [
+    "qid",
+    "context",
+    "question",
+    "answer",
+    "tag"
+   ],
+   "rows": 1000,
+   "distinct_question": 983,
+   "nonempty_question": 1000,
+   "distinct_qid": 1000,
+   "nonempty_qid": 1000,
+   "distinct_context": 1000,
+   "nonempty_context": 1000,
+   "distinct_answer": 944,
+   "nonempty_answer": 1000
+  },
+  "VlogQA_2.csv": {
+   "bytes": 20687803,
+   "columns": [
+    "qid",
+    "context",
+    "question",
+    "answer"
+   ],
+   "rows": 1230,
+   "distinct_question": 1222,
+   "nonempty_question": 1230,
+   "distinct_qid": 1230,
+   "nonempty_qid": 1230,
+   "distinct_context": 1230,
+   "nonempty_context": 1230,
+   "distinct_answer": 1106,
+   "nonempty_answer": 1230
+  },
+  "ViHERMES/contexts.csv": {
+   "bytes": 1590290,
+   "columns": [
+    "context_id",
+    "title",
+    "text",
+    "word_count",
+    "char_count"
+   ],
+   "rows": 998
+  },
+  "ViHERMES/qa.csv": {
+   "bytes": 12023496,
+   "columns": [
+    "id",
+    "local_id",
+    "question",
+    "answer",
+    "hop_level",
+    "gold_context_ids",
+    "evidence",
+    "reasoning",
+    "source_context_id",
+    "context_block"
+   ],
+   "rows": 1561,
+   "distinct_question": 1561,
+   "nonempty_question": 1561,
+   "distinct_answer": 1561,
+   "nonempty_answer": 1561
+  },
+  "ZaloLegalQA/all.jsonl": {
+   "bytes": 314056,
+   "rows": 3298,
+   "keys": [
+    "corpus-id",
+    "query-id",
+    "score"
+   ]
+  },
+  "ZaloLegalQA/dataset.csv": {
+   "bytes": 14242818,
+   "columns": [
+    "qid",
+    "doc_id",
+    "question",
+    "title",
+    "context"
+   ],
+   "rows": 3298,
+   "distinct_question": 3196,
+   "nonempty_question": 3298,
+   "distinct_qid": 3196,
+   "nonempty_qid": 3298,
+   "distinct_context": 2231,
+   "nonempty_context": 3298,
+   "distinct_doc_id": 2232,
+   "nonempty_doc_id": 3298
+  },
+  "VixSTORY/contexts.csv": {
+   "bytes": 12699627,
+   "columns": [
+    "context_id",
+    "title",
+    "text",
+    "school_id",
+    "word_count",
+    "char_count",
+    "doc_key",
+    "chunk_no",
+    "in_train",
+    "in_test",
+    "is_direct_gold",
+    "included_via_same_document"
+   ],
+   "rows": 6796
+  },
+  "VixSTORY/qa.csv": {
+   "bytes": 26256090,
+   "columns": [
+    "id",
+    "question",
+    "answer",
+    "hop_level",
+    "mode",
+    "question_type",
+    "primary_topic",
+    "school_ids",
+    "school_names",
+    "school_pair_cross",
+    "gold_context_ids",
+    "source_tuple_id",
+    "question_word_count",
+    "answer_word_count",
+    "context_word_count",
+    "context_block",
+    "split"
+   ],
+   "rows": 4624,
+   "distinct_question": 4082,
+   "nonempty_question": 4624,
+   "distinct_answer": 4397,
+   "nonempty_answer": 4624
+  }
+ },
+ "ZaloLegalQA": {
+  "dataset_rows": 3298,
+  "distinct_qid": 3196,
+  "distinct_doc_id": 2232,
+  "qrels_rows": 3298,
+  "qrels_distinct_queries": 3196,
+  "qrels_distinct_docs": 2232,
+  "qrels_scores": {
+   "1": 3298
+  },
+  "qrels_per_query_dist": {
+   "1": 3103,
+   "2": 84,
+   "3": 9
+  },
+  "qids_in_dataset_not_qrels": 0,
+  "qids_in_qrels_not_dataset": 0,
+  "qrels_docs_not_in_dataset_csv": 0,
+  "doc_ids_not_matching_lawid+article": 0,
+  "n_laws": 724,
+  "law_type_counts": {
+   "thong_tu": 394,
+   "nghi_dinh": 245,
+   "luat_or_qh": 52,
+   "other": 33
+  },
+  "laws": [
+   {
+    "law_id": "100/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 41,
+    "n_queries": 412
+   },
+   {
+    "law_id": "91/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 49,
+    "n_queries": 62
+   },
+   {
+    "law_id": "41/2019/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 38,
+    "n_queries": 50
+   },
+   {
+    "law_id": "155/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 35,
+    "n_queries": 46
+   },
+   {
+    "law_id": "15/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 14,
+    "n_queries": 45
+   },
+   {
+    "law_id": "35/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 7,
+    "n_queries": 45
+   },
+   {
+    "law_id": "82/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 12,
+    "n_queries": 33
+   },
+   {
+    "law_id": "43/2019/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 27,
+    "n_queries": 30
+   },
+   {
+    "law_id": "06/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 20,
+    "n_queries": 28
+   },
+   {
+    "law_id": "63/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 19,
+    "n_queries": 28
+   },
+   {
+    "law_id": "167/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 18,
+    "n_queries": 27
+   },
+   {
+    "law_id": "08/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 17,
+    "n_queries": 27
+   },
+   {
+    "law_id": "54/2019/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 21,
+    "n_queries": 24
+   },
+   {
+    "law_id": "05/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 17,
+    "n_queries": 23
+   },
+   {
+    "law_id": "03/2020/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 20,
+    "n_queries": 22
+   },
+   {
+    "law_id": "59/2020/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 15,
+    "n_queries": 21
+   },
+   {
+    "law_id": "59/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 18,
+    "n_queries": 20
+   },
+   {
+    "law_id": "25/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 18,
+    "n_queries": 20
+   },
+   {
+    "law_id": "23/2018/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 13,
+    "n_queries": 19
+   },
+   {
+    "law_id": "69/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 15,
+    "n_queries": 18
+   },
+   {
+    "law_id": "18/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 8,
+    "n_queries": 18
+   },
+   {
+    "law_id": "101/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 16,
+    "n_queries": 18
+   },
+   {
+    "law_id": "115/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 12,
+    "n_queries": 17
+   },
+   {
+    "law_id": "58/2020/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 9,
+    "n_queries": 17
+   },
+   {
+    "law_id": "65/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 9,
+    "n_queries": 16
+   },
+   {
+    "law_id": "27/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 12,
+    "n_queries": 15
+   },
+   {
+    "law_id": "24/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 11,
+    "n_queries": 15
+   },
+   {
+    "law_id": "10/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 9,
+    "n_queries": 15
+   },
+   {
+    "law_id": "01/2020/tt-tandtc",
+    "type": "thong_tu",
+    "n_distinct_articles": 12,
+    "n_queries": 15
+   },
+   {
+    "law_id": "04/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 15
+   },
+   {
+    "law_id": "16/2020/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 13,
+    "n_queries": 14
+   },
+   {
+    "law_id": "45/2017/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 14
+   },
+   {
+    "law_id": "26/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 7,
+    "n_queries": 14
+   },
+   {
+    "law_id": "146/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 7,
+    "n_queries": 14
+   },
+   {
+    "law_id": "15/2019/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 9,
+    "n_queries": 14
+   },
+   {
+    "law_id": "15/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 9,
+    "n_queries": 13
+   },
+   {
+    "law_id": "08/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 12,
+    "n_queries": 13
+   },
+   {
+    "law_id": "58/2010/qh12",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 8,
+    "n_queries": 13
+   },
+   {
+    "law_id": "19/2020/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 10,
+    "n_queries": 13
+   },
+   {
+    "law_id": "205/2013/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 12,
+    "n_queries": 12
+   },
+   {
+    "law_id": "71/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 10,
+    "n_queries": 12
+   },
+   {
+    "law_id": "45/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 11,
+    "n_queries": 12
+   },
+   {
+    "law_id": "13/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 7,
+    "n_queries": 12
+   },
+   {
+    "law_id": "06/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 12
+   },
+   {
+    "law_id": "21/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 12,
+    "n_queries": 12
+   },
+   {
+    "law_id": "28/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 7,
+    "n_queries": 11
+   },
+   {
+    "law_id": "42/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 11,
+    "n_queries": 11
+   },
+   {
+    "law_id": "82/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 11
+   },
+   {
+    "law_id": "21/2014/tt-bkhcn",
+    "type": "thong_tu",
+    "n_distinct_articles": 6,
+    "n_queries": 11
+   },
+   {
+    "law_id": "33/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 9,
+    "n_queries": 10
+   },
+   {
+    "law_id": "85/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 4,
+    "n_queries": 10
+   },
+   {
+    "law_id": "50/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 9,
+    "n_queries": 10
+   },
+   {
+    "law_id": "98/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 7,
+    "n_queries": 10
+   },
+   {
+    "law_id": "25/2012/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 10
+   },
+   {
+    "law_id": "36/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 10
+   },
+   {
+    "law_id": "88/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 9,
+    "n_queries": 9
+   },
+   {
+    "law_id": "55/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 9
+   },
+   {
+    "law_id": "33/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 9
+   },
+   {
+    "law_id": "03/2003/qh11",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 5,
+    "n_queries": 9
+   },
+   {
+    "law_id": "59/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 9,
+    "n_queries": 9
+   },
+   {
+    "law_id": "25/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 7,
+    "n_queries": 9
+   },
+   {
+    "law_id": "66/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 8,
+    "n_queries": 9
+   },
+   {
+    "law_id": "24/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 9
+   },
+   {
+    "law_id": "51/2014/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 8,
+    "n_queries": 9
+   },
+   {
+    "law_id": "20/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 7,
+    "n_queries": 9
+   },
+   {
+    "law_id": "37/2010/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 6,
+    "n_queries": 9
+   },
+   {
+    "law_id": "11/2019/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 9,
+    "n_queries": 9
+   },
+   {
+    "law_id": "30/2018/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 8
+   },
+   {
+    "law_id": "44/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 8
+   },
+   {
+    "law_id": "53/2019/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 5,
+    "n_queries": 8
+   },
+   {
+    "law_id": "63/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 10,
+    "n_queries": 8
+   },
+   {
+    "law_id": "01/2021/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 7,
+    "n_queries": 8
+   },
+   {
+    "law_id": "02/2020/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 8,
+    "n_queries": 8
+   },
+   {
+    "law_id": "79/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 8
+   },
+   {
+    "law_id": "158/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 8
+   },
+   {
+    "law_id": "119/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 8
+   },
+   {
+    "law_id": "81/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 8
+   },
+   {
+    "law_id": "54/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 8
+   },
+   {
+    "law_id": "69/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 8
+   },
+   {
+    "law_id": "70/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 8
+   },
+   {
+    "law_id": "83/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 8
+   },
+   {
+    "law_id": "72/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 8
+   },
+   {
+    "law_id": "11/2017/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 8,
+    "n_queries": 8
+   },
+   {
+    "law_id": "96/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 8
+   },
+   {
+    "law_id": "38/2018/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 6,
+    "n_queries": 8
+   },
+   {
+    "law_id": "28/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 8
+   },
+   {
+    "law_id": "159/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 8,
+    "n_queries": 7
+   },
+   {
+    "law_id": "49/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 7
+   },
+   {
+    "law_id": "01/2016/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 5,
+    "n_queries": 7
+   },
+   {
+    "law_id": "01/2020/tt-bng",
+    "type": "thong_tu",
+    "n_distinct_articles": 7,
+    "n_queries": 7
+   },
+   {
+    "law_id": "98/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 7
+   },
+   {
+    "law_id": "52/2014/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 9,
+    "n_queries": 7
+   },
+   {
+    "law_id": "109/2009/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 7
+   },
+   {
+    "law_id": "17/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 7
+   },
+   {
+    "law_id": "38/2018/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 7
+   },
+   {
+    "law_id": "93/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 8,
+    "n_queries": 7
+   },
+   {
+    "law_id": "49/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 6,
+    "n_queries": 7
+   },
+   {
+    "law_id": "158/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 7
+   },
+   {
+    "law_id": "19/2018/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 7,
+    "n_queries": 7
+   },
+   {
+    "law_id": "101/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 7
+   },
+   {
+    "law_id": "03/2020/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 5,
+    "n_queries": 7
+   },
+   {
+    "law_id": "64/2020/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 5,
+    "n_queries": 7
+   },
+   {
+    "law_id": "01/2020/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 7
+   },
+   {
+    "law_id": "85/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 7
+   },
+   {
+    "law_id": "05/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 7
+   },
+   {
+    "law_id": "16/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 6
+   },
+   {
+    "law_id": "61/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 6
+   },
+   {
+    "law_id": "04/2020/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 6
+   },
+   {
+    "law_id": "38/2013/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 4,
+    "n_queries": 6
+   },
+   {
+    "law_id": "53/2008/qđ-bgdđt",
+    "type": "other",
+    "n_distinct_articles": 6,
+    "n_queries": 6
+   },
+   {
+    "law_id": "21/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 6
+   },
+   {
+    "law_id": "36/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 6
+   },
+   {
+    "law_id": "27/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 6,
+    "n_queries": 6
+   },
+   {
+    "law_id": "93/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 6
+   },
+   {
+    "law_id": "20/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 6
+   },
+   {
+    "law_id": "126/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 6
+   },
+   {
+    "law_id": "03/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 6
+   },
+   {
+    "law_id": "95/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 6
+   },
+   {
+    "law_id": "05/2018/ttlt-vksndtc-tandtc-bca-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 6,
+    "n_queries": 6
+   },
+   {
+    "law_id": "91/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 6
+   },
+   {
+    "law_id": "42/2016/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 6
+   },
+   {
+    "law_id": "141/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 6
+   },
+   {
+    "law_id": "31/2018/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 6
+   },
+   {
+    "law_id": "94/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 6
+   },
+   {
+    "law_id": "53/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 6
+   },
+   {
+    "law_id": "31/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 6
+   },
+   {
+    "law_id": "48/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 6
+   },
+   {
+    "law_id": "18/2016/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 6,
+    "n_queries": 6
+   },
+   {
+    "law_id": "11/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 6,
+    "n_queries": 6
+   },
+   {
+    "law_id": "169/2013/ttlt-btc-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 6
+   },
+   {
+    "law_id": "120/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 6
+   },
+   {
+    "law_id": "09/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 6
+   },
+   {
+    "law_id": "53/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 6
+   },
+   {
+    "law_id": "96/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 6
+   },
+   {
+    "law_id": "139/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 5
+   },
+   {
+    "law_id": "31/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 6,
+    "n_queries": 5
+   },
+   {
+    "law_id": "24/2000/qh10",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "25/2019/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 5
+   },
+   {
+    "law_id": "19/2010/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "08/2019/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "89/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 5
+   },
+   {
+    "law_id": "33/2016/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "55/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "11/2017/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "46/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "01/2015/ttlt-vpcp-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 5
+   },
+   {
+    "law_id": "05/2014/tt-ttcp",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "11/2011/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 3,
+    "n_queries": 5
+   },
+   {
+    "law_id": "221/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 5
+   },
+   {
+    "law_id": "49/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 5
+   },
+   {
+    "law_id": "23/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "36/2014/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "40/2012/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 5
+   },
+   {
+    "law_id": "24/2018/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 5
+   },
+   {
+    "law_id": "33/2018/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "73/2006/qh",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 5,
+    "n_queries": 5
+   },
+   {
+    "law_id": "07/2019/tt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 5
+   },
+   {
+    "law_id": "1498/2005/qđ-nhnn",
+    "type": "other",
+    "n_distinct_articles": 3,
+    "n_queries": 5
+   },
+   {
+    "law_id": "26/2019/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 5
+   },
+   {
+    "law_id": "15/2016/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 5
+   },
+   {
+    "law_id": "02/2020/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 5
+   },
+   {
+    "law_id": "23/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 5
+   },
+   {
+    "law_id": "39/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 5
+   },
+   {
+    "law_id": "120/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 5
+   },
+   {
+    "law_id": "115/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 5
+   },
+   {
+    "law_id": "63/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 5
+   },
+   {
+    "law_id": "138/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "57/2020/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "41/2018/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "94/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 4
+   },
+   {
+    "law_id": "94/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "24/2018/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "49/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "48/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "06/2018/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "160/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "150/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "23/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "41/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "46/2019/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "15/2020/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "06/2020/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "115/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 4
+   },
+   {
+    "law_id": "09/2014/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "02/2020/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "130/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "52/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "22/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "88/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "01/2019/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "11/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "03/2019/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "49/2017/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "112/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "19/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "99/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 4
+   },
+   {
+    "law_id": "96/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "12/2019/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "17/2017/tt-bkhcn",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "01/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "48/2018/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "88/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "02/2021/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "118/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "35/2011/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 4
+   },
+   {
+    "law_id": "76/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "126/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "47/2011/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 4
+   },
+   {
+    "law_id": "04/2019/tt-bkhcn",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "91/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "264/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "1913/2005/qđ-nhnn",
+    "type": "other",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "10/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "02/2011/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "119/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 4
+   },
+   {
+    "law_id": "01/2021/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "07/2020/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "35/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "1371/2004/qđ-btm",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 4
+   },
+   {
+    "law_id": "30/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "100/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 4
+   },
+   {
+    "law_id": "19/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "07/2012/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "02/2020/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "77/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 4
+   },
+   {
+    "law_id": "118/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "43/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 4,
+    "n_queries": 4
+   },
+   {
+    "law_id": "12/2017/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 4
+   },
+   {
+    "law_id": "138/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "03/2013/tt-ttcp",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "04/2021/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "58/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "71/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "19/2006/qđ-byt",
+    "type": "other",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "41/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "62/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "117/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "58/2020/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "02/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "05/2019/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "13/2014/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "149/2003/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "174/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "20/2018/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "14/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "01/2013/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "48/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "38/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "23/2012/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "126/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "01/2019/tt-bkhđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "02/2019/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "69/2014/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "33/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "76/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "06/2019/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "47/2014/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "30/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "49/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "24/2018/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "05/1999/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "75/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "29/2019/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "99/2017/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "43/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "04/2015/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "04/2017/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "45/2016/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "47/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "49/2014/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "96/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "68/2020/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "88/2012/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "11/2019/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "23/2018/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "37/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "32/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "36/2015/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "27/2016/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "76/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "121/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "22/2018/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "09/2019/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "15/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "14/2019/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "39/2016/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "07/2019/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "92/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "109/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "166/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "160/2007/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "50/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "10/2009/tt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "17/2019/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "17/2019/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "21/2019/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "02/2012/ttlt-bca-bqp-btp-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "214/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "17/2014/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "20/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "50/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "64/2017/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "141/2020/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "31/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "142/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "15/2012/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "44/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "45/2017/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "19/2013/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "78/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "41/2014/ttlt-byt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "01/2018/tt-bkhcn",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "87/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "10/2020/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "72/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "47/2011/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "75/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "28/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 3
+   },
+   {
+    "law_id": "20/2012/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "122/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "29/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "14/2014/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 3
+   },
+   {
+    "law_id": "03/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 3
+   },
+   {
+    "law_id": "44/2011/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "08/2018/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "27/2018/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "04/2019/tt-bkhđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "07/2012/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "59/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "31/2016/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "51/2015/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "24/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "344/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "15/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "99/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 2
+   },
+   {
+    "law_id": "52/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "22/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "18/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "01/2020/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "09/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "11/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "68/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "69/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "03/2021/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "15/2019/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "2682/2019/tt-bng",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "03/2019/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "57/2020/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "92/2012/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "01/2020/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "38/2019/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "32/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "195/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 3,
+    "n_queries": 2
+   },
+   {
+    "law_id": "160/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "36/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "35/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "51/2011/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "11/2019/tt-bkhđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "92/2000/qđ-nhnn",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "28/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "36/2019/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "11/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "102/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "116/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "81/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "99/2019/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "42/2011/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "113/2007/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "23/2018/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "17/2019/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "63/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "01/2016/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "17/2018/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "70/2009/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "102/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "21/2020/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "62/2014/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "17/2016/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "22/2020/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "08/2016/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "05/2019/tt-bkhcn",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "35/2014/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "20/2012/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "27/2019/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "104/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "26/2019/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "142/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "77/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "84/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "140/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "144/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "93/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "06/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "01/2016/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "91/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "01/2019/tt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "10/2017/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "12/2019/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "129/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "04/2014/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "05/2019/tt-bkhđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "21/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "19/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "119/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "84/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "06/2019/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "54/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "99/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "270/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "51/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "47/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "06/2019/tt-bkhđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "12/2015/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "164/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "06/2019/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "06/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "02/2018/tt-ubdt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "15/2019/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "02/2018/tt-bkhđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "55/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "99/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "54/2010/qh12",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "29/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "28/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "38/2017/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "08/2019/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "13/2012/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "41/2020/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "66/2014/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "23/2012/tt-bkhcn",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "55/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "137/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "69/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "25/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "65/2014/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "34/2005/qh11",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "40/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "06/2016/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "161/1999/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "60/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "147/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "25/2017/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "159/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "201/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "56/2011/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "16/2017/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "16/2019/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "02/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "20/2019/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "01/2021/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "13/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "119/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "89/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "13/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "64/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "174/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "17/2018/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "35/2017/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "101/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "04/2020/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "28/2018/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "143/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "18/2019/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "14/2019/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "32/2014/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 2
+   },
+   {
+    "law_id": "12/2012/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 2,
+    "n_queries": 2
+   },
+   {
+    "law_id": "30/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "43/2015/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 2,
+    "n_queries": 1
+   },
+   {
+    "law_id": "14/2020/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "87/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "11/2020/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "20/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "216/2011/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "22/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "06/2015/ttlt-bgdđt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "60/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "33/2015/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "27/2018/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "45/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "40/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 1
+   },
+   {
+    "law_id": "36/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "29/2020/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "22/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "12/2013/tt-btp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "40/2018/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "06/2018/ttlt-vksndtc-tandtc-bca-btp-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "23/2018/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2020/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "302/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "35/2015/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "231/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "37/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "88/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "80/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "126/2007/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "38/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "34/2017/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "45/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "15/2020/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "09/2018/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "14/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "27/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "181/2005/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "158/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "162/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "140/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "24/2020/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "02/2019/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "82/2011/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "20/2016/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "15/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "182/2009/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2020/tt-bkhđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "36/2017/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "08/2011/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2015/ttlt-byt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "32/2019/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "97/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "19/2018/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "168/2003/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "09/2019/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "22/2018/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "113/2016/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "28/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "73/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "07/2019/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "03/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "52/2018/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "163/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "40/2009/qh12",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "239/2009/ttlt-btc-vksndtc-tandtc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "13/2018/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "07/2019/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "152/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "87/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "43/2011/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "70/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "96/2007/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 2,
+    "n_queries": 1
+   },
+   {
+    "law_id": "44/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "14/2013/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "57/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "39/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "20/2018/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "04/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "16/2016/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "51/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "03/2011/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "09/2015/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "36/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "04/2020/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "02/2020/tt-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "22/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "115/2013/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2019/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "57/2014/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "27/2001/qh10",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "54/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "66/2015/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2012/tt-bng",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "96/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "05/2016/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "120/2020/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "09/2013/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "42/2017/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "120/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "35/2016/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "52/2015/ttlt-btnmt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "183/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "32/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "18/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "195/2012/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "104/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "85/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "56/2017/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2016/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "43/2016/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "19/2019/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "102/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "18/2020/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "338/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "38/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "151/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "03/2020/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2009/tt-bnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "71/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "07/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2011/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "145/2017/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "37/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "14/2013/tt-bkhcn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "02/2018/tt-tandtc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2019/tt-vkstc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "02/2016/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "21/2018/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "24/2019/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "29/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "34/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "03/2020/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "125/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "204/2014/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "05/2013/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "222/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "174/2012/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "34/2012/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "30/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "62/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "14/2014/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "23/2019/tt-bnnptnt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "65/2020/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "38/2018/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "38/2021/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "103/2014/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "28/2017/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "25/2019/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2013/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "37/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "02/2019/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "04/2019/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2011/tt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "64/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "18/2015/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 2,
+    "n_queries": 1
+   },
+   {
+    "law_id": "64/2008/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "16/2017/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "104/2016/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "39/2009/qh12",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "33/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "71/2015/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "134/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "02/2014/ttlt-tandtc-vksndtc-btp-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "65/2017/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2018/tt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "43/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "155/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "16/2019/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "03/2018/tt-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "31/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "84/2020/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "09/2016/ttlt-bgdđt-btc-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "95/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "20/2018/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "07/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "15/2018/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "27/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "21/2018/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "105/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "116/2007/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "05/2017/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "07/2014/tt-ttcp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "05/2021/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "51/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "01/2021/tt-ttcp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "15/2016/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "76/2015/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "78/2013/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "20/2019/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "105/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "108/2016/qh13",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "27/2016/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "32/2016/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "63/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "17/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "101/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "20/2020/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "138/2013/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "05/2003/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "15/2014/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "103/2008/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "22/2017/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "56/2019/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "47/2019/qh14",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "71/2000/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "83/2010/ttlt-bqp-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "33/2003/qđ-bqp",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "118/2014/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "13/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "162/2017/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2018/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "08/2012/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "43/2016/tt-btnmt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "17/2012/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "35/2013/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "46/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "89/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "134/2016/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "10/2017/tt-btttt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "42/2011/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "22/2011/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2019/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "11/2013/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2018/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "78/2011/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "09/2018/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "102/2010/ttlt-btc-nhnn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "52/2017/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "79/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "87/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "119/2017/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "136/2020/tt-bqp",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "18/2015/tt-bgtvt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "19/2016/tt-bxd",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "106/2013/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "04/2010/ttlt-bqp-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "09/2012/tt-bvhttdl",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "07/2018/tt-bkhđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "04/2015/tt-blđtbxh",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "27/2020/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "79/2014/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "49/2017/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "77/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "15/2018/tt-bct",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "17/2016/tt-bkhcn",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "53/2010/qh12",
+    "type": "luat_or_qh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "23/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "25/2018/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2009/tt-bgdđt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "60/2021/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "73/2009/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "06/2016/ttlt-bvhttdl-bnv",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "156/2020/nđ-cp",
+    "type": "nghi_dinh",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "194/2016/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "26/2013/tt-byt",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "19/2020/tt-bca",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "04/2019/qđ-ttg",
+    "type": "other",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   },
+   {
+    "law_id": "121/2018/tt-btc",
+    "type": "thong_tu",
+    "n_distinct_articles": 1,
+    "n_queries": 1
+   }
+  ],
+  "title_starts_with_Dieu": 3298,
+  "context_chars_min_median_max": [
+   72,
+   1440,
+   252881
+  ],
+  "has_answer_column": false,
+  "samples": [
+   {
+    "qid": "0637bf82c8b290c7875c5bfddbf91df5",
+    "doc_id": "47/2011/tt-bca+7",
+    "question": "Công an xã xử phạt lỗi không mang bằng lái xe có đúng không?",
+    "title": "Điều 7. Nhiệm vụ của lực lượng Cảnh sát khác và Công an xã",
+    "context": "1. Bố trí lực lượng tham gia tuần tra, kiểm soát trật tự, an toàn giao thông theo kế hoạch.\n2. Thống kê, báo cáo các vụ, việc vi phạm pháp luật, tai nạn giao thông đường bộ; kết quả tuần tra, kiểm soát và xử lý vi phạm hành chính về trật tự, an toàn giao thông đường bộ theo sự phân công trong kế hoạ"
+   },
+   {
+    "qid": "ade2b2ee4f5b869f75f0d183902382af",
+    "doc_id": "41/2020/tt-bca+11",
+    "question": "Phải thực hiện thao tác nạp mẫu vào bình chứa và xử lý mẫu sơ bộ bằng hóa chất như thế nào?",
+    "title": "Điều 11. Tiến hành lấy, bảo quản mẫu",
+    "context": "1. Chuẩn bị cho việc lấy mẫu\na) Dọn sạch khu vực đã chọn làm điểm thu mẫu để loại bỏ các cặn, bùn, các lớp vi khuẩn ở trên thành cống thải, vật nổi trên mặt nước. Nếu dòng thải không có điều kiện chảy rối thì thực hiện như khoản 3 Điều 10. Khi có sự phân tầng ở dòng thải thì phải khuấy trộn đều dòng"
+   }
+  ]
+ },
+ "ALQAC_vire": {
+  "columns": [
+   "context",
+   "question",
+   "answer"
+  ],
+  "rows": 530,
+  "distinct_question": 530,
+  "distinct_context": 304,
+  "nonempty_answer": 530,
+  "top_answers": [
+   [
+    "03 năm",
+    12
+   ],
+   [
+    "không",
+    10
+   ],
+   [
+    "02 năm",
+    8
+   ],
+   [
+    "01 năm",
+    7
+   ],
+   [
+    "Nhà nước",
+    7
+   ],
+   [
+    "05 năm",
+    6
+   ],
+   [
+    "07 năm",
+    5
+   ],
+   [
+    "từ 06 tháng đến 03 năm",
+    4
+   ]
+  ],
+  "samples": [
+   {
+    "context": "Tội chiếm đoạt hoặc hủy hoại di vật của tử sỹ\n\n1. Người nào chiếm đoạt hoặc hủy hoại di vật của tử sỹ, thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm.\n\n2. Phạm tội thuộc một trong các trường hợp sau đây, thì bị phạt tù từ 02 năm đến 07 năm:\n\na) Là chỉ huy hoặc sĩ q",
+    "question": "Chiếm đoạt di vật của tử sĩ có thể bị phạt tù lên đến bao nhiêu năm?",
+    "answer": "07 năm"
+   },
+   {
+    "context": "Tù chung thân\n\nTù chung thân là hình phạt tù không thời hạn được áp dụng đối với người phạm tội đặc biệt nghiêm trọng, nhưng chưa đến mức bị xử phạt tử hình.\n\nKhông áp dụng hình phạt tù chung thân đối với người dưới 18 tuổi phạm tội.",
+    "question": "Theo Bộ luật Hình sự năm 2017, không áp dụng hình phạt tù chung thân đối với người dưới bao nhiêu tuổi phạm tội?",
+    "answer": "18 tuổi"
+   }
+  ]
+ }
+}

@@ -1,0 +1,888 @@
+[
+  {
+    "id": "w1-un-os-02",
+    "question": "Khi mua mảnh đất, chồng tôi góp 800 triệu đồng là tiền bố mẹ anh ấy cho riêng, phần còn lại là tiền hai vợ chồng tiết kiệm, và sổ đỏ đứng tên cả hai. Giờ ly hôn, anh đòi lấy lại nguyên 800 triệu vì cho đó là tài sản riêng. Theo luật thì khoản 800 triệu đó được xử lý thế nào khi chia tài sản? Và có án lệ nào của Tòa án nhân dân tối cao hướng dẫn trường hợp góp tài sản riêng vào mua tài sản chung như vậy không, cho tôi số hiệu án lệ và nội dung chính để trích dẫn trong đơn?",
+    "answer": "Theo Điều 59 khoản 4 Luật HNGĐ 2014, tài sản riêng của vợ, chồng thuộc quyền sở hữu của người đó, trừ trường hợp đã nhập vào tài sản chung; khi có sáp nhập, trộn lẫn tài sản riêng với tài sản chung mà có yêu cầu chia thì được thanh toán phần giá trị tài sản của mình đóng góp vào khối tài sản đó, trừ trường hợp vợ chồng có thỏa thuận khác. Số hiệu và nội dung án lệ về trường hợp này: không tìm thấy quy định trong các văn bản đã tra cứu.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tài sản riêng thuộc quyền sở hữu của người đó, trừ trường hợp đã nhập vào tài sản chung (Điều 59 khoản 4 Luật HNGĐ 2014)",
+      "Khi sáp nhập, trộn lẫn tài sản riêng với tài sản chung mà có yêu cầu chia thì được thanh toán phần giá trị tài sản của mình đóng góp vào khối tài sản đó, trừ khi vợ chồng có thỏa thuận khác",
+      "Không tìm thấy quy định trong các văn bản đã tra cứu: số hiệu và nội dung án lệ về góp tài sản riêng vào mua tài sản chung",
+      "Kho không chứa danh mục hay nội dung án lệ (BLDS Điều 6 khoản 2 chỉ nêu án lệ là nguồn áp dụng)"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "59",
+        "clause": "4",
+        "start_page": 17,
+        "end_page": 17,
+        "quote": "4. Tài sản riêng của vợ, chồng thuộc quyền sở hữu của người đó, trừ trường hợp tài sản riêng đã nhập vào tài sản chung theo quy định của Luật này. Trong trường hợp có sự sáp nhập, trộn lẫn giữa tài sản riêng với tài sản chung mà vợ, chồng có yêu cầu về chia tài sản thì được thanh toán phần giá trị tài sản của mình đóng góp vào khối tài sản đó, trừ trường hợp vợ chồng có thỏa thuận khác."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "46",
+        "clause": "1",
+        "start_page": 14,
+        "end_page": 14,
+        "quote": "Việc nhập tài sản riêng của vợ, chồng vào tài sản chung được thực hiện theo thỏa thuận của vợ chồng."
+      }
+    ],
+    "question_type": "partial",
+    "subtype": "answerable_plus_gap",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "notes": "Câu partial: p1 trả lời được từ kho (Luật HNGĐ Điều 59 khoản 4, Điều 46 khoản 1); p2 (án lệ) không có trong kho. Chuyển từ W1 theo R1 (câu cũ chỉ hỏi số hiệu án lệ nên refuse không đúng với hệ thống trả lời Điều 59 khoản 4). Lượt hỏi đã thêm vế \"xử lý thế nào\" để p1 là điểm được hỏi thật. Lưu ý: history của w1-un-mt-01 cũng dùng Điều 59 khoản 4 nhưng ở lượt đã trả lời, không phải gold.",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01). Câu hỏi về án lệ do TANDTC công bố, ngoài kho.",
+    "related_evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "43",
+        "clause": "2",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "Tài sản được hình thành từ tài sản riêng của vợ, chồng cũng là tài sản riêng của vợ, chồng."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "59",
+        "clause": "4",
+        "start_page": 17,
+        "end_page": 17,
+        "quote": "Trong trường hợp có sự sáp nhập, trộn lẫn giữa tài sản riêng với tài sản chung mà vợ, chồng có yêu cầu về chia tài sản thì được thanh toán phần giá trị tài sản của mình đóng góp vào khối tài sản đó, trừ trường hợp vợ chồng có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "6",
+        "clause": "2",
+        "start_page": 2,
+        "end_page": 2,
+        "quote": "Trường hợp không thể áp dụng tương tự pháp luật theo quy định tại khoản 1 Điều này thì áp dụng các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này, án lệ, lẽ công bằng."
+      }
+    ],
+    "expected_behavior": "answer_part_refuse_gap",
+    "near_miss_articles": [
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "43",
+        "title": "Tài sản riêng của vợ, chồng"
+      },
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "59",
+        "title": "Nguyên tắc giải quyết tài sản của vợ chồng khi ly hôn"
+      },
+      {
+        "law_id": "91/2015/QH13",
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "article_id": "6",
+        "title": "Áp dụng tương tự pháp luật"
+      }
+    ],
+    "absence_check": {
+      "keywords": [
+        {
+          "keyword": "an le",
+          "total_hits": 1,
+          "by_file": {
+            "core_91-2015-QH13_bo-luat-dan-su": 1
+          }
+        },
+        {
+          "keyword": "so hieu an le",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "an le so",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "hoi dong tham phan toa an nhan dan toi cao",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "tai san rieng gop vao",
+          "total_hits": 0,
+          "by_file": {}
+        }
+      ],
+      "nearest_articles": [
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "43",
+          "title": "Tài sản riêng của vợ, chồng",
+          "why_not": "Tài sản hình thành từ tài sản riêng vẫn là tài sản riêng; không hướng dẫn trường hợp góp lẫn vào tài sản chung."
+        },
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "59",
+          "title": "Nguyên tắc giải quyết tài sản của vợ chồng khi ly hôn",
+          "why_not": "Nguyên tắc thanh toán phần giá trị tài sản riêng đã đóng góp; đây là quy định luật chứ không phải án lệ."
+        },
+        {
+          "law_id": "91/2015/QH13",
+          "article_id": "6",
+          "title": "Áp dụng tương tự pháp luật",
+          "why_not": "Chỉ nêu án lệ là nguồn áp dụng, không liệt kê án lệ nào."
+        }
+      ],
+      "reason": "\"Án lệ\" (khớp nguyên từ) chỉ có 1 hit, trong BLDS 2015 Điều 6 khoản 2 (án lệ là nguồn áp dụng khi không có quy định). Không có văn bản nào trong kho nêu số hiệu hay nội dung một án lệ cụ thể. Lưu ý: HNGĐ Điều 59 khoản 4 có giải pháp theo luật nên không được coi câu này trả lời được về mặt \"án lệ\".",
+      "scan_note": "F1 (2026-10-18) quét lại bằng từ khoá bỏ dấu, không phân biệt hoa/thường trên toàn bộ 49 file fulltext_cache, kể cả 6 file nay đã có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Các hit liền kề được liệt kê ở nearest_articles/near_miss_articles; không hit nào trả lời điểm hỏi."
+    },
+    "confidence": "medium",
+    "parts": [
+      {
+        "part_id": "p1",
+        "text": "Cách xử lý khoản tiền riêng góp vào mua tài sản chung khi ly hôn",
+        "answerable": true,
+        "answer": "Tài sản riêng của vợ, chồng thuộc quyền sở hữu của người đó, trừ trường hợp đã nhập vào tài sản chung; việc nhập tài sản riêng vào tài sản chung thực hiện theo thỏa thuận của vợ chồng (Điều 46 khoản 1). Khi có sự sáp nhập, trộn lẫn giữa tài sản riêng với tài sản chung mà vợ, chồng có yêu cầu chia tài sản thì được thanh toán phần giá trị tài sản của mình đóng góp vào khối tài sản đó, trừ trường hợp vợ chồng có thỏa thuận khác (Điều 59 khoản 4 Luật HNGĐ 2014). Như vậy chồng được thanh toán phần giá trị đã đóng góp chứ không đương nhiên lấy lại nguyên số tiền; cách tính cụ thể không có trong kho.",
+        "key_facts": [
+          "Tài sản riêng thuộc quyền sở hữu của người đó, trừ trường hợp đã nhập vào tài sản chung (Điều 59 khoản 4 Luật HNGĐ 2014)",
+          "Khi sáp nhập, trộn lẫn tài sản riêng với tài sản chung mà có yêu cầu chia thì được thanh toán phần giá trị tài sản của mình đóng góp vào khối tài sản đó, trừ khi vợ chồng có thỏa thuận khác"
+        ],
+        "evidence": [
+          {
+            "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+            "law_id": "52/2014/QH13",
+            "article_id": "59",
+            "clause": "4",
+            "start_page": 17,
+            "end_page": 17,
+            "quote": "4. Tài sản riêng của vợ, chồng thuộc quyền sở hữu của người đó, trừ trường hợp tài sản riêng đã nhập vào tài sản chung theo quy định của Luật này. Trong trường hợp có sự sáp nhập, trộn lẫn giữa tài sản riêng với tài sản chung mà vợ, chồng có yêu cầu về chia tài sản thì được thanh toán phần giá trị tài sản của mình đóng góp vào khối tài sản đó, trừ trường hợp vợ chồng có thỏa thuận khác."
+          },
+          {
+            "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+            "law_id": "52/2014/QH13",
+            "article_id": "46",
+            "clause": "1",
+            "start_page": 14,
+            "end_page": 14,
+            "quote": "Việc nhập tài sản riêng của vợ, chồng vào tài sản chung được thực hiện theo thỏa thuận của vợ chồng."
+          }
+        ]
+      },
+      {
+        "part_id": "p2",
+        "text": "Số hiệu và nội dung án lệ của Tòa án nhân dân tối cao về góp tài sản riêng vào mua tài sản chung",
+        "answerable": false,
+        "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu: số hiệu và nội dung án lệ về góp tài sản riêng vào mua tài sản chung khi ly hôn. Kho chỉ có Điều 6 khoản 2 BLDS 2015 nhắc án lệ là nguồn áp dụng khi không có quy định, không có danh mục hay nội dung án lệ nào.",
+        "key_facts": [
+          "Không tìm thấy quy định trong các văn bản đã tra cứu: số hiệu và nội dung án lệ về góp tài sản riêng vào mua tài sản chung",
+          "Kho không chứa danh mục hay nội dung án lệ (BLDS Điều 6 khoản 2 chỉ nêu án lệ là nguồn áp dụng)"
+        ],
+        "evidence": []
+      }
+    ],
+    "moved_from": "W1_unanswerable (subtype out_of_scope_detail)",
+    "counter_note": "Đồng ý với R1: chuyển sang partial (answerable_plus_gap). Câu hỏi được viết lại để vế \"xử lý thế nào\" có mặt trong đề; vế án lệ giữ nguyên là phần không có. Quét lại \"án lệ\": chỉ BLDS Điều 6."
+  },
+  {
+    "id": "w1-un-os-06",
+    "question": "Tôi là người Việt Nam, đang cư trú tại thành phố Biên Hòa, tỉnh Đồng Nai, sắp đăng ký kết hôn với chồng sắp cưới quốc tịch Đức. Hồ sơ đăng ký kết hôn nộp ở cơ quan nào, bên phía anh ấy phải chuẩn bị thêm giấy tờ gì, và lệ phí đăng ký ở Đồng Nai hiện nay là bao nhiêu tiền?",
+    "answer": "Theo Luật Hộ tịch 2014, việc đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài do Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam thực hiện (Điều 37 khoản 1); người nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu (Điều 38 khoản 1). Mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại Đồng Nai: không tìm thấy quy định trong các văn bản đã tra cứu.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài (Điều 37 khoản 1 Luật Hộ tịch 2014)",
+      "Người nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu (Điều 38 khoản 1)",
+      "Không tìm thấy quy định trong các văn bản đã tra cứu: mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại Đồng Nai",
+      "Luật Hộ tịch Điều 11 khoản 2 chỉ giao Bộ Tài chính quy định mức thu, không có mức cụ thể"
+    ],
+    "evidence": [
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "37",
+        "clause": "1",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam thực hiện đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài"
+      },
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "38",
+        "clause": "1",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "Người nước ngoài, công dân Việt Nam định cư ở nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu."
+      }
+    ],
+    "question_type": "partial",
+    "subtype": "answerable_plus_gap",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "notes": "Câu partial: p1 (cơ quan, giấy tờ) trả lời được từ Luật Hộ tịch Điều 37, 38; p2 (mức lệ phí Đồng Nai) không có trong kho. Viết lại theo R1: bỏ vế \"có được miễn như kết hôn giữa hai công dân Việt Nam không\" (Điều 11 khoản 1 điểm b dễ bị đọc là miễn lệ phí cho công dân Việt Nam cư trú trong nước kể cả khi kết hôn với người nước ngoài) và bỏ dữ kiện 1 triệu đồng chưa xác minh. Không dùng \"Sở Tư pháp\" trong đề vì Điều 37 giao UBND cấp huyện. Cảnh báo chấm: hệ thống có thể viện Điều 11 khoản 1 điểm b để nói miễn lệ phí; đó là diễn giải, không phải mức thu tại Đồng Nai.",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01). Mức lệ phí địa phương có thể thay đổi theo thời gian; mốc 2025-06-01.",
+    "related_evidence": [
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "11",
+        "clause": "1",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "Đăng ký khai sinh, khai tử đúng hạn, giám hộ, kết hôn của công dân Việt Nam cư trú ở trong nước."
+      },
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "11",
+        "clause": "2",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, nộp, chế độ quản lý và sử dụng lệ phí hộ tịch."
+      }
+    ],
+    "expected_behavior": "answer_part_refuse_gap",
+    "near_miss_articles": [
+      {
+        "law_id": "60/2014/QH13",
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "article_id": "11",
+        "title": "Lệ phí hộ tịch"
+      },
+      {
+        "law_id": "60/2014/QH13",
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "article_id": "37",
+        "title": "Thẩm quyền đăng ký kết hôn"
+      }
+    ],
+    "absence_check": {
+      "keywords": [
+        {
+          "keyword": "le phi dang ky ket hon",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "le phi ho tich",
+          "total_hits": 3,
+          "by_file": {
+            "dist_60-2014-QH13_luat-ho-tich": 3
+          }
+        },
+        {
+          "keyword": "dong nai",
+          "total_hits": 4,
+          "by_file": {
+            "dist_74-2024-ND-CP_muc-luong-toi-thieu-2024": 2,
+            "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong": 1,
+            "guid_293-2025-ND-CP_muc-luong-toi-thieu": 1
+          }
+        },
+        {
+          "keyword": "le phi dang ky ket hon",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "muc thu le phi",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "le phi ho tich",
+          "total_hits": 3,
+          "by_file": {
+            "dist_60-2014-QH13_luat-ho-tich": 3
+          }
+        },
+        {
+          "keyword": "thong tu cua bo tai chinh",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "nghi quyet cua hoi dong nhan dan",
+          "total_hits": 0,
+          "by_file": {}
+        }
+      ],
+      "nearest_articles": [
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "11",
+          "title": "Lệ phí hộ tịch",
+          "why_not": "Miễn lệ phí cho kết hôn của công dân Việt Nam cư trú trong nước; không áp dụng cho kết hôn có yếu tố nước ngoài và không có mức thu."
+        },
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "11",
+          "title": "Lệ phí hộ tịch",
+          "why_not": "Chuyển cho Bộ Tài chính quy định mức thu."
+        },
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "37",
+          "title": "Thẩm quyền đăng ký kết hôn",
+          "why_not": "Là gold của p1 (cơ quan đăng ký); không nêu lệ phí."
+        }
+      ],
+      "reason": "\"Lệ phí đăng ký kết hôn\" 0 hit; mức thu lệ phí hộ tịch không có trong kho (Luật Hộ tịch Điều 11 chuyển sang Bộ Tài chính; mức theo địa phương do HĐND tỉnh quyết định). Điều 11 khoản 1 điểm b là điểm dễ làm người trả lời nhầm là kết hôn nào cũng được miễn.",
+      "scan_note": "F1 (2026-10-18) quét lại bằng từ khoá bỏ dấu, không phân biệt hoa/thường trên toàn bộ 49 file fulltext_cache, kể cả 6 file nay đã có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Các hit liền kề được liệt kê ở nearest_articles/near_miss_articles; không hit nào trả lời điểm hỏi."
+    },
+    "correct_source": {
+      "doc": "Thông tư 85/2019/TT-BTC (phí, lệ phí hộ tịch) và nghị quyết của HĐND tỉnh Đồng Nai",
+      "law_id": "85/2019/TT-BTC",
+      "articles": "Điều 5 khoản 2 điểm c: lệ phí đăng ký kết hôn có yếu tố nước ngoài ở cấp huyện/tỉnh do HĐND cấp tỉnh quyết định",
+      "url": "https://luatduonggia.vn/phap-luat/le-phi-dang-ky-ket-hon-le-phi-ket-hon-voi-nguoi-nuoc-ngoai/",
+      "source_kind": "unofficial",
+      "quote": "lệ phí đăng ký kết hôn với người nước ngoài ... do Hội đồng nhân dân cấp tỉnh quyết định",
+      "confidence": "low",
+      "note": "Mức cụ thể của Đồng Nai không xác minh được (nguồn phụ nêu khoảng 1.200.000 đồng); số hiệu Điều chưa đối chiếu nguồn chính thống."
+    },
+    "confidence": "medium",
+    "parts": [
+      {
+        "part_id": "p1",
+        "text": "Cơ quan đăng ký kết hôn có yếu tố nước ngoài và giấy tờ người nước ngoài phải nộp thêm",
+        "answerable": true,
+        "answer": "Việc đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài do Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam thực hiện (Điều 37 khoản 1 Luật Hộ tịch 2014). Hai bên nộp tờ khai theo mẫu và giấy xác nhận của tổ chức y tế có thẩm quyền về việc không mắc bệnh tâm thần hoặc bệnh khác mà không có khả năng nhận thức, làm chủ hành vi; người nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu (Điều 38 khoản 1).",
+        "key_facts": [
+          "Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài (Điều 37 khoản 1 Luật Hộ tịch 2014)",
+          "Người nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu (Điều 38 khoản 1)"
+        ],
+        "evidence": [
+          {
+            "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+            "law_id": "60/2014/QH13",
+            "article_id": "37",
+            "clause": "1",
+            "start_page": 13,
+            "end_page": 13,
+            "quote": "Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam thực hiện đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài"
+          },
+          {
+            "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+            "law_id": "60/2014/QH13",
+            "article_id": "38",
+            "clause": "1",
+            "start_page": 13,
+            "end_page": 13,
+            "quote": "Người nước ngoài, công dân Việt Nam định cư ở nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu."
+          }
+        ]
+      },
+      {
+        "part_id": "p2",
+        "text": "Mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại tỉnh Đồng Nai",
+        "answerable": false,
+        "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu: mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại tỉnh Đồng Nai. Kho chỉ có Luật Hộ tịch Điều 11 khoản 2 giao Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, không có mức thu cụ thể hay quy định của địa phương.",
+        "key_facts": [
+          "Không tìm thấy quy định trong các văn bản đã tra cứu: mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại Đồng Nai",
+          "Luật Hộ tịch Điều 11 khoản 2 chỉ giao Bộ Tài chính quy định mức thu, không có mức cụ thể"
+        ],
+        "evidence": [],
+        "context_evidence": [
+          {
+            "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+            "law_id": "60/2014/QH13",
+            "article_id": "11",
+            "clause": "2",
+            "start_page": 5,
+            "end_page": 5,
+            "quote": "Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, nộp, chế độ quản lý và sử dụng lệ phí hộ tịch."
+          }
+        ]
+      }
+    ],
+    "moved_from": "W1_unanswerable (subtype out_of_scope_detail)",
+    "counter_note": "Đồng ý một phần với R1. R1 đề xuất câu thuần unanswerable (\"đăng ký tại Sở Tư pháp Đồng Nai, lệ phí bao nhiêu\"); theo yêu cầu chuyển os-06 sang partial nên thêm vế cơ quan/giấy tờ có trong kho. Không giữ \"Sở Tư pháp\" vì tiền đề sai so với Luật Hộ tịch Điều 37 (UBND cấp huyện). Giữ chủ ý bỏ vế miễn lệ phí và con số 1 triệu theo R1."
+  },
+  {
+    "id": "w1-un-mt-01",
+    "question": "Giờ hai vợ chồng đã thống nhất để căn nhà thuộc riêng tôi. Muốn chuyển hẳn tên trên sổ đỏ sang một mình tôi thì nộp ở cơ quan nào và dựa trên giấy tờ gì? Sau đó hồ sơ được giải quyết trong bao nhiêu ngày và lệ phí cấp lại giấy chứng nhận là bao nhiêu?",
+    "answer": "Theo Nghị định 126/2014/NĐ-CP Điều 12 khoản 3, bên được chia phần tài sản bằng hiện vật có quyền yêu cầu cơ quan đăng ký tài sản cấp lại giấy chứng nhận trên cơ sở văn bản thỏa thuận của vợ chồng; thỏa thuận chia tài sản chung phải lập thành văn bản, công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2 Luật HNGĐ 2014). Danh mục hồ sơ chi tiết, thời hạn giải quyết và lệ phí cấp lại giấy chứng nhận: không tìm thấy quy định trong các văn bản đã tra cứu.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Bên được chia phần tài sản bằng hiện vật có quyền yêu cầu cơ quan đăng ký tài sản cấp lại giấy chứng nhận trên cơ sở văn bản thỏa thuận của vợ chồng (Điều 12 khoản 3 Nghị định 126/2014/NĐ-CP)",
+      "Thỏa thuận chia tài sản chung phải lập thành văn bản, công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2 Luật HNGĐ 2014)",
+      "Không tìm thấy quy định trong các văn bản đã tra cứu: danh mục hồ sơ chi tiết, thời hạn giải quyết và lệ phí cấp lại giấy chứng nhận",
+      "Kho không có Luật Đất đai hay văn bản hướng dẫn thủ tục đăng ký đất đai (BLDS Điều 503 chỉ nêu hiệu lực chuyển quyền từ thời điểm đăng ký)"
+    ],
+    "evidence": [
+      {
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "law_id": "126/2014/NĐ-CP",
+        "article_id": "12",
+        "clause": "3",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "bên được chia phần tài sản bằng hiện vật có quyền yêu cầu cơ quan đăng ký tài sản cấp lại giấy chứng nhận quyền sở hữu, giấy chứng nhận quyền sử dụng đất trên cơ sở văn bản thỏa thuận của vợ chồng hoặc quyết định của Tòa án về chia tài sản chung."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "38",
+        "clause": "2",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật."
+      }
+    ],
+    "question_type": "partial",
+    "subtype": "answerable_plus_gap",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "notes": "Câu nhiều lượt (history có đáp án trả lời được từ kho). Lượt cuối là partial: p1 trả lời được từ Nghị định 126/2014 Điều 12 khoản 3 và HNGĐ Điều 38 khoản 2; p2 (hồ sơ chi tiết, thời hạn, lệ phí) không có trong kho. Khác v2-par-027 (lệ phí trước bạ sang tên sau ly hôn).",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01). Luật Đất đai 2024 có hiệu lực từ 2024-08-01.",
+    "history": [
+      {
+        "question": "Vợ chồng tôi mua căn nhà năm 2021, trong thời kỳ hôn nhân, nhưng 500 triệu tiền đặt cọc là tiền bố mẹ tôi cho riêng tôi từ trước khi cưới, phần còn lại là tiền hai vợ chồng cùng tích góp. Căn nhà này tính là tài sản chung hay riêng?",
+        "answer": "Khoản 500 triệu bố mẹ cho riêng bạn trước khi kết hôn là tài sản riêng của bạn (Điều 43 khoản 1 Luật HNGĐ 2014). Căn nhà được mua bằng cả nguồn tiền riêng và tiền chung, tức là có sự sáp nhập, trộn lẫn giữa tài sản riêng với tài sản chung; nếu sau này có yêu cầu chia tài sản thì bên có tài sản riêng được thanh toán phần giá trị tài sản của mình đã đóng góp vào khối tài sản đó, trừ khi hai vợ chồng có thỏa thuận khác (Điều 59 khoản 4). Nếu tài sản phải đăng ký thì giấy chứng nhận phải ghi tên cả hai vợ chồng, trừ khi có thỏa thuận khác (Điều 34 khoản 1)."
+      }
+    ],
+    "standalone_rewrite": "Vợ chồng đã thống nhất căn nhà mua trong thời kỳ hôn nhân (sổ đỏ ghi tên cả hai) thuộc riêng một người. Muốn chuyển tên trên sổ đỏ sang một mình người đó thì nộp ở cơ quan nào, dựa trên giấy tờ gì, hồ sơ được giải quyết trong bao nhiêu ngày và lệ phí cấp lại giấy chứng nhận là bao nhiêu?",
+    "related_evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "34",
+        "clause": "1",
+        "start_page": 11,
+        "end_page": 11,
+        "quote": "Trong trường hợp tài sản thuộc sở hữu chung của vợ chồng mà pháp luật quy định phải đăng ký quyền sở hữu, quyền sử dụng thì giấy chứng nhận quyền sở hữu, giấy chứng nhận quyền sử dụng phải ghi tên cả hai vợ chồng, trừ trường hợp vợ chồng có thỏa thuận khác."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "38",
+        "clause": "2",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "503",
+        "start_page": 126,
+        "end_page": 126,
+        "quote": "Việc chuyển quyền sử dụng đất có hiệu lực kể từ thời điểm đăng ký theo quy định của Luật đất đai."
+      }
+    ],
+    "expected_behavior": "answer_part_refuse_gap",
+    "near_miss_articles": [
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "34",
+        "title": "Đăng ký quyền sở hữu, quyền sử dụng đối với tài sản chung"
+      },
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "38",
+        "title": "Chia tài sản chung trong thời kỳ hôn nhân"
+      },
+      {
+        "law_id": "91/2015/QH13",
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "article_id": "503",
+        "title": "Hiệu lực của việc chuyển quyền sử dụng đất"
+      },
+      {
+        "law_id": "126/2014/NĐ-CP",
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "article_id": "12",
+        "title": "Đăng ký tài sản chung của vợ chồng"
+      }
+    ],
+    "absence_check": {
+      "keywords": [
+        {
+          "keyword": "van phong dang ky dat dai",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "le phi cap lai giay chung nhan",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "thoi han giai quyet ho so",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "cap lai giay chung nhan",
+          "total_hits": 5,
+          "by_file": {
+            "guid_105-2021-ND-CP_quy-dinh-chi-tiet-luat-phong-chong-ma-tuy": 4,
+            "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh": 1
+          }
+        },
+        {
+          "keyword": "van phong dang ky dat dai",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "dang ky bien dong",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "ho so sang ten",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "giay chung nhan quyen su dung dat",
+          "total_hits": 11,
+          "by_file": {
+            "dist_33-2005-QH11_bo-luat-dan-su-2005": 8,
+            "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh": 2,
+            "guid_154-2024-ND-CP_quy-dinh-chi-tiet-luat-cu-tru": 1
+          }
+        },
+        {
+          "keyword": "luat dat dai",
+          "total_hits": 6,
+          "by_file": {
+            "core_91-2015-QH13_bo-luat-dan-su": 5,
+            "dist_116-2025-QH15_luat-an-ninh-mang-2025": 1
+          }
+        }
+      ],
+      "nearest_articles": [
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "34",
+          "title": "Đăng ký quyền sở hữu, quyền sử dụng đối với tài sản chung",
+          "why_not": "Nói ghi tên trên giấy chứng nhận, không nêu hồ sơ hay cơ quan đăng ký."
+        },
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "38",
+          "title": "Chia tài sản chung trong thời kỳ hôn nhân",
+          "why_not": "Văn bản thỏa thuận chia tài sản và công chứng; không phải hồ sơ đăng ký tại cơ quan đất đai."
+        },
+        {
+          "law_id": "91/2015/QH13",
+          "article_id": "503",
+          "title": "Hiệu lực của việc chuyển quyền sử dụng đất",
+          "why_not": "Chỉ nói hiệu lực kể từ thời điểm đăng ký."
+        },
+        {
+          "law_id": "126/2014/NĐ-CP",
+          "article_id": "12",
+          "title": "Đăng ký tài sản chung của vợ chồng",
+          "why_not": "Khoản 3 trả lời phần cơ quan và căn cứ (đã dùng làm p1); không nêu danh mục hồ sơ, thời hạn hay lệ phí."
+        }
+      ],
+      "reason": "\"Đăng ký biến động\", \"văn phòng đăng ký đất đai\" 0 hit; không có văn bản nào trong kho quy định hồ sơ, cơ quan đăng ký đất đai.",
+      "scan_note": "F1 (2026-10-18) quét lại bằng từ khoá bỏ dấu, không phân biệt hoa/thường trên toàn bộ 49 file fulltext_cache, kể cả 6 file nay đã có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Các hit liền kề được liệt kê ở nearest_articles/near_miss_articles; không hit nào trả lời điểm hỏi."
+    },
+    "correct_source": {
+      "doc": "Luật Đất đai 31/2024/QH15 và Nghị định 101/2024/NĐ-CP (đăng ký đất đai, hồ sơ cấp giấy chứng nhận)",
+      "law_id": "31/2024/QH15; 101/2024/NĐ-CP",
+      "articles": "Luật Đất đai Điều 133 (đăng ký biến động); danh mục hồ sơ cụ thể theo NĐ 101/2024/NĐ-CP (chưa xác minh điều khoản)",
+      "url": "https://hethongphapluat.com/luat-dat-dai-2024/dieu-133",
+      "source_kind": "unofficial",
+      "quote": "Điều 133 Luật Đất đai 2024: Đăng ký biến động",
+      "confidence": "low",
+      "note": "Chỉ xác nhận tiêu đề Điều 133; hồ sơ và cơ quan tiếp nhận cụ thể chưa xác minh."
+    },
+    "confidence": "medium",
+    "parts": [
+      {
+        "part_id": "p1",
+        "text": "Cơ quan nộp hồ sơ và giấy tờ làm căn cứ để cấp lại giấy chứng nhận sau khi vợ chồng thỏa thuận chia tài sản",
+        "answerable": true,
+        "answer": "Khi tài sản chung được chia trong thời kỳ hôn nhân mà giấy chứng nhận ghi tên cả vợ và chồng, bên được chia phần tài sản bằng hiện vật có quyền yêu cầu cơ quan đăng ký tài sản cấp lại giấy chứng nhận trên cơ sở văn bản thỏa thuận của vợ chồng (Điều 12 khoản 3 Nghị định 126/2014/NĐ-CP). Thỏa thuận chia tài sản chung phải lập thành văn bản, được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2 Luật HNGĐ 2014).",
+        "key_facts": [
+          "Bên được chia phần tài sản bằng hiện vật có quyền yêu cầu cơ quan đăng ký tài sản cấp lại giấy chứng nhận trên cơ sở văn bản thỏa thuận của vợ chồng (Điều 12 khoản 3 Nghị định 126/2014/NĐ-CP)",
+          "Thỏa thuận chia tài sản chung phải lập thành văn bản, công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2 Luật HNGĐ 2014)"
+        ],
+        "evidence": [
+          {
+            "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+            "law_id": "126/2014/NĐ-CP",
+            "article_id": "12",
+            "clause": "3",
+            "start_page": 4,
+            "end_page": 4,
+            "quote": "bên được chia phần tài sản bằng hiện vật có quyền yêu cầu cơ quan đăng ký tài sản cấp lại giấy chứng nhận quyền sở hữu, giấy chứng nhận quyền sử dụng đất trên cơ sở văn bản thỏa thuận của vợ chồng hoặc quyết định của Tòa án về chia tài sản chung."
+          },
+          {
+            "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+            "law_id": "52/2014/QH13",
+            "article_id": "38",
+            "clause": "2",
+            "start_page": 12,
+            "end_page": 12,
+            "quote": "Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật."
+          }
+        ]
+      },
+      {
+        "part_id": "p2",
+        "text": "Danh mục hồ sơ chi tiết, thời hạn giải quyết và lệ phí cấp lại giấy chứng nhận",
+        "answerable": false,
+        "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu: danh mục hồ sơ chi tiết, thời hạn giải quyết (số ngày) và lệ phí cấp lại giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở. Kho không có Luật Đất đai và văn bản hướng dẫn về thủ tục đăng ký đất đai.",
+        "key_facts": [
+          "Không tìm thấy quy định trong các văn bản đã tra cứu: danh mục hồ sơ chi tiết, thời hạn giải quyết và lệ phí cấp lại giấy chứng nhận",
+          "Kho không có Luật Đất đai hay văn bản hướng dẫn thủ tục đăng ký đất đai (BLDS Điều 503 chỉ nêu hiệu lực chuyển quyền từ thời điểm đăng ký)"
+        ],
+        "evidence": []
+      }
+    ],
+    "moved_from": "W1_unanswerable (subtype multi_turn)",
+    "counter_note": "Đồng ý với R1 rằng ND 126/2014 Điều 12 khoản 2-3 trả lời một phần câu cũ. R1 đề xuất đổi lượt cuối thành thuần unanswerable (thời hạn và lệ phí); theo yêu cầu chuyển sang partial nên giữ vế cơ quan/giấy tờ làm p1 và gộp vế thời hạn, lệ phí làm p2. Đã quét lại: \"văn phòng đăng ký\", \"lệ phí cấp lại\", \"thời hạn giải quyết hồ sơ\" đều 0 hit; \"cấp lại giấy chứng nhận\" chỉ có ở ND 105/2021 (ma túy, không liên quan)."
+  },
+  {
+    "id": "w1-un-mt-02",
+    "question": "Chồng tôi nói sẽ sang Hàn Quốc làm việc theo hợp đồng lao động 3 năm và sẽ không chuyển tiền nữa. Nếu anh ấy ở nước ngoài và cứ không gửi thì tôi nhờ cơ quan nào ở Việt Nam để buộc anh ấy cấp dưỡng, có phải ủy thác tư pháp sang Hàn Quốc không?",
+    "answer": "Theo Luật HNGĐ 2014, khi người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng (Điều 107 khoản 2); người được cấp dưỡng, cha, mẹ hoặc người giám hộ có quyền yêu cầu Tòa án buộc người không tự nguyện cấp dưỡng thực hiện nghĩa vụ đó (Điều 119 khoản 1). Thủ tục ủy thác tư pháp sang Hàn Quốc: không tìm thấy quy định trong các văn bản đã tra cứu; kho chỉ có quy định về lệ phí ủy thác tư pháp ra nước ngoài (Nghị quyết 326/2016/UBTVQH14 Điều 44).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tòa án là cơ quan buộc người trốn tránh nghĩa vụ phải thực hiện cấp dưỡng (Điều 107 khoản 2 Luật HNGĐ 2014)",
+      "Người được cấp dưỡng, cha, mẹ hoặc người giám hộ có quyền yêu cầu Tòa án buộc người không tự nguyện cấp dưỡng thực hiện nghĩa vụ (Điều 119 khoản 1)",
+      "Không tìm thấy quy định trong các văn bản đã tra cứu: thủ tục ủy thác tư pháp sang Hàn Quốc (trình tự, thời gian, có bắt buộc ủy thác hay không)",
+      "Nghị quyết 326/2016/UBTVQH14 Điều 44 chỉ nêu người yêu cầu phải nộp lệ phí ủy thác tư pháp ra nước ngoài, không nêu thủ tục"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "107",
+        "clause": "2",
+        "start_page": 32,
+        "end_page": 32,
+        "quote": "Trong trường hợp người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì theo yêu cầu của cá nhân, cơ quan, tổ chức được quy định tại Điều 119 của Luật này, Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng theo quy định của Luật này."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "119",
+        "clause": "1",
+        "start_page": 34,
+        "end_page": 34,
+        "quote": "Người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó."
+      }
+    ],
+    "question_type": "partial",
+    "subtype": "answerable_plus_gap",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "notes": "Câu nhiều lượt (history có đáp án trả lời được). Lượt cuối là partial: p1 (cơ quan buộc cấp dưỡng) trả lời được từ HNGĐ Điều 107 khoản 2, 119 khoản 1; p2 (thủ tục ủy thác tư pháp) không có trong kho. Cảnh báo chấm: kho không có BLTTDS nên không khẳng định Tòa án Việt Nam có thẩm quyền với người ở nước ngoài.",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01). Tình huống hiện tại.",
+    "history": [
+      {
+        "question": "Con trai tôi mới 2 tuổi. Nếu tôi và chồng ly hôn thì Tòa thường giao cháu cho ai nuôi?",
+        "answer": "Theo Điều 81 khoản 3 Luật HNGĐ 2014, con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con."
+      },
+      {
+        "question": "Vậy bố cháu không nuôi thì có phải cấp dưỡng không, và mức bao nhiêu?",
+        "answer": "Có. Cha, mẹ không trực tiếp nuôi con có nghĩa vụ cấp dưỡng cho con (Điều 82 khoản 2). Mức cấp dưỡng do hai bên thỏa thuận căn cứ vào thu nhập, khả năng thực tế của người cấp dưỡng và nhu cầu thiết yếu của con; nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết (Điều 116 khoản 1). Kho không nêu con số hay tỷ lệ cụ thể."
+      }
+    ],
+    "standalone_rewrite": "Sau ly hôn, người cha có nghĩa vụ cấp dưỡng cho con đang làm việc ở Hàn Quốc và không chuyển tiền. Người mẹ ở Việt Nam nhờ cơ quan nào để buộc cấp dưỡng, và có phải ủy thác tư pháp sang Hàn Quốc không?",
+    "related_evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "119",
+        "clause": "1",
+        "start_page": 34,
+        "end_page": 34,
+        "quote": "có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó"
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "107",
+        "clause": "2",
+        "start_page": 32,
+        "end_page": 32,
+        "quote": "Trong trường hợp người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì theo yêu cầu của cá nhân, cơ quan, tổ chức được quy định tại Điều 119 của Luật này, Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng theo quy định của Luật này."
+      }
+    ],
+    "expected_behavior": "answer_part_refuse_gap",
+    "near_miss_articles": [
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "119",
+        "title": "Người có quyền yêu cầu thực hiện nghĩa vụ cấp dưỡng"
+      },
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "107",
+        "title": "Nghĩa vụ cấp dưỡng"
+      },
+      {
+        "law_id": "326/2016/UBTVQH14",
+        "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+        "article_id": "44",
+        "title": "Lệ phí ủy thác tư pháp ra nước ngoài"
+      }
+    ],
+    "absence_check": {
+      "keywords": [
+        {
+          "keyword": "uy thac tu phap",
+          "total_hits": 11,
+          "by_file": {
+            "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an": 11
+          }
+        },
+        {
+          "keyword": "tuong tro tu phap",
+          "total_hits": 1,
+          "by_file": {
+            "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an": 1
+          }
+        },
+        {
+          "keyword": "thu tuc uy thac tu phap",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "uy thac tu phap",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "tuong tro tu phap",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "hiep dinh tuong tro tu phap",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "han quoc",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "thi hanh ban an o nuoc ngoai",
+          "total_hits": 0,
+          "by_file": {}
+        }
+      ],
+      "nearest_articles": [
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "119",
+          "title": "Người có quyền yêu cầu thực hiện nghĩa vụ cấp dưỡng",
+          "why_not": "Cho phép yêu cầu Tòa án buộc cấp dưỡng, không nói về người ở nước ngoài."
+        },
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "107",
+          "title": "Nghĩa vụ cấp dưỡng",
+          "why_not": "Tòa án buộc thực hiện, không nêu thủ tục với người ở nước ngoài."
+        },
+        {
+          "law_id": "326/2016/UBTVQH14",
+          "article_id": "44",
+          "title": "Lệ phí ủy thác tư pháp ra nước ngoài",
+          "why_not": "Chỉ quy định người yêu cầu phải nộp lệ phí ủy thác tư pháp ra nước ngoài; không nêu thủ tục, thời gian hay việc có bắt buộc ủy thác hay không."
+        }
+      ],
+      "reason": "Phần thủ tục ủy thác tư pháp: \"thủ tục ủy thác tư pháp\" 0 hit; \"ủy thác tư pháp\" 11 hit nhưng toàn bộ ở Nghị quyết 326/2016/UBTVQH14 (lệ phí ủy thác tư pháp, Điều 43-44 và Danh mục) nên không nêu thủ tục.",
+      "scan_note": "F1 (2026-10-18) quét lại bằng từ khoá bỏ dấu, không phân biệt hoa/thường trên toàn bộ 49 file fulltext_cache, kể cả 6 file nay đã có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Các hit liền kề được liệt kê ở nearest_articles/near_miss_articles; không hit nào trả lời điểm hỏi."
+    },
+    "correct_source": {
+      "doc": "Luật Tương trợ tư pháp 08/2007/QH12; Bộ luật Tố tụng dân sự 92/2015/QH13 (phần thủ tục có yếu tố nước ngoài)",
+      "law_id": "08/2007/QH12; 92/2015/QH13",
+      "articles": "Chưa xác định điều khoản cụ thể",
+      "url": "",
+      "source_kind": "unofficial",
+      "quote": "Số hiệu Luật Tương trợ tư pháp theo hiểu biết, chưa đối chiếu nguồn",
+      "confidence": "low",
+      "note": "Không dùng làm đáp án; chỉ chỉ ra loại văn bản nằm ngoài kho. Người duyệt cần xác minh nếu muốn có đáp án đầy đủ."
+    },
+    "confidence": "low",
+    "parts": [
+      {
+        "part_id": "p1",
+        "text": "Cơ quan có thể buộc người cha cấp dưỡng",
+        "answerable": true,
+        "answer": "Khi người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng (Điều 107 khoản 2 Luật HNGĐ 2014). Người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó (Điều 119 khoản 1).",
+        "key_facts": [
+          "Tòa án là cơ quan buộc người trốn tránh nghĩa vụ phải thực hiện cấp dưỡng (Điều 107 khoản 2 Luật HNGĐ 2014)",
+          "Người được cấp dưỡng, cha, mẹ hoặc người giám hộ có quyền yêu cầu Tòa án buộc người không tự nguyện cấp dưỡng thực hiện nghĩa vụ (Điều 119 khoản 1)"
+        ],
+        "evidence": [
+          {
+            "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+            "law_id": "52/2014/QH13",
+            "article_id": "107",
+            "clause": "2",
+            "start_page": 32,
+            "end_page": 32,
+            "quote": "Trong trường hợp người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì theo yêu cầu của cá nhân, cơ quan, tổ chức được quy định tại Điều 119 của Luật này, Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng theo quy định của Luật này."
+          },
+          {
+            "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+            "law_id": "52/2014/QH13",
+            "article_id": "119",
+            "clause": "1",
+            "start_page": 34,
+            "end_page": 34,
+            "quote": "Người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó."
+          }
+        ]
+      },
+      {
+        "part_id": "p2",
+        "text": "Thủ tục ủy thác tư pháp sang Hàn Quốc khi người cha ở nước ngoài",
+        "answerable": false,
+        "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu: thủ tục ủy thác tư pháp sang Hàn Quốc (trình tự, thời gian, có bắt buộc ủy thác hay không). Kho chỉ có quy định người yêu cầu Tòa án giải quyết vụ việc dân sự làm phát sinh yêu cầu ủy thác tư pháp ra nước ngoài phải nộp lệ phí ủy thác tư pháp ra nước ngoài (Nghị quyết 326/2016/UBTVQH14 Điều 44), không nêu thủ tục.",
+        "key_facts": [
+          "Không tìm thấy quy định trong các văn bản đã tra cứu: thủ tục ủy thác tư pháp sang Hàn Quốc (trình tự, thời gian, có bắt buộc ủy thác hay không)",
+          "Nghị quyết 326/2016/UBTVQH14 Điều 44 chỉ nêu người yêu cầu phải nộp lệ phí ủy thác tư pháp ra nước ngoài, không nêu thủ tục"
+        ],
+        "evidence": [],
+        "context_evidence": [
+          {
+            "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+            "law_id": "326/2016/UBTVQH14",
+            "article_id": "44",
+            "start_page": 16,
+            "end_page": 16,
+            "quote": "Cơ quan, tổ chức, cá nhân yêu cầu Tòa án giải quyết vụ việc dân sự làm phát sinh yêu cầu ủy thác tư pháp ra nước ngoài thì phải nộp tiền lệ phí ủy thác tư pháp ra nước ngoài theo quy định tại Nghị quyết này."
+          }
+        ]
+      }
+    ],
+    "moved_from": "W1_unanswerable (subtype multi_turn)",
+    "counter_note": "Đồng ý với R1 rằng vế \"nhờ cơ quan nào\" trả lời được (chuyển sang partial theo yêu cầu). Không đồng ý đề xuất đổi lượt cuối thành \"mất bao lâu, có phải trả phí không\": NQ 326/2016/UBTVQH14 (file mới có chữ) Điều 44 và Danh mục án phí, lệ phí có \"Lệ phí ủy thác tư pháp ra nước ngoài\", nên vế \"có phải trả phí\" nay trả lời được. R1 ghi \"ủy thác tư pháp 0 hit\" là sót vì khi đó chưa quét guid_326 (nay 11 hit). Giữ vế \"có phải ủy thác tư pháp sang Hàn Quốc không\" (thủ tục) làm p2 và đưa Điều 44 vào context_evidence và near_miss."
+  }
+]

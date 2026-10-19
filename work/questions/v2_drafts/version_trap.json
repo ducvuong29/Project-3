@@ -1,0 +1,986 @@
+[
+  {
+    "id": "v2-ver-003",
+    "question": "Hiện nay, Sổ hộ khẩu và Sổ tạm trú đã được cấp trước đây còn được dùng để xác nhận cư trú không?",
+    "question_date": "2026-10-16",
+    "answer": "Không. Theo Luật Cư trú 2020 (Điều 38 khoản 3), Sổ hộ khẩu và Sổ tạm trú đã cấp chỉ được dùng như giấy tờ xác nhận cư trú đến hết ngày 31/12/2022. Luật Cư trú 2006 (văn bản hợp nhất 03/VBHN-VPQH) từng quy định sổ hộ khẩu có giá trị xác định nơi thường trú nhưng đã hết hiệu lực từ 01/07/2021.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "đến hết ngày 31 tháng 12 năm 2022"
+    ],
+    "evidence": [
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "38",
+        "clause": "3",
+        "start_page": 26,
+        "end_page": 27,
+        "quote": "Kể từ ngày Luật này có hiệu lực thi hành, Sổ hộ khẩu, Sổ tạm trú đã được cấp vẫn được sử dụng và có giá trị như giấy tờ, tài liệu xác nhận về cư trú theo quy định của Luật này cho đến hết ngày 31 tháng 12 năm 2022."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_03-VBHN-VPQH-2013_luat-cu-tru-2006-hop-nhat.pdf",
+        "law_id": "03/VBHN-VPQH",
+        "article_id": "24",
+        "clause": "1",
+        "start_page": 8,
+        "end_page": 8,
+        "quote": "Sổ hộ khẩu được cấp cho hộ gia đình hoặc cá nhân đã đăng ký thường trú và có giá trị xác định nơi thường trú của công dân."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "current",
+    "source": "self_written",
+    "split": null,
+    "notes": "Luật Cư trú 2020 được sửa bởi 59/2024/QH15 và 118/2025/QH15 (manifest, nguồn không chính thống) nhưng Điều 38 là điều khoản chuyển tiếp ổn định.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-68-2020-qh14-32684.htm",
+    "tags": [
+      "alqac_fact_overlap:alqac_0030,alqac_0236,alqac_0224"
+    ],
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "R2/CR2 trim adopted (second quote removed, question trimmed); residual Đ38.3 overlap with alqac_0030/0236/0224 is same-fact only, tagged."
+    }
+  },
+  {
+    "id": "v2-ver-004",
+    "question": "Hiện nay, thời hạn cai nghiện ma túy đối với người cai nghiện lần đầu và từ lần thứ hai trở lên là bao lâu?",
+    "question_date": "2026-10-16",
+    "answer": "Người cai nghiện ma túy lần đầu: 24 tháng; từ lần thứ hai trở lên: 36 tháng (Điều 29 khoản 1 Luật Phòng, chống ma túy 2025, số 120/2025/QH15, hiệu lực 01/07/2026). Luật Phòng, chống ma túy 2021 không còn áp dụng (ví dụ cai nghiện tự nguyện tại gia đình, cộng đồng 6-12 tháng).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "24 tháng",
+      "36 tháng"
+    ],
+    "evidence": [
+      {
+        "file": "dist_120-2025-QH15_luat-phong-chong-ma-tuy-2025.pdf",
+        "law_id": "120/2025/QH15",
+        "article_id": "29",
+        "clause": "1",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "Thời hạn cai nghiện ma túy đối với người cai nghiện ma túy lần đầu là 24 tháng, đối với người cai nghiện ma túy từ lần thứ hai trở lên là 36 tháng."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "30",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 17,
+        "quote": "Thời hạn cai nghiện ma túy tự nguyện tại gia đình, cộng đồng là từ đủ 06 tháng đến 12 tháng."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "current",
+    "source": "self_written",
+    "split": null,
+    "notes": "Vai trò manifest bị đảo: tại 2026-10-16 file 'dist_120' là luật hiện hành (gold), 'core_73' là bản đã thay thế (distractor).",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-120-2025-qh15-468574.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-005",
+    "question": "Hiện nay, doanh nghiệp cung cấp dịch vụ trên mạng viễn thông, Internet phải cung cấp thông tin người dùng cho lực lượng chuyên trách bảo vệ an ninh mạng chậm nhất sau bao lâu kể từ khi có yêu cầu, và trường hợp khẩn cấp thì sao?",
+    "question_date": "2026-10-16",
+    "answer": "Chậm nhất 24 giờ kể từ thời điểm có yêu cầu; trường hợp khẩn cấp đe dọa xâm hại an ninh quốc gia, đe dọa tính mạng con người thì chậm nhất 03 giờ (Điều 25 khoản 2 điểm a Luật An ninh mạng 2025, số 116/2025/QH15, hiệu lực 01/07/2026). Luật An ninh mạng 2018 chỉ quy định cung cấp khi có yêu cầu bằng văn bản, không nêu thời hạn này.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "24 giờ",
+      "03 giờ"
+    ],
+    "evidence": [
+      {
+        "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+        "law_id": "116/2025/QH15",
+        "article_id": "25",
+        "clause": "2.a",
+        "start_page": 23,
+        "end_page": 24,
+        "quote": "Xác thực thông tin khi người dùng đăng ký tài khoản số; bảo mật thông tin, tài khoản của người dùng; cung cấp thông tin người dùng cho lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an chậm nhất là 24"
+      },
+      {
+        "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+        "law_id": "116/2025/QH15",
+        "article_id": "25",
+        "clause": "2.a",
+        "start_page": 23,
+        "end_page": 24,
+        "quote": "giờ kể từ thời điểm có yêu cầu bằng văn bản hoặc thư điện tử, điện thoại hoặc hình thức trao đổi khác đã được xác nhận để phục vụ xác minh, điều tra, xử lý hành vi vi phạm pháp luật về an ninh mạng; trường hợp khẩn cấp đe dọa xâm hại an ninh quốc gia, đe dọa tính mạng con người, yêu cầu cung cấp thông tin chậm nhất là 03 giờ;"
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "26",
+        "clause": "2.a",
+        "start_page": 24,
+        "end_page": 25,
+        "quote": "cung cấp thông tin người dùng cho lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an khi có yêu cầu bằng văn bản để phục vụ điều tra, xử lý hành vi vi phạm pháp luật về an ninh mạng;"
+      }
+    ],
+    "question_type": "version",
+    "subtype": "current",
+    "source": "self_written",
+    "split": null,
+    "notes": "Vai trò manifest bị đảo (core_24 đã hết hiệu lực từ 2026-07-01 theo Điều 44.2 Luật 116/2025).",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-006",
+    "question": "Hiện nay, thời hiệu xử lý kỷ luật đối với viên chức là bao lâu?",
+    "question_date": "2026-10-16",
+    "answer": "05 năm đối với hành vi vi phạm đến mức phải kỷ luật bằng hình thức khiển trách; 10 năm đối với hành vi vi phạm khác; một số hành vi (ví dụ viên chức là đảng viên vi phạm đến mức khai trừ, sử dụng văn bằng giả) không áp dụng thời hiệu (Điều 36 Luật Viên chức 2025, số 129/2025/QH15, hiệu lực 01/07/2026). Luật Viên chức 2010 (đã sửa đổi bởi Luật 52/2019/QH14) hết hiệu lực từ 01/07/2026.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "05 năm",
+      "10 năm"
+    ],
+    "evidence": [
+      {
+        "file": "dist_129-2025-QH15_luat-vien-chuc-2025.pdf",
+        "law_id": "129/2025/QH15",
+        "article_id": "36",
+        "clause": "1",
+        "start_page": 17,
+        "end_page": 18,
+        "quote": "a) 05 năm đối với hành vi vi phạm đến mức phải kỷ luật bằng hình thức khiển trách; b) 10 năm đối với hành vi vi phạm không thuộc trường hợp quy định tại điểm a khoản này."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_58-2010-QH12_luat-vien-chuc.pdf",
+        "law_id": "58/2010/QH12",
+        "article_id": "53",
+        "clause": "1",
+        "start_page": 22,
+        "end_page": 22,
+        "quote": "Thời hiệu xử lý kỷ luật là 24 tháng, kể từ thời điểm có hành vi vi phạm."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "current",
+    "source": "self_written",
+    "split": null,
+    "notes": "Vai trò manifest bị đảo: core_58 hết hiệu lực từ 2026-07-01 (Điều 43.2 Luật 129/2025). | [Verifier 2026-10-17] distractor_evidence (Đ53.1 '24 tháng') is the ORIGINAL 2010 wording kept only as a retrieval lure; Luật 52/2019 amended Đ53 before 129/2025 (stated in 129/2025 Đ43.2), so '24 tháng' was not the text in force immediately before 2026-07-01.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-129-2025-qh15-468689/61766.htm",
+    "tags": [
+      "distractor_is_pre_amendment_lure"
+    ],
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "CR2 amendment adopted: gold (129/2025 Đ36.1) unaffected; answer no longer claims the 24-tháng text was the immediate predecessor; distractor kept as pre-amendment lure."
+    }
+  },
+  {
+    "id": "v2-ver-007",
+    "question": "Hiện nay, nếu bên có nghĩa vụ chậm trả tiền mà các bên không có thỏa thuận về lãi suất thì lãi chậm trả được tính theo mức nào?",
+    "question_date": "2026-10-16",
+    "answer": "Thực hiện theo khoản 2 Điều 468 BLDS 2015: lãi suất bằng 50% mức lãi suất giới hạn 20%/năm, tức 10%/năm, tại thời điểm trả nợ (Điều 357 khoản 2 và Điều 468 khoản 2). BLDS 2005 dùng lãi suất cơ bản do Ngân hàng Nhà nước công bố.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "50% mức lãi suất giới hạn",
+      "10%/năm"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "357",
+        "clause": "2",
+        "start_page": 92,
+        "end_page": 92,
+        "quote": "nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "2",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "1",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "305",
+        "clause": "2",
+        "start_page": 74,
+        "end_page": 74,
+        "quote": "Trong trường hợp bên có nghĩa vụ chậm trả tiền thì bên đó phải trả lãi đối với số tiền chậm trả theo lãi suất cơ bản do Ngân hàng Nhà nước công bố tương ứng với thời gian chậm trả tại thời điểm thanh toán, trừ trường hợp có thoả thuận khác hoặc pháp luật có quy định khác."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "current",
+    "source": "self_written",
+    "split": null,
+    "notes": "Khác civ-ver-001/015 (hỏi lãi suất vay Điều 468/476). Manifest ghi nghi vấn Luật 142/2025/QH15 sửa BLDS: tra Công báo thì 142/2025/QH15 là Luật Phục hồi, phá sản (hiệu lực 2026-03-01), không phải luật sửa BLDS; chưa tìm được luật sửa BLDS 2015 nào.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-91-2015-qh13-18397.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-008",
+    "question": "Năm 2019, người lao động được nghỉ làm việc hưởng nguyên lương mấy ngày nhân dịp Quốc khánh 2/9 theo Bộ luật Lao động đang có hiệu lực?",
+    "question_date": "2019-09-01",
+    "answer": "01 ngày (ngày 02 tháng 9 dương lịch) theo Điều 115 khoản 1 điểm đ Bộ luật Lao động 2012 (đang có hiệu lực đến hết 31/12/2020). Mức 02 ngày của Bộ luật Lao động 2019 chỉ áp dụng từ 01/01/2021.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "01 ngày",
+      "Bộ luật Lao động 2012"
+    ],
+    "evidence": [
+      {
+        "file": "dist_10-2012-QH13_bo-luat-lao-dong-2012.pdf",
+        "law_id": "10/2012/QH13",
+        "article_id": "115",
+        "clause": "1.đ",
+        "start_page": 39,
+        "end_page": 40,
+        "quote": "đ) Ngày Quốc khánh 01 ngày (ngày 02 tháng 9 dương lịch);"
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "112",
+        "clause": "1.đ",
+        "start_page": 46,
+        "end_page": 47,
+        "quote": "đ) Quốc khánh: 02 ngày (ngày 02 tháng 9 dương lịch và 01 ngày liền kề trước hoặc sau);"
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "220",
+        "clause": "1",
+        "start_page": 92,
+        "end_page": 93,
+        "quote": "Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "past_date",
+    "source": "self_written",
+    "split": null,
+    "notes": "Vai trò manifest bị đảo cho mốc 2019: dist_10-2012 là gold, core_45 chưa có hiệu lực.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-10-2012-qh13-2771/11278.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-009",
+    "question": "Vào tháng 3 năm 2025, thời hạn cai nghiện ma túy tự nguyện tại gia đình, cộng đồng theo luật đang có hiệu lực là bao lâu?",
+    "question_date": "2025-03-01",
+    "answer": "Từ đủ 06 tháng đến 12 tháng (Điều 30 khoản 2 Luật Phòng, chống ma túy 2021, số 73/2021/QH14, hiệu lực 01/01/2022). Mức 24/36 tháng của Luật 120/2025/QH15 chỉ áp dụng từ 01/07/2026.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "06 tháng đến 12 tháng"
+    ],
+    "evidence": [
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "30",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 17,
+        "quote": "Thời hạn cai nghiện ma túy tự nguyện tại gia đình, cộng đồng là từ đủ 06 tháng đến 12 tháng."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_120-2025-QH15_luat-phong-chong-ma-tuy-2025.pdf",
+        "law_id": "120/2025/QH15",
+        "article_id": "29",
+        "clause": "1",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "Thời hạn cai nghiện ma túy đối với người cai nghiện ma túy lần đầu là 24 tháng, đối với người cai nghiện ma túy từ lần thứ hai trở lên là 36 tháng."
+      },
+      {
+        "file": "dist_120-2025-QH15_luat-phong-chong-ma-tuy-2025.pdf",
+        "law_id": "120/2025/QH15",
+        "article_id": "55",
+        "clause": "1",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "past_date",
+    "source": "self_written",
+    "split": null,
+    "notes": "Mốc 2025-03 trước ngày Luật 81/2025/QH15 (hiệu lực 2025-07-01) sửa Luật 2021 để tránh phụ thuộc bản sửa đổi.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/01/73luat.pdf",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-010",
+    "question": "Tháng 6 năm 2016, khi bên có nghĩa vụ chậm trả tiền mà các bên không có thỏa thuận khác thì lãi chậm trả được tính theo mức lãi suất nào?",
+    "question_date": "2016-06-01",
+    "answer": "Theo lãi suất cơ bản do Ngân hàng Nhà nước công bố tương ứng với thời gian chậm trả tại thời điểm thanh toán (Điều 305 khoản 2 BLDS 2005, đang có hiệu lực). BLDS 2015 (10%/năm theo Điều 468 khoản 2) chỉ có hiệu lực từ 01/01/2017.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "lãi suất cơ bản",
+      "Ngân hàng Nhà nước"
+    ],
+    "evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "305",
+        "clause": "2",
+        "start_page": 74,
+        "end_page": 74,
+        "quote": "Trong trường hợp bên có nghĩa vụ chậm trả tiền thì bên đó phải trả lãi đối với số tiền chậm trả theo lãi suất cơ bản do Ngân hàng Nhà nước công bố tương ứng với thời gian chậm trả tại thời điểm thanh toán, trừ trường hợp có thoả thuận khác hoặc pháp luật có quy định khác."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "357",
+        "clause": "2",
+        "start_page": 92,
+        "end_page": 92,
+        "quote": "nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "689",
+        "clause": "",
+        "start_page": 172,
+        "end_page": 172,
+        "quote": "Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2017."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "past_date",
+    "source": "self_written",
+    "split": null,
+    "notes": "Vai trò manifest bị đảo cho mốc 2016: dist_33 là gold, core_91 chưa có hiệu lực.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-dan-su-so-33-2005-qh11--18128",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-011",
+    "question": "Vào tháng 9 năm 2022, muốn phát hành phim nhập khẩu tại Việt Nam thì phải có loại giấy phép nào, và cơ quan quản lý phải cấp trong thời hạn bao lâu kể từ khi nhận đủ hồ sơ hợp lệ và phim trình duyệt?",
+    "question_date": "2022-09-01",
+    "answer": "Phải có giấy phép phổ biến phim của cơ quan quản lý nhà nước về điện ảnh; cơ quan này phải cấp trong thời hạn 15 ngày kể từ ngày nhận đủ hồ sơ hợp lệ và phim trình duyệt (Điều 37 Luật Điện ảnh 2006, văn bản hợp nhất 26/VBHN-VPQH). Giấy phép phân loại phim theo Luật Điện ảnh 2022 chỉ áp dụng từ 01/01/2023.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "giấy phép phổ biến phim",
+      "15 ngày"
+    ],
+    "evidence": [
+      {
+        "file": "dist_26-VBHN-VPQH-2013_luat-dien-anh-2006-hop-nhat.pdf",
+        "law_id": "26/VBHN-VPQH",
+        "article_id": "37",
+        "clause": "1",
+        "start_page": 14,
+        "end_page": 15,
+        "quote": "Phim Việt Nam do cơ sở sản xuất phim sản xuất, phim nhập khẩu chỉ được phát hành, phổ biến khi đã có giấy phép phổ biến phim của cơ quan quản lý nhà nước có thẩm quyền về điện ảnh."
+      },
+      {
+        "file": "dist_26-VBHN-VPQH-2013_luat-dien-anh-2006-hop-nhat.pdf",
+        "law_id": "26/VBHN-VPQH",
+        "article_id": "37",
+        "clause": "2",
+        "start_page": 14,
+        "end_page": 15,
+        "quote": "Trong thời hạn mười lăm ngày, kể từ ngày nhận đủ hồ sơ hợp lệ và phim trình duyệt, cơ quan quản lý nhà nước có thẩm quyền về điện ảnh có trách nhiệm cấp giấy phép;"
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_05-2022-QH15_luat-dien-anh.pdf",
+        "law_id": "05/2022/QH15",
+        "article_id": "27",
+        "clause": "4.b",
+        "start_page": 18,
+        "end_page": 19,
+        "quote": "Trong thời hạn 15 ngày kể từ ngày nhận đủ hồ sơ hợp lệ, cơ quan nhà nước có thẩm quyền thực hiện cấp Giấy phép phân loại phim theo mẫu do Bộ trưởng Bộ Văn hóa, Thể thao và Du lịch quy định;"
+      }
+    ],
+    "question_type": "version",
+    "subtype": "past_date",
+    "source": "self_written",
+    "split": null,
+    "notes": "Luật Điện ảnh 2022 ban hành 15/6/2022 nhưng hiệu lực 01/01/2023; mốc 2022-09 kiểm tra việc phân biệt luật đã ban hành nhưng chưa hiệu lực. VBHN 26/2013 chưa gồm Luật 35/2018/QH14 và 61/2020/QH14 (cũng sửa Luật Điện ảnh 2006 theo Điều 49.2 Luật 05/2022); chưa kiểm tra hai luật này có đụng Điều 37 hay không.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-26-vbhn-vpqh-1307/423.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-012",
+    "question": "Ngày 01/06/2020, Bộ luật Lao động 2019 đã có hiệu lực chưa, và theo luật lao động đang có hiệu lực lúc đó thì nam đủ bao nhiêu tuổi được hưởng lương hưu (điều kiện lao động bình thường, đủ thời gian đóng bảo hiểm xã hội)?",
+    "question_date": "2020-06-01",
+    "answer": "Chưa: Bộ luật Lao động 2019 có hiệu lực từ 01/01/2021 (Điều 220). Tại ngày 01/06/2020 vẫn áp dụng Bộ luật Lao động 2012: nam đủ 60 tuổi, nữ đủ 55 tuổi (Điều 187 khoản 1). Mức 60 tuổi 03 tháng cho nam theo lộ trình của Điều 169 BLLĐ 2019 chỉ áp dụng từ năm 2021.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "chưa có hiệu lực",
+      "01/01/2021",
+      "60 tuổi"
+    ],
+    "evidence": [
+      {
+        "file": "dist_10-2012-QH13_bo-luat-lao-dong-2012.pdf",
+        "law_id": "10/2012/QH13",
+        "article_id": "187",
+        "clause": "1",
+        "start_page": 63,
+        "end_page": 64,
+        "quote": "Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi nam đủ 60 tuổi, nữ đủ 55 tuổi."
+      },
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "220",
+        "clause": "1",
+        "start_page": 92,
+        "end_page": 93,
+        "quote": "Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2021."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+        "law_id": "45/2019/QH14",
+        "article_id": "169",
+        "clause": "2",
+        "start_page": 67,
+        "end_page": 68,
+        "quote": "Kể từ năm 2021, tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường là đủ 60 tuổi 03 tháng đối với lao động nam và đủ 55 tuổi 04 tháng đối với lao động nữ;"
+      }
+    ],
+    "question_type": "version",
+    "subtype": "not_yet_in_force",
+    "source": "self_written",
+    "split": null,
+    "notes": "Chỉ dựa vào Điều 187 BLLĐ 2012; Luật BHXH 2014 (không có trong kho) cũng quy định điều kiện hưởng lương hưu.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-45-2019-qh14-30232-29070?format=pdf",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-013",
+    "question": "Ngày 01/12/2017, Bộ luật Hình sự số 100/2015/QH13 đã có hiệu lực thi hành chưa? Nếu chưa thì từ ngày nào?",
+    "question_date": "2017-12-01",
+    "answer": "Chưa. Ngày hiệu lực ban đầu 01/07/2016 đã được thay bằng ngày 01/01/2018 theo Luật số 12/2017/QH14 (và Nghị quyết 41/2017/QH14); vì vậy đến hết 31/12/2017 vẫn áp dụng Bộ luật Hình sự số 15/1999/QH10, chỉ hết hiệu lực khi Bộ luật 2015 có hiệu lực (Điều 426).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "01/01/2018",
+      "chưa có hiệu lực"
+    ],
+    "evidence": [
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "426",
+        "clause": "",
+        "start_page": 336,
+        "end_page": 336,
+        "quote": "Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2018"
+      },
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "426",
+        "clause": "",
+        "start_page": 336,
+        "end_page": 336,
+        "quote": "Cụm từ “ngày 01 tháng 7 năm 2016” được thay thế bằng cụm từ “ngày 01 tháng 01 năm 2018” theo quy định tại điểm x khoản 2 Điều 2 của Luật số 12/2017/QH14"
+      },
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "426",
+        "start_page": 336,
+        "end_page": 336,
+        "quote": "Bộ luật Hình sự số 15/1999/QH10 và Luật số 37/2009/QH12 sửa đổi, bổ sung một số điều của Bộ luật Hình sự hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực thi hành."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_100-2015-QH13_bo-luat-hinh-su-2015-goc.pdf",
+        "law_id": "100/2015/QH13",
+        "article_id": "426",
+        "clause": "",
+        "start_page": 273,
+        "end_page": 273,
+        "quote": "Bộ luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2016."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "not_yet_in_force",
+    "source": "self_written",
+    "split": null,
+    "notes": "Văn bản gốc 100/2015 ghi 01/07/2016 nhưng đã bị thay; gold lấy từ VBHN 01/2017. Bộ luật 15/1999 không có trong kho, chỉ được nhắc qua Điều 426.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-01-vbhn-vpqh-24866.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-014",
+    "question": "Ngày 01/03/2021, Luật Cư trú 2020 đã có hiệu lực chưa, và theo luật đang có hiệu lực lúc đó thì Sổ hộ khẩu có giá trị gì?",
+    "question_date": "2021-03-01",
+    "answer": "Chưa: Luật Cư trú 2020 (số 68/2020/QH14) có hiệu lực từ 01/07/2021 và khi đó Luật Cư trú 2006 hết hiệu lực (Điều 38). Tại 01/03/2021 vẫn áp dụng Luật Cư trú 2006 đã sửa đổi năm 2013: Sổ hộ khẩu được cấp cho hộ gia đình hoặc cá nhân đã đăng ký thường trú và có giá trị xác định nơi thường trú của công dân (Điều 24 khoản 1).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "01/07/2021",
+      "Sổ hộ khẩu có giá trị xác định nơi thường trú"
+    ],
+    "evidence": [
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "38",
+        "clause": "1",
+        "start_page": 26,
+        "end_page": 27,
+        "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2021."
+      },
+      {
+        "file": "dist_03-VBHN-VPQH-2013_luat-cu-tru-2006-hop-nhat.pdf",
+        "law_id": "03/VBHN-VPQH",
+        "article_id": "24",
+        "clause": "1",
+        "start_page": 8,
+        "end_page": 8,
+        "quote": "Sổ hộ khẩu được cấp cho hộ gia đình hoặc cá nhân đã đăng ký thường trú và có giá trị xác định nơi thường trú của công dân."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "38",
+        "clause": "3",
+        "start_page": 26,
+        "end_page": 27,
+        "quote": "Kể từ ngày Luật này có hiệu lực thi hành, Sổ hộ khẩu, Sổ tạm trú đã được cấp vẫn được sử dụng và có giá trị như giấy tờ, tài liệu xác nhận về cư trú theo quy định của Luật này cho đến hết ngày 31 tháng 12 năm 2022."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "not_yet_in_force",
+    "source": "self_written",
+    "split": null,
+    "notes": "VBHN 03/2013 hợp nhất Luật 81/2006 và 36/2013; chưa xác minh có sửa đổi khác trước 2021 hay không.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-03-vbhn-vpqh-6961/3668.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-015",
+    "question": "Ngày 15/03/2026, Luật An ninh mạng số 116/2025/QH15 đã có hiệu lực chưa, và lúc đó Luật An ninh mạng nào đang có hiệu lực?",
+    "question_date": "2026-03-15",
+    "answer": "Chưa. Luật An ninh mạng 2025 (116/2025/QH15) có hiệu lực từ 01/07/2026 (Điều 44 khoản 1); đến lúc đó Luật An ninh mạng số 24/2018/QH14 (hiệu lực từ 01/01/2019) vẫn đang có hiệu lực và chỉ hết hiệu lực kể từ 01/07/2026 (Điều 44 khoản 2).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "01/07/2026",
+      "24/2018/QH14 vẫn có hiệu lực"
+    ],
+    "evidence": [
+      {
+        "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+        "law_id": "116/2025/QH15",
+        "article_id": "44",
+        "clause": "1",
+        "start_page": 36,
+        "end_page": 36,
+        "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."
+      },
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "43",
+        "clause": "1",
+        "start_page": 32,
+        "end_page": 32,
+        "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2019."
+      },
+      {
+        "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+        "law_id": "116/2025/QH15",
+        "article_id": "44",
+        "clause": "2",
+        "start_page": 36,
+        "end_page": 36,
+        "quote": "Luật An ninh mạng số 24/2018/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+        "law_id": "116/2025/QH15",
+        "article_id": "25",
+        "clause": "2.a",
+        "start_page": 23,
+        "end_page": 24,
+        "quote": "giờ kể từ thời điểm có yêu cầu bằng văn bản hoặc thư điện tử, điện thoại hoặc hình thức trao đổi khác đã được xác nhận để phục vụ xác minh, điều tra, xử lý hành vi vi phạm pháp luật về an ninh mạng;"
+      }
+    ],
+    "question_type": "version",
+    "subtype": "not_yet_in_force",
+    "source": "self_written",
+    "split": null,
+    "notes": "Hệ thống phải trả lời theo Luật 24/2018 tại mốc này và không viện dẫn quy định mới của 116/2025.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-016",
+    "question": "Ngày 20/05/2026, Luật Viên chức số 129/2025/QH15 đã có hiệu lực chưa, và lúc đó Luật Viên chức nào đang có hiệu lực?",
+    "question_date": "2026-05-20",
+    "answer": "Chưa. Luật Viên chức 2025 (129/2025/QH15) có hiệu lực từ 01/07/2026 (Điều 43 khoản 1). Tại 20/05/2026 vẫn áp dụng Luật Viên chức số 58/2010/QH12 đã được sửa đổi, bổ sung bởi Luật số 52/2019/QH14, chỉ hết hiệu lực kể từ 01/07/2026 (Điều 43 khoản 2).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "01/07/2026",
+      "58/2010/QH12 vẫn có hiệu lực"
+    ],
+    "evidence": [
+      {
+        "file": "dist_129-2025-QH15_luat-vien-chuc-2025.pdf",
+        "law_id": "129/2025/QH15",
+        "article_id": "43",
+        "clause": "1",
+        "start_page": 20,
+        "end_page": 21,
+        "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."
+      },
+      {
+        "file": "dist_129-2025-QH15_luat-vien-chuc-2025.pdf",
+        "law_id": "129/2025/QH15",
+        "article_id": "43",
+        "clause": "2",
+        "start_page": 20,
+        "end_page": 21,
+        "quote": "Luật Viên chức số 58/2010/QH12 đã được sửa đổi, bổ sung một số điều theo Luật số 52/2019/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành."
+      }
+    ],
+    "distractor_evidence": [],
+    "question_type": "version",
+    "subtype": "not_yet_in_force",
+    "source": "self_written",
+    "split": null,
+    "notes": "Luật 52/2019/QH14 đã sửa một số điều Luật Viên chức 2010; bản trong kho là bản gốc, cần kiểm tra Điều 53 không bị Luật 52/2019 sửa. | [Verifier 2026-10-17] Rewritten to the effectivity half only: the corpus holds the unamended 2010 text, so the old 'thời hiệu 24 tháng' gold was not the law in force on 2026-05-20 (Luật 52/2019 amended Đ53). Also removes the alqac_0172 overlap.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-129-2025-qh15-468689/61766.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "disagree -> fix",
+      "verifier": "CR2 fix adopted (R2 page-only fix rejected): Luật 52/2019 (eff 2020-07-01) amended Đ53, corpus has only 2010 original -> 24-tháng gold is wrong on 2026-05-20; kept effectivity half only (129/2025 Đ43.1-2 quotes verbatim)."
+    }
+  },
+  {
+    "id": "v2-ver-017",
+    "question": "Luật Phòng, chống ma túy số 73/2021/QH14 hiện nay còn hiệu lực không? Nếu không thì đã được thay bằng luật nào, từ ngày nào?",
+    "question_date": "2026-10-16",
+    "answer": "Không còn hiệu lực. Luật Phòng, chống ma túy số 73/2021/QH14 (đã được sửa đổi bởi Luật 81/2025/QH15) hết hiệu lực kể từ ngày 01/07/2026, khi Luật Phòng, chống ma túy số 120/2025/QH15 có hiệu lực (Điều 55).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "120/2025/QH15",
+      "01/07/2026"
+    ],
+    "evidence": [
+      {
+        "file": "dist_120-2025-QH15_luat-phong-chong-ma-tuy-2025.pdf",
+        "law_id": "120/2025/QH15",
+        "article_id": "55",
+        "clause": "2",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Luật Phòng, chống ma túy số 73/2021/QH14 đã được sửa đổi, bổ sung một số điều theo Luật số 81/2025/QH15 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành."
+      },
+      {
+        "file": "dist_120-2025-QH15_luat-phong-chong-ma-tuy-2025.pdf",
+        "law_id": "120/2025/QH15",
+        "article_id": "55",
+        "clause": "1",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "54",
+        "clause": "1",
+        "start_page": 30,
+        "end_page": 30,
+        "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2022."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "replaced",
+    "source": "self_written",
+    "split": null,
+    "notes": "Giải quyết xung đột ngày hiệu lực 120/2025: Công báo hiển thị 07/01/2026 nhưng Điều 55 của văn bản ghi rõ 01/07/2026.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-120-2025-qh15-468574.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-018",
+    "question": "Luật An ninh mạng số 24/2018/QH14 hiện nay còn hiệu lực không? Văn bản nào thay thế và từ khi nào?",
+    "question_date": "2026-10-16",
+    "answer": "Không còn hiệu lực. Luật An ninh mạng số 24/2018/QH14 và Luật An toàn thông tin mạng số 86/2015/QH13 (đã sửa đổi bởi Luật 35/2018/QH14) hết hiệu lực kể từ ngày 01/07/2026, khi Luật An ninh mạng số 116/2025/QH15 có hiệu lực (Điều 44).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "116/2025/QH15",
+      "01/07/2026"
+    ],
+    "evidence": [
+      {
+        "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+        "law_id": "116/2025/QH15",
+        "article_id": "44",
+        "clause": "2",
+        "start_page": 36,
+        "end_page": 36,
+        "quote": "Luật An toàn thông tin mạng số 86/2015/QH13 đã được sửa đổi, bổ sung một số điều theo Luật số 35/2018/QH14; Luật An ninh mạng số 24/2018/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "43",
+        "clause": "1",
+        "start_page": 32,
+        "end_page": 32,
+        "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2019."
+      }
+    ],
+    "question_type": "version",
+    "subtype": "replaced",
+    "source": "self_written",
+    "split": null,
+    "notes": "Luật mới cũng thay Luật An toàn thông tin mạng 2015 (không có trong kho). Nghị định 53/2022/NĐ-CP (guidance) hướng dẫn luật cũ: tình trạng chưa xác minh.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-019",
+    "question": "Nghị định số 81/2021/NĐ-CP về cơ chế thu, quản lý học phí hiện nay còn hiệu lực không? Văn bản nào thay thế?",
+    "question_date": "2026-10-16",
+    "answer": "Không còn hiệu lực: Nghị định số 238/2025/NĐ-CP có hiệu lực kể từ ngày ký ban hành (03/09/2025) và thay thế Nghị định số 81/2021/NĐ-CP cùng Nghị định số 97/2023/NĐ-CP (Điều 29 khoản 1).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "238/2025/NĐ-CP",
+      "thay thế Nghị định số 81/2021/NĐ-CP"
+    ],
+    "evidence": [
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "29",
+        "clause": "1",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Nghị định này có hiệu lực kể từ ngày ký ban hành và thay thế Nghị định số 81/2021/NĐ-CP ngày 27 tháng 8 năm 2021 của Chính phủ"
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_81-2021-ND-CP_hoc-phi-2021.pdf",
+        "law_id": "81/2021/NĐ-CP",
+        "article_id": "33",
+        "clause": "1",
+        "start_page": 45,
+        "end_page": 46,
+        "quote": "Nghị định này có hiệu lực từ ngày 15 tháng 10 năm 2021 và thay thế Nghị định số 86/2015/NĐ-CP ngày 02 tháng 10 năm 2015 của Chính phủ"
+      }
+    ],
+    "question_type": "version",
+    "subtype": "replaced",
+    "source": "self_written",
+    "split": null,
+    "notes": "Ngày ký 238/2025 = 2025-09-03 theo manifest (văn bản ghi 'ngày ký ban hành').",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-238-2025-nd-cp-46152/58861.htm",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-ver-020",
+    "question": "Nghị định số 62/2021/NĐ-CP quy định chi tiết một số điều Luật Cư trú hiện nay còn hiệu lực không?",
+    "question_date": "2026-10-16",
+    "answer": "Không còn hiệu lực: Nghị định số 154/2024/NĐ-CP có hiệu lực từ 10/01/2025 và Nghị định số 62/2021/NĐ-CP hết hiệu lực kể từ ngày đó (Điều 15).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "154/2024/NĐ-CP",
+      "10/01/2025"
+    ],
+    "evidence": [
+      {
+        "file": "guid_154-2024-ND-CP_quy-dinh-chi-tiet-luat-cu-tru.pdf",
+        "law_id": "154/2024/NĐ-CP",
+        "article_id": "15",
+        "clause": "1",
+        "start_page": 18,
+        "end_page": 18,
+        "quote": "Nghị định này có hiệu lực thi hành từ ngày 10 tháng 01 năm 2025."
+      },
+      {
+        "file": "guid_154-2024-ND-CP_quy-dinh-chi-tiet-luat-cu-tru.pdf",
+        "law_id": "154/2024/NĐ-CP",
+        "article_id": "15",
+        "clause": "2",
+        "start_page": 18,
+        "end_page": 18,
+        "quote": "Nghị định số 62/2021/NĐ-CP ngày 29 tháng 6 năm 2021 quy định chi tiết một số điều Luật Cư trú hết hiệu lực kể từ ngày Nghị định này có hiệu lực thi hành."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_62-2021-ND-CP_quy-dinh-chi-tiet-luat-cu-tru-2021.pdf",
+        "law_id": "62/2021/NĐ-CP",
+        "article_id": "15",
+        "clause": "",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Nghị định này có hiệu lực từ ngày 01 tháng 7 năm 2021 và thay thế Nghị định số 31/2014/NĐ-CP"
+      }
+    ],
+    "question_type": "version",
+    "subtype": "replaced",
+    "source": "self_written",
+    "split": null,
+    "notes": "Luật Cư trú 2020 còn được sửa bởi 118/2025/QH15 (hiệu lực 2026-07-01, nguồn không chính thống); chưa xác minh có nghị định mới thay 154/2024 hay không.",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "inspiration_url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-154-2024-nd-cp-43275-52924?format=pdf",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "agree -> fix",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  }
+]

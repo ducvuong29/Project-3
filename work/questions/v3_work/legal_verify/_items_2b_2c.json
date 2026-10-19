@@ -1,0 +1,512 @@
+{
+ "tbl-003": {
+  "id": "tbl-003",
+  "question": "Mức trần học phí năm học 2026 - 2027 đối với nhóm ngành công nghệ thông tin ở cơ sở giáo dục đại học công lập chưa tự bảo đảm chi thường xuyên là bao nhiêu?",
+  "answer": "2.090 nghìn đồng/người học/tháng (khoảng 2,09 triệu đồng) theo Nghị định 238/2025/NĐ-CP, Điều 10 khoản 1 điểm a.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "2.090 nghìn đồng/người học/tháng",
+   "năm học 2026 - 2027"
+  ],
+  "evidence": [
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "10",
+    "clause": "1.a",
+    "start_page": 10,
+    "end_page": 10,
+    "quote": "5 Toán, thống kê máy tính, công nghệ thông tin, công nghệ kỹ thuật, kỹ thuật, sản xuất và chế biến, kiến trúc và xây dựng, nông lâm nghiệp và thủy sản, thú y 746, 748, 751, 752, 754, 758, 762, 764 1.850 2.090"
+   },
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "10",
+    "clause": "1.a",
+    "start_page": 10,
+    "end_page": 10,
+    "quote": "Đơn vị: Nghìn đồng/người học/tháng TT Tên ngành Mã ngành Năm học 2025 - 2026 Năm học 2026 - 2027 1 Khoa học giáo dục và đào tạo giáo viên 714 1.590 1.790"
+   }
+  ],
+  "question_type": "table",
+  "source": "self_written",
+  "notes": "Bảng Điều 10.1.a: hàng STT 5 (Toán, thống kê máy tính, CNTT, ...), cột 'Năm học 2026 - 2027' = 2.090 (cột 2025 - 2026 = 1.850). Đơn vị nghìn đồng/người học/tháng.",
+  "author": "claude-draft",
+  "created": "2026-10-12",
+  "review_status": "pending",
+  "domain": "giao_duc",
+  "provenance": {
+   "files": [
+    "questions/civil/probe_table.json"
+   ],
+   "original_id": "tbl-003",
+   "created_basis": "file date of questions/civil/new_*.json"
+  },
+  "question_date": "2025-10-01",
+  "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (hiệu lực 2025-09-03), chưa có hiệu lực tại 2025-06-01; chọn 2025-10-01, sau NĐ 238 và trước Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) để tránh khác biệt do sửa đổi Điều 15 cho năm học 2026-2027 (chưa kiểm được nội dung).",
+  "cluster_id": "cl0627",
+  "split": "dev",
+  "smoke": false
+ },
+ "tbl-004": {
+  "id": "tbl-004",
+  "question": "Khung học phí năm học 2025 - 2026 đối với trung học phổ thông công lập chưa tự bảo đảm chi thường xuyên (mức sàn - mức trần) là bao nhiêu?",
+  "answer": "Từ 100 đến 650 nghìn đồng/người học/tháng (Nghị định 238/2025/NĐ-CP, Điều 8 khoản 2 điểm a). Lưu ý: khung học phí này là căn cứ xác định mức hỗ trợ và mức ngân sách cấp bù (Điều 8 khoản 1); theo Điều 15 khoản 1 Nghị định 238/2025, học sinh phổ thông trong cơ sở giáo dục công lập thuộc hệ thống giáo dục quốc dân được miễn học phí.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "từ 100 đến 650",
+   "nghìn đồng/người học/tháng"
+  ],
+  "evidence": [
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "8",
+    "clause": "2.a",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "Năm học 2025 - 2026 Mầm non Tiểu học Trung họccơ sở Trung học phổ thông Từ 50 đến 540 Từ 50 đến 540 Từ 50 đến 650 Từ 100 đến 650"
+   },
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "8",
+    "clause": "2.a",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "Đơn vị: Nghìn đồng/người học/tháng"
+   }
+  ],
+  "question_type": "table",
+  "source": "self_written",
+  "notes": "Bảng Điều 8.2.a: cột 'Trung học phổ thông' (cột thứ 4; THCS là cột thứ 3 = 50-650).",
+  "author": "claude-draft",
+  "created": "2026-10-12",
+  "review_status": "pending",
+  "domain": "giao_duc",
+  "provenance": {
+   "files": [
+    "questions/civil/probe_table.json"
+   ],
+   "original_id": "tbl-004",
+   "created_basis": "file date of questions/civil/new_*.json"
+  },
+  "question_date": "2025-10-01",
+  "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (hiệu lực 2025-09-03), chưa có hiệu lực tại 2025-06-01; chọn 2025-10-01, sau NĐ 238 và trước Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) để tránh khác biệt do sửa đổi Điều 15 cho năm học 2026-2027 (chưa kiểm được nội dung).",
+  "cluster_id": "cl0628",
+  "split": "dev",
+  "smoke": false
+ },
+ "tbl-005": {
+  "id": "tbl-005",
+  "question": "Mức trần học phí năm học 2026 - 2027 đối với nhóm ngành, nghề Kỹ thuật và công nghệ thông tin trình độ cao đẳng, trung cấp tại cơ sở giáo dục nghề nghiệp công lập chưa tự đảm bảo chi thường xuyên là bao nhiêu?",
+  "answer": "2.400 nghìn đồng/người học/tháng (Nghị định 238/2025/NĐ-CP, Điều 9 khoản 1 điểm a).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "2.400 nghìn đồng/người học/tháng",
+   "năm học 2026 - 2027"
+  ],
+  "evidence": [
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "9",
+    "clause": "1.a",
+    "start_page": 8,
+    "end_page": 8,
+    "quote": "TT Nhóm ngành, nghề đào tạo Năm học 2025 - 2026 Năm học 2026 - 2027 2 Khoa học, pháp luật và toán 1.445 1.700 3 Kỹ thuật và công nghệ thông tin 2.040 2.400"
+   }
+  ],
+  "question_type": "table",
+  "source": "self_written",
+  "notes": "Bảng Điều 9.1.a (trang 8): hàng STT 3 'Kỹ thuật và công nghệ thông tin', cột 'Năm học 2026 - 2027' = 2.400 (cột 2025 - 2026 = 2.040).",
+  "author": "claude-draft",
+  "created": "2026-10-12",
+  "review_status": "pending",
+  "domain": "giao_duc",
+  "provenance": {
+   "files": [
+    "questions/civil/probe_table.json"
+   ],
+   "original_id": "tbl-005",
+   "created_basis": "file date of questions/civil/new_*.json"
+  },
+  "question_date": "2025-10-01",
+  "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (hiệu lực 2025-09-03), chưa có hiệu lực tại 2025-06-01; chọn 2025-10-01, sau NĐ 238 và trước Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) để tránh khác biệt do sửa đổi Điều 15 cho năm học 2026-2027 (chưa kiểm được nội dung).",
+  "cluster_id": "cl0629",
+  "split": "test",
+  "smoke": false
+ },
+ "v2-cmp-006": {
+  "id": "v2-cmp-006",
+  "question": "Theo Luật Giáo dục 2019 và Nghị định 238/2025, con tôi học tiểu học và con khác học lớp 9 ở trường công lập thì có phải đóng học phí không?",
+  "answer": "Học sinh tiểu học trong cơ sở giáo dục công lập không phải đóng học phí (Luật Giáo dục Điều 99 khoản 3). Học sinh trung học cơ sở được miễn học phí theo lộ trình Chính phủ quy định (Điều 99 khoản 5); Nghị định 238/2025 Điều 15 khoản 1 quy định học sinh phổ thông trong cơ sở giáo dục công lập thuộc đối tượng được miễn học phí. Vậy cả hai cháu học trường công lập đều không phải đóng học phí.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Tiểu học công lập không phải đóng học phí (Luật Giáo dục)",
+   "THCS miễn học phí theo lộ trình do Chính phủ quy định",
+   "Nghị định 238/2025 Điều 15: học sinh phổ thông trường công lập được miễn học phí"
+  ],
+  "evidence": [
+   {
+    "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+    "law_id": "43/2019/QH14",
+    "article_id": "99",
+    "clause": "3",
+    "start_page": 42,
+    "end_page": 43,
+    "quote": "Học sinh tiểu học trong cơ sở giáo dục công lập không phải đóng học phí"
+   },
+   {
+    "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+    "law_id": "43/2019/QH14",
+    "article_id": "99",
+    "clause": "5",
+    "start_page": 42,
+    "end_page": 43,
+    "quote": "học sinh trung học cơ sở được miễn học phí theo lộ trình do Chính phủ quy định"
+   },
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "15",
+    "clause": "1",
+    "start_page": 16,
+    "end_page": 17,
+    "quote": "Trẻ em mầm non, học sinh phổ thông, người học chương trình giáo dục phổ thông (học viên theo học chương trình giáo dục thường xuyên cấp trung học cơ sở và học viên theo học chương trình giáo dục thường xuyên cấp trung học phổ thông) trong cơ sở giáo dục công lập thuộc hệ thống giáo dục quốc dân."
+   }
+  ],
+  "question_type": "compare",
+  "subtype": "law_vs_decree",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-16",
+  "review_status": "ai_verified",
+  "notes": "Luật GD 99 + NĐ 238/2025 Điều 15. Luật GD đã được sửa đổi 2025; câu hỏi nêu rõ tên văn bản.",
+  "inspiration_url": "https://baochinhphu.vn/doi-tuong-nao-duoc-mien-giam-ho-tro-hoc-phi-102250904160955275.htm",
+  "question_date": "2025-10-01",
+  "review_log": {
+   "reviewer": "fix",
+   "counter_reviewer": "amend -> fix",
+   "verifier": "Adopted counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+  },
+  "domain": "giao_duc",
+  "provenance": {
+   "files": [
+    "questions/v2_drafts/compare_exception.json"
+   ],
+   "original_id": "v2-cmp-006"
+  },
+  "depends_on_text_signal": true,
+  "retrieval_expectation": {
+   "k": 5,
+   "must_include_topk": [
+    {
+     "law_id": "43/2019/QH14",
+     "article_id": "99"
+    },
+    {
+     "law_id": "238/2025/NĐ-CP",
+     "article_id": "15"
+    }
+   ],
+   "must_not_be_current_in_topk_law_ids": [],
+   "scoring": "Hit nếu mọi (law_id, article_id) trong must_include_topk có trong top-k (đối chiếu theo metadata chunk). Với must_not_be_current_in_topk_law_ids: nếu bật date-filter thì không được có chunk của các văn bản này trong top-k; nếu tắt filter thì không được có trong danh sách trích dẫn (citations) của câu trả lời trừ khi là Version Note. Không cần LLM."
+  },
+  "date_rationale": "Phải sau 2025-09-03 (NĐ 238/2025 mới ban hành) và trước 2026-01-01 (Luật 123/2025 sửa Đ99) -> giữ 2025-10-01. Là ngoại lệ so với mốc chung.",
+  "cluster_id": "cl0632",
+  "split": "test",
+  "smoke": false
+ },
+ "v2-cov-030": {
+  "id": "v2-cov-030",
+  "question": "Em là sinh viên khuyết tật đang học đại học. Theo Nghị định 238/2025, em có thuộc đối tượng được miễn học phí không?",
+  "answer": "Có. Học sinh, sinh viên trong các cơ sở giáo dục nghề nghiệp và giáo dục đại học là người khuyết tật thuộc đối tượng được miễn học phí.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Học sinh, sinh viên giáo dục nghề nghiệp và đại học là người khuyết tật được miễn học phí"
+  ],
+  "evidence": [
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "15",
+    "clause": "3",
+    "start_page": 16,
+    "end_page": 17,
+    "quote": "Học sinh, sinh viên trong các cơ sở giáo dục nghề nghiệp và giáo dục đại học là người khuyết tật."
+   }
+  ],
+  "question_type": "everyday",
+  "subtype": "coverage",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-16",
+  "review_status": "ai_verified",
+  "notes": "NĐ 238/2025 Điều 15 khoản 3.",
+  "inspiration_url": "https://baochinhphu.vn/hoc-sinh-khuyet-tat-co-duoc-mien-toan-bo-hoc-phi-102251120144548707.htm",
+  "review_log": {
+   "reviewer": "pass",
+   "counter_reviewer": "agree -> pass",
+   "verifier": "No question_date: NĐ 238/2025 is current (eff 2025-09-03)."
+  },
+  "domain": "giao_duc",
+  "provenance": {
+   "files": [
+    "questions/v2_drafts/coverage.json"
+   ],
+   "original_id": "v2-cov-030"
+  },
+  "question_date": "2025-10-01",
+  "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (hiệu lực 2025-09-03), chưa có hiệu lực tại 2025-06-01; chọn 2025-10-01, sau NĐ 238 và trước Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) để tránh khác biệt do sửa đổi Điều 15 cho năm học 2026-2027 (chưa kiểm được nội dung).",
+  "cluster_id": "cl0632",
+  "split": "test",
+  "smoke": false
+ },
+ "v2-cov-031": {
+  "id": "v2-cov-031",
+  "question": "Cháu tôi đang học trung học cơ sở và mồ côi cả cha lẫn mẹ. Theo Nghị định 238/2025, cháu có thuộc đối tượng được hỗ trợ chi phí học tập không?",
+  "answer": "Có. Học sinh phổ thông mồ côi cả cha lẫn mẹ thuộc đối tượng được hỗ trợ chi phí học tập.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Học sinh phổ thông mồ côi cả cha lẫn mẹ được hỗ trợ chi phí học tập"
+  ],
+  "evidence": [
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "17",
+    "clause": "1",
+    "start_page": 18,
+    "end_page": 19,
+    "quote": "Trẻ em mầm non, học sinh phổ thông, học viên học tại cơ sở giáo dục thường xuyên theo chương trình giáo dục phổ thông mồ côi cả cha lẫn mẹ."
+   }
+  ],
+  "question_type": "everyday",
+  "subtype": "coverage",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-16",
+  "review_status": "ai_verified",
+  "notes": "NĐ 238/2025 Điều 17 khoản 1.",
+  "inspiration_url": "https://baochinhphu.vn/doi-tuong-nao-duoc-mien-giam-ho-tro-hoc-phi-102250904160955275.htm",
+  "review_log": {
+   "reviewer": "pass",
+   "counter_reviewer": "agree -> pass",
+   "verifier": "No question_date: NĐ 238/2025 is current."
+  },
+  "domain": "giao_duc",
+  "provenance": {
+   "files": [
+    "questions/v2_drafts/coverage.json"
+   ],
+   "original_id": "v2-cov-031"
+  },
+  "question_date": "2025-10-01",
+  "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (hiệu lực 2025-09-03), chưa có hiệu lực tại 2025-06-01; chọn 2025-10-01, sau NĐ 238 và trước Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) để tránh khác biệt do sửa đổi Điều 15 cho năm học 2026-2027 (chưa kiểm được nội dung).",
+  "cluster_id": "cl0654",
+  "split": "test",
+  "smoke": false
+ },
+ "v2-para-056": {
+  "id": "v2-para-056",
+  "paraphrase_of": "v2-cov-030",
+  "question": "Sinh viên bị khuyết tật học đại học thì theo Nghị định 238/2025 có được miễn học phí không?",
+  "answer": "Có. Học sinh, sinh viên trong các cơ sở giáo dục nghề nghiệp và giáo dục đại học là người khuyết tật thuộc đối tượng được miễn học phí.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Học sinh, sinh viên giáo dục nghề nghiệp và đại học là người khuyết tật được miễn học phí"
+  ],
+  "evidence": [
+   {
+    "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+    "law_id": "238/2025/NĐ-CP",
+    "article_id": "15",
+    "clause": "3",
+    "start_page": 16,
+    "end_page": 17,
+    "quote": "Học sinh, sinh viên trong các cơ sở giáo dục nghề nghiệp và giáo dục đại học là người khuyết tật."
+   }
+  ],
+  "question_type": "everyday",
+  "subtype": "paraphrase",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-16",
+  "review_status": "ai_verified",
+  "inspiration_url": "https://baochinhphu.vn/hoc-sinh-khuyet-tat-co-duoc-mien-toan-bo-hoc-phi-102251120144548707.htm",
+  "notes": "Diễn đạt lại câu hỏi v2-cov-030 (kiểu: word_order); giữ nguyên đáp án và bằng chứng.",
+  "review_log": {
+   "reviewer": "pass",
+   "counter_reviewer": "agree -> pass",
+   "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+  },
+  "domain": "giao_duc",
+  "provenance": {
+   "files": [
+    "questions/v2_drafts/paraphrase.json"
+   ],
+   "original_id": "v2-para-056"
+  },
+  "question_date": "2025-10-01",
+  "date_rationale": "Gold là NĐ 238/2025/NĐ-CP (hiệu lực 2025-09-03), chưa có hiệu lực tại 2025-06-01; chọn 2025-10-01, sau NĐ 238 và trước Luật 123/2025/QH15 (sửa Luật Giáo dục, hiệu lực 2026-01-01) để tránh khác biệt do sửa đổi Điều 15 cho năm học 2026-2027 (chưa kiểm được nội dung).",
+  "cluster_id": "cl0632",
+  "split": "test",
+  "smoke": false
+ },
+ "w2-par-028": {
+  "id": "w2-par-028",
+  "question": "Chồng tôi mất đột ngột, không để lại di chúc, hai vợ chồng cũng chưa từng thỏa thuận chế độ tài sản. Tài sản chỉ có căn nhà mua sau khi cưới, trị giá khoảng 2 tỷ đồng; bố mẹ chồng đã mất từ trước, vợ chồng tôi có hai con chung đã thành niên. Khi chia di sản thừa kế, tôi giữ lại bao nhiêu phần nhà trước và mỗi người còn lại được hưởng bao nhiêu? Nếu mẹ con tôi thống nhất nửa nhà của tôi tách riêng, chỉ không thỏa thuận được cách chia nửa còn lại nên đưa nhau ra Tòa thì mỗi người phải chịu án phí khoảng bao nhiêu? Ngoài ra khi sang tên căn nhà thì có phải nộp lệ phí trước bạ không, mức bao nhiêu?",
+  "answer": "Theo Điều 66 khoản 2 Luật Hôn nhân và gia đình 2014, khi có yêu cầu chia di sản thì tài sản chung của vợ chồng được chia đôi, trừ trường hợp có thỏa thuận về chế độ tài sản; nhà 2 tỷ đồng là tài sản chung, vợ giữ 1 tỷ đồng, nửa còn lại (1 tỷ đồng) là di sản. Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, con đẻ... của người chết; bố mẹ chồng đã mất nên hàng thứ nhất gồm vợ và hai con, những người cùng hàng được hưởng phần di sản bằng nhau (Điều 651 khoản 1 điểm a, khoản 2), nên mỗi người được khoảng 333 triệu đồng di sản. Nếu ra Tòa, theo Nghị quyết 326/2016/UBTVQH14 Điều 27 khoản 7 điểm a, mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần di sản mình được hưởng; tranh chấp dân sự có giá ngạch từ trên 6 triệu đồng đến 400 triệu đồng thì án phí là 5% giá trị tài sản có tranh chấp, nên mỗi người khoảng 16,7 triệu đồng (5% của khoảng 333 triệu đồng). Mức lệ phí trước bạ khi sang tên căn nhà: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "tài sản chung của vợ chồng được chia đôi, vợ giữ 1 tỷ đồng",
+   "di sản 1 tỷ đồng chia đều cho vợ và hai con, mỗi người khoảng 333 triệu đồng",
+   "mỗi bên chịu án phí theo mức tương ứng giá trị phần di sản được hưởng",
+   "5% giá trị tài sản có tranh chấp đối với phần từ trên 6 triệu đến 400 triệu đồng",
+   "khoảng 16,7 triệu đồng mỗi người"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "66",
+    "clause": "2",
+    "start_page": 19,
+    "end_page": 20,
+    "quote": "Khi có yêu cầu về chia di sản thì tài sản chung của vợ chồng được chia đôi, trừ trường hợp vợ chồng có thỏa thuận về chế độ tài sản."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "2",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau."
+   },
+   {
+    "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+    "law_id": "326/2016/UBTVQH14",
+    "article_id": "27",
+    "clause": "7",
+    "start_page": 10,
+    "end_page": 12,
+    "quote": "Khi các bên đương sự không xác định được phần tài sản của mình hoặc mỗi người xác định phần tài sản của mình trong khối tài sản chung, phần di sản của mình trong khối di sản thừa kế là khác nhau và có một trong các bên yêu cầu Tòa án giải quyết chia tài sản chung, di sản thừa kế đó thì mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần tài sản mà họ được chia, được hưởng trong khối tài sản chung hoặc trong khối di sản thừa kế."
+   },
+   {
+    "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+    "law_id": "326/2016/UBTVQH14",
+    "article_id": "Danh mục án phí - mục II.1.1.3 (tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch)",
+    "start_page": 17,
+    "end_page": 17,
+    "quote": "1.3 Đối với tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch a Từ 6.000.000 đồng trở xuống 300.000 đồng b Từ trên 6.000.000 đồng đến 400.000.000 đồng 5% giá trị tài sản có tranh chấp"
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Phần nhà vợ giữ lại và phần di sản chia cho những người thừa kế",
+    "answerable": true,
+    "answer": "Tài sản chung của vợ chồng được chia đôi khi có yêu cầu chia di sản (Điều 66 khoản 2), vợ giữ 1 tỷ đồng; nửa còn lại là di sản, chia cho hàng thừa kế thứ nhất gồm vợ và hai con (bố mẹ chồng đã mất), mỗi người được phần bằng nhau, khoảng 333 triệu đồng (Điều 651 khoản 1 điểm a, khoản 2).",
+    "key_facts": [
+     "tài sản chung của vợ chồng được chia đôi, vợ giữ 1 tỷ đồng",
+     "di sản 1 tỷ đồng chia đều cho vợ và hai con, mỗi người khoảng 333 triệu đồng"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "66",
+      "clause": "2",
+      "start_page": 19,
+      "end_page": 20,
+      "quote": "Khi có yêu cầu về chia di sản thì tài sản chung của vợ chồng được chia đôi, trừ trường hợp vợ chồng có thỏa thuận về chế độ tài sản."
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "651",
+      "clause": "1",
+      "start_page": 162,
+      "end_page": 162,
+      "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "651",
+      "clause": "2",
+      "start_page": 162,
+      "end_page": 162,
+      "quote": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Án phí khi Tòa án giải quyết chia di sản thừa kế",
+    "answerable": true,
+    "answer": "Mỗi đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần di sản mình được hưởng (Nghị quyết 326/2016/UBTVQH14 Điều 27 khoản 7 điểm a). Với phần giá trị từ trên 6 triệu đến 400 triệu đồng, mức án phí là 5% giá trị tài sản có tranh chấp (Danh mục án phí, tranh chấp dân sự, hôn nhân và gia đình có giá ngạch), nên mỗi người khoảng 16,7 triệu đồng.",
+    "key_facts": [
+     "mỗi bên chịu án phí theo mức tương ứng giá trị phần di sản được hưởng",
+     "5% giá trị tài sản có tranh chấp đối với phần từ trên 6 triệu đến 400 triệu đồng",
+     "khoảng 16,7 triệu đồng mỗi người"
+    ],
+    "evidence": [
+     {
+      "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+      "law_id": "326/2016/UBTVQH14",
+      "article_id": "27",
+      "clause": "7",
+      "start_page": 10,
+      "end_page": 12,
+      "quote": "Khi các bên đương sự không xác định được phần tài sản của mình hoặc mỗi người xác định phần tài sản của mình trong khối tài sản chung, phần di sản của mình trong khối di sản thừa kế là khác nhau và có một trong các bên yêu cầu Tòa án giải quyết chia tài sản chung, di sản thừa kế đó thì mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần tài sản mà họ được chia, được hưởng trong khối tài sản chung hoặc trong khối di sản thừa kế."
+     },
+     {
+      "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+      "law_id": "326/2016/UBTVQH14",
+      "article_id": "Danh mục án phí - mục II.1.1.3 (tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch)",
+      "start_page": 17,
+      "end_page": 17,
+      "quote": "1.3 Đối với tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch a Từ 6.000.000 đồng trở xuống 300.000 đồng b Từ trên 6.000.000 đồng đến 400.000.000 đồng 5% giá trị tài sản có tranh chấp"
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Lệ phí trước bạ khi sang tên căn nhà thừa kế",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về lệ phí trước bạ khi sang tên nhà.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "[F2] Theo R2: p2 cũ (án phí chia di sản) chuyển thành part trả lời được từ NQ 326/2016/UBTVQH14 (Điều 27 khoản 7 điểm a, tr.11-12; Danh mục án phí mục II.1.1.3, tr.17: dân sự/HNGĐ có giá ngạch, từ trên 6 triệu đến 400 triệu: 5% giá trị tài sản có tranh chấp), có thêm giá trị nhà 2 tỷ để tính số; giả định nửa nhà của người vợ đã tách riêng, chỉ tranh chấp nửa di sản (tránh cách tính án phí trên phần tài sản chung). p1 làm khó hơn (thêm hàng thừa kế thứ nhất, chia đều, Điều 651) để không còn giống alqac_0322 (chỉ hỏi tài sản chung có thuộc vợ hay không). Gap mới p3 (lệ phí trước bạ khi sang tên): tìm 'truoc ba', 'sang ten', 'khai nhan' trên 49 file kể cả 6 file mới có chữ: không có hit liên quan (khai nhận chỉ là 'bản khai nhân khẩu' và mẫu khai của NĐ 105). Danh mục án phí là phụ lục nên article_id ghi dạng 'Danh mục án phí - mục ...' như các phụ lục khác trong master.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01",
+  "counter_note": "F2 không dùng gap 'khai nhận di sản/sang tên' như R2 gợi ý vì trùng gap p2 của w2-par-009 (giấy tờ khai nhận di sản tại công chứng); thay bằng gap 'lệ phí trước bạ khi sang tên nhà' (đã kiểm 0 hit). Thêm Điều 651 vào p1 như R2 gợi ý để không còn giống alqac_0322.",
+  "provenance": {
+   "v3_source": "W2_partial_final.json"
+  },
+  "cluster_id": "cl0166",
+  "split": "test",
+  "smoke": false
+ }
+}

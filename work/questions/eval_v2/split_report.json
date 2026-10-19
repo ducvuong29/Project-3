@@ -1,0 +1,203 @@
+{
+  "n_questions": 1566,
+  "n_clusters": 771,
+  "cluster_size_histogram": {
+    "1": 505,
+    "2": 143,
+    "3": 41,
+    "4": 21,
+    "5": 21,
+    "6": 8,
+    "7": 8,
+    "8": 5,
+    "9": 3,
+    "10": 1,
+    "11": 3,
+    "12": 1,
+    "13": 2,
+    "14": 1,
+    "15": 2,
+    "18": 2,
+    "27": 1,
+    "29": 1,
+    "33": 1,
+    "42": 1
+  },
+  "largest_clusters": [
+    [
+      42,
+      "cl0002"
+    ],
+    [
+      33,
+      "cl0053"
+    ],
+    [
+      29,
+      "cl0088"
+    ],
+    [
+      27,
+      "cl0009"
+    ],
+    [
+      18,
+      "cl0166"
+    ]
+  ],
+  "merges_by_edge_kind": {
+    "a_shared_gold_article": 770,
+    "c_conversation": 12,
+    "b_paraphrase_of": 6,
+    "d_near_duplicate_text": 7
+  },
+  "dev": 527,
+  "test": 1039,
+  "smoke": 24,
+  "targets": {
+    "alqac/free_text/cf": [
+      69,
+      215
+    ],
+    "alqac/free_text/other": [
+      109,
+      343
+    ],
+    "alqac/multiple_choice/cf": [
+      23,
+      73
+    ],
+    "alqac/multiple_choice/other": [
+      47,
+      147
+    ],
+    "alqac/true_false/cf": [
+      31,
+      97
+    ],
+    "alqac/true_false/other": [
+      62,
+      193
+    ],
+    "compare//cf": [
+      9,
+      27
+    ],
+    "compare//other": [
+      5,
+      16
+    ],
+    "everyday//cf": [
+      20,
+      63
+    ],
+    "everyday//other": [
+      18,
+      58
+    ],
+    "exception//cf": [
+      15,
+      38
+    ],
+    "exception//other": [
+      3,
+      8
+    ],
+    "follow_up//cf": [
+      14,
+      43
+    ],
+    "follow_up//other": [
+      2,
+      6
+    ],
+    "partial//cf": [
+      15,
+      38
+    ],
+    "partial//other": [
+      10,
+      24
+    ],
+    "table//other": [
+      5,
+      15
+    ],
+    "unanswerable//other": [
+      2,
+      4
+    ],
+    "unanswerable/false_premise/cf": [
+      3,
+      7
+    ],
+    "unanswerable/false_premise/other": [
+      2,
+      4
+    ],
+    "unanswerable/multi_turn/cf": [
+      1,
+      3
+    ],
+    "unanswerable/near_miss/cf": [
+      10,
+      26
+    ],
+    "unanswerable/near_miss/other": [
+      8,
+      19
+    ],
+    "unanswerable/not_legal/other": [
+      1,
+      3
+    ],
+    "unanswerable/out_of_corpus/other": [
+      12,
+      30
+    ],
+    "unanswerable/out_of_scope_detail/cf": [
+      2,
+      4
+    ],
+    "unanswerable/paraphrase/other": [
+      2,
+      6
+    ],
+    "version//cf": [
+      6,
+      14
+    ],
+    "version/current/cf": [
+      0,
+      1
+    ],
+    "version/current/other": [
+      2,
+      4
+    ],
+    "version/explicit_old_law/cf": [
+      3,
+      8
+    ],
+    "version/implicit_current/cf": [
+      4,
+      10
+    ],
+    "version/not_yet_in_force/other": [
+      2,
+      5
+    ],
+    "version/past_date/cf": [
+      2,
+      5
+    ],
+    "version/past_date/other": [
+      2,
+      5
+    ],
+    "version/replaced/other": [
+      2,
+      4
+    ]
+  }
+}

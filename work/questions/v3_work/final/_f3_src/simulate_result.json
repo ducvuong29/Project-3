@@ -1,0 +1,46 @@
+{
+ "n_items_after_patch": 1449,
+ "dropped": [
+  "civ-ver-009"
+ ],
+ "violations": [
+  {
+   "id": "civ-ver-013",
+   "kind": "distractor_in_force",
+   "date": "2025-06-01",
+   "law_id": "91/2015/QH13",
+   "article_id": "590",
+   "eff": "2017-01-01",
+   "exp": "",
+   "depends_on_text_signal": true,
+   "question_type": "version",
+   "source": "self_written"
+  },
+  {
+   "id": "civ-ver-014",
+   "kind": "distractor_in_force",
+   "date": "2025-06-01",
+   "law_id": "52/2014/QH13",
+   "article_id": "38",
+   "eff": "2015-01-01",
+   "exp": "",
+   "depends_on_text_signal": true,
+   "question_type": "version",
+   "source": "self_written"
+  },
+  {
+   "id": "civ-ver-015",
+   "kind": "distractor_in_force",
+   "date": "2025-06-01",
+   "law_id": "91/2015/QH13",
+   "article_id": "468",
+   "eff": "2017-01-01",
+   "exp": "",
+   "depends_on_text_signal": true,
+   "question_type": "version",
+   "source": "self_written"
+  }
+ ],
+ "unknown_or_undated_laws": {},
+ "schema_errors": []
+}

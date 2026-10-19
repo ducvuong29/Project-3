@@ -1,0 +1,51 @@
+[
+  {
+    "id": "sup-008",
+    "question": "Theo Nghị định 74/2024, lương tối thiểu tính theo giờ ở vùng I là bao nhiêu?",
+    "answer": "23.800 đồng/giờ",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "dist_74-2024-ND-CP_muc-luong-toi-thieu-2024.pdf",
+        "law_id": "74/2024/NĐ-CP",
+        "article_id": "3",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "NEEDS_OCR: văn bản nguồn trong kho là bản scan, chưa gắn trang. | trích: bảng khoản 1 Điều 3: \"Vùng I | 4.960.000 | 23.800\" | nguồn: https://vnuf.edu.vn/wp-content/uploads/2024/07/2024_787-788_74-2024-ND-CP.pdf (bản Công báo số 787-788) | confidence: high | bảng: Điều 3 khoản 1; dòng Vùng I, cột mức lương tối thiểu giờ (đồng/giờ). Hiệu lực 01/7/2024. Theo báo chí, mức này đã được điều chỉnh từ 01/01/2026 bởi một nghị định mới (chưa kiểm tra số hiệu), nên giữ cụm \"theo Nghị định 74/2024\". Danh sách địa bàn vùng nằm ở Phụ lục"
+  },
+  {
+    "id": "sup-021",
+    "question": "Lệ phí đăng ký tạm trú qua mạng hiện nay là bao nhiêu tiền?",
+    "answer": "7.000 đồng/lần đăng ký (nộp trực tuyến); nộp trực tiếp là 15.000 đồng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_75-2022-TT-BTC_le-phi-dang-ky-cu-tru.pdf",
+        "law_id": "75/2022/TT-BTC",
+        "article_id": "Biểu mức thu",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "NEEDS_OCR: văn bản nguồn trong kho là bản scan, chưa gắn trang. | ĐỔI LOẠI (bởi điều phối): bản nháp ghi unanswerable nhưng corpus có 75/2022/TT-BTC (biểu mức thu lệ phí cư trú: tạm trú 15.000/7.000). Cần kiểm trên PDF và kiểm Thông tư 117/2026/TT-BTC (miễn, giảm phí) nếu nhóm thêm vào corpus. | ghi chú gốc: lý do: Luật Cư trú 2020 không quy định mức lệ phí. Mức lệ phí nằm trong thông tư của Bộ Tài chính, không có trong corpus. NĐ 62/2021 cũng không quy định lệ phí: Phụ lục duy nhất của nó là mẫu giấy xác nhận nơi đậu, đỗ phương tiện | confidence: medium (cần grep corpus PDF để khẳng định không có)"
+  },
+  {
+    "id": "sup-023",
+    "question": "Học phí đại học công lập năm học 2025-2026 tối đa là bao nhiêu một tháng?",
+    "answer": "Không có thông tin trong tài liệu",
+    "answer_type": "unanswerable",
+    "evidence": [],
+    "question_type": "unanswerable",
+    "source": "self_written",
+    "split": "test",
+    "notes": "NEEDS_REVIEW: NĐ 238/2025 trong kho có khung học phí đại học, câu này có thể trả lời được. | XUNG ĐỘT CẦN KIỂM (bởi điều phối): corpus có 238/2025/NĐ-CP về học phí; nếu nghị định này có khung học phí đại học công lập thì câu này TRẢ LỜI ĐƯỢC -> đổi thành câu table hoặc thay câu không trả lời được khác. | ghi chú gốc: lý do: Luật Giáo dục 2019 không quy định mức học phí cụ thể. Khung học phí nằm ở nghị định riêng về học phí, không có trong corpus | confidence: medium (cần grep corpus PDF để khẳng định không có)"
+  }
+]

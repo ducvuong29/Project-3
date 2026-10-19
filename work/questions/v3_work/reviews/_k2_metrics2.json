@@ -1,0 +1,4029 @@
+[
+ {
+  "id": "alqac_0096",
+  "split": "test",
+  "n": 3,
+  "gold": "đăng ký kết hôn",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.882,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.235,
+  "aids": [
+   "9"
+  ],
+  "errs": [],
+  "bullet_chars": 228
+ },
+ {
+  "id": "alqac_0305",
+  "split": "test",
+  "n": 4,
+  "gold": "15 ngày",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.793,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm c"
+  ],
+  "leak": 0.345,
+  "aids": [
+   "61"
+  ],
+  "errs": [],
+  "bullet_chars": 415
+ },
+ {
+  "id": "alqac_0306",
+  "split": "test",
+  "n": 4,
+  "gold": "1 năm kể từ thời điểm phát sinh quyền đại diện",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.83,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm p"
+  ],
+  "leak": 0.181,
+  "aids": [
+   "140"
+  ],
+  "errs": [],
+  "bullet_chars": 430
+ },
+ {
+  "id": "alqac_0400",
+  "split": "test",
+  "n": 4,
+  "gold": "Chia theo giá trị",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.703,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.149,
+  "aids": [
+   "59"
+  ],
+  "errs": [],
+  "bullet_chars": 353
+ },
+ {
+  "id": "alqac_0401",
+  "split": "test",
+  "n": 3,
+  "gold": "300 ngày",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.946,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm c"
+  ],
+  "leak": 0.5,
+  "aids": [
+   "88"
+  ],
+  "errs": [],
+  "bullet_chars": 330
+ },
+ {
+  "id": "alqac_0454",
+  "split": "dev",
+  "n": 4,
+  "gold": "Từ đủ 15 tuổi trở lên",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.817,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.159,
+  "aids": [
+   "76"
+  ],
+  "errs": [],
+  "bullet_chars": 346
+ },
+ {
+  "id": "alqac_0455",
+  "split": "dev",
+  "n": 3,
+  "gold": "Từ thời điểm nhận \ncon cho đến khi con \nđủ 06 tháng tuổi",
+  "gold_recall": 0.923,
+  "gold_verbatim": false,
+  "trigram": 0.754,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm n",
+   "điểm c"
+  ],
+  "leak": 0.393,
+  "aids": [
+   "98"
+  ],
+  "errs": [],
+  "bullet_chars": 277
+ },
+ {
+  "id": "alqac_0456",
+  "split": "test",
+  "n": 3,
+  "gold": "Hòa giải",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.771,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.354,
+  "aids": [
+   "52"
+  ],
+  "errs": [],
+  "bullet_chars": 212
+ },
+ {
+  "id": "alqac_0492",
+  "split": "test",
+  "n": 4,
+  "gold": "Tuyên Quang",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.656,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.177,
+  "aids": [
+   "41"
+  ],
+  "errs": [],
+  "bullet_chars": 439
+ },
+ {
+  "id": "alqac_0540",
+  "split": "test",
+  "n": 3,
+  "gold": "Hết cuộc đời của người hưởng dụng đầu tiên",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.855,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.218,
+  "aids": [
+   "260"
+  ],
+  "errs": [],
+  "bullet_chars": 259
+ },
+ {
+  "id": "alqac_0542",
+  "split": "dev",
+  "n": 3,
+  "gold": "6 tháng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.727,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.455,
+  "aids": [
+   "231"
+  ],
+  "errs": [],
+  "bullet_chars": 342
+ },
+ {
+  "id": "alqac_0543",
+  "split": "test",
+  "n": 4,
+  "gold": "Tài sản tìm thấy có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở do Nhà nước quy định",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.729,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.125,
+  "aids": [
+   "229"
+  ],
+  "errs": [],
+  "bullet_chars": 428
+ },
+ {
+  "id": "alqac_0544",
+  "split": "test",
+  "n": 3,
+  "gold": "2,5 mét",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.8,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.4,
+  "aids": [
+   "178"
+  ],
+  "errs": [],
+  "bullet_chars": 298
+ },
+ {
+  "id": "alqac_0991",
+  "split": "test",
+  "n": 4,
+  "gold": "xác định theo tiêu chuẩn về chất lượng của tài sản đã được công bố, quy định của cơ quan nhà nước có thẩm quyền hoặc theo tiêu chuẩn ngành nghề",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.78,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.087,
+  "aids": [
+   "432"
+  ],
+  "errs": [],
+  "bullet_chars": 611
+ },
+ {
+  "id": "alqac_0992",
+  "split": "test",
+  "n": 3,
+  "gold": "xác định theo giá thị trường",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.852,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm v",
+   "điểm g"
+  ],
+  "leak": 0.062,
+  "aids": [
+   "433"
+  ],
+  "errs": [],
+  "bullet_chars": 391
+ },
+ {
+  "id": "alqac_0993",
+  "split": "test",
+  "n": 3,
+  "gold": "phương thức thanh toán được xác định theo tập quán tại địa điểm và thời điểm giao kết hợp đồng",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.838,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm v",
+   "điểm g"
+  ],
+  "leak": 0.095,
+  "aids": [
+   "433"
+  ],
+  "errs": [],
+  "bullet_chars": 356
+ },
+ {
+  "id": "alqac_0994",
+  "split": "dev",
+  "n": 3,
+  "gold": "ngay tại thời điểm nhận tài sản mua hoặc nhận giấy tờ chứng nhận quyền sở hữu tài sản",
+  "gold_recall": 0.947,
+  "gold_verbatim": false,
+  "trigram": 0.808,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm t"
+  ],
+  "leak": 0.154,
+  "aids": [
+   "434"
+  ],
+  "errs": [],
+  "bullet_chars": 252
+ },
+ {
+  "id": "alqac_0995",
+  "split": "test",
+  "n": 4,
+  "gold": "quyền nhận hoặc không nhận phần dôi ra",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.768,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.054,
+  "aids": [
+   "437"
+  ],
+  "errs": [],
+  "bullet_chars": 270
+ },
+ {
+  "id": "alqac_0996",
+  "split": "test",
+  "n": 4,
+  "gold": "trả lãi đối với số tiền đã trả theo lãi suất thỏa thuận giữa các bên nhưng không được vượt quá mức lãi suất được quy định tại khoản 1 Điều 468 của Bộ luật này; nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này và yêu cầu bên bán bồi thường thiệt hại do giao vật không đồng bộ, kể từ thời điểm phải thực hiện hợp đồng cho đến khi vật được giao đồng bộ",
+  "gold_recall": 0.966,
+  "gold_verbatim": false,
+  "trigram": 0.804,
+  "nums_missing": [],
+  "cite_odd": [
+   "468"
+  ],
+  "clause_bad": [
+   "điểm p"
+  ],
+  "leak": 0.065,
+  "aids": [
+   "438"
+  ],
+  "errs": [],
+  "bullet_chars": 487
+ },
+ {
+  "id": "alqac_0997",
+  "split": "dev",
+  "n": 3,
+  "gold": "xác định tương ứng với thời hạn giao tài sản",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.813,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm n",
+   "điểm v"
+  ],
+  "leak": 0.347,
+  "aids": [
+   "440"
+  ],
+  "errs": [],
+  "bullet_chars": 353
+ },
+ {
+  "id": "alqac_0998",
+  "split": "dev",
+  "n": 3,
+  "gold": "tại thời điểm nhận tài sản",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.833,
+  "nums_missing": [],
+  "cite_odd": [
+   "357"
+  ],
+  "clause_bad": [
+   "điểm n"
+  ],
+  "leak": 0.194,
+  "aids": [
+   "440"
+  ],
+  "errs": [],
+  "bullet_chars": 339
+ },
+ {
+  "id": "alqac_0999",
+  "split": "test",
+  "n": 4,
+  "gold": "kể từ thời điểm hoàn thành thủ tục đăng ký",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.811,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm h",
+   "điểm n"
+  ],
+  "leak": 0.167,
+  "aids": [
+   "441"
+  ],
+  "errs": [],
+  "bullet_chars": 402
+ },
+ {
+  "id": "alqac_1000",
+  "split": "test",
+  "n": 4,
+  "gold": "cho đến khi hoàn thành thủ tục đăng ký",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.764,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm h"
+  ],
+  "leak": 0.097,
+  "aids": [
+   "441"
+  ],
+  "errs": [],
+  "bullet_chars": 323
+ },
+ {
+  "id": "alqac_1001",
+  "split": "dev",
+  "n": 3,
+  "gold": "xác định theo chi phí đã được công bố, quy định của cơ quan có thẩm quyền hoặc theo tiêu chuẩn ngành nghề",
+  "gold_recall": 0.957,
+  "gold_verbatim": false,
+  "trigram": 0.778,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm g"
+  ],
+  "leak": 0.167,
+  "aids": [
+   "442"
+  ],
+  "errs": [],
+  "bullet_chars": 510
+ },
+ {
+  "id": "alqac_1002",
+  "split": "test",
+  "n": 4,
+  "gold": "quyền hủy bỏ hợp đồng và yêu cầu bên bán bồi thường thiệt hại",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.92,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.168,
+  "aids": [
+   "444"
+  ],
+  "errs": [],
+  "bullet_chars": 542
+ },
+ {
+  "id": "alqac_1003",
+  "split": "test",
+  "n": 4,
+  "gold": "quyền yêu cầu giảm giá, đổi vật có khuyết tật lấy vật khác hoặc trả lại vật và lấy lại tiền",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.921,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.11,
+  "aids": [
+   "448"
+  ],
+  "errs": [],
+  "bullet_chars": 562
+ },
+ {
+  "id": "alqac_1004",
+  "split": "test",
+  "n": 3,
+  "gold": "nếu chứng minh được thiệt hại xảy ra do lỗi của bên mua",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.923,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.192,
+  "aids": [
+   "449"
+  ],
+  "errs": [],
+  "bullet_chars": 365
+ },
+ {
+  "id": "alqac_1005",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm bên mua nhận được giấy tờ về quyền sở hữu đối với quyền tài sản đó hoặc từ thời điểm đăng ký việc chuyển quyền sở hữu, nếu pháp luật có quy định",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.914,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm c",
+   "điểm b",
+   "điểm đ"
+  ],
+  "leak": 0.157,
+  "aids": [
+   "450"
+  ],
+  "errs": [],
+  "bullet_chars": 322
+ },
+ {
+  "id": "alqac_1006",
+  "split": "dev",
+  "n": 3,
+  "gold": "bên bán",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.828,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.062,
+  "aids": [
+   "452"
+  ],
+  "errs": [],
+  "bullet_chars": 298
+ },
+ {
+  "id": "alqac_1007",
+  "split": "test",
+  "n": 4,
+  "gold": "sự thỏa thuận giữa các bên, theo đó các bên giao tài sản và chuyển quyền sở hữu đối với tài sản cho nhau",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.851,
+  "nums_missing": [],
+  "cite_odd": [
+   "430",
+   "439",
+   "441",
+   "449",
+   "454"
+  ],
+  "clause_bad": [],
+  "leak": 0.061,
+  "aids": [
+   "455"
+  ],
+  "errs": [],
+  "bullet_chars": 657
+ },
+ {
+  "id": "alqac_1008",
+  "split": "test",
+  "n": 3,
+  "gold": "kể từ thời điểm chuyển giao tài sản",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.89,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm đ",
+   "điểm c"
+  ],
+  "leak": 0.396,
+  "aids": [
+   "459"
+  ],
+  "errs": [],
+  "bullet_chars": 414
+ },
+ {
+  "id": "alqac_1009",
+  "split": "test",
+  "n": 3,
+  "gold": "có thể trả bằng tiền theo trị giá của vật đã vay tại địa điểm và thời điểm trả nợ, nếu được bên cho vay đồng ý",
+  "gold_recall": 0.963,
+  "gold_verbatim": false,
+  "trigram": 0.77,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm v",
+   "điểm t"
+  ],
+  "leak": 0.148,
+  "aids": [
+   "466"
+  ],
+  "errs": [],
+  "bullet_chars": 280
+ },
+ {
+  "id": "alqac_1010",
+  "split": "dev",
+  "n": 3,
+  "gold": "khi trả lại tài sản thuê",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.891,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.309,
+  "aids": [
+   "481"
+  ],
+  "errs": [],
+  "bullet_chars": 260
+ },
+ {
+  "id": "alqac_1011",
+  "split": "dev",
+  "n": 4,
+  "gold": "quyền yêu cầu bên thuê trả lại tài sản thuê, trả tiền thuê trong thời gian chậm trả và phải bồi thường thiệt hại",
+  "gold_recall": 0.958,
+  "gold_verbatim": false,
+  "trigram": 0.812,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.281,
+  "aids": [
+   "482"
+  ],
+  "errs": [],
+  "bullet_chars": 298
+ },
+ {
+  "id": "alqac_1012",
+  "split": "test",
+  "n": 4,
+  "gold": "tài sản do các thành viên đóng góp, cùng tạo lập và tài sản khác theo quy định của pháp luật",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.756,
+  "nums_missing": [],
+  "cite_odd": [
+   "357"
+  ],
+  "clause_bad": [],
+  "leak": 0.092,
+  "aids": [
+   "506"
+  ],
+  "errs": [],
+  "bullet_chars": 561
+ },
+ {
+  "id": "alqac_1013",
+  "split": "dev",
+  "n": 4,
+  "gold": "quyền yêu cầu nhận lại tài sản đã đóng góp, được chia phần tài sản trong khối tài sản chung và phải thanh toán các nghĩa vụ theo thỏa thuận",
+  "gold_recall": 0.967,
+  "gold_verbatim": false,
+  "trigram": 0.847,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.222,
+  "aids": [
+   "510"
+  ],
+  "errs": [],
+  "bullet_chars": 345
+ },
+ {
+  "id": "alqac_1014",
+  "split": "test",
+  "n": 4,
+  "gold": "quyền giảm tiền dịch vụ và yêu cầu bồi thường thiệt hại",
+  "gold_recall": 0.917,
+  "gold_verbatim": false,
+  "trigram": 0.862,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.293,
+  "aids": [
+   "519"
+  ],
+  "errs": [],
+  "bullet_chars": 280
+ },
+ {
+  "id": "alqac_1015",
+  "split": "test",
+  "n": 4,
+  "gold": "quyền đơn phương chấm dứt thực hiện hợp đồng và yêu cầu bồi thường thiệt hại",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.885,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.288,
+  "aids": [
+   "520"
+  ],
+  "errs": [],
+  "bullet_chars": 488
+ },
+ {
+  "id": "alqac_1016",
+  "split": "dev",
+  "n": 3,
+  "gold": "thanh toán chi phí chờ đợi và tiền vận chuyển tài sản đến địa điểm đã thỏa thuận trong hợp đồng cho bên vận chuyển",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.806,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm đ",
+   "điểm đ",
+   "điểm v"
+  ],
+  "leak": 0.194,
+  "aids": [
+   "532"
+  ],
+  "errs": [],
+  "bullet_chars": 350
+ },
+ {
+  "id": "alqac_1017",
+  "split": "test",
+  "n": 3,
+  "gold": "bồi thường thiệt hại xảy ra cho bên đặt gia công",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.903,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.137,
+  "aids": [
+   "548"
+  ],
+  "errs": [],
+  "bullet_chars": 566
+ },
+ {
+  "id": "alqac_1018",
+  "split": "test",
+  "n": 3,
+  "gold": "áp dụng mức tiền công trung bình đối với việc tạo ra sản phẩm cùng loại tại địa điểm gia công và vào thời điểm trả tiền",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.916,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm n",
+   "điểm g",
+   "điểm t"
+  ],
+  "leak": 0.042,
+  "aids": [
+   "552"
+  ],
+  "errs": [],
+  "bullet_chars": 441
+ },
+ {
+  "id": "alqac_1019",
+  "split": "test",
+  "n": 4,
+  "gold": "mỗi người được nhận một phần của phần thưởng tương ứng với phần đóng góp của mình",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.935,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm t"
+  ],
+  "leak": 0.163,
+  "aids": [
+   "572"
+  ],
+  "errs": [],
+  "bullet_chars": 624
+ },
+ {
+  "id": "alqac_1020",
+  "split": "test",
+  "n": 3,
+  "gold": "hoàn trả hoa lợi, lợi tức thu được từ thời điểm chiếm hữu, sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.78,
+  "nums_missing": [],
+  "cite_odd": [
+   "236"
+  ],
+  "clause_bad": [
+   "điểm c",
+   "điểm n"
+  ],
+  "leak": 0.347,
+  "aids": [
+   "581"
+  ],
+  "errs": [],
+  "bullet_chars": 542
+ },
+ {
+  "id": "alqac_1021",
+  "split": "dev",
+  "n": 3,
+  "gold": "03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm",
+  "gold_recall": 0.917,
+  "gold_verbatim": false,
+  "trigram": 0.673,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.091,
+  "aids": [
+   "588"
+  ],
+  "errs": [],
+  "bullet_chars": 263
+ },
+ {
+  "id": "alqac_1022",
+  "split": "dev",
+  "n": 3,
+  "gold": "không",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.754,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.333,
+  "aids": [
+   "594"
+  ],
+  "errs": [],
+  "bullet_chars": 291
+ },
+ {
+  "id": "alqac_1023",
+  "split": "test",
+  "n": 4,
+  "gold": "người bị thiệt hại được hưởng bồi thường từ thời điểm mất hoàn toàn khả năng lao động cho đến khi chết, trừ trường hợp có thỏa thuận khác",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.92,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm m",
+   "điểm n"
+  ],
+  "leak": 0.13,
+  "aids": [
+   "593"
+  ],
+  "errs": [],
+  "bullet_chars": 647
+ },
+ {
+  "id": "alqac_1024",
+  "split": "test",
+  "n": 4,
+  "gold": "người đang chiếm hữu, sử dụng, quản lý di sản",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.843,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.182,
+  "aids": [
+   "616"
+  ],
+  "errs": [],
+  "bullet_chars": 539
+ },
+ {
+  "id": "alqac_1025",
+  "split": "dev",
+  "n": 4,
+  "gold": "trước thời điểm phân chia di sản",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.816,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm p"
+  ],
+  "leak": 0.079,
+  "aids": [
+   "620"
+  ],
+  "errs": [],
+  "bullet_chars": 360
+ },
+ {
+  "id": "alqac_1026",
+  "split": "test",
+  "n": 5,
+  "gold": "30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.854,
+  "nums_missing": [],
+  "cite_odd": [
+   "236"
+  ],
+  "clause_bad": [
+   "điểm m",
+   "điểm m",
+   "điểm m"
+  ],
+  "leak": 0.007,
+  "aids": [
+   "623"
+  ],
+  "errs": [],
+  "bullet_chars": 657
+ },
+ {
+  "id": "alqac_1027",
+  "split": "dev",
+  "n": 4,
+  "gold": "phải được người làm chứng lập thành văn bản và có công chứng hoặc chứng thực",
+  "gold_recall": 0.938,
+  "gold_verbatim": false,
+  "trigram": 0.635,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.135,
+  "aids": [
+   "630"
+  ],
+  "errs": [],
+  "bullet_chars": 359
+ },
+ {
+  "id": "alqac_1028",
+  "split": "test",
+  "n": 4,
+  "gold": "có chứng nhận của cơ quan lãnh sự, đại diện ngoại giao Việt Nam ở nước đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.828,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.156,
+  "aids": [
+   "638"
+  ],
+  "errs": [],
+  "bullet_chars": 557
+ },
+ {
+  "id": "alqac_1029",
+  "split": "dev",
+  "n": 3,
+  "gold": "phần bổ sung",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.836,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.262,
+  "aids": [
+   "640"
+  ],
+  "errs": [],
+  "bullet_chars": 264
+ },
+ {
+  "id": "alqac_1030",
+  "split": "test",
+  "n": 3,
+  "gold": "chia lại theo di chúc nếu người thừa kế theo di chúc yêu cầu",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.838,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm m"
+  ],
+  "leak": 0.009,
+  "aids": [
+   "642"
+  ],
+  "errs": [],
+  "bullet_chars": 487
+ },
+ {
+  "id": "alqac_1031",
+  "split": "dev",
+  "n": 4,
+  "gold": "từ thời điểm mở thừa kế",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.837,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm m",
+   "điểm v",
+   "điểm m"
+  ],
+  "leak": 0.07,
+  "aids": [
+   "643"
+  ],
+  "errs": [],
+  "bullet_chars": 383
+ },
+ {
+  "id": "alqac_1032",
+  "split": "test",
+  "n": 4,
+  "gold": "không",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.903,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.048,
+  "aids": [
+   "645"
+  ],
+  "errs": [],
+  "bullet_chars": 574
+ },
+ {
+  "id": "alqac_1033",
+  "split": "dev",
+  "n": 4,
+  "gold": "công chứng viên",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.845,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm m"
+  ],
+  "leak": 0.175,
+  "aids": [
+   "647"
+  ],
+  "errs": [],
+  "bullet_chars": 443
+ },
+ {
+  "id": "alqac_1034",
+  "split": "test",
+  "n": 5,
+  "gold": "di sản được chia đều cho những người được chỉ định trong di chúc, trừ trường hợp có thỏa thuận khác",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.932,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm p",
+   "điểm p"
+  ],
+  "leak": 0.068,
+  "aids": [
+   "659"
+  ],
+  "errs": [],
+  "bullet_chars": 655
+ },
+ {
+  "id": "alqac_1075",
+  "split": "dev",
+  "n": 3,
+  "gold": "Giao dịch dân sự",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.737,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.632,
+  "aids": [
+   "116"
+  ],
+  "errs": [],
+  "bullet_chars": 180
+ },
+ {
+  "id": "alqac_1076",
+  "split": "dev",
+  "n": 3,
+  "gold": "giao dịch bằng văn bản",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.789,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.355,
+  "aids": [
+   "119"
+  ],
+  "errs": [],
+  "bullet_chars": 358
+ },
+ {
+  "id": "alqac_1077",
+  "split": "test",
+  "n": 3,
+  "gold": "Điều 117",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.647,
+  "nums_missing": [],
+  "cite_odd": [
+   "117"
+  ],
+  "clause_bad": [],
+  "leak": 0.608,
+  "aids": [
+   "122"
+  ],
+  "errs": [],
+  "bullet_chars": 234
+ },
+ {
+  "id": "alqac_1078",
+  "split": "dev",
+  "n": 3,
+  "gold": "02 năm",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.567,
+  "nums_missing": [],
+  "cite_odd": [
+   "125"
+  ],
+  "clause_bad": [],
+  "leak": 0.507,
+  "aids": [
+   "132"
+  ],
+  "errs": [],
+  "bullet_chars": 288
+ },
+ {
+  "id": "alqac_1079",
+  "split": "dev",
+  "n": 3,
+  "gold": "không có yêu cầu tuyên bố giao dịch dân sự vô hiệu",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.709,
+  "nums_missing": [],
+  "cite_odd": [
+   "123",
+   "124",
+   "125"
+  ],
+  "clause_bad": [],
+  "leak": 0.241,
+  "aids": [
+   "132"
+  ],
+  "errs": [],
+  "bullet_chars": 346
+ },
+ {
+  "id": "alqac_1080",
+  "split": "dev",
+  "n": 3,
+  "gold": "Điều 123 và Điều 124",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.588,
+  "nums_missing": [],
+  "cite_odd": [
+   "123",
+   "124",
+   "125"
+  ],
+  "clause_bad": [],
+  "leak": 0.309,
+  "aids": [
+   "132"
+  ],
+  "errs": [],
+  "bullet_chars": 295
+ },
+ {
+  "id": "alqac_1081",
+  "split": "test",
+  "n": 4,
+  "gold": "Đại diện",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.78,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.376,
+  "aids": [
+   "134"
+  ],
+  "errs": [],
+  "bullet_chars": 501
+ },
+ {
+  "id": "alqac_1082",
+  "split": "test",
+  "n": 4,
+  "gold": "Cha, mẹ",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.704,
+  "nums_missing": [
+   "2 người"
+  ],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.222,
+  "aids": [
+   "136"
+  ],
+  "errs": [],
+  "bullet_chars": 379
+ },
+ {
+  "id": "alqac_1083",
+  "split": "test",
+  "n": 4,
+  "gold": "Cha, mẹ",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.738,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.321,
+  "aids": [
+   "136"
+  ],
+  "errs": [],
+  "bullet_chars": 399
+ },
+ {
+  "id": "alqac_1084",
+  "split": "test",
+  "n": 4,
+  "gold": "Người do Tòa án chỉ định",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.768,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.232,
+  "aids": [
+   "136"
+  ],
+  "errs": [],
+  "bullet_chars": 440
+ },
+ {
+  "id": "alqac_1085",
+  "split": "dev",
+  "n": 3,
+  "gold": "ba trăm sáu mươi lăm ngày",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.639,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.194,
+  "aids": [
+   "146"
+  ],
+  "errs": [],
+  "bullet_chars": 168
+ },
+ {
+  "id": "alqac_1086",
+  "split": "dev",
+  "n": 3,
+  "gold": "sáu tháng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.571,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.171,
+  "aids": [
+   "146"
+  ],
+  "errs": [],
+  "bullet_chars": 163
+ },
+ {
+  "id": "alqac_1087",
+  "split": "dev",
+  "n": 3,
+  "gold": "ba mươi ngày",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.576,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.182,
+  "aids": [
+   "146"
+  ],
+  "errs": [],
+  "bullet_chars": 160
+ },
+ {
+  "id": "alqac_1088",
+  "split": "dev",
+  "n": 3,
+  "gold": "mười lăm ngày",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.545,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.182,
+  "aids": [
+   "146"
+  ],
+  "errs": [],
+  "bullet_chars": 160
+ },
+ {
+  "id": "alqac_1089",
+  "split": "dev",
+  "n": 3,
+  "gold": "bảy ngày",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.576,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.212,
+  "aids": [
+   "146"
+  ],
+  "errs": [],
+  "bullet_chars": 155
+ },
+ {
+  "id": "alqac_1090",
+  "split": "dev",
+  "n": 3,
+  "gold": "hai mươi tư giờ",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.588,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.206,
+  "aids": [
+   "146"
+  ],
+  "errs": [],
+  "bullet_chars": 159
+ },
+ {
+  "id": "alqac_1091",
+  "split": "dev",
+  "n": 3,
+  "gold": "sáu mươi phút",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.588,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.206,
+  "aids": [
+   "146"
+  ],
+  "errs": [],
+  "bullet_chars": 158
+ },
+ {
+  "id": "alqac_1092",
+  "split": "dev",
+  "n": 3,
+  "gold": "sáu mươi giây",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.636,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.212,
+  "aids": [
+   "146"
+  ],
+  "errs": [],
+  "bullet_chars": 157
+ },
+ {
+  "id": "alqac_1093",
+  "split": "dev",
+  "n": 3,
+  "gold": "ngày tiếp theo liền kề của ngày xảy ra sự kiện đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.774,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.226,
+  "aids": [
+   "147"
+  ],
+  "errs": [],
+  "bullet_chars": 289
+ },
+ {
+  "id": "alqac_1094",
+  "split": "test",
+  "n": 3,
+  "gold": "quyền định đoạt tài sản",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.848,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.697,
+  "aids": [
+   "158"
+  ],
+  "errs": [],
+  "bullet_chars": 157
+ },
+ {
+  "id": "alqac_1095",
+  "split": "test",
+  "n": 3,
+  "gold": "quyền sử dụng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.848,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.758,
+  "aids": [
+   "158"
+  ],
+  "errs": [],
+  "bullet_chars": 157
+ },
+ {
+  "id": "alqac_1096",
+  "split": "test",
+  "n": 3,
+  "gold": "quyền chiếm hữu",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.848,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.758,
+  "aids": [
+   "158"
+  ],
+  "errs": [],
+  "bullet_chars": 157
+ },
+ {
+  "id": "alqac_1097",
+  "split": "test",
+  "n": 4,
+  "gold": "Quyền đối với bất động sản liền kề",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.778,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.46,
+  "aids": [
+   "159"
+  ],
+  "errs": [],
+  "bullet_chars": 293
+ },
+ {
+  "id": "alqac_1098",
+  "split": "test",
+  "n": 4,
+  "gold": "Quyền hưởng dụng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.778,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.54,
+  "aids": [
+   "159"
+  ],
+  "errs": [],
+  "bullet_chars": 293
+ },
+ {
+  "id": "alqac_1099",
+  "split": "test",
+  "n": 4,
+  "gold": "Quyền bề mặt",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.778,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.54,
+  "aids": [
+   "159"
+  ],
+  "errs": [],
+  "bullet_chars": 293
+ },
+ {
+  "id": "alqac_1100",
+  "split": "dev",
+  "n": 4,
+  "gold": "từ 30 năm trở lên",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.721,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.25,
+  "aids": [
+   "175"
+  ],
+  "errs": [],
+  "bullet_chars": 324
+ },
+ {
+  "id": "alqac_1101",
+  "split": "test",
+  "n": 3,
+  "gold": "Chiếm hữu",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.841,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.261,
+  "aids": [
+   "179"
+  ],
+  "errs": [],
+  "bullet_chars": 397
+ },
+ {
+  "id": "alqac_1102",
+  "split": "test",
+  "n": 3,
+  "gold": "Chiếm hữu ngay tình",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.671,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.605,
+  "aids": [
+   "180"
+  ],
+  "errs": [],
+  "bullet_chars": 357
+ },
+ {
+  "id": "alqac_1103",
+  "split": "test",
+  "n": 3,
+  "gold": "Chiếm hữu không ngay tình",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.684,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.605,
+  "aids": [
+   "181"
+  ],
+  "errs": [],
+  "bullet_chars": 366
+ },
+ {
+  "id": "alqac_1104",
+  "split": "test",
+  "n": 4,
+  "gold": "người chiếm hữu không ngay tình",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.865,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.163,
+  "aids": [
+   "184"
+  ],
+  "errs": [],
+  "bullet_chars": 507
+ },
+ {
+  "id": "alqac_1105",
+  "split": "test",
+  "n": 4,
+  "gold": "phù hợp với mục đích, nội dung của giao dịch",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.874,
+  "nums_missing": [],
+  "cite_odd": [
+   "236"
+  ],
+  "clause_bad": [],
+  "leak": 0.423,
+  "aids": [
+   "188"
+  ],
+  "errs": [],
+  "bullet_chars": 512
+ },
+ {
+  "id": "alqac_1106",
+  "split": "test",
+  "n": 3,
+  "gold": "người có năng lực hành vi dân sự",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.769,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.192,
+  "aids": [
+   "193"
+  ],
+  "errs": [],
+  "bullet_chars": 247
+ },
+ {
+  "id": "alqac_1107",
+  "split": "test",
+  "n": 3,
+  "gold": "do luật quy định",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.884,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.058,
+  "aids": [
+   "196"
+  ],
+  "errs": [],
+  "bullet_chars": 386
+ },
+ {
+  "id": "alqac_1108",
+  "split": "test",
+  "n": 3,
+  "gold": "Nhà nước",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.884,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.163,
+  "aids": [
+   "196"
+  ],
+  "errs": [],
+  "bullet_chars": 386
+ },
+ {
+  "id": "alqac_1109",
+  "split": "dev",
+  "n": 3,
+  "gold": "tài sản công thuộc sở hữu toàn dân",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.657,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.403,
+  "aids": [
+   "197"
+  ],
+  "errs": [],
+  "bullet_chars": 315
+ },
+ {
+  "id": "alqac_1110",
+  "split": "test",
+  "n": 3,
+  "gold": "Sở hữu riêng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.767,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.302,
+  "aids": [
+   "205"
+  ],
+  "errs": [],
+  "bullet_chars": 192
+ },
+ {
+  "id": "alqac_1111",
+  "split": "test",
+  "n": 3,
+  "gold": "Sở hữu riêng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.744,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.279,
+  "aids": [
+   "205"
+  ],
+  "errs": [],
+  "bullet_chars": 194
+ },
+ {
+  "id": "alqac_1112",
+  "split": "dev",
+  "n": 3,
+  "gold": "Sở hữu chung",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.875,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.25,
+  "aids": [
+   "207"
+  ],
+  "errs": [],
+  "bullet_chars": 146
+ },
+ {
+  "id": "alqac_1113",
+  "split": "test",
+  "n": 3,
+  "gold": "theo thỏa thuận",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.806,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.387,
+  "aids": [
+   "208"
+  ],
+  "errs": [],
+  "bullet_chars": 156
+ },
+ {
+  "id": "alqac_1114",
+  "split": "test",
+  "n": 3,
+  "gold": "theo tập quán",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.806,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.419,
+  "aids": [
+   "208"
+  ],
+  "errs": [],
+  "bullet_chars": 156
+ },
+ {
+  "id": "alqac_1115",
+  "split": "test",
+  "n": 4,
+  "gold": "chủ sở hữu chung khác",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.888,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.128,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 570
+ },
+ {
+  "id": "alqac_1116",
+  "split": "test",
+  "n": 3,
+  "gold": "03 tháng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.712,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.123,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 324
+ },
+ {
+  "id": "alqac_1117",
+  "split": "test",
+  "n": 3,
+  "gold": "01 tháng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.712,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.11,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 324
+ },
+ {
+  "id": "alqac_1118",
+  "split": "test",
+  "n": 3,
+  "gold": "Nhà nước",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.894,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.565,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 381
+ },
+ {
+  "id": "alqac_1119",
+  "split": "test",
+  "n": 3,
+  "gold": "các chủ sở hữu còn lại",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.743,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.419,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 336
+ },
+ {
+  "id": "alqac_1120",
+  "split": "test",
+  "n": 3,
+  "gold": "Nhà nước",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.882,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.645,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 343
+ },
+ {
+  "id": "alqac_1121",
+  "split": "test",
+  "n": 3,
+  "gold": "các chủ sở hữu còn lại",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.775,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.493,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 325
+ },
+ {
+  "id": "alqac_1122",
+  "split": "test",
+  "n": 3,
+  "gold": "các chủ sở hữu còn lại",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.881,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.464,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 382
+ },
+ {
+  "id": "alqac_1123",
+  "split": "test",
+  "n": 3,
+  "gold": "các chủ sở hữu còn lại",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.867,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.507,
+  "aids": [
+   "218"
+  ],
+  "errs": [],
+  "bullet_chars": 344
+ },
+ {
+  "id": "alqac_1124",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm có được tài sản đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.833,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm c",
+   "điểm c"
+  ],
+  "leak": 0.422,
+  "aids": [
+   "222"
+  ],
+  "errs": [],
+  "bullet_chars": 395
+ },
+ {
+  "id": "alqac_1125",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm có được tài sản đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.824,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm c",
+   "điểm c"
+  ],
+  "leak": 0.604,
+  "aids": [
+   "222"
+  ],
+  "errs": [],
+  "bullet_chars": 398
+ },
+ {
+  "id": "alqac_1126",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm có được tài sản đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.824,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm c",
+   "điểm c"
+  ],
+  "leak": 0.604,
+  "aids": [
+   "222"
+  ],
+  "errs": [],
+  "bullet_chars": 402
+ },
+ {
+  "id": "alqac_1127",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm thu được hoa lợi, lợi tức đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.662,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm t"
+  ],
+  "leak": 0.632,
+  "aids": [
+   "224"
+  ],
+  "errs": [],
+  "bullet_chars": 303
+ },
+ {
+  "id": "alqac_1128",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm thu được hoa lợi, lợi tức đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.662,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm t"
+  ],
+  "leak": 0.632,
+  "aids": [
+   "224"
+  ],
+  "errs": [],
+  "bullet_chars": 303
+ },
+ {
+  "id": "alqac_1129",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm thu được hoa lợi, lợi tức đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.662,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm t"
+  ],
+  "leak": 0.585,
+  "aids": [
+   "224"
+  ],
+  "errs": [],
+  "bullet_chars": 291
+ },
+ {
+  "id": "alqac_1130",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm thu được hoa lợi, lợi tức đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.662,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm t"
+  ],
+  "leak": 0.585,
+  "aids": [
+   "224"
+  ],
+  "errs": [],
+  "bullet_chars": 291
+ },
+ {
+  "id": "alqac_1131",
+  "split": "test",
+  "n": 3,
+  "gold": "Tài sản vô chủ",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.862,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.262,
+  "aids": [
+   "228"
+  ],
+  "errs": [],
+  "bullet_chars": 275
+ },
+ {
+  "id": "alqac_1132",
+  "split": "test",
+  "n": 3,
+  "gold": "Nhà nước",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.862,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.123,
+  "aids": [
+   "228"
+  ],
+  "errs": [],
+  "bullet_chars": 275
+ },
+ {
+  "id": "alqac_1133",
+  "split": "test",
+  "n": 3,
+  "gold": "01 năm",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.927,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.226,
+  "aids": [
+   "228"
+  ],
+  "errs": [],
+  "bullet_chars": 603
+ },
+ {
+  "id": "alqac_1134",
+  "split": "test",
+  "n": 3,
+  "gold": "05 năm",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.797,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.375,
+  "aids": [
+   "228"
+  ],
+  "errs": [],
+  "bullet_chars": 292
+ },
+ {
+  "id": "alqac_1135",
+  "split": "test",
+  "n": 3,
+  "gold": "phải thông báo hoặc trả lại ngay cho chủ sở hữu",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.83,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.255,
+  "aids": [
+   "229"
+  ],
+  "errs": [],
+  "bullet_chars": 481
+ },
+ {
+  "id": "alqac_1136",
+  "split": "test",
+  "n": 3,
+  "gold": "phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất hoặc cơ quan nhà nước có thẩm quyền khác theo quy định của pháp luật",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.748,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.272,
+  "aids": [
+   "229"
+  ],
+  "errs": [],
+  "bullet_chars": 454
+ },
+ {
+  "id": "alqac_1137",
+  "split": "test",
+  "n": 3,
+  "gold": "Nhà nước",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.779,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.244,
+  "aids": [
+   "229"
+  ],
+  "errs": [],
+  "bullet_chars": 391
+ },
+ {
+  "id": "alqac_1138",
+  "split": "test",
+  "n": 3,
+  "gold": "Nhà nước",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.772,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.468,
+  "aids": [
+   "229"
+  ],
+  "errs": [],
+  "bullet_chars": 359
+ },
+ {
+  "id": "alqac_1139",
+  "split": "test",
+  "n": 4,
+  "gold": "người tìm thấy",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.788,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.404,
+  "aids": [
+   "229"
+  ],
+  "errs": [],
+  "bullet_chars": 439
+ },
+ {
+  "id": "alqac_1140",
+  "split": "test",
+  "n": 3,
+  "gold": "phải thông báo hoặc trả lại tài sản cho người đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.844,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.22,
+  "aids": [
+   "230"
+  ],
+  "errs": [],
+  "bullet_chars": 486
+ },
+ {
+  "id": "alqac_1141",
+  "split": "test",
+  "n": 4,
+  "gold": "phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.818,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.142,
+  "aids": [
+   "230"
+  ],
+  "errs": [],
+  "bullet_chars": 666
+ },
+ {
+  "id": "alqac_1142",
+  "split": "dev",
+  "n": 4,
+  "gold": "phải nuôi giữ và báo ngay cho Ủy ban nhân dân cấp xã nơi người đó cư trú",
+  "gold_recall": 0.944,
+  "gold_verbatim": false,
+  "trigram": 0.73,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.108,
+  "aids": [
+   "231"
+  ],
+  "errs": [],
+  "bullet_chars": 329
+ },
+ {
+  "id": "alqac_1143",
+  "split": "dev",
+  "n": 4,
+  "gold": "phải thanh toán tiền công nuôi giữ và các chi phí khác cho người bắt được gia súc",
+  "gold_recall": 0.944,
+  "gold_verbatim": false,
+  "trigram": 0.766,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.273,
+  "aids": [
+   "231"
+  ],
+  "errs": [],
+  "bullet_chars": 348
+ },
+ {
+  "id": "alqac_1144",
+  "split": "dev",
+  "n": 3,
+  "gold": "06 tháng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.549,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.392,
+  "aids": [
+   "231"
+  ],
+  "errs": [],
+  "bullet_chars": 231
+ },
+ {
+  "id": "alqac_1145",
+  "split": "dev",
+  "n": 3,
+  "gold": "01 năm",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.59,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.426,
+  "aids": [
+   "231"
+  ],
+  "errs": [],
+  "bullet_chars": 282
+ },
+ {
+  "id": "alqac_1146",
+  "split": "dev",
+  "n": 3,
+  "gold": "01 tháng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.733,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.367,
+  "aids": [
+   "232"
+  ],
+  "errs": [],
+  "bullet_chars": 274
+ },
+ {
+  "id": "alqac_1147",
+  "split": "dev",
+  "n": 4,
+  "gold": "phải thanh toán tiền công nuôi giữ và chi phí khác cho người bắt được gia cầm",
+  "gold_recall": 0.941,
+  "gold_verbatim": false,
+  "trigram": 0.75,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.292,
+  "aids": [
+   "232"
+  ],
+  "errs": [],
+  "bullet_chars": 334
+ },
+ {
+  "id": "alqac_1148",
+  "split": "test",
+  "n": 3,
+  "gold": "01 tháng",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.825,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.388,
+  "aids": [
+   "233"
+  ],
+  "errs": [],
+  "bullet_chars": 473
+ },
+ {
+  "id": "alqac_1149",
+  "split": "test",
+  "n": 3,
+  "gold": "quyền sở hữu đối với tài sản đó chấm dứt",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.467,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.422,
+  "aids": [
+   "242"
+  ],
+  "errs": [],
+  "bullet_chars": 198
+ },
+ {
+  "id": "alqac_1150",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm quyết định của cơ quan nhà nước có thẩm quyền có hiệu lực pháp luật",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.763,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm q",
+   "điểm c",
+   "điểm q"
+  ],
+  "leak": 0.5,
+  "aids": [
+   "243"
+  ],
+  "errs": [],
+  "bullet_chars": 348
+ },
+ {
+  "id": "alqac_1151",
+  "split": "test",
+  "n": 3,
+  "gold": "thời điểm bản án, quyết định của Tòa án, cơ quan nhà nước có thẩm quyền khác có hiệu lực pháp luật",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.663,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm b",
+   "điểm c"
+  ],
+  "leak": 0.418,
+  "aids": [
+   "244"
+  ],
+  "errs": [],
+  "bullet_chars": 440
+ },
+ {
+  "id": "alqac_1152",
+  "split": "test",
+  "n": 3,
+  "gold": "Quyền đối với bất động sản liền kề",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.694,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.459,
+  "aids": [
+   "245"
+  ],
+  "errs": [],
+  "bullet_chars": 411
+ },
+ {
+  "id": "alqac_1153",
+  "split": "dev",
+  "n": 3,
+  "gold": "do địa thế tự nhiên, theo quy định của luật, theo thỏa thuận hoặc theo di chúc",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.833,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.604,
+  "aids": [
+   "246"
+  ],
+  "errs": [],
+  "bullet_chars": 223
+ },
+ {
+  "id": "alqac_1154",
+  "split": "test",
+  "n": 3,
+  "gold": "mọi cá nhân, pháp nhân",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.789,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.316,
+  "aids": [
+   "247"
+  ],
+  "errs": [],
+  "bullet_chars": 188
+ },
+ {
+  "id": "alqac_1354",
+  "split": "test",
+  "n": 3,
+  "gold": "quyền dân sự",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.687,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.253,
+  "aids": [
+   "2"
+  ],
+  "errs": [],
+  "bullet_chars": 377
+ },
+ {
+  "id": "alqac_1355",
+  "split": "test",
+  "n": 4,
+  "gold": "quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội, đạo đức xã hội, sức khỏe của cộng đồng.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.701,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.239,
+  "aids": [
+   "2"
+  ],
+  "errs": [],
+  "bullet_chars": 297
+ },
+ {
+  "id": "alqac_1356",
+  "split": "test",
+  "n": 4,
+  "gold": "Tập quán là quy tắc xử sự có nội dung rõ ràng để xác định quyền, nghĩa vụ của cá nhân, pháp nhân trong quan hệ dân sự cụ thể, được hình thành và lặp đi lặp lại nhiều lần trong một thời gian dài, được thừa nhận và áp dụng rộng rãi trong một vùng, miền, dân tộc, cộng đồng dân cư hoặc trong một lĩnh vực dân sự.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.814,
+  "nums_missing": [],
+  "cite_odd": [
+   "3"
+  ],
+  "clause_bad": [],
+  "leak": 0.035,
+  "aids": [
+   "5"
+  ],
+  "errs": [],
+  "bullet_chars": 512
+ },
+ {
+  "id": "alqac_1357",
+  "split": "test",
+  "n": 3,
+  "gold": "có thể áp dụng tập quán nhưng tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này.",
+  "gold_recall": 0.971,
+  "gold_verbatim": false,
+  "trigram": 0.853,
+  "nums_missing": [],
+  "cite_odd": [
+   "3"
+  ],
+  "clause_bad": [],
+  "leak": 0.147,
+  "aids": [
+   "5"
+  ],
+  "errs": [],
+  "bullet_chars": 522
+ },
+ {
+  "id": "alqac_1358",
+  "split": "test",
+  "n": 3,
+  "gold": "áp dụng quy định của pháp luật điều chỉnh quan hệ dân sự tương tự.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.713,
+  "nums_missing": [],
+  "cite_odd": [
+   "3"
+  ],
+  "clause_bad": [],
+  "leak": 0.417,
+  "aids": [
+   "6"
+  ],
+  "errs": [],
+  "bullet_chars": 496
+ },
+ {
+  "id": "alqac_1359",
+  "split": "test",
+  "n": 3,
+  "gold": "áp dụng các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này, án lệ, lẽ công bằng.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.756,
+  "nums_missing": [],
+  "cite_odd": [
+   "3"
+  ],
+  "clause_bad": [],
+  "leak": 0.256,
+  "aids": [
+   "6"
+  ],
+  "errs": [],
+  "bullet_chars": 403
+ },
+ {
+  "id": "alqac_1360",
+  "split": "dev",
+  "n": 4,
+  "gold": "bản sắc dân tộc, tôn trọng và phát huy phong tục, tập quán, truyền thống tốt đẹp, tình đoàn kết, tương thân, tương ái, mỗi người vì cộng đồng, cộng đồng vì mỗi người và các giá trị đạo đức cao đẹp của các dân tộc cùng sinh sống trên đất nước Việt Nam.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.613,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.227,
+  "aids": [
+   "7"
+  ],
+  "errs": [],
+  "bullet_chars": 358
+ },
+ {
+  "id": "alqac_1361",
+  "split": "dev",
+  "n": 3,
+  "gold": "được khuyến khích.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.672,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.362,
+  "aids": [
+   "7"
+  ],
+  "errs": [],
+  "bullet_chars": 270
+ },
+ {
+  "id": "alqac_1362",
+  "split": "dev",
+  "n": 6,
+  "gold": "1. Hợp đồng.\n\n2. Hành vi pháp lý đơn phương.\n\n3. Quyết định của Tòa án, cơ quan có thẩm quyền khác theo quy định của luật.\n\n4. Kết quả của lao động, sản xuất, kinh doanh; kết quả của hoạt động sáng tạo ra đối tượng quyền sở hữu trí tuệ.\n\n5. Chiếm hữu tài sản.\n\n6. Sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật.\n\n7. Bị thiệt hại do hành vi trái pháp luật.\n\n8. Thực hiện công việc không có ủy quyền.\n\n9. Căn cứ khác do pháp luật quy định.",
+  "gold_recall": 0.911,
+  "gold_verbatim": false,
+  "trigram": 0.685,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "8"
+  ],
+  "errs": [],
+  "bullet_chars": 414
+ },
+ {
+  "id": "alqac_1363",
+  "split": "dev",
+  "n": 3,
+  "gold": "Điều 3 và Điều 10",
+  "gold_recall": 0.8,
+  "gold_verbatim": false,
+  "trigram": 0.678,
+  "nums_missing": [],
+  "cite_odd": [
+   "10",
+   "3"
+  ],
+  "clause_bad": [],
+  "leak": 0.475,
+  "aids": [
+   "9"
+  ],
+  "errs": [],
+  "bullet_chars": 283
+ },
+ {
+  "id": "alqac_1364",
+  "split": "dev",
+  "n": 3,
+  "gold": "luật có quy định khác.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.75,
+  "nums_missing": [],
+  "cite_odd": [
+   "10",
+   "3"
+  ],
+  "clause_bad": [],
+  "leak": 0.5,
+  "aids": [
+   "9"
+  ],
+  "errs": [],
+  "bullet_chars": 248
+ },
+ {
+  "id": "alqac_1365",
+  "split": "test",
+  "n": 4,
+  "gold": "gây thiệt hại cho người khác, để vi phạm nghĩa vụ của mình hoặc thực hiện mục đích khác trái pháp luật.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.802,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.198,
+  "aids": [
+   "10"
+  ],
+  "errs": [],
+  "bullet_chars": 487
+ },
+ {
+  "id": "alqac_1366",
+  "split": "test",
+  "n": 4,
+  "gold": "căn cứ vào tính chất, hậu quả của hành vi vi phạm mà có thể không bảo vệ một phần hoặc toàn bộ quyền của họ, buộc bồi thường nếu gây thiệt hại và có thể áp dụng chế tài khác do luật quy định.",
+  "gold_recall": 0.978,
+  "gold_verbatim": false,
+  "trigram": 0.797,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.246,
+  "aids": [
+   "10"
+  ],
+  "errs": [],
+  "bullet_chars": 312
+ },
+ {
+  "id": "alqac_1367",
+  "split": "test",
+  "n": 6,
+  "gold": "1. Công nhận, tôn trọng, bảo vệ và bảo đảm quyền dân sự của mình.\n\n2. Buộc chấm dứt hành vi xâm phạm.\n\n3. Buộc xin lỗi, cải chính công khai.\n\n4. Buộc thực hiện nghĩa vụ.\n\n5. Buộc bồi thường thiệt hại.\n\n6. Hủy quyết định cá biệt trái pháp luật của cơ quan, tổ chức, người có thẩm quyền.\n\n7. Yêu cầu khác theo quy định của luật.",
+  "gold_recall": 0.9,
+  "gold_verbatim": false,
+  "trigram": 0.639,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.066,
+  "aids": [
+   "11"
+  ],
+  "errs": [],
+  "bullet_chars": 299
+ },
+ {
+  "id": "alqac_1368",
+  "split": "dev",
+  "n": 3,
+  "gold": "Điều 3",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.814,
+  "nums_missing": [],
+  "cite_odd": [
+   "3"
+  ],
+  "clause_bad": [],
+  "leak": 0.763,
+  "aids": [
+   "12"
+  ],
+  "errs": [],
+  "bullet_chars": 263
+ },
+ {
+  "id": "alqac_1369",
+  "split": "dev",
+  "n": 3,
+  "gold": "luật có quy định khác.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.758,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.788,
+  "aids": [
+   "13"
+  ],
+  "errs": [],
+  "bullet_chars": 162
+ },
+ {
+  "id": "alqac_1370",
+  "split": "test",
+  "n": 4,
+  "gold": "tôn trọng, bảo vệ quyền dân sự của cá nhân, pháp nhân.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.857,
+  "nums_missing": [],
+  "cite_odd": [
+   "5",
+   "6"
+  ],
+  "clause_bad": [],
+  "leak": 0.12,
+  "aids": [
+   "14"
+  ],
+  "errs": [],
+  "bullet_chars": 606
+ },
+ {
+  "id": "alqac_1371",
+  "split": "test",
+  "n": 4,
+  "gold": "pháp luật tố tụng tại Tòa án hoặc trọng tài.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.87,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.326,
+  "aids": [
+   "14"
+  ],
+  "errs": [],
+  "bullet_chars": 432
+ },
+ {
+  "id": "alqac_1372",
+  "split": "test",
+  "n": 3,
+  "gold": "Điều 5 và Điều 6",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.625,
+  "nums_missing": [],
+  "cite_odd": [
+   "5",
+   "6"
+  ],
+  "clause_bad": [],
+  "leak": 0.403,
+  "aids": [
+   "14"
+  ],
+  "errs": [],
+  "bullet_chars": 326
+ },
+ {
+  "id": "alqac_1373",
+  "split": "test",
+  "n": 3,
+  "gold": "hủy quyết định cá biệt trái pháp luật của cơ quan, tổ chức, người có thẩm quyền.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.846,
+  "nums_missing": [],
+  "cite_odd": [
+   "11"
+  ],
+  "clause_bad": [],
+  "leak": 0.282,
+  "aids": [
+   "15"
+  ],
+  "errs": [],
+  "bullet_chars": 357
+ },
+ {
+  "id": "alqac_1374",
+  "split": "test",
+  "n": 3,
+  "gold": "quyền dân sự bị xâm phạm được khôi phục và có thể được bảo vệ bằng các phương thức quy định tại Điều 11 của Bộ luật này.",
+  "gold_recall": 0.964,
+  "gold_verbatim": false,
+  "trigram": 0.846,
+  "nums_missing": [],
+  "cite_odd": [
+   "11"
+  ],
+  "clause_bad": [],
+  "leak": 0.231,
+  "aids": [
+   "15"
+  ],
+  "errs": [],
+  "bullet_chars": 357
+ },
+ {
+  "id": "alqac_1375",
+  "split": "test",
+  "n": 3,
+  "gold": "khả năng của cá nhân có quyền dân sự và nghĩa vụ dân sự.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.931,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.345,
+  "aids": [
+   "16"
+  ],
+  "errs": [],
+  "bullet_chars": 248
+ },
+ {
+  "id": "alqac_1376",
+  "split": "test",
+  "n": 3,
+  "gold": "từ khi người đó sinh ra và chấm dứt khi người đó chết.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.931,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.328,
+  "aids": [
+   "16"
+  ],
+  "errs": [],
+  "bullet_chars": 248
+ },
+ {
+  "id": "alqac_1377",
+  "split": "dev",
+  "n": 3,
+  "gold": "1. Quyền nhân thân không gắn với tài sản và quyền nhân thân gắn với tài sản.\n\n2. Quyền sở hữu, quyền thừa kế và quyền khác đối với tài sản.\n\n3. Quyền tham gia quan hệ dân sự và có nghĩa vụ phát sinh từ quan hệ đó.",
+  "gold_recall": 0.939,
+  "gold_verbatim": false,
+  "trigram": 0.864,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "17"
+  ],
+  "errs": [],
+  "bullet_chars": 202
+ },
+ {
+  "id": "alqac_1378",
+  "split": "test",
+  "n": 3,
+  "gold": "không bị hạn chế, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.658,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.316,
+  "aids": [
+   "18"
+  ],
+  "errs": [],
+  "bullet_chars": 176
+ },
+ {
+  "id": "alqac_1379",
+  "split": "test",
+  "n": 3,
+  "gold": "là khả năng của cá nhân bằng hành vi của mình xác lập, thực hiện quyền, nghĩa vụ dân sự.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.461,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.224,
+  "aids": [
+   "19"
+  ],
+  "errs": [],
+  "bullet_chars": 335
+ },
+ {
+  "id": "alqac_1380",
+  "split": "test",
+  "n": 3,
+  "gold": "người từ đủ mười tám tuổi trở lên.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.735,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.122,
+  "aids": [
+   "20"
+  ],
+  "errs": [],
+  "bullet_chars": 227
+ },
+ {
+  "id": "alqac_1381",
+  "split": "test",
+  "n": 3,
+  "gold": "có năng lực hành vi dân sự đầy đủ, trừ trường hợp quy định tại các điều 22, 23 và 24 của Bộ luật này.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.548,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.233,
+  "aids": [
+   "20"
+  ],
+  "errs": [],
+  "bullet_chars": 328
+ },
+ {
+  "id": "alqac_1382",
+  "split": "test",
+  "n": 4,
+  "gold": "người chưa đủ mười tám tuổi.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.871,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.029,
+  "aids": [
+   "21"
+  ],
+  "errs": [],
+  "bullet_chars": 641
+ },
+ {
+  "id": "alqac_1383",
+  "split": "test",
+  "n": 3,
+  "gold": "người đại diện theo pháp luật của người đó",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.877,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.185,
+  "aids": [
+   "21"
+  ],
+  "errs": [],
+  "bullet_chars": 377
+ },
+ {
+  "id": "alqac_1384",
+  "split": "test",
+  "n": 4,
+  "gold": "Khi một người do bị bệnh tâm thần hoặc mắc bệnh khác mà không thể nhận thức, làm chủ được hành vi thì theo yêu cầu của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án ra quyết định tuyên bố người này là người mất năng lực hành vi dân sự trên cơ sở kết luận giám định pháp y tâm thần.\n\nKhi không còn căn cứ tuyên bố một người mất năng lực hành vi dân sự thì theo yêu cầu của chính người đó hoặc của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án ra quyết định hủy bỏ quyết định tuyên bố mất năng lực hành vi dân sự.",
+  "gold_recall": 0.992,
+  "gold_verbatim": false,
+  "trigram": 0.762,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.082,
+  "aids": [
+   "22"
+  ],
+  "errs": [],
+  "bullet_chars": 544
+ },
+ {
+  "id": "alqac_1385",
+  "split": "dev",
+  "n": 4,
+  "gold": "1. Người thành niên do tình trạng thể chất hoặc tinh thần mà không đủ khả năng nhận thức, làm chủ hành vi nhưng chưa đến mức mất năng lực hành vi dân sự thì theo yêu cầu của người này, người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, trên cơ sở kết luận giám định pháp y tâm thần, Tòa án ra quyết định tuyên bố người này là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ, xác định quyền, nghĩa vụ của người giám hộ.",
+  "gold_recall": 0.942,
+  "gold_verbatim": false,
+  "trigram": 0.721,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.019,
+  "aids": [
+   "23"
+  ],
+  "errs": [],
+  "bullet_chars": 480
+ },
+ {
+  "id": "alqac_1386",
+  "split": "test",
+  "n": 3,
+  "gold": "người đại diện theo pháp luật",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.772,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.283,
+  "aids": [
+   "22"
+  ],
+  "errs": [],
+  "bullet_chars": 410
+ },
+ {
+  "id": "alqac_1387",
+  "split": "dev",
+  "n": 4,
+  "gold": "nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia đình thì theo yêu cầu của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án có thể ra quyết định tuyên bố người này là người bị hạn chế năng lực hành vi dân sự.",
+  "gold_recall": 0.967,
+  "gold_verbatim": false,
+  "trigram": 0.717,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.066,
+  "aids": [
+   "24"
+  ],
+  "errs": [],
+  "bullet_chars": 488
+ },
+ {
+  "id": "alqac_1388",
+  "split": "dev",
+  "n": 3,
+  "gold": "quyền dân sự gắn liền với mỗi cá nhân, không thể chuyển giao cho người khác, trừ trường hợp luật khác có liên quan quy định khác.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.75,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.094,
+  "aids": [
+   "25"
+  ],
+  "errs": [],
+  "bullet_chars": 164
+ },
+ {
+  "id": "alqac_1389",
+  "split": "dev",
+  "n": 3,
+  "gold": "vợ, chồng hoặc con thành niên của người đó; trường hợp không có những người này thì phải được sự đồng ý của cha, mẹ của người bị tuyên bố mất tích, người đã chết, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",
+  "gold_recall": 0.98,
+  "gold_verbatim": false,
+  "trigram": 0.746,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.407,
+  "aids": [
+   "25"
+  ],
+  "errs": [],
+  "bullet_chars": 278
+ },
+ {
+  "id": "alqac_1390",
+  "split": "test",
+  "n": 5,
+  "gold": "xác định theo họ, tên khai sinh của người đó.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.814,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.076,
+  "aids": [
+   "26"
+  ],
+  "errs": [],
+  "bullet_chars": 520
+ },
+ {
+  "id": "alqac_1391",
+  "split": "dev",
+  "n": 6,
+  "gold": "a) Thay đổi họ cho con đẻ từ họ của cha đẻ sang họ của mẹ đẻ hoặc ngược lại;\n\nb) Thay đổi họ cho con nuôi từ họ của cha đẻ hoặc mẹ đẻ sang họ của cha nuôi hoặc họ của mẹ nuôi theo yêu cầu của cha nuôi, mẹ nuôi;\n\nc) Khi người con nuôi thôi làm con nuôi và người này hoặc cha đẻ, mẹ đẻ yêu cầu lấy lại họ cho người đó theo họ của cha đẻ hoặc mẹ đẻ;\n\nd) Thay đổi họ cho con theo yêu cầu của cha đẻ, mẹ đẻ hoặc của con khi xác định cha, mẹ cho con;\n\nđ) Thay đổi họ của người bị lưu lạc đã tìm ra nguồn gốc huyết thống của mình;\n\ne) Thay đổi họ theo họ của vợ, họ của chồng trong quan hệ hôn nhân và gia đình có yếu tố nước ngoài để phù hợp với pháp luật của nước mà vợ, chồng người nước ngoài là công dân hoặc lấy lại họ trước khi thay đổi;\n\ng) Thay đổi họ của con khi cha, mẹ thay đổi họ;\n\nh) Trường hợp khác do pháp luật về hộ tịch quy định.",
+  "gold_recall": 0.95,
+  "gold_verbatim": false,
+  "trigram": 0.797,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.044,
+  "aids": [
+   "27"
+  ],
+  "errs": [],
+  "bullet_chars": 675
+ },
+ {
+  "id": "alqac_1392",
+  "split": "dev",
+  "n": 3,
+  "gold": "không",
+  "gold_recall": 1.0,
+  "gold_verbatim": true,
+  "trigram": 0.767,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.5,
+  "aids": [
+   "27"
+  ],
+  "errs": [],
+  "bullet_chars": 267
+ },
+ {
+  "id": "alqac_1393",
+  "split": "dev",
+  "n": 6,
+  "gold": "a) Theo yêu cầu của người có tên mà việc sử dụng tên đó gây nhầm lẫn, ảnh hưởng đến tình cảm gia đình, đến danh dự, quyền, lợi ích hợp pháp của người đó;\n\nb) Theo yêu cầu của cha nuôi, mẹ nuôi về việc thay đổi tên cho con nuôi hoặc khi người con nuôi thôi làm con nuôi và người này hoặc cha đẻ, mẹ đẻ yêu cầu lấy lại tên mà cha đẻ, mẹ đẻ đã đặt;\n\nc) Theo yêu cầu của cha đẻ, mẹ đẻ hoặc người con khi xác định cha, mẹ cho con;\n\nd) Thay đổi tên của người bị lưu lạc đã tìm ra nguồn gốc huyết thống của mình;\n\nđ) Thay đổi tên của vợ, chồng trong quan hệ hôn nhân và gia đình có yếu tố nước ngoài để phù hợp với pháp luật của nước mà vợ, chồng người nước ngoài là công dân hoặc lấy lại tên trước khi thay đổi;\n\ne) Thay đổi tên của người đã xác định lại giới tính, người đã chuyển đổi giới tính;\n\ng) Trường hợp khác do pháp luật về hộ tịch quy định.",
+  "gold_recall": 0.959,
+  "gold_verbatim": false,
+  "trigram": 0.771,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.029,
+  "aids": [
+   "28"
+  ],
+  "errs": [],
+  "bullet_chars": 758
+ },
+ {
+  "id": "alqac_1394",
+  "split": "dev",
+  "n": 5,
+  "gold": "1. Cá nhân từ khi sinh ra có quyền được khai sinh.\n\n2. Cá nhân chết phải được khai tử.\n\n3. Trẻ em sinh ra mà sống được từ hai mươi bốn giờ trở lên mới chết thì phải được khai sinh và khai tử; nếu sinh ra mà sống dưới hai mươi bốn giờ thì không phải khai sinh và khai tử, trừ trường hợp cha đẻ, mẹ đẻ có yêu cầu.\n\n4. Việc khai sinh, khai tử do pháp luật về hộ tịch quy định.",
+  "gold_recall": 0.953,
+  "gold_verbatim": false,
+  "trigram": 0.829,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.061,
+  "aids": [
+   "30"
+  ],
+  "errs": [],
+  "bullet_chars": 361
+ },
+ {
+  "id": "alqac_1395",
+  "split": "test",
+  "n": 3,
+  "gold": "1. Cá nhân có quyền có quốc tịch.\n\n2. Việc xác định, thay đổi, nhập, thôi, trở lại quốc tịch Việt Nam do Luật quốc tịch Việt Nam quy định.\n\n3. Quyền của người không quốc tịch cư trú, sinh sống trên lãnh thổ Việt Nam được bảo đảm theo luật.",
+  "gold_recall": 0.941,
+  "gold_verbatim": false,
+  "trigram": 0.739,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "31"
+  ],
+  "errs": [],
+  "bullet_chars": 228
+ },
+ {
+  "id": "alqac_1396",
+  "split": "dev",
+  "n": 5,
+  "gold": "Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý.\n\nViệc sử dụng hình ảnh của người khác vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh, trừ trường hợp các bên có thỏa thuận khác.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.612,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.097,
+  "aids": [
+   "32"
+  ],
+  "errs": [],
+  "bullet_chars": 460
+ },
+ {
+  "id": "alqac_1397",
+  "split": "dev",
+  "n": 4,
+  "gold": "a) Hình ảnh được sử dụng vì lợi ích quốc gia, dân tộc, lợi ích công cộng;\n\nb) Hình ảnh được sử dụng từ các hoạt động công cộng, bao gồm hội nghị, hội thảo, hoạt động thi đấu thể thao, biểu diễn nghệ thuật và hoạt động công cộng khác mà không làm tổn hại đến danh dự, nhân phẩm, uy tín của người có hình ảnh.",
+  "gold_recall": 0.926,
+  "gold_verbatim": false,
+  "trigram": 0.675,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.225,
+  "aids": [
+   "32"
+  ],
+  "errs": [],
+  "bullet_chars": 376
+ },
+ {
+  "id": "alqac_1398",
+  "split": "dev",
+  "n": 3,
+  "gold": "yêu cầu Tòa án ra quyết định buộc người vi phạm, cơ quan, tổ chức, cá nhân có liên quan phải thu hồi, tiêu hủy, chấm dứt việc sử dụng hình ảnh, bồi thường thiệt hại và áp dụng các biện pháp xử lý khác theo quy định của pháp luật.",
+  "gold_recall": 0.961,
+  "gold_verbatim": false,
+  "trigram": 0.676,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.221,
+  "aids": [
+   "32"
+  ],
+  "errs": [],
+  "bullet_chars": 316
+ },
+ {
+  "id": "alqac_1399",
+  "split": "test",
+  "n": 4,
+  "gold": "a) Có sự đồng ý của người đó trước khi chết;\n\nb) Có sự đồng ý của cha, mẹ, vợ, chồng, con thành niên hoặc người giám hộ nếu không có ý kiến của người đó trước khi chết;\n\nc) Theo quyết định của người đứng đầu cơ sở khám bệnh, chữa bệnh hoặc của cơ quan nhà nước có thẩm quyền trong trường hợp luật quy định.",
+  "gold_recall": 0.956,
+  "gold_verbatim": false,
+  "trigram": 0.781,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "33"
+  ],
+  "errs": [],
+  "bullet_chars": 449
+ },
+ {
+  "id": "alqac_1400",
+  "split": "dev",
+  "n": 4,
+  "gold": "bất khả xâm phạm và được pháp luật bảo vệ.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.68,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.13,
+  "aids": [
+   "34"
+  ],
+  "errs": [],
+  "bullet_chars": 458
+ },
+ {
+  "id": "alqac_1401",
+  "split": "dev",
+  "n": 4,
+  "gold": "yêu cầu người đưa ra thông tin xin lỗi, cải chính công khai và bồi thường thiệt hại.",
+  "gold_recall": 0.944,
+  "gold_verbatim": false,
+  "trigram": 0.632,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.447,
+  "aids": [
+   "34"
+  ],
+  "errs": [],
+  "bullet_chars": 185
+ },
+ {
+  "id": "alqac_1402",
+  "split": "dev",
+  "n": 4,
+  "gold": "giới tính của người đó bị khuyết tật bẩm sinh hoặc chưa định hình chính xác mà cần có sự can thiệp của y học nhằm xác định rõ giới tính.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.86,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.158,
+  "aids": [
+   "36"
+  ],
+  "errs": [],
+  "bullet_chars": 271
+ },
+ {
+  "id": "alqac_1403",
+  "split": "dev",
+  "n": 3,
+  "gold": "đăng ký thay đổi hộ tịch theo quy định của pháp luật về hộ tịch; có quyền nhân thân phù hợp với giới tính đã được xác định lại theo quy định của Bộ luật này và luật khác có liên quan.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.83,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.021,
+  "aids": [
+   "36"
+  ],
+  "errs": [],
+  "bullet_chars": 219
+ },
+ {
+  "id": "alqac_1404",
+  "split": "dev",
+  "n": 3,
+  "gold": "Việc đại diện cho Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở trung ương, ở địa phương tham gia quan hệ dân sự được thực hiện theo quy định của pháp luật về chức năng, nhiệm vụ, quyền hạn và tổ chức bộ máy của cơ quan nhà nước. Việc đại diện thông qua cá nhân, pháp nhân khác chỉ được thực hiện trong các trường hợp và theo trình tự, thủ tục do pháp luật quy định.",
+  "gold_recall": 0.906,
+  "gold_verbatim": false,
+  "trigram": 0.713,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.046,
+  "aids": [
+   "98"
+  ],
+  "errs": [],
+  "bullet_chars": 409
+ },
+ {
+  "id": "alqac_1405",
+  "split": "test",
+  "n": 4,
+  "gold": "Việc xác định tài sản chung của các thành viên của tổ chức khác không có tư cách pháp nhân, quyền, nghĩa vụ đối với tài sản này được xác định theo thỏa thuận của các thành viên, trừ trường hợp pháp luật có quy định khác.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.68,
+  "nums_missing": [],
+  "cite_odd": [
+   "212",
+   "506"
+  ],
+  "clause_bad": [],
+  "leak": 0.408,
+  "aids": [
+   "102"
+  ],
+  "errs": [],
+  "bullet_chars": 477
+ },
+ {
+  "id": "alqac_1406",
+  "split": "test",
+  "n": 3,
+  "gold": "Tài sản hình thành trong tương lai bao gồm:\n\na) Tài sản chưa hình thành;\n\nb) Tài sản đã hình thành nhưng chủ thể xác lập quyền sở hữu tài sản sau thời điểm xác lập giao dịch.",
+  "gold_recall": 0.947,
+  "gold_verbatim": false,
+  "trigram": 0.87,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm x",
+   "điểm x"
+  ],
+  "leak": 0.182,
+  "aids": [
+   "108"
+  ],
+  "errs": [],
+  "bullet_chars": 356
+ },
+ {
+  "id": "alqac_1407",
+  "split": "test",
+  "n": 3,
+  "gold": "Tài sản hiện có là tài sản đã hình thành và chủ thể đã xác lập quyền sở hữu, quyền khác đối với tài sản trước hoặc tại thời điểm xác lập giao dịch.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.817,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm x",
+   "điểm x",
+   "điểm x"
+  ],
+  "leak": 0.049,
+  "aids": [
+   "108"
+  ],
+  "errs": [],
+  "bullet_chars": 376
+ },
+ {
+  "id": "alqac_1408",
+  "split": "test",
+  "n": 4,
+  "gold": "Quyền sở hữu, quyền khác đối với tài sản là động sản không phải đăng ký, trừ trường hợp pháp luật về đăng ký tài sản có quy định khác.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.853,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.279,
+  "aids": [
+   "106"
+  ],
+  "errs": [],
+  "bullet_chars": 309
+ },
+ {
+  "id": "alqac_1409",
+  "split": "test",
+  "n": 4,
+  "gold": "Khi người bị tuyên bố mất tích trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định hủy bỏ quyết định tuyên bố mất tích đối với người đó.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.897,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.109,
+  "aids": [
+   "70"
+  ],
+  "errs": [],
+  "bullet_chars": 726
+ },
+ {
+  "id": "alqac_1410",
+  "split": "dev",
+  "n": 4,
+  "gold": "Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết",
+  "gold_recall": 0.963,
+  "gold_verbatim": false,
+  "trigram": 0.783,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.033,
+  "aids": [
+   "73"
+  ],
+  "errs": [],
+  "bullet_chars": 407
+ },
+ {
+  "id": "alqac_1411",
+  "split": "test",
+  "n": 5,
+  "gold": "Một tổ chức được công nhận là pháp nhân khi có đủ các điều kiện sau đây:\n\na) Được thành lập theo quy định của Bộ luật này, luật khác có liên quan;\n\nb) Có cơ cấu tổ chức theo quy định tại Điều 83 của Bộ luật này;\n\nc) Có tài sản độc lập với cá nhân, pháp nhân khác và tự chịu trách nhiệm bằng tài sản của mình;\n\nd) Nhân danh mình tham gia quan hệ pháp luật một cách độc lập.",
+  "gold_recall": 0.835,
+  "gold_verbatim": false,
+  "trigram": 0.805,
+  "nums_missing": [],
+  "cite_odd": [
+   "83"
+  ],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "74"
+  ],
+  "errs": [],
+  "bullet_chars": 378
+ },
+ {
+  "id": "alqac_1412",
+  "split": "test",
+  "n": 3,
+  "gold": "Quyền sở hữu, quyền khác đối với tài sản là bất động sản được đăng ký theo quy định của Bộ luật này và pháp luật về đăng ký tài sản.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.853,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.294,
+  "aids": [
+   "106"
+  ],
+  "errs": [],
+  "bullet_chars": 309
+ },
+ {
+  "id": "alqac_1413",
+  "split": "test",
+  "n": 5,
+  "gold": "Bất động sản bao gồm:\n\na) Đất đai;\n\nb) Nhà, công trình xây dựng gắn liền với đất đai;\n\nc) Tài sản khác gắn liền với đất đai, nhà, công trình xây dựng;\n\nd) Tài sản khác theo quy định của pháp luật.",
+  "gold_recall": 0.86,
+  "gold_verbatim": false,
+  "trigram": 0.727,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.023,
+  "aids": [
+   "107"
+  ],
+  "errs": [],
+  "bullet_chars": 212
+ },
+ {
+  "id": "alqac_1414",
+  "split": "test",
+  "n": 3,
+  "gold": "Lợi tức là khoản lợi thu được từ việc khai thác tài sản.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.639,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "109"
+  ],
+  "errs": [],
+  "bullet_chars": 158
+ },
+ {
+  "id": "alqac_1415",
+  "split": "test",
+  "n": 3,
+  "gold": "Nơi cư trú của cá nhân là nơi người đó thường xuyên sinh sống.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.849,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "40"
+  ],
+  "errs": [],
+  "bullet_chars": 330
+ },
+ {
+  "id": "alqac_1416",
+  "split": "test",
+  "n": 5,
+  "gold": "1. Khi một người biệt tích 02 năm liền trở lên, mặc dù đã áp dụng đầy đủ các biện pháp thông báo, tìm kiếm theo quy định của pháp luật về tố tụng dân sự nhưng vẫn không có tin tức xác thực về việc người đó còn sống hay đã chết thì theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án có thể tuyên bố người đó mất tích.\n\nThời hạn 02 năm được tính từ ngày biết được tin tức cuối cùng về người đó; nếu không xác định được ngày có tin tức cuối cùng thì thời hạn này được tính từ ngày đầu tiên của tháng tiếp theo tháng có tin tức cuối cùng; nếu không xác định được ngày, tháng có tin tức cuối cùng thì thời hạn này được tính từ ngày đầu tiên của năm tiếp theo năm có tin tức cuối cùng.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.904,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.018,
+  "aids": [
+   "68"
+  ],
+  "errs": [],
+  "bullet_chars": 1012
+ },
+ {
+  "id": "alqac_1417",
+  "split": "test",
+  "n": 3,
+  "gold": "Pháp nhân thương mại là pháp nhân có mục tiêu chính là tìm kiếm lợi nhuận và lợi nhuận được chia cho các thành viên.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.89,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.096,
+  "aids": [
+   "75"
+  ],
+  "errs": [],
+  "bullet_chars": 355
+ },
+ {
+  "id": "alqac_1418",
+  "split": "test",
+  "n": 3,
+  "gold": "1. Pháp nhân phi thương mại là pháp nhân không có mục tiêu chính là tìm kiếm lợi nhuận; nếu có lợi nhuận thì cũng không được phân chia cho các thành viên.",
+  "gold_recall": 0.97,
+  "gold_verbatim": false,
+  "trigram": 0.763,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.081,
+  "aids": [
+   "76"
+  ],
+  "errs": [],
+  "bullet_chars": 633
+ },
+ {
+  "id": "alqac_1419",
+  "split": "test",
+  "n": 4,
+  "gold": "1. Pháp nhân phải có tên gọi bằng tiếng Việt.\n\n2. Tên gọi của pháp nhân phải thể hiện rõ loại hình tổ chức của pháp nhân và phân biệt với các pháp nhân khác trong cùng một lĩnh vực hoạt động.\n\n3. Pháp nhân phải sử dụng tên gọi của mình trong giao dịch dân sự.\n\n4. Tên gọi của pháp nhân được pháp luật công nhận và bảo vệ.",
+  "gold_recall": 0.958,
+  "gold_verbatim": false,
+  "trigram": 0.908,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.123,
+  "aids": [
+   "78"
+  ],
+  "errs": [],
+  "bullet_chars": 306
+ },
+ {
+  "id": "alqac_1420",
+  "split": "test",
+  "n": 3,
+  "gold": "Tài sản của pháp nhân bao gồm vốn góp của chủ sở hữu, sáng lập viên, thành viên của pháp nhân và tài sản khác mà pháp nhân được xác lập quyền sở hữu theo quy định của Bộ luật này, luật khác có liên quan.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.589,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.11,
+  "aids": [
+   "81"
+  ],
+  "errs": [],
+  "bullet_chars": 334
+ },
+ {
+  "id": "alqac_1421",
+  "split": "test",
+  "n": 6,
+  "gold": "Chi nhánh, văn phòng đại diện là đơn vị phụ thuộc của pháp nhân, không phải là pháp nhân.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.8,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.179,
+  "aids": [
+   "84"
+  ],
+  "errs": [],
+  "bullet_chars": 660
+ },
+ {
+  "id": "alqac_1422",
+  "split": "test",
+  "n": 4,
+  "gold": "Năng lực pháp luật dân sự của pháp nhân là khả năng của pháp nhân có các quyền, nghĩa vụ dân sự. Năng lực pháp luật dân sự của pháp nhân không bị hạn chế, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.86,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm đ",
+   "điểm g",
+   "điểm c"
+  ],
+  "leak": 0.272,
+  "aids": [
+   "86"
+  ],
+  "errs": [],
+  "bullet_chars": 523
+ },
+ {
+  "id": "alqac_1423",
+  "split": "test",
+  "n": 5,
+  "gold": "Pháp nhân giải thể trong trường hợp sau đây:\n\na) Theo quy định của điều lệ;\n\nb) Theo quyết định của cơ quan nhà nước có thẩm quyền;\n\nc) Hết thời hạn hoạt động được ghi trong điều lệ hoặc trong quyết định của cơ quan nhà nước có thẩm quyền;\n\nd) Trường hợp khác theo quy định của pháp luật.",
+  "gold_recall": 0.902,
+  "gold_verbatim": false,
+  "trigram": 0.873,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "93"
+  ],
+  "errs": [],
+  "bullet_chars": 304
+ },
+ {
+  "id": "alqac_1424",
+  "split": "test",
+  "n": 4,
+  "gold": "1. Pháp nhân chấm dứt tồn tại trong trường hợp sau đây:\n\na) Hợp nhất, sáp nhập, chia, chuyển đổi hình thức, giải thể pháp nhân theo quy định tại các điều 88, 89, 90, 92 và 93 của Bộ luật này;\n\nb) Bị tuyên bố phá sản theo quy định của pháp luật về phá sản.",
+  "gold_recall": 0.895,
+  "gold_verbatim": false,
+  "trigram": 0.806,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [
+   "điểm x",
+   "điểm đ"
+  ],
+  "leak": 0.074,
+  "aids": [
+   "96"
+  ],
+  "errs": [],
+  "bullet_chars": 497
+ },
+ {
+  "id": "alqac_1425",
+  "split": "test",
+  "n": 4,
+  "gold": "1. Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở Trung ương, ở địa phương chịu trách nhiệm về nghĩa vụ dân sự do mình xác lập với nhà nước, pháp nhân, cá nhân nước ngoài trong trường hợp sau đây:\n\na) Điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định về việc từ bỏ quyền miễn trừ;\n\nb) Các bên trong quan hệ dân sự có thỏa thuận từ bỏ quyền miễn trừ;\n\nc) Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở Trung ương, ở địa phương từ bỏ quyền miễn trừ.",
+  "gold_recall": 0.897,
+  "gold_verbatim": false,
+  "trigram": 0.839,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.419,
+  "aids": [
+   "100"
+  ],
+  "errs": [],
+  "bullet_chars": 553
+ },
+ {
+  "id": "alqac_1426",
+  "split": "test",
+  "n": 3,
+  "gold": "1. Tài sản là vật, tiền, giấy tờ có giá và quyền tài sản.\n\n2. Tài sản bao gồm bất động sản và động sản. Bất động sản và động sản có thể là tài sản hiện có và tài sản hình thành trong tương lai.",
+  "gold_recall": 0.957,
+  "gold_verbatim": false,
+  "trigram": 0.833,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "105"
+  ],
+  "errs": [],
+  "bullet_chars": 186
+ },
+ {
+  "id": "alqac_1427",
+  "split": "test",
+  "n": 3,
+  "gold": "Hoa lợi là sản vật tự nhiên mà tài sản mang lại.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.639,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "109"
+  ],
+  "errs": [],
+  "bullet_chars": 158
+ },
+ {
+  "id": "alqac_1428",
+  "split": "test",
+  "n": 3,
+  "gold": "Vật chính là vật độc lập, có thể khai thác công dụng theo tính năng.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.836,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "110"
+  ],
+  "errs": [],
+  "bullet_chars": 321
+ },
+ {
+  "id": "alqac_1429",
+  "split": "test",
+  "n": 3,
+  "gold": "Vật phụ là vật trực tiếp phục vụ cho việc khai thác công dụng của vật chính, là một bộ phận của vật chính, nhưng có thể tách rời vật chính.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.836,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.0,
+  "aids": [
+   "110"
+  ],
+  "errs": [],
+  "bullet_chars": 321
+ },
+ {
+  "id": "alqac_1430",
+  "split": "test",
+  "n": 3,
+  "gold": "Vật chia được là vật khi bị phân chia vẫn giữ nguyên tính chất và tính năng sử dụng ban đầu.",
+  "gold_recall": 1.0,
+  "gold_verbatim": false,
+  "trigram": 0.932,
+  "nums_missing": [],
+  "cite_odd": [],
+  "clause_bad": [],
+  "leak": 0.017,
+  "aids": [
+   "111"
+  ],
+  "errs": [],
+  "bullet_chars": 277
+ }
+]

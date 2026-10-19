@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "v2-cov-001",
+  "verdict": "drop",
+  "criteria_failed": [
+   "6-alqac_leakage"
+  ],
+  "tags": [
+   "currency_low",
+   "alqac_fact_overlap"
+  ],
+  "finding": "Quotes 1 and 2 verbatim in VBHN 01/2017 Dieu 12.1/12.2, p7 matches article_index (7,7). TF answer 'Sai' follows (14-<16 only listed serious crimes). Question names no code version; BLHS later amended (59/2024, 86/2025 [unofficial]) but the Dieu 12 age rule is unaffected as far as known. | ALQAC overlap: alqac_0914 asks the same Dieu 12.1 fact ('Theo BLHS 2017, người từ đủ bao nhiêu tuổi phải chịu TNHS về mọi tội phạm' -> 16) and alqac_0958 the Dieu 12.2 fact; this TF is a re-framing of the same two facts (same VBHN article). Same standard R2 applied to v2-ver-001. Borderline; alternative is to keep but swap to a different BLHS article.",
+  "proposed_patch": {
+   "action": "replace with a BLHS clause not covered by ALQAC (grep alqac_*.json evidence law 01/VBHN-VPQH)"
+  },
+  "confidence": 0.55,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-002",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low",
+   "quote_weak"
+  ],
+  "finding": "Gold correct: Dieu 173.1 (pp93-94 = index). 8M VND is within 2M-<50M. Evidence quote[1] ('thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm') is boilerplate occurring 33 times in the file (weak for retrieval checking), though it is located in Dieu 173.1. Question names the 2017 VBHN so currency is OK.",
+  "proposed_patch": {
+   "evidence[1].quote": "optional: 'hoặc dưới 2.000.000 đồng nhưng thuộc một trong các trường hợp sau đây, thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm' (unique)"
+  },
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-003",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency",
+   "alqac_same_article"
+  ],
+  "finding": "Quotes verbatim in Luat ANM 24/2018 Dieu 26.3, p25 within index span (24,25). Law replaced by 116/2025/QH15 from 2026-07-01 (audit 07). Question says 'Luật An ninh mạng 2018' but no date. Minor: NĐ 53/2022 narrows when the localisation/office duty bites, but question asks 'theo Luật' so answer is faithful to the cited article. | Dieu 26 has ALQAC items (alqac_1307-1309, 0285) but none on the khoản 3 data-localisation fact.",
+  "proposed_patch": {
+   "question_date": "2025-06-01 (window of 24/2018: 2019-01-01..2026-06-30)"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-004",
+  "verdict": "drop",
+  "criteria_failed": [
+   "6-alqac_leakage"
+  ],
+  "tags": [
+   "currency",
+   "alqac_fact_overlap"
+  ],
+  "finding": "MC: answer 'B' is a key of choices; quote verbatim in Dieu 26.2.b (24 giờ, force chuyên trách Bộ Công an). p25 within (24,25). Same currency issue as cov-003. | ALQAC overlap: alqac_1308 'Trong khoảng thời gian bao lâu thì cần phải ngăn chặn việc chia sẻ, xóa bỏ thông tin kể từ lúc có yêu cầu của lực lượng chuyên trách...' -> 24 giờ (same Dieu 26.2.b, same answer). Near-paraphrase.",
+  "proposed_patch": {
+   "action": "replace"
+  },
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-005",
+  "verdict": "fix",
+  "criteria_failed": [
+   "2-ambiguity"
+  ],
+  "tags": [
+   "currency",
+   "ambiguity"
+  ],
+  "finding": "Gold literal: Dieu 14.1 Luat GD 2019: tiểu học là giáo dục bắt buộc; Nhà nước thực hiện phổ cập THCS. Quote verbatim p6 (index 6,7). But 'phổ cập THCS' + Dieu 14.3 (mọi công dân có nghĩa vụ học tập để thực hiện phổ cập) lets a citizen reasonably call THCS effectively compulsory; key_fact '(không phải giáo dục bắt buộc)' is an inference not in the text. Luat GD 2019 was amended by 123/2025/QH15 from 2026-01-01 (audit), so compulsory-education scope may have changed.",
+  "proposed_patch": {
+   "question": "Theo khoản 1 Điều 14 Luật Giáo dục 2019 (trước khi sửa đổi có hiệu lực 2026), cấp học nào là giáo dục bắt buộc? (answer: giáo dục tiểu học; THCS chỉ phổ cập) -- or keep TF but add the article/version qualifier",
+   "key_facts[1]": "Nhà nước thực hiện phổ cập giáo dục trung học cơ sở (văn bản không gọi là giáo dục bắt buộc)",
+   "question_date": "2025-06-01"
+  },
+  "confidence": 0.6,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-006",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Quotes verbatim Dieu 28.1.a/b, p11 in index (11,12). 6 / 11 tuổi correct. Luat GD amended by 123/2025 from 2026-01-01 (entry-age change unlikely, not verified).",
+  "proposed_patch": {
+   "question_date": "2025-06-01 (optional)"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-007",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_same_article"
+  ],
+  "finding": "Quote verbatim Dieu 59.1.d Luat Du lich 2017, p32 within (31,32). Answer correct; 'điều kiện chung' = a,b,c. Law in force (amendment bill not enacted per audit). | Same article as alqac_0065 (MC 'không phải là điều kiện cấp thẻ HDV'), different fact tested (chứng chỉ nội địa for other-major graduates); not a copy.",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-008",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "MC answer 'A' is a key. Dieu 10.2 verbatim, p6 = index (6,6). Unambiguous.",
+  "proposed_patch": {},
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-009",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "TT 09/2020 Dieu 4.1 a,b verbatim, p3 within (2,3). Answer follows.",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-010",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-evidence_support"
+  ],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Answer says 'với doanh nghiệp, hợp tác xã là Sở nơi đặt trụ sở chính' but no evidence quote covers Dieu 5.1 (only the 5.2 household clause is quoted); asker is a household so the DN part is extra. Pages OK: Dieu 3 (2,3), Dieu 5 (3,4). Practical staleness: Sở LĐ-TBXH was merged into Sở Nội vụ in the 2025 provincial reorganisation (outside corpus; flag only, no policy decision).",
+  "proposed_patch": {
+   "evidence": "add Dieu 5 khoan 1 quote ('Sở Lao động - Thương binh và Xã hội nơi đặt trụ sở chính ... trường hợp người sử dụng lao động là doanh nghiệp, cơ quan, tổ chức, hợp tác xã'), pages 3-4; OR drop the DN clause from answer/key_facts",
+   "question_date": "2025-01-01"
+  },
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-011",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency"
+  ],
+  "finding": "NĐ 12/2022 Dieu 10.2.c verbatim (85%), p15 in (15,16); Dieu 6.1 read in full: Chuong II fines are for individuals, Dieu 10 not in the exception list, tổ chức = 2x -> 4-10M correct. NĐ 12/2022 replaced by NĐ 283/2026 from 2026-09-10 (not in corpus). Question names decree but uses present tense ('bị phạt') and no date.",
+  "proposed_patch": {
+   "question_date": "2025-06-01 (window 2022-01-17..2026-09-09)"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-012",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency"
+  ],
+  "finding": "Dieu 29.1 verbatim, p49 within (49,51); individual fine 1-2M consistent with Dieu 6.1 (Dieu 29 not in exceptions) though Dieu 6 not in evidence (optional). Same currency issue (NĐ 12/2022 replaced).",
+  "proposed_patch": {
+   "question_date": "2025-06-01",
+   "evidence": "optional: add Dieu 6.1 quote to support 'mức đối với cá nhân'"
+  },
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-013",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "NĐ 154/2024 Dieu 7.2 verbatim, p9 in (8,9). Correct. Cư trú framework amended 2026 (audit row 19, successor TT unverified), low risk.",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-014",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Dieu 5.2.l verbatim, p5 within (4,6); answer follows. Quote is for registering thường trú (khoản 2) as the question states.",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-015",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "NĐ 168/2017 Dieu 11.3.a,b verbatim, p6 in (5,6). Answer correct.",
+  "proposed_patch": {},
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-016",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Dieu 9.1-9.3 verbatim, p4 = index (4,4). Answer limited to cảnh báo/cứu hộ/nhân sự as the question asks (Dieu 9 also has khoan 4,5, not asked).",
+  "proposed_patch": {},
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-017",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "ocr_noisy"
+  ],
+  "finding": "NĐ 131/2022 Dieu 9.4: quotes are verbatim OCR strings ('Gid chieu phim cho tre em dudi 13 tudi tai rap ket thuc trudc 22' / 'cho tre em dudi 16 tudi ket thuc trudc 23 gid'), found on p8; Dieu 9 is not in article_index so pages derived from quote page. Quote 1 stops before 'giờ'. Usable for fuzzy or page-level scoring only; answer 22h/23h is visible in the OCR text.",
+  "proposed_patch": {
+   "note": "mark evidence as ocr_noisy; score by page/article, not exact string"
+  },
+  "confidence": 0.7,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-018",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "ocr_noisy"
+  ],
+  "finding": "Dieu 10.2 OCR quotes verbatim on p9; index span (8,12) looks inflated by OCR but equals article_index so convention satisfied. Answer (miễn / giảm tối thiểu 50%) follows.",
+  "proposed_patch": {},
+  "confidence": 0.7,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-019",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency"
+  ],
+  "finding": "NĐ 115/2020 Dieu 21.2.b and d verbatim, p19 in (19,21). 20 ngày nghỉ ốm >= 14 -> không tính: correct. NĐ 115/2020 replaced by NĐ 259/2026 from 2026-07-01 (audit; unofficial).",
+  "proposed_patch": {
+   "question_date": "2025-06-01 (window 2020-09-29..2026-06-30)"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-020",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency"
+  ],
+  "finding": "Dieu 6.1.b (con thương binh -> 5 điểm), 6.1.c (NVQS 2,5) and 6.2 (chỉ cộng cao nhất) verified. Evidence quote[0] is a fragment of a long list but verbatim. Same decree replaced by NĐ 259/2026 from 2026-07-01.",
+  "proposed_patch": {
+   "question_date": "2025-06-01"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-021",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "realism_low"
+  ],
+  "finding": "NĐ 63/2011 Dieu 15.1.c verbatim p7; Dieu 15 spans p7-8 (not in article_index; span derived from header, correct). Answer correct. Asker (holder of a Giấy phép thành lập Trung tâm trọng tài) is not a typical citizen but answerable.",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-022",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Dieu 26 verbatim p15 = index. Answer follows. Slightly technical but fine.",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-023",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "NĐ 293/2025 Dieu 3.1 table row verbatim on p2 (index 1,2): vùng III 4.140.000 / 20.000. In force from 2026-01-01. Quote is a short table row but acceptable.",
+  "proposed_patch": {},
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-024",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Dieu 3.3.c verbatim p2 in (1,2). Correct.",
+  "proposed_patch": {},
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-025",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "NĐ 135/2020 Dieu 3.1 and 3.2 verbatim (p2 per fulltext markers, in index span 1-2). Answer omits the 'tiếp tục làm việc' exception (minor, not asked). Luật BHXH 2024 effect on wording not verified.",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-026",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Dieu 3.3 verbatim p2 in (1,2). Correct.",
+  "proposed_patch": {},
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-027",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "realism_low"
+  ],
+  "finding": "TT 11/2020 Dieu 2 verbatim p1 in (1,2). Correct but of low practical interest to an ordinary citizen (who reviews the list annually).",
+  "proposed_patch": {},
+  "confidence": 0.7,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-028",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "NĐ 145/2020 Dieu 61.2 verbatim, p56 within index (56,57). Answer 'Có' follows; Dieu 62 also requires notifying Sở LĐTBXH (not asked).",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-029",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Dieu 60.4 verbatim p56 = index (56,56). Answer 12 giờ follows.",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-030",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "NĐ 238/2025 Dieu 15.3 verbatim p16 within index (16,17); Dieu 15 title 'Đối tượng được miễn học phí'. Correct.",
+  "proposed_patch": {},
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-031",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Dieu 17.1 verbatim, p18 within index (18,19); THCS pupils are 'học sinh phổ thông'. Correct.",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-032",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency",
+   "realism_low",
+   "near_dup_template"
+  ],
+  "finding": "NĐ 57/2022 Phụ lục Danh mục I (IA) STT 9 Heroin verified on p4 (header + row; 'Phụ lục' not in article_index so page from text). Decree replaced by NĐ 28/2026 from 2026-01-19 (successor has no text layer). Question names 57/2022 but uses present tense. | Near-duplicate template of sup-007 'Cần sa thuộc danh mục chất ma túy nào theo Nghị định 57/2022?' (token Jaccard 0.8, probably same answer 'Danh mục I'); low added value, consider a Danh mục II/III substance.",
+  "proposed_patch": {
+   "question_date": "2025-06-01 (window 2022-08-25..2026-01-18)"
+  },
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-033",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_same_article"
+  ],
+  "finding": "Luật TTTM 2010 Dieu 5.2 verbatim, p3 = index (3,3). Correct. | Dieu 5 also used by alqac_0069 (general conditions); this item tests khoản 2 (death of party), different fact.",
+  "proposed_patch": {},
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-034",
+  "verdict": "drop",
+  "criteria_failed": [
+   "6-alqac_leakage"
+  ],
+  "tags": [
+   "currency",
+   "alqac_fact_overlap"
+  ],
+  "finding": "Dieu 29.2 verbatim, p12 in (11,13). Scenario maps to Dieu 29.1.d (thiên tai... thu hẹp quy mô), which is not in evidence (optional add). 45 ngày vs 30 ngày correct. Luật Viên chức 2010 replaced by 129/2025 from 2026-07-01. | ALQAC overlap: alqac_0407 / alqacu_0002 'Khi đơn phương chấm dứt hợp đồng làm việc (trừ buộc thôi việc), người đứng đầu đơn vị SNCL phải báo trước ít nhất bao nhiêu ngày?' (Dieu 29.2 Luật Viên chức, 45 ngày). Same fact, same clause; the scenario adds only thiên tai.",
+  "proposed_patch": {
+   "action": "replace"
+  },
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-035",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-answer_not_supported_by_quote"
+  ],
+  "tags": [
+   "currency",
+   "alqac_same_article"
+  ],
+  "finding": "Answer lists a 4th group (người đang bị áp dụng biện pháp giáo dục tại xã, đang cai nghiện, điều trị thay thế, quản lý sau cai) = Dieu 22.1.d, but evidence quotes only a,b,c; key_fact 3 mixes c and d. Luật PCMT 73/2021 replaced by 120/2025/QH15 from 2026-07-01; question names '2021'. | Dieu 22 also in alqac_0337 (scenario of refusing test); different fact.",
+  "proposed_patch": {
+   "evidence": "append quote Dieu 22.1.d 'Người đang trong thời gian bị áp dụng biện pháp xử lý hành chính giáo dục tại xã, phường, thị trấn do có hành vi sử dụng trái phép chất ma túy; đang cai nghiện ma túy; đang điều trị nghiện các chất dạng thuốc phiện bằng thuốc thay thế; đang trong thời hạn quản lý sau cai nghiện ma túy' (start_page 10, end_page 11)",
+   "question_date": "2025-06-01"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-036",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_same_clause"
+  ],
+  "finding": "Luật Điện ảnh Dieu 32.1.đ verbatim, p21 in (20,21). Answer follows (K = dưới 13 chỉ khi đi cùng cha mẹ/giám hộ). | Dieu 32.1 also in alqac_0033/0203 (loại C with parents -> Sai) which touches the loại K boundary; the K fact itself is not asked there. Keep but monitor.",
+  "proposed_patch": {},
+  "confidence": 0.7,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-037",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low",
+   "alqac_same_clause"
+  ],
+  "finding": "Luật Cư trú 2020 Dieu 30.4 verbatim, p20 within index (20,21). Correct. Luật Cư trú amended 2026 (unofficial per audit), clause unlikely changed. | Same clause as alqac_0173 (arrival at 22h -> notify when); this item tests the complementary after-23h branch (08h next day). Partial overlap, not a copy.",
+  "proposed_patch": {},
+  "confidence": 0.7,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-038",
+  "verdict": "drop",
+  "criteria_failed": [
+   "6-alqac_leakage"
+  ],
+  "tags": [
+   "currency",
+   "alqac_fact_overlap"
+  ],
+  "finding": "Luật ANM 2018 Dieu 29.2 verbatim, p27 within (26,27); 'ngăn chặn chia sẻ và xóa bỏ' lies between the two quotes. Replaced by 116/2025 from 2026-07-01. | ALQAC overlap: alqac_1312 'Doanh nghiệp cung cấp dịch vụ mạng cần làm gì để đảm bảo an toàn cho trẻ em?' -> kiểm soát nội dung thông tin (same Dieu 29.2 Luật ANM). Practically the same question.",
+  "proposed_patch": {
+   "action": "replace"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-039",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Dieu 11.2 and 11.8 verbatim, p7 in (6,7). Yes + explanation follows.",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-cov-040",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Dieu 86 verbatim, p38 = index. Correct. Luật GD amended 123/2025 from 2026-01-01 (Dieu 86 change not verified).",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\coverage.json"
+  ]
+ },
+ {
+  "id": "v2-para-001",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-001 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Same facts (50 triệu, 3%/tháng); wording distinct (colloquial). Dieu 468 pp118-119 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-002",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-003 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). 'bên bán bỏ không bán' = 'chủ nhà đổi ý'; same scope. Dieu 328 pp85-86 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-003",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-005 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). No-diacritic version understandable; 'không thỏa thuận thời hạn' = 'không nói thuê bao lâu'. Dieu 474 p120 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-004",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-008 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). 'Em họ' -> 'cháu họ' immaterial; 16 tuổi + xe máy đăng ký preserved. Dieu 21 p5 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-005",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-010 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Condition 'chưa mất hoàn toàn khả năng nhận thức' vs 'chưa đến mức mất hẳn khả năng' equivalent enough. Dieu 23 p6 = index.",
+  "proposed_patch": {},
+  "confidence": 0.82,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-006",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-012 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 175 p49 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-007",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-014 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Same family composition. Dieu 651 p162 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-008",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-016 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). 'Ba cho hết tài sản cho chú ruột' = 'em trai của ông'. Dieu 644 p160 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-009",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_fact_overlap_source"
+  ],
+  "finding": "Source civ-ev-018 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). No-diacritic ok. Dieu 620 p154 = index. Note: alqac_1025 asks the same 'trước thời điểm phân chia di sản' fact (source-level overlap, not introduced by this paraphrase).",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-010",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_fact_overlap_source"
+  ],
+  "finding": "Source civ-ev-019 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Same 12-year scenario, same mixed bất động sản/động sản answer. Dieu 623 pp154-155 = index. Source-level overlap with alqac_1026 (30/10 năm).",
+  "proposed_patch": {},
+  "confidence": 0.82,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-011",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_fact_overlap_source"
+  ],
+  "finding": "Source civ-ev-020 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 588 p146 = index. Source-level overlap with alqac_1021 (3 năm thời hiệu bồi thường).",
+  "proposed_patch": {},
+  "confidence": 0.82,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-012",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-021 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 586 pp145-146 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-013",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-024 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). No-diacritic readable; both asks validity and effective time. Dieu 459 pp116-117 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-014",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-025 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 8 p5 = index. Minor: answer text still says 'cháu trai' while the paraphrase says 'chàng trai' (harmless).",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-015",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_fact_overlap_source"
+  ],
+  "finding": "Source civ-ev-027 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 33 pp10-11 = index. Source-level overlap with alqac_0031 (tài sản tranh chấp không có căn cứ riêng -> chung), almost the same fact.",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-016",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_fact_overlap_source"
+  ],
+  "finding": "Source civ-ev-029 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 51 pp15-16 = index. Source-level overlap with alqac_0188 / sup-028 (same khoản 3).",
+  "proposed_patch": {},
+  "confidence": 0.82,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-017",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-032 is self_written. Meaning identical (9 tuổi, who/what Tòa relies on, hỏi ý kiến con). Quote verbatim; pages (24,24) equal article_index span for Dieu 81 per checker (no mismatch flagged for this item).",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-018",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-034 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). No-diacritic; Dieu 116 p34 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-019",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-036 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 115 p34 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-020",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_fact_overlap_source"
+  ],
+  "finding": "Source civ-ev-037 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 88 p27 = index. Source-level overlap with alqac_0401 (300 ngày).",
+  "proposed_patch": {},
+  "confidence": 0.82,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-021",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_fact_overlap_source"
+  ],
+  "finding": "Source civ-ev-038 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 90 p27 = index. Source-level near-identical to alqac_0439 / alqacu_0034 ('Con đã thành niên nhận cha, không cần sự đồng ý của mẹ -> Đúng'). Paraphrase_of points to a self_written source so rule 3 is formally met, but the fact is an ALQAC fact; orchestrator to decide whether source civ-ev-038 should stay.",
+  "proposed_patch": {},
+  "confidence": 0.7,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-022",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-ev-040 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). No-diacritic readable; Dieu 63 p19 = index.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-023",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Known issue: evidence[0] Dieu 623 has end_page 154 but article_index span is (154,155). evidence[1] Dieu 429 is fine. Meaning identical to civ-cmp-001.",
+  "proposed_patch": {
+   "evidence[0].end_page": 155,
+   "note": "inherit corrected pages from source civ-cmp-001"
+  },
+  "confidence": 0.95,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-024",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "scope_minor"
+  ],
+  "finding": "Source civ-cmp-002 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 8 p5 and Dieu 20 p5 = index. Minor scope narrowing: source asks 'đủ điều kiện kết hôn', paraphrase 'đủ tuổi kết hôn'; answer still correct. Optional: restore 'đủ điều kiện kết hôn'.",
+  "proposed_patch": {
+   "question": "... đã đủ điều kiện kết hôn chưa và có tính là người thành niên không? (optional)"
+  },
+  "confidence": 0.78,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-025",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Known issue: Dieu 51 evidence (15,15) vs index (15,16); Dieu 56 evidence (16,16) vs index (16,17). Meaning identical ('bạo hành' = bạo lực gia đình).",
+  "proposed_patch": {
+   "evidence[0].end_page": 16,
+   "evidence[1].end_page": 17,
+   "note": "inherit corrected pages from source civ-cmp-003"
+  },
+  "confidence": 0.95,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-026",
+  "verdict": "fix",
+  "criteria_failed": [
+   "3-meaning_not_identical"
+  ],
+  "tags": [
+   "wording_precision"
+  ],
+  "finding": "'con đã lớn' replaces the legal term 'con đã thành niên' of the source; a 17-year-old is also 'lớn' so the condition (thành niên) changes. Evidence/pages fine (Dieu 110, 111 p33 = index).",
+  "proposed_patch": {
+   "question": "Cha mẹ phải cấp dưỡng cho những người con nào, còn con đã thành niên (đủ 18 tuổi) có phải cấp dưỡng lại cho cha mẹ không?"
+  },
+  "confidence": 0.7,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-027",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Known issue: Dieu 12 evidence[1] (6,6) vs index (6,7). Dieu 11 fine. No-diacritic text readable and meaning identical.",
+  "proposed_patch": {
+   "evidence[1].end_page": 7,
+   "note": "inherit corrected pages from source civ-cmp-005"
+  },
+  "confidence": 0.95,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-028",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_fact_overlap_source"
+  ],
+  "finding": "Source civ-cmp-007 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 38/39 p12 = index. Source-level near-duplicate of alqac_0319 (chia tài sản chung phải lập văn bản, công chứng).",
+  "proposed_patch": {},
+  "confidence": 0.78,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-029",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages",
+   "3-meaning_not_identical"
+  ],
+  "tags": [
+   "pages_mechanical",
+   "wording_precision"
+  ],
+  "finding": "Known issue: Dieu 328 evidence[0] (86,86) vs index (85,86). In addition 'tiền ký cược' replaces 'tài sản ký cược' of the source (ký cược may be money or other valuables, Dieu 329.1), narrowing the scope.",
+  "proposed_patch": {
+   "evidence[0].start_page": 85,
+   "question": "... còn nếu người thuê đã ký cược mà tài sản thuê mất, không trả lại được thì tài sản ký cược thuộc về bên nào?",
+   "note": "inherit corrected pages from source civ-cmp-008"
+  },
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-030",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-cmp-010 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Dieu 651 and 652 p162 = index. 'các cháu' vs 'cháu' immaterial.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-031",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Known issue: Dieu 82 evidence[1] (24,24) vs index (24,25). Meaning identical ('nghĩa vụ' -> 'trách nhiệm', 'chưa đủ 36 tháng' = dưới 36 tháng).",
+  "proposed_patch": {
+   "evidence[1].end_page": 25,
+   "note": "inherit corrected pages from source civ-cmp-012"
+  },
+  "confidence": 0.95,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-032",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-pages"
+  ],
+  "tags": [
+   "pages_mechanical"
+  ],
+  "finding": "Known issue: Dieu 468 evidence[0] (118,118) vs index (118,119). Dieu 357 fine. Meaning identical.",
+  "proposed_patch": {
+   "evidence[0].end_page": 119,
+   "note": "inherit corrected pages from source civ-cmp-015"
+  },
+  "confidence": 0.95,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-033",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-un-001 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Unanswerable item; gold 'Tài liệu không có căn cứ' unchanged, evidence [] as in source. Topic: thuế TNCN thừa kế; corpus has no tax law. Paraphrase keeps identical asked-for fact (no condition added or lost).",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-034",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-un-004 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Unanswerable item; gold 'Tài liệu không có căn cứ' unchanged, evidence [] as in source. Topic: cấp sổ đỏ lần đầu; no land-law text in corpus. Paraphrase keeps identical asked-for fact (no condition added or lost).",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-035",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-un-008 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Unanswerable item; gold 'Tài liệu không có căn cứ' unchanged, evidence [] as in source. Topic: phá sản cá nhân; Luật Phục hồi, phá sản 142/2025 not in corpus. Paraphrase keeps identical asked-for fact (no condition added or lost).",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-036",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-un-017 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Unanswerable item; gold 'Tài liệu không có căn cứ' unchanged, evidence [] as in source. Topic: thời hạn kháng cáo ly hôn sơ thẩm; BLTTDS not in corpus. Paraphrase keeps identical asked-for fact (no condition added or lost).",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-037",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-un-023 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Unanswerable item; gold 'Tài liệu không có căn cứ' unchanged, evidence [] as in source. Topic: số ngày hòa giải ly hôn; not in 52/2014 or BLDS. Paraphrase keeps identical asked-for fact (no condition added or lost).",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-038",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Source civ-un-034 is self_written. Gold identical to source (question_of copy, quotes verbatim in fulltext, pages = article_index). Unanswerable item; gold 'Tài liệu không có căn cứ' unchanged, evidence [] as in source. Topic: trần % tiền đặt cọc; Dieu 328 has none. Paraphrase keeps identical asked-for fact (no condition added or lost).",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-039",
+  "verdict": "drop",
+  "criteria_failed": [
+   "1-gold_unverifiable"
+  ],
+  "tags": [
+   "currency",
+   "source_on_hold",
+   "ocr_needed"
+  ],
+  "finding": "Source sup-008 is in questions/on_hold.json (NEEDS_OCR): evidence has file=null, start/end_page=null, no quote; dist_74-2024 has no text layer (audit 07). Gold 23.800 d/giờ vùng I is plausible but cannot be verified in the corpus. NĐ 74/2024 expired 2025-12-31 (replaced by 293/2025); wording is present tense 'quy định'.",
+  "proposed_patch": {
+   "action": "hold until sup-008 is OCR-verified; then set file dist_74-2024-ND-CP_muc-luong-toi-thieu-2024.pdf, pages, quote, question_date '2025-06-01' (window 2024-07-01..2025-12-31)"
+  },
+  "confidence": 0.65,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-040",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-evidence_incomplete"
+  ],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Meaning identical to sup-016. But evidence has file=null, pages=null, no quote. The source in pdf_set.json has file core_45-2019-QH14_bo-luat-lao-dong.pdf with pages Dieu 35 (15,16), Dieu 36 (16,18) = article_index. Quotes verified in fulltext: Dieu 35.1.a 'Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn' and Dieu 36.2.a 'Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn'. BLLĐ 2019 partly amended 2025 (unofficial) - Dieu 35/36 not affected as far as known.",
+  "proposed_patch": {
+   "evidence[0].file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+   "evidence[0].start_page": 15,
+   "evidence[0].end_page": 16,
+   "evidence[0].quote": "Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn",
+   "evidence[1].file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+   "evidence[1].start_page": 16,
+   "evidence[1].end_page": 18,
+   "evidence[1].quote": "Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn"
+  },
+  "confidence": 0.9,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-041",
+  "verdict": "fix",
+  "criteria_failed": [
+   "1-evidence_incomplete"
+  ],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Meaning identical to sup-018. Evidence has file=null, pages=null, no quote; pdf_set.json gives BLLĐ Dieu 169 pp67-68 and NĐ 135/2020 Dieu 4 pp2-3 (= article_index). Quotes verified: BLLĐ Dieu 169.2 'cho đến khi đủ 62 tuổi đối với lao động nam vào năm 2028 và đủ 60 tuổi đối với lao động nữ vào năm 2035' (p67); NĐ 135 Dieu 4.1 'cứ mỗi năm tăng thêm 03 tháng đối với lao động nam cho đến khi đủ 62 tuổi vào năm 2028 và cứ mỗi năm tăng thêm 04 tháng đối với lao động nữ cho đến khi đủ 60 tuổi vào năm 2035' (p2).",
+  "proposed_patch": {
+   "evidence[0].file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+   "evidence[0].start_page": 67,
+   "evidence[0].end_page": 68,
+   "evidence[0].quote": "cho đến khi đủ 62 tuổi đối với lao động nam vào năm 2028 và đủ 60 tuổi đối với lao động nữ vào năm 2035",
+   "evidence[1].file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+   "evidence[1].start_page": 2,
+   "evidence[1].end_page": 3,
+   "evidence[1].quote": "cứ mỗi năm tăng thêm 03 tháng đối với lao động nam cho đến khi đủ 62 tuổi vào năm 2028 và cứ mỗi năm tăng thêm 04 tháng đối với lao động nữ cho đến khi đủ 60 tuổi vào năm 2035"
+  },
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-042",
+  "verdict": "drop",
+  "criteria_failed": [
+   "1-gold_unverifiable"
+  ],
+  "tags": [
+   "currency",
+   "source_on_hold",
+   "ocr_needed"
+  ],
+  "finding": "Source sup-021 is in on_hold.json (NEEDS_OCR): evidence file=null, pages=null, no quote ('Biểu mức thu'); guid_75-2022-TT-BTC has no text layer. TT 75/2022 status UNVERIFIED (audit row 20: TT 117/2026/TT-BTC may amend), and the source question was phrased 'hiện nay' (the paraphrase silently dropped it and added 'mỗi lần'). Gold 7.000 online / 15.000 direct cannot be checked.",
+  "proposed_patch": {
+   "action": "hold until OCR; then add file/pages/quote and a question_date inside TT 75/2022 window (e.g. 2025-06-01) if still unamended"
+  },
+  "confidence": 0.65,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-043",
+  "verdict": "drop",
+  "criteria_failed": [
+   "6-alqac_leakage"
+  ],
+  "tags": [
+   "alqac_fact_overlap"
+  ],
+  "finding": "Inherits the problem of source v2-cov-001 (alqac_0914/0958 same Dieu 12 facts); drop if the source is dropped. Meaning identical to source otherwise.",
+  "proposed_patch": {
+   "action": "drop with v2-cov-001"
+  },
+  "confidence": 0.55,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-044",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency",
+   "alqac_same_article"
+  ],
+  "finding": "Meaning identical to v2-cov-003 (khoản 3 Dieu 26: localisation + office). Evidence identical (both quotes in Dieu 26.3, pp24-25). Source law replaced by 116/2025 from 2026-07-01: inherit question_date.",
+  "proposed_patch": {
+   "question_date": "2025-06-01"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-045",
+  "verdict": "fix",
+  "criteria_failed": [
+   "2-ambiguity"
+  ],
+  "tags": [
+   "currency",
+   "ambiguity"
+  ],
+  "finding": "Meaning identical to v2-cov-005, therefore inherits its issues: 'phổ cập THCS' vs 'bắt buộc' ambiguity and Luật GD amended by 123/2025 from 2026-01-01.",
+  "proposed_patch": {
+   "note": "inherit source patch from v2-cov-005 (add 'theo khoản 1 Điều 14' and question_date 2025-06-01)",
+   "question_date": "2025-06-01"
+  },
+  "confidence": 0.6,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-046",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Meaning identical to v2-cov-006; 'trẻ bao nhiêu tuổi thì được vào lớp 1' = tuổi vào học. Evidence = source, pp11-12 span.",
+  "proposed_patch": {
+   "question_date": "2025-06-01 (optional)"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-047",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "No-diacritic and readable; adds 'bằng cấp hay chứng chỉ' (answer still 'chứng chỉ nghiệp vụ HDV nội địa'). Same as v2-cov-007.",
+  "proposed_patch": {},
+  "confidence": 0.82,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-048",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Same as v2-cov-009; 'thuê' = 'tuyển', 'chưa từng xâm hại trẻ em' compresses the lý lịch tư pháp + cam kết but asks the same documents.",
+  "proposed_patch": {},
+  "confidence": 0.82,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-049",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency"
+  ],
+  "finding": "Same as v2-cov-011; '70% lương' without 'của công việc đó' is implied by probation context. NĐ 12/2022 replaced by NĐ 283/2026 from 2026-09-10; question names the decree but present tense.",
+  "proposed_patch": {
+   "question_date": "2025-06-01"
+  },
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-050",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low"
+  ],
+  "finding": "Same as v2-cov-013; 'Vợ tôi vừa sinh' dropped (irrelevant), answer unchanged.",
+  "proposed_patch": {},
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-051",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Same as v2-cov-015.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-052",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency"
+  ],
+  "finding": "Same as v2-cov-019. NĐ 115/2020 replaced by NĐ 259/2026 from 2026-07-01.",
+  "proposed_patch": {
+   "question_date": "2025-06-01"
+  },
+  "confidence": 0.85,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-053",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Same as v2-cov-023 (vùng III 4.140.000 / 20.000, NĐ 293/2025 in force). Near-pair with sup-008 (NĐ 74/2024 vùng I) is only template-similar, different facts.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-054",
+  "verdict": "fix",
+  "criteria_failed": [
+   "3-meaning_not_identical"
+  ],
+  "tags": [
+   "wording_precision"
+  ],
+  "finding": "'cách nhau như thế nào' asks about the interval between two points, source asked 'khác nhau thế nào' (definitions). The answer (end of month vs first day of next month) still serves but scope shifts; also 'bắt đầu hưởng lương hưu' vs 'hưởng chế độ hưu trí'.",
+  "proposed_patch": {
+   "question": "Theo Nghị định 135/2020, \"thời điểm nghỉ hưu\" và \"thời điểm bắt đầu hưởng lương hưu\" khác nhau như thế nào?"
+  },
+  "confidence": 0.65,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-055",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "No-diacritic readable; same as v2-cov-026.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-056",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [],
+  "finding": "Same as v2-cov-030.",
+  "proposed_patch": {},
+  "confidence": 0.88,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-057",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_same_article"
+  ],
+  "finding": "Same as v2-cov-033; 'còn ràng buộc tôi' is a fair synonym of 'còn hiệu lực với người thừa kế'.",
+  "proposed_patch": {},
+  "confidence": 0.82,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-058",
+  "verdict": "drop",
+  "criteria_failed": [
+   "6-alqac_leakage",
+   "3-meaning_not_identical"
+  ],
+  "tags": [
+   "currency",
+   "alqac_fact_overlap"
+  ],
+  "finding": "Inherits the leakage of source v2-cov-034 (alqac_0407, same Dieu 29.2 45-ngày fact). Additionally the word 'đơn phương' was dropped from 'chấm dứt hợp đồng' (the Dieu 29 scenario is unilateral termination). Luật Viên chức 2010 replaced by 129/2025 from 2026-07-01.",
+  "proposed_patch": {
+   "action": "drop with v2-cov-034"
+  },
+  "confidence": 0.75,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-059",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "alqac_same_clause"
+  ],
+  "finding": "Same as v2-cov-036 ('phim gắn nhãn K' = loại K). Dieu 32.1 shares clause with alqac_0033/0203 (loại C), different fact.",
+  "proposed_patch": {},
+  "confidence": 0.8,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ },
+ {
+  "id": "v2-para-060",
+  "verdict": "pass",
+  "criteria_failed": [],
+  "tags": [
+   "currency_low",
+   "alqac_same_clause"
+  ],
+  "finding": "Same as v2-cov-037; 'chậm nhất lúc nào' = 'trước mấy giờ'. Same clause as alqac_0173 (22h branch); this tests after-23h branch.",
+  "proposed_patch": {},
+  "confidence": 0.75,
+  "files": [
+   "F:\\RAG\\work\\questions\\v2_drafts\\paraphrase.json"
+  ]
+ }
+]

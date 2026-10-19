@@ -1,0 +1,379 @@
+[
+  {
+    "id": "e2-001",
+    "question": "Vợ chồng tôi ly hôn, bản án phúc thẩm có hiệu lực ngày 10/03/2025. Ngôi nhà chúng tôi ở suốt 8 năm là tài sản riêng của chồng tôi (anh ấy được bố tặng cho riêng trước khi kết hôn, sổ đỏ chỉ đứng tên anh ấy). Tôi không có nhà nào khác, thu nhập khoảng 7 triệu đồng/tháng, lại đang nuôi cháu nhỏ nên rất khó thuê chỗ ở mới. Chồng tôi nói nhà là tài sản riêng nên tôi phải ra đi trong 30 ngày; trước khi ly hôn chúng tôi không có thỏa thuận nào về việc tôi ở lại. Xin hỏi tôi có quyền lưu cư không, và nếu có thì được ở đến khi nào?",
+    "answer": "Có. Nhà ở thuộc sở hữu riêng của vợ hoặc chồng nhưng đã được đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; tuy nhiên, nếu người kia có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp hai bên có thỏa thuận khác (Điều 63 Luật Hôn nhân và gia đình 2014). Trường hợp của chị, hai bên không có thỏa thuận khác và chị có khó khăn về chỗ ở, nên chị được lưu cư đến ngày 10/09/2025 (06 tháng kể từ ngày bản án ly hôn có hiệu lực). Việc nhà thuộc sở hữu riêng của anh ấy không làm mất quyền lưu cư này; hết thời hạn đó thì chị phải trả lại nhà, trừ khi các bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "63",
+        "start_page": 19,
+        "end_page": 19,
+        "quote": "Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp các bên có thỏa thuận khác."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ của Điều 63: nhà là tài sản riêng nhưng người có khó khăn về chỗ ở vẫn được lưu cư 06 tháng, trừ khi có thỏa thuận khác. Distractor: chồng chỉ cho 30 ngày và viện dẫn quyền sở hữu riêng; tình huống không có thỏa thuận nên ngoại lệ 'trừ trường hợp các bên có thỏa thuận khác' không áp dụng. Gold pair 52/2014/QH13 - Điều 63 chưa dùng trong exception cũ.",
+    "key_facts": [
+      "Nhà là tài sản riêng của chồng và đã được đưa vào sử dụng chung",
+      "Hai bên không có thỏa thuận khác về việc lưu cư",
+      "Người vợ có khó khăn về chỗ ở",
+      "Được quyền lưu cư 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt",
+      "Bản án có hiệu lực 10/03/2025 nên thời hạn lưu cư đến 10/09/2025"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2014/QH13",
+      "article_id": "63"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending"
+  },
+  {
+    "id": "e2-002",
+    "question": "Vợ chồng tôi lập văn bản chia tài sản chung trong thời kỳ hôn nhân, ghi rõ việc chia có hiệu lực từ ngày 01/10/2024. Trước đó, ngày 20/06/2024, vợ chồng tôi cùng ký hợp đồng thế chấp thửa đất (sau này được chia cho anh ấy) cho ngân hàng để vay 2 tỷ đồng; hợp đồng thế chấp đã được đăng ký. Nay ngân hàng yêu cầu xử lý tài sản để thu nợ. Tôi nói tài sản đã chia cho chồng từ 01/10/2024 nên khoản vay và việc thế chấp không còn liên quan đến tôi; vợ chồng tôi cũng đã thỏa thuận riêng là anh ấy chịu toàn bộ khoản nợ này. Ngân hàng không đồng ý. Hỏi quyền, nghĩa vụ của ngân hàng phát sinh từ hợp đồng thế chấp trước ngày chia tài sản có hiệu lực có còn giá trị pháp lý không?",
+    "answer": "Có. Theo khoản 4 Điều 39 Luật Hôn nhân và gia đình 2014, quyền, nghĩa vụ về tài sản giữa vợ, chồng với người thứ ba phát sinh trước thời điểm việc chia tài sản chung có hiệu lực vẫn có giá trị pháp lý, trừ trường hợp các bên có thỏa thuận khác. Hợp đồng thế chấp ngày 20/06/2024 phát sinh trước mốc 01/10/2024 nên quyền của ngân hàng vẫn có giá trị; việc chia tài sản sau đó không làm mất quyền xử lý tài sản thế chấp. Thỏa thuận riêng giữa vợ chồng rằng anh ấy chịu toàn bộ khoản nợ không phải là thỏa thuận với ngân hàng, nên không thuộc ngoại lệ 'các bên có thỏa thuận khác' và không đương nhiên ràng buộc ngân hàng.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "39",
+        "clause": "1",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Thời điểm có hiệu lực của việc chia tài sản chung của vợ chồng là thời điểm do vợ chồng thỏa thuận và được ghi trong văn bản; nếu trong văn bản không xác định thời điểm có hiệu lực thì thời điểm có hiệu lực được tính từ ngày lập văn bản."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "39",
+        "clause": "4",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Quyền, nghĩa vụ về tài sản giữa vợ, chồng với người thứ ba phát sinh trước thời điểm việc chia tài sản chung có hiệu lực vẫn có giá trị pháp lý, trừ trường hợp các bên có thỏa thuận khác."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ khoản 4 Điều 39: quyền của người thứ ba phát sinh trước thời điểm chia có hiệu lực vẫn có giá trị. Distractor: thỏa thuận nội bộ vợ chồng về người chịu nợ không phải thỏa thuận với ngân hàng, nên không rơi vào 'trừ trường hợp các bên có thỏa thuận khác'. Gold pair 52/2014/QH13 - Điều 39 chưa dùng.",
+    "key_facts": [
+      "Văn bản chia tài sản chung ghi hiệu lực từ 01/10/2024",
+      "Hợp đồng thế chấp ngày 20/06/2024 do cả hai vợ chồng ký, trước thời điểm chia có hiệu lực",
+      "Quyền của ngân hàng là quyền, nghĩa vụ với người thứ ba",
+      "Không có thỏa thuận khác giữa vợ chồng với ngân hàng",
+      "Quyền, nghĩa vụ của ngân hàng vẫn có giá trị pháp lý sau khi chia tài sản"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2014/QH13",
+      "article_id": "39"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending"
+  },
+  {
+    "id": "e2-003",
+    "question": "Vợ chồng tôi hiếm muộn, năm 2019 vợ tôi sinh con gái bằng kỹ thuật thụ tinh trong ống nghiệm với tinh trùng của một người bạn cho tặng theo đúng quy trình tại bệnh viện. Cháu sinh ra trong thời kỳ hôn nhân, giấy khai sinh ghi tôi là cha. Nay người cho tinh trùng yêu cầu Tòa án xác định anh ta là cha đẻ của cháu vì có kết quả ADN trùng khớp, đồng thời đòi quyền thăm nom. Vợ chồng tôi không đồng ý. Hỏi người cho tinh trùng có được xác định là cha của cháu không, và kết quả ADN có làm thay đổi việc xác định cha, mẹ không?",
+    "answer": "Không. Việc sinh con bằng kỹ thuật hỗ trợ sinh sản không làm phát sinh quan hệ cha, mẹ và con giữa người cho tinh trùng, cho noãn, cho phôi với người con được sinh ra (khoản 3 Điều 93 Luật Hôn nhân và gia đình 2014). Khoản 1 Điều 93 dẫn chiếu việc xác định cha, mẹ theo Điều 88; cháu sinh ra trong thời kỳ hôn nhân nên là con chung của vợ chồng, và người cho tinh trùng không thể chỉ dựa vào kết quả ADN để được xác định là cha. Vì vậy anh ta không có quyền thăm nom với tư cách cha đẻ.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "89",
+        "clause": "1",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Người không được nhận là cha, mẹ của một người có thể yêu cầu Tòa án xác định người đó là con mình."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "93",
+        "clause": "1",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Trong trường hợp người vợ sinh con bằng kỹ thuật hỗ trợ sinh sản thì việc xác định cha, mẹ được áp dụng theo quy định tại Điều 88 của Luật này."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "93",
+        "clause": "3",
+        "start_page": 28,
+        "end_page": 28,
+        "quote": "Việc sinh con bằng kỹ thuật hỗ trợ sinh sản không làm phát sinh quan hệ cha, mẹ và con giữa người cho tinh trùng, cho noãn, cho phôi với người con được sinh ra."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Quy định chung về xác định cha, mẹ (Điều 88, Điều 89) có thể khiến người cho tinh trùng tưởng mình có quyền yêu cầu xác định cha; ngoại lệ khoản 3 Điều 93 loại trừ quan hệ cha, mẹ - con với người cho tinh trùng. ADN không làm thay đổi kết quả. Gold pair 52/2014/QH13 - Điều 93 chưa dùng.",
+    "key_facts": [
+      "Sinh con bằng kỹ thuật hỗ trợ sinh sản",
+      "Người cho tinh trùng không phát sinh quan hệ cha, mẹ và con với đứa trẻ",
+      "Trẻ sinh ra trong thời kỳ hôn nhân là con chung của vợ chồng",
+      "Kết quả ADN trùng khớp không làm phát sinh quan hệ cha con",
+      "Người cho tinh trùng không có quyền thăm nom với tư cách cha đẻ"
+    ],
+    "subtype": "exception_other_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2014/QH13",
+      "article_id": "93"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending"
+  },
+  {
+    "id": "e2-004",
+    "question": "Vợ chồng tôi cùng góp vốn mở xưởng may và đăng ký hộ kinh doanh 'M-N' tại xã. Trước khi đăng ký, ngày 05/02/2024, chúng tôi lập văn bản thỏa thuận (có xác nhận của UBND xã) rằng chỉ anh M là người đại diện duy nhất của hộ kinh doanh, chị N không được nhân danh hộ kinh doanh ký hợp đồng. Ngày 10/06/2024, chị N tự ký hợp đồng mua 300 triệu đồng vải với Công ty V, ghi 'đại diện hộ kinh doanh M-N'; trước khi ký, chị N đã cho Công ty V xem bản thỏa thuận nói trên. Công ty V nay đòi anh M thanh toán vì cho rằng vợ chồng kinh doanh chung thì đương nhiên là người đại diện hợp pháp của nhau. Hỏi chị N có phải là người đại diện hợp pháp của anh M trong quan hệ mua bán này không, và Công ty V có thể chỉ dựa vào quan hệ vợ chồng để buộc anh M chịu trách nhiệm không?",
+    "answer": "Không. Khoản 1 Điều 25 Luật Hôn nhân và gia đình 2014 quy định vợ, chồng trực tiếp tham gia quan hệ kinh doanh chung là người đại diện hợp pháp của nhau trong quan hệ kinh doanh đó, nhưng có ngoại lệ: trừ trường hợp trước khi tham gia quan hệ kinh doanh, vợ chồng có thỏa thuận khác. Văn bản ngày 05/02/2024 là thỏa thuận lập trước khi tham gia quan hệ kinh doanh, xác định chỉ anh M đại diện; Công ty V đã biết thỏa thuận này khi ký hợp đồng. Vì vậy chị N không phải là người đại diện hợp pháp của anh M trong quan hệ mua bán đó, và Công ty V không thể chỉ dựa vào quy tắc đại diện đương nhiên giữa vợ chồng để buộc anh M chịu trách nhiệm. Trách nhiệm của chị N và hộ kinh doanh được xác định theo hợp đồng và pháp luật có liên quan.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "25",
+        "clause": "1",
+        "start_page": 9,
+        "end_page": 9,
+        "quote": "Trong trường hợp vợ, chồng kinh doanh chung thì vợ, chồng trực tiếp tham gia quan hệ kinh doanh là người đại diện hợp pháp của nhau trong quan hệ kinh doanh đó, trừ trường hợp trước khi tham gia quan hệ kinh doanh, vợ chồng có thỏa thuận khác hoặc Luật này và các luật liên quan có quy định khác."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ tại khoản 1 Điều 25: thỏa thuận khác lập trước khi tham gia quan hệ kinh doanh loại trừ quy tắc vợ chồng đương nhiên đại diện cho nhau. Distractor: Công ty V viện dẫn quy tắc đại diện đương nhiên; tình huống có văn bản thỏa thuận trước và bên thứ ba đã biết. Gold pair 52/2014/QH13 - Điều 25 chưa dùng.",
+    "key_facts": [
+      "Vợ chồng cùng kinh doanh chung và đăng ký hộ kinh doanh",
+      "Có văn bản thỏa thuận trước khi tham gia quan hệ kinh doanh: chỉ anh M đại diện",
+      "Chị N tự ký hợp đồng nhân danh hộ kinh doanh",
+      "Công ty V đã biết thỏa thuận khi ký hợp đồng",
+      "Có thỏa thuận khác nên chị N không phải người đại diện hợp pháp của anh M"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2014/QH13",
+      "article_id": "25"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending"
+  },
+  {
+    "id": "e2-005",
+    "question": "Tôi sinh ngày 15/08/2001. Tháng 9/2018, khi tôi mới 17 tuổi (giấy tờ khi đó ghi nhầm năm sinh), tôi và anh B sinh năm 1997 kết hôn tại Trung Quốc; cơ quan có thẩm quyền Trung Quốc đã đăng ký theo pháp luật Trung Quốc. Năm 2019 chúng tôi về Việt Nam sinh sống, có con chung sinh năm 2020. Nay tôi 24 tuổi, vợ chồng vẫn tự nguyện chung sống và muốn ghi việc kết hôn vào sổ đăng ký kết hôn tại Việt Nam. UBND cấp huyện nói việc kết hôn vi phạm điều kiện tuổi của Luật Hôn nhân và gia đình Việt Nam tại thời điểm kết hôn nên không công nhận. Hỏi việc từ chối đó có đúng không?",
+    "answer": "Không thể chỉ căn cứ vào việc vi phạm điều kiện tuổi tại thời điểm kết hôn để từ chối. Điểm b khoản 1 Điều 36 Nghị định 126/2014/NĐ-CP yêu cầu các bên tuân theo quy định về điều kiện kết hôn của pháp luật Việt Nam tại thời điểm kết hôn, nhưng ngay sau đó có ngoại lệ: nếu vào thời điểm yêu cầu công nhận, hậu quả của vi phạm đã được khắc phục hoặc việc công nhận kết hôn có lợi để bảo vệ quyền lợi của phụ nữ và trẻ em thì việc kết hôn vẫn được công nhận tại Việt Nam. Ở đây, đến năm 2025 chị đã 24 tuổi, hai vợ chồng vẫn tự nguyện chung sống và có con chung sinh năm 2020; cơ quan đăng ký phải xem xét các điều kiện của ngoại lệ này (hậu quả đã được khắc phục và/hoặc việc công nhận có lợi cho mẹ và con) trước khi quyết định, không được từ chối máy móc chỉ vì đã từng vi phạm tuổi khi kết hôn.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "law_id": "126/2014/NĐ-CP",
+        "article_id": "36",
+        "clause": "1.b",
+        "start_page": 17,
+        "end_page": 17,
+        "quote": "Vào thời điểm kết hôn, các bên tuân theo quy định về điều kiện kết hôn của Luật Hôn nhân và gia đình Việt Nam;"
+      },
+      {
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "law_id": "126/2014/NĐ-CP",
+        "article_id": "36",
+        "clause": "1.b",
+        "start_page": 17,
+        "end_page": 17,
+        "quote": "Trong trường hợp có vi phạm pháp luật Việt Nam về điều kiện kết hôn, nhưng vào thời điểm yêu cầu công nhận việc kết hôn, hậu quả của vi phạm đó đã được khắc phục hoặc việc công nhận kết hôn là có lợi để bảo vệ quyền lợi của phụ nữ và trẻ em thì việc kết hôn đó cũng được công nhận tại Việt Nam."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ tại điểm b khoản 1 Điều 36: vi phạm điều kiện kết hôn của pháp luật Việt Nam vẫn được công nhận nếu hậu quả đã khắc phục hoặc việc công nhận có lợi cho phụ nữ và trẻ em. Distractor: UBND huyện chỉ đọc điều kiện chung tại điểm b mà bỏ qua ngoại lệ ngay sau đó. Gold pair 126/2014/NĐ-CP - Điều 36 chưa dùng.",
+    "key_facts": [
+      "Kết hôn tại Trung Quốc năm 2018, phù hợp pháp luật nước ngoài",
+      "Tại thời điểm kết hôn, người vợ 17 tuổi, vi phạm điều kiện kết hôn của pháp luật Việt Nam",
+      "Năm 2025 người vợ đã 24 tuổi, hai bên tự nguyện chung sống",
+      "Có con chung sinh năm 2020",
+      "Ngoại lệ: hậu quả vi phạm đã khắc phục hoặc việc công nhận có lợi để bảo vệ quyền lợi của phụ nữ và trẻ em",
+      "Phải xét ngoại lệ trước khi từ chối công nhận"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "126/2014/NĐ-CP",
+      "article_id": "36"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending"
+  },
+  {
+    "id": "e2-006",
+    "question": "Năm 2022, chị H cho con gái 6 tuổi làm con nuôi của vợ chồng bà T. Trước khi giao nhận, chị H và vợ chồng bà T lập văn bản thỏa thuận (có xác nhận của UBND xã) rằng chị H tiếp tục quản lý thửa đất mà cháu được hưởng thừa kế từ ông nội (đã đăng ký mang tên cháu), thu hoa lợi để lo cho cháu; cha mẹ nuôi đồng ý. Nay cháu 9 tuổi, chị H muốn tiếp tục quản lý thửa đất và thu hoa lợi để lo cho cháu. Vợ chồng bà T nói từ ngày giao nhận con nuôi, chị H không còn quyền quản lý, định đoạt tài sản riêng của cháu. Hỏi thỏa thuận đó có được pháp luật tôn trọng không, chị H có còn quyền quản lý tài sản riêng của con không?",
+    "answer": "Có, trong phạm vi đã thỏa thuận. Khoản 4 Điều 24 Luật Nuôi con nuôi 2010 quy định kể từ ngày giao nhận con nuôi, cha mẹ đẻ không còn quyền, nghĩa vụ chăm sóc, nuôi dưỡng, cấp dưỡng, đại diện theo pháp luật, bồi thường thiệt hại, quản lý, định đoạt tài sản riêng đối với con đã cho làm con nuôi, nhưng có ngoại lệ: trừ trường hợp giữa cha mẹ đẻ và cha mẹ nuôi có thỏa thuận khác. Văn bản lập trước khi giao nhận, có xác nhận của UBND xã, thể hiện rõ việc chị H tiếp tục quản lý thửa đất riêng của cháu, nên quyền quản lý đó vẫn được tôn trọng. Tuy nhiên, chị H chỉ được làm trong phạm vi thỏa thuận là quản lý và thu hoa lợi vì lợi ích của cháu; việc định đoạt như bán, chuyển nhượng đất không nằm trong thỏa thuận nên chị H không được tự mình thực hiện. Các quyền, nghĩa vụ khác của cha mẹ đẻ vẫn chấm dứt theo khoản 4 Điều 24.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+        "law_id": "52/2010/QH12",
+        "article_id": "24",
+        "clause": "4",
+        "start_page": 9,
+        "end_page": 9,
+        "quote": "Trừ trường hợp giữa cha mẹ đẻ và cha mẹ nuôi có thỏa thuận khác, kể từ ngày giao nhận con nuôi, cha mẹ đẻ không còn quyền, nghĩa vụ chăm sóc, nuôi dưỡng, cấp dưỡng, đại diện theo pháp luật, bồi thường thiệt hại, quản lý, định đoạt tài sản riêng đối với con đã cho làm con nuôi."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ ngay đầu khoản 4 Điều 24: cha mẹ đẻ và cha mẹ nuôi có thể thỏa thuận khác về các quyền, nghĩa vụ nêu trên. Distractor: cha mẹ nuôi chỉ đọc phần sau dấu phẩy của khoản 4, bỏ qua mệnh đề 'trừ trường hợp...'. Câu hỏi giới hạn ở đúng phạm vi thỏa thuận (quản lý, thu hoa lợi), không đồng nghĩa mẹ đẻ có quyền định đoạt. Gold pair 52/2010/QH12 - Điều 24 chưa dùng.",
+    "key_facts": [
+      "Cho con gái 6 tuổi làm con nuôi, đã giao nhận năm 2022",
+      "Có văn bản thỏa thuận giữa cha mẹ đẻ và cha mẹ nuôi trước khi giao nhận",
+      "Nội dung thỏa thuận: mẹ đẻ tiếp tục quản lý thửa đất riêng của con, thu hoa lợi vì lợi ích của con",
+      "Ngoại lệ tại khoản 4 Điều 24: các bên có thỏa thuận khác",
+      "Mẹ đẻ chỉ có quyền trong phạm vi thỏa thuận; không có quyền định đoạt đất"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2010/QH12",
+      "article_id": "24"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending"
+  },
+  {
+    "id": "e2-007",
+    "question": "Anh X là công dân Việt Nam, hộ khẩu thường trú tại xã A, huyện biên giới L (Lạng Sơn). Chị Y là công dân Trung Quốc, thường trú tại khu vực biên giới đối diện. Hai người quen nhau nhiều năm, đều thường trú ở khu vực biên giới và muốn đăng ký kết hôn lần đầu tại Việt Nam. Họ nộp hồ sơ tại UBND huyện L. UBND huyện tiếp nhận, sau đó trả hồ sơ và hướng dẫn xuống UBND xã A đăng ký, vì cho rằng cả hai đều thường trú ở khu vực biên giới. Hỏi việc trả hồ sơ và hướng dẫn xuống UBND xã A có đúng thẩm quyền không?",
+    "answer": "Đúng. Khoản 2 Điều 7 Luật Hộ tịch 2014 quy định UBND cấp huyện đăng ký hộ tịch trong các trường hợp có yếu tố nước ngoài, nhưng loại trừ trường hợp quy định tại điểm d khoản 1 Điều này. Điểm d khoản 1 quy định UBND cấp xã đăng ký kết hôn của công dân Việt Nam thường trú ở khu vực biên giới với công dân của nước láng giềng thường trú ở khu vực biên giới với Việt Nam (cùng với khai sinh, nhận cha, mẹ, con và khai tử trong các trường hợp tương ứng). Anh X thường trú tại xã biên giới A, chị Y thường trú tại khu vực biên giới đối diện, nên việc kết hôn thuộc điểm d khoản 1; thẩm quyền đăng ký là UBND xã A, không phải UBND huyện L. Việc huyện trả hồ sơ và hướng dẫn xuống xã là đúng. Nếu một trong hai người không thường trú ở khu vực biên giới thì mới thuộc thẩm quyền UBND cấp huyện theo khoản 2.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "7",
+        "clause": "2",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Ủy ban nhân dân cấp huyện đăng ký hộ tịch trong các trường hợp sau, trừ trường hợp quy định tại điểm d khoản 1 Điều này:"
+      },
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "7",
+        "clause": "1.d",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Đăng ký khai sinh cho trẻ em sinh ra tại Việt Nam có cha hoặc mẹ là công dân Việt Nam thường trú tại khu vực biên giới, còn người kia là công dân của nước láng giềng thường trú tại khu vực biên giới với Việt Nam; kết hôn, nhận cha, mẹ, con của công dân Việt Nam thường trú ở khu vực biên giới với công dân của nước láng giềng thường trú ở khu vực biên giới với Việt Nam; khai tử cho người nước ngoài cư trú ổn định lâu dài tại khu vực biên giới của Việt Nam."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ tại điểm d khoản 1 Điều 7, được khoản 2 nhắc lại bằng mệnh đề 'trừ trường hợp quy định tại điểm d khoản 1 Điều này'. Distractor: thấy yếu tố nước ngoài là nghĩ ngay đến thẩm quyền huyện. Gold pair 60/2014/QH13 - Điều 7 chưa dùng.",
+    "key_facts": [
+      "Công dân Việt Nam thường trú tại xã biên giới",
+      "Công dân Trung Quốc thường trú tại khu vực biên giới đối diện",
+      "Đăng ký kết hôn lần đầu tại Việt Nam",
+      "Sự kiện thuộc điểm d khoản 1 Điều 7",
+      "Khoản 2 loại trừ trường hợp điểm d khoản 1 khỏi thẩm quyền UBND cấp huyện",
+      "Thẩm quyền thuộc UBND cấp xã"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "dan_su",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "60/2014/QH13",
+      "article_id": "7"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending"
+  },
+  {
+    "id": "e2-008",
+    "question": "Sau khi ly hôn, anh A không tự nguyện cấp dưỡng cho con gái 7 tuổi đang ở với chị B. Chị B nhiều lần nhắc nhưng anh A trốn tránh. Hội Liên hiệp Phụ nữ xã nơi chị B cư trú làm văn bản yêu cầu Tòa án nhân dân huyện buộc anh A thực hiện nghĩa vụ cấp dưỡng. Tòa án thụ lý nhưng yêu cầu Hội nộp tạm ứng lệ phí 300.000 đồng và nói Hội sẽ phải chịu lệ phí sơ thẩm vì là người yêu cầu, bất kể Tòa án có chấp nhận hay không. Hội cho rằng trường hợp này không phải nộp. Hỏi Hội có phải nộp tạm ứng lệ phí và chịu lệ phí Tòa án không?",
+    "answer": "Không. Khoản 1 Điều 37 Nghị quyết 326/2016/UBTVQH14 quy định người yêu cầu Tòa án giải quyết việc dân sự phải chịu lệ phí sơ thẩm không phụ thuộc vào việc Tòa án chấp nhận hay không chấp nhận đơn, trừ trường hợp không phải chịu lệ phí hoặc được miễn. Điểm d khoản 2 Điều 11 Nghị quyết này quy định cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó theo khoản 2 Điều 119 Luật Hôn nhân và gia đình thì không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án. Hội Liên hiệp Phụ nữ là một trong các tổ chức có quyền yêu cầu theo khoản 2 Điều 119 Luật Hôn nhân và gia đình, nên thuộc ngoại lệ này. Vì vậy Tòa án không được yêu cầu Hội nộp tạm ứng lệ phí và Hội không phải chịu lệ phí sơ thẩm.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+        "law_id": "326/2016/UBTVQH14",
+        "article_id": "37",
+        "clause": "1",
+        "start_page": 14,
+        "end_page": 14,
+        "quote": "Người yêu cầu Tòa án giải quyết việc dân sự phải chịu lệ phí sơ thẩm không phụ thuộc vào việc Tòa án chấp nhận hay không chấp nhận đơn yêu cầu của họ, trừ trường hợp không phải chịu lệ phí Tòa án hoặc được miễn nộp tiền lệ phí Tòa án theo quy định của Nghị quyết này."
+      },
+      {
+        "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+        "law_id": "326/2016/UBTVQH14",
+        "article_id": "11",
+        "clause": "2",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "Những trường hợp sau đây không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án:"
+      },
+      {
+        "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+        "law_id": "326/2016/UBTVQH14",
+        "article_id": "11",
+        "clause": "2.d",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật; thay đổi người trực tiếp nuôi con; hạn chế quyền của cha, mẹ đối với con chưa thành niên; buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó theo quy định tại khoản 2 Điều 10, khoản 5 Điều 84, khoản 2 Điều 86, khoản 2 Điều 119 của Luật hôn nhân và gia đình; cơ quan nhà nước yêu cầu Tòa án cung cấp bản sao, trích lục bản án;"
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "119",
+        "clause": "2",
+        "start_page": 35,
+        "end_page": 35,
+        "quote": "Cá nhân, cơ quan, tổ chức sau đây, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó: a) Người thân thích; b) Cơ quan quản lý nhà nước về gia đình; c) Cơ quan quản lý nhà nước về trẻ em; d) Hội liên hiệp phụ nữ."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Quy định chung tại khoản 1 Điều 37 NQ 326 buộc người yêu cầu chịu lệ phí sơ thẩm; ngoại lệ tại điểm d khoản 2 Điều 11 miễn cả tạm ứng lệ phí và lệ phí cho cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu cấp dưỡng. Hội LHPN có thẩm quyền theo điểm d khoản 2 Điều 119 HNGĐ 2014. Distractor: Tòa án áp dụng máy móc khoản 1 Điều 37, bỏ qua Điều 11. Gold pair 326/2016/UBTVQH14 - Điều 11 chưa dùng.",
+    "key_facts": [
+      "Hội Liên hiệp Phụ nữ xã yêu cầu Tòa án buộc anh A cấp dưỡng",
+      "Hội Liên hiệp Phụ nữ là tổ chức có thẩm quyền theo khoản 2 Điều 119 Luật Hôn nhân và gia đình",
+      "Yêu cầu thuộc điểm d khoản 2 Điều 11 Nghị quyết 326",
+      "Không phải nộp tiền tạm ứng lệ phí Tòa án",
+      "Không phải chịu lệ phí Tòa án"
+    ],
+    "subtype": "exception_other_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "326/2016/UBTVQH14",
+      "article_id": "11"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending"
+  }
+]

@@ -1,0 +1,39 @@
+== GOLD RECALL DETAIL (content tokens, stopwords removed) ==
+alqac_1404 dev content_recall=0.86 missing=['cộng', 'hòa', 'xã', 'hội', 'chủ', 'nghĩa', 'việt', 'nam'] gold='Việc đại diện cho Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở trung ươ'
+alqac_1411 test content_recall=0.878 missing=['công', 'nhận', 'đủ', 'kiện', 'sau', 'đây'] gold='Một tổ chức được công nhận là pháp nhân khi có đủ các điều kiện sau đây:\n\na) Được thành lậ'
+alqac_1021 dev content_recall=0.923 missing=['kể'] gold='03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của '
+alqac_1423 test content_recall=0.931 missing=['sau', 'đây'] gold='Pháp nhân giải thể trong trường hợp sau đây:\n\na) Theo quy định của điều lệ;\n\nb) Theo quyết'
+alqac_1425 test content_recall=0.932 missing=['chịu', 'mình', 'xác', 'lập', 'sau', 'đây'] gold='1. Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở Trung ương, ở địa phươn'
+alqac_1424 test content_recall=0.933 missing=['sau', 'đây'] gold='1. Pháp nhân chấm dứt tồn tại trong trường hợp sau đây:\n\na) Hợp nhất, sáp nhập, chia, chuy'
+alqac_1413 test content_recall=0.935 missing=['bao', 'gồm'] gold='Bất động sản bao gồm:\n\na) Đất đai;\n\nb) Nhà, công trình xây dựng gắn liền với đất đai;\n\nc) '
+alqac_1397 dev content_recall=0.963 missing=['bao', 'gồm'] gold='a) Hình ảnh được sử dụng vì lợi ích quốc gia, dân tộc, lợi ích công cộng;\n\nb) Hình ảnh đượ'
+alqac_1385 dev content_recall=0.971 missing=['khó', 'khăn'] gold='1. Người thành niên do tình trạng thể chất hoặc tinh thần mà không đủ khả năng nhận thức, '
+items content_recall<1: 9 / 214
+
+== PER-BULLET SUPPORT: evidence article vs whole law ==
+alqac_1413 b0 art=0 law=0 :: Đất đai (Điều 107 khoản 1 điểm a BLDS 2015)
+alqac_0492 b2 art=0.13 law=0.13 :: Áp dụng vào tình huống: anh Nguyễn Văn C thường xuyên chung sống với mẹ tại Tuyên Quang nên nơi cư trú là Tuyên Quang (Điều 41 khoản 1)
+alqac_1078 b1 art=0.19 law=0.19 :: Thời hiệu tính từ các mốc quy định tại các điểm a đến đ khoản 1 Điều 132 (Điều 132 khoản 1)
+alqac_1358 b2 art=0.22 law=0.35 :: Áp dụng tương tự pháp luật là biện pháp được áp dụng khi thiếu thỏa thuận, thiếu quy định pháp luật và thiếu tập quán (Điều 6 khoản 1)
+alqac_1151 b1 art=0.24 law=0.35 :: Căn cứ chấm dứt: phạm tội hoặc vi phạm hành chính dẫn đến tịch thu, sung quỹ nhà nước (Điều 244)
+alqac_1414 b2 art=0.18 law=0.36 :: Hoa lợi và lợi tức là các khoản thu được từ tài sản (Điều 109)
+alqac_1427 b2 art=0.18 law=0.36 :: Hoa lợi và lợi tức là các khoản thu được từ tài sản (Điều 109)
+alqac_1396 b4 art=0.33 law=0.42 :: Không cần sự đồng ý khi sử dụng hình ảnh từ hoạt động công cộng mà không làm tổn hại danh dự, nhân phẩm, uy tín (Điều 32 khoản 2 điểm b)
+alqac_1027 b2 art=0.42 law=0.42 :: Người lập di chúc phải minh mẫn, sáng suốt khi lập di chúc; không bị lừa dối, đe dọa, cưỡng ép (Điều 630 khoản 1 điểm a)
+alqac_1080 b1 art=0.43 law=0.43 :: Giao dịch quy định tại các Điều 125, 126, 127, 128 và 129 có thời hiệu yêu cầu tuyên bố vô hiệu là 02 năm (Điều 132 khoản 1)
+alqac_1360 b2 art=0.44 law=0.44 :: Phải bảo đảm tình đoàn kết, tương thân, tương ái, mỗi người vì cộng đồng, cộng đồng vì mỗi người (Điều 7 khoản 1)
+alqac_1355 b1 art=0.45 law=0.45 :: Vì lý do an ninh quốc gia, trật tự, an toàn xã hội (Điều 2 khoản 2)
+alqac_1396 b3 art=0.42 law=0.47 :: Không cần sự đồng ý khi sử dụng hình ảnh vì lợi ích quốc gia, dân tộc, lợi ích công cộng (Điều 32 khoản 2 điểm a)
+alqac_1022 b2 art=0.38 law=0.5 :: Trách nhiệm bồi thường chỉ phát sinh khi hành vi vượt quá giới hạn phòng vệ chính đáng (Điều 594)
+alqac_1401 b1 art=0.5 law=0.5 :: Yêu cầu cải chính công khai (Điều 34 khoản 5)
+alqac_0400 b3 art=0.48 law=0.52 :: Tài sản chung được chia đôi nhưng có tính đến hoàn cảnh gia đình, công sức đóng góp, lợi ích chính đáng và lỗi của mỗi bên (Điều 59 khoản 2)
+alqac_1145 b1 art=0.42 law=0.53 :: Gia súc không phải thả rông theo tập quán: thời hạn là 06 tháng kể từ ngày thông báo công khai (Điều 231 khoản 1)
+alqac_0543 b3 art=0.31 law=0.54 :: Trước khi xác định quyền sở hữu, phải trừ chi phí tìm kiếm, bảo quản (Điều 229 khoản 2)
+alqac_1012 b1 art=0.46 law=0.54 :: Thành viên chậm thực hiện góp tiền theo thỏa thuận phải trả lãi đối với phần tiền chậm trả theo Điều 357 và phải bồi thường thiệt hại (Điều 506 khoản 
+alqac_0456 b2 art=0.44 law=0.56 :: Đối tượng áp dụng: vợ, chồng có yêu cầu ly hôn (Điều 52)
+alqac_1150 b2 art=0.36 law=0.57 :: Thời điểm chấm dứt là thời điểm quyết định trưng mua có hiệu lực pháp luật (Điều 243)
+alqac_1109 b0 art=0.57 law=0.57 :: Đất đai, tài nguyên nước, tài nguyên khoáng sản, nguồn lợi ở vùng biển, vùng trời, tài nguyên thiên nhiên khác là tài sản công thuộc sở hữu toàn dân (
+alqac_1379 b1 art=0.42 law=0.58 :: Năng lực hành vi dân sự gắn với khả năng tự mình xác lập, thực hiện quyền, nghĩa vụ dân sự (Điều 19)
+alqac_1390 b0 art=0.58 law=0.58 :: Cá nhân có quyền có họ, tên (bao gồm cả chữ đệm, nếu có) (Điều 26 khoản 1 BLDS 2015)
+alqac_1424 b0 art=0.59 law=0.59 :: Hợp nhất, sáp nhập, chia, chuyển đổi hình thức, giải thể pháp nhân theo quy định tại các điều 88, 89, 90, 92 và 93 của Bộ luật này (Điều 96 khoản 1 đi
+bullets with whole-law trigram support <0.6: 25 / 743

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "w1-un-nm-01",
+    "source_file": "W1_unanswerable.json",
+    "question": "Bà nội tôi mất hồi tháng 3 năm nay, không để lại di chúc, tài sản là một nền nhà có nhà cấp 4 ở Biên Hòa đứng tên bà. Bố tôi mất từ năm 2019 nên tôi được hưởng thay phần của bố, cùng với hai bác. Các bác muốn làm văn bản để một bác đứng tên toàn bộ nhà đất, còn tôi nhận lại 200 triệu đồng. Tôi muốn hỏi nhận thừa kế phần nhà đất kiểu này thì tôi và các bác có phải đóng thuế thu nhập cá nhân không, khoản 200 triệu tôi nhận có bị tính thuế không, và nếu tôi tặng luôn phần của mình cho bác cả thì ai là người phải nộp thuế?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Trùng điểm hỏi với civ-un-001 (thuế TNCN khi nhận thừa kế nhà đất); chi tiết thế vị, 200 triệu, tặng lại không đổi điểm hỏi. Đồng ý với R1.",
+    "duplicate_of": "civ-un-001",
+    "r1_proposed_fix": "Bỏ câu vì trùng master. Chủ đề thay thế đã quét 0 hit trong kho: 'Chồng cũ nợ cấp dưỡng, xin ngăn anh ta xuất cảnh được không, ai quyết định, thủ tục thế nào' (kho có HNGĐ Đ107.2, Đ119 làm câu gần đúng; 'tạm hoãn xuất cảnh' 0 hit). Người soạn phải tự xác minh nguồn ngoài kho (Luật THADS, Luật Xuất nhập cảnh) trước khi dùng.",
+    "replaced_by": null
+  },
+  {
+    "id": "w1-un-nm-02",
+    "source_file": "W1_unanswerable.json",
+    "question": "Mẹ tôi mất năm ngoái, không có di chúc, để lại căn nhà ở quận Bình Thạnh. Gia đình gồm bố và 4 anh chị em, trong đó chị hai đang định cư ở Úc chưa về được. Cả nhà muốn công chứng văn bản thỏa thuận phân chia di sản để bố đứng tên. Phòng công chứng nói phải niêm yết trước, vậy niêm yết ở đâu và trong bao nhiêu ngày, và nếu chị hai chỉ ký giấy ủy quyền ở bên Úc thì phòng công chứng có nhận không?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Trùng civ-un-002 (thời hạn niêm yết khi công chứng văn bản khai nhận di sản) và gần civ-un-031. Đồng ý với R1.",
+    "duplicate_of": "civ-un-002",
+    "r1_proposed_fix": "Bỏ câu, hoặc chỉ giữ ý 'giấy ủy quyền lập ở nước ngoài có cần hợp pháp hóa lãnh sự khi công chứng văn bản phân chia di sản' (Hộ tịch Đ10 chỉ về hợp pháp hóa cho đăng ký hộ tịch nên là near-miss) và bỏ ý niêm yết.",
+    "replaced_by": null
+  },
+  {
+    "id": "w1-un-nm-05",
+    "source_file": "W1_unanswerable.json",
+    "question": "Tòa án quận xử sơ thẩm vụ ly hôn của tôi ngày 06/5/2025 và giao con 4 tuổi cho chồng nuôi. Hôm đó tôi nằm viện, đã có giấy xin hoãn nhưng Tòa vẫn xử vắng mặt. Tôi nhận được bản án qua bưu điện ngày 15/5. Tôi muốn kháng cáo phần giao con thì hạn kháng cáo là bao nhiêu ngày, tính từ ngày xử hay ngày tôi nhận bản án, và đơn kháng cáo gửi cho Tòa nào?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Trùng civ-un-017 (thời hạn kháng cáo bản án ly hôn sơ thẩm). Đồng ý với R1.",
+    "duplicate_of": "civ-un-017",
+    "r1_proposed_fix": "Bỏ vì trùng. Nếu muốn giữ chủ đề tố tụng thì đổi điểm hỏi sang 'thời hạn Tòa gửi bản án / niêm yết bản án cho đương sự vắng mặt' và thêm NQ 326 Đ... làm near-miss.",
+    "replaced_by": null
+  },
+  {
+    "id": "w1-un-nm-08",
+    "source_file": "W1_unanswerable.json",
+    "question": "Tôi là công nhân, thu nhập vài triệu một tháng, bị chồng đánh đập nhiều năm nay và muốn ly hôn nhưng không có tiền thuê luật sư. Nghe nói có Trung tâm trợ giúp pháp lý của nhà nước giúp miễn phí. Trường hợp của tôi có thuộc diện được trợ giúp không, cần giấy tờ gì để chứng minh, và luật sư của Trung tâm có đại diện tôi ra Tòa trong vụ ly hôn không?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Trùng civ-un-014 (trợ giúp pháp lý miễn phí cho người nghèo muốn ly hôn). Đồng ý với R1.",
+    "duplicate_of": "civ-un-014",
+    "r1_proposed_fix": "Bỏ câu. Thay chủ đề khác chưa có trong master (người soạn tự quét 0 hit rồi kiểm lại với master).",
+    "replaced_by": null
+  },
+  {
+    "id": "w1-un-fp-03",
+    "source_file": "W1_unanswerable.json",
+    "question": "Bố tôi mất tháng 6/2022, để lại một mảnh đất và chiếc xe máy, anh em tôi đến giờ chưa chia vì lục đục. Chị cả nói theo BLDS 2015 thời hiệu để yêu cầu chia thừa kế là 10 năm đối với bất động sản và 30 năm đối với động sản, nên phải tới 2032 mới hết hạn chia mảnh đất. Chị nói vậy có đúng không, và khi hết thời hiệu thì mảnh đất thuộc về ai?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Gần trùng civ-ev-019 (đất + xe máy, thời hiệu chia thừa kế Điều 623.1), Điều 623 đã là gold của 8 item; tiền đề đảo số quá dễ. Đồng ý với R1.",
+    "duplicate_of": "civ-ev-019",
+    "r1_proposed_fix": "Bỏ, hoặc đổi tiền đề (ví dụ 'thời hiệu 10 năm chỉ bắt đầu tính từ khi di chúc được công bố') và tài sản khác đất + xe máy.",
+    "replaced_by": null
+  },
+  {
+    "id": "w1-un-fp-04",
+    "source_file": "W1_unanswerable.json",
+    "question": "Cha tôi mất tháng 1/2025, để lại căn nhà nhưng còn khoản nợ ngân hàng khá lớn. Tôi không muốn nhận phần của mình nên định làm văn bản từ chối. Có người bảo theo Điều 620 BLDS 2015 thì phải từ chối trong vòng 6 tháng kể từ ngày cha mất, quá hạn thì coi như đã nhận di sản. Anh chị em tôi chưa họp chia gì cả. Vậy tôi chỉ còn kịp đến hết tháng 6 phải không, và văn bản từ chối phải gửi cho ai?",
+    "r1_verdict": "fix",
+    "f1_decision": "drop",
+    "reason": "R1 verdict là fix, F1 đổi thành drop (không đồng ý với hướng sửa). Câu gốc trùng civ-ev-018 và v2-para-009 (từ chối nhận di sản, Điều 620). Hướng sửa R1 gợi ý (người thừa kế định từ chối di sản để chủ nợ không kê biên, Điều 620.1) lại trùng civ-conv08#3 (\"từ chối nhận di sản chỉ để khỏi trả nợ của mình thì có được không?\"); Điều 620 đã là gold của alqac_1025, civ-ev-018, civ-conv08#3, v2-para-009. Không còn góc nào khác của Điều 620 chưa bị dùng.",
+    "duplicate_of": null,
+    "r1_proposed_fix": "Viết lại: người thừa kế đang nợ cá nhân, định từ chối di sản để chủ nợ không kê biên; tiền đề sai 'văn bản từ chối bắt buộc công chứng và nộp UBND xã trong 30 ngày'. Đáp án: Đ620.1 (không được từ chối nhằm trốn tránh nghĩa vụ tài sản của mình), Đ620.2 (lập văn bản, gửi cho người quản lý di sản, người thừa kế khác...), Đ620.3 (trước khi phân chia di sản); không có hạn 30 ngày hay bắt buộc công chứng. Thêm key_facts tương ứng.",
+    "replaced_by": null
+  },
+  {
+    "id": "w1-un-os-04",
+    "source_file": "W1_unanswerable.json",
+    "question": "Sau ly hôn tôi trực tiếp nuôi con 5 tuổi, còn chồng cũ cấp dưỡng 3 triệu đồng mỗi tháng. Khi quyết toán thuế thu nhập cá nhân năm 2024, mỗi người phụ thuộc được giảm trừ bao nhiêu tiền một tháng, và cả hai chúng tôi cùng đăng ký con là người phụ thuộc để giảm trừ thì có được không?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Trùng v2-un-025 (mức giảm trừ gia cảnh). Đồng ý với R1.",
+    "duplicate_of": "v2-un-025",
+    "r1_proposed_fix": "Bỏ câu vì trùng master.",
+    "replaced_by": null
+  },
+  {
+    "id": "w1-un-os-08",
+    "source_file": "W1_unanswerable.json",
+    "question": "Con tôi sinh ngày 10/12/2024 nhưng vì mải lo công việc và tôi cũng không biết thủ tục nên đến giờ (đầu tháng 6/2025) vẫn chưa đi đăng ký khai sinh. Tôi biết luật quy định phải đăng ký trong một thời hạn nhất định. Vậy tôi có bị phạt hành chính vì khai sinh muộn không, nếu có thì phạt từ bao nhiêu đến bao nhiêu tiền và theo nghị định nào?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Gần trùng civ-un-024 (lệ phí khai sinh quá hạn) và v2-un-034; đáp án phạt hành chính ngoài kho chưa xác minh. Đồng ý với R1.",
+    "duplicate_of": "civ-un-024",
+    "r1_proposed_fix": "Bỏ câu; không thay bằng khai sinh/hộ tịch nữa vì chủ đề đã bị khai thác.",
+    "replaced_by": null
+  },
+  {
+    "id": "w1-un-mt-05",
+    "source_file": "W1_unanswerable.json",
+    "question": "Em tôi chưa có thẻ căn cước. Em có bắt buộc phải làm thẻ căn cước không, làm ở đâu, và tôi là người giám hộ thì có đi làm thay em được không?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Trùng civ-un-020 (thẻ căn cước trẻ em, nơi cấp). Đồng ý với R1.",
+    "duplicate_of": "civ-un-020",
+    "r1_proposed_fix": "Bỏ; giữ phần history giám hộ nếu cần thay lượt cuối bằng 'người giám hộ có được thay em ký hợp đồng thuê nhà không' (BLDS Đ59-60 trả lời được nên KHÔNG dùng); chọn chủ đề khác.",
+    "replaced_by": null
+  },
+  {
+    "id": "w3-ver-020",
+    "source_file": "W3_version.json",
+    "question": "Tôi nhặt được một chiếc cặp bị bỏ quên có vàng và giấy tờ, trị giá khoảng 120 triệu đồng, đã giao cho công an xã để thông báo công khai. Nếu sau một năm không ai đến nhận thì tôi được hưởng như thế nào?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Điều 241.2 BLDS 2005 và Điều 230.2 BLDS 2015 cùng cấu trúc, chỉ đổi \"mười tháng lương tối thiểu\" thành \"mười lần mức lương cơ sở\"; đáp án như nhau nên không phân biệt được lọc phiên bản, kho cũng không có giá trị lương tối thiểu 2012. Đồng ý với R1. Thay bằng w3-ver-025.",
+    "duplicate_of": null,
+    "r1_proposed_fix": "Bỏ. Thay bằng cặp có khác biệt thực chất: quyền yêu cầu xác định cha, mẹ cho con chưa thành niên (HNGĐ 2000 Đ66: Viện kiểm sát, Ủy ban bảo vệ và chăm sóc trẻ em, Hội LHPN, cá nhân khác đề nghị VKS vs HNGĐ 2014 Đ102.3: cha mẹ con, người giám hộ, cơ quan QLNN về gia đình, về trẻ em, Hội LHPN). Câu mẫu (question_date 2012-06-10): 'Cháu gái tôi 5 tuổi, mẹ cháu mất, người đàn ông nhận là bố cháu từ chối nhận. Tôi là dì ruột thì ai có quyền yêu cầu Tòa án xác định cha cho cháu, Viện kiểm sát có quyền không?' Lưu ý cùng mẫu VKS với 017 và 021 nên chỉ dùng thay thế nếu cần giữ đủ 24 câu.",
+    "replaced_by": "w3-ver-025"
+  },
+  {
+    "id": "w3-ver-024",
+    "source_file": "W3_version.json",
+    "question": "Tôi thuê chiếc máy cày của ông Sáu để làm vụ lúa đông xuân, hai bên chỉ thỏa thuận miệng, không nói thời hạn thuê. Mới giữa vụ ông Sáu đòi lấy lại máy ngay. Hợp đồng thuê không ghi thời hạn thì kết thúc khi nào, ông có quyền đòi lại giữa chừng không?",
+    "r1_verdict": "drop",
+    "f1_decision": "drop",
+    "reason": "Khác biệt Điều 482.2 (2005) / 474.2 (2015) chỉ kích hoạt khi không xác định được thời hạn theo mục đích thuê; \"thuê máy cày làm vụ lúa\" xác định được (khoản 1 như nhau). Sửa cho kích hoạt thì thành civ-ev-005 / civ-conv03#1. Đồng ý với R1. Thay bằng w3-ver-026.",
+    "duplicate_of": "civ-ev-005",
+    "r1_proposed_fix": "Bỏ. Thay bằng cặp khác (xem proposed_fix của w3-ver-020).",
+    "replaced_by": "w3-ver-026"
+  }
+]

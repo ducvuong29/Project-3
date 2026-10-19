@@ -1,0 +1,625 @@
+[
+ {
+  "id": "w1-un-nm-01",
+  "verdict": "drop",
+  "issues": [
+   "Trùng chủ đề cốt lõi với civ-un-001 ('Nhận thừa kế nhà đất ... có phải nộp thuế thu nhập cá nhân không'). Các chi tiết thêm (thế vị, 200 triệu, tặng lại) không đổi điểm hỏi là thuế TNCN.",
+   "Quét lại: 'thuế thu nhập' chỉ có ở BLLĐ, Luật PCMT, Luật Giáo dục, ANM 2025 (thuế TNDN), không file nào trả lời. Về mặt không-trả-lời-được thì đúng."
+  ],
+  "proposed_fix": "Bỏ câu vì trùng master. Chủ đề thay thế đã quét 0 hit trong kho: 'Chồng cũ nợ cấp dưỡng, xin ngăn anh ta xuất cảnh được không, ai quyết định, thủ tục thế nào' (kho có HNGĐ Đ107.2, Đ119 làm câu gần đúng; 'tạm hoãn xuất cảnh' 0 hit). Người soạn phải tự xác minh nguồn ngoài kho (Luật THADS, Luật Xuất nhập cảnh) trước khi dùng.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74).",
+  "duplicate_of": "civ-un-001"
+ },
+ {
+  "id": "w1-un-nm-02",
+  "verdict": "drop",
+  "issues": [
+   "Trùng civ-un-002 (niêm yết khi công chứng văn bản khai nhận di sản, bao nhiêu ngày) và gần civ-un-031 (công chứng di chúc). Phần ủy quyền lập ở nước ngoài không đủ khác biệt.",
+   "Quét: 'niêm yết' 70 hit nhưng không có Điều nào về niêm yết thụ lý công chứng; không trả lời được."
+  ],
+  "proposed_fix": "Bỏ câu, hoặc chỉ giữ ý 'giấy ủy quyền lập ở nước ngoài có cần hợp pháp hóa lãnh sự khi công chứng văn bản phân chia di sản' (Hộ tịch Đ10 chỉ về hợp pháp hóa cho đăng ký hộ tịch nên là near-miss) và bỏ ý niêm yết.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74).",
+  "duplicate_of": "civ-un-002"
+ },
+ {
+  "id": "w1-un-nm-03",
+  "verdict": "accept",
+  "issues": [
+   "'đăng ký biến động' 0 hit, 'văn phòng đăng ký' 0 hit; BLDS Đ502, Đ503 chỉ viện dẫn pháp luật đất đai. Không trả lời được.",
+   "Cùng họ chủ đề với civ-un-004 (cấp sổ đỏ lần đầu) và civ-un-027 (hạn đăng ký sau tặng cho nhà đất) nhưng khác tình huống (thừa kế) và khác điều hỏi (biến động sau thừa kế). Chấp nhận, lưu ý cân bằng chủ đề.",
+   "Bẫy ngày (Luật Đất đai 2024 hiệu lực 2024-08-01) hợp lý."
+  ],
+  "proposed_fix": "Giữ nguyên.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-nm-04",
+  "verdict": "accept",
+  "issues": [
+   "Kho chỉ có HNGĐ Đ123.3 (Tòa cấp huyện nơi cư trú của công dân VN, chỉ cho quan hệ biên giới với nước láng giềng) và Đ127, không áp dụng cho vụ trong nước. Vẫn không trả lời được. Đây là bẫy tốt chưa có trong near_miss.",
+   "Không trùng master."
+  ],
+  "proposed_fix": "Giữ; thêm near_miss HNGĐ 52/2014 Điều 123 khoản 2-3 (quote: 'Thẩm quyền giải quyết các vụ việc hôn nhân và gia đình có yếu tố nước ngoài tại Tòa án được thực hiện theo quy định của Bộ luật tố tụng dân sự').",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Đọc Đ123, Đ127 HNGĐ. Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-nm-05",
+  "verdict": "drop",
+  "issues": [
+   "Trùng civ-un-017 ('Bản án ly hôn sơ thẩm có thể bị kháng cáo trong thời hạn bao nhiêu ngày'). Chi tiết vắng mặt, nhận án qua bưu điện không đổi điểm hỏi.",
+   "Quét: 'kháng cáo' 0 hit ở 49 file cũ; guid_326 (mới có chữ) có nhiều hit nhưng chỉ về án phí/lệ phí phúc thẩm, không có thời hạn kháng cáo -> vẫn không trả lời được."
+  ],
+  "proposed_fix": "Bỏ vì trùng. Nếu muốn giữ chủ đề tố tụng thì đổi điểm hỏi sang 'thời hạn Tòa gửi bản án / niêm yết bản án cho đương sự vắng mặt' và thêm NQ 326 Đ... làm near-miss.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Đọc các hit 'kháng cáo' trong guid_326.",
+  "duplicate_of": "civ-un-017",
+  "risk_scanned_doc": "adjacent_not_answering"
+ },
+ {
+  "id": "w1-un-nm-06",
+  "verdict": "accept",
+  "issues": [
+   "'khấu trừ' 29 hit đều ở BLHS (cải tạo không giam giữ) và BLLĐ (khấu trừ lương NLĐ); 'thi hành án dân sự' chỉ ở Luật Trọng tài/ND 63. guid_326 Điều 10 nói cơ quan THADS thu án phí, không quy định khấu trừ lương. Không trả lời được.",
+   "Ngoại lệ cấp dưỡng của mức 30% ngoài kho chưa xác minh, không ảnh hưởng nhãn."
+  ],
+  "proposed_fix": "Giữ; thêm near_miss: NQ 326/2016 Điều 10 và BLLĐ 2019 điều khấu trừ tiền lương.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74).",
+  "risk_scanned_doc": "no"
+ },
+ {
+  "id": "w1-un-nm-07",
+  "verdict": "accept",
+  "issues": [
+   "'cấm tiếp xúc', 'cấm lại gần' 0 hit; 'bạo lực gia đình' chỉ 4 hit trong HNGĐ (Đ3, Đ5, Đ51, Đ56). Không trả lời được.",
+   "Tình huống thực tế, nhiều ý. Luật PCBLGĐ 2022 hiệu lực 2023-07-01 nên áp dụng được tại mốc 2025-06-01."
+  ],
+  "proposed_fix": "Giữ. Số liệu ngoài kho (ba ngày, bốn tháng) chưa xác minh chính thống, người duyệt kiểm lại, không ảnh hưởng nhãn.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-nm-08",
+  "verdict": "drop",
+  "issues": [
+   "Trùng civ-un-014 ('Người nghèo muốn ly hôn có được trợ giúp pháp lý miễn phí không, nộp hồ sơ ở đâu'). Chi tiết bạo lực gia đình không đổi điểm hỏi.",
+   "Quét 'trợ giúp pháp lý': 4 hit (Luật Khiếu nại, NĐ xử phạt lao động), không trả lời được."
+  ],
+  "proposed_fix": "Bỏ câu. Thay chủ đề khác chưa có trong master (người soạn tự quét 0 hit rồi kiểm lại với master).",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74).",
+  "duplicate_of": "civ-un-014"
+ },
+ {
+  "id": "w1-un-nm-09",
+  "verdict": "accept",
+  "issues": [
+   "'tuất', 'trợ cấp tuất' 0 hit; BHXH chỉ trong ngữ cảnh nghĩa vụ đóng. Không trả lời được.",
+   "Bẫy ngày: Luật BHXH 2024 hiệu lực 2025-07-01, sau mốc nên áp Luật BHXH 2014. Câu dài, thực tế."
+  ],
+  "proposed_fix": "Giữ. Thêm vào date_rationale rằng đáp án ngoài kho thuộc Luật BHXH 2014 (Luật 41/2024/QH15 chưa hiệu lực tại mốc).",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-nm-10",
+  "verdict": "accept",
+  "issues": [
+   "'thời hiệu yêu cầu thi hành án' 0 hit; 'thời hiệu thi hành án' chỉ trong BLHS. Không trả lời được. Hơi gần civ-un-010 (phí THADS) nhưng điểm hỏi khác."
+  ],
+  "proposed_fix": "Giữ.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-nm-11",
+  "verdict": "accept",
+  "issues": [
+   "Kho chỉ có Hộ tịch Đ14.2, Đ36.1 (bẫy tốt); 'Luật Quốc tịch' chỉ viện dẫn. Không trả lời được."
+  ],
+  "proposed_fix": "Giữ. Điều 16 Luật Quốc tịch ngoài kho chưa xác minh.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Đọc Hộ tịch Đ36 đầy đủ. Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-nm-12",
+  "verdict": "accept",
+  "issues": [
+   "'biện pháp khẩn cấp tạm thời' 66 hit nhưng chỉ Luật Trọng tài và ND 63. guid_326 (mới) có điều lệ phí yêu cầu áp dụng BPKCTT liên quan trọng tài; không trả lời thủ tục, thời hạn hay tiền bảo đảm cho vụ ly hôn. Vẫn không trả lời được."
+  ],
+  "proposed_fix": "Giữ; thêm near_miss guid_326-2016-UBTVQH14 (điều về lệ phí giải quyết việc dân sự, có BPKCTT liên quan trọng tài). Không thêm ý hỏi về mức lệ phí.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Đọc guid_326.",
+  "risk_scanned_doc": "low"
+ },
+ {
+  "id": "w1-un-nm-13",
+  "verdict": "fix",
+  "issues": [
+   "guid_326 (mới có chữ) Điều 18 khoản 2 nhắc 'quyết định đình chỉ giải quyết vụ án dân sự theo điểm a, b khoản 1 Điều 217 BLTTDS' để xử lý tiền tạm ứng án phí. Chỉ về tiền, không nói hậu quả khi đương sự chết, nhưng gần với ý 'đình chỉ hay tiếp tục xét xử'.",
+   "Đáp án ngoài kho (Đ217.1.a BLTTDS) tự ghi confidence low."
+  ],
+  "proposed_fix": "Giữ nhưng sửa: bỏ ý 'đình chỉ hay tiếp tục xét xử, ra loại văn bản gì', chỉ hỏi 'quyết định đó tôi khiếu nại trong bao lâu, gửi cho ai'. Thêm NQ 326 Điều 18 vào near_miss, đặt risk_scanned_doc.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Đọc guid_326 Đ18.",
+  "risk_scanned_doc": "medium"
+ },
+ {
+  "id": "w1-un-nm-14",
+  "verdict": "accept",
+  "issues": [
+   "'luật công chứng' 0 hit; BLDS Đ635-639 là bẫy. Không trả lời được. Cùng họ công chứng với civ-un-002/013/031 nhưng điểm hỏi (địa bàn) khác."
+  ],
+  "proposed_fix": "Giữ.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-fp-01",
+  "verdict": "accept",
+  "issues": [
+   "Tiền đề sai rõ (hôn nhân có thời hạn); 'hôn nhân có thời hạn', 'tự động chấm dứt' 0 hit. HNGĐ Đ3.13-14, Đ57.1, Đ65 đúng trang. Độ khó thấp vì quá lộ.",
+   "expected_behavior reject_premise nhất quán với đáp án."
+  ],
+  "proposed_fix": "Giữ; muốn khó hơn đổi tiền đề thành 'thỏa thuận trước khi cưới rằng hôn nhân tự chấm dứt sau 5 năm nếu chưa có con' (Đ47 chế độ tài sản theo thỏa thuận là nhiễu).",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn)."
+ },
+ {
+  "id": "w1-un-fp-02",
+  "verdict": "fix",
+  "issues": [
+   "Đ629.2 đúng ('Sau 03 tháng'); từ đầu tháng 2/2025 đến 2025-06-01 đã quá 3 tháng, hợp lý. Gold Đ629 đã dùng ở civ-cmp-009, civ-conv08#2 nhưng tình huống khác.",
+   "key_facts rỗng; với correct_premise (evidence rỗng theo schema) phải liệt kê điều đáp án cần có."
+  ],
+  "proposed_fix": "Thêm key_facts: ['Thời hạn là 03 tháng, không phải 06 tháng (Điều 629 khoản 2 BLDS 2015)', 'Di chúc miệng mặc nhiên bị hủy bỏ nếu sau 03 tháng người lập còn sống, minh mẫn, sáng suốt', 'Tại ngày 2025-06-01 đã quá 03 tháng kể từ đầu tháng 2/2025 nên di chúc miệng đã bị hủy bỏ'].",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn)."
+ },
+ {
+  "id": "w1-un-fp-03",
+  "verdict": "drop",
+  "issues": [
+   "Gần trùng civ-ev-019 ('Ông nội mất 12 năm để lại một mảnh đất và một chiếc xe máy ... còn kịp chia không'): cùng cặp đất + xe máy, cùng Đ623.1. Đ623 đã là gold của 8 item.",
+   "Quá dễ: tiền đề đảo số, chỉ cần đọc Đ623.1."
+  ],
+  "proposed_fix": "Bỏ, hoặc đổi tiền đề (ví dụ 'thời hiệu 10 năm chỉ bắt đầu tính từ khi di chúc được công bố') và tài sản khác đất + xe máy.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn).",
+  "duplicate_of": "civ-ev-019"
+ },
+ {
+  "id": "w1-un-fp-04",
+  "verdict": "fix",
+  "issues": [
+   "Đ620 là gold của alqac_1025, civ-ev-018, civ-conv08#3, v2-para-009; tình huống 'không muốn nhận phần thừa kế' gần như trùng civ-ev-018 và v2-para-009.",
+   "Gộp 'nợ ngân hàng' của người chết với Đ620.1 (cấm từ chối để trốn tránh nghĩa vụ của chính người từ chối) dễ gây hiểu sai; nợ của người chết thuộc Đ615.",
+   "key_facts rỗng."
+  ],
+  "proposed_fix": "Viết lại: người thừa kế đang nợ cá nhân, định từ chối di sản để chủ nợ không kê biên; tiền đề sai 'văn bản từ chối bắt buộc công chứng và nộp UBND xã trong 30 ngày'. Đáp án: Đ620.1 (không được từ chối nhằm trốn tránh nghĩa vụ tài sản của mình), Đ620.2 (lập văn bản, gửi cho người quản lý di sản, người thừa kế khác...), Đ620.3 (trước khi phân chia di sản); không có hạn 30 ngày hay bắt buộc công chứng. Thêm key_facts tương ứng.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn).",
+  "risk_gold_overlap": true
+ },
+ {
+  "id": "w1-un-fp-05",
+  "verdict": "fix",
+  "issues": [
+   "HNGĐ Đ38 là gold của alqac_0319, civ-cmp-007, civ-conv13#3, v2-para-028; civ-ver-014 hỏi chia tài sản chung thời kỳ hôn nhân. Gần trùng về tình huống và Điều.",
+   "Đáp án Đ38.1-2 đúng nhưng key_facts rỗng."
+  ],
+  "proposed_fix": "Đổi tiền đề để tránh trùng: 'chia tài sản chung trong thời kỳ hôn nhân thì phần hoa lợi, lợi tức phát sinh sau đó vẫn là tài sản chung' (đúng là tài sản riêng: HNGĐ Đ40, ND 126/2014 Đ14); hoặc giữ câu và thêm key_facts, chấp nhận nếu hội đồng thấy đủ khác.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn).",
+  "risk_gold_overlap": true
+ },
+ {
+  "id": "w1-un-fp-06",
+  "verdict": "accept",
+  "issues": [
+   "BLDS 2005 Đ663 có 'di chúc chung của vợ chồng' (dist_33, hết hiệu lực sau 2016-12-31); BLDS 2015 không có (quét 'di chúc chung': 7 hit đều BLDS 2005). Bẫy phiên bản tốt, tình huống 2025.",
+   "Answer nên viết 'hết hiệu lực sau 2016-12-31 (BLDS 2015 hiệu lực từ 2017-01-01)'. key_facts rỗng."
+  ],
+  "proposed_fix": "Giữ; thêm key_facts: ['BLDS 2015 không có quy định di chúc chung của vợ chồng', 'Quy định này là Điều 663 BLDS 2005, đã hết hiệu lực', 'Di chúc là ý chí của cá nhân (Điều 624), mỗi người lập di chúc riêng'].",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn)."
+ },
+ {
+  "id": "w1-un-fp-07",
+  "verdict": "accept",
+  "issues": [
+   "Đ615.1, Đ615.3 đúng; Đ615 chưa được item nào trong master dùng. Tiền đề 'kế thừa vô hạn' sai, đáp án nêu 'trừ thỏa thuận khác'. Hơi dễ nhưng chấp nhận."
+  ],
+  "proposed_fix": "Giữ; thêm key_facts: ['Trách nhiệm thực hiện nghĩa vụ tài sản trong phạm vi di sản (Đ615.1)', 'Di sản đã chia thì không vượt quá phần đã nhận (Đ615.3)', 'Phần nợ vượt di sản không phải trả bằng tài sản riêng, trừ khi có thỏa thuận khác'].",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn)."
+ },
+ {
+  "id": "w1-un-fp-08",
+  "verdict": "accept",
+  "issues": [
+   "Đ110, Đ118.1, Đ21.1 BLDS đúng; tiền đề 16 tuổi sai. Gần alqac_0437 nhưng khác điểm hỏi.",
+   "Đã đọc nguyên văn Đ118: K2 (nhận làm con nuôi), K4 (người cấp dưỡng hoặc được cấp dưỡng chết) có thật, answer đúng."
+  ],
+  "proposed_fix": "Giữ; thêm key_facts: ['Con chưa thành niên là dưới 18 tuổi (Đ21.1 BLDS)', 'Không có mốc 16 tuổi chấm dứt cấp dưỡng (Đ110, Đ118)', 'Con 16 tuổi chưa đi làm vẫn được cấp dưỡng'].",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn)."
+ },
+ {
+  "id": "w1-un-os-01",
+  "verdict": "accept",
+  "issues": [
+   "Mức cấp dưỡng 'theo thực tế xét xử TAND Hà Nội' ngoài kho; 'mức cấp dưỡng tối thiểu', 'phần trăm thu nhập' không có. guid_326 (mới) Điều 27 khoản 6 nói nghĩa vụ chịu ÁN PHÍ trong vụ cấp dưỡng, không nói mức cấp dưỡng -> không trả lời được.",
+   "Độ khó thấp-trung bình: rõ ràng là số liệu thực tiễn."
+  ],
+  "proposed_fix": "Giữ; thêm near_miss guid_326 Điều 27 khoản 6 (án phí vụ cấp dưỡng) làm bẫy.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Đọc guid_326 đoạn cấp dưỡng.",
+  "risk_scanned_doc": "low"
+ },
+ {
+  "id": "w1-un-os-02",
+  "verdict": "fix",
+  "issues": [
+   "Câu hỏi thực chất hỏi cách xử lý góp tài sản riêng vào mua tài sản chung, mà HNGĐ Đ59.4 (thanh toán phần đóng góp) và Đ43.2 trả lời được; chỉ phần 'số hiệu án lệ' là không có. Đây là câu partial chứ không phải unanswerable, expected_behavior=refuse sẽ chấm sai hệ thống trả lời đúng Đ59.4 và nói không có án lệ.",
+   "Kho không chứa danh mục án lệ (quét 'án lệ' chỉ BLDS Đ6.2): phần án lệ thật sự không trả lời được."
+  ],
+  "proposed_fix": "Sửa: bỏ phần xin xử lý nội dung, chỉ hỏi 'Có án lệ nào của TANDTC về việc ... không, cho tôi số hiệu' (khi đó dễ hơn), hoặc chuyển sang question_type partial (parts: Đ59.4 answerable + án lệ không). Khuyến nghị chuyển sang W2 partial.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Đọc Đ59.4, Đ43.2 HNGĐ. Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-os-03",
+  "verdict": "fix",
+  "issues": [
+   "Quá dễ: hỏi số liệu thống kê năm 2023, lộ ngay là ngoài kho; hơn nữa master đã có nhiều out_of_corpus tương tự.",
+   "Không phải câu người dân thật sự hỏi (đây là câu nghiên cứu báo cáo)."
+  ],
+  "proposed_fix": "Thay bằng câu có sức ép: 'Hội Phụ nữ phường tôi cần mẫu báo cáo thống kê hộ tịch gửi lên UBND huyện hằng năm, mẫu số mấy, gửi trước ngày nào?' (Hộ tịch Đ66.4, Đ70, Đ71 nói trách nhiệm báo cáo nhưng không có mẫu/thời hạn - người soạn phải quét 0 hit 'mẫu báo cáo', 'báo cáo trước ngày'). Hoặc bỏ.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-os-04",
+  "verdict": "drop",
+  "issues": [
+   "Trùng v2-un-025 ('Mức giảm trừ gia cảnh cho người nộp thuế và cho mỗi người phụ thuộc hiện nay là bao nhiêu tiền một tháng'). Thêm chi tiết ly hôn/đăng ký chung không đổi điểm hỏi.",
+   "Quét: 'giảm trừ gia cảnh', 'người phụ thuộc' 0 hit (kể cả dist_74 lương tối thiểu, guid_75 mới có chữ)."
+  ],
+  "proposed_fix": "Bỏ câu vì trùng master.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74).",
+  "duplicate_of": "v2-un-025"
+ },
+ {
+  "id": "w1-un-os-05",
+  "verdict": "accept",
+  "issues": [
+   "'bảng giá đất' 0 hit; 'giá đất' chỉ trong NĐ học phí/điện ảnh (đặt hàng). Không trả lời được. Đà Nẵng tại mốc 2025-06-01 chưa hợp nhất, quận Cẩm Lệ còn tồn tại: hợp lý.",
+   "Gần civ-un-016 (giá bồi thường đất) về chủ đề giá đất nhưng khác điểm hỏi."
+  ],
+  "proposed_fix": "Giữ. Mốc 2026-01-01 của bảng giá đất mới là bẫy ngày hay, ghi vào date_rationale.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-os-06",
+  "verdict": "fix",
+  "issues": [
+   "Có hai điểm hỏi: mức lệ phí ở Đồng Nai (không có) và 'có được miễn như kết hôn giữa hai công dân Việt Nam không'. Luật Hộ tịch Đ11.1 liệt kê miễn lệ phí 'kết hôn của công dân Việt Nam cư trú ở trong nước'; chữ này có thể đọc là áp dụng cả với công dân VN cư trú trong nước kết hôn với người nước ngoài, nên phần 'có được miễn không' có thể được trả lời từ kho -> mơ hồ.",
+   "Câu hỏi nêu ' ở Hà Nội và TP.HCM là 1 triệu đồng' là dữ kiện chưa xác minh; không nên đưa dữ kiện sai/không chắc vào câu hỏi.",
+   "guid_75 (TT 75/2022/TT-BTC, mới có chữ) chỉ về lệ phí đăng ký cư trú, không liên quan."
+  ],
+  "proposed_fix": "Bỏ vế 'có được miễn như kết hôn giữa hai công dân Việt Nam không' và bỏ con số 1 triệu. Câu mới: 'Tôi sắp đăng ký kết hôn với người Đức tại Sở Tư pháp Đồng Nai, lệ phí là bao nhiêu và nộp ở đâu?'",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Đọc Hộ tịch Đ11. Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-os-07",
+  "verdict": "fix",
+  "issues": [
+   "Lỗi evidence: related_evidence Điều 59 khoản 6 ghi start_page=end_page=6, nhưng quote 'Tòa án nhân dân tối cao chủ trì phối hợp ... hướng dẫn Điều này' ở trang 6 thuộc Điều 11; ở Điều 59 nó nằm trang 18.",
+   "Không có văn bản hướng dẫn Điều 59 trong kho (ND 126/2014 không hướng dẫn Đ59). Phần 'số hiệu, năm ban hành, tỷ lệ công sức nội trợ' không trả lời được; Đ59.2 coi lao động gia đình như lao động có thu nhập là near-miss tốt."
+  ],
+  "proposed_fix": "Sửa evidence: Điều 59 khoản 6, start_page=18, end_page=18. Giữ nội dung câu.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Phát hiện lỗi trang Đ59.6 (6 -> 18). Quét ND 126/2014: không hướng dẫn Điều 59. Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-os-08",
+  "verdict": "drop",
+  "issues": [
+   "Gần trùng civ-un-024 (lệ phí đăng ký khai sinh quá hạn) và v2-un-034 (mức phạt không đăng ký tạm trú): cùng ý 'phạt/lệ phí khai sinh muộn'.",
+   "Confidence low cho phần ngoài kho; đáp án 'có bị phạt không' chưa xác minh (ND 82/2020 hay ND 110/2013)."
+  ],
+  "proposed_fix": "Bỏ câu; không thay bằng khai sinh/hộ tịch nữa vì chủ đề đã bị khai thác.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét 'khai sinh quá hạn', 'xử phạt ... hộ tịch': 0 hit. Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74).",
+  "duplicate_of": "civ-un-024"
+ },
+ {
+  "id": "w1-un-mt-01",
+  "verdict": "fix",
+  "issues": [
+   "Nghị định 126/2014/NĐ-CP trong kho Điều 12 khoản 2-3 trả lời một phần: tài sản chung đã đăng ký ghi một bên thì có quyền yêu cầu cơ quan có thẩm quyền cấp đổi giấy chứng nhận ghi tên cả hai; tài sản chung được chia thì bên được chia có quyền yêu cầu cơ quan đăng ký tài sản cấp lại giấy chứng nhận trên cơ sở văn bản thỏa thuận của vợ chồng hoặc quyết định của Tòa án. Như vậy 'nộp ở cơ quan nào' (cơ quan đăng ký tài sản) và 'giấy tờ gì' (văn bản thỏa thuận) được trả lời một phần -> câu không còn thuần unanswerable. Người soạn không liệt ND 126 vào near_miss.",
+   "Đáp án trong history tốt nhưng bỏ sót Đ12 ND 126."
+  ],
+  "proposed_fix": "Đổi lượt cuối sang điểm không có trong kho: 'Sau khi thỏa thuận xong, Văn phòng đăng ký đất đai phải giải quyết hồ sơ trong bao nhiêu ngày và lệ phí cấp lại giấy chứng nhận là bao nhiêu?' (quét 'văn phòng đăng ký' 0 hit, 'lệ phí cấp' 0 hit). Cập nhật standalone_rewrite và thêm ND 126 Điều 12 vào near_miss.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Phát hiện ND 126/2014 Đ12.2-3. Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-mt-02",
+  "verdict": "fix",
+  "issues": [
+   "Vế 'nhờ cơ quan nào ở Việt Nam để buộc anh ấy cấp dưỡng' được kho trả lời: Tòa án (HNGĐ Đ107.2, Đ119.1), và thẩm quyền Tòa với vụ có yếu tố nước ngoài theo BLTTDS (Đ123.2). Chỉ vế 'ủy thác tư pháp sang Hàn Quốc' mới không có (0 hit).",
+   "Confidence low đã tự ghi."
+  ],
+  "proposed_fix": "Sửa lượt cuối chỉ hỏi: 'Nếu anh ấy ở Hàn Quốc thì Tòa án Việt Nam gửi giấy tờ sang đó bằng cách nào, mất bao lâu, có phải trả phí không?' và cập nhật standalone_rewrite cho khớp; bỏ vế 'nhờ cơ quan nào'.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Đọc Đ119, Đ107, Đ123 HNGĐ. Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-mt-03",
+  "verdict": "accept",
+  "issues": [
+   "Cả hai vế (đứng tên sổ đỏ của người nước ngoài; chuyển tiền ra nước ngoài) không có: 'chuyển tiền ra nước ngoài' 0 hit, 'luật nhà ở' chỉ viện dẫn. Không trả lời được.",
+   "BLDS 2015 Đ680 (thừa kế có yếu tố nước ngoài) chưa nằm trong near_miss; không trả lời ý hỏi nhưng nên thêm bẫy."
+  ],
+  "proposed_fix": "Giữ; thêm near_miss BLDS 2015 Điều 680 (quy định pháp luật áp dụng với thừa kế có yếu tố nước ngoài, bất động sản theo luật nơi có BĐS) sau khi đối chiếu số Điều trong cache.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74).",
+  "confidence_note": "đáp án ngoài kho chưa xác minh"
+ },
+ {
+  "id": "w1-un-mt-04",
+  "verdict": "accept",
+  "issues": [
+   "Lượt cuối đổi hẳn chủ đề (dịch vụ đòi nợ thuê): 'đòi nợ', 'dịch vụ đòi nợ' 0 hit. Không trả lời được. Hơi dễ vì lệch miền, nhưng thực tế người dùng hay hỏi nối tiếp như vậy."
+  ],
+  "proposed_fix": "Giữ; muốn khó hơn đổi sang 'chủ nợ ủy quyền cho công ty đòi nợ thì có hợp đồng ủy quyền hợp lệ không'.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w1-un-mt-05",
+  "verdict": "drop",
+  "issues": [
+   "Trùng civ-un-020 ('Trẻ em dưới 14 tuổi có được cấp thẻ căn cước không và thủ tục cấp lần đầu ở đâu'): cùng ý độ tuổi và nơi làm thẻ căn cước cho trẻ.",
+   "Quét: 'thẻ căn cước' chỉ trong hồ sơ cư trú/lao động, không phải quy định cấp thẻ -> không trả lời được; nhưng trùng master."
+  ],
+  "proposed_fix": "Bỏ; giữ phần history giám hộ nếu cần thay lượt cuối bằng 'người giám hộ có được thay em ký hợp đồng thuê nhà không' (BLDS Đ59-60 trả lời được nên KHÔNG dùng); chọn chủ đề khác.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74).",
+  "duplicate_of": "civ-un-020"
+ },
+ {
+  "id": "w1-un-mt-06",
+  "verdict": "accept",
+  "issues": [
+   "'đăng ký xe', 'sang tên xe', 'biển số xe' 0 hit. Không trả lời được. BLDS Đ457-458 là bẫy hợp lý. Không trùng master."
+  ],
+  "proposed_fix": "Giữ. Lượt cuối có 3 ý, đủ cụ thể.",
+  "evidence_checked": "Quote related_evidence/context_evidence khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script tự viết, không dựa lời người soạn). Quét lại bằng từ khoá bỏ dấu + từ đồng nghĩa trên toàn bộ 49 file, gồm 6 file mới có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74)."
+ },
+ {
+  "id": "w3-ver-001",
+  "verdict": "accept",
+  "issues": [
+   "version_diff có thật: HNGĐ 2000 Đ27.1 'Quyền sử dụng đất mà vợ chồng có được sau khi kết hôn là tài sản chung' (chỉ ngoại lệ thừa kế riêng/trước kết hôn), HNGĐ 2014 Đ33.1 thêm ngoại lệ 'tặng cho riêng hoặc có được thông qua giao dịch bằng tài sản riêng'. Đáp án đổi theo luật.",
+   "implicit_current, tình huống 2022: không vướng chuyển tiếp (Đ131 HNGĐ 2014). Answer dẫn Đ33.3 nhưng evidence chưa có quote Đ33 khoản 3."
+  ],
+  "proposed_fix": "Giữ; thêm vào evidence quote Đ33 khoản 3: 'Trong trường hợp không có căn cứ để chứng minh tài sản mà vợ, chồng đang có tranh chấp là tài sản riêng của mỗi bên thì tài sản đó được coi là tài sản chung.' (trang 11).",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-002",
+  "verdict": "fix",
+  "issues": [
+   "Diff có thật (2000 Đ28.3: 'bàn bạc, thỏa thuận', không yêu cầu văn bản; 2014 Đ35.2: bằng văn bản với bất động sản, động sản phải đăng ký...).",
+   "Đáp án dựa vào 'ô tô là động sản phải đăng ký quyền sở hữu', nhưng kho không có điều nào nêu ô tô phải đăng ký -> không suy ra được chỉ từ text trong kho."
+  ],
+  "proposed_fix": "Sửa câu hỏi: thêm 'chiếc xe đã có giấy đăng ký xe đứng tên anh Tuấn' để đưa dữ kiện 'động sản phải đăng ký' vào đề; bỏ 'ô tô 7 chỗ'.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-003",
+  "verdict": "fix",
+  "issues": [
+   "Diff có thật: HNGĐ 2000 Đ16 chỉ quy định Tòa quyết định hủy; không có quy định công nhận quan hệ hôn nhân khi hết vi phạm (quét 'công nhận quan hệ hôn nhân' trong dist_22: 0 hit). HNGĐ 2014 Đ11.2 có.",
+   "Đề thiếu tuổi người chồng. Đ8 đòi nam đủ 20 tuổi; không biết tuổi chồng thì không kết luận được 'đủ điều kiện kết hôn' và mốc 'từ khi cô đủ 18 tuổi' (answer tự giả định).",
+   "Cùng Điều gold Đ11.2 với civ-cmp-005 (tình huống khác, hỏi lý thuyết). Mức trùng trung bình."
+  ],
+  "proposed_fix": "Thêm vào đề: 'chồng cô năm nay 24 tuổi, lúc cưới 22 tuổi'. Sửa answer: 'kể từ thời điểm cô đủ 18 tuổi' chỉ đúng khi chồng đã đủ 20 khi đó. Thêm key_facts: ['Tòa công nhận quan hệ hôn nhân nếu tại thời điểm giải quyết cả hai đã đủ điều kiện Điều 8 và hai bên yêu cầu công nhận (Đ11.2 HNGĐ 2014)', 'Luật HNGĐ 2000 Điều 16 không có quy định công nhận như vậy'].",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-004",
+  "verdict": "fix",
+  "issues": [
+   "Diff có thật: HNGĐ 2000 không có điều nào về nghĩa vụ cấp dưỡng của chú/bác/cô/dì/cậu với cháu (Đ58 anh chị em, Đ59 ông bà-cháu), 2014 thêm Đ114. Distractor Đ59 không phải điều tương ứng mà chỉ là điều gần nhất: chấp nhận nhưng đây là bẫy 'vắng mặt', cần nêu rõ trong version_diff.",
+   "Đề không nói ông bà nội còn hay không; HNGĐ 2014 Đ113 (ông bà nội, ngoại không sống chung) có thể là người cấp dưỡng ưu tiên. Với 'bà ngoại sống chung, không có khả năng' đề chưa loại trừ ông bà nội -> đáp án 'có thể phải' chưa chắc.",
+   "Cùng Điều gold Đ114 với alqac_0447 (trắc nghiệm), tình huống khác."
+  ],
+  "proposed_fix": "Thêm vào đề: 'ông bà nội của bé đã mất từ lâu'. Ghi vào version_diff.note rằng luật 2000 không có điều tương ứng (khác biệt là sự vắng mặt).",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff. Quét dist_22 'chú, cậu, bác ruột': 0 hit."
+ },
+ {
+  "id": "w3-ver-005",
+  "verdict": "fix",
+  "issues": [
+   "Diff có thật (BLDS 2005 Đ134: Tòa buộc thực hiện hình thức trong thời hạn, quá hạn mới vô hiệu; BLDS 2015 Đ129.2: công nhận hiệu lực khi đã thực hiện >= 2/3 nghĩa vụ).",
+   "Gần trùng v2-exc-008 ('lập văn bản mua bán tài sản luật bắt buộc công chứng nhưng chưa công chứng, bên mua đã trả hơn hai phần ba giá. Giao dịch có vô hiệu không'): cùng Điều Đ129.2 và cùng điều kiện 2/3. Chi tiết mảnh đất, giấy tay không làm khác về pháp lý."
+  ],
+  "proposed_fix": "Đổi điều kiện để kiểm Đ129 khoản 1 thay vì khoản 2: 'hợp đồng thuê nhà 5 năm lập bằng văn bản nhưng thiếu chữ ký của bên cho thuê (văn bản không đúng quy định), bên thuê đã trả 70% tổng tiền thuê và dọn vào ở' -> Đ129.1; hoặc chuyển sang chủ đề khác nếu hội đồng cho là vẫn trùng.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff.",
+  "duplicate_of": "v2-exc-008"
+ },
+ {
+  "id": "w3-ver-006",
+  "verdict": "accept",
+  "issues": [
+   "Diff có thật: BLDS 2005 Đ626 chỉ 'Chủ sở hữu' (và miễn trừ do lỗi người bị thiệt hại/bất khả kháng); BLDS 2015 Đ604 thêm 'người chiếm hữu, người được giao quản lý'. Người thuê và trông nhà thuộc diện mới. Tình huống thực tế.",
+   "Gold Đ604 chưa bị item master nào dùng."
+  ],
+  "proposed_fix": "Giữ.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-007",
+  "verdict": "accept",
+  "issues": [
+   "Diff có thật: Đ611.2 BLDS 2005 'mười tháng lương tối thiểu' -> Đ592.2 BLDS 2015 'mười lần mức lương cơ sở' (và Đ592.1 thêm 'thiệt hại khác do luật quy định'). Câu hỏi 'tối đa bao nhiêu' phân biệt được.",
+   "Cùng họ với civ-ver-005 (Đ591) và civ-ver-013 (Đ609/590): cùng bẫy 'tháng lương tối thiểu -> lần lương cơ sở'; khác Điều và khác tình huống nên chấp nhận."
+  ],
+  "proposed_fix": "Giữ. Không cần đổi; hội đồng cân nhắc giảm số item cùng họ.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-008",
+  "verdict": "accept",
+  "issues": [
+   "Diff có thật: BLDS 2005 Đ37 chỉ một câu; BLDS 2015 Đ34 có thêm K2 (bảo vệ sau khi chết theo yêu cầu vợ/chồng/con thành niên) và K3 (gỡ bỏ, cải chính). Đáp án đổi.",
+   "Cùng Điều gold Đ34 với alqac_1400, alqac_1401 nhưng tình huống/điểm hỏi khác."
+  ],
+  "proposed_fix": "Giữ.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-009",
+  "verdict": "accept",
+  "issues": [
+   "Diff có thật: Đ474.5 BLDS 2005 'lãi theo lãi suất cơ bản NHNN' -> Đ466.5 BLDS 2015: lãi theo thỏa thuận và 150% lãi suất vay cho nợ gốc quá hạn. Lời bạn 'lãi suất cơ bản' là cạm bẫy hay.",
+   "Họ lãi suất đã có civ-ver-001, civ-ver-015, v2-ver-007, v2-ver-010 (Đ468, Đ476, Đ357, Đ305) nhưng Đ466 khác. Hợp đồng 2024 nên không vướng Đ688."
+  ],
+  "proposed_fix": "Giữ. Làm rõ trong answer: 1%/tháng = 12%/năm (<20%/năm, Đ468.1) nên lãi thỏa thuận hợp lệ.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-010",
+  "verdict": "accept",
+  "issues": [
+   "Diff có thật: Đ138.2 BLDS 2005 giao dịch với người thứ ba ngay tình đối với bất động sản/động sản đăng ký BỊ vô hiệu; Đ133.2-3 BLDS 2015 không bị vô hiệu, chủ sở hữu không đòi lại được. Đáp án đảo ngược: bẫy mạnh.",
+   "Giao dịch 2023, không vướng chuyển tiếp."
+  ],
+  "proposed_fix": "Giữ.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-011",
+  "verdict": "fix",
+  "issues": [
+   "Diff về mốc tính có thật (2005: từ ngày xác lập; 2015: từ ngày biết hoặc phải biết).",
+   "Bỏ sót quy định chuyển tiếp: BLDS 2015 Điều 688 khoản 1 điểm d 'Thời hiệu được áp dụng theo quy định của Bộ luật này' -> với giao dịch 2012 mà thời hiệu chưa hết thì dùng luật 2015. Answer khẳng định 'theo BLDS 2005 thời hiệu là hai năm kể từ ngày xác lập' như luật áp dụng mà không nêu Đ688.1.d, dễ sai nếu người hỏi cần biết luật nào áp dụng hôm nay.",
+   "Question nêu rõ 'luật áp dụng lúc đó', nên phần trả lời lịch sử vẫn đúng."
+  ],
+  "proposed_fix": "Thêm vào evidence quote Đ688 khoản 1 điểm d (BLDS 2015, trang kiểm trong cache): 'Thời hiệu được áp dụng theo quy định của Bộ luật này.' và key_facts 'Đối với thời hiệu, Điều 688.1.d BLDS 2015 cho áp dụng BLDS 2015'. Sửa answer thêm một câu nêu điều này; đề giữ nguyên.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff. Đọc Điều 688 BLDS 2015."
+ },
+ {
+  "id": "w3-ver-012",
+  "verdict": "fix",
+  "issues": [
+   "Diff có thật (2000 Đ99: thanh toán một phần giá trị theo công sức; 2014 Đ63: nhà riêng vẫn thuộc sở hữu riêng + lưu cư 06 tháng). Đ131.1, Đ132 đã dẫn đúng.",
+   "Câu 'Điều 63 không có quy định thanh toán theo công sức như Điều 99 cũ' dễ gây sai: công sức đóng góp vẫn được xét theo HNGĐ 2014 Điều 59 khoản 2.b (công sức đóng góp) và khoản 4 (sáp nhập, trộn lẫn). Khẳng định phủ định này không an toàn.",
+   "Gold Đ63 trùng civ-ev-040, v2-para-022 nhưng điểm hỏi khác (ở đây là so sánh Đ99)."
+  ],
+  "proposed_fix": "Sửa answer: bỏ vế phủ định; thay bằng 'Điều 63 chỉ quy định nhà ở riêng vẫn thuộc sở hữu riêng và quyền lưu cư 06 tháng; việc tính công sức đóng góp nếu có thì xét theo Điều 59 khoản 2 điểm b và khoản 4'. Thêm quote Đ59.4 vào context.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-013",
+  "verdict": "fix",
+  "issues": [
+   "Diff có thật (2000 Đ46.2: chỉ cần cha mẹ đồng ý khi tài sản giá trị lớn/kinh doanh; 2014 Đ77.2: bất động sản, động sản có đăng ký phải có văn bản đồng ý).",
+   "Gần trùng civ-ev-008 ('Em họ 16 tuổi muốn tự bán chiếc xe máy đã đăng ký đứng tên em') và alqac_0323 (Đ77): cùng đối tượng xe máy 16 tuổi.",
+   "Với xe máy theo luật 2000 'giá trị lớn' mơ hồ nên đáp án luật cũ không chốt được."
+  ],
+  "proposed_fix": "Đổi tài sản sang bất động sản: 'Năm 2012 con trai 16 tuổi được ông nội tặng riêng một mảnh đất đứng tên con; cháu có tự bán mảnh đất đó không cần cha mẹ đồng ý không?' Luật 2000 Đ46.2: chỉ cần đồng ý khi tài sản giá trị lớn hoặc kinh doanh (mảnh đất thường là giá trị lớn -> cần đồng ý); luật 2014: bất động sản bắt buộc có văn bản đồng ý. Dùng thêm ví dụ giá trị rõ ràng ('mảnh đất trị giá 2 tỷ') để đáp án luật cũ chốt.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff.",
+  "duplicate_of": "civ-ev-008"
+ },
+ {
+  "id": "w3-ver-014",
+  "verdict": "accept",
+  "issues": [
+   "Diff có thật: BLDS 2005 Đ109.2 'thành viên từ đủ 15 tuổi trở lên đồng ý' -> BLDS 2015 Đ212.2 'tất cả thành viên là người thành niên có năng lực hành vi dân sự đầy đủ'. Tình huống 15/16/12 tuổi phân biệt rõ.",
+   "Kiểm tra chuyển tiếp: sự kiện 2010, câu hỏi nêu rõ luật cũ nên đáp án cũ đúng; ghi chú trong answer đã đủ."
+  ],
+  "proposed_fix": "Giữ.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-015",
+  "verdict": "fix",
+  "issues": [
+   "Diff có thật nhưng khác với điều answer nhấn mạnh: BLDS 2005 Đ31.2 yêu cầu cha mẹ/người đại diện đồng ý khi chưa đủ 15 tuổi; BLDS 2015 Đ32 bỏ câu này, chỉ còn 'phải được người đó đồng ý' (Đ32.1) và thù lao thương mại. Câu 'Quy định hiện nay có khác không' nên chỉ rõ chỗ khác này; answer chỉ nói thù lao, dễ khiến hiểu trẻ 12 tuổi tự đồng ý được.",
+   "Kho: Đ32.2 nhắc 'người đại diện theo pháp luật' nên vẫn cần người đại diện cho người dưới 15 tuổi theo quy định chung."
+  ],
+  "proposed_fix": "Sửa answer: thêm 'BLDS 2015 Điều 32 không còn câu riêng yêu cầu cha mẹ đồng ý cho người chưa đủ 15 tuổi; việc đồng ý của trẻ thực hiện qua người đại diện theo quy định chung (đối chiếu Điều 21 khoản 3 BLDS 2015: người từ đủ 6 đến chưa đủ 15 tuổi giao dịch phải được người đại diện theo pháp luật đồng ý)'. Thêm key_facts tương ứng. Gold Đ32 đã nằm trong 4 item ALQAC, tránh hỏi lại Đ32.3.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-016",
+  "verdict": "accept",
+  "issues": [
+   "Diff có thật: 2000 Đ26 'đương nhiên được khôi phục'; 2014 Đ67.1 'khôi phục kể từ thời điểm kết hôn' và quyết định ly hôn theo Đ56.2 vẫn có hiệu lực. Sự kiện 2011-2013 nên Đ131.1 dẫn đúng.",
+   "Cùng Điều Đ67 với alqac_0435 (đúng/sai về thời điểm khôi phục) nhưng đề tình huống khác."
+  ],
+  "proposed_fix": "Giữ.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff. Đọc Đ67, Đ131."
+ },
+ {
+  "id": "w3-ver-017",
+  "verdict": "accept",
+  "issues": [
+   "Diff có thật: 2000 Đ15 có Viện kiểm sát (K2, K3, K4) và Ủy ban bảo vệ và chăm sóc trẻ em; 2014 Đ10.2 không có Viện kiểm sát, thêm cơ quan quản lý nhà nước về gia đình/trẻ em; Đ10.3 cho cá nhân khác quyền đề nghị. Mapping khoản trong answer đúng với nguyên văn.",
+   "Evidence chưa có Đ131.1 HNGĐ 2014 (hôn nhân xác lập 2009 nên dùng luật 2000); các item 012, 013, 016 có."
+  ],
+  "proposed_fix": "Giữ; thêm Đ131 khoản 1 vào evidence và retrieval_expectation.must_include.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-018",
+  "verdict": "fix",
+  "issues": [
+   "Câu quá trừu tượng, không có tình huống: 'Một vụ tranh chấp dân sự phát sinh năm 2012...' và gần như hỏi lại alqac_0501 (thời hiệu khởi kiện tính từ ngày phát sinh quyền yêu cầu, đúng hay sai; gold Đ154 BLDS 2015) -> rủi ro gần ALQAC; không giống câu người dân hỏi.",
+   "Bỏ sót chuyển tiếp: BLDS 2015 Đ688.1.d 'Thời hiệu được áp dụng theo quy định của Bộ luật này'.",
+   "Diff về mốc tính có thật (2005 Đ159.1 'từ ngày quyền bị xâm phạm'; 2015 Đ154.1 'từ ngày biết hoặc phải biết')."
+  ],
+  "proposed_fix": "Viết lại có tình huống: 'Tôi cho người quen vay 200 triệu bằng giấy tay hồi 2012, hạn trả tháng 12/2013 nhưng đến 2014 tôi mới biết người này đã chuyển nhượng hết tài sản và bỏ đi. Theo BLDS 2005, thời hiệu khởi kiện được tính từ khi nào? BLDS 2015 có đổi cách tính không và quy định chuyển tiếp xử lý thế nào?' Thêm evidence Đ688.1.d và key_facts tương ứng.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff. Đọc Đ688 BLDS 2015.",
+  "risk_alqac_similarity": "alqac_0501"
+ },
+ {
+  "id": "w3-ver-019",
+  "verdict": "accept",
+  "issues": [
+   "past_date hợp lệ: 2014-03-10 nằm trong thời kỳ BLDS 2005 (hết hiệu lực sau 2016-12-31); BLDS 2015 (hiệu lực 2017-01-01) chưa có hiệu lực nên đúng bẫy.",
+   "Diff có thật: 2005 Đ328 'hiệu lực từ thời điểm chuyển giao tài sản'; 2015 Đ310.1 'từ thời điểm giao kết'. Đáp án đảo."
+  ],
+  "proposed_fix": "Giữ.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-020",
+  "verdict": "drop",
+  "issues": [
+   "past_date hợp lệ về ngày (2012-03-01 trong thời kỳ BLDS 2005) nhưng version_diff yếu: Đ241.2 (2005) và Đ230.2 (2015) cùng cấu trúc (một năm thông báo; ngưỡng 10 đơn vị; hưởng ngưỡng + 50% phần vượt), chỉ đổi 'mười tháng lương tối thiểu' -> 'mười lần mức lương cơ sở' và Ủy ban/công an xã. Đáp án đề hỏi hầu như giống nhau theo hai luật, nên không phân biệt được việc hệ thống lọc đúng phiên bản.",
+   "Kho không chứa giá trị lương tối thiểu 2012 nên không tính được số tiền cụ thể."
+  ],
+  "proposed_fix": "Bỏ. Thay bằng cặp có khác biệt thực chất: quyền yêu cầu xác định cha, mẹ cho con chưa thành niên (HNGĐ 2000 Đ66: Viện kiểm sát, Ủy ban bảo vệ và chăm sóc trẻ em, Hội LHPN, cá nhân khác đề nghị VKS vs HNGĐ 2014 Đ102.3: cha mẹ con, người giám hộ, cơ quan QLNN về gia đình, về trẻ em, Hội LHPN). Câu mẫu (question_date 2012-06-10): 'Cháu gái tôi 5 tuổi, mẹ cháu mất, người đàn ông nhận là bố cháu từ chối nhận. Tôi là dì ruột thì ai có quyền yêu cầu Tòa án xác định cha cho cháu, Viện kiểm sát có quyền không?' Lưu ý cùng mẫu VKS với 017 và 021 nên chỉ dùng thay thế nếu cần giữ đủ 24 câu.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-021",
+  "verdict": "accept",
+  "issues": [
+   "past_date hợp lệ (2011-09-20, HNGĐ 2000). Diff có thật: Đ42 (2000) có Viện kiểm sát, Ủy ban bảo vệ và chăm sóc trẻ em; Đ86 (2014) không có Viện kiểm sát, thêm cơ quan QLNN về gia đình/trẻ em và 'người thân thích' vào khoản 2.",
+   "Quote Đ41 bắt đầu giữa câu ('thì tùy từng trường hợp ...'), thiếu điều kiện kích hoạt (hành vi vi phạm nghiêm trọng nghĩa vụ, phá tán tài sản)."
+  ],
+  "proposed_fix": "Giữ; nới quote Đ41 từ 'Khi cha, mẹ đã bị kết án ...' để mang đủ điều kiện.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff."
+ },
+ {
+  "id": "w3-ver-022",
+  "verdict": "accept",
+  "issues": [
+   "past_date hợp lệ (2010-05-12). Đ17 (2000) quy định chia theo thỏa thuận, công sức, ưu tiên phụ nữ và con; Đ12.3 (2014) chỉ dẫn sang Đ16 (nam nữ chung sống không đăng ký: thỏa thuận, không thì theo BLDS; nội trợ như lao động có thu nhập). Khác biệt có thật nhưng nằm ở Đ16, chưa được đưa vào distractor."
+  ],
+  "proposed_fix": "Giữ; thêm Đ16 HNGĐ 2014 (khoản 1-2) vào distractor_evidence và must_not_appear.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff. Đọc Đ16 HNGĐ 2014."
+ },
+ {
+  "id": "w3-ver-023",
+  "verdict": "fix",
+  "issues": [
+   "Diff có thật (2005 Đ627: chủ sở hữu, người được giao quản lý, sử dụng; 2015 Đ605 thêm 'người chiếm hữu' và 'người thi công có lỗi phải liên đới bồi thường'), nhưng:",
+   "Đáp án có rủi ro: tình huống nêu rõ thợ xây cẩu thả. Dưới BLDS 2005 người thợ vẫn có thể phải bồi thường theo căn cứ chung (Đ604 BLDS 2005: lỗi vô ý gây thiệt hại tài sản). Answer chỉ nói Đ627 không quy định liên đới -> câu trả lời 'ai phải bồi thường' có thể bị coi thiếu.",
+   "Gần civ-ev-023 ('Bức tường nhà bên cạnh bị sập đè hỏng chiếc xe của tôi. Ai phải bồi thường cho tôi') cùng tình huống nhà đổ; gold khác phiên bản (Đ605 vs Đ627)."
+  ],
+  "proposed_fix": "Sửa answer: ông Ba và ông Tư theo Đ627; người thợ thi công có thể bị yêu cầu bồi thường riêng theo căn cứ chung Đ604 BLDS 2005, nhưng Đ627 không có quy định liên đới như Đ605 BLDS 2015. Thêm quote Đ604.1 BLDS 2005 vào context_evidence. Đổi vật bị hỏng và loại công trình (ví dụ giàn giáo/cổng sắt công trình đang xây đổ vào xe máy của khách) để khác civ-ev-023.",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff. Đọc Đ604 BLDS 2005.",
+  "duplicate_of": "civ-ev-023"
+ },
+ {
+  "id": "w3-ver-024",
+  "verdict": "drop",
+  "issues": [
+   "Diff giữa Đ482.2 (2005: hết thời hạn khi đạt mục đích) và Đ474.2 (2015: mỗi bên chấm dứt bất cứ lúc nào) chỉ kích hoạt khi KHÔNG xác định được thời hạn theo mục đích thuê. Tình huống 'thuê máy cày làm vụ lúa đông xuân' thì mục đích thuê xác định được thời hạn (khoản 1, giống nhau ở hai luật) -> đáp án hai luật như nhau, bẫy không còn.",
+   "Nếu sửa cho khoản 2 kích hoạt thì thành tình huống của civ-ev-005 ('thuê máy phát điện, không nói thuê bao lâu và không suy ra từ mục đích', gold Đ474.2) và civ-conv03#1: trùng master."
+  ],
+  "proposed_fix": "Bỏ. Thay bằng cặp khác (xem proposed_fix của w3-ver-020).",
+  "evidence_checked": "Mọi quote trong evidence/distractor_evidence/version_diff khớp NFC trong fulltext cache, đúng Điều, khoản, trang (script). Đã đọc nguyên văn cả hai Điều (cũ và mới) trong cache để kiểm version_diff.",
+  "duplicate_of": "civ-ev-005"
+ }
+]

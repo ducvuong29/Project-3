@@ -1,0 +1,1173 @@
+[
+ {
+  "id": "v2-cov-001",
+  "r3_verdict": "drop",
+  "cr_position": "disagree",
+  "reason": "Compared texts. alqac_0914: 'Theo BLHS năm 2017, người từ đủ bao nhiêu tuổi phải chịu TNHS về mọi tội phạm, trừ ...?' (free text, answer 16 tuổi). cov-001: first-person scenario (em trai 15 tuổi, bạn nói '14 tuổi trở lên ... mọi tội phạm') as a true/false with a different answer type and no shared sentence. Same legal fact (BLHS Đ12.1/12.2) but the rule forbids copying/paraphrasing ALQAC questions, not the same fact; no drop. Quotes verbatim (p7, index 7-7). Currency: Đ12 age rule not changed by 59/2024 or 86/2025 as far as known (unverified, not in corpus); 2025-06-01 lies in the force window of VBHN 01 (2018-01-01 onward).",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01",
+   "tags_add": [
+    "alqac_same_fact:alqac_0914,alqac_0958"
+   ]
+  },
+  "final_verdict": "pass",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cov-002",
+  "r3_verdict": "pass",
+  "cr_position": "amend",
+  "reason": "Pass agreed. R3's optional replacement quote ('hoặc dưới 2.000.000 đồng nhưng thuộc một trong các trường hợp sau đây, thì bị phạt ...') is NOT unique (3 hits, pp 92-94), contrary to R3. A unique one-quote replacement (38 words, 1 hit, p93) is given. Question already names VBHN 2017.",
+  "final_patch_proposal": {
+   "evidence[1].quote": "trộm cắp tài sản của người khác trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng hoặc dưới 2.000.000 đồng nhưng thuộc một trong các trường hợp sau đây, thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm",
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-cov-003",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Đ26.3 text p24-25 (span 24-25). Window of Luật ANM 24/2018 is 2019-01-01..2026-06-30; 2025-06-01 inside. Question says 'Theo Luật An ninh mạng 2018' with no date, so the date field is required (the law was replaced on 2026-07-01).",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-004",
+  "r3_verdict": "drop",
+  "cr_position": "disagree",
+  "reason": "Compared texts. alqac_1308: 'Trong khoảng thời gian bao lâu thì cần phải ngăn chặn việc chia sẻ, xóa bỏ thông tin ... kể từ lúc có yêu cầu của lực lượng chuyên trách.' cov-004: 'khi lực lượng chuyên trách ... yêu cầu xóa thông tin ... tổ chức phải ngăn chặn chia sẻ và xóa thông tin chậm nhất trong bao lâu?' Same sentence skeleton and key phrases, i.e. a paraphrase of the ALQAC question, so R3's concern is real. But the remedy is a different scenario/wording, not a drop of the fact (Đ26.2.b is a legitimate coverage fact). Proposed scenario is a time-computation case; Đ16.1.a text ('xuyên tạc, phỉ báng chính quyền nhân dân') verified, evidence quote already verbatim p24-25. Window 2019-01-01..2026-06-30, date 2025-06-01 ok.",
+  "final_patch_proposal": {
+   "question": "Công ty tôi vận hành một diễn đàn trực tuyến. Lúc 08 giờ sáng thứ Hai, lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an gửi yêu cầu gỡ một bài đăng có nội dung xuyên tạc, phỉ báng chính quyền nhân dân. Theo Luật An ninh mạng 2018, chậm nhất đến thời điểm nào công ty phải ngăn chặn việc chia sẻ và xóa bài đăng đó?",
+   "choices": {
+    "A": "Trước 20 giờ cùng ngày thứ Hai",
+    "B": "Trước 08 giờ sáng thứ Ba",
+    "C": "Trước 08 giờ sáng thứ Tư",
+    "D": "Trước 08 giờ sáng thứ Năm"
+   },
+   "answer": "B",
+   "key_facts": [
+    "Chậm nhất 24 giờ kể từ thời điểm có yêu cầu (tức 08 giờ sáng thứ Ba)"
+   ],
+   "question_date": "2025-06-01",
+   "tags_add": [
+    "alqac_same_fact:alqac_1308"
+   ]
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cov-005",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "R3 problem real (phổ cập THCS + Đ14.3 'hoàn thành giáo dục bắt buộc' invites ambiguity; Luật GD amended from 2026-01-01 per audit, scope not verifiable in corpus, so a date is essential for the 'Sai' gold). R3's patch offered two alternatives and a malformed question; exact patch given. Gold 'Sai' is literally supported by Đ14.1 (p6, span 6-7). 2025-06-01 inside Luật GD 2019 window (2020-07-01..2025-12-31).",
+  "final_patch_proposal": {
+   "question": "Theo khoản 1 Điều 14 Luật Giáo dục 2019 (văn bản trước các sửa đổi có hiệu lực từ năm 2026), giáo dục trung học cơ sở là giáo dục bắt buộc. Đúng hay sai?",
+   "key_facts[1]": "Nhà nước thực hiện phổ cập giáo dục trung học cơ sở (văn bản không gọi là giáo dục bắt buộc)",
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cov-006",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified Đ28.1.a-b (p11, span 11-12). Date optional but harmless (Luật GD 2019 window ends 2025-12-31 for the pre-123/2025 text).",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-007",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-008",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-009",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-010",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Problem real (answer includes DN/HTX branch from Đ5.1 with no quote; asker is a household). Lighter fix than adding evidence: trim the answer to the household branch that the quote (Đ5.2, p3, span 3-4) supports; key_facts already match the trimmed answer. Date 2025-01-01 (R3) is inside TT 09/2020 window and before the 2025 provincial reorganisation; keep.",
+  "final_patch_proposal": {
+   "answer": "Chỉ được trong các công việc nghệ thuật, thể dục, thể thao không làm tổn hại sự phát triển thể lực, trí lực, nhân cách của trẻ, và phải có sự đồng ý của Sở Lao động - Thương binh và Xã hội; với hộ gia đình hoặc cá nhân là Sở nơi đăng ký hộ khẩu thường trú hoặc tạm trú.",
+   "question_date": "2025-01-01"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-cov-011",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified: Đ10.2.c (p15), Đ6.1 x2 rule (p9-11) with Đ10 absent from the exception list, so company = 4-10 triệu is right. First quote also occurs on p28 (boilerplate of another article) but the second quote is unique and inside the span. NĐ 12/2022 window 2022-01-17..2026-09-09; 2025-06-01 ok.",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-012",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Đ29.1 (p49, footer after the quote) and that Đ29 is not in the Đ6.1 exception list, so the individual rate is right. Optional Đ6.1 quote is useful. Date 2025-06-01 inside NĐ 12/2022 window.",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01",
+   "evidence_add_optional": "Đ6 khoản 1: 'Mức phạt tiền quy định đối với các hành vi vi phạm quy định tại Chương II, Chương III và Chương IV Nghị định này là mức phạt đối với cá nhân' (pages 9-11)"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-cov-013",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Đ7.2 p8-9. NĐ 154/2024 effective 2025-01-10, so 2025-06-01 is inside; adding the date is recommended (Luật Cư trú amended 2026).",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-014",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-015",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-016",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-017",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified on the page image (p8): Đ9.4 reads 'Giờ chiếu phim cho trẻ em dưới 13 tuổi tại rạp kết thúc trước 22 giờ, cho trẻ em dưới 16 tuổi kết thúc trước 23 giờ.' Gold correct. Article_index has no entry for Đ9; physical page 8 is right. Quotes are OCR-garbled ('Gid chieu phim ... dudi'): keep ocr_noisy flag; optional clean quote below (not matchable against the cache, page/article level scoring only).",
+  "final_patch_proposal": {
+   "ocr_noisy": true,
+   "evidence_clean_quote_optional": [
+    "Giờ chiếu phim cho trẻ em dưới 13 tuổi tại rạp kết thúc trước 22 giờ",
+    "cho trẻ em dưới 16 tuổi kết thúc trước 23 giờ"
+   ]
+  },
+  "final_verdict": "pass",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cov-018",
+  "r3_verdict": "pass",
+  "cr_position": "amend",
+  "reason": "R3 passed but missed a span error. Evidence says Đ10 pages 8-12 (copied from article_index, which is wrong for this OCR file). Physical pages: Đ10 starts p8, khoản 2 is on p9, Đ11 starts p9, Đ12 p9, Đ13-14 p11, Đ15 p12 (cache page scan and page image). Pages 10-12 would give false page-recall credit. Clean text checked on the page image: 'Người khuyết tật đặc biệt nặng được miễn giá vé; người khuyết tật nặng được giảm tối thiểu 50% giá vé xem phim khi trực tiếp sử dụng dịch vụ xem phim tại rạp chiếu phim.' Gold correct.",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 8,
+   "evidence[0].end_page": 9,
+   "evidence[1].start_page": 8,
+   "evidence[1].end_page": 9,
+   "ocr_noisy": true,
+   "note": "article_index for guid_131 is unreliable (Đ9 missing, Đ10 end_page 12)"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cov-019",
+  "r3_verdict": "pass",
+  "cr_position": "amend",
+  "reason": "Gold re-verified in Đ21.2 (p19-21) / Đ6.1-2 (p4-5) of the original 115/2020 text. Date window of NĐ 115/2020 is 2020-09-29..2026-06-30 so 2025-06-01 is inside, but the audit says NĐ 259/2026 also replaces NĐ 85/2023, i.e. 115/2020 was amended by 85/2023 (not in corpus; the corpus text is the unamended 2020 Công báo copy). Whether 85/2023 touched Đ6/Đ21 cannot be checked, so a date before 85/2023 is the only safe anchor.",
+  "final_patch_proposal": {
+   "question_date": "2023-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cov-020",
+  "r3_verdict": "pass",
+  "cr_position": "amend",
+  "reason": "Gold re-verified in Đ21.2 (p19-21) / Đ6.1-2 (p4-5) of the original 115/2020 text. Date window of NĐ 115/2020 is 2020-09-29..2026-06-30 so 2025-06-01 is inside, but the audit says NĐ 259/2026 also replaces NĐ 85/2023, i.e. 115/2020 was amended by 85/2023 (not in corpus; the corpus text is the unamended 2020 Công báo copy). Whether 85/2023 touched Đ6/Đ21 cannot be checked, so a date before 85/2023 is the only safe anchor.",
+  "final_patch_proposal": {
+   "question_date": "2023-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cov-021",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-022",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-023",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified Đ3.1 table (p1-2). NĐ 293/2025 is in force only from 2026-01-01: do NOT apply a blanket 2025-06-01 here; use question_date 2026-10-17 or none.",
+  "final_patch_proposal": {
+   "question_date": "2026-10-17"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cov-024",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified Đ3.3.c (p1-2). NĐ 293/2025 in force from 2026-01-01: question_date must be >= 2026-01-01 (2026-10-17) or omitted, never 2025-06-01.",
+  "final_patch_proposal": {
+   "question_date": "2026-10-17"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cov-025",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-026",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-027",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-028",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-029",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-030",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified Đ15.3 / Đ17.1 of NĐ 238/2025 (pp16-19). Instrument effective 2025-09-03 (manifest): a blanket 2025-06-01 would be OUTSIDE its window; omit question_date or use 2026-10-17.",
+  "final_patch_proposal": {
+   "question_date": "2026-10-17"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-031",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified Đ15.3 / Đ17.1 of NĐ 238/2025 (pp16-19). Instrument effective 2025-09-03 (manifest): a blanket 2025-06-01 would be OUTSIDE its window; omit question_date or use 2026-10-17.",
+  "final_patch_proposal": {
+   "question_date": "2026-10-17"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-032",
+  "r3_verdict": "pass",
+  "cr_position": "amend",
+  "reason": "Table row verified (p4: '9 Heroin Diacetylmorphine 561-27-3', Danh mục I, IA). NĐ 57/2022 window 2022-08-25..2026-01-18, so 2025-06-01 is inside, but NĐ 90/2024 (repealed together with 57/2022 by NĐ 28/2026 per audit, not in corpus) may have added substances to the same appendix and shifted the STT. Anchoring before 90/2024 makes the STT gold safe. Near-duplicate template of sup-007 remains (R3).",
+  "final_patch_proposal": {
+   "question_date": "2023-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.65
+ },
+ {
+  "id": "v2-cov-033",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-034",
+  "r3_verdict": "drop",
+  "cr_position": "disagree",
+  "reason": "Compared texts. alqac_0407: MC 'Khi đơn phương chấm dứt hợp đồng làm việc (trừ trường hợp buộc thôi việc), người đứng đầu đơn vị SNCL phải báo cho viên chức biết trước ít nhất bao nhiêu ngày?' (choices 45/30). cov-034 differs: free-text, a specific termination ground (thiên tai, thu hẹp quy mô = Đ29.1.d) and contract type; but it still shares the skeleton 'đơn phương chấm dứt hợp đồng làm việc ... báo trước ít nhất bao nhiêu ngày'. Same fact is allowed; surface similarity is the only concern, so reword as a first-person narrative and add the missing Đ29.1.d quote (verbatim p12, span 11-13) so the scenario is evidenced. Luật VC 2010 window 2012-01-01..2026-06-30; 52/2019 amendments (2020-07-01) are not in the corpus copy but ALQAC built on the same text gives the same 45/30 numbers.",
+  "final_patch_proposal": {
+   "question": "Tôi là viên chức ký hợp đồng làm việc không xác định thời hạn tại một đơn vị sự nghiệp công lập. Sau trận lũ lớn, đơn vị buộc phải thu hẹp quy mô khiến vị trí việc làm của tôi không còn, và đơn vị chấm dứt hợp đồng làm việc với tôi. Theo Luật Viên chức 2010, đơn vị phải báo trước cho tôi ít nhất bao nhiêu ngày?",
+   "evidence_add": {
+    "file": "core_58-2010-QH12_luat-vien-chuc.pdf",
+    "law_id": "58/2010/QH12",
+    "article_id": "29",
+    "clause": "1.d",
+    "start_page": 11,
+    "end_page": 13,
+    "quote": "Do thiên tai, hỏa hoạn hoặc những lý do bất khả kháng khác theo quy định của Chính phủ làm cho đơn vị sự nghiệp công lập buộc phải thu hẹp quy mô, khiến vị trí việc làm mà viên chức đang đảm nhận không còn"
+   },
+   "question_date": "2025-06-01",
+   "tags_add": [
+    "alqac_same_fact:alqac_0407"
+   ],
+   "minimal_alternative": "keep the question text, only add evidence_add and question_date"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cov-035",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Problem real (answer lists Đ22.1.d with no quote). BUT R3's patch quote is not verbatim: Đ22.1.d runs across a page break and the cache has the footer '14 CÔNG BÁO/Số 567 + 568/Ngày 30-4-2021' between 'đang cai' and 'nghiện ma túy' (0 hits for R3's string). Use two shorter quotes (1 hit each, p10 and p11). Window of Luật PCMT 2021 2022-01-01..2026-06-30; 2025-06-01 fine (81/2025 changes are later).",
+  "final_patch_proposal": {
+   "evidence_add": [
+    {
+     "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+     "law_id": "73/2021/QH14",
+     "article_id": "22",
+     "clause": "1.d",
+     "start_page": 10,
+     "end_page": 11,
+     "quote": "Người đang trong thời gian bị áp dụng biện pháp xử lý hành chính giáo dục tại xã, phường, thị trấn do có hành vi sử dụng trái phép chất ma túy; đang cai"
+    },
+    {
+     "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+     "law_id": "73/2021/QH14",
+     "article_id": "22",
+     "clause": "1.d",
+     "start_page": 10,
+     "end_page": 11,
+     "quote": "đang điều trị nghiện các chất dạng thuốc phiện bằng thuốc thay thế; đang trong thời hạn quản lý sau cai nghiện ma túy"
+    }
+   ],
+   "key_facts[2]": "Người sử dụng trái phép chất ma túy đang trong thời hạn quản lý",
+   "key_facts_add": "Người đang bị áp dụng biện pháp giáo dục tại xã, phường, thị trấn, đang cai nghiện, điều trị nghiện thay thế hoặc đang trong thời hạn quản lý sau cai nghiện",
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-036",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-037",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified Đ30.4 (p20-21). Luật Cư trú 2020 amended from 2026 (audit); add date 2025-06-01 (inside 2021-07-01..).",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cov-038",
+  "r3_verdict": "drop",
+  "cr_position": "disagree",
+  "reason": "Compared texts. alqac_1312: 'Doanh nghiệp cung cấp dịch vụ mạng cần làm gì để đảm bảo an toàn cho trẻ em?' cov-038: 'doanh nghiệp cung cấp dịch vụ mạng phải làm gì để bảo vệ trẻ em trên không gian mạng?' = synonym-level paraphrase of the same question, so R3 is right that it cannot stay as worded. Fix by changing the asked sub-fact and wording: a platform-incident scenario asking about the reactive duties of Đ29.2 (ngăn chặn chia sẻ, xóa bỏ, thông báo/phối hợp), not the 'kiểm soát nội dung' duty that is ALQAC's gold. Avoid Đ29.4 (cha mẹ, giáo viên) which alqac_1313 covers, and Đ29.1 (alqac_0790). Both quotes verified verbatim, p27 inside span 26-27.",
+  "final_patch_proposal": {
+   "question": "Một nền tảng chia sẻ video phát hiện có clip nội dung gây nguy hại cho trẻ em đang được chia sẻ trên dịch vụ do mình cung cấp. Theo Luật An ninh mạng 2018, nền tảng phải xử lý thế nào và phải thông báo, phối hợp với ai?",
+   "answer": "Phải ngăn chặn việc chia sẻ và xóa bỏ thông tin có nội dung gây nguy hại cho trẻ em, xâm phạm đến trẻ em, quyền trẻ em; đồng thời kịp thời thông báo, phối hợp với lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an để xử lý.",
+   "key_facts": [
+    "Ngăn chặn chia sẻ và xóa bỏ thông tin gây nguy hại cho trẻ em",
+    "Kịp thời thông báo, phối hợp với lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an"
+   ],
+   "evidence": [
+    {
+     "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+     "law_id": "24/2018/QH14",
+     "article_id": "29",
+     "clause": "2",
+     "start_page": 26,
+     "end_page": 27,
+     "quote": "ngăn chặn việc chia sẻ và xóa bỏ thông tin có nội dung gây nguy hại cho trẻ em, xâm phạm đến trẻ em, quyền trẻ em"
+    },
+    {
+     "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+     "law_id": "24/2018/QH14",
+     "article_id": "29",
+     "clause": "2",
+     "start_page": 26,
+     "end_page": 27,
+     "quote": "kịp thời thông báo, phối hợp với lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an để xử lý"
+    }
+   ],
+   "question_date": "2025-06-01",
+   "tags_add": [
+    "alqac_same_article:alqac_1312"
+   ]
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cov-039",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cov-040",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified Đ86 (p38). Date 2025-06-01 recommended (Luật GD 2019 amended 2026-01-01, effect on Đ86 unknown).",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-001",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-002",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-003",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-004",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-005",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-006",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-007",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-008",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-009",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-010",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-011",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-012",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-013",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-014",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Pass agreed. Nit only: gold answer still says 'cháu trai mới 19 tuổi' (inherited) while the paraphrase says 'Chàng trai'; harmless for a free-text judge.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-015",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-016",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-017",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-018",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-019",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-020",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-021",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-022",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-023",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Span error confirmed (machine check vs article_index and heading scan). R3's note 'inherit corrected pages from source civ-cmp-xxx' is WRONG: the sources still carry the same stale spans (civ-cmp-001/005/012 in civil_test.json, civ-cmp-003/008/015 in civil_dev.json, all copies in new_unanswerable_compare*.json), so inheritance would copy the error. Apply the explicit values below to the paraphrase AND fix the six sources (NEW-001).",
+  "final_patch_proposal": {
+   "evidence[0].end_page": 155
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "v2-para-024",
+  "r3_verdict": "pass",
+  "cr_position": "amend",
+  "reason": "R3 passed with an optional tweak; I upgrade it to a light fix. 'đã đủ tuổi kết hôn' narrows the source's 'có đủ điều kiện kết hôn', and 'vẫn đầy đủ năng lực hành vi dân sự' is stronger than 'không bị mất năng lực hành vi dân sự' (a person with limited capacity or cognitive difficulty is neither lost nor full). The answer text (age only) is unchanged.",
+  "final_patch_proposal": {
+   "question": "Nam 19 tuổi, không bị mất năng lực hành vi dân sự, đã đủ điều kiện kết hôn chưa và có tính là người thành niên không?"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.6
+ },
+ {
+  "id": "v2-para-025",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Span error confirmed (machine check vs article_index and heading scan). R3's note 'inherit corrected pages from source civ-cmp-xxx' is WRONG: the sources still carry the same stale spans (civ-cmp-001/005/012 in civil_test.json, civ-cmp-003/008/015 in civil_dev.json, all copies in new_unanswerable_compare*.json), so inheritance would copy the error. Apply the explicit values below to the paraphrase AND fix the six sources (NEW-001).",
+  "final_patch_proposal": {
+   "evidence[0].end_page": 16,
+   "evidence[1].end_page": 17
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "v2-para-026",
+  "r3_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Confirmed drift ('con đã lớn' vs 'con đã thành niên'). R3's wording restores the legal term; '(đủ 18 tuổi)' is an explanatory gloss that does not change meaning. Pages 33 correct.",
+  "final_patch_proposal": {
+   "question": "Cha mẹ phải cấp dưỡng cho những người con nào, còn con đã thành niên (đủ 18 tuổi) có phải cấp dưỡng lại cho cha mẹ không?"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-para-027",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Span error confirmed (machine check vs article_index and heading scan). R3's note 'inherit corrected pages from source civ-cmp-xxx' is WRONG: the sources still carry the same stale spans (civ-cmp-001/005/012 in civil_test.json, civ-cmp-003/008/015 in civil_dev.json, all copies in new_unanswerable_compare*.json), so inheritance would copy the error. Apply the explicit values below to the paraphrase AND fix the six sources (NEW-001).",
+  "final_patch_proposal": {
+   "evidence[1].end_page": 7
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "v2-para-028",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-029",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Both defects confirmed (Đ328 span should be 85-86; 'tiền ký cược' narrows 'tài sản ký cược', Đ329.1 allows money or valuables). R3 patch left the first half of the question implicit; full replacement text given. Meaning then identical ('không chịu ký hợp đồng' = 'từ chối giao kết'; 'tài sản thuê mất' = 'không còn để trả lại'). Source civ-cmp-008 has the same stale span (NEW-001).",
+  "final_patch_proposal": {
+   "question": "Bên nhận cọc mà không chịu ký hợp đồng thì phải xử lý ra sao; còn nếu người thuê đã ký cược mà tài sản thuê mất, không trả lại được thì tài sản ký cược thuộc về bên nào?",
+   "evidence[0].start_page": 85
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-para-030",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-031",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Span error confirmed (machine check vs article_index and heading scan). R3's note 'inherit corrected pages from source civ-cmp-xxx' is WRONG: the sources still carry the same stale spans (civ-cmp-001/005/012 in civil_test.json, civ-cmp-003/008/015 in civil_dev.json, all copies in new_unanswerable_compare*.json), so inheritance would copy the error. Apply the explicit values below to the paraphrase AND fix the six sources (NEW-001).",
+  "final_patch_proposal": {
+   "evidence[1].end_page": 25
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "v2-para-032",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Span error confirmed (machine check vs article_index and heading scan). R3's note 'inherit corrected pages from source civ-cmp-xxx' is WRONG: the sources still carry the same stale spans (civ-cmp-001/005/012 in civil_test.json, civ-cmp-003/008/015 in civil_dev.json, all copies in new_unanswerable_compare*.json), so inheritance would copy the error. Apply the explicit values below to the paraphrase AND fix the six sources (NEW-001).",
+  "final_patch_proposal": {
+   "evidence[0].end_page": 119
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "v2-para-033",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Unanswerable item re-checked: grep of all 47 cached texts finds no tax-on-inheritance, no appeal term (kháng cáo: 0 files), no personal bankruptcy procedure, no giấy chứng nhận procedure in the civil sources; HNGĐ Đ54 gives no day-count for conciliation; BLDS Đ328 has no cap on deposit. Paraphrase preserves the asked quantity.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-034",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Unanswerable item re-checked: grep of all 47 cached texts finds no tax-on-inheritance, no appeal term (kháng cáo: 0 files), no personal bankruptcy procedure, no giấy chứng nhận procedure in the civil sources; HNGĐ Đ54 gives no day-count for conciliation; BLDS Đ328 has no cap on deposit. Paraphrase preserves the asked quantity.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-035",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Unanswerable item re-checked: grep of all 47 cached texts finds no tax-on-inheritance, no appeal term (kháng cáo: 0 files), no personal bankruptcy procedure, no giấy chứng nhận procedure in the civil sources; HNGĐ Đ54 gives no day-count for conciliation; BLDS Đ328 has no cap on deposit. Paraphrase preserves the asked quantity.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-036",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Unanswerable item re-checked: grep of all 47 cached texts finds no tax-on-inheritance, no appeal term (kháng cáo: 0 files), no personal bankruptcy procedure, no giấy chứng nhận procedure in the civil sources; HNGĐ Đ54 gives no day-count for conciliation; BLDS Đ328 has no cap on deposit. Paraphrase preserves the asked quantity.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-037",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Unanswerable item re-checked: grep of all 47 cached texts finds no tax-on-inheritance, no appeal term (kháng cáo: 0 files), no personal bankruptcy procedure, no giấy chứng nhận procedure in the civil sources; HNGĐ Đ54 gives no day-count for conciliation; BLDS Đ328 has no cap on deposit. Paraphrase preserves the asked quantity.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-038",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Unanswerable item re-checked: grep of all 47 cached texts finds no tax-on-inheritance, no appeal term (kháng cáo: 0 files), no personal bankruptcy procedure, no giấy chứng nhận procedure in the civil sources; HNGĐ Đ54 gives no day-count for conciliation; BLDS Đ328 has no cap on deposit. Paraphrase preserves the asked quantity.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-039",
+  "r3_verdict": "drop",
+  "cr_position": "agree",
+  "reason": "Agree drop/hold. dist_74 PDF is image-only (9 pages, 1 image each, 0-148 chars text; cache has 335 bytes); no OCR tool available. I rendered pages and read them: gold 23.800 d/giờ vùng I is correct (Đ3.1 table on physical p2) and the decree window is 2024-07-01..2025-12-31 (2025-06-01 inside), but there is no machine-checkable quote, so the item cannot be graded with the text-index pipeline. Reinstate only after OCR text is added to the cache.",
+  "final_patch_proposal": {
+   "reinstate_condition": "OCR text layer for dist_74; then evidence file dist_74-2024-ND-CP_muc-luong-toi-thieu-2024.pdf, article 3, start_page 1, end_page 2 (table on p2), quote 'Vùng I 4.960.000 23.800', question_date 2025-06-01"
+  },
+  "final_verdict": "drop",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-para-040",
+  "r3_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Problem confirmed (file/pages/quote null). Independently re-verified R3's four quotes in the cache: Đ35.1.a p15 (span 15-16), Đ36.2.a p17 (span 16-18), BLLĐ Đ169.2 p67 (span 67-68), NĐ 135 Đ4.1 p2 (span 2-3), each exactly 1 hit. Patch accepted unchanged. Add question_date 2025-06-01 (BLLĐ 2019 partly amended in 2025-26; window 2021-01-01 onward).",
+  "final_patch_proposal": {
+   "evidence[0].file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+   "evidence[0].start_page": 15,
+   "evidence[0].end_page": 16,
+   "evidence[0].quote": "Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn",
+   "evidence[1].file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+   "evidence[1].start_page": 16,
+   "evidence[1].end_page": 18,
+   "evidence[1].quote": "Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn",
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-para-041",
+  "r3_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Problem confirmed (file/pages/quote null). Independently re-verified R3's four quotes in the cache: Đ35.1.a p15 (span 15-16), Đ36.2.a p17 (span 16-18), BLLĐ Đ169.2 p67 (span 67-68), NĐ 135 Đ4.1 p2 (span 2-3), each exactly 1 hit. Patch accepted unchanged. Add question_date 2025-06-01 (BLLĐ 2019 partly amended in 2025-26; window 2021-01-01 onward).",
+  "final_patch_proposal": {
+   "evidence[0].file": "core_45-2019-QH14_bo-luat-lao-dong.pdf",
+   "evidence[0].start_page": 67,
+   "evidence[0].end_page": 68,
+   "evidence[0].quote": "cho đến khi đủ 62 tuổi đối với lao động nam vào năm 2028 và đủ 60 tuổi đối với lao động nữ vào năm 2035",
+   "evidence[1].file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+   "evidence[1].start_page": 2,
+   "evidence[1].end_page": 3,
+   "evidence[1].quote": "cứ mỗi năm tăng thêm 03 tháng đối với lao động nam cho đến khi đủ 62 tuổi vào năm 2028 và cứ mỗi năm tăng thêm 04 tháng đối với lao động nữ cho đến khi đủ 60 tuổi vào năm 2035",
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-para-042",
+  "r3_verdict": "drop",
+  "cr_position": "agree",
+  "reason": "Agree drop/hold. guid_75 is image-only (5 pages, cache 195 bytes), no text-layer evidence can be located, no OCR tool. Source question was 'hiện nay' (paraphrase silently dropped it) and status of TT 75/2022 is unverified (TT 117/2026). Hold until OCR and a currency check.",
+  "final_patch_proposal": null,
+  "final_verdict": "drop",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-para-043",
+  "r3_verdict": "drop",
+  "cr_position": "disagree",
+  "reason": "Same reasoning as cov-001: independent scenario wording, different answer type from alqac_0914/0958, same legal fact only. 'Cháu tôi 15 tuổi ... nghe nói từ 14 tuổi ... đúng hay sai' keeps the source meaning ('từ 14 tuổi' = 'từ 14 tuổi trở lên'). Pages 7-7 verified. Keep.",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01",
+   "tags_add": [
+    "alqac_same_fact:alqac_0914,alqac_0958"
+   ]
+  },
+  "final_verdict": "pass",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-para-044",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Meaning identical to cov-003; same date requirement.",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-045",
+  "r3_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Inherits cov-005 issue; patch aligned with my cov-005 patch (explicit article + version qualifier + date). 'bậc học bắt buộc' vs 'giáo dục bắt buộc' is an acceptable paraphrase.",
+  "final_patch_proposal": {
+   "question": "Theo khoản 1 Điều 14 Luật Giáo dục 2019 (văn bản trước các sửa đổi có hiệu lực từ năm 2026), nhận định \"trung học cơ sở là bậc học bắt buộc\" đúng hay sai?",
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-para-046",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Meaning identical to cov-006; date optional.",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-047",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-048",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-049",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Meaning identical to cov-011; date 2025-06-01 inside NĐ 12/2022 window.",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-050",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Meaning identical to cov-013; NĐ 154/2024 in force from 2025-01-10, date 2025-06-01 inside.",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-051",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-052",
+  "r3_verdict": "pass",
+  "cr_position": "amend",
+  "reason": "Meaning identical to cov-019; use the pre-85/2023 anchor 2023-06-01 (see cov-019).",
+  "final_patch_proposal": {
+   "question_date": "2023-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-para-053",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Identical to cov-023; NĐ 293/2025 in force from 2026-01-01, never 2025-06-01.",
+  "final_patch_proposal": {
+   "question_date": "2026-10-17"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-para-054",
+  "r3_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Confirmed drift ('cách nhau' asks the interval, source asks the difference). R3 wording restores 'khác nhau' and the legal term; 'bắt đầu hưởng lương hưu' is a faithful gloss of 'thời điểm hưởng chế độ hưu trí' (Đ3.2). Accepted.",
+  "final_patch_proposal": {
+   "question": "Theo Nghị định 135/2020, \"thời điểm nghỉ hưu\" và \"thời điểm bắt đầu hưởng lương hưu\" khác nhau như thế nào?"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-para-055",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-056",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Identical to cov-030; NĐ 238/2025 effective 2025-09-03, so no 2025-06-01.",
+  "final_patch_proposal": {
+   "question_date": "2026-10-17"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-057",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-058",
+  "r3_verdict": "drop",
+  "cr_position": "disagree",
+  "reason": "R3 drops on (a) ALQAC overlap and (b) lost 'đơn phương'. (a) falls with cov-034 (same fact allowed, wording independent). (b) is a real but fixable drift ('chấm dứt' vs 'đơn phương chấm dứt'; also 'không thời hạn' is informal for 'không xác định thời hạn'; 'do thiên tai buộc thu hẹp quy mô' is kept). Recommended: paraphrase of the reworded cov-034; minimal alternative: restore the two words.",
+  "final_patch_proposal": {
+   "question": "Em làm viên chức theo hợp đồng làm việc không xác định thời hạn ở một đơn vị sự nghiệp công lập. Do lũ lụt, đơn vị phải thu hẹp quy mô nên vị trí việc làm của em không còn và đơn vị chấm dứt hợp đồng làm việc với em. Theo Luật Viên chức 2010, em được báo trước tối thiểu mấy ngày?",
+   "evidence_add": "same Đ29.1.d quote as cov-034 (pages 11-13)",
+   "question_date": "2025-06-01",
+   "minimal_alternative": "Theo Luật Viên chức 2010, đơn vị sự nghiệp công lập đơn phương chấm dứt hợp đồng làm việc không xác định thời hạn với viên chức do thiên tai buộc thu hẹp quy mô thì phải báo trước tối thiểu mấy ngày?"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-para-059",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-checked: quote(s) verbatim in fulltext_cache on a page inside the article_index span, answer follows from the quoted clause, wording of paraphrase/question matches source meaning (machine check + reading of article text).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-para-060",
+  "r3_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Meaning identical to cov-037; add date 2025-06-01 (Luật Cư trú 2020 amended 2026).",
+  "final_patch_proposal": {
+   "question_date": "2025-06-01"
+  },
+  "final_verdict": "pass",
+  "confidence": 0.75
+ },
+ {
+  "id": "NEW-001",
+  "r3_verdict": null,
+  "cr_position": "new",
+  "reason": "Sources of the span-fixed paraphrases still carry the stale end_page values: civ-cmp-001 (623: 154-154), civ-cmp-003 (51: 15-15, 56: 16-16), civ-cmp-005 (12: 6-6), civ-cmp-008 (328: 86-86), civ-cmp-012 (82: 24-24), civ-cmp-015 (468: 118-118) in questions/civil/civil_test.json, civil_dev.json, new_unanswerable_compare.json and .reviewed.json. R3's 'inherit from source' instruction is circular. Fix at source with the same values as the paraphrases.",
+  "final_patch_proposal": {
+   "civ-cmp-001": {
+    "evidence[0].end_page": 155
+   },
+   "civ-cmp-003": {
+    "evidence[0].end_page": 16,
+    "evidence[1].end_page": 17
+   },
+   "civ-cmp-005": {
+    "evidence[1].end_page": 7
+   },
+   "civ-cmp-008": {
+    "evidence[0].start_page": 85
+   },
+   "civ-cmp-012": {
+    "evidence[1].end_page": 25
+   },
+   "civ-cmp-015": {
+    "evidence[0].end_page": 119
+   }
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "NEW-002",
+  "r3_verdict": null,
+  "cr_position": "new",
+  "reason": "article_index for guid_131-2022 (OCR file) is unreliable: Đ9 has no entry and Đ10 shows end_page 12 although Đ10 ends on p9 (Đ11-Đ12 on p9, Đ13-14 p11, Đ15 p12). Any item built from this file must take pages from a heading scan of the cache, not the index (only cov-018 affected in this batch).",
+  "final_patch_proposal": null,
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "NEW-003",
+  "r3_verdict": null,
+  "cr_position": "new",
+  "reason": "Date policy trap: R3's 'all use 2025-06-01' must not be applied blanket. NĐ 293/2025 (cov-023/024, para-053) is in force only from 2026-01-01 and NĐ 238/2025 (cov-030/031, para-056) from 2025-09-03, so 2025-06-01 is outside both windows; use 2026-10-17 or omit. Corrected anchors: NĐ 115/2020 and NĐ 57/2022 -> 2023-06-01 (before amending decrees 85/2023 and 90/2024, which are not in the corpus); TT 09/2020 cov-010 -> 2025-01-01; all other currency-tagged items 2025-06-01 (inside windows: ANM 2019-01-01..2026-06-30, Viên chức 2012-01-01..2026-06-30, PCMT 2022-01-01..2026-06-30, NĐ 12/2022 2022-01-17..2026-09-09, NĐ 74/2024 2024-07-01..2025-12-31, NĐ 154/2024 from 2025-01-10, Luật GD 2019 pre-2026-01-01, BLLĐ 2019, Luật Cư trú 2020, BLHS VBHN).",
+  "final_patch_proposal": null,
+  "final_verdict": "fix",
+  "confidence": 0.85
+ },
+ {
+  "id": "NEW-004",
+  "r3_verdict": null,
+  "cr_position": "new",
+  "reason": "ALQAC same-fact policy: with the rule 'no copying/paraphrasing ALQAC questions', the inherited civil sources that R3 tagged alqac_fact_overlap_source (civ-ev-038/alqac_0439, civ-ev-027/alqac_0031, civ-cmp-007/alqac_0319, civ-ev-037/alqac_0401, civ-ev-018..021) were compared with the ALQAC wordings and all use independent scenario wording; no action beyond keeping the tag. Paraphrases of them (para-009/010/011/015/020/021/028) stay.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.75
+ }
+]

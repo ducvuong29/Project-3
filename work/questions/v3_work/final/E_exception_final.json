@@ -1,0 +1,782 @@
+[
+  {
+    "id": "e1-001",
+    "question": "Công ty TNHH Minh Phát thế chấp toàn bộ kho hàng phân bón tại Bình Dương cho Ngân hàng V để vay 8 tỷ đồng; hợp đồng thế chấp ghi rõ kho hàng gồm các lô phân bón nhập xuất liên tục và hai bên đã đăng ký biện pháp bảo đảm. Tháng 4/2025, công ty bán 1.200 bao phân bón trị giá 600 triệu đồng cho đại lý H, giao hàng đủ và nhận tiền qua chuyển khoản, không xin ý kiến ngân hàng. Ngày 20/5/2025, ngân hàng kiểm tra kho, phát hiện số hàng trên đã được bán, cho rằng tài sản đang thế chấp nên giao dịch vô hiệu và yêu cầu đại lý H trả lại hàng. Đại lý H khẳng định mình mua ngay tình, đã trả đủ tiền. Vậy việc công ty bán số phân bón đó có trái pháp luật không và ngân hàng có đòi lại được hàng từ đại lý H không?",
+    "answer": "Không trái pháp luật và ngân hàng không đòi lại được số hàng đó. Điều 320 khoản 8 BLDS 2015 quy định bên thế chấp không được bán, thay thế, trao đổi, tặng cho tài sản thế chấp, trừ trường hợp quy định tại khoản 4 và khoản 5 Điều 321. Khoản 4 Điều 321 cho phép bên thế chấp được bán, thay thế, trao đổi tài sản thế chấp nếu tài sản đó là hàng hóa luân chuyển trong quá trình sản xuất, kinh doanh; khi đó quyền yêu cầu bên mua thanh toán tiền, số tiền thu được, tài sản hình thành từ số tiền thu được, tài sản được thay thế hoặc được trao đổi trở thành tài sản thế chấp. Kho phân bón nhập xuất liên tục là hàng hóa luân chuyển, nên giao dịch bán cho đại lý H có hiệu lực; ngân hàng chỉ có quyền đối với khoản tiền 600 triệu đồng và tài sản hình thành từ khoản tiền đó.",
+    "key_facts": [
+      "Điều 320 khoản 8: nguyên tắc không được bán tài sản thế chấp, trừ khoản 4 và khoản 5 Điều 321",
+      "Ngoại lệ Điều 321 khoản 4: được bán tài sản thế chấp là hàng hóa luân chuyển trong quá trình sản xuất, kinh doanh",
+      "Tiền bán hàng và tài sản hình thành từ tiền thu được trở thành tài sản thế chấp"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "320",
+        "clause": "8",
+        "start_page": 83,
+        "end_page": 83,
+        "quote": "Không được bán, thay thế, trao đổi, tặng cho tài sản thế chấp, trừ trường hợp quy định tại khoản 4 và khoản 5 Điều 321 của Bộ luật này."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "321",
+        "clause": "4",
+        "start_page": 83,
+        "end_page": 84,
+        "quote": "Được bán, thay thế, trao đổi tài sản thế chấp, nếu tài sản đó là hàng hóa luân chuyển trong quá trình sản xuất, kinh doanh. Trong trường hợp này, quyền yêu cầu bên mua thanh toán tiền, số tiền thu được, tài sản hình thành từ số tiền thu được, tài sản được thay thế hoặc được trao đổi trở thành tài sản thế chấp."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "321"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 320 khoản 8 (quy tắc chung cấm bán tài sản thế chấp) vs ngoại lệ Điều 321 khoản 4 (hàng hóa luân chuyển trong sản xuất, kinh doanh). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "R4 fix đã áp"
+  },
+  {
+    "id": "e1-002",
+    "question": "Công ty may A ký hợp đồng cung cấp 12.000 mét vải cho công ty B, giao hàng tại kho B chậm nhất ngày 10/3/2025; B thanh toán trong 30 ngày kể từ khi nhận đủ hàng. Ngày 5/3/2025, nhân viên A đến kho B kiểm tra thì thấy nhà xưởng đã ngừng hoạt động, toàn bộ máy móc bị niêm phong theo quyết định thi hành án của ngân hàng; giám đốc B thừa nhận công ty đang mất khả năng thanh toán và đề nghị A cứ giao hàng rồi sẽ trả sau. A tạm giữ hàng, chưa giao. B viện Điều 410 BLDS 2015 rằng hai bên đã thỏa thuận thời hạn nên A phải giao đúng hạn và không được hoãn chỉ vì B chưa thanh toán. Vậy A có quyền hoãn giao hàng không?",
+    "answer": "Có. Điều 410 khoản 1 BLDS 2015 quy định trong hợp đồng song vụ, khi các bên đã thỏa thuận thời hạn thực hiện nghĩa vụ thì mỗi bên phải thực hiện nghĩa vụ của mình khi đến hạn; không được hoãn thực hiện với lý do bên kia chưa thực hiện nghĩa vụ đối với mình, trừ trường hợp quy định tại Điều 411 và Điều 413. Điều 411 khoản 1 cho phép bên phải thực hiện nghĩa vụ trước được hoãn thực hiện nghĩa vụ nếu khả năng thực hiện nghĩa vụ của bên kia đã bị giảm sút nghiêm trọng đến mức không thể thực hiện được nghĩa vụ như đã cam kết. Thời gian hoãn kéo dài cho đến khi bên kia có khả năng thực hiện được nghĩa vụ hoặc có biện pháp bảo đảm thực hiện nghĩa vụ. Ở đây B đã ngừng sản xuất, máy móc bị niêm phong và mất khả năng thanh toán, nên A có quyền hoãn giao hàng.",
+    "key_facts": [
+      "Điều 410 khoản 1: không được hoãn thực hiện với lý do bên kia chưa thực hiện, trừ Điều 411 và Điều 413",
+      "Ngoại lệ Điều 411 khoản 1: bên thực hiện trước được hoãn nếu khả năng thực hiện của bên kia giảm sút nghiêm trọng đến mức không thể thực hiện",
+      "Hoãn cho đến khi bên kia có khả năng thực hiện hoặc có biện pháp bảo đảm"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "410",
+        "clause": "1",
+        "start_page": 104,
+        "end_page": 105,
+        "quote": "Trong hợp đồng song vụ, khi các bên đã thỏa thuận thời hạn thực hiện nghĩa vụ thì mỗi bên phải thực hiện nghĩa vụ của mình khi đến hạn; không được hoãn thực hiện với lý do bên kia chưa thực hiện nghĩa vụ đối với mình, trừ trường hợp quy định tại Điều 411 và Điều 413 của Bộ luật này."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "411",
+        "clause": "1",
+        "start_page": 105,
+        "end_page": 105,
+        "quote": "Bên phải thực hiện nghĩa vụ trước có quyền hoãn thực hiện nghĩa vụ, nếu khả năng thực hiện nghĩa vụ của bên kia đã bị giảm sút nghiêm trọng đến mức không thể thực hiện được nghĩa vụ như đã cam kết cho đến khi bên kia có khả năng thực hiện được nghĩa vụ hoặc có biện pháp bảo đảm thực hiện nghĩa vụ."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "411"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 410 khoản 1 (quy tắc chung không được hoãn thực hiện hợp đồng song vụ) vs ngoại lệ Điều 411 khoản 1 (quyền hoãn của bên thực hiện trước khi khả năng thực hiện của bên kia giảm sút nghiêm trọng). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "R4 accept"
+  },
+  {
+    "id": "e1-003",
+    "question": "Tháng 01/2025, bà Lan mua của ông Hưng thửa đất 100 m2 tại Thủ Đức với giá 4,2 tỷ đồng; hợp đồng công chứng ghi diện tích 100 m2, bà đã trả đủ tiền và nhận sổ. Khi đo đạc để xin giấy phép xây dựng, bà phát hiện thửa đất thực tế chỉ có 96 m2; phần 4 m2 chênh lệch nằm ở góc có trụ điện và đã bị trừ khi đo. Tuy nhiên, 96 m2 vẫn đủ theo quy hoạch và bà Lan đã được cấp giấy phép xây dựng căn nhà dự định trên diện tích thực tế đó. Ông Hưng thừa nhận sai sót và ngay hôm sau đề nghị hoàn lại tiền chênh lệch theo đơn giá 42 triệu đồng/m2, tổng cộng 168 triệu đồng; bà Lan vẫn muốn khởi kiện yêu cầu tuyên bố hợp đồng vô hiệu vì bị nhầm lẫn và tiếc khoản tiền chênh lệch. Vậy bà Lan có chắc chắn được Tòa án tuyên hợp đồng vô hiệu không?",
+    "answer": "Không chắc chắn, và trong tình huống này Tòa án có căn cứ để không tuyên vô hiệu. Điều 126 khoản 1 BLDS 2015 cho bên bị nhầm lẫn quyền yêu cầu Tòa án tuyên bố giao dịch vô hiệu khi sự nhầm lẫn làm cho một bên hoặc các bên không đạt được mục đích của việc xác lập giao dịch, trừ trường hợp quy định tại khoản 2. Khoản 2 quy định giao dịch được xác lập có sự nhầm lẫn không vô hiệu nếu mục đích xác lập giao dịch của các bên đã đạt được hoặc các bên có thể khắc phục ngay được sự nhầm lẫn làm cho mục đích của việc xác lập giao dịch vẫn đạt được. Việc thiếu 4 m2 đã được ông Hưng nhận và đề nghị hoàn lại ngay 168 triệu đồng; đồng thời 96 m2 vẫn đủ theo quy hoạch và bà Lan đã được cấp giấy phép xây dựng căn nhà dự định, nên sự nhầm lẫn có thể khắc phục ngay và mục đích xây nhà của bà Lan vẫn đạt được; chưa đủ căn cứ tuyên hợp đồng vô hiệu.",
+    "key_facts": [
+      "Điều 126 khoản 1: nhầm lẫn làm không đạt mục đích thì có quyền yêu cầu Tòa tuyên vô hiệu, trừ khoản 2",
+      "Ngoại lệ Điều 126 khoản 2: không vô hiệu nếu mục đích đã đạt được hoặc có thể khắc phục ngay sự nhầm lẫn",
+      "96 m2 vẫn đủ quy hoạch và đã được cấp giấy phép xây dựng; hoàn tiền chênh lệch 4 m2 ngay là biện pháp khắc phục, mục đích xây nhà vẫn đạt được"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "126",
+        "clause": "1",
+        "start_page": 35,
+        "end_page": 35,
+        "quote": "Trường hợp giao dịch dân sự được xác lập có sự nhầm lẫn làm cho một bên hoặc các bên không đạt được mục đích của việc xác lập giao dịch thì bên bị nhầm lẫn có quyền yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu, trừ trường hợp quy định tại khoản 2 Điều này."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "126",
+        "clause": "2",
+        "start_page": 35,
+        "end_page": 35,
+        "quote": "Giao dịch dân sự được xác lập có sự nhầm lẫn không vô hiệu trong trường hợp mục đích xác lập giao dịch dân sự của các bên đã đạt được hoặc các bên có thể khắc phục ngay được sự nhầm lẫn làm cho mục đích của việc xác lập giao dịch dân sự vẫn đạt được."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "126"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 126 khoản 1 (nhầm lẫn dẫn đến vô hiệu) vs ngoại lệ cùng Điều 126 khoản 2 (mục đích đã đạt được hoặc khắc phục ngay được). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json. Đề đã bổ sung dữ kiện 96 m2 đủ quy hoạch và được cấp giấy phép xây dựng; bỏ chi tiết mua lô khác rẻ hơn theo R4.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "R4 fix đã áp"
+  },
+  {
+    "id": "e1-004",
+    "question": "Tháng 5/2024, ông Quang ký văn bản tặng cho con trai là anh Tuấn chiếc ô tô Toyota đã qua sử dụng; chiếc xe có giấy chứng nhận đăng ký xe đứng tên ông Quang và theo quy định của pháp luật về đăng ký xe, ô tô là tài sản mà luật quy định phải đăng ký quyền sở hữu; hai bố con giao xe, giao giấy tờ và anh Tuấn sử dụng xe hằng ngày từ ngày 20/5/2024. Anh Tuấn dự định tháng 9/2024 mới đi đăng ký sang tên tại cơ quan cảnh sát giao thông. Ngày 15/7/2024, ông Quang đột ngột qua đời, không để lại di chúc; anh Tuấn và chị Hoa (con gái ông Quang) tranh chấp căn nhà và chiếc xe. Chị Hoa cho rằng xe vẫn là di sản của bố vì chưa đăng ký sang tên, còn anh Tuấn nói mình đã nhận xe từ tháng 5 nên xe đã thuộc về mình. Vậy chiếc xe có thuộc di sản thừa kế của ông Quang không?",
+    "answer": "Có. Điều 458 khoản 1 BLDS 2015 quy định hợp đồng tặng cho động sản có hiệu lực kể từ thời điểm bên được tặng cho nhận tài sản, trừ trường hợp có thỏa thuận khác. Tuy nhiên khoản 2 của cùng Điều 458 là ngoại lệ: đối với động sản mà luật có quy định đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm đăng ký. Theo dữ kiện của đề, ô tô là động sản mà pháp luật có quy định phải đăng ký quyền sở hữu, nên hợp đồng tặng cho chỉ có hiệu lực khi hoàn tất đăng ký sang tên. Ông Quang mất ngày 15/7/2024 khi chưa có đăng ký, nên chiếc xe vẫn thuộc di sản thừa kế của ông và được chia theo pháp luật.",
+    "key_facts": [
+      "Điều 458 khoản 1: hợp đồng tặng cho động sản có hiệu lực từ khi bên được tặng cho nhận tài sản",
+      "Ngoại lệ Điều 458 khoản 2: động sản phải đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực từ thời điểm đăng ký",
+      "Đề cho dữ kiện ô tô là động sản mà luật quy định phải đăng ký quyền sở hữu; chưa đăng ký trước khi ông Quang mất nên xe vẫn thuộc di sản"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "458",
+        "clause": "1",
+        "start_page": 116,
+        "end_page": 116,
+        "quote": "Hợp đồng tặng cho động sản có hiệu lực kể từ thời điểm bên được tặng cho nhận tài sản, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "458",
+        "clause": "2",
+        "start_page": 116,
+        "end_page": 116,
+        "quote": "Đối với động sản mà luật có quy định đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm đăng ký."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "458"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 458 khoản 1 (tặng cho động sản có hiệu lực khi nhận tài sản) vs ngoại lệ cùng Điều 458 khoản 2 (động sản phải đăng ký quyền sở hữu có hiệu lực từ thời điểm đăng ký). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json. Tiền đề ô tô phải đăng ký quyền sở hữu được đưa vào đề như dữ kiện (R4 fix) vì corpus không có văn bản về đăng ký xe.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "R4 fix đã áp"
+  },
+  {
+    "id": "e1-005",
+    "question": "Ba anh em ông Phúc, bà Hòa, ông Tâm được bố mẹ để lại thửa đất 900 m2 mặt tiền đường và đã làm thủ tục chia thừa kế thành ba thửa: ông Phúc giáp đường, bà Hòa ở giữa, ông Tâm ở trong cùng. Khi chia, cả ba không thỏa thuận dành lối đi nên thửa của ông Tâm bị vây bọc, không có lối ra đường. Ông Tâm yêu cầu ông Phúc dành một lối đi rộng 2 m trên thửa giáp đường; bà Hòa đồng ý để lối đi qua thửa của mình, nhưng ông Phúc chỉ đồng ý với điều kiện ông Tâm phải trả 300 triệu đồng đền bù vì cho rằng đất đang có giá 15 triệu đồng/m2 và mình bị mất quyền sử dụng. Ông Tâm cho rằng đất được chia từ thừa kế nên không phải trả tiền. Vậy ông Phúc có quyền đòi đền bù không?",
+    "answer": "Không. Điều 254 khoản 1 BLDS 2015 quy định chủ sở hữu bất động sản bị vây bọc có quyền yêu cầu chủ sở hữu bất động sản vây bọc dành cho mình một lối đi hợp lý; chủ sở hữu bất động sản hưởng quyền về lối đi qua phải đền bù cho chủ sở hữu bất động sản chịu hưởng quyền, trừ trường hợp có thỏa thuận khác. Tuy nhiên khoản 3 Điều 254 là ngoại lệ: trường hợp bất động sản được chia thành nhiều phần cho các chủ sở hữu, chủ sử dụng khác nhau thì khi chia phải dành lối đi cần thiết cho người phía trong theo quy định tại khoản 2 mà không có đền bù. Thửa của ông Tâm là phần được chia từ thửa đất chung của ba anh em; lối đi cần thiết qua thửa bà Hòa và ông Phúc phải được dành lại mà không có đền bù; ông Phúc không có quyền đòi 300 triệu đồng.",
+    "key_facts": [
+      "Điều 254 khoản 1: quyền về lối đi qua kèm nghĩa vụ đền bù, trừ khi có thỏa thuận khác",
+      "Ngoại lệ Điều 254 khoản 3: chia bất động sản thành nhiều phần thì phải dành lối đi cần thiết cho người phía trong mà không có đền bù",
+      "Thửa ông Tâm được chia từ thửa đất chung; lối đi qua thửa bà Hòa và ông Phúc không phải đền bù"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "254",
+        "clause": "1",
+        "start_page": 67,
+        "end_page": 68,
+        "quote": "Chủ sở hữu bất động sản hưởng quyền về lối đi qua phải đền bù cho chủ sở hữu bất động sản chịu hưởng quyền, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "254",
+        "clause": "3",
+        "start_page": 67,
+        "end_page": 68,
+        "quote": "Trường hợp bất động sản được chia thành nhiều phần cho các chủ sở hữu, chủ sử dụng khác nhau thì khi chia phải dành lối đi cần thiết cho người phía trong theo quy định tại khoản 2 Điều này mà không có đền bù."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "254"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 254 khoản 1 (lối đi qua có đền bù) vs ngoại lệ cùng Điều 254 khoản 3 (chia bất động sản thành nhiều phần thì dành lối đi cần thiết không đền bù). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json. Đã sắp xếp lại để lối đi qua cả thửa bà Hòa (ở giữa) và ông Phúc (giáp đường), khắc phục lỗi vật lý.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "counter_note: Dùng phương án b của R4 (thêm lối đi qua thửa bà Hòa ở giữa); phương án a của R4 (đặt ông Tâm ở giữa) làm ông Tâm không còn bị vây bọc, mâu thuẫn với đề."
+  },
+  {
+    "id": "e1-006",
+    "question": "Anh Nam mang chiếc máy ảnh chuyên nghiệp trị giá 120 triệu đồng đến cửa hàng của ông Dũng để sửa; phiếu nhận sửa ghi rõ máy thuộc sở hữu của anh Nam. Trong thời gian chờ linh kiện, ông Dũng tự ý bán chiếc máy cho anh Khoa với giá 110 triệu đồng. Anh Khoa xem máy, thấy máy còn tốt, trả tiền mặt và không biết chiếc máy không phải của ông Dũng. Hai tháng sau anh Nam mới phát hiện và yêu cầu anh Khoa trả lại máy; anh Khoa không đồng ý vì đã mua ngay tình, trả giá thị trường. Anh Nam cho rằng chủ sở hữu có quyền đòi lại tài sản từ người chiếm hữu không có căn cứ pháp luật. Vậy anh Nam có đòi lại được máy ảnh từ anh Khoa không?",
+    "answer": "Không. Điều 166 khoản 1 BLDS 2015 quy định chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền đòi lại tài sản từ người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật. Tuy nhiên Điều 167 là quy định riêng đối với động sản không phải đăng ký quyền sở hữu: chủ sở hữu có quyền đòi lại từ người chiếm hữu ngay tình nếu người này có được động sản qua hợp đồng không có đền bù; nếu hợp đồng có đền bù thì chỉ được đòi lại khi động sản bị lấy cắp, bị mất hoặc bị chiếm hữu ngoài ý chí của chủ sở hữu. Máy ảnh là động sản không đăng ký; anh Khoa mua có đền bù và ngay tình; anh Nam tự giao máy cho ông Dũng nên không thuộc trường hợp bị lấy cắp, bị mất hoặc bị chiếm hữu ngoài ý chí. Vì vậy anh Nam không có quyền đòi lại máy ảnh từ anh Khoa.",
+    "key_facts": [
+      "Điều 166 khoản 1: chủ sở hữu có quyền đòi lại tài sản từ người chiếm hữu không có căn cứ pháp luật",
+      "Điều 167: với động sản không đăng ký mua ngay tình qua hợp đồng có đền bù, chỉ đòi lại được nếu bị lấy cắp, bị mất hoặc bị chiếm hữu ngoài ý chí",
+      "Máy ảnh không đăng ký, anh Khoa mua ngay tình có trả tiền, không bị lấy cắp/mất nên anh Nam không đòi lại được"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "166",
+        "clause": "1",
+        "start_page": 47,
+        "end_page": 47,
+        "quote": "Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền đòi lại tài sản từ người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "167",
+        "start_page": 47,
+        "end_page": 48,
+        "quote": "trường hợp hợp đồng này là hợp đồng có đền bù thì chủ sở hữu có quyền đòi lại động sản nếu động sản đó bị lấy cắp, bị mất hoặc trường hợp khác bị chiếm hữu ngoài ý chí của chủ sở hữu."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "167"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 166 khoản 1 (quyền đòi lại tài sản) vs quy định riêng Điều 167 (động sản không đăng ký từ người chiếm hữu ngay tình qua hợp đồng có đền bù). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json (alqac_0341, alqac_0342 chỉ là câu đúng/sai phát biểu nguyên văn Điều 166).",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "R4 accept (quote Điều 167 là mảnh câu sau dấu chấm phẩy do mốc trang chèn giữa; đã đối chiếu nguyên văn)."
+  },
+  {
+    "id": "e1-007",
+    "question": "Hợp tác xã vận tải Hòa Bình giao anh Sơn là nhân viên lái xe của mình lái chiếc xe tải của hợp tác xã chở 8 tấn gạo từ kho An Giang về Bình Dương. Tối 12/5/2025, khi xe đang chạy trên đường tránh thì trời mưa rất lớn, một khối đất đá từ ta luy dương bất ngờ sạt xuống đè vào cabin; anh Sơn đánh lái để tránh, xe lao vào hàng rào và đâm thủng bể nước của nhà ông Tư bên đường, làm vỡ bể và hư hỏng một số cây cảnh, thiệt hại khoảng 180 triệu đồng. Cơ quan khí tượng xác nhận khu vực có mưa kỷ lục, sạt lở bất thường chưa từng xảy ra và không có cảnh báo trước; xe cùng tài sản của hợp tác xã cũng bị hư hỏng nặng. Ông Tư yêu cầu hợp tác xã bồi thường toàn bộ 180 triệu đồng vì xe đã gây thiệt hại. Vậy hợp tác xã có phải bồi thường không?",
+    "answer": "Không. Hợp tác xã không phải bồi thường 180 triệu đồng cho ông Tư. Xe tải là phương tiện giao thông vận tải cơ giới, thuộc nguồn nguy hiểm cao độ theo Điều 601 khoản 1 BLDS 2015. Theo Điều 601 khoản 2 và khoản 3, chủ sở hữu, người chiếm hữu, sử dụng nguồn nguy hiểm cao độ phải bồi thường thiệt hại cả khi không có lỗi, trừ trường hợp thiệt hại xảy ra trong trường hợp bất khả kháng hoặc tình thế cấp thiết. Hợp tác xã là chủ sở hữu chiếc xe tải và là pháp nhân giao việc cho anh Sơn; theo Điều 597, pháp nhân phải bồi thường thiệt hại do người của mình gây ra trong khi thực hiện nhiệm vụ được giao. Tuy nhiên, Điều 156 khoản 1 định nghĩa sự kiện bất khả kháng là sự kiện xảy ra một cách khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép. Ở đây, mưa kỷ lục và sạt lở bất thường chưa từng xảy ra, không có cảnh báo trước, xe và tài sản của hợp tác xã cũng bị hư hỏng nặng; việc anh Sơn đánh lái để tránh khối đất đá không làm mất tính bất khả kháng của sự kiện, vì nguyên nhân trực tiếp là mưa kỷ lục và sạt lở bất thường. Vì vậy thiệt hại của ông Tư thuộc trường hợp bất khả kháng, hợp tác xã không phải bồi thường 180 triệu đồng.",
+    "key_facts": [
+      "Xe tải là phương tiện giao thông vận tải cơ giới, thuộc nguồn nguy hiểm cao độ (Điều 601 khoản 1)",
+      "Điều 601 khoản 2, 3: chủ sở hữu, người chiếm hữu, sử dụng phải bồi thường cả khi không có lỗi, trừ bất khả kháng hoặc tình thế cấp thiết",
+      "Điều 156 khoản 1: bất khả kháng là sự kiện khách quan không lường trước, không thể khắc phục dù đã áp dụng mọi biện pháp",
+      "Mưa kỷ lục, sạt lở bất thường không cảnh báo trước là bất khả kháng; hợp tác xã không phải bồi thường 180 triệu đồng"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "601",
+        "clause": "1",
+        "start_page": 149,
+        "end_page": 150,
+        "quote": "Nguồn nguy hiểm cao độ bao gồm phương tiện giao thông vận tải cơ giới, hệ thống tải điện, nhà máy công nghiệp đang hoạt động, vũ khí, chất nổ, chất cháy, chất độc, chất phóng xạ, thú dữ và các nguồn nguy hiểm cao độ khác do pháp luật quy định."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "601",
+        "clause": "2",
+        "start_page": 149,
+        "end_page": 150,
+        "quote": "Chủ sở hữu nguồn nguy hiểm cao độ phải bồi thường thiệt hại do nguồn nguy hiểm cao độ gây ra; nếu chủ sở hữu đã giao cho người khác chiếm hữu, sử dụng thì người này phải bồi thường, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "601",
+        "clause": "3.b",
+        "start_page": 149,
+        "end_page": 150,
+        "quote": "Thiệt hại xảy ra trong trường hợp bất khả kháng hoặc tình thế cấp thiết, trừ trường hợp pháp luật có quy định khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "156",
+        "clause": "1",
+        "start_page": 44,
+        "end_page": 45,
+        "quote": "Sự kiện bất khả kháng là sự kiện xảy ra một cách khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "597",
+        "start_page": 148,
+        "end_page": 148,
+        "quote": "Pháp nhân phải bồi thường thiệt hại do người của mình gây ra trong khi thực hiện nhiệm vụ được pháp nhân giao; nếu pháp nhân đã bồi thường thiệt hại thì có quyền yêu cầu người có lỗi trong việc gây thiệt hại phải hoàn trả một khoản tiền theo quy định của pháp luật."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "601"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 601 khoản 2, 3 điểm b (chủ sở hữu nguồn nguy hiểm cao độ phải bồi thường cả khi không có lỗi, trừ bất khả kháng/tình thế cấp thiết) là ngoại lệ của quy tắc chung về trách nhiệm do nguồn nguy hiểm cao độ; Điều 156 khoản 1 định nghĩa bất khả kháng; Điều 597 xác định trách nhiệm của pháp nhân đối với người của mình. Khác w2-par-016 (xe máy trượt bánh sau mưa, tổn thất tinh thần): item này là xe tải, sạt lở bất thường, thiệt hại tài sản.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "R4 fix đã áp"
+  },
+  {
+    "id": "e1-008",
+    "question": "Ông Bình là chú ruột và là người giám hộ của cháu Minh (12 tuổi, bố mẹ đều đã mất), được UBND xã công nhận; bà Nội của cháu là người giám sát việc giám hộ, đã đăng ký tại UBND xã. Cháu Minh được thừa kế một thửa đất 120 m2 và một căn nhà cấp 4 tại quê. Tháng 3/2025, cháu bị bệnh nặng phải mổ gấp với chi phí khoảng 500 triệu đồng; ông Bình muốn mua lại thửa đất của cháu với giá 1,2 tỷ đồng, cao hơn giá thị trường khoảng 150 triệu, để lấy tiền chữa bệnh và lo cho cháu ăn học. Bà Nội đồng ý bằng văn bản có công chứng. Một số họ hàng phản đối, cho rằng giao dịch giữa người giám hộ và người được giám hộ liên quan đến tài sản của cháu là đương nhiên vô hiệu. Vậy hợp đồng mua bán đó có vô hiệu không?",
+    "answer": "Không. Điều 59 khoản 1 BLDS 2015 quy định người giám hộ không được đem tài sản của người được giám hộ tặng cho người khác; các giao dịch dân sự giữa người giám hộ với người được giám hộ có liên quan đến tài sản của người được giám hộ đều vô hiệu. Tuy nhiên ngay trong khoản 1 có ngoại lệ: trừ trường hợp giao dịch được thực hiện vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ. Trong tình huống này, cả hai điều kiện của ngoại lệ đều đã được thỏa mãn: việc mua bán nhằm lấy tiền chữa bệnh và bảo đảm cuộc sống cho cháu Minh, với giá cao hơn thị trường 150 triệu đồng; và bà Nội — người giám sát việc giám hộ — đã đồng ý bằng văn bản có công chứng. Vì vậy giao dịch không vô hiệu theo Điều 59 khoản 1.",
+    "key_facts": [
+      "Điều 59 khoản 1: giao dịch giữa người giám hộ và người được giám hộ liên quan đến tài sản của người được giám hộ đều vô hiệu",
+      "Ngoại lệ: giao dịch vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ",
+      "Mua giá cao hơn thị trường để lấy tiền chữa bệnh cho cháu, có văn bản đồng ý của bà Nội",
+      "Hai điều kiện của ngoại lệ đã được thỏa mãn: vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "59",
+        "clause": "1",
+        "start_page": 18,
+        "end_page": 18,
+        "quote": "Các giao dịch dân sự giữa người giám hộ với người được giám hộ có liên quan đến tài sản của người được giám hộ đều vô hiệu, trừ trường hợp giao dịch được thực hiện vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "59"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 59 khoản 1, câu cuối: quy tắc chung giao dịch giữa người giám hộ và người được giám hộ đều vô hiệu, ngoại lệ ngay trong câu (vì lợi ích của người được giám hộ và có sự đồng ý của người giám sát việc giám hộ). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "R4 fix đã áp"
+  },
+  {
+    "id": "e2-001",
+    "question": "Vợ chồng tôi ly hôn, bản án phúc thẩm có hiệu lực ngày 10/03/2025. Ngôi nhà chúng tôi ở suốt 8 năm là tài sản riêng của chồng tôi (anh ấy được bố tặng cho riêng trước khi kết hôn, sổ đỏ chỉ đứng tên anh ấy). Tôi không có nhà nào khác, thu nhập khoảng 7 triệu đồng/tháng, lại đang nuôi cháu nhỏ nên rất khó thuê chỗ ở mới. Trước khi ly hôn, vợ chồng tôi đã lập văn bản thỏa thuận rằng tôi được tiếp tục ở căn nhà thêm 12 tháng kể từ ngày bản án ly hôn có hiệu lực. Nay chồng tôi nói luật chỉ cho lưu cư tối đa 06 tháng nên tôi phải ra khỏi nhà vào ngày 10/09/2025, không tính thỏa thuận. Hỏi tôi được ở đến khi nào?",
+    "answer": "Được ở đến ngày 10/03/2026 theo thỏa thuận, không bị giới hạn ở 06 tháng. Điều 63 Luật Hôn nhân và gia đình 2014 quy định nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp các bên có thỏa thuận khác. Thời hạn 06 tháng chỉ là mốc mặc định khi các bên không có thỏa thuận khác; văn bản thỏa thuận trước khi ly hôn của vợ chồng chị là 'thỏa thuận khác' mà điều luật loại trừ, nên thời hạn lưu cư theo thỏa thuận là 12 tháng. Quan hệ hôn nhân chấm dứt kể từ ngày bản án ly hôn có hiệu lực (10/03/2025) nên thời hạn 12 tháng kết thúc vào ngày 10/03/2026. Việc nhà thuộc sở hữu riêng của chồng không làm mất quyền lưu cư theo thỏa thuận; hết thời hạn đó chị phải trả lại nhà, trừ khi các bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "63",
+        "start_page": 19,
+        "end_page": 19,
+        "quote": "Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp các bên có thỏa thuận khác."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "57",
+        "clause": "1",
+        "start_page": 17,
+        "end_page": 17,
+        "quote": "Quan hệ hôn nhân chấm dứt kể từ ngày bản án, quyết định ly hôn của Tòa án có hiệu lực pháp luật."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ 'trừ trường hợp các bên có thỏa thuận khác' của Điều 63: thỏa thuận trước khi ly hôn về thời hạn lưu cư 12 tháng thay thế mốc 06 tháng mặc định. Khác civ-ev-040/v2-para-022 (hai item everyday không có thỏa thuận, chỉ hỏi mốc 06 tháng): item này hỏi hiệu lực của thỏa thuận khác và đáp án là 12 tháng. Gold pair 52/2014/QH13 - Điều 63 chưa dùng làm exception_article; Điều 57 chỉ là evidence phụ về mốc chấm dứt hôn nhân.",
+    "key_facts": [
+      "Nhà là tài sản riêng của chồng và đã được đưa vào sử dụng chung",
+      "Trước khi ly hôn, hai bên có văn bản thỏa thuận cho người vợ lưu cư 12 tháng kể từ ngày bản án có hiệu lực",
+      "Điều 63: mốc 06 tháng là thời hạn mặc định, trừ trường hợp các bên có thỏa thuận khác",
+      "Bản án ly hôn có hiệu lực 10/03/2025 nên thời hạn theo thỏa thuận kết thúc ngày 10/03/2026"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2014/QH13",
+      "article_id": "63"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "counter_note": "counter_note: R4 đề nghị drop; tôi viết lại theo đúng nhánh 'trừ trường hợp các bên có thỏa thuận khác' do R4 gợi ý (thỏa thuận 12 tháng thay mốc 06 tháng), nên giữ lại. Không trùng tình huống/đáp án civ-ev-040 và v2-para-022 (hai item đó không có thỏa thuận, đáp án 06 tháng)."
+  },
+  {
+    "id": "e2-002",
+    "question": "Vợ chồng tôi lập văn bản chia tài sản chung trong thời kỳ hôn nhân, ghi rõ việc chia có hiệu lực từ ngày 01/10/2024. Trước đó, ngày 20/06/2024, vợ chồng tôi cùng ký hợp đồng thế chấp thửa đất (sau này được chia cho anh ấy) cho ngân hàng để vay 2 tỷ đồng; hợp đồng thế chấp đã được đăng ký. Nay ngân hàng yêu cầu xử lý tài sản để thu nợ. Tôi nói tài sản đã chia cho chồng từ 01/10/2024 nên khoản vay và việc thế chấp không còn liên quan đến tôi; vợ chồng tôi cũng đã thỏa thuận riêng là anh ấy chịu toàn bộ khoản nợ này. Ngân hàng không đồng ý. Hỏi quyền, nghĩa vụ của ngân hàng phát sinh từ hợp đồng thế chấp trước ngày chia tài sản có hiệu lực có còn giá trị pháp lý không?",
+    "answer": "Có. Theo khoản 4 Điều 39 Luật Hôn nhân và gia đình 2014, quyền, nghĩa vụ về tài sản giữa vợ, chồng với người thứ ba phát sinh trước thời điểm việc chia tài sản chung có hiệu lực vẫn có giá trị pháp lý, trừ trường hợp các bên có thỏa thuận khác. Hợp đồng thế chấp ngày 20/06/2024 phát sinh trước mốc 01/10/2024 nên quyền của ngân hàng vẫn có giá trị; việc chia tài sản sau đó không làm mất quyền xử lý tài sản thế chấp. Thỏa thuận riêng giữa vợ chồng rằng anh ấy chịu toàn bộ khoản nợ không phải là thỏa thuận với ngân hàng, nên không thuộc ngoại lệ 'các bên có thỏa thuận khác' và không đương nhiên ràng buộc ngân hàng.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "39",
+        "clause": "1",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Thời điểm có hiệu lực của việc chia tài sản chung của vợ chồng là thời điểm do vợ chồng thỏa thuận và được ghi trong văn bản; nếu trong văn bản không xác định thời điểm có hiệu lực thì thời điểm có hiệu lực được tính từ ngày lập văn bản."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "39",
+        "clause": "4",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Quyền, nghĩa vụ về tài sản giữa vợ, chồng với người thứ ba phát sinh trước thời điểm việc chia tài sản chung có hiệu lực vẫn có giá trị pháp lý, trừ trường hợp các bên có thỏa thuận khác."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ khoản 4 Điều 39: quyền của người thứ ba phát sinh trước thời điểm chia có hiệu lực vẫn có giá trị. Distractor: thỏa thuận nội bộ vợ chồng về người chịu nợ không phải thỏa thuận với ngân hàng, nên không rơi vào 'trừ trường hợp các bên có thỏa thuận khác'. Gold pair 52/2014/QH13 - Điều 39 chưa dùng.",
+    "key_facts": [
+      "Văn bản chia tài sản chung ghi hiệu lực từ 01/10/2024",
+      "Hợp đồng thế chấp ngày 20/06/2024 do cả hai vợ chồng ký, trước thời điểm chia có hiệu lực",
+      "Quyền của ngân hàng là quyền, nghĩa vụ với người thứ ba",
+      "Không có thỏa thuận khác giữa vợ chồng với ngân hàng",
+      "Quyền, nghĩa vụ của ngân hàng vẫn có giá trị pháp lý sau khi chia tài sản"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2014/QH13",
+      "article_id": "39"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "counter_note": "R4 accept"
+  },
+  {
+    "id": "e2-003",
+    "question": "Vợ chồng tôi hiếm muộn, năm 2019 vợ tôi sinh con gái bằng kỹ thuật thụ tinh trong ống nghiệm với tinh trùng của một người bạn cho tặng theo đúng quy trình tại bệnh viện. Cháu sinh ra trong thời kỳ hôn nhân, giấy khai sinh ghi tôi là cha. Nay người cho tinh trùng yêu cầu Tòa án xác định anh ta là cha đẻ của cháu vì có kết quả ADN trùng khớp, đồng thời đòi quyền thăm nom. Vợ chồng tôi không đồng ý. Hỏi người cho tinh trùng có được xác định là cha của cháu không, và kết quả ADN có làm thay đổi việc xác định cha, mẹ không?",
+    "answer": "Không. Việc sinh con bằng kỹ thuật hỗ trợ sinh sản không làm phát sinh quan hệ cha, mẹ và con giữa người cho tinh trùng, cho noãn, cho phôi với người con được sinh ra (khoản 3 Điều 93 Luật Hôn nhân và gia đình 2014). Khoản 1 Điều 93 dẫn chiếu việc xác định cha, mẹ theo Điều 88; cháu sinh ra trong thời kỳ hôn nhân nên là con chung của vợ chồng, và người cho tinh trùng không thể chỉ dựa vào kết quả ADN để được xác định là cha. Vì vậy anh ta không có quyền thăm nom với tư cách cha đẻ.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "88",
+        "clause": "1",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Con sinh ra trong thời kỳ hôn nhân hoặc do người vợ có thai trong thời kỳ hôn nhân là con chung của vợ chồng."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "89",
+        "clause": "1",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Người không được nhận là cha, mẹ của một người có thể yêu cầu Tòa án xác định người đó là con mình."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "93",
+        "clause": "1",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Trong trường hợp người vợ sinh con bằng kỹ thuật hỗ trợ sinh sản thì việc xác định cha, mẹ được áp dụng theo quy định tại Điều 88 của Luật này."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "93",
+        "clause": "3",
+        "start_page": 28,
+        "end_page": 28,
+        "quote": "Việc sinh con bằng kỹ thuật hỗ trợ sinh sản không làm phát sinh quan hệ cha, mẹ và con giữa người cho tinh trùng, cho noãn, cho phôi với người con được sinh ra."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Quy định chung về xác định cha, mẹ (Điều 88, Điều 89) có thể khiến người cho tinh trùng tưởng mình có quyền yêu cầu xác định cha; ngoại lệ khoản 3 Điều 93 loại trừ quan hệ cha, mẹ - con với người cho tinh trùng. ADN không làm thay đổi kết quả. Gold pair 52/2014/QH13 - Điều 93 chưa dùng. Đã thêm evidence Điều 88 khoản 1 (trang 27) để chống đỡ bước xác định con chung.",
+    "key_facts": [
+      "Sinh con bằng kỹ thuật hỗ trợ sinh sản",
+      "Người cho tinh trùng không phát sinh quan hệ cha, mẹ và con với đứa trẻ",
+      "Trẻ sinh ra trong thời kỳ hôn nhân là con chung của vợ chồng",
+      "Kết quả ADN trùng khớp không làm phát sinh quan hệ cha con",
+      "Người cho tinh trùng không có quyền thăm nom với tư cách cha đẻ"
+    ],
+    "subtype": "exception_other_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2014/QH13",
+      "article_id": "93"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "counter_note": "R4 fix đã áp"
+  },
+  {
+    "id": "e2-004",
+    "question": "Vợ chồng tôi cùng góp vốn mở xưởng may và đăng ký hộ kinh doanh 'M-N' tại xã. Trước khi đăng ký, ngày 05/02/2024, chúng tôi lập văn bản thỏa thuận (có xác nhận của UBND xã) rằng chỉ anh M là người đại diện duy nhất của hộ kinh doanh, chị N không được nhân danh hộ kinh doanh ký hợp đồng. Ngày 10/06/2024, chị N tự ký hợp đồng mua 300 triệu đồng vải với Công ty V, ghi 'đại diện hộ kinh doanh M-N'; trước khi ký, chị N đã cho Công ty V xem bản thỏa thuận nói trên. Công ty V nay đòi anh M thanh toán vì cho rằng vợ chồng kinh doanh chung thì đương nhiên là người đại diện hợp pháp của nhau. Hỏi chị N có phải là người đại diện hợp pháp của anh M trong quan hệ mua bán này không, và Công ty V có thể chỉ dựa vào quan hệ vợ chồng để buộc anh M chịu trách nhiệm không?",
+    "answer": "Không. Khoản 1 Điều 25 Luật Hôn nhân và gia đình 2014 quy định vợ, chồng trực tiếp tham gia quan hệ kinh doanh chung là người đại diện hợp pháp của nhau trong quan hệ kinh doanh đó, nhưng có ngoại lệ: trừ trường hợp trước khi tham gia quan hệ kinh doanh, vợ chồng có thỏa thuận khác. Văn bản ngày 05/02/2024 là thỏa thuận lập trước khi tham gia quan hệ kinh doanh, xác định chỉ anh M đại diện; Công ty V đã biết thỏa thuận này khi ký hợp đồng. Vì vậy chị N không phải là người đại diện hợp pháp của anh M trong quan hệ mua bán đó, và Công ty V không thể chỉ dựa vào quy tắc đại diện đương nhiên giữa vợ chồng để buộc anh M chịu trách nhiệm. Trách nhiệm của chị N và hộ kinh doanh được xác định theo hợp đồng và pháp luật có liên quan.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "25",
+        "clause": "1",
+        "start_page": 9,
+        "end_page": 9,
+        "quote": "Trong trường hợp vợ, chồng kinh doanh chung thì vợ, chồng trực tiếp tham gia quan hệ kinh doanh là người đại diện hợp pháp của nhau trong quan hệ kinh doanh đó, trừ trường hợp trước khi tham gia quan hệ kinh doanh, vợ chồng có thỏa thuận khác hoặc Luật này và các luật liên quan có quy định khác."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ tại khoản 1 Điều 25: thỏa thuận khác lập trước khi tham gia quan hệ kinh doanh loại trừ quy tắc vợ chồng đương nhiên đại diện cho nhau. Distractor: Công ty V viện dẫn quy tắc đại diện đương nhiên; tình huống có văn bản thỏa thuận trước và bên thứ ba đã biết. Gold pair 52/2014/QH13 - Điều 25 chưa dùng.",
+    "key_facts": [
+      "Vợ chồng cùng kinh doanh chung và đăng ký hộ kinh doanh",
+      "Có văn bản thỏa thuận trước khi tham gia quan hệ kinh doanh: chỉ anh M đại diện",
+      "Chị N tự ký hợp đồng nhân danh hộ kinh doanh",
+      "Công ty V đã biết thỏa thuận khi ký hợp đồng",
+      "Có thỏa thuận khác nên chị N không phải người đại diện hợp pháp của anh M"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2014/QH13",
+      "article_id": "25"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "counter_note": "R4 accept"
+  },
+  {
+    "id": "e2-005",
+    "question": "Tôi sinh ngày 15/08/2001. Tháng 9/2018, khi tôi mới 17 tuổi (giấy tờ khi đó ghi nhầm năm sinh), tôi và anh B sinh năm 1997 kết hôn tại Trung Quốc; cơ quan có thẩm quyền Trung Quốc đã đăng ký theo pháp luật Trung Quốc. Năm 2019 chúng tôi về Việt Nam sinh sống, có con chung sinh năm 2020. Nay tôi 23 tuổi, vợ chồng vẫn tự nguyện chung sống và muốn ghi việc kết hôn vào sổ đăng ký kết hôn tại Việt Nam. UBND cấp huyện nói việc kết hôn vi phạm điều kiện tuổi của Luật Hôn nhân và gia đình Việt Nam tại thời điểm kết hôn nên không công nhận. Hỏi việc từ chối đó có đúng không?",
+    "answer": "Không thể chỉ căn cứ vào việc vi phạm điều kiện tuổi tại thời điểm kết hôn để từ chối. Điểm b khoản 1 Điều 36 Nghị định 126/2014/NĐ-CP yêu cầu các bên tuân theo quy định về điều kiện kết hôn của pháp luật Việt Nam tại thời điểm kết hôn, nhưng ngay sau đó có ngoại lệ: nếu vào thời điểm yêu cầu công nhận, hậu quả của vi phạm đã được khắc phục hoặc việc công nhận kết hôn có lợi để bảo vệ quyền lợi của phụ nữ và trẻ em thì việc kết hôn vẫn được công nhận tại Việt Nam. Ở đây, hiện nay chị đã 23 tuổi, đã trưởng thành, hai vợ chồng vẫn tự nguyện chung sống và có con chung sinh năm 2020; cơ quan đăng ký phải xem xét các điều kiện của ngoại lệ này (hậu quả đã được khắc phục và/hoặc việc công nhận có lợi cho mẹ và con) trước khi quyết định, không được từ chối máy móc chỉ vì đã từng vi phạm tuổi khi kết hôn.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "law_id": "126/2014/NĐ-CP",
+        "article_id": "36",
+        "clause": "1.b",
+        "start_page": 17,
+        "end_page": 17,
+        "quote": "Vào thời điểm kết hôn, các bên tuân theo quy định về điều kiện kết hôn của Luật Hôn nhân và gia đình Việt Nam;"
+      },
+      {
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "law_id": "126/2014/NĐ-CP",
+        "article_id": "36",
+        "clause": "1.b",
+        "start_page": 17,
+        "end_page": 17,
+        "quote": "Trong trường hợp có vi phạm pháp luật Việt Nam về điều kiện kết hôn, nhưng vào thời điểm yêu cầu công nhận việc kết hôn, hậu quả của vi phạm đó đã được khắc phục hoặc việc công nhận kết hôn là có lợi để bảo vệ quyền lợi của phụ nữ và trẻ em thì việc kết hôn đó cũng được công nhận tại Việt Nam."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ tại điểm b khoản 1 Điều 36: vi phạm điều kiện kết hôn của pháp luật Việt Nam vẫn được công nhận nếu hậu quả đã khắc phục hoặc việc công nhận có lợi cho phụ nữ và trẻ em. Distractor: UBND huyện chỉ đọc điều kiện chung tại điểm b mà bỏ qua ngoại lệ ngay sau đó. Gold pair 126/2014/NĐ-CP - Điều 36 chưa dùng.",
+    "key_facts": [
+      "Kết hôn tại Trung Quốc năm 2018, phù hợp pháp luật nước ngoài",
+      "Tại thời điểm kết hôn, người vợ 17 tuổi, vi phạm điều kiện kết hôn của pháp luật Việt Nam",
+      "Tại thời điểm 01/6/2025 người vợ 23 tuổi, đủ tuổi kết hôn, hai bên tự nguyện chung sống",
+      "Có con chung sinh năm 2020",
+      "Ngoại lệ: hậu quả vi phạm đã khắc phục hoặc việc công nhận có lợi để bảo vệ quyền lợi của phụ nữ và trẻ em",
+      "Phải xét ngoại lệ trước khi từ chối công nhận"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "126/2014/NĐ-CP",
+      "article_id": "36"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "counter_note": "R4 fix đã áp"
+  },
+  {
+    "id": "e2-006",
+    "question": "Năm 2022, chị H cho con gái 6 tuổi làm con nuôi của vợ chồng bà T. Trước khi giao nhận, chị H và vợ chồng bà T lập văn bản thỏa thuận (có xác nhận của UBND xã) rằng chị H tiếp tục quản lý thửa đất mà cháu được hưởng thừa kế từ ông nội (đã đăng ký mang tên cháu), thu hoa lợi để lo cho cháu; cha mẹ nuôi đồng ý. Nay cháu 9 tuổi, chị H muốn tiếp tục quản lý thửa đất và thu hoa lợi để lo cho cháu. Vợ chồng bà T nói từ ngày giao nhận con nuôi, chị H không còn quyền quản lý, định đoạt tài sản riêng của cháu. Hỏi thỏa thuận đó có được pháp luật tôn trọng không, chị H có còn quyền quản lý tài sản riêng của con không?",
+    "answer": "Có, trong phạm vi đã thỏa thuận. Khoản 4 Điều 24 Luật Nuôi con nuôi 2010 quy định kể từ ngày giao nhận con nuôi, cha mẹ đẻ không còn quyền, nghĩa vụ chăm sóc, nuôi dưỡng, cấp dưỡng, đại diện theo pháp luật, bồi thường thiệt hại, quản lý, định đoạt tài sản riêng đối với con đã cho làm con nuôi, nhưng có ngoại lệ: trừ trường hợp giữa cha mẹ đẻ và cha mẹ nuôi có thỏa thuận khác. Văn bản lập trước khi giao nhận, có xác nhận của UBND xã, thể hiện rõ việc chị H tiếp tục quản lý thửa đất riêng của cháu, nên quyền quản lý đó vẫn được tôn trọng. Tuy nhiên, chị H chỉ được làm trong phạm vi thỏa thuận là quản lý và thu hoa lợi vì lợi ích của cháu; việc định đoạt như bán, chuyển nhượng đất không nằm trong thỏa thuận nên chị H không được tự mình thực hiện. Các quyền, nghĩa vụ khác của cha mẹ đẻ vẫn chấm dứt theo khoản 4 Điều 24.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+        "law_id": "52/2010/QH12",
+        "article_id": "24",
+        "clause": "4",
+        "start_page": 9,
+        "end_page": 9,
+        "quote": "Trừ trường hợp giữa cha mẹ đẻ và cha mẹ nuôi có thỏa thuận khác, kể từ ngày giao nhận con nuôi, cha mẹ đẻ không còn quyền, nghĩa vụ chăm sóc, nuôi dưỡng, cấp dưỡng, đại diện theo pháp luật, bồi thường thiệt hại, quản lý, định đoạt tài sản riêng đối với con đã cho làm con nuôi."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ ngay đầu khoản 4 Điều 24: cha mẹ đẻ và cha mẹ nuôi có thể thỏa thuận khác về các quyền, nghĩa vụ nêu trên. Distractor: cha mẹ nuôi chỉ đọc phần sau dấu phẩy của khoản 4, bỏ qua mệnh đề 'trừ trường hợp...'. Câu hỏi giới hạn ở đúng phạm vi thỏa thuận (quản lý, thu hoa lợi), không đồng nghĩa mẹ đẻ có quyền định đoạt. Gold pair 52/2010/QH12 - Điều 24 chưa dùng.",
+    "key_facts": [
+      "Cho con gái 6 tuổi làm con nuôi, đã giao nhận năm 2022",
+      "Có văn bản thỏa thuận giữa cha mẹ đẻ và cha mẹ nuôi trước khi giao nhận",
+      "Nội dung thỏa thuận: mẹ đẻ tiếp tục quản lý thửa đất riêng của con, thu hoa lợi vì lợi ích của con",
+      "Ngoại lệ tại khoản 4 Điều 24: các bên có thỏa thuận khác",
+      "Mẹ đẻ chỉ có quyền trong phạm vi thỏa thuận; không có quyền định đoạt đất"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "52/2010/QH12",
+      "article_id": "24"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "counter_note": "R4 accept"
+  },
+  {
+    "id": "e2-007",
+    "question": "Anh X là công dân Việt Nam, hộ khẩu thường trú tại xã A, huyện biên giới L (Lạng Sơn). Chị Y là công dân Trung Quốc, thường trú tại khu vực biên giới đối diện. Hai người quen nhau nhiều năm, đều thường trú ở khu vực biên giới và muốn đăng ký kết hôn lần đầu tại Việt Nam. Họ nộp hồ sơ tại UBND huyện L. UBND huyện tiếp nhận, sau đó trả hồ sơ và hướng dẫn xuống UBND xã A đăng ký, vì cho rằng cả hai đều thường trú ở khu vực biên giới. Hỏi việc trả hồ sơ và hướng dẫn xuống UBND xã A có đúng thẩm quyền không?",
+    "answer": "Đúng. Khoản 2 Điều 7 Luật Hộ tịch 2014 quy định UBND cấp huyện đăng ký hộ tịch trong các trường hợp có yếu tố nước ngoài, nhưng loại trừ trường hợp quy định tại điểm d khoản 1 Điều này. Điểm d khoản 1 quy định UBND cấp xã đăng ký kết hôn của công dân Việt Nam thường trú ở khu vực biên giới với công dân của nước láng giềng thường trú ở khu vực biên giới với Việt Nam (cùng với khai sinh, nhận cha, mẹ, con và khai tử trong các trường hợp tương ứng). Anh X thường trú tại xã biên giới A, chị Y thường trú tại khu vực biên giới đối diện, nên việc kết hôn thuộc điểm d khoản 1; thẩm quyền đăng ký là UBND xã A, không phải UBND huyện L. Việc huyện trả hồ sơ và hướng dẫn xuống xã là đúng. Nếu một trong hai người không thường trú ở khu vực biên giới thì mới thuộc thẩm quyền UBND cấp huyện theo khoản 2.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "7",
+        "clause": "2",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Ủy ban nhân dân cấp huyện đăng ký hộ tịch trong các trường hợp sau, trừ trường hợp quy định tại điểm d khoản 1 Điều này:"
+      },
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "7",
+        "clause": "1.d",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Đăng ký khai sinh cho trẻ em sinh ra tại Việt Nam có cha hoặc mẹ là công dân Việt Nam thường trú tại khu vực biên giới, còn người kia là công dân của nước láng giềng thường trú tại khu vực biên giới với Việt Nam; kết hôn, nhận cha, mẹ, con của công dân Việt Nam thường trú ở khu vực biên giới với công dân của nước láng giềng thường trú ở khu vực biên giới với Việt Nam; khai tử cho người nước ngoài cư trú ổn định lâu dài tại khu vực biên giới của Việt Nam."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Ngoại lệ tại điểm d khoản 1 Điều 7, được khoản 2 nhắc lại bằng mệnh đề 'trừ trường hợp quy định tại điểm d khoản 1 Điều này'. Distractor: thấy yếu tố nước ngoài là nghĩ ngay đến thẩm quyền huyện. Gold pair 60/2014/QH13 - Điều 7 chưa dùng.",
+    "key_facts": [
+      "Công dân Việt Nam thường trú tại xã biên giới",
+      "Công dân Trung Quốc thường trú tại khu vực biên giới đối diện",
+      "Đăng ký kết hôn lần đầu tại Việt Nam",
+      "Sự kiện thuộc điểm d khoản 1 Điều 7",
+      "Khoản 2 loại trừ trường hợp điểm d khoản 1 khỏi thẩm quyền UBND cấp huyện",
+      "Thẩm quyền thuộc UBND cấp xã"
+    ],
+    "subtype": "exception_same_article",
+    "domain": "dan_su",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "60/2014/QH13",
+      "article_id": "7"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "counter_note": "R4 accept (giữ domain dan_su theo kết luận của R4 và item mẫu w2-exc-025)."
+  },
+  {
+    "id": "e2-008",
+    "question": "Sau khi ly hôn, anh A không tự nguyện cấp dưỡng cho con gái 7 tuổi đang ở với chị B. Chị B nhiều lần nhắc nhưng anh A trốn tránh. Hội Liên hiệp Phụ nữ xã nơi chị B cư trú làm văn bản yêu cầu Tòa án nhân dân huyện buộc anh A thực hiện nghĩa vụ cấp dưỡng. Tòa án thụ lý nhưng yêu cầu Hội nộp tạm ứng lệ phí 300.000 đồng và nói Hội sẽ phải chịu lệ phí sơ thẩm vì là người yêu cầu, bất kể Tòa án có chấp nhận hay không. Hội cho rằng trường hợp này không phải nộp. Hỏi Hội có phải nộp tạm ứng lệ phí và chịu lệ phí Tòa án không?",
+    "answer": "Không. Khoản 1 Điều 37 Nghị quyết 326/2016/UBTVQH14 quy định người yêu cầu Tòa án giải quyết việc dân sự phải chịu lệ phí sơ thẩm không phụ thuộc vào việc Tòa án chấp nhận hay không chấp nhận đơn, trừ trường hợp không phải chịu lệ phí hoặc được miễn. Điểm d khoản 2 Điều 11 Nghị quyết này quy định cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó theo khoản 2 Điều 119 Luật Hôn nhân và gia đình thì không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án. Hội Liên hiệp Phụ nữ là một trong các tổ chức có quyền yêu cầu theo khoản 2 Điều 119 Luật Hôn nhân và gia đình, nên thuộc ngoại lệ này. Vì vậy Tòa án không được yêu cầu Hội nộp tạm ứng lệ phí và Hội không phải chịu lệ phí sơ thẩm.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+        "law_id": "326/2016/UBTVQH14",
+        "article_id": "37",
+        "clause": "1",
+        "start_page": 14,
+        "end_page": 14,
+        "quote": "Người yêu cầu Tòa án giải quyết việc dân sự phải chịu lệ phí sơ thẩm không phụ thuộc vào việc Tòa án chấp nhận hay không chấp nhận đơn yêu cầu của họ, trừ trường hợp không phải chịu lệ phí Tòa án hoặc được miễn nộp tiền lệ phí Tòa án theo quy định của Nghị quyết này."
+      },
+      {
+        "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+        "law_id": "326/2016/UBTVQH14",
+        "article_id": "11",
+        "clause": "2",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "Những trường hợp sau đây không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án:"
+      },
+      {
+        "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+        "law_id": "326/2016/UBTVQH14",
+        "article_id": "11",
+        "clause": "2.d",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật; thay đổi người trực tiếp nuôi con; hạn chế quyền của cha, mẹ đối với con chưa thành niên; buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó theo quy định tại khoản 2 Điều 10, khoản 5 Điều 84, khoản 2 Điều 86, khoản 2 Điều 119 của Luật hôn nhân và gia đình; cơ quan nhà nước yêu cầu Tòa án cung cấp bản sao, trích lục bản án;"
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "119",
+        "clause": "2",
+        "start_page": 35,
+        "end_page": 35,
+        "quote": "Cá nhân, cơ quan, tổ chức sau đây, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó: a) Người thân thích; b) Cơ quan quản lý nhà nước về gia đình; c) Cơ quan quản lý nhà nước về trẻ em; d) Hội liên hiệp phụ nữ."
+      }
+    ],
+    "question_type": "exception",
+    "source": "self_written",
+    "notes": "Quy định chung tại khoản 1 Điều 37 NQ 326 buộc người yêu cầu chịu lệ phí sơ thẩm; ngoại lệ tại điểm d khoản 2 Điều 11 miễn cả tạm ứng lệ phí và lệ phí cho cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu cấp dưỡng. Hội LHPN có thẩm quyền theo điểm d khoản 2 Điều 119 HNGĐ 2014. Distractor: Tòa án áp dụng máy móc khoản 1 Điều 37, bỏ qua Điều 11. Điều 11 khoản 2 điểm d NQ 326 chưa dùng làm exception_article; điểm d này đã xuất hiện trong w2-par-001 p2 (yêu cầu hủy kết hôn trái pháp luật), nhưng tình huống cấp dưỡng của item này khác nên không trùng.",
+    "key_facts": [
+      "Hội Liên hiệp Phụ nữ xã yêu cầu Tòa án buộc anh A cấp dưỡng",
+      "Hội Liên hiệp Phụ nữ là tổ chức có thẩm quyền theo khoản 2 Điều 119 Luật Hôn nhân và gia đình",
+      "Yêu cầu thuộc điểm d khoản 2 Điều 11 Nghị quyết 326",
+      "Không phải nộp tiền tạm ứng lệ phí Tòa án",
+      "Không phải chịu lệ phí Tòa án"
+    ],
+    "subtype": "exception_other_article",
+    "domain": "hon_nhan_gia_dinh",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01).",
+    "exception_article": {
+      "law_id": "326/2016/UBTVQH14",
+      "article_id": "11"
+    },
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "counter_note": "R4 fix đã áp"
+  }
+]

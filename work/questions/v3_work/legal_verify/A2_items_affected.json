@@ -1,0 +1,646 @@
+{
+ "agent": "A2",
+ "generated": "2026-10-18",
+ "cutoff": "2025-06-01",
+ "verdict_counts": {
+  "affected": 3,
+  "unclear": 1,
+  "unaffected": 17
+ },
+ "n_items": 21,
+ "note": "verdict: affected = gold sai tại 2025-06-01; unaffected = Điều bị sửa nhưng gold không đổi (hoặc item đã ghim question_date trước ngày sửa đổi); unclear = cần người đánh giá. wording_drift=true: chỉ đổi câu chữ.",
+ "items": [
+  {
+   "id": "alqac_0430",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "58"
+   ],
+   "gold_summary": "Viên chức có thời gian làm việc từ đủ 05 năm trở lên tại đơn vị sự nghiệp công lập được xét chuyển thành công chức không qua thi tuyển: Đúng (Điều 58 khoản 1 điểm a bản gốc).",
+   "text_after_amendment": "Điều 58 khoản 1 điểm a mới: 'Việc tuyển dụng viên chức vào làm công chức phải thực hiện theo quy định của pháp luật về cán bộ, công chức;' - câu 'Trường hợp viên chức đã có thời gian làm việc ... từ đủ 05 năm trở lên thì được xét chuyển thành công chức không qua thi tuyển' đã bị bỏ.",
+   "verdict": "affected",
+   "reason": "Điều 58 khoản 1 được thay toàn bộ bởi khoản 9 Điều 2 Luật 52/2019; quy định xét chuyển không qua thi tuyển đối với viên chức đủ 05 năm không còn trong Luật Viên chức. Đáp án 'Đúng' sai tại 2025-06-01 (và từ 2020-07-01).",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn",
+    "question_date": "2020-06-01",
+    "rationale": "Điều 58 khoản 1 bị thay toàn bộ, bỏ quy định 05 năm xét chuyển không thi tuyển. Gold đúng theo text gốc 58/2010 cho đến hết 2020-06-30 (Luật 52/2019 có hiệu lực từ 2020-07-01); 58/2010 hiệu lực từ 2012-01-01 nên mốc 2020-06-01 hợp lệ cho bộ lọc hiệu lực. Phương án thay thế: loại item."
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0172",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "53"
+   ],
+   "gold_summary": "Thời hiệu xử lý kỷ luật viên chức kể từ thời điểm có hành vi vi phạm: 24 tháng (đáp án A).",
+   "text_after_amendment": "Điều 53 khoản 1 mới: thời hiệu 02 năm đối với hành vi ít nghiêm trọng đến mức phải kỷ luật khiển trách; 05 năm đối với hành vi còn lại; một số hành vi không áp dụng thời hiệu. Thời hạn xử lý: không quá 90 ngày, kéo dài tối đa 150 ngày (bản gốc: 02 tháng / 04 tháng).",
+   "verdict": "affected",
+   "reason": "Điều 53 được thay toàn bộ bởi khoản 7 Điều 2 Luật 52/2019. Câu hỏi hỏi thời hiệu nói chung: đáp án '24 tháng' không còn đúng (chỉ trùng 02 năm với trường hợp khiển trách).",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn",
+    "question_date": "2020-06-01",
+    "rationale": "Điều 53 bị thay toàn bộ (thời hiệu 02/05 năm). Gold đúng theo text gốc 58/2010 cho đến hết 2020-06-30 (Luật 52/2019 có hiệu lực từ 2020-07-01); 58/2010 hiệu lực từ 2012-01-01 nên mốc 2020-06-01 hợp lệ cho bộ lọc hiệu lực. Phương án thay thế: loại item."
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0263",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "56"
+   ],
+   "gold_summary": "Viên chức đang trong thời hạn xử lý kỷ luật được giải quyết nghỉ hưu: Sai (Điều 56 khoản 3 bản gốc cấm 'giải quyết nghỉ hưu hoặc thôi việc').",
+   "text_after_amendment": "Điều 56 khoản 3 mới: 'Viên chức đang trong thời hạn xử lý kỷ luật, đang bị điều tra, truy tố, xét xử thì không được bổ nhiệm, biệt phái, đào tạo, bồi dưỡng hoặc thôi việc.' - cụm 'giải quyết nghỉ hưu' đã bị bỏ.",
+   "verdict": "affected",
+   "reason": "Khoản 3 Điều 56 được thay bởi khoản 8 Điều 2 Luật 52/2019 và không còn cấm giải quyết nghỉ hưu trong Luật Viên chức; đáp án 'Sai' (theo Luật Viên chức) không còn đúng tại 2025-06-01. Không loại trừ quy định về nghỉ hưu ở văn bản khác (chưa kiểm tra), nhưng gold dựa vào Điều 56 khoản 3 nên bị đảo.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn",
+    "question_date": "2020-06-01",
+    "rationale": "Khoản 3 Điều 56 bỏ 'giải quyết nghỉ hưu'. Gold đúng theo text gốc 58/2010 cho đến hết 2020-06-30 (Luật 52/2019 có hiệu lực từ 2020-07-01); 58/2010 hiệu lực từ 2012-01-01 nên mốc 2020-06-01 hợp lệ cho bộ lọc hiệu lực. Phương án thay thế: loại item."
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0362",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "22"
+   ],
+   "gold_summary": "Người đang bị áp dụng biện pháp xử lý hành chính đưa vào cơ sở chữa bệnh không được đăng ký dự tuyển viên chức (đáp án C).",
+   "text_after_amendment": "Điều 22 khoản 2 điểm b: cụm 'đưa vào cơ sở chữa bệnh, cơ sở giáo dục, trường giáo dưỡng' được thay bằng 'đưa vào cơ sở cai nghiện bắt buộc, đưa vào cơ sở giáo dục bắt buộc, đưa vào trường giáo dưỡng' (khoản 12 Điều 2 Luật 52/2019).",
+   "verdict": "unclear",
+   "reason": "Bản chất quy định (người đang bị biện pháp xử lý hành chính đưa vào cơ sở bắt buộc thì không được dự tuyển) không đổi và C vẫn là lựa chọn gần đúng duy nhất, nhưng thuật ngữ 'cơ sở chữa bệnh' trong đáp án không còn xuất hiện nguyên văn trong luật hiện hành. Cần người đánh giá quyết định.",
+   "wording_drift": true,
+   "confidence": "medium",
+   "proposed_action": {
+    "action": "giữ mốc nhưng đánh dấu needs_human (hoặc gán question_date sớm hơn 2020-06-01 nếu muốn an toàn tuyệt đối)",
+    "question_date": "2025-06-01",
+    "rationale": "Thay đổi chỉ ở thuật ngữ; nếu muốn tránh tranh cãi thì dùng 2020-06-01."
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0180",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "41"
+   ],
+   "gold_summary": "Nội dung đánh giá viên chức quản lý gồm: trách nhiệm/thái độ phục vụ/hợp tác; năng lực lãnh đạo, quản lý, điều hành; kết quả hoạt động của đơn vị được giao quản lý => D (cả ba).",
+   "text_after_amendment": "Điều 41 mới: khoản 1 (áp dụng cho mọi viên chức) có điểm d 'Tinh thần trách nhiệm, thái độ phục vụ nhân dân, tinh thần hợp tác với đồng nghiệp...'; khoản 2 viên chức quản lý: a) 'Năng lực quản lý, điều hành và tổ chức thực hiện nhiệm vụ' (bỏ chữ 'lãnh đạo'); b) 'kết quả hoạt động của cơ quan, tổ chức, đơn vị được giao quản lý' kèm kế hoạch làm việc.",
+   "verdict": "unaffected",
+   "reason": "Cả ba nội dung vẫn là nội dung đánh giá viên chức quản lý; đáp án D vẫn đúng. Chỉ khác câu chữ (bỏ 'lãnh đạo', thêm kế hoạch làm việc năm/quý/tháng).",
+   "wording_drift": true,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0183",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "56"
+   ],
+   "gold_summary": "Khiển trách bị kéo dài thời hạn nâng lương 03 tháng (A).",
+   "text_after_amendment": "Điều 56 khoản 1 không bị sửa (Luật 52/2019 chỉ sửa khoản 2 và 3): khiển trách 03 tháng, cảnh cáo 06 tháng, cách chức 12 tháng.",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào khoản 1 không đổi.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0293",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "56"
+   ],
+   "gold_summary": "Cảnh cáo bị kéo dài thời hạn nâng lương 06 tháng (B).",
+   "text_after_amendment": "Điều 56 khoản 1 không đổi.",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào khoản 1 không đổi.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0364",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "56"
+   ],
+   "gold_summary": "Khiển trách, quyết định có hiệu lực 3/4/2024: không được quy hoạch, bổ nhiệm đến 3/4/2025 (12 tháng) => D.",
+   "text_after_amendment": "Điều 56 khoản 2 mới: khiển trách hoặc cảnh cáo: không quy hoạch, đào tạo, bồi dưỡng, bổ nhiệm vào chức vụ cao hơn trong 12 tháng kể từ ngày quyết định kỷ luật có hiệu lực (cách chức: 24 tháng).",
+   "verdict": "unaffected",
+   "reason": "Với hình thức khiển trách thời hạn vẫn là 12 tháng nên 3/4/2025 vẫn đúng.",
+   "wording_drift": true,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0361",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "45"
+   ],
+   "gold_summary": "Viên chức bị buộc thôi việc không được hưởng trợ cấp thôi việc (A).",
+   "text_after_amendment": "Điều 45 khoản 1 được sửa (viết lại phạm vi hưởng trợ cấp); khoản 2 điểm a 'Bị buộc thôi việc' không đổi.",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào khoản 2 (a), không bị sửa.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0308",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "9"
+   ],
+   "gold_summary": "Đơn vị sự nghiệp công lập được giao quyền tự chủ hoàn toàn không phải là đơn vị 'chưa được giao quyền tự chủ' (Sai).",
+   "text_after_amendment": "Điều 9 chỉ bị sửa khoản 3 (Chính phủ quy định tiêu chí phân loại, chuyển đổi mô hình). Khoản 2 (phân loại hai loại đơn vị) không đổi.",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào Điều 9 khoản 2, không bị sửa.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0397",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "28"
+   ],
+   "gold_summary": "Báo trước ít nhất 03 ngày làm việc khi yêu cầu thay đổi nội dung hợp đồng làm việc.",
+   "text_after_amendment": "Điều 28 chỉ bị sửa khoản 2 (ký tiếp/chấm dứt) và khoản 5 (bỏ cụm từ); khoản 1 không đổi.",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào khoản 1.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0008",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "29"
+   ],
+   "gold_summary": "Không được bố trí đúng vị trí việc làm: viên chức hợp đồng xác định thời hạn có quyền đơn phương chấm dứt (Đúng).",
+   "text_after_amendment": "Điều 29 khoản 5 điểm a không đổi (Luật 52/2019 chỉ sửa khoản 1: thêm điểm e và đổi 'phân loại đánh giá' thành 'xếp loại chất lượng' ở điểm a).",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào khoản 5.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0051",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "29"
+   ],
+   "gold_summary": "Trường hợp đơn vị đơn phương chấm dứt: 02 năm liên tiếp bị phân loại đánh giá không hoàn thành nhiệm vụ (A).",
+   "text_after_amendment": "Điều 29 khoản 1 điểm a mới dùng 'xếp loại chất lượng' thay cho 'phân loại đánh giá'; nội dung 02 năm liên tiếp không hoàn thành nhiệm vụ không đổi; thêm điểm e (không đạt yêu cầu sau tập sự).",
+   "verdict": "unaffected",
+   "reason": "Chỉ đổi thuật ngữ; B, C, D vẫn là trường hợp KHÔNG được đơn phương chấm dứt (khoản 3).",
+   "wording_drift": true,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0079",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "29"
+   ],
+   "gold_summary": "Đơn vị được đơn phương chấm dứt khi đơn vị chấm dứt hoạt động theo quyết định của cơ quan có thẩm quyền (C).",
+   "text_after_amendment": "Điều 29 khoản 1 điểm đ không đổi (điểm e mới được thêm sau điểm đ).",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào điểm đ.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0398",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "29"
+   ],
+   "gold_summary": "Buộc thôi việc/chấm dứt khi bị đánh giá không hoàn thành nhiệm vụ trong 02 năm liên tiếp.",
+   "text_after_amendment": "Điều 29 khoản 1 điểm a: vẫn '02 năm liên tiếp' (đổi thuật ngữ sang 'xếp loại chất lượng').",
+   "verdict": "unaffected",
+   "reason": "Chỉ đổi thuật ngữ.",
+   "wording_drift": true,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "alqac_0407",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "29"
+   ],
+   "gold_summary": "Báo trước ít nhất 45 ngày với hợp đồng không xác định thời hạn (D).",
+   "text_after_amendment": "Điều 29 khoản 2 không đổi.",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào khoản 2.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "sup-020",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "29"
+   ],
+   "gold_summary": "Viên chức hợp đồng không xác định thời hạn nghỉ việc phải báo trước 45 ngày (Điều 29 khoản 4), 03 ngày nếu ốm đau đã điều trị 06 tháng.",
+   "text_after_amendment": "Điều 29 khoản 4 không đổi.",
+   "verdict": "unaffected",
+   "reason": "Gold dựa vào khoản 4.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "v2-cov-034",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "29"
+   ],
+   "gold_summary": "Báo trước 45 ngày (HĐ không xác định thời hạn) - Điều 29 khoản 2, khoản 1 điểm d.",
+   "text_after_amendment": "Điều 29 khoản 1 điểm d và khoản 2 không đổi.",
+   "verdict": "unaffected",
+   "reason": "Gold không đổi.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "v2-para-058",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "29"
+   ],
+   "gold_summary": "Như v2-cov-034 (diễn đạt lại).",
+   "text_after_amendment": "Như v2-cov-034.",
+   "verdict": "unaffected",
+   "reason": "Gold không đổi.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "v2-exc-005",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "22"
+   ],
+   "gold_summary": "Từ đủ 18 tuổi; lĩnh vực văn hóa, nghệ thuật, thể dục, thể thao có thể thấp hơn (Điều 22 khoản 1 điểm b) + NĐ 115/2020 Điều 5 khoản 2 (từ đủ 15 tuổi).",
+   "text_after_amendment": "Điều 22 khoản 1 điểm b không đổi (52/2019 chỉ sửa cụm từ ở khoản 2 điểm b). question_date 2021-06-01 nằm sau 2020-07-01 nhưng gold không bị đổi.",
+   "verdict": "unaffected",
+   "reason": "Điều khoản gold không bị sửa.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ mốc",
+    "question_date": "2025-06-01"
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)"
+  },
+  {
+   "id": "v2-par-018",
+   "law_id": "58/2010/QH12",
+   "evidence_articles": [
+    "25",
+    "29"
+   ],
+   "gold_summary": "Hợp đồng làm việc xác định thời hạn: từ đủ 12 tháng đến 36 tháng (Điều 25 khoản 1); báo trước 45/30 ngày (Điều 29 khoản 2). question_date = 2020-03-01.",
+   "text_after_amendment": "Điều 25 mới (từ 2020-07-01): 12 đến 60 tháng; hợp đồng xác định thời hạn áp dụng với người tuyển dụng từ 01/7/2020; không xác định thời hạn: viên chức tuyển trước 01/7/2020, cán bộ/công chức chuyển sang, vùng đặc biệt khó khăn.",
+   "verdict": "unaffected",
+   "reason": "Tại 2025-06-01 gold sai (36 tháng -> 60 tháng), NHƯNG item đã ghim question_date = 2020-03-01, trước ngày 52/2019 có hiệu lực (2020-07-01), nên gold đúng tại ngày của item. Giữ nguyên ngày 2020-03-01; date_rationale cần ghi rõ lý do này.",
+   "wording_drift": false,
+   "confidence": "high",
+   "proposed_action": {
+    "action": "giữ question_date hiện có (2020-03-01)",
+    "question_date": "2020-03-01",
+    "rationale": "Ngày ghim hợp lệ: 58/2010 hiệu lực từ 2012-01-01 và chưa bị 52/2019 sửa tại ngày đó."
+   },
+   "amending_law": "52/2019/QH14",
+   "amendment_effective": "2020-07-01",
+   "base_law": "58/2010/QH12",
+   "amending_source": "https://caselaw.vn/van-ban-phap-luat/328356-luat-can-bo-cong-chuc-va-luat-vien-chuc-sua-doi-so-52-2019-qh14-ngay-25-11-2019-cua-quoc-hoi (text, unofficial); hiệu lực: Điều 3 Luật 52/2019 + VBHN Công báo 313+314/2020 (official)",
+   "note_pinned_date": true
+  }
+ ],
+ "checked_not_on_amended_article": {
+  "alqac_0054": "46",
+  "alqac_0102": "27",
+  "alqac_0109": "14",
+  "alqac_0124": "11",
+  "alqac_0143": "23",
+  "alqac_0147": "8",
+  "alqac_0157": "37",
+  "alqac_0177": "46",
+  "alqac_0179": "33",
+  "alqac_0196": "54",
+  "alqac_0299": "37",
+  "alqac_0307": "6",
+  "alqac_0309": "13",
+  "alqac_0315": "38",
+  "alqac_0316": "17,19",
+  "alqac_0317": "35",
+  "alqac_0318": "35",
+  "alqac_0355": "26",
+  "alqac_0356": "27",
+  "alqac_0357": "50",
+  "alqac_0399": "2,15",
+  "alqac_0406": "5",
+  "alqac_0428": "20",
+  "alqac_0429": "10",
+  "alqac_0431": "39",
+  "sup-017": "27",
+  "v2-par-019": "27,52"
+ },
+ "other_pre_cutoff_amendment_checks": {
+  "11/2020/TT-BLĐTBXH (TT 19/2023, 2024-02-15)": "tbl-006, tbl-007, v2-cov-027: unaffected (TT 19/2023 chỉ thêm danh mục Xây dựng, Vận tải, Thương binh-Xã hội; không chạm mục I Khai thác khoáng sản, mục VI Điện, Điều 2)",
+  "57/2022/NĐ-CP (NĐ 90/2024, 2024-07-17)": "sup-007, v2-cov-032: unaffected (90/2024 chỉ bổ sung Danh mục II và III; gold ở Danh mục I)",
+  "168/2017/NĐ-CP (NĐ 94/2021, 2021-10-28)": "v2-par-017, v2-cmp-002 (Điều 14): question_date 2021-06-01 < 2021-10-28 nên giữ text gốc là đúng; v2-cov-015, v2-cov-016, v2-para-051 (Điều 9, 11): unaffected",
+  "115/2020/NĐ-CP (NĐ 85/2023, 2023-12-07)": "v2-cmp-009, v2-exc-005 (2021-06-01), v2-cov-019, v2-cov-020, v2-para-052 (2023-06-01): ghim question_date trước 2023-12-07 nên unaffected; sẽ BỊ ẢNH HƯỞNG nếu đổi về mốc 2025-06-01 (Điều 6, 9, 11, 21 đều bị 85/2023 sửa)",
+  "63/2011/NĐ-CP (NĐ 124/2018, 2018-09-19)": "v2-cov-021 (Điều 15), v2-cov-022 (Điều 26): unaffected (124/2018 chỉ sửa Điều 8, 10, 21, 22)",
+  "Luật 54/2010, 73/2021, 68/2020, 43/2019, 45/2019, 01/VBHN (BLHS), 24/2018, 05/2022, 09/2017": "Không có luật sửa đổi nào có hiệu lực trước hoặc đúng 2025-06-01 (các luật sửa: 81/2025 [2025-07-01], 59/2024 [2026-01-01], 86/2025 [2025-07-01], 71/2025 [2026-01-01], 113/2025 [2026-07-01], 124/2025 [2026-01-01], 123/2025 [2026-01-01], 118/2025 [2026-07-01]) => text kho là bản hiện hành tại mốc, không item nào bị ảnh hưởng"
+ },
+ "date_validity_conflicts_note": "Item có question_date trống (=> mốc 2025-06-01) nhưng văn bản gold CHƯA CÓ HIỆU LỰC tại mốc. Bộ lọc hiệu lực sẽ loại văn bản gold khỏi tập ứng viên => item không thể trả lời được. Đề xuất: gán question_date >= ngày hiệu lực (khuyến nghị 2026-10-16, cùng ngày các item v2-ver-*) và ghi date_rationale. Các item v2-ver-012..016 có subtype not_yet_in_force được thiết kế cố ý (hỏi về văn bản chưa hiệu lực) - không phải lỗi.",
+ "date_validity_conflicts": [
+  {
+   "id": "tbl-001",
+   "cited_law_id": "293/2025/NĐ-CP",
+   "law_effective_date": "2026-01-01",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2026-01-01, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "tbl-002",
+   "cited_law_id": "293/2025/NĐ-CP",
+   "law_effective_date": "2026-01-01",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2026-01-01, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "v2-cmp-010",
+   "cited_law_id": "293/2025/NĐ-CP",
+   "law_effective_date": "2026-01-01",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2026-01-01, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "v2-cov-023",
+   "cited_law_id": "293/2025/NĐ-CP",
+   "law_effective_date": "2026-01-01",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2026-01-01, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "v2-cov-024",
+   "cited_law_id": "293/2025/NĐ-CP",
+   "law_effective_date": "2026-01-01",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2026-01-01, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "v2-para-053",
+   "cited_law_id": "293/2025/NĐ-CP",
+   "law_effective_date": "2026-01-01",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2026-01-01, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "tbl-003",
+   "cited_law_id": "238/2025/NĐ-CP",
+   "law_effective_date": "2025-09-03",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2025-09-03, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "tbl-004",
+   "cited_law_id": "238/2025/NĐ-CP",
+   "law_effective_date": "2025-09-03",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2025-09-03, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "tbl-005",
+   "cited_law_id": "238/2025/NĐ-CP",
+   "law_effective_date": "2025-09-03",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2025-09-03, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "v2-cov-030",
+   "cited_law_id": "238/2025/NĐ-CP",
+   "law_effective_date": "2025-09-03",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2025-09-03, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "v2-cov-031",
+   "cited_law_id": "238/2025/NĐ-CP",
+   "law_effective_date": "2025-09-03",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2025-09-03, sau mốc 2025-06-01."
+   }
+  },
+  {
+   "id": "v2-para-056",
+   "cited_law_id": "238/2025/NĐ-CP",
+   "law_effective_date": "2025-09-03",
+   "question_date_effective": "2025-06-01",
+   "kind": "unintended",
+   "proposed_action": {
+    "action": "gán question_date sớm hơn/muộn hơn",
+    "question_date": "2026-10-16",
+    "rationale": "Văn bản gold hiệu lực từ 2025-09-03, sau mốc 2025-06-01."
+   }
+  }
+ ]
+}

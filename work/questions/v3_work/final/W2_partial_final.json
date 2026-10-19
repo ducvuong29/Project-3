@@ -1,0 +1,2641 @@
+[
+ {
+  "id": "w2-par-001",
+  "question": "Chồng của chị gái tôi vẫn đang có vợ hợp pháp là chị tôi, nhưng lại đi đăng ký kết hôn với một người phụ nữ khác ở tỉnh bên. Chị tôi muốn nhờ Tòa án hủy cuộc hôn nhân thứ hai đó. Chị tôi có quyền tự yêu cầu hủy không, và khi nộp đơn thì chị tôi có phải đóng tiền gì cho Tòa án không? Sau khi Tòa nhận đơn thì bao lâu phải giải quyết xong?",
+  "answer": "Theo Điều 10 khoản 2 điểm a Luật Hôn nhân và gia đình 2014, vợ của người đang có chồng mà kết hôn với người khác có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật. Yêu cầu hủy kết hôn trái pháp luật là việc dân sự nên không có \"án phí\" mà chỉ có lệ phí; theo Điều 11 khoản 2 điểm d Nghị quyết 326/2016/UBTVQH14, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật theo khoản 2 Điều 10 Luật HNGĐ thì không phải nộp tiền tạm ứng lệ phí Tòa án và không phải chịu lệ phí Tòa án, nên chị gái của bạn không phải đóng khoản nào khi nộp đơn. Thời hạn Tòa án phải giải quyết yêu cầu hủy kết hôn kể từ khi nhận đơn: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "vợ của người đang có chồng mà kết hôn với người khác có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật",
+   "không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án",
+   "việc dân sự áp dụng lệ phí, không phải án phí"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "10",
+    "clause": "2",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "Cá nhân, cơ quan, tổ chức sau đây, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật do việc kết hôn vi phạm quy định tại các điểm a, c và d khoản 1 Điều 8 của Luật này: a) Vợ, chồng của người đang có vợ, có chồng mà kết hôn với người khác;"
+   },
+   {
+    "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+    "law_id": "326/2016/UBTVQH14",
+    "article_id": "11",
+    "clause": "2",
+    "start_page": 3,
+    "end_page": 4,
+    "quote": "Những trường hợp sau đây không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án:"
+   },
+   {
+    "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+    "law_id": "326/2016/UBTVQH14",
+    "article_id": "11",
+    "clause": "2",
+    "start_page": 3,
+    "end_page": 4,
+    "quote": "Cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật; thay đổi người trực tiếp nuôi con; hạn chế quyền của cha, mẹ đối với con chưa thành niên; buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó theo quy định tại khoản 2 Điều 10, khoản 5 Điều 84, khoản 2 Điều 86, khoản 2 Điều 119 của Luật hôn nhân và gia đình;"
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Quyền yêu cầu hủy kết hôn trái pháp luật của vợ cả",
+    "answerable": true,
+    "answer": "Vợ, chồng của người đang có vợ, có chồng mà kết hôn với người khác có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật (Điều 10 khoản 2 điểm a Luật HNGĐ 2014).",
+    "key_facts": [
+     "vợ của người đang có chồng mà kết hôn với người khác có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "10",
+      "clause": "2",
+      "start_page": 6,
+      "end_page": 6,
+      "quote": "Cá nhân, cơ quan, tổ chức sau đây, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật do việc kết hôn vi phạm quy định tại các điểm a, c và d khoản 1 Điều 8 của Luật này: a) Vợ, chồng của người đang có vợ, có chồng mà kết hôn với người khác;"
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Tiền tạm ứng lệ phí và lệ phí Tòa án khi yêu cầu hủy kết hôn trái pháp luật",
+    "answerable": true,
+    "answer": "Đây là việc dân sự nên áp dụng lệ phí, không phải án phí. Cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật theo khoản 2 Điều 10 Luật HNGĐ không phải nộp tiền tạm ứng lệ phí Tòa án và không phải chịu lệ phí Tòa án (Điều 11 khoản 2 điểm d Nghị quyết 326/2016/UBTVQH14).",
+    "key_facts": [
+     "không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án",
+     "việc dân sự áp dụng lệ phí, không phải án phí"
+    ],
+    "evidence": [
+     {
+      "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+      "law_id": "326/2016/UBTVQH14",
+      "article_id": "11",
+      "clause": "2",
+      "start_page": 3,
+      "end_page": 4,
+      "quote": "Những trường hợp sau đây không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án:"
+     },
+     {
+      "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+      "law_id": "326/2016/UBTVQH14",
+      "article_id": "11",
+      "clause": "2",
+      "start_page": 3,
+      "end_page": 4,
+      "quote": "Cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật; thay đổi người trực tiếp nuôi con; hạn chế quyền của cha, mẹ đối với con chưa thành niên; buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó theo quy định tại khoản 2 Điều 10, khoản 5 Điều 84, khoản 2 Điều 86, khoản 2 Điều 119 của Luật hôn nhân và gia đình;"
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Thời hạn Tòa án giải quyết yêu cầu hủy kết hôn kể từ khi nhận đơn",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về thời hạn Tòa án giải quyết yêu cầu hủy kết hôn trái pháp luật kể từ khi nhận đơn.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Sửa theo R2: p2 cũ (Điều 12 khoản 1, hậu quả hủy kết hôn) bị bỏ vì trùng civ-cmp-005/v2-para-027. p2 mới trả lời được từ NQ 326/2016 Điều 11 khoản 2 điểm d (tr.4; câu dẫn khoản 2 ở tr.3), dùng đúng thuật ngữ lệ phí (việc dân sự) thay cho án phí (vụ án). p3 (gap mới, thời hạn Tòa giải quyết): đã tìm trên toàn bộ 49 file fulltext (bỏ dấu): 'thoi han (giai quyet|xet|mo phien)' chỉ có hit ở Luật Khiếu nại, BLLĐ 2012, Luật Nuôi con nuôi, Luật Hộ tịch, NĐ 126/2014 (đăng ký kết hôn); 'thu ly' ở Luật HNGĐ Điều 53 (chỉ dẫn chiếu tố tụng dân sự) và NQ 326 (liên quan tạm ứng); không có thời hạn Tòa án giải quyết việc dân sự. BLTTDS không nằm trong kho. Điều 10 khoản 2 dẫn 'theo quy định của pháp luật về tố tụng dân sự'. Không trùng master: không item nào dùng NQ 326 làm evidence.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/ly-hon-co-duoc-chia-tai-san-do-me-chong-dung-ten-12043.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01",
+  "counter_note": "F2 bỏ p2 cũ (Điều 12 khoản 1) thay vì thay bằng ý khác của Điều 10, vì trùng civ-cmp-005/v2-para-027; còn 3 part: p1 (Điều 10.2.a), p2 (lệ phí theo NQ 326, thay cho 'án phí'), p3 gap mới (thời hạn Tòa giải quyết)."
+ },
+ {
+  "id": "w2-par-002",
+  "question": "Vợ tôi bị bệnh nặng không thể mang thai, vợ chồng tôi nhờ em gái vợ mang thai hộ và hai bên đã ký với nhau một tờ giấy viết tay. Giấy viết tay như vậy có đủ giá trị pháp lý theo luật không, bên nhờ mang thai hộ phải chi trả những khoản nào cho người mang thai, và danh sách các bệnh viện hiện được phép thực hiện kỹ thuật này ở tỉnh tôi gồm những nơi nào?",
+  "answer": "Theo Điều 96 khoản 2 Luật Hôn nhân và gia đình 2014, thỏa thuận về việc mang thai hộ vì mục đích nhân đạo phải được lập thành văn bản có công chứng, nên tờ giấy viết tay chưa đáp ứng hình thức này. Bên nhờ mang thai hộ có nghĩa vụ chi trả các chi phí thực tế để bảo đảm việc chăm sóc sức khỏe sinh sản theo quy định của Bộ Y tế (Điều 98 khoản 1). Danh sách cơ sở y tế được phép thực hiện kỹ thuật hỗ trợ sinh sản ở từng tỉnh: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "văn bản có công chứng",
+   "chi phí thực tế để bảo đảm việc chăm sóc sức khỏe sinh sản"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "96",
+    "clause": "2",
+    "start_page": 28,
+    "end_page": 29,
+    "quote": "Thỏa thuận về việc mang thai hộ phải được lập thành văn bản có công chứng."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "98",
+    "clause": "1",
+    "start_page": 30,
+    "end_page": 30,
+    "quote": "Bên nhờ mang thai hộ có nghĩa vụ chi trả các chi phí thực tế để bảo đảm việc chăm sóc sức khỏe sinh sản theo quy định của Bộ Y tế."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Hình thức thỏa thuận mang thai hộ",
+    "answerable": true,
+    "answer": "Thỏa thuận về việc mang thai hộ phải được lập thành văn bản có công chứng (Điều 96 khoản 2).",
+    "key_facts": [
+     "văn bản có công chứng"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "96",
+      "clause": "2",
+      "start_page": 28,
+      "end_page": 29,
+      "quote": "Thỏa thuận về việc mang thai hộ phải được lập thành văn bản có công chứng."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Khoản bên nhờ mang thai hộ phải chi trả",
+    "answerable": true,
+    "answer": "Bên nhờ mang thai hộ phải chi trả các chi phí thực tế để bảo đảm việc chăm sóc sức khỏe sinh sản theo quy định của Bộ Y tế (Điều 98 khoản 1).",
+    "key_facts": [
+     "chi phí thực tế để bảo đảm việc chăm sóc sức khỏe sinh sản"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "98",
+      "clause": "1",
+      "start_page": 30,
+      "end_page": 30,
+      "quote": "Bên nhờ mang thai hộ có nghĩa vụ chi trả các chi phí thực tế để bảo đảm việc chăm sóc sức khỏe sinh sản theo quy định của Bộ Y tế."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Danh sách bệnh viện, cơ sở y tế được phép thực hiện kỹ thuật hỗ trợ sinh sản tại tỉnh",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về danh sách cơ sở y tế được phép thực hiện kỹ thuật hỗ trợ sinh sản.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'danh sach co so' (core_09-2017 2), 'danh sach benh vien' (0), 'co so duoc phep thuc hien' (0), 'co so kham benh' (core_09-2017 1; core_45-2019 8; core_91-2015 5; dist_10-2012 6; dist_120-202 6; guid_12-2022 2; guid_283-202 2). Kết luận: Luật HNGĐ 2014 chỉ nhắc 'cơ sở y tế' trong các điều về mang thai hộ (không có danh sách), nên không có căn cứ trả lời danh sách theo tỉnh.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-003",
+  "question": "Em trai tôi lúc còn sống đã nộp đơn đến Tòa án yêu cầu xác định ông X là cha ruột của em, nhưng Tòa đang thụ lý thì em tôi mất cách đây ba tháng. Tôi là anh ruột (cùng cha mẹ với em tôi), muốn tiếp tục việc đó để lo hương khói. Tôi có quyền yêu cầu Tòa án xác định cha cho em tôi không, và việc giám định ADN để chứng minh quan hệ cha con phải làm ở cơ sở nào, chi phí khoảng bao nhiêu?",
+  "answer": "Theo Điều 92 Luật Hôn nhân và gia đình 2014, khi đã có yêu cầu xác định cha, mẹ, con mà người có yêu cầu chết thì người thân thích của người này có quyền yêu cầu Tòa án xác định cha, mẹ, con cho người đã yêu cầu. Người thân thích gồm cả người có họ trong phạm vi ba đời (Điều 3 khoản 19), nên anh ruột có thể yêu cầu. Cơ sở thực hiện giám định ADN và chi phí cụ thể: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "người thân thích của người có yêu cầu đã chết có quyền yêu cầu Tòa án xác định cha, mẹ, con",
+   "anh ruột là người thân thích (người có họ trong phạm vi ba đời)"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "92",
+    "start_page": 27,
+    "end_page": 27,
+    "quote": "Trong trường hợp có yêu cầu về việc xác định cha, mẹ, con mà người có yêu cầu chết thì người thân thích của người này có quyền yêu cầu Tòa án xác định cha, mẹ, con cho người yêu cầu đã chết."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "3",
+    "clause": "19",
+    "start_page": 1,
+    "end_page": 3,
+    "quote": "Người thân thích là người có quan hệ hôn nhân, nuôi dưỡng, người có cùng dòng máu về trực hệ và người có họ trong phạm vi ba đời."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Quyền yêu cầu xác định cha cho người đã chết",
+    "answerable": true,
+    "answer": "Vì em đã có yêu cầu xác định cha mà chết, người thân thích của người có yêu cầu (gồm người có họ trong phạm vi ba đời, như anh ruột) có quyền yêu cầu Tòa án xác định cha, mẹ, con cho người đó (Điều 92; Điều 3 khoản 19).",
+    "key_facts": [
+     "người thân thích của người có yêu cầu đã chết có quyền yêu cầu Tòa án xác định cha, mẹ, con",
+     "anh ruột là người thân thích (người có họ trong phạm vi ba đời)"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "92",
+      "start_page": 27,
+      "end_page": 27,
+      "quote": "Trong trường hợp có yêu cầu về việc xác định cha, mẹ, con mà người có yêu cầu chết thì người thân thích của người này có quyền yêu cầu Tòa án xác định cha, mẹ, con cho người yêu cầu đã chết."
+     },
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "3",
+      "clause": "19",
+      "start_page": 1,
+      "end_page": 3,
+      "quote": "Người thân thích là người có quan hệ hôn nhân, nuôi dưỡng, người có cùng dòng máu về trực hệ và người có họ trong phạm vi ba đời."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Cơ sở thực hiện giám định ADN và chi phí",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về cơ sở giám định ADN và chi phí giám định.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "[F2] Sửa theo R2: tình huống đổi thành em trai đã nộp đơn yêu cầu xác định cha rồi chết khi Tòa đang thụ lý (đủ điều kiện Điều 92); thêm Điều 3 khoản 19 làm căn cứ anh ruột là người thân thích. Gap p2 (ADN) giữ nguyên: tìm 'adn', 'huyet thong', 'giam dinh' trên 49 file kể cả 6 file mới có chữ, chỉ có TT 11/2020 (danh mục nghề độc hại) nhắc ADN, không liên quan xác định cha con. Quote p1 đã đối chiếu nguyên văn với fulltext cache.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-004",
+  "question": "Bố mẹ tôi mất, để lại em trai 15 tuổi không có tài sản gì. Tôi 28 tuổi, ở riêng thành phố khác. Tôi có bắt buộc phải cấp dưỡng cho em không? Nếu tôi trốn tránh thì ai có thể yêu cầu, và Tòa án có thể khấu trừ trực tiếp vào lương của tôi theo tỷ lệ bao nhiêu phần trăm mỗi tháng?",
+  "answer": "Theo Điều 112 Luật Hôn nhân và gia đình 2014, khi không còn cha mẹ (hoặc cha mẹ không có khả năng lao động và không có tài sản để cấp dưỡng), anh, chị đã thành niên không sống chung với em có nghĩa vụ cấp dưỡng cho em chưa thành niên không có tài sản để tự nuôi mình. Nếu người có nghĩa vụ trốn tránh thì Tòa án buộc người đó thực hiện nghĩa vụ theo yêu cầu của những người nêu ở Điều 119 (Điều 107 khoản 2): người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó (khoản 1); người thân thích, cơ quan quản lý nhà nước về gia đình, cơ quan quản lý nhà nước về trẻ em, Hội liên hiệp phụ nữ (khoản 2). Tỷ lệ khấu trừ trực tiếp vào lương để thi hành nghĩa vụ cấp dưỡng: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "anh, chị đã thành niên không sống chung với em có nghĩa vụ cấp dưỡng cho em chưa thành niên không có tài sản để tự nuôi mình",
+   "Tòa án buộc người trốn tránh thực hiện nghĩa vụ cấp dưỡng theo yêu cầu của người quy định tại Điều 119",
+   "người thân thích, cơ quan quản lý nhà nước về gia đình, cơ quan quản lý nhà nước về trẻ em, Hội liên hiệp phụ nữ có quyền yêu cầu"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "112",
+    "start_page": 33,
+    "end_page": 33,
+    "quote": "Trong trường hợp không còn cha mẹ hoặc cha mẹ không có khả năng lao động và không có tài sản để cấp dưỡng cho con thì anh, chị đã thành niên không sống chung với em có nghĩa vụ cấp dưỡng cho em chưa thành niên không có tài sản để tự nuôi mình"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "107",
+    "clause": "2",
+    "start_page": 32,
+    "end_page": 32,
+    "quote": "Trong trường hợp người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì theo yêu cầu của cá nhân, cơ quan, tổ chức được quy định tại Điều 119 của Luật này, Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng theo quy định của Luật này."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "119",
+    "clause": "1",
+    "start_page": 34,
+    "end_page": 35,
+    "quote": "Người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "119",
+    "clause": "2",
+    "start_page": 34,
+    "end_page": 35,
+    "quote": "Cá nhân, cơ quan, tổ chức sau đây, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó: a) Người thân thích; b) Cơ quan quản lý nhà nước về gia đình; c) Cơ quan quản lý nhà nước về trẻ em; d) Hội liên hiệp phụ nữ."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Nghĩa vụ cấp dưỡng của anh chị đối với em",
+    "answerable": true,
+    "answer": "Khi không còn cha mẹ, anh, chị đã thành niên không sống chung với em có nghĩa vụ cấp dưỡng cho em chưa thành niên không có tài sản để tự nuôi mình (Điều 112).",
+    "key_facts": [
+     "anh, chị đã thành niên không sống chung với em có nghĩa vụ cấp dưỡng cho em chưa thành niên không có tài sản để tự nuôi mình"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "112",
+      "start_page": 33,
+      "end_page": 33,
+      "quote": "Trong trường hợp không còn cha mẹ hoặc cha mẹ không có khả năng lao động và không có tài sản để cấp dưỡng cho con thì anh, chị đã thành niên không sống chung với em có nghĩa vụ cấp dưỡng cho em chưa thành niên không có tài sản để tự nuôi mình"
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Khi người có nghĩa vụ trốn tránh",
+    "answerable": true,
+    "answer": "Theo yêu cầu của người được quy định tại Điều 119, Tòa án buộc người trốn tránh phải thực hiện nghĩa vụ cấp dưỡng (Điều 107 khoản 2). Người có quyền yêu cầu gồm: người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó (Điều 119 khoản 1); người thân thích, cơ quan quản lý nhà nước về gia đình, cơ quan quản lý nhà nước về trẻ em, Hội liên hiệp phụ nữ (Điều 119 khoản 2).",
+    "key_facts": [
+     "Tòa án buộc người trốn tránh thực hiện nghĩa vụ cấp dưỡng theo yêu cầu của người quy định tại Điều 119",
+     "người thân thích, cơ quan quản lý nhà nước về gia đình, cơ quan quản lý nhà nước về trẻ em, Hội liên hiệp phụ nữ có quyền yêu cầu"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "107",
+      "clause": "2",
+      "start_page": 32,
+      "end_page": 32,
+      "quote": "Trong trường hợp người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì theo yêu cầu của cá nhân, cơ quan, tổ chức được quy định tại Điều 119 của Luật này, Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng theo quy định của Luật này."
+     },
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "119",
+      "clause": "1",
+      "start_page": 34,
+      "end_page": 35,
+      "quote": "Người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó."
+     },
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "119",
+      "clause": "2",
+      "start_page": 34,
+      "end_page": 35,
+      "quote": "Cá nhân, cơ quan, tổ chức sau đây, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó: a) Người thân thích; b) Cơ quan quản lý nhà nước về gia đình; c) Cơ quan quản lý nhà nước về trẻ em; d) Hội liên hiệp phụ nữ."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Tỷ lệ khấu trừ lương để thi hành nghĩa vụ cấp dưỡng",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về tỷ lệ khấu trừ lương để thi hành nghĩa vụ cấp dưỡng.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'khau tru luong' (0), 'khau tru tien luong' (core_45-2019 4; dist_10-2012 4; guid_12-2022 1; guid_283-202 1), 'thi hanh an cap duong' (0), 'ty le khau tru' (0). Kết luận: cụm 'khấu trừ' có trong BLLĐ 2019 và BLHS (khấu trừ tiền lương để bồi thường thiệt hại, không quá 30% - ngữ cảnh lao động) và BLHS (khấu trừ thu nhập của người chấp hành án), không phải quy định thi hành nghĩa vụ cấp dưỡng; Luật Thi hành án dân sự không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này. [F2] Thêm evidence Điều 119 khoản 1, 2 vào p2 theo R2; gap p3 giữ nguyên (R2 xác nhận lại: 'khau tru' chỉ có BLHS, BLLĐ, NĐ xử phạt lao động; Luật THADS không có trong kho).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-005",
+  "question": "Bố mẹ cháu nội tôi mất cùng lúc, cháu mới 10 tuổi, không có anh chị em và không có tài sản, hiện ở với bà cô bên ngoại. Vợ chồng tôi là ông bà nội, sống riêng. Chúng tôi có nghĩa vụ cấp dưỡng cho cháu không, và cháu có thể nhận trợ cấp xã hội hằng tháng của Nhà nước với mức bao nhiêu tiền?",
+  "answer": "Theo Điều 113 khoản 1 Luật Hôn nhân và gia đình 2014, ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu chưa thành niên (hoặc cháu đã thành niên không có khả năng lao động, không có tài sản để tự nuôi mình) khi không có người cấp dưỡng theo Điều 112 (cha mẹ, anh chị). Với cháu 10 tuổi không có cha mẹ, không có anh chị em và không có tài sản, ông bà nội có nghĩa vụ cấp dưỡng. Mức trợ cấp xã hội hằng tháng của Nhà nước cho trẻ em mồ côi: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu chưa thành niên",
+   "khi không có người cấp dưỡng theo Điều 112"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "113",
+    "clause": "1",
+    "start_page": 33,
+    "end_page": 33,
+    "quote": "Ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu trong trường hợp cháu chưa thành niên hoặc cháu đã thành niên không có khả năng lao động, không có tài sản để tự nuôi mình và không có người cấp dưỡng theo quy định tại Điều 112 của Luật này."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Nghĩa vụ cấp dưỡng của ông bà đối với cháu",
+    "answerable": true,
+    "answer": "Ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu chưa thành niên khi không có người cấp dưỡng theo Điều 112 (Điều 113 khoản 1).",
+    "key_facts": [
+     "ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu chưa thành niên",
+     "khi không có người cấp dưỡng theo Điều 112"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "113",
+      "clause": "1",
+      "start_page": 33,
+      "end_page": 33,
+      "quote": "Ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu trong trường hợp cháu chưa thành niên hoặc cháu đã thành niên không có khả năng lao động, không có tài sản để tự nuôi mình và không có người cấp dưỡng theo quy định tại Điều 112 của Luật này."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Mức trợ cấp xã hội hằng tháng cho trẻ mồ côi",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về mức trợ cấp xã hội hằng tháng.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'muc tro cap xa hoi' (0), 'tro cap xa hoi hang thang' (dist_81-2021 1; guid_238-202 1), 'tre em mo coi' (dist_52-2010 4). Kết luận: 'trợ cấp xã hội' chỉ có hit trong các văn bản giáo dục/học phí (miễn giảm học phí cho đối tượng hưởng trợ cấp xã hội), không có quy định về mức trợ cấp hằng tháng cho trẻ mồ côi; Nghị định về chính sách trợ giúp xã hội không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-006",
+  "question": "Chồng tôi tự ký vay 300 triệu đồng của một công ty tài chính, tôi hoàn toàn không biết. Sau này tôi mới biết anh ấy vay để trả khoản nợ cá độ bóng đá anh ấy đã dính từ trước khi chúng tôi cưới, không dùng đồng nào cho gia đình. Giờ công ty đòi cả tôi trả nợ. Khoản vay này là nợ chung của hai vợ chồng hay nợ riêng của chồng tôi? Và nếu khoản nợ bị quá hạn thì có bị ghi nợ xấu vào hồ sơ tín dụng của cá nhân tôi ở Trung tâm Thông tin tín dụng quốc gia không?",
+  "answer": "Theo Luật Hôn nhân và gia đình 2014, nghĩa vụ chung của vợ chồng gồm nghĩa vụ do vợ hoặc chồng thực hiện nhằm đáp ứng nhu cầu thiết yếu của gia đình (Điều 37); còn nghĩa vụ riêng gồm nghĩa vụ của mỗi bên có trước khi kết hôn (Điều 45 khoản 1) và nghĩa vụ phát sinh từ giao dịch do một bên xác lập, thực hiện không vì nhu cầu của gia đình (Điều 45 khoản 3). Khoản vay để trả nợ cá độ có từ trước hôn nhân, không dùng cho nhu cầu gia đình, là nghĩa vụ riêng của người chồng chứ không phải nợ chung. Việc ghi nợ xấu vào hồ sơ tín dụng của cá nhân ở Trung tâm Thông tin tín dụng quốc gia: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "nghĩa vụ có trước khi kết hôn là nghĩa vụ riêng",
+   "giao dịch một bên xác lập không vì nhu cầu của gia đình là nghĩa vụ riêng",
+   "khoản vay là nợ riêng của chồng"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "37",
+    "start_page": 11,
+    "end_page": 12,
+    "quote": "Nghĩa vụ do vợ hoặc chồng thực hiện nhằm đáp ứng nhu cầu thiết yếu của gia đình;"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "45",
+    "clause": "1",
+    "start_page": 14,
+    "end_page": 14,
+    "quote": "Nghĩa vụ của mỗi bên vợ, chồng có trước khi kết hôn;"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "45",
+    "clause": "3",
+    "start_page": 14,
+    "end_page": 14,
+    "quote": "Nghĩa vụ phát sinh từ giao dịch do một bên xác lập, thực hiện không vì nhu cầu của gia đình."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Nợ chung hay nợ riêng của vợ chồng",
+    "answerable": true,
+    "answer": "Nợ có trước khi kết hôn là nghĩa vụ riêng (Điều 45 khoản 1); khoản vay do một bên tự xác lập không vì nhu cầu của gia đình cũng là nghĩa vụ riêng (Điều 45 khoản 3), không thuộc nghĩa vụ chung vì nhu cầu thiết yếu của gia đình (Điều 37). Do đó đây là nợ riêng của chồng.",
+    "key_facts": [
+     "nghĩa vụ có trước khi kết hôn là nghĩa vụ riêng",
+     "giao dịch một bên xác lập không vì nhu cầu của gia đình là nghĩa vụ riêng",
+     "khoản vay là nợ riêng của chồng"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "37",
+      "start_page": 11,
+      "end_page": 12,
+      "quote": "Nghĩa vụ do vợ hoặc chồng thực hiện nhằm đáp ứng nhu cầu thiết yếu của gia đình;"
+     },
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "45",
+      "clause": "1",
+      "start_page": 14,
+      "end_page": 14,
+      "quote": "Nghĩa vụ của mỗi bên vợ, chồng có trước khi kết hôn;"
+     },
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "45",
+      "clause": "3",
+      "start_page": 14,
+      "end_page": 14,
+      "quote": "Nghĩa vụ phát sinh từ giao dịch do một bên xác lập, thực hiện không vì nhu cầu của gia đình."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Ghi nợ xấu vào hồ sơ tín dụng cá nhân ở Trung tâm Thông tin tín dụng",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về việc ghi nợ xấu vào hồ sơ tín dụng (CIC).",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'no xau' (0), 'trung tam thong tin tin dung' (0), 'ho so tin dung' (0), 'lich su tin dung' (0), 'cic' (0). Kết luận: không có văn bản nào trong kho quy định về nợ xấu/hồ sơ tín dụng cá nhân; từ 'tín dụng' chỉ xuất hiện trong ngữ cảnh khác (tội phạm trong hoạt động tín dụng, tổ chức tín dụng).  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này. [F2] Sửa dữ kiện theo R2: chồng vay để trả nợ cá độ có từ trước hôn nhân, vợ không biết, để p1 có kết luận xác định (nợ riêng, Điều 45 khoản 1 và 3). Gap CIC giữ nguyên (R2 xác nhận).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-007",
+  "question": "Tôi vừa nộp đơn xin ly hôn lên Tòa án nhân dân. Sau khi Tòa án nhận đơn và thụ lý thì có phải hòa giải trước không? Và kể từ lúc thụ lý, Tòa án phải xét xử xong vụ ly hôn sơ thẩm trong bao nhiêu tháng?",
+  "answer": "Theo Điều 54 Luật Hôn nhân và gia đình 2014, sau khi đã thụ lý đơn yêu cầu ly hôn, Tòa án tiến hành hòa giải theo quy định của pháp luật về tố tụng dân sự. Thời hạn Tòa án phải chuẩn bị xét xử và xét xử sơ thẩm vụ ly hôn tính từ khi thụ lý: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "sau khi thụ lý đơn yêu cầu ly hôn, Tòa án tiến hành hòa giải"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "54",
+    "start_page": 16,
+    "end_page": 16,
+    "quote": "Sau khi đã thụ lý đơn yêu cầu ly hôn, Tòa án tiến hành hòa giải theo quy định của pháp luật về tố tụng dân sự."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Hòa giải sau khi thụ lý đơn ly hôn",
+    "answerable": true,
+    "answer": "Sau khi đã thụ lý đơn yêu cầu ly hôn, Tòa án tiến hành hòa giải theo quy định của pháp luật về tố tụng dân sự (Điều 54).",
+    "key_facts": [
+     "sau khi thụ lý đơn yêu cầu ly hôn, Tòa án tiến hành hòa giải"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "54",
+      "start_page": 16,
+      "end_page": 16,
+      "quote": "Sau khi đã thụ lý đơn yêu cầu ly hôn, Tòa án tiến hành hòa giải theo quy định của pháp luật về tố tụng dân sự."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Thời hạn Tòa án xét xử sơ thẩm vụ ly hôn",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về thời hạn xét xử sơ thẩm vụ ly hôn.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'chuan bi xet xu' (0), 'xet xu so tham' (0), 'thoi han xet xu' (0), 'thoi han chuan bi xet xu' (0). Kết luận: Luật HNGĐ 2014 chỉ dẫn chiếu 'pháp luật về tố tụng dân sự' mà không nêu thời hạn; Bộ luật Tố tụng dân sự không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-008",
+  "question": "Bố tôi mất, không để lại di chúc. Di sản là căn nhà trị giá khoảng 2 tỷ đồng nhưng ông còn nợ cá nhân một người bạn 800 triệu đồng. Anh em chúng tôi có phải bỏ tiền riêng ra trả nợ cho bố không? Khoản nợ đó được trả trước hay sau chi phí mai táng? Và khi nhận nhà thừa kế thì chúng tôi có phải nộp thuế thu nhập cá nhân không?",
+  "answer": "Theo Điều 615 khoản 1 BLDS 2015, những người hưởng thừa kế có trách nhiệm thực hiện nghĩa vụ tài sản trong phạm vi di sản do người chết để lại (trừ khi có thỏa thuận khác), nên không phải dùng tài sản riêng ngoài phạm vi di sản. Điều 658 quy định thứ tự thanh toán: chi phí hợp lý cho việc mai táng đứng đầu, còn khoản nợ cá nhân (các khoản nợ khác đối với cá nhân, pháp nhân) đứng sau. Việc nhận nhà thừa kế có phải nộp thuế thu nhập cá nhân hay không: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "thực hiện nghĩa vụ tài sản trong phạm vi di sản do người chết để lại",
+   "trừ trường hợp có thỏa thuận khác",
+   "chi phí mai táng được thanh toán đầu tiên",
+   "nợ khác đối với cá nhân thanh toán sau"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "615",
+    "clause": "1",
+    "start_page": 152,
+    "end_page": 152,
+    "quote": "Những người hưởng thừa kế có trách nhiệm thực hiện nghĩa vụ tài sản trong phạm vi di sản do người chết để lại, trừ trường hợp có thỏa thuận khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "658",
+    "start_page": 163,
+    "end_page": 164,
+    "quote": "Các nghĩa vụ tài sản và các khoản chi phí liên quan đến thừa kế được thanh toán theo thứ tự sau đây: 1. Chi phí hợp lý theo tập quán cho việc mai táng. 2. Tiền cấp dưỡng còn thiếu."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "658",
+    "start_page": 163,
+    "end_page": 164,
+    "quote": "Các khoản nợ khác đối với cá nhân, pháp nhân."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Phạm vi trách nhiệm trả nợ của người thừa kế",
+    "answerable": true,
+    "answer": "Người hưởng thừa kế chỉ phải thực hiện nghĩa vụ tài sản trong phạm vi di sản do người chết để lại, trừ khi có thỏa thuận khác (Điều 615 khoản 1).",
+    "key_facts": [
+     "thực hiện nghĩa vụ tài sản trong phạm vi di sản do người chết để lại",
+     "trừ trường hợp có thỏa thuận khác"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "615",
+      "clause": "1",
+      "start_page": 152,
+      "end_page": 152,
+      "quote": "Những người hưởng thừa kế có trách nhiệm thực hiện nghĩa vụ tài sản trong phạm vi di sản do người chết để lại, trừ trường hợp có thỏa thuận khác."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Thứ tự thanh toán nợ và chi phí mai táng",
+    "answerable": true,
+    "answer": "Chi phí hợp lý theo tập quán cho việc mai táng được thanh toán trước; các khoản nợ khác đối với cá nhân, pháp nhân đứng sau (Điều 658).",
+    "key_facts": [
+     "chi phí mai táng được thanh toán đầu tiên",
+     "nợ khác đối với cá nhân thanh toán sau"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "658",
+      "start_page": 163,
+      "end_page": 164,
+      "quote": "Các nghĩa vụ tài sản và các khoản chi phí liên quan đến thừa kế được thanh toán theo thứ tự sau đây: 1. Chi phí hợp lý theo tập quán cho việc mai táng. 2. Tiền cấp dưỡng còn thiếu."
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "658",
+      "start_page": 163,
+      "end_page": 164,
+      "quote": "Các khoản nợ khác đối với cá nhân, pháp nhân."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Thuế thu nhập cá nhân khi nhận nhà thừa kế",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về thuế thu nhập cá nhân khi nhận thừa kế.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'thue thu nhap ca nhan' (core_45-2019 1), 'thue thu nhap tu thua ke' (0), 'mien thue thua ke' (0), 'thue thua ke' (0). Kết luận: 'thuế thu nhập cá nhân' chỉ có 1 hit trong BLLĐ 2019 (khoản trích nộp khi tính khấu trừ lương), không nói đến thừa kế; Luật Thuế thu nhập cá nhân không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-009",
+  "question": "Mẹ tôi mất không để lại di chúc, các anh chị em chưa họp bàn chia nhà. Hiện chị cả đang ở trong căn nhà của mẹ và nói nhà cứ để chị quản lý, chị có thể bán bớt đồ đạc có giá trị trong nhà mà không cần báo cho các anh chị em. Chị cả có quyền đó không? Và muốn làm thủ tục khai nhận di sản để sang tên sổ đỏ thì phải chuẩn bị những giấy tờ gì ở văn phòng công chứng?",
+  "answer": "Theo Điều 616 khoản 2 BLDS 2015, khi di chúc không chỉ định và những người thừa kế chưa cử được người quản lý thì người đang chiếm hữu, sử dụng, quản lý di sản tiếp tục quản lý cho đến khi những người thừa kế cử được người quản lý. Theo Điều 617 khoản 2, người này phải bảo quản di sản và không được bán, trao đổi, tặng cho, cầm cố, thế chấp hoặc định đoạt tài sản bằng hình thức khác, đồng thời phải thông báo về di sản cho những người thừa kế. Do đó chị cả không được tự bán hay định đoạt di sản. Danh mục giấy tờ cụ thể để khai nhận di sản tại văn phòng công chứng: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "người đang chiếm hữu, quản lý di sản tiếp tục quản lý cho đến khi những người thừa kế cử được người quản lý",
+   "không được bán, trao đổi, tặng cho, cầm cố, thế chấp hoặc định đoạt tài sản"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "616",
+    "clause": "2",
+    "start_page": 152,
+    "end_page": 152,
+    "quote": "Trường hợp di chúc không chỉ định người quản lý di sản và những người thừa kế chưa cử được người quản lý di sản thì người đang chiếm hữu, sử dụng, quản lý di sản tiếp tục quản lý di sản đó cho đến khi những người thừa kế cử được người quản lý di sản."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "617",
+    "clause": "2",
+    "start_page": 152,
+    "end_page": 153,
+    "quote": "a) Bảo quản di sản; không được bán, trao đổi, tặng cho, cầm cố, thế chấp hoặc định đoạt tài sản bằng hình thức khác; b) Thông báo về di sản cho những người thừa kế;"
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Quyền quản lý di sản và giới hạn của người đang chiếm hữu",
+    "answerable": true,
+    "answer": "Người đang chiếm hữu, sử dụng, quản lý di sản tiếp tục quản lý cho đến khi những người thừa kế cử được người quản lý (Điều 616 khoản 2); không được bán, trao đổi, tặng cho, cầm cố, thế chấp hoặc định đoạt tài sản bằng hình thức khác và phải thông báo về di sản cho những người thừa kế (Điều 617 khoản 2).",
+    "key_facts": [
+     "người đang chiếm hữu, quản lý di sản tiếp tục quản lý cho đến khi những người thừa kế cử được người quản lý",
+     "không được bán, trao đổi, tặng cho, cầm cố, thế chấp hoặc định đoạt tài sản"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "616",
+      "clause": "2",
+      "start_page": 152,
+      "end_page": 152,
+      "quote": "Trường hợp di chúc không chỉ định người quản lý di sản và những người thừa kế chưa cử được người quản lý di sản thì người đang chiếm hữu, sử dụng, quản lý di sản tiếp tục quản lý di sản đó cho đến khi những người thừa kế cử được người quản lý di sản."
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "617",
+      "clause": "2",
+      "start_page": 152,
+      "end_page": 153,
+      "quote": "a) Bảo quản di sản; không được bán, trao đổi, tặng cho, cầm cố, thế chấp hoặc định đoạt tài sản bằng hình thức khác; b) Thông báo về di sản cho những người thừa kế;"
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Giấy tờ cần chuẩn bị để khai nhận di sản tại văn phòng công chứng",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về hồ sơ khai nhận di sản tại văn phòng công chứng.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'khai nhan di san' (0), 'van ban khai nhan' (0), 'ho so khai nhan' (0), 'thu tuc khai nhan' (0). Kết luận: BLDS 2015 chỉ quy định về người thừa kế, quản lý và phân chia di sản, không có thủ tục/hồ sơ khai nhận; Luật Công chứng không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này. [F2] Bỏ 'cho thuê' khỏi lời hỏi theo R2 (Điều 617 khoản 2 chỉ cấm bán, trao đổi, tặng cho, cầm cố, thế chấp, định đoạt); thêm ý phải thông báo về di sản (Điều 617 khoản 2 điểm b) vào lời hỏi.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-010",
+  "question": "Ba năm trước bà tôi lập di chúc cho cháu A hưởng căn nhà, năm ngoái bà lập di chúc mới ghi để căn nhà đó cho cháu B. Bản nào có hiệu lực? Ngoài ra gia đình tôi muốn gửi bản gốc di chúc cho văn phòng công chứng lưu giữ thì phí lưu giữ mỗi năm là bao nhiêu?",
+  "answer": "Theo Điều 640 khoản 3 BLDS 2015, khi người lập di chúc thay thế di chúc bằng di chúc mới thì di chúc trước bị hủy bỏ; Điều 643 khoản 5 cũng quy định khi một người để lại nhiều bản di chúc đối với một tài sản thì chỉ bản di chúc sau cùng có hiệu lực. Vì vậy bản di chúc mới (cho cháu B) có hiệu lực nếu hợp pháp. Mức phí lưu giữ di chúc tại tổ chức hành nghề công chứng: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "di chúc mới thay thế thì di chúc trước bị hủy bỏ",
+   "chỉ bản di chúc sau cùng có hiệu lực"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "640",
+    "clause": "3",
+    "start_page": 158,
+    "end_page": 158,
+    "quote": "Trường hợp người lập di chúc thay thế di chúc bằng di chúc mới thì di chúc trước bị hủy bỏ."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "643",
+    "clause": "5",
+    "start_page": 159,
+    "end_page": 160,
+    "quote": "Khi một người để lại nhiều bản di chúc đối với một tài sản thì chỉ bản di chúc sau cùng có hiệu lực."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Hiệu lực khi có nhiều bản di chúc",
+    "answerable": true,
+    "answer": "Khi thay thế di chúc bằng di chúc mới thì di chúc trước bị hủy bỏ (Điều 640 khoản 3); nhiều bản di chúc đối với một tài sản thì chỉ bản sau cùng có hiệu lực (Điều 643 khoản 5).",
+    "key_facts": [
+     "di chúc mới thay thế thì di chúc trước bị hủy bỏ",
+     "chỉ bản di chúc sau cùng có hiệu lực"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "640",
+      "clause": "3",
+      "start_page": 158,
+      "end_page": 158,
+      "quote": "Trường hợp người lập di chúc thay thế di chúc bằng di chúc mới thì di chúc trước bị hủy bỏ."
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "643",
+      "clause": "5",
+      "start_page": 159,
+      "end_page": 160,
+      "quote": "Khi một người để lại nhiều bản di chúc đối với một tài sản thì chỉ bản di chúc sau cùng có hiệu lực."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Phí lưu giữ di chúc tại văn phòng công chứng",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về phí lưu giữ di chúc.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'luu giu di chuc' (0), 'phi luu giu' (0), 'phi cong chung' (0), 'thu lao cong chung' (0). Kết luận: BLDS 2015 chỉ nhắc đến việc di chúc được lưu giữ tại tổ chức hành nghề công chứng (Điều 647) mà không có mức phí; Luật Công chứng và Thông tư về thù lao công chứng không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-011",
+  "question": "Em vay một người quen 100 triệu đồng, kỳ hạn 12 tháng, có tính lãi. Mới 6 tháng em đã có tiền và muốn trả hết luôn. Em có được trả trước hạn không và có phải trả đủ lãi của cả 12 tháng không? Nếu em vay công ty tài chính thay vì người quen thì lãi suất cho vay tối đa mà công ty tài chính được áp dụng hiện nay là bao nhiêu phần trăm một năm?",
+  "answer": "Theo Điều 470 khoản 2 BLDS 2015, hợp đồng vay có kỳ hạn và có lãi thì bên vay có quyền trả lại tài sản trước kỳ hạn nhưng phải trả toàn bộ lãi theo kỳ hạn, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác. Vậy em được trả trước hạn nhưng mặc định vẫn phải trả đủ lãi 12 tháng nếu không có thỏa thuận khác. Mức lãi suất cho vay tối đa riêng áp dụng cho công ty tài chính: không tìm thấy quy định trong các văn bản đã tra cứu (Điều 468 khoản 1 BLDS chỉ nêu giới hạn chung 20%/năm đối với lãi suất theo thỏa thuận, trừ trường hợp luật khác có liên quan quy định khác).",
+  "key_facts": [
+   "được trả trước kỳ hạn",
+   "phải trả toàn bộ lãi theo kỳ hạn, trừ trường hợp có thỏa thuận khác"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "470",
+    "clause": "2",
+    "start_page": 119,
+    "end_page": 119,
+    "quote": "Đối với hợp đồng vay có kỳ hạn và có lãi thì bên vay có quyền trả lại tài sản trước kỳ hạn, nhưng phải trả toàn bộ lãi theo kỳ hạn, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Trả nợ trước hạn trong hợp đồng vay có kỳ hạn, có lãi",
+    "answerable": true,
+    "answer": "Bên vay có quyền trả lại tài sản trước kỳ hạn nhưng phải trả toàn bộ lãi theo kỳ hạn, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác (Điều 470 khoản 2).",
+    "key_facts": [
+     "được trả trước kỳ hạn",
+     "phải trả toàn bộ lãi theo kỳ hạn, trừ trường hợp có thỏa thuận khác"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "470",
+      "clause": "2",
+      "start_page": 119,
+      "end_page": 119,
+      "quote": "Đối với hợp đồng vay có kỳ hạn và có lãi thì bên vay có quyền trả lại tài sản trước kỳ hạn, nhưng phải trả toàn bộ lãi theo kỳ hạn, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Lãi suất cho vay tối đa của công ty tài chính",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về mức lãi suất cho vay tối đa riêng áp dụng cho công ty tài chính (Điều 468 khoản 1 BLDS chỉ nêu giới hạn chung 20%/năm đối với lãi suất theo thỏa thuận, trừ trường hợp luật khác có liên quan quy định khác).",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'lai suat cho vay' (0), 'cong ty tai chinh' (0), 'lai suat toi da cua to chuc tin dung' (0), 'lai suat cho vay toi da' (0). Kết luận: BLDS 2015 chỉ có mức trần 20%/năm cho vay giữa các bên dân sự (Điều 468, không dùng làm câu trả lời cho công ty tài chính), không có quy định riêng về lãi suất của công ty tài chính; Luật Các tổ chức tín dụng không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này. [F2] R2 chấp nhận (rủi ro nhẹ do Điều 468). F2 giữ gap nhưng nêu rõ giới hạn chung của Điều 468 trong đáp án gap để câu trả lời không bị coi là bỏ sót.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01",
+  "counter_note": "R2 accept. F2 giữ gap lãi suất công ty tài chính nhưng bổ sung vào đáp án gap giới hạn chung 20%/năm của Điều 468 (BLDS) để tránh mơ hồ; không thay gap vì Điều 468 khoản 1 để ngỏ 'trừ trường hợp luật khác' và Luật Các tổ chức tín dụng không có trong kho."
+ },
+ {
+  "id": "w2-par-012",
+  "question": "Tôi thuê phòng trọ, hai bên thỏa thuận trả tiền thuê theo tháng và hợp đồng không ghi gì thêm về việc chậm trả. Tôi đã trễ tiền thuê hai tháng liên tiếp, chủ nhà dọa chấm dứt hợp đồng và đuổi tôi ngay. Chủ nhà có quyền đơn phương chấm dứt hợp đồng chỉ vì tôi chậm hai tháng không? Ngoài ra chủ nhà cho thuê phòng trọ có phải nộp thuế không và nộp bao nhiêu phần trăm doanh thu?",
+  "answer": "Theo Điều 481 khoản 2 BLDS 2015, khi các bên thỏa thuận trả tiền thuê theo kỳ hạn thì bên cho thuê chỉ có quyền đơn phương chấm dứt hợp đồng nếu bên thuê không trả tiền trong ba kỳ liên tiếp, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác. Với hợp đồng không có thỏa thuận khác, chậm hai kỳ chưa đủ điều kiện luật định để đơn phương chấm dứt. Nghĩa vụ thuế và tỷ lệ thuế của chủ nhà cho thuê phòng trọ: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "đơn phương chấm dứt nếu bên thuê không trả tiền trong ba kỳ liên tiếp",
+   "trừ trường hợp có thỏa thuận khác"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "481",
+    "clause": "2",
+    "start_page": 121,
+    "end_page": 121,
+    "quote": "Trường hợp các bên thỏa thuận việc trả tiền thuê theo kỳ hạn thì bên cho thuê có quyền đơn phương chấm dứt thực hiện hợp đồng, nếu bên thuê không trả tiền trong ba kỳ liên tiếp, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Điều kiện chủ nhà đơn phương chấm dứt hợp đồng khi chậm trả tiền thuê",
+    "answerable": true,
+    "answer": "Khi trả tiền thuê theo kỳ hạn, bên cho thuê có quyền đơn phương chấm dứt nếu bên thuê không trả tiền trong ba kỳ liên tiếp, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác (Điều 481 khoản 2).",
+    "key_facts": [
+     "đơn phương chấm dứt nếu bên thuê không trả tiền trong ba kỳ liên tiếp",
+     "trừ trường hợp có thỏa thuận khác"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "481",
+      "clause": "2",
+      "start_page": 121,
+      "end_page": 121,
+      "quote": "Trường hợp các bên thỏa thuận việc trả tiền thuê theo kỳ hạn thì bên cho thuê có quyền đơn phương chấm dứt thực hiện hợp đồng, nếu bên thuê không trả tiền trong ba kỳ liên tiếp, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Thuế đối với hoạt động cho thuê phòng trọ",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về nghĩa vụ thuế và tỷ lệ thuế đối với cho thuê phòng trọ.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'thue cho thue nha' (0), 'thue cho thue tai san' (0), 'thue gia tri gia tang' (core_09-2017 1), 'thue thu nhap ca nhan' (core_45-2019 1). Kết luận: BLDS 2015 không quy định thuế đối với cho thuê tài sản; các văn bản thuế không nằm trong kho. Điều 472 BLDS chỉ dẫn chiếu Luật Nhà ở (cũng không nằm trong kho) cho hợp đồng thuê nhà ở.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-013",
+  "question": "Mẹ tôi tặng cho tôi một mảnh vườn có sổ đỏ với điều kiện tôi phải ở lại chăm sóc mẹ cho đến khi mẹ mất. Sau khi nhận đất, tôi chuyển đi làm ăn xa và không chăm mẹ nữa. Mẹ có quyền đòi lại mảnh vườn không? Nếu sau này tôi muốn sang tên mảnh vườn ấy thì thủ tục đăng ký biến động quyền sử dụng đất gồm những bước nào?",
+  "answer": "Theo Điều 462 khoản 3 BLDS 2015, trường hợp phải thực hiện nghĩa vụ sau khi tặng cho mà bên được tặng cho không thực hiện thì bên tặng cho có quyền đòi lại tài sản và yêu cầu bồi thường thiệt hại. Vì vậy người mẹ có quyền đòi lại mảnh vườn (điều kiện tặng cho không được vi phạm điều cấm, trái đạo đức xã hội - khoản 1). Thủ tục đăng ký biến động quyền sử dụng đất: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "bên tặng cho có quyền đòi lại tài sản",
+   "yêu cầu bồi thường thiệt hại"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "462",
+    "clause": "3",
+    "start_page": 117,
+    "end_page": 117,
+    "quote": "Trường hợp phải thực hiện nghĩa vụ sau khi tặng cho mà bên được tặng cho không thực hiện thì bên tặng cho có quyền đòi lại tài sản và yêu cầu bồi thường thiệt hại."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Quyền đòi lại tài sản khi không thực hiện điều kiện tặng cho",
+    "answerable": true,
+    "answer": "Nếu phải thực hiện nghĩa vụ sau khi tặng cho mà bên được tặng cho không thực hiện thì bên tặng cho có quyền đòi lại tài sản và yêu cầu bồi thường thiệt hại (Điều 462 khoản 3).",
+    "key_facts": [
+     "bên tặng cho có quyền đòi lại tài sản",
+     "yêu cầu bồi thường thiệt hại"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "462",
+      "clause": "3",
+      "start_page": 117,
+      "end_page": 117,
+      "quote": "Trường hợp phải thực hiện nghĩa vụ sau khi tặng cho mà bên được tặng cho không thực hiện thì bên tặng cho có quyền đòi lại tài sản và yêu cầu bồi thường thiệt hại."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Thủ tục đăng ký biến động quyền sử dụng đất",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về thủ tục đăng ký biến động quyền sử dụng đất.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'dang ky bien dong' (0), 'bien dong quyen su dung dat' (0), 'cap doi giay chung nhan' (guid_126-201 1), 'thu tuc sang ten' (0). Kết luận: Luật Đất đai không nằm trong kho (BLDS 2015 chỉ viện dẫn chung), nên không có thủ tục đăng ký biến động quyền sử dụng đất.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/con-rieng-nhung-co-the-nhan-di-san-thua-ke-tu-bo-duong-khong-291782.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-014",
+  "question": "Tôi mang chiếc ô tô của mình thế chấp vay ngân hàng, ngân hàng nói còn phải đi đăng ký biện pháp bảo đảm. Khi thế chấp thì chiếc xe do ai giữ, tôi hay ngân hàng? Việc đăng ký đó có tác dụng gì với ngân hàng nếu sau này tôi lén bán chiếc xe cho người khác? Và phí đăng ký thế chấp xe hiện nay là bao nhiêu tiền?",
+  "answer": "Theo Điều 317 khoản 2 BLDS 2015, tài sản thế chấp do bên thế chấp giữ, các bên có thể thỏa thuận giao cho người thứ ba giữ tài sản thế chấp; vì vậy chiếc xe thế chấp mặc định do bạn giữ. Nếu biện pháp bảo đảm được đăng ký thì phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký (Điều 298 khoản 2); khi đó bên nhận bảo đảm (ngân hàng) được quyền truy đòi tài sản bảo đảm (Điều 297 khoản 2), nên người mua xe sau không thể đối kháng với ngân hàng. Mức phí đăng ký thế chấp xe: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "tài sản thế chấp do bên thế chấp giữ",
+   "các bên có thể thỏa thuận giao cho người thứ ba giữ",
+   "đăng ký phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký",
+   "bên nhận bảo đảm được quyền truy đòi tài sản bảo đảm"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "317",
+    "clause": "2",
+    "start_page": 82,
+    "end_page": 82,
+    "quote": "Tài sản thế chấp do bên thế chấp giữ. Các bên có thể thỏa thuận giao cho người thứ ba giữ tài sản thế chấp."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "298",
+    "clause": "2",
+    "start_page": 77,
+    "end_page": 77,
+    "quote": "Trường hợp được đăng ký thì biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "297",
+    "clause": "2",
+    "start_page": 77,
+    "end_page": 77,
+    "quote": "Khi biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba thì bên nhận bảo đảm được quyền truy đòi tài sản bảo đảm và được quyền thanh toán theo quy định tại Điều 308 của Bộ luật này và luật khác có liên quan."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Ai giữ tài sản thế chấp",
+    "answerable": true,
+    "answer": "Tài sản thế chấp do bên thế chấp giữ; các bên có thể thỏa thuận giao cho người thứ ba giữ tài sản thế chấp (Điều 317 khoản 2).",
+    "key_facts": [
+     "tài sản thế chấp do bên thế chấp giữ",
+     "các bên có thể thỏa thuận giao cho người thứ ba giữ"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "317",
+      "clause": "2",
+      "start_page": 82,
+      "end_page": 82,
+      "quote": "Tài sản thế chấp do bên thế chấp giữ. Các bên có thể thỏa thuận giao cho người thứ ba giữ tài sản thế chấp."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Tác dụng của việc đăng ký biện pháp bảo đảm đối với người thứ ba",
+    "answerable": true,
+    "answer": "Khi được đăng ký, biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký (Điều 298 khoản 2); khi có hiệu lực đối kháng, bên nhận bảo đảm được quyền truy đòi tài sản bảo đảm (Điều 297 khoản 2).",
+    "key_facts": [
+     "đăng ký phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký",
+     "bên nhận bảo đảm được quyền truy đòi tài sản bảo đảm"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "298",
+      "clause": "2",
+      "start_page": 77,
+      "end_page": 77,
+      "quote": "Trường hợp được đăng ký thì biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký."
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "297",
+      "clause": "2",
+      "start_page": 77,
+      "end_page": 77,
+      "quote": "Khi biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba thì bên nhận bảo đảm được quyền truy đòi tài sản bảo đảm và được quyền thanh toán theo quy định tại Điều 308 của Bộ luật này và luật khác có liên quan."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Mức phí đăng ký thế chấp xe ô tô",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về mức phí đăng ký thế chấp xe.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "[F2] Sửa theo R2: đổi tài sản thành ô tô (động sản), p2 đổi thành tác dụng của đăng ký (hiệu lực đối kháng với người thứ ba, Điều 298 khoản 2, Điều 297 khoản 2), không còn nói đăng ký có là điều kiện hiệu lực hay không (nhà đất phụ thuộc Luật Đất đai ngoài kho); quote p1 nối đủ tới '...giao cho người thứ ba giữ tài sản thế chấp.'. Gap phí đăng ký thế chấp: tìm 'phi dang ky' trên 49 file chỉ có phí/lệ phí đăng ký cư trú, nuôi con nuôi, hộ tịch; không có phí đăng ký biện pháp bảo đảm.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-015",
+  "question": "Hợp đồng thuê mặt bằng của tôi ghi rằng nếu bên thuê trả tiền muộn thì bị phạt 30% giá trị hợp đồng, ngoài ra hợp đồng không nhắc gì đến bồi thường. Mức phạt này do ai quyết định, và nếu bên thuê vi phạm thì tôi có đòi thêm tiền bồi thường thiệt hại ngoài tiền phạt được không? Mức phạt vi phạm tối đa theo Luật Thương mại là bao nhiêu phần trăm?",
+  "answer": "Theo Điều 418 BLDS 2015, mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác (khoản 2). Nếu các bên có thỏa thuận phạt vi phạm nhưng không thỏa thuận việc vừa phạt vừa bồi thường thì bên vi phạm chỉ phải chịu phạt vi phạm (khoản 3), nên không đòi thêm bồi thường nếu hợp đồng không thỏa thuận. Mức trần phạt vi phạm theo Luật Thương mại: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "mức phạt vi phạm do các bên thỏa thuận",
+   "trừ trường hợp luật liên quan có quy định khác",
+   "không thỏa thuận vừa phạt vừa bồi thường thì chỉ phải chịu phạt vi phạm"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "418",
+    "clause": "2",
+    "start_page": 106,
+    "end_page": 106,
+    "quote": "Mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "418",
+    "clause": "3",
+    "start_page": 106,
+    "end_page": 106,
+    "quote": "Trường hợp các bên có thỏa thuận về phạt vi phạm nhưng không thỏa thuận về việc vừa phải chịu phạt vi phạm và vừa phải bồi thường thiệt hại thì bên vi phạm nghĩa vụ chỉ phải chịu phạt vi phạm."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Ai quyết định mức phạt vi phạm",
+    "answerable": true,
+    "answer": "Mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác (Điều 418 khoản 2).",
+    "key_facts": [
+     "mức phạt vi phạm do các bên thỏa thuận",
+     "trừ trường hợp luật liên quan có quy định khác"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "418",
+      "clause": "2",
+      "start_page": 106,
+      "end_page": 106,
+      "quote": "Mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Phạt vi phạm có đòi thêm bồi thường không",
+    "answerable": true,
+    "answer": "Nếu có thỏa thuận phạt vi phạm nhưng không thỏa thuận vừa phạt vừa bồi thường thì bên vi phạm chỉ phải chịu phạt vi phạm (Điều 418 khoản 3).",
+    "key_facts": [
+     "không thỏa thuận vừa phạt vừa bồi thường thì chỉ phải chịu phạt vi phạm"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "418",
+      "clause": "3",
+      "start_page": 106,
+      "end_page": 106,
+      "quote": "Trường hợp các bên có thỏa thuận về phạt vi phạm nhưng không thỏa thuận về việc vừa phải chịu phạt vi phạm và vừa phải bồi thường thiệt hại thì bên vi phạm nghĩa vụ chỉ phải chịu phạt vi phạm."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Mức phạt vi phạm tối đa theo Luật Thương mại",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về mức phạt vi phạm tối đa theo Luật Thương mại.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'luat thuong mai' (0), 'muc phat vi pham toi da' (0), 'phat vi pham hop dong toi da' (0), '8%' (0). Kết luận: 'Luật Thương mại' không xuất hiện trong text nào của kho; 'mức phạt' có hit trong BLHS/Nghị định xử phạt (ngữ cảnh hình sự/hành chính) không phải phạt vi phạm hợp đồng; Luật Thương mại không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-016",
+  "question": "Anh trai tôi đi xe máy trên đường trơn sau mưa, bị trượt bánh và đâm vào một người đi bộ làm gãy chân. Anh nói mình không có lỗi gì vì đường trơn. Anh có phải bồi thường không? Nếu người bị thương đòi bồi thường tổn thất tinh thần mà hai bên không thỏa thuận được thì mức tối đa là bao nhiêu lần mức lương cơ sở, và quy ra số tiền hiện nay là bao nhiêu đồng?",
+  "answer": "Xe máy là phương tiện giao thông vận tải cơ giới, thuộc nguồn nguy hiểm cao độ (Điều 601 khoản 1) nên theo Điều 601 khoản 3 BLDS 2015, chủ sở hữu, người chiếm hữu, sử dụng phải bồi thường thiệt hại cả khi không có lỗi, trừ các trường hợp thiệt hại hoàn toàn do lỗi cố ý của người bị thiệt hại hoặc xảy ra do bất khả kháng, tình thế cấp thiết; đường trơn không thuộc các trường hợp này. Về tổn thất tinh thần do sức khỏe bị xâm phạm, nếu không thỏa thuận được thì mức tối đa không quá 50 lần mức lương cơ sở do Nhà nước quy định (Điều 590 khoản 2). Số tiền cụ thể của một lần mức lương cơ sở hiện nay (để quy ra đồng): không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "xe máy là nguồn nguy hiểm cao độ",
+   "phải bồi thường cả khi không có lỗi",
+   "trừ lỗi cố ý của người bị thiệt hại, bất khả kháng, tình thế cấp thiết",
+   "phương tiện giao thông vận tải cơ giới là nguồn nguy hiểm cao độ",
+   "không quá năm mươi lần mức lương cơ sở"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "601",
+    "clause": "1",
+    "start_page": 149,
+    "end_page": 150,
+    "quote": "Nguồn nguy hiểm cao độ bao gồm phương tiện giao thông vận tải cơ giới, hệ thống tải điện, nhà máy công nghiệp đang hoạt động, vũ khí, chất nổ, chất cháy, chất độc, chất phóng xạ, thú dữ và các nguồn nguy hiểm cao độ khác do pháp luật quy định."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "601",
+    "clause": "3",
+    "start_page": 149,
+    "end_page": 150,
+    "quote": "Chủ sở hữu, người chiếm hữu, sử dụng nguồn nguy hiểm cao độ phải bồi thường thiệt hại cả khi không có lỗi, trừ trường hợp sau đây: a) Thiệt hại xảy ra hoàn toàn do lỗi cố ý của người bị thiệt hại; b) Thiệt hại xảy ra trong trường hợp bất khả kháng hoặc tình thế cấp thiết, trừ trường hợp pháp luật có quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "590",
+    "clause": "2",
+    "start_page": 146,
+    "end_page": 147,
+    "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thỏa thuận; nếu không thỏa thuận được thì mức tối đa cho một người có sức khỏe bị xâm phạm không quá năm mươi lần mức lương cơ sở do Nhà nước quy định."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Trách nhiệm bồi thường khi gây tai nạn bằng xe máy dù không có lỗi",
+    "answerable": true,
+    "answer": "Chủ sở hữu, người chiếm hữu, sử dụng nguồn nguy hiểm cao độ (kể cả phương tiện giao thông cơ giới) phải bồi thường cả khi không có lỗi, trừ khi thiệt hại hoàn toàn do lỗi cố ý của người bị thiệt hại hoặc do bất khả kháng, tình thế cấp thiết (Điều 601 khoản 1, 3).",
+    "key_facts": [
+     "xe máy là nguồn nguy hiểm cao độ",
+     "phải bồi thường cả khi không có lỗi",
+     "trừ lỗi cố ý của người bị thiệt hại, bất khả kháng, tình thế cấp thiết",
+     "phương tiện giao thông vận tải cơ giới là nguồn nguy hiểm cao độ"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "601",
+      "clause": "1",
+      "start_page": 149,
+      "end_page": 150,
+      "quote": "Nguồn nguy hiểm cao độ bao gồm phương tiện giao thông vận tải cơ giới, hệ thống tải điện, nhà máy công nghiệp đang hoạt động, vũ khí, chất nổ, chất cháy, chất độc, chất phóng xạ, thú dữ và các nguồn nguy hiểm cao độ khác do pháp luật quy định."
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "601",
+      "clause": "3",
+      "start_page": 149,
+      "end_page": 150,
+      "quote": "Chủ sở hữu, người chiếm hữu, sử dụng nguồn nguy hiểm cao độ phải bồi thường thiệt hại cả khi không có lỗi, trừ trường hợp sau đây: a) Thiệt hại xảy ra hoàn toàn do lỗi cố ý của người bị thiệt hại; b) Thiệt hại xảy ra trong trường hợp bất khả kháng hoặc tình thế cấp thiết, trừ trường hợp pháp luật có quy định khác."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Mức tối đa bồi thường tổn thất tinh thần khi sức khỏe bị xâm phạm",
+    "answerable": true,
+    "answer": "Nếu không thỏa thuận được thì mức tối đa cho một người có sức khỏe bị xâm phạm không quá 50 lần mức lương cơ sở do Nhà nước quy định (Điều 590 khoản 2).",
+    "key_facts": [
+     "không quá năm mươi lần mức lương cơ sở"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "590",
+      "clause": "2",
+      "start_page": 146,
+      "end_page": 147,
+      "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thỏa thuận; nếu không thỏa thuận được thì mức tối đa cho một người có sức khỏe bị xâm phạm không quá năm mươi lần mức lương cơ sở do Nhà nước quy định."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Số tiền cụ thể của một lần mức lương cơ sở hiện hành",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về số tiền cụ thể của mức lương cơ sở.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'muc luong co so hien hanh' (0), 'luong co so bang' (0), '1.800.000' (0), '2.340.000' (0), '1.490.000' (0). Kết luận: cụm 'mức lương cơ sở' chỉ được dùng làm đơn vị tính (BLDS 2015, ND 115/2020 phụ cấp 0,3 mức lương cơ sở, ND 145/2020 phụ cấp 0,5) mà không nêu số tiền; các hit 'lương cơ sở' khác là 'chất lượng cơ sở'. Nghị định quy định mức lương cơ sở không nằm trong kho. Điều 601 khoản 1 mô tả nguồn nguy hiểm cao độ gồm phương tiện giao thông vận tải cơ giới (đã đối chiếu, nằm cùng Điều). Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này. [F2] Theo R2: thêm Điều 601 khoản 1 và nối quote khoản 3 đủ điểm a, b. Lưu ý dist_74/guid_293 là mức lương tối thiểu vùng, không phải lương cơ sở nên gap p3 vẫn thật.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-017",
+  "question": "Con trai tôi 19 tuổi vô ý làm đổ đèn dầu gây cháy kho hàng của hàng xóm, hàng xóm yêu cầu bồi thường 900 triệu đồng, vượt xa khả năng của gia đình tôi. Tuy nhiên kho của họ lại để xăng dầu sát vách, không có biện pháp phòng cháy. Con tôi có thể xin giảm mức bồi thường không, phần thiệt hại do chính hàng xóm có lỗi thì tính sao? Ngoài ra, mức bảo hiểm cháy nổ bắt buộc mà kho hàng như vậy phải mua tối thiểu là bao nhiêu?",
+  "answer": "Theo Điều 585 khoản 2 BLDS 2015, người chịu trách nhiệm bồi thường có thể được giảm mức bồi thường nếu không có lỗi hoặc có lỗi vô ý và thiệt hại quá lớn so với khả năng kinh tế của mình; theo khoản 4, khi bên bị thiệt hại có lỗi trong việc gây thiệt hại thì không được bồi thường phần thiệt hại do lỗi của mình gây ra. Mức bảo hiểm cháy nổ bắt buộc tối thiểu: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "được giảm mức bồi thường nếu có lỗi vô ý và thiệt hại quá lớn so với khả năng kinh tế",
+   "bên bị thiệt hại có lỗi thì không được bồi thường phần thiệt hại do lỗi của mình"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "585",
+    "clause": "2",
+    "start_page": 145,
+    "end_page": 145,
+    "quote": "Người chịu trách nhiệm bồi thường thiệt hại có thể được giảm mức bồi thường nếu không có lỗi hoặc có lỗi vô ý và thiệt hại quá lớn so với khả năng kinh tế của mình."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "585",
+    "clause": "4",
+    "start_page": 145,
+    "end_page": 145,
+    "quote": "Khi bên bị thiệt hại có lỗi trong việc gây thiệt hại thì không được bồi thường phần thiệt hại do lỗi của mình gây ra."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Giảm mức bồi thường khi có lỗi vô ý và thiệt hại quá lớn",
+    "answerable": true,
+    "answer": "Người chịu trách nhiệm bồi thường có thể được giảm mức bồi thường nếu không có lỗi hoặc có lỗi vô ý và thiệt hại quá lớn so với khả năng kinh tế của mình (Điều 585 khoản 2).",
+    "key_facts": [
+     "được giảm mức bồi thường nếu có lỗi vô ý và thiệt hại quá lớn so với khả năng kinh tế"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "585",
+      "clause": "2",
+      "start_page": 145,
+      "end_page": 145,
+      "quote": "Người chịu trách nhiệm bồi thường thiệt hại có thể được giảm mức bồi thường nếu không có lỗi hoặc có lỗi vô ý và thiệt hại quá lớn so với khả năng kinh tế của mình."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Phần thiệt hại do lỗi của bên bị thiệt hại",
+    "answerable": true,
+    "answer": "Khi bên bị thiệt hại có lỗi thì không được bồi thường phần thiệt hại do lỗi của mình gây ra (Điều 585 khoản 4).",
+    "key_facts": [
+     "bên bị thiệt hại có lỗi thì không được bồi thường phần thiệt hại do lỗi của mình"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "585",
+      "clause": "4",
+      "start_page": 145,
+      "end_page": 145,
+      "quote": "Khi bên bị thiệt hại có lỗi trong việc gây thiệt hại thì không được bồi thường phần thiệt hại do lỗi của mình gây ra."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Mức bảo hiểm cháy nổ bắt buộc tối thiểu",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về mức bảo hiểm cháy nổ bắt buộc.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'bao hiem chay no' (0), 'bao hiem bat buoc chay no' (0), 'muc bao hiem chay no' (0), 'bao hiem bat buoc' (guid_145-202 4). Kết luận: 'bảo hiểm bắt buộc' chỉ có 4 hit trong ND 145/2020 (bảo hiểm xã hội/y tế bắt buộc), không phải bảo hiểm cháy nổ; Luật Phòng cháy chữa cháy và Nghị định về bảo hiểm cháy nổ bắt buộc không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-018",
+  "question": "Gia đình tôi ở trong một căn nhà gỗ do người cùng làng bỏ đi nơi khác để lại cách đây 32 năm, chúng tôi sử dụng ngay tình, công khai, liên tục suốt thời gian đó và không ai tranh chấp. Theo luật dân sự, chúng tôi có trở thành chủ sở hữu căn nhà không? Nếu có, hồ sơ và lệ phí xin cấp giấy chứng nhận quyền sở hữu nhà là bao nhiêu?",
+  "answer": "Theo Điều 236 BLDS 2015, người chiếm hữu tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp BLDS hoặc luật khác có liên quan quy định khác. Gia đình sử dụng căn nhà (bất động sản) 32 năm ngay tình, công khai, liên tục nên đáp ứng thời hạn 30 năm. Hồ sơ và lệ phí xin cấp giấy chứng nhận quyền sở hữu nhà: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "ngay tình, liên tục, công khai",
+   "30 năm đối với bất động sản thì trở thành chủ sở hữu",
+   "kể từ thời điểm bắt đầu chiếm hữu"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "236",
+    "start_page": 64,
+    "end_page": 64,
+    "quote": "Người chiếm hữu, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Xác lập quyền sở hữu do chiếm hữu ngay tình, liên tục, công khai",
+    "answerable": true,
+    "answer": "Chiếm hữu ngay tình, liên tục, công khai trong 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp luật khác quy định khác (Điều 236).",
+    "key_facts": [
+     "ngay tình, liên tục, công khai",
+     "30 năm đối với bất động sản thì trở thành chủ sở hữu",
+     "kể từ thời điểm bắt đầu chiếm hữu"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "236",
+      "start_page": 64,
+      "end_page": 64,
+      "quote": "Người chiếm hữu, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Hồ sơ và lệ phí cấp giấy chứng nhận quyền sở hữu nhà",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về hồ sơ và lệ phí cấp giấy chứng nhận quyền sở hữu nhà.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'giay chung nhan quyen so huu nha' (0), 'cap giay chung nhan quyen so huu' (0), 'ho so cap so do' (0), 'le phi cap giay chung nhan' (0). Kết luận: không có văn bản nào trong kho quy định thủ tục/lệ phí cấp giấy chứng nhận quyền sở hữu nhà; Luật Nhà ở và Luật Đất đai không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-019",
+  "question": "Bố mẹ cháu M, 12 tuổi, mất cùng trong một tai nạn. Cháu còn anh ruột 25 tuổi (anh cả, đã thành niên, có đủ điều kiện làm người giám hộ), ông bà ngoại còn sống và cũng có đủ điều kiện. Ai là người giám hộ đương nhiên của cháu? Muốn đăng ký giám hộ thì nộp ở đâu? Và người giám hộ được Nhà nước trả thù lao hằng tháng khoảng bao nhiêu tiền?",
+  "answer": "Theo Điều 52 BLDS 2015, người giám hộ đương nhiên của người chưa thành niên đứng đầu là anh ruột là anh cả (nếu có đủ điều kiện làm người giám hộ) (khoản 1); ông bà nội, ngoại chỉ là người giám hộ khi không có người ở khoản 1 (khoản 2). Anh cả đã thành niên và đủ điều kiện nên anh cả là người giám hộ. Việc đăng ký giám hộ do Ủy ban nhân dân cấp xã nơi cư trú của người được giám hộ hoặc người giám hộ thực hiện (Điều 19 Luật Hộ tịch 2014). Mức thù lao cố định hằng tháng Nhà nước trả cho người giám hộ: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "anh ruột là anh cả (đủ điều kiện) là người giám hộ đương nhiên",
+   "ông bà chỉ giám hộ khi không có người giám hộ ở khoản 1",
+   "Ủy ban nhân dân cấp xã nơi cư trú của người được giám hộ hoặc người giám hộ"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "52",
+    "clause": "1",
+    "start_page": 15,
+    "end_page": 16,
+    "quote": "Anh ruột là anh cả hoặc chị ruột là chị cả là người giám hộ; nếu anh cả hoặc chị cả không có đủ điều kiện làm người giám hộ thì anh ruột hoặc chị ruột tiếp theo là người giám hộ, trừ trường hợp có thỏa thuận anh ruột hoặc chị ruột khác làm người giám hộ."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "52",
+    "clause": "2",
+    "start_page": 15,
+    "end_page": 16,
+    "quote": "Trường hợp không có người giám hộ quy định tại khoản 1 Điều này thì ông nội, bà nội, ông ngoại, bà ngoại là người giám hộ hoặc những người này thỏa thuận cử một hoặc một số người trong số họ làm người giám hộ."
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "19",
+    "start_page": 8,
+    "end_page": 8,
+    "quote": "Ủy ban nhân dân cấp xã nơi cư trú của người được giám hộ hoặc người giám hộ thực hiện đăng ký giám hộ."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Người giám hộ đương nhiên",
+    "answerable": true,
+    "answer": "Người giám hộ đương nhiên đứng đầu là anh ruột là anh cả (nếu có đủ điều kiện) (Điều 52 khoản 1); ông nội, bà nội, ông ngoại, bà ngoại chỉ là người giám hộ khi không có người giám hộ theo khoản 1 (Điều 52 khoản 2). Vì anh cả đã thành niên và đủ điều kiện nên anh cả là người giám hộ, không phải ông bà ngoại.",
+    "key_facts": [
+     "anh ruột là anh cả (đủ điều kiện) là người giám hộ đương nhiên",
+     "ông bà chỉ giám hộ khi không có người giám hộ ở khoản 1"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "52",
+      "clause": "1",
+      "start_page": 15,
+      "end_page": 16,
+      "quote": "Anh ruột là anh cả hoặc chị ruột là chị cả là người giám hộ; nếu anh cả hoặc chị cả không có đủ điều kiện làm người giám hộ thì anh ruột hoặc chị ruột tiếp theo là người giám hộ, trừ trường hợp có thỏa thuận anh ruột hoặc chị ruột khác làm người giám hộ."
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "52",
+      "clause": "2",
+      "start_page": 15,
+      "end_page": 16,
+      "quote": "Trường hợp không có người giám hộ quy định tại khoản 1 Điều này thì ông nội, bà nội, ông ngoại, bà ngoại là người giám hộ hoặc những người này thỏa thuận cử một hoặc một số người trong số họ làm người giám hộ."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Nơi đăng ký giám hộ",
+    "answerable": true,
+    "answer": "Ủy ban nhân dân cấp xã nơi cư trú của người được giám hộ hoặc người giám hộ thực hiện đăng ký giám hộ (Điều 19 Luật Hộ tịch).",
+    "key_facts": [
+     "Ủy ban nhân dân cấp xã nơi cư trú của người được giám hộ hoặc người giám hộ"
+    ],
+    "evidence": [
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "19",
+      "start_page": 8,
+      "end_page": 8,
+      "quote": "Ủy ban nhân dân cấp xã nơi cư trú của người được giám hộ hoặc người giám hộ thực hiện đăng ký giám hộ."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Thù lao hằng tháng Nhà nước trả cho người giám hộ",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về thù lao hằng tháng của người giám hộ.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "[F2] Theo R2: bỏ p3 cũ (Điều 58, quyền dùng tài sản, trùng alqac_0489); thêm Điều 52 khoản 2 vào p1 và ghi rõ trong lời hỏi anh cả đã thành niên, đủ điều kiện; p4 cũ thành p3 (gap). Gap thù lao giám hộ: tìm 'thu lao', 'tro cap', 'phu cap' + giám hộ trên 49 file: không có thù lao do Nhà nước trả; BLDS Điều 58 chỉ nêu quyền của người giám hộ. Ghi chú hiệu lực: Luật Hộ tịch 2014 còn hiệu lực ở 2025-06-01; UBND cấp xã vẫn tồn tại.",
+  "inspiration_url": "https://baophapluat.vn/con-rieng-co-duoc-huong-thua-ke-khong-post243293.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-020",
+  "question": "Chồng tôi nghiện ma túy đá, đã lén bán nhiều đồ đạc có giá trị trong nhà để lấy tiền sử dụng. Tôi có thể nhờ Tòa án tuyên bố anh ấy là người bị hạn chế năng lực hành vi dân sự không? Nếu được tuyên bố thì anh ấy muốn bán chiếc xe máy có tự quyết được không? Và nếu đưa anh ấy đi cai nghiện thì gia đình phải đóng mỗi tháng khoảng bao nhiêu tiền?",
+  "answer": "Theo Điều 24 khoản 1 BLDS 2015, người nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia đình thì theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án có thể tuyên bố người này bị hạn chế năng lực hành vi dân sự và quyết định người đại diện theo pháp luật. Sau khi bị tuyên bố, giao dịch liên quan đến tài sản phải có sự đồng ý của người đại diện, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày hoặc luật liên quan có quy định khác (khoản 2), nên bán xe máy phải có sự đồng ý của người đại diện. Mức đóng góp chi phí cai nghiện hằng tháng bằng số tiền cụ thể: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "Tòa án có thể tuyên bố người nghiện ma túy phá tán tài sản là người bị hạn chế năng lực hành vi dân sự",
+   "phải có sự đồng ý của người đại diện theo pháp luật",
+   "trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "24",
+    "clause": "1",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "Người nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia đình thì theo yêu cầu của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án có thể ra quyết định tuyên bố người này là người bị hạn chế năng lực hành vi dân sự."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "24",
+    "clause": "2",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "Việc xác lập, thực hiện giao dịch dân sự liên quan đến tài sản của người bị Tòa án tuyên bố hạn chế năng lực hành vi dân sự phải có sự đồng ý của người đại diện theo pháp luật, trừ giao dịch nhằm phục vụ nhu cầu sinh hoạt hàng ngày hoặc luật liên quan có quy định khác."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Tuyên bố hạn chế năng lực hành vi dân sự đối với người nghiện ma túy phá tán tài sản",
+    "answerable": true,
+    "answer": "Theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án có thể tuyên bố người nghiện ma túy dẫn đến phá tán tài sản của gia đình là người bị hạn chế năng lực hành vi dân sự (Điều 24 khoản 1).",
+    "key_facts": [
+     "Tòa án có thể tuyên bố người nghiện ma túy phá tán tài sản là người bị hạn chế năng lực hành vi dân sự"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "24",
+      "clause": "1",
+      "start_page": 6,
+      "end_page": 6,
+      "quote": "Người nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia đình thì theo yêu cầu của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án có thể ra quyết định tuyên bố người này là người bị hạn chế năng lực hành vi dân sự."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Giao dịch của người bị hạn chế năng lực hành vi dân sự",
+    "answerable": true,
+    "answer": "Giao dịch liên quan đến tài sản phải có sự đồng ý của người đại diện theo pháp luật, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày hoặc luật liên quan có quy định khác (Điều 24 khoản 2).",
+    "key_facts": [
+     "phải có sự đồng ý của người đại diện theo pháp luật",
+     "trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "24",
+      "clause": "2",
+      "start_page": 6,
+      "end_page": 6,
+      "quote": "Việc xác lập, thực hiện giao dịch dân sự liên quan đến tài sản của người bị Tòa án tuyên bố hạn chế năng lực hành vi dân sự phải có sự đồng ý của người đại diện theo pháp luật, trừ giao dịch nhằm phục vụ nhu cầu sinh hoạt hàng ngày hoặc luật liên quan có quy định khác."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Số tiền gia đình phải đóng mỗi tháng khi cai nghiện",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về số tiền đóng góp chi phí cai nghiện hằng tháng.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'muc dong gop cai nghien' (0), 'chi phi cai nghien' (core_73-2021 1; dist_120-202 1), 'dong gop chi phi cai nghien' (0), 'tien an cai nghien' (0). Kết luận: Luật Phòng, chống ma túy 2021 và 2025 chỉ nêu nguyên tắc bảo đảm/hỗ trợ kinh phí cai nghiện và người cai nghiện đóng góp theo quy định, không nêu số tiền cụ thể; các hit 'mức đóng góp' khác thuộc Luật HNGĐ và BLDS 2005 (ngữ cảnh khác).  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01",
+  "counter_note": "R2 accept. F2 kiểm lại gap cai nghiện: Luật Phòng chống ma túy 2021 (core_73) chỉ nêu cơ sở được thu các khoản chi phí liên quan và niêm yết công khai chi phí, không nêu mức cụ thể mỗi tháng; gap về số tiền vẫn đúng."
+ },
+ {
+  "id": "w2-par-021",
+  "question": "Một quán ăn đăng ảnh bé gái 9 tuổi con tôi lên fanpage quảng cáo món ăn mà không hỏi ý kiến gia đình. Việc dùng ảnh như vậy có đúng luật không, gia đình tôi có thể yêu cầu Tòa án làm gì với quán ăn đó, và mức tiền phạt hành chính cho hành vi sử dụng hình ảnh trái phép là bao nhiêu?",
+  "answer": "Theo Điều 32 BLDS 2015, cá nhân có quyền đối với hình ảnh của mình và việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý (với người chưa thành niên là người đại diện theo pháp luật). Khi bị vi phạm, người có hình ảnh có quyền yêu cầu Tòa án buộc người vi phạm thu hồi, tiêu hủy, chấm dứt việc sử dụng hình ảnh, bồi thường thiệt hại và áp dụng các biện pháp xử lý khác theo quy định của pháp luật (khoản 3). Mức tiền phạt hành chính cụ thể cho hành vi này: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý",
+   "yêu cầu Tòa án buộc thu hồi, tiêu hủy, chấm dứt việc sử dụng hình ảnh",
+   "bồi thường thiệt hại"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "32",
+    "clause": "1",
+    "start_page": 9,
+    "end_page": 10,
+    "quote": "Cá nhân có quyền đối với hình ảnh của mình. Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "32",
+    "clause": "3",
+    "start_page": 9,
+    "end_page": 10,
+    "quote": "Việc sử dụng hình ảnh mà vi phạm quy định tại Điều này thì người có hình ảnh có quyền yêu cầu Tòa án ra quyết định buộc người vi phạm, cơ quan, tổ chức, cá nhân có liên quan phải thu hồi, tiêu hủy, chấm dứt việc sử dụng hình ảnh, bồi thường thiệt hại và áp dụng các biện pháp xử lý khác theo quy định của pháp luật."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Việc sử dụng hình ảnh khi chưa được đồng ý",
+    "answerable": true,
+    "answer": "Cá nhân có quyền đối với hình ảnh của mình, việc sử dụng hình ảnh phải được người đó đồng ý (Điều 32 khoản 1).",
+    "key_facts": [
+     "việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "32",
+      "clause": "1",
+      "start_page": 9,
+      "end_page": 10,
+      "quote": "Cá nhân có quyền đối với hình ảnh của mình. Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Quyền yêu cầu khi hình ảnh bị sử dụng trái phép",
+    "answerable": true,
+    "answer": "Người có hình ảnh có quyền yêu cầu Tòa án buộc người vi phạm thu hồi, tiêu hủy, chấm dứt việc sử dụng hình ảnh, bồi thường thiệt hại (Điều 32 khoản 3).",
+    "key_facts": [
+     "yêu cầu Tòa án buộc thu hồi, tiêu hủy, chấm dứt việc sử dụng hình ảnh",
+     "bồi thường thiệt hại"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "32",
+      "clause": "3",
+      "start_page": 9,
+      "end_page": 10,
+      "quote": "Việc sử dụng hình ảnh mà vi phạm quy định tại Điều này thì người có hình ảnh có quyền yêu cầu Tòa án ra quyết định buộc người vi phạm, cơ quan, tổ chức, cá nhân có liên quan phải thu hồi, tiêu hủy, chấm dứt việc sử dụng hình ảnh, bồi thường thiệt hại và áp dụng các biện pháp xử lý khác theo quy định của pháp luật."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Mức tiền phạt hành chính cho hành vi sử dụng hình ảnh trái phép",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về mức tiền phạt hành chính đối với hành vi sử dụng hình ảnh trái phép.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'muc phat hanh chinh hinh anh' (0), 'phat tien su dung hinh anh' (0), 'xu phat su dung hinh anh' (0), 'xu phat hinh anh' (0). Kết luận: các Nghị định xử phạt vi phạm hành chính trong kho (ND 12/2022, ND 283/2026) thuộc lĩnh vực lao động/bảo hiểm xã hội, không điều chỉnh sử dụng hình ảnh cá nhân; 'hình ảnh' có nhiều hit nhưng ở ngữ cảnh khác (Luật Điện ảnh, Luật Du lịch, BLDS).  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-022",
+  "question": "Tôi là người chuyển giới, đã thực hiện phẫu thuật chuyển đổi giới tính ở nước ngoài. Về mặt pháp lý, tôi có quyền đăng ký thay đổi hộ tịch và có các quyền nhân thân phù hợp với giới tính mới không? Và để được phẫu thuật chuyển đổi giới tính ở Việt Nam thì cần đáp ứng điều kiện y tế và thủ tục gì?",
+  "answer": "Theo Điều 37 BLDS 2015, việc chuyển đổi giới tính được thực hiện theo quy định của luật; cá nhân đã chuyển đổi giới tính có quyền, nghĩa vụ đăng ký thay đổi hộ tịch theo quy định của pháp luật về hộ tịch và có quyền nhân thân phù hợp với giới tính đã được chuyển đổi theo quy định của BLDS và luật khác có liên quan. Điều kiện y tế và thủ tục phẫu thuật chuyển đổi giới tính: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "có quyền, nghĩa vụ đăng ký thay đổi hộ tịch",
+   "quyền nhân thân phù hợp với giới tính đã được chuyển đổi"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "37",
+    "start_page": 12,
+    "end_page": 12,
+    "quote": "Cá nhân đã chuyển đổi giới tính có quyền, nghĩa vụ đăng ký thay đổi hộ tịch theo quy định của pháp luật về hộ tịch; có quyền nhân thân phù hợp với giới tính đã được chuyển đổi theo quy định của Bộ luật này và luật khác có liên quan."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Quyền của người đã chuyển đổi giới tính",
+    "answerable": true,
+    "answer": "Cá nhân đã chuyển đổi giới tính có quyền, nghĩa vụ đăng ký thay đổi hộ tịch theo pháp luật về hộ tịch và có quyền nhân thân phù hợp với giới tính đã chuyển đổi (Điều 37).",
+    "key_facts": [
+     "có quyền, nghĩa vụ đăng ký thay đổi hộ tịch",
+     "quyền nhân thân phù hợp với giới tính đã được chuyển đổi"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "37",
+      "start_page": 12,
+      "end_page": 12,
+      "quote": "Cá nhân đã chuyển đổi giới tính có quyền, nghĩa vụ đăng ký thay đổi hộ tịch theo quy định của pháp luật về hộ tịch; có quyền nhân thân phù hợp với giới tính đã được chuyển đổi theo quy định của Bộ luật này và luật khác có liên quan."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Điều kiện y tế và thủ tục phẫu thuật chuyển đổi giới tính",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về điều kiện y tế và thủ tục chuyển đổi giới tính.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'phau thuat chuyen doi gioi tinh' (0), 'thu tuc chuyen doi gioi tinh' (0), 'dieu kien chuyen doi gioi tinh' (0), 'chuyen doi gioi tinh' (core_91-2015 4). Kết luận: 'chuyển đổi giới tính' chỉ xuất hiện trong BLDS (Điều 28 về thay đổi tên và Điều 37), chỉ dẫn chiếu 'quy định của luật'; không có văn bản nào trong kho quy định điều kiện/thủ tục phẫu thuật.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-023",
+  "question": "Vợ chồng tôi dự định nhận một bé bị bỏ rơi đang ở cơ sở nuôi dưỡng làm con nuôi trong nước. Hồ sơ nộp ở đâu, thời hạn giải quyết là bao lâu, người nhận nuôi có phải nộp lệ phí không, và lệ phí đăng ký nuôi con nuôi hiện nay là bao nhiêu tiền?",
+  "answer": "Theo Luật Nuôi con nuôi 2010, người nhận con nuôi nộp hồ sơ của mình và hồ sơ của người được giới thiệu làm con nuôi tại Ủy ban nhân dân cấp xã nơi người được giới thiệu làm con nuôi thường trú hoặc nơi người nhận con nuôi thường trú (Điều 19 khoản 1); thời hạn giải quyết là 30 ngày kể từ ngày Ủy ban nhân dân cấp xã nhận đủ hồ sơ hợp lệ (Điều 19 khoản 2). Người nhận con nuôi phải nộp lệ phí đăng ký nuôi con nuôi (Điều 12 khoản 1). Mức lệ phí cụ thể bằng số tiền: không tìm thấy quy định trong các văn bản đã tra cứu (Điều 12 khoản 3 giao Chính phủ quy định mức thu).",
+  "key_facts": [
+   "nộp tại Ủy ban nhân dân cấp xã",
+   "thời hạn giải quyết là 30 ngày kể từ ngày nhận đủ hồ sơ hợp lệ",
+   "người nhận con nuôi phải nộp lệ phí đăng ký nuôi con nuôi"
+  ],
+  "evidence": [
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "19",
+    "clause": "1",
+    "start_page": 7,
+    "end_page": 7,
+    "quote": "Người nhận con nuôi phải nộp hồ sơ của mình và hồ sơ của người được giới thiệu làm con nuôi tại Ủy ban nhân dân cấp xã nơi người được giới thiệu làm con nuôi thường trú hoặc nơi người nhận con nuôi thường trú."
+   },
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "19",
+    "clause": "2",
+    "start_page": 7,
+    "end_page": 7,
+    "quote": "Thời hạn giải quyết việc nuôi con nuôi là 30 ngày, kể từ ngày Ủy ban nhân dân cấp xã nhận đủ hồ sơ hợp lệ."
+   },
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "12",
+    "clause": "1",
+    "start_page": 4,
+    "end_page": 4,
+    "quote": "Người nhận con nuôi phải nộp lệ phí đăng ký nuôi con nuôi."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Nơi nộp hồ sơ và thời hạn giải quyết",
+    "answerable": true,
+    "answer": "Nộp hồ sơ tại Ủy ban nhân dân cấp xã nơi người được giới thiệu làm con nuôi thường trú hoặc nơi người nhận con nuôi thường trú (Điều 19 khoản 1); thời hạn giải quyết là 30 ngày kể từ ngày nhận đủ hồ sơ hợp lệ (Điều 19 khoản 2).",
+    "key_facts": [
+     "nộp tại Ủy ban nhân dân cấp xã",
+     "thời hạn giải quyết là 30 ngày kể từ ngày nhận đủ hồ sơ hợp lệ"
+    ],
+    "evidence": [
+     {
+      "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+      "law_id": "52/2010/QH12",
+      "article_id": "19",
+      "clause": "1",
+      "start_page": 7,
+      "end_page": 7,
+      "quote": "Người nhận con nuôi phải nộp hồ sơ của mình và hồ sơ của người được giới thiệu làm con nuôi tại Ủy ban nhân dân cấp xã nơi người được giới thiệu làm con nuôi thường trú hoặc nơi người nhận con nuôi thường trú."
+     },
+     {
+      "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+      "law_id": "52/2010/QH12",
+      "article_id": "19",
+      "clause": "2",
+      "start_page": 7,
+      "end_page": 7,
+      "quote": "Thời hạn giải quyết việc nuôi con nuôi là 30 ngày, kể từ ngày Ủy ban nhân dân cấp xã nhận đủ hồ sơ hợp lệ."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Nghĩa vụ nộp lệ phí",
+    "answerable": true,
+    "answer": "Người nhận con nuôi phải nộp lệ phí đăng ký nuôi con nuôi (Điều 12 khoản 1).",
+    "key_facts": [
+     "người nhận con nuôi phải nộp lệ phí đăng ký nuôi con nuôi"
+    ],
+    "evidence": [
+     {
+      "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+      "law_id": "52/2010/QH12",
+      "article_id": "12",
+      "clause": "1",
+      "start_page": 4,
+      "end_page": 4,
+      "quote": "Người nhận con nuôi phải nộp lệ phí đăng ký nuôi con nuôi."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Mức lệ phí đăng ký nuôi con nuôi bằng số tiền",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về số tiền cụ thể của lệ phí đăng ký nuôi con nuôi.",
+    "key_facts": [],
+    "evidence": [],
+    "context_evidence": [
+     {
+      "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+      "law_id": "52/2010/QH12",
+      "article_id": "12",
+      "clause": "3",
+      "start_page": 4,
+      "end_page": 4,
+      "quote": "Chính phủ quy định chi tiết thẩm quyền thu, mức thu, việc miễn, giảm, chế độ quản lý, sử dụng lệ phí đăng ký nuôi con nuôi, chi phí giải quyết nuôi con nuôi nước ngoài quy định tại khoản 1 và khoản 2 Điều này."
+     }
+    ]
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'muc le phi dang ky nuoi con nuoi' (0), 'le phi dang ky nuoi con nuoi' (dist_52-2010 5), 'muc thu le phi nuoi con nuoi' (0). Kết luận: Luật Nuôi con nuôi chỉ nêu nghĩa vụ nộp lệ phí và giao Chính phủ quy định mức thu (Điều 12 khoản 3); Nghị định hướng dẫn và Thông tư về mức thu không nằm trong kho (các hit là tiêu đề/điều khoản chính của Điều 12).  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://baophapluat.vn/con-rieng-co-duoc-huong-thua-ke-khong-post243293.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-024",
+  "question": "Cháu trai 10 tuổi nhà tôi đã mất cha, mẹ ruột còn sống. Dì ruột của cháu muốn nhận cháu làm con nuôi, nhưng dì chỉ hơn cháu 15 tuổi và thu nhập hiện không ổn định. Dì có nhận nuôi được không? Việc nhận nuôi cần ai đồng ý, bản thân cháu có phải đồng ý không? Và sau khi nhận nuôi, hằng tháng Nhà nước có trợ cấp tiền cho dì để nuôi cháu không?",
+  "answer": "Theo Điều 14 khoản 1 Luật Nuôi con nuôi 2010, người nhận con nuôi phải hơn con nuôi từ 20 tuổi trở lên và có điều kiện về sức khỏe, kinh tế, chỗ ở; tuy nhiên khi cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi thì không áp dụng hai điều kiện này (Điều 14 khoản 3), nên dì ruột chỉ hơn cháu 15 tuổi và thu nhập chưa ổn định vẫn không bị loại vì các điều kiện đó. Theo Điều 21 khoản 1, việc nhận nuôi phải được sự đồng ý của cha mẹ đẻ; nếu cha đẻ đã chết thì phải được sự đồng ý của người còn lại là mẹ đẻ; và vì cháu từ đủ 09 tuổi trở lên nên còn phải được sự đồng ý của chính cháu. Khoản trợ cấp hằng tháng của Nhà nước cho người nhận nuôi: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "dì ruột nhận cháu làm con nuôi không áp dụng điều kiện hơn con nuôi 20 tuổi",
+   "không áp dụng điều kiện về sức khỏe, kinh tế, chỗ ở",
+   "cha đẻ đã chết thì cần sự đồng ý của mẹ đẻ",
+   "trẻ từ đủ 09 tuổi trở lên phải tự đồng ý"
+  ],
+  "evidence": [
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "14",
+    "clause": "1",
+    "start_page": 4,
+    "end_page": 5,
+    "quote": "b) Hơn con nuôi từ 20 tuổi trở lên; c) Có điều kiện về sức khỏe, kinh tế, chỗ ở bảo đảm việc chăm sóc, nuôi dưỡng, giáo dục con nuôi;"
+   },
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "14",
+    "clause": "3",
+    "start_page": 4,
+    "end_page": 5,
+    "quote": "Trường hợp cha dượng nhận con riêng của vợ, mẹ kế nhận con riêng của chồng làm con nuôi hoặc cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi thì không áp dụng quy định tại điểm b và điểm c khoản 1 Điều này."
+   },
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "21",
+    "clause": "1",
+    "start_page": 8,
+    "end_page": 8,
+    "quote": "Việc nhận nuôi con nuôi phải được sự đồng ý của cha mẹ đẻ của người được nhận làm con nuôi; nếu cha đẻ hoặc mẹ đẻ đã chết, mất tích, mất năng lực hành vi dân sự hoặc không xác định được thì phải được sự đồng ý của người còn lại; nếu cả cha mẹ đẻ đều đã chết, mất tích, mất năng lực hành vi dân sự hoặc không xác định được thì phải được sự đồng ý của người giám hộ; trường hợp nhận trẻ em từ đủ 09 tuổi trở lên làm con nuôi thì còn phải được sự đồng ý của trẻ em đó."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Điều kiện về tuổi và hoàn cảnh của dì ruột nhận cháu làm con nuôi",
+    "answerable": true,
+    "answer": "Người nhận con nuôi phải hơn con nuôi từ 20 tuổi trở lên và có điều kiện sức khỏe, kinh tế, chỗ ở (Điều 14 khoản 1 điểm b, c); nhưng dì ruột nhận cháu làm con nuôi thì không áp dụng hai điều kiện này (Điều 14 khoản 3), nên dì chỉ hơn cháu 15 tuổi, thu nhập chưa ổn định vẫn không bị loại vì các điều kiện đó.",
+    "key_facts": [
+     "dì ruột nhận cháu làm con nuôi không áp dụng điều kiện hơn con nuôi 20 tuổi",
+     "không áp dụng điều kiện về sức khỏe, kinh tế, chỗ ở"
+    ],
+    "evidence": [
+     {
+      "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+      "law_id": "52/2010/QH12",
+      "article_id": "14",
+      "clause": "1",
+      "start_page": 4,
+      "end_page": 5,
+      "quote": "b) Hơn con nuôi từ 20 tuổi trở lên; c) Có điều kiện về sức khỏe, kinh tế, chỗ ở bảo đảm việc chăm sóc, nuôi dưỡng, giáo dục con nuôi;"
+     },
+     {
+      "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+      "law_id": "52/2010/QH12",
+      "article_id": "14",
+      "clause": "3",
+      "start_page": 4,
+      "end_page": 5,
+      "quote": "Trường hợp cha dượng nhận con riêng của vợ, mẹ kế nhận con riêng của chồng làm con nuôi hoặc cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi thì không áp dụng quy định tại điểm b và điểm c khoản 1 Điều này."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Những người phải đồng ý việc nhận nuôi",
+    "answerable": true,
+    "answer": "Việc nhận nuôi phải được sự đồng ý của cha mẹ đẻ; nếu cha đẻ đã chết thì phải được sự đồng ý của người còn lại là mẹ đẻ; trẻ từ đủ 09 tuổi trở lên thì còn phải được sự đồng ý của chính trẻ em đó (Điều 21 khoản 1). Cháu 10 tuổi nên cháu cũng phải đồng ý.",
+    "key_facts": [
+     "cha đẻ đã chết thì cần sự đồng ý của mẹ đẻ",
+     "trẻ từ đủ 09 tuổi trở lên phải tự đồng ý"
+    ],
+    "evidence": [
+     {
+      "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+      "law_id": "52/2010/QH12",
+      "article_id": "21",
+      "clause": "1",
+      "start_page": 8,
+      "end_page": 8,
+      "quote": "Việc nhận nuôi con nuôi phải được sự đồng ý của cha mẹ đẻ của người được nhận làm con nuôi; nếu cha đẻ hoặc mẹ đẻ đã chết, mất tích, mất năng lực hành vi dân sự hoặc không xác định được thì phải được sự đồng ý của người còn lại; nếu cả cha mẹ đẻ đều đã chết, mất tích, mất năng lực hành vi dân sự hoặc không xác định được thì phải được sự đồng ý của người giám hộ; trường hợp nhận trẻ em từ đủ 09 tuổi trở lên làm con nuôi thì còn phải được sự đồng ý của trẻ em đó."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Trợ cấp hằng tháng của Nhà nước cho người nhận con nuôi",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về khoản trợ cấp hằng tháng của Nhà nước cho người nhận con nuôi.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "[F2] Theo R2: thay gap 'số liệu thống kê năm 2024' (không giống câu người dân hỏi) bằng gap 'trợ cấp hằng tháng của Nhà nước cho người nhận nuôi'; thêm Điều 14 khoản 1 điểm b, c và khoản 3 (dì ruột nhận cháu miễn hai điều kiện) vào p1, nối quote Điều 21 khoản 1 thành một đoạn. Gap mới: tìm 'tro cap' trên 49 file chỉ có hit ở NĐ học phí 81/2021 và 238/2025 (trợ cấp của cha mẹ bị tai nạn lao động để xét miễn giảm học phí), không có trợ cấp cho gia đình nhận nuôi con nuôi. Luật Nuôi con nuôi 2010 còn hiệu lực ở 2025-06-01.",
+  "inspiration_url": "https://baophapluat.vn/con-rieng-co-duoc-huong-thua-ke-khong-post243293.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-025",
+  "question": "Bố tôi mất tại nhà hôm qua. Trong thời hạn bao lâu phải đi đăng ký khai tử, ai có trách nhiệm đi đăng ký và cần nộp những giấy tờ gì? Gia đình tôi cũng muốn biết mức tiền mai táng phí từ bảo hiểm xã hội mà thân nhân được nhận là bao nhiêu.",
+  "answer": "Theo Điều 33 khoản 1 Luật Hộ tịch 2014, trong thời hạn 15 ngày kể từ ngày có người chết, vợ, chồng hoặc con, cha, mẹ hoặc người thân thích khác của người chết có trách nhiệm đi đăng ký khai tử. Theo Điều 34 khoản 1, người đi khai tử nộp tờ khai theo mẫu và Giấy báo tử hoặc giấy tờ khác thay giấy báo tử cho cơ quan đăng ký hộ tịch. Mức tiền mai táng phí từ bảo hiểm xã hội: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "thời hạn 15 ngày kể từ ngày có người chết",
+   "vợ, chồng hoặc con, cha, mẹ hoặc người thân thích khác có trách nhiệm đi đăng ký",
+   "tờ khai theo mẫu",
+   "Giấy báo tử hoặc giấy tờ khác thay giấy báo tử"
+  ],
+  "evidence": [
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "33",
+    "clause": "1",
+    "start_page": 11,
+    "end_page": 12,
+    "quote": "Trong thời hạn 15 ngày kể từ ngày có người chết thì vợ, chồng hoặc con, cha, mẹ hoặc người thân thích khác của người chết có trách nhiệm đi đăng ký khai tử;"
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "34",
+    "clause": "1",
+    "start_page": 12,
+    "end_page": 12,
+    "quote": "Người có trách nhiệm đi đăng ký khai tử nộp tờ khai theo mẫu quy định và Giấy báo tử hoặc giấy tờ khác thay giấy báo tử cho cơ quan đăng ký hộ tịch."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Thời hạn và người có trách nhiệm đăng ký khai tử",
+    "answerable": true,
+    "answer": "Trong 15 ngày kể từ ngày có người chết, vợ, chồng hoặc con, cha, mẹ hoặc người thân thích khác của người chết có trách nhiệm đi đăng ký khai tử (Điều 33 khoản 1).",
+    "key_facts": [
+     "thời hạn 15 ngày kể từ ngày có người chết",
+     "vợ, chồng hoặc con, cha, mẹ hoặc người thân thích khác có trách nhiệm đi đăng ký"
+    ],
+    "evidence": [
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "33",
+      "clause": "1",
+      "start_page": 11,
+      "end_page": 12,
+      "quote": "Trong thời hạn 15 ngày kể từ ngày có người chết thì vợ, chồng hoặc con, cha, mẹ hoặc người thân thích khác của người chết có trách nhiệm đi đăng ký khai tử;"
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Giấy tờ cần nộp khi đăng ký khai tử",
+    "answerable": true,
+    "answer": "Nộp tờ khai theo mẫu và Giấy báo tử hoặc giấy tờ khác thay giấy báo tử (Điều 34 khoản 1).",
+    "key_facts": [
+     "tờ khai theo mẫu",
+     "Giấy báo tử hoặc giấy tờ khác thay giấy báo tử"
+    ],
+    "evidence": [
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "34",
+      "clause": "1",
+      "start_page": 12,
+      "end_page": 12,
+      "quote": "Người có trách nhiệm đi đăng ký khai tử nộp tờ khai theo mẫu quy định và Giấy báo tử hoặc giấy tờ khác thay giấy báo tử cho cơ quan đăng ký hộ tịch."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Mức tiền mai táng phí từ bảo hiểm xã hội",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về mức tiền mai táng phí từ bảo hiểm xã hội.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'tro cap mai tang' (0), 'mai tang phi' (0), 'muc tro cap mai tang' (0), 'bao hiem xa hoi mai tang' (0). Kết luận: 'mai táng' chỉ xuất hiện trong BLDS (chi phí mai táng trong bồi thường và thứ tự thanh toán nghĩa vụ thừa kế) và TT 09/2020 (nghề tiếp xúc tử thi), không có quy định trợ cấp mai táng của bảo hiểm xã hội; Luật Bảo hiểm xã hội không nằm trong kho.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+  "inspiration_url": "https://baophapluat.vn/con-rieng-co-duoc-huong-thua-ke-khong-post243293.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-026",
+  "question": "Tôi muốn đổi tên cho con trai 12 tuổi trong giấy khai sinh. Hồ sơ nộp ở cơ quan nào, kể từ khi nhận đủ giấy tờ thì tối đa bao lâu có kết quả? Cháu có phải đồng ý việc đổi tên không? Và sau khi đổi tên, tôi phải làm thủ tục điều chỉnh tên trên học bạ và thẻ bảo hiểm y tế của con như thế nào?",
+  "answer": "Theo Điều 27 Luật Hộ tịch 2014, Ủy ban nhân dân cấp xã nơi đã đăng ký hộ tịch trước đây hoặc nơi cư trú của cá nhân có thẩm quyền giải quyết việc thay đổi, cải chính hộ tịch cho người chưa đủ 14 tuổi. Theo Điều 28 khoản 2, trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ, nếu thấy việc thay đổi là có cơ sở thì công chức tư pháp - hộ tịch ghi vào Sổ hộ tịch (cần xác minh thì kéo dài thêm không quá 03 ngày làm việc). Theo Điều 28 khoản 2 BLDS 2015, việc thay đổi tên cho người từ đủ chín tuổi trở lên phải có sự đồng ý của người đó, nên cháu 12 tuổi phải đồng ý. Thủ tục điều chỉnh tên trên học bạ và thẻ bảo hiểm y tế: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "Ủy ban nhân dân cấp xã",
+   "người chưa đủ 14 tuổi",
+   "03 ngày làm việc kể từ ngày nhận đủ giấy tờ",
+   "cần xác minh thì kéo dài thêm không quá 03 ngày làm việc",
+   "thay đổi tên cho người từ đủ chín tuổi trở lên phải có sự đồng ý của người đó"
+  ],
+  "evidence": [
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "27",
+    "start_page": 10,
+    "end_page": 10,
+    "quote": "Ủy ban nhân dân cấp xã nơi đã đăng ký hộ tịch trước đây hoặc nơi cư trú của cá nhân có thẩm quyền giải quyết việc thay đổi, cải chính hộ tịch cho người chưa đủ 14 tuổi"
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "28",
+    "clause": "2",
+    "start_page": 10,
+    "end_page": 10,
+    "quote": "Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, nếu thấy việc thay đổi, cải chính hộ tịch là có cơ sở, phù hợp với quy định của pháp luật dân sự và pháp luật có liên quan, công chức tư pháp - hộ tịch ghi vào Sổ hộ tịch, cùng người yêu cầu đăng ký thay đổi, cải chính hộ tịch ký vào Sổ hộ tịch và báo cáo Chủ tịch Ủy ban nhân dân cấp xã cấp trích lục cho người yêu cầu. Trường hợp thay đổi, cải chính hộ tịch liên quan đến Giấy khai sinh, Giấy chứng nhận kết hôn thì công chức tư pháp - hộ tịch ghi nội dung thay đổi, cải chính hộ tịch vào Giấy khai sinh, Giấy chứng nhận kết hôn. Trường hợp cần phải xác minh thì thời hạn được kéo dài thêm không quá 03 ngày làm việc."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "28",
+    "clause": "2",
+    "start_page": 8,
+    "end_page": 8,
+    "quote": "Việc thay đổi tên cho người từ đủ chín tuổi trở lên phải có sự đồng ý của người đó."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Thẩm quyền thay đổi tên cho người dưới 14 tuổi",
+    "answerable": true,
+    "answer": "Ủy ban nhân dân cấp xã nơi đã đăng ký hộ tịch trước đây hoặc nơi cư trú của cá nhân có thẩm quyền giải quyết việc thay đổi, cải chính hộ tịch cho người chưa đủ 14 tuổi (Điều 27).",
+    "key_facts": [
+     "Ủy ban nhân dân cấp xã",
+     "người chưa đủ 14 tuổi"
+    ],
+    "evidence": [
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "27",
+      "start_page": 10,
+      "end_page": 10,
+      "quote": "Ủy ban nhân dân cấp xã nơi đã đăng ký hộ tịch trước đây hoặc nơi cư trú của cá nhân có thẩm quyền giải quyết việc thay đổi, cải chính hộ tịch cho người chưa đủ 14 tuổi"
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Thời hạn giải quyết",
+    "answerable": true,
+    "answer": "Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ, nếu thấy việc thay đổi là có cơ sở thì công chức tư pháp - hộ tịch ghi vào Sổ hộ tịch; trường hợp cần xác minh thì thời hạn được kéo dài thêm không quá 03 ngày làm việc (Điều 28 khoản 2 Luật Hộ tịch).",
+    "key_facts": [
+     "03 ngày làm việc kể từ ngày nhận đủ giấy tờ",
+     "cần xác minh thì kéo dài thêm không quá 03 ngày làm việc"
+    ],
+    "evidence": [
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "28",
+      "clause": "2",
+      "start_page": 10,
+      "end_page": 10,
+      "quote": "Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, nếu thấy việc thay đổi, cải chính hộ tịch là có cơ sở, phù hợp với quy định của pháp luật dân sự và pháp luật có liên quan, công chức tư pháp - hộ tịch ghi vào Sổ hộ tịch, cùng người yêu cầu đăng ký thay đổi, cải chính hộ tịch ký vào Sổ hộ tịch và báo cáo Chủ tịch Ủy ban nhân dân cấp xã cấp trích lục cho người yêu cầu. Trường hợp thay đổi, cải chính hộ tịch liên quan đến Giấy khai sinh, Giấy chứng nhận kết hôn thì công chức tư pháp - hộ tịch ghi nội dung thay đổi, cải chính hộ tịch vào Giấy khai sinh, Giấy chứng nhận kết hôn. Trường hợp cần phải xác minh thì thời hạn được kéo dài thêm không quá 03 ngày làm việc."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Sự đồng ý của người con từ đủ chín tuổi khi thay đổi tên",
+    "answerable": true,
+    "answer": "Việc thay đổi tên cho người từ đủ chín tuổi trở lên phải có sự đồng ý của người đó (Điều 28 khoản 2 BLDS 2015), nên cháu 12 tuổi phải đồng ý.",
+    "key_facts": [
+     "thay đổi tên cho người từ đủ chín tuổi trở lên phải có sự đồng ý của người đó"
+    ],
+    "evidence": [
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "28",
+      "clause": "2",
+      "start_page": 8,
+      "end_page": 8,
+      "quote": "Việc thay đổi tên cho người từ đủ chín tuổi trở lên phải có sự đồng ý của người đó."
+     }
+    ]
+   },
+   {
+    "part_id": "p4",
+    "text": "Điều chỉnh tên trên học bạ và thẻ bảo hiểm y tế sau khi đổi tên",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về thủ tục điều chỉnh tên trên học bạ và thẻ bảo hiểm y tế.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'dieu chinh ten tren hoc ba' (0), 'dieu chinh the bao hiem y te' (0), 'doi ten tren the bao hiem y te' (0), 'cap nhat ten tren hoc ba' (0). Kết luận: 'học bạ' (3 hit) và 'thẻ bảo hiểm y tế' xuất hiện ở ngữ cảnh khác (Luật Giáo dục, ND học phí; hồ sơ cư trú), không có hướng dẫn điều chỉnh khi đổi tên. Điều 28 khoản 2 chỉ nêu ghi vào Giấy khai sinh/Giấy chứng nhận kết hôn.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này. [F2] Theo R2: nối quote Điều 28 khoản 2 tới hết '...kéo dài thêm không quá 03 ngày làm việc.'; thêm part về sự đồng ý của người từ đủ chín tuổi (R2 ghi Điều 27 BLDS nhưng nội dung đó nằm ở Điều 28 khoản 2 BLDS, đã kiểm text). Gap học bạ/BHYT giữ nguyên, nay là p4.",
+  "inspiration_url": "https://baophapluat.vn/con-rieng-co-duoc-huong-thua-ke-khong-post243293.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01",
+  "counter_note": "F2 làm theo R2 nhưng sửa nguồn: quy định 'đổi tên cho người từ đủ chín tuổi phải có sự đồng ý' nằm ở BLDS 2015 Điều 28 khoản 2 (Điều 27 BLDS là thay đổi họ), không phải Điều 27 như R2 ghi."
+ },
+ {
+  "id": "w2-par-027",
+  "question": "Con gái tôi 5 tuổi, giấy khai sinh chưa có tên cha. Cha cháu đồng ý nhận con và hai bên không có tranh chấp. Việc đăng ký nhận cha, con làm ở đâu, cha và mẹ cháu có phải cùng có mặt không, tối đa bao lâu có kết quả, có phải nộp lệ phí không và lệ phí là bao nhiêu tiền?",
+  "answer": "Theo Luật Hộ tịch 2014, Ủy ban nhân dân cấp xã nơi cư trú của người nhận hoặc người được nhận là cha, mẹ, con thực hiện đăng ký nhận cha, mẹ, con (Điều 24). Khi đăng ký các bên phải có mặt (Điều 25 khoản 1). Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ, nếu việc nhận là đúng và không có tranh chấp thì công chức tư pháp - hộ tịch ghi vào Sổ hộ tịch (cần xác minh thì kéo dài thêm không quá 05 ngày làm việc - Điều 25 khoản 2). Đăng ký nhận cha, mẹ, con không nằm trong các trường hợp miễn lệ phí ở Điều 11 khoản 1 nên thuộc diện phải nộp lệ phí (Điều 11 khoản 2), nếu không thuộc đối tượng miễn khác như hộ nghèo. Số tiền lệ phí cụ thể do Bộ Tài chính quy định: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "Ủy ban nhân dân cấp xã nơi cư trú của người nhận hoặc người được nhận",
+   "03 ngày làm việc kể từ ngày nhận đủ giấy tờ",
+   "các bên phải có mặt khi đăng ký nhận cha, mẹ, con",
+   "đăng ký sự kiện hộ tịch ngoài trường hợp miễn phải nộp lệ phí"
+  ],
+  "evidence": [
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "24",
+    "start_page": 9,
+    "end_page": 9,
+    "quote": "Ủy ban nhân dân cấp xã nơi cư trú của người nhận hoặc người được nhận là cha, mẹ, con thực hiện đăng ký nhận cha, mẹ, con."
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "25",
+    "clause": "1",
+    "start_page": 9,
+    "end_page": 9,
+    "quote": "Khi đăng ký nhận cha, mẹ, con các bên phải có mặt."
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "25",
+    "clause": "2",
+    "start_page": 9,
+    "end_page": 9,
+    "quote": "Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, nếu thấy việc nhận cha, mẹ, con là đúng và không có tranh chấp, công chức tư pháp - hộ tịch ghi vào Sổ hộ tịch, cùng người đăng ký nhận cha, mẹ, con ký vào Sổ hộ tịch và báo cáo Chủ tịch Ủy ban nhân dân cấp xã cấp trích lục cho người yêu cầu. Trường hợp cần phải xác minh thì thời hạn được kéo dài thêm không quá 05 ngày làm việc."
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "11",
+    "clause": "2",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "Cá nhân yêu cầu đăng ký sự kiện hộ tịch khác ngoài quy định tại khoản 1 Điều này, yêu cầu cấp bản sao trích lục hộ tịch phải nộp lệ phí."
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Nơi đăng ký và thời hạn giải quyết việc nhận cha, mẹ, con",
+    "answerable": true,
+    "answer": "Ủy ban nhân dân cấp xã nơi cư trú của người nhận hoặc người được nhận là cha, mẹ, con thực hiện đăng ký (Điều 24). Khi đăng ký nhận cha, mẹ, con các bên phải có mặt (Điều 25 khoản 1). Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ, nếu việc nhận là đúng và không có tranh chấp thì công chức tư pháp - hộ tịch ghi vào Sổ hộ tịch; cần xác minh thì kéo dài thêm không quá 05 ngày làm việc (Điều 25 khoản 2).",
+    "key_facts": [
+     "Ủy ban nhân dân cấp xã nơi cư trú của người nhận hoặc người được nhận",
+     "03 ngày làm việc kể từ ngày nhận đủ giấy tờ",
+     "các bên phải có mặt khi đăng ký nhận cha, mẹ, con"
+    ],
+    "evidence": [
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "24",
+      "start_page": 9,
+      "end_page": 9,
+      "quote": "Ủy ban nhân dân cấp xã nơi cư trú của người nhận hoặc người được nhận là cha, mẹ, con thực hiện đăng ký nhận cha, mẹ, con."
+     },
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "25",
+      "clause": "1",
+      "start_page": 9,
+      "end_page": 9,
+      "quote": "Khi đăng ký nhận cha, mẹ, con các bên phải có mặt."
+     },
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "25",
+      "clause": "2",
+      "start_page": 9,
+      "end_page": 9,
+      "quote": "Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ giấy tờ theo quy định tại khoản 1 Điều này, nếu thấy việc nhận cha, mẹ, con là đúng và không có tranh chấp, công chức tư pháp - hộ tịch ghi vào Sổ hộ tịch, cùng người đăng ký nhận cha, mẹ, con ký vào Sổ hộ tịch và báo cáo Chủ tịch Ủy ban nhân dân cấp xã cấp trích lục cho người yêu cầu. Trường hợp cần phải xác minh thì thời hạn được kéo dài thêm không quá 05 ngày làm việc."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Nghĩa vụ nộp lệ phí hộ tịch",
+    "answerable": true,
+    "answer": "Cá nhân yêu cầu đăng ký sự kiện hộ tịch khác ngoài các trường hợp miễn tại khoản 1 phải nộp lệ phí (Điều 11 khoản 2).",
+    "key_facts": [
+     "đăng ký sự kiện hộ tịch ngoài trường hợp miễn phải nộp lệ phí"
+    ],
+    "evidence": [
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "11",
+      "clause": "2",
+      "start_page": 5,
+      "end_page": 5,
+      "quote": "Cá nhân yêu cầu đăng ký sự kiện hộ tịch khác ngoài quy định tại khoản 1 Điều này, yêu cầu cấp bản sao trích lục hộ tịch phải nộp lệ phí."
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Số tiền lệ phí đăng ký nhận cha, mẹ, con",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về số tiền lệ phí đăng ký nhận cha, mẹ, con.",
+    "key_facts": [],
+    "evidence": [],
+    "context_evidence": [
+     {
+      "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+      "law_id": "60/2014/QH13",
+      "article_id": "11",
+      "clause": "2",
+      "start_page": 5,
+      "end_page": 5,
+      "quote": "Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, nộp, chế độ quản lý và sử dụng lệ phí hộ tịch."
+     }
+    ]
+   }
+  ],
+  "domain": "dan_su",
+  "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'muc le phi ho tich' (0), 'le phi dang ky nhan cha me con' (0), 'muc thu le phi ho tich' (0). Kết luận: Luật Hộ tịch chỉ giao Bộ Tài chính quy định mức thu (Điều 11 khoản 2); Thông tư về lệ phí hộ tịch không nằm trong kho. Dữ kiện p2 'không thuộc diện miễn' dựa trên việc Điều 11 khoản 1 không liệt kê nhận cha, mẹ, con (đã đối chiếu). Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này. [F2] Theo R2: nối quote Điều 25 khoản 2 tới hết '...không quá 05 ngày làm việc.' và thêm Điều 25 khoản 1 (các bên phải có mặt). Gap mức lệ phí giữ nguyên.",
+  "inspiration_url": "https://baophapluat.vn/con-rieng-co-duoc-huong-thua-ke-khong-post243293.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-par-028",
+  "question": "Chồng tôi mất đột ngột, không để lại di chúc, hai vợ chồng cũng chưa từng thỏa thuận chế độ tài sản. Tài sản chỉ có căn nhà mua sau khi cưới, trị giá khoảng 2 tỷ đồng; bố mẹ chồng đã mất từ trước, vợ chồng tôi có hai con chung đã thành niên. Khi chia di sản thừa kế, tôi giữ lại bao nhiêu phần nhà trước và mỗi người còn lại được hưởng bao nhiêu? Nếu mẹ con tôi thống nhất nửa nhà của tôi tách riêng, chỉ không thỏa thuận được cách chia nửa còn lại nên đưa nhau ra Tòa thì mỗi người phải chịu án phí khoảng bao nhiêu? Ngoài ra khi sang tên căn nhà thì có phải nộp lệ phí trước bạ không, mức bao nhiêu?",
+  "answer": "Theo Điều 66 khoản 2 Luật Hôn nhân và gia đình 2014, khi có yêu cầu chia di sản thì tài sản chung của vợ chồng được chia đôi, trừ trường hợp có thỏa thuận về chế độ tài sản; nhà 2 tỷ đồng là tài sản chung, vợ giữ 1 tỷ đồng, nửa còn lại (1 tỷ đồng) là di sản. Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, con đẻ... của người chết; bố mẹ chồng đã mất nên hàng thứ nhất gồm vợ và hai con, những người cùng hàng được hưởng phần di sản bằng nhau (Điều 651 khoản 1 điểm a, khoản 2), nên mỗi người được khoảng 333 triệu đồng di sản. Nếu ra Tòa, theo Nghị quyết 326/2016/UBTVQH14 Điều 27 khoản 7 điểm a, mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần di sản mình được hưởng; tranh chấp dân sự có giá ngạch từ trên 6 triệu đồng đến 400 triệu đồng thì án phí là 5% giá trị tài sản có tranh chấp, nên mỗi người khoảng 16,7 triệu đồng (5% của khoảng 333 triệu đồng). Mức lệ phí trước bạ khi sang tên căn nhà: không tìm thấy quy định trong các văn bản đã tra cứu.",
+  "key_facts": [
+   "tài sản chung của vợ chồng được chia đôi, vợ giữ 1 tỷ đồng",
+   "di sản 1 tỷ đồng chia đều cho vợ và hai con, mỗi người khoảng 333 triệu đồng",
+   "mỗi bên chịu án phí theo mức tương ứng giá trị phần di sản được hưởng",
+   "5% giá trị tài sản có tranh chấp đối với phần từ trên 6 triệu đến 400 triệu đồng",
+   "khoảng 16,7 triệu đồng mỗi người"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "66",
+    "clause": "2",
+    "start_page": 19,
+    "end_page": 20,
+    "quote": "Khi có yêu cầu về chia di sản thì tài sản chung của vợ chồng được chia đôi, trừ trường hợp vợ chồng có thỏa thuận về chế độ tài sản."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "2",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau."
+   },
+   {
+    "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+    "law_id": "326/2016/UBTVQH14",
+    "article_id": "27",
+    "clause": "7",
+    "start_page": 10,
+    "end_page": 12,
+    "quote": "Khi các bên đương sự không xác định được phần tài sản của mình hoặc mỗi người xác định phần tài sản của mình trong khối tài sản chung, phần di sản của mình trong khối di sản thừa kế là khác nhau và có một trong các bên yêu cầu Tòa án giải quyết chia tài sản chung, di sản thừa kế đó thì mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần tài sản mà họ được chia, được hưởng trong khối tài sản chung hoặc trong khối di sản thừa kế."
+   },
+   {
+    "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+    "law_id": "326/2016/UBTVQH14",
+    "article_id": "Danh mục án phí - mục II.1.1.3 (tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch)",
+    "start_page": 17,
+    "end_page": 17,
+    "quote": "1.3 Đối với tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch a Từ 6.000.000 đồng trở xuống 300.000 đồng b Từ trên 6.000.000 đồng đến 400.000.000 đồng 5% giá trị tài sản có tranh chấp"
+   }
+  ],
+  "question_type": "partial",
+  "subtype": "answerable_plus_gap",
+  "parts": [
+   {
+    "part_id": "p1",
+    "text": "Phần nhà vợ giữ lại và phần di sản chia cho những người thừa kế",
+    "answerable": true,
+    "answer": "Tài sản chung của vợ chồng được chia đôi khi có yêu cầu chia di sản (Điều 66 khoản 2), vợ giữ 1 tỷ đồng; nửa còn lại là di sản, chia cho hàng thừa kế thứ nhất gồm vợ và hai con (bố mẹ chồng đã mất), mỗi người được phần bằng nhau, khoảng 333 triệu đồng (Điều 651 khoản 1 điểm a, khoản 2).",
+    "key_facts": [
+     "tài sản chung của vợ chồng được chia đôi, vợ giữ 1 tỷ đồng",
+     "di sản 1 tỷ đồng chia đều cho vợ và hai con, mỗi người khoảng 333 triệu đồng"
+    ],
+    "evidence": [
+     {
+      "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+      "law_id": "52/2014/QH13",
+      "article_id": "66",
+      "clause": "2",
+      "start_page": 19,
+      "end_page": 20,
+      "quote": "Khi có yêu cầu về chia di sản thì tài sản chung của vợ chồng được chia đôi, trừ trường hợp vợ chồng có thỏa thuận về chế độ tài sản."
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "651",
+      "clause": "1",
+      "start_page": 162,
+      "end_page": 162,
+      "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+     },
+     {
+      "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+      "law_id": "91/2015/QH13",
+      "article_id": "651",
+      "clause": "2",
+      "start_page": 162,
+      "end_page": 162,
+      "quote": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau."
+     }
+    ]
+   },
+   {
+    "part_id": "p2",
+    "text": "Án phí khi Tòa án giải quyết chia di sản thừa kế",
+    "answerable": true,
+    "answer": "Mỗi đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần di sản mình được hưởng (Nghị quyết 326/2016/UBTVQH14 Điều 27 khoản 7 điểm a). Với phần giá trị từ trên 6 triệu đến 400 triệu đồng, mức án phí là 5% giá trị tài sản có tranh chấp (Danh mục án phí, tranh chấp dân sự, hôn nhân và gia đình có giá ngạch), nên mỗi người khoảng 16,7 triệu đồng.",
+    "key_facts": [
+     "mỗi bên chịu án phí theo mức tương ứng giá trị phần di sản được hưởng",
+     "5% giá trị tài sản có tranh chấp đối với phần từ trên 6 triệu đến 400 triệu đồng",
+     "khoảng 16,7 triệu đồng mỗi người"
+    ],
+    "evidence": [
+     {
+      "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+      "law_id": "326/2016/UBTVQH14",
+      "article_id": "27",
+      "clause": "7",
+      "start_page": 10,
+      "end_page": 12,
+      "quote": "Khi các bên đương sự không xác định được phần tài sản của mình hoặc mỗi người xác định phần tài sản của mình trong khối tài sản chung, phần di sản của mình trong khối di sản thừa kế là khác nhau và có một trong các bên yêu cầu Tòa án giải quyết chia tài sản chung, di sản thừa kế đó thì mỗi bên đương sự phải chịu án phí dân sự sơ thẩm theo mức tương ứng với giá trị phần tài sản mà họ được chia, được hưởng trong khối tài sản chung hoặc trong khối di sản thừa kế."
+     },
+     {
+      "file": "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an.pdf",
+      "law_id": "326/2016/UBTVQH14",
+      "article_id": "Danh mục án phí - mục II.1.1.3 (tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch)",
+      "start_page": 17,
+      "end_page": 17,
+      "quote": "1.3 Đối với tranh chấp về dân sự, hôn nhân và gia đình có giá ngạch a Từ 6.000.000 đồng trở xuống 300.000 đồng b Từ trên 6.000.000 đồng đến 400.000.000 đồng 5% giá trị tài sản có tranh chấp"
+     }
+    ]
+   },
+   {
+    "part_id": "p3",
+    "text": "Lệ phí trước bạ khi sang tên căn nhà thừa kế",
+    "answerable": false,
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về lệ phí trước bạ khi sang tên nhà.",
+    "key_facts": [],
+    "evidence": []
+   }
+  ],
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "[F2] Theo R2: p2 cũ (án phí chia di sản) chuyển thành part trả lời được từ NQ 326/2016/UBTVQH14 (Điều 27 khoản 7 điểm a, tr.11-12; Danh mục án phí mục II.1.1.3, tr.17: dân sự/HNGĐ có giá ngạch, từ trên 6 triệu đến 400 triệu: 5% giá trị tài sản có tranh chấp), có thêm giá trị nhà 2 tỷ để tính số; giả định nửa nhà của người vợ đã tách riêng, chỉ tranh chấp nửa di sản (tránh cách tính án phí trên phần tài sản chung). p1 làm khó hơn (thêm hàng thừa kế thứ nhất, chia đều, Điều 651) để không còn giống alqac_0322 (chỉ hỏi tài sản chung có thuộc vợ hay không). Gap mới p3 (lệ phí trước bạ khi sang tên): tìm 'truoc ba', 'sang ten', 'khai nhan' trên 49 file kể cả 6 file mới có chữ: không có hit liên quan (khai nhận chỉ là 'bản khai nhân khẩu' và mẫu khai của NĐ 105). Danh mục án phí là phụ lục nên article_id ghi dạng 'Danh mục án phí - mục ...' như các phụ lục khác trong master.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01",
+  "counter_note": "F2 không dùng gap 'khai nhận di sản/sang tên' như R2 gợi ý vì trùng gap p2 của w2-par-009 (giấy tờ khai nhận di sản tại công chứng); thay bằng gap 'lệ phí trước bạ khi sang tên nhà' (đã kiểm 0 hit). Thêm Điều 651 vào p1 như R2 gợi ý để không còn giống alqac_0322."
+ }
+]

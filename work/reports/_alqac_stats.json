@@ -1,0 +1,324 @@
+{
+ "raw_n": {
+  "ALQAC_2023/train": 100,
+  "ALQAC_2023/public_test_GOLD": 100,
+  "ALQAC_2023/private_test_GOLD": 110,
+  "ALQAC_2024/train": 100,
+  "ALQAC_2024/public_test_GOLD": 208,
+  "ALQAC_2024/private_test_GOLD": 100,
+  "ALQAC_2025/train": 729,
+  "ALQAC_2025/private_test_GOLD": 82
+ },
+ "raw22": {
+  "additional_data/ALQAC_2022_training_data/question": 520
+ },
+ "skipped": {},
+ "rawu": {
+  "ALQAC_2024/unverified_train": 430
+ },
+ "pool": 1430,
+ "pool_types": {
+  "true_false": 446,
+  "multiple_choice": 389,
+  "free_text": 595
+ },
+ "core": 1066,
+ "core_types": {
+  "true_false": 288,
+  "multiple_choice": 220,
+  "free_text": 558
+ },
+ "noncore": 364,
+ "noncore_types": {
+  "true_false": 158,
+  "multiple_choice": 169,
+  "free_text": 37
+ },
+ "pool_src": {
+  "alqac_2023_train": 100,
+  "alqac_2023_public_test": 100,
+  "alqac_2023_private_test": 106,
+  "alqac_2024_private_test": 99,
+  "alqac_2025_train": 426,
+  "alqac_2025_private_test": 80,
+  "alqac_2022_training": 519
+ },
+ "core_src": {
+  "alqac_2023_train": 100,
+  "alqac_2023_public_test": 100,
+  "alqac_2023_private_test": 74,
+  "alqac_2024_private_test": 86,
+  "alqac_2025_train": 187,
+  "alqac_2022_training": 519
+ },
+ "unverified": 429,
+ "unv_in_pool": 426,
+ "unv_types": {
+  "true_false": 207,
+  "multiple_choice": 173,
+  "free_text": 49
+ },
+ "cross22_dups": 0,
+ "p22_unique": 519,
+ "per_law_core_touch": {
+  "73/2021/QH14": 45,
+  "52/2014/QH13": 88,
+  "68/2020/QH14": 39,
+  "09/2017/QH14": 34,
+  "54/2010/QH12": 85,
+  "58/2010/QH12": 41,
+  "43/2019/QH14": 52,
+  "05/2022/QH15": 37,
+  "91/2015/QH13": 295,
+  "24/2018/QH14": 111,
+  "01/VBHN-VPQH": 159,
+  "45/2019/QH14": 80
+ },
+ "per_law_noncore_touch": {
+  "Luật Tiếp cận thông tin": 75,
+  "Luật Tố tụng hành chính": 86,
+  "Luật Thanh niên": 22,
+  "Hiến pháp": 38,
+  "Luật Bảo vệ môi trường": 44,
+  "Luật Trồng trọt": 27,
+  "Luật Giao dịch điện tử": 8,
+  "Luật Phòng, chống tác hại của rượu, bia": 9,
+  "Luật Nhà ở": 8,
+  "Luật Chăn nuôi": 8,
+  "Luật Bảo vệ quyền lợi người tiêu dùng": 6,
+  "Luật Đất đai": 3,
+  "Luật Viễn thông": 6,
+  "Luật Giá": 8,
+  "Luật Đường bộ": 6,
+  "Luật Căn cước": 10
+ },
+ "mixed_core_noncore": 0,
+ "noncore_only_by_law": {
+  "Luật Tiếp cận thông tin": 75,
+  "Luật Tố tụng hành chính": 86,
+  "Luật Thanh niên": 22,
+  "Hiến pháp": 38,
+  "Luật Bảo vệ môi trường": 44,
+  "Luật Trồng trọt": 27,
+  "Luật Giao dịch điện tử": 8,
+  "Luật Phòng, chống tác hại của rượu, bia": 9,
+  "Luật Nhà ở": 8,
+  "Luật Chăn nuôi": 8,
+  "Luật Bảo vệ quyền lợi người tiêu dùng": 6,
+  "Luật Đất đai": 3,
+  "Luật Viễn thông": 6,
+  "Luật Giá": 8,
+  "Luật Đường bộ": 6,
+  "Luật Căn cước": 10
+ },
+ "core_q_by_law": {
+  "73/2021/QH14": 45,
+  "52/2014/QH13": 88,
+  "68/2020/QH14": 39,
+  "09/2017/QH14": 34,
+  "54/2010/QH12": 85,
+  "58/2010/QH12": 41,
+  "43/2019/QH14": 52,
+  "05/2022/QH15": 37,
+  "91/2015/QH13": 295,
+  "24/2018/QH14": 111,
+  "01/VBHN-VPQH": 159,
+  "45/2019/QH14": 80
+ },
+ "multi_article": 18,
+ "maplog": {
+  "Luật Phòng, chống ma túy": [
+   "73/2021/QH14",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Hôn nhân và gia đình": [
+   "52/2014/QH13",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Cư trú": [
+   "68/2020/QH14",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Du lịch": [
+   "09/2017/QH14",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Trọng tài thương mại": [
+   "54/2010/QH12",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Viên chức": [
+   "58/2010/QH12",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Giáo dục": [
+   "43/2019/QH14",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Điện ảnh": [
+   "05/2022/QH15",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Tiếp cận thông tin": [
+   "Luật Tiếp cận thông tin",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Tố tụng hành chính": [
+   "Luật Tố tụng hành chính",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Thanh niên": [
+   "Luật Thanh niên",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Bộ luật dân sự": [
+   "91/2015/QH13",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Hiến pháp": [
+   "Hiến pháp",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Bảo vệ môi trường": [
+   "Luật Bảo vệ môi trường",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Trồng trọt": [
+   "Luật Trồng trọt",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật An ninh mạng": [
+   "24/2018/QH14",
+   "ALQAC law name -> manifest law_id (article count of law.json matched)"
+  ],
+  "Luật Giao dịch điện tử": [
+   "Luật Giao dịch điện tử",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Phòng, chống tác hại của rượu, bia": [
+   "Luật Phòng, chống tác hại của rượu, bia",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Nhà ở": [
+   "Luật Nhà ở",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Chăn nuôi": [
+   "Luật Chăn nuôi",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Bảo vệ quyền lợi người tiêu dùng": [
+   "Luật Bảo vệ quyền lợi người tiêu dùng",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Đất đai": [
+   "Luật Đất đai",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Viễn thông": [
+   "Luật Viễn thông",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Giá": [
+   "Luật Giá",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Đường bộ": [
+   "Luật Đường bộ",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "Luật Căn cước": [
+   "Luật Căn cước",
+   "no core match: kept ALQAC law name; NOT in the 12 core laws"
+  ],
+  "01/VBHN-VPQH": [
+   "01/VBHN-VPQH",
+   "identity (numeric id, case/NFC/nđ-normalised)"
+  ],
+  "91/2015/QH13": [
+   "91/2015/QH13",
+   "identity (numeric id, case/NFC/nđ-normalised)"
+  ],
+  "45/2019/QH14": [
+   "45/2019/QH14",
+   "identity (numeric id, case/NFC/nđ-normalised)"
+  ],
+  "24/2018/QH14": [
+   "24/2018/QH14",
+   "identity (numeric id, case/NFC/nđ-normalised)"
+  ]
+ },
+ "anom": {
+  "article_not_in_law_json": [
+   [
+    "ALQAC_2025/train",
+    "train_alqac25_520",
+    "Luật Trồng trọt",
+    "64"
+   ],
+   [
+    "ALQAC_2024/unverified_train",
+    "02-TN-169",
+    "Luật Trồng trọt",
+    "64"
+   ]
+  ]
+ },
+ "anom_n": {
+  "article_not_in_law_json": 2
+ },
+ "likely": {
+  "Luật Bảo vệ môi trường": "72/2020/QH14",
+  "Luật Tiếp cận thông tin": "104/2016/QH13",
+  "Luật Trồng trọt": "31/2018/QH14",
+  "Luật Chăn nuôi": "32/2018/QH14",
+  "Hiến pháp": "Hiến pháp 2013 (no QH number)",
+  "Luật Tố tụng hành chính": "93/2015/QH13",
+  "Luật Thanh niên": "57/2020/QH14",
+  "Luật Giao dịch điện tử": "20/2023/QH15",
+  "Luật Đường bộ": "35/2024/QH15",
+  "Luật Giá": "16/2023/QH15",
+  "Luật Căn cước": "26/2023/QH15",
+  "Luật Khám bệnh, chữa bệnh": "15/2023/QH15",
+  "Luật Phòng, chống tác hại của rượu, bia": "44/2019/QH14",
+  "Luật Bảo vệ quyền lợi người tiêu dùng": "19/2023/QH15",
+  "Luật Viễn thông": "24/2023/QH15",
+  "Luật Tài nguyên nước": "28/2023/QH15",
+  "Luật Đất đai": "31/2024/QH15",
+  "Luật Nhà ở": "27/2023/QH15"
+ },
+ "lawart_counts": {
+  "Luật Phòng, chống ma túy": 55,
+  "Luật Bảo vệ môi trường": 171,
+  "Luật Viên chức": 62,
+  "Luật Cư trú": 38,
+  "Luật Tiếp cận thông tin": 37,
+  "Luật Trồng trọt": 83,
+  "Luật An ninh mạng": 43,
+  "Luật Chăn nuôi": 83,
+  "Hiến pháp": 118,
+  "Luật Du lịch": 78,
+  "Luật Tố tụng hành chính": 372,
+  "Luật Hôn nhân và gia đình": 133,
+  "Bộ luật dân sự": 689,
+  "Luật Điện ảnh": 50,
+  "Luật Trọng tài thương mại": 81,
+  "Luật Thanh niên": 41,
+  "Luật Giáo dục": 115,
+  "Luật Đường bộ": 86,
+  "Luật Giá": 75,
+  "Luật Căn cước": 46,
+  "Luật Khám bệnh, chữa bệnh": 121,
+  "Luật Phòng, chống tác hại của rượu, bia": 36,
+  "Luật Bảo vệ quyền lợi người tiêu dùng": 80,
+  "Luật Giao dịch điện tử": 53,
+  "Luật Viễn thông": 73,
+  "Luật Tài nguyên nước": 86,
+  "Luật Đất đai": 260,
+  "Luật Nhà ở": 198,
+  "91/2015/QH13": 689,
+  "24/2018/QH14": 43,
+  "45/2019/QH14": 220,
+  "01/VBHN-VPQH": 425
+ }
+}

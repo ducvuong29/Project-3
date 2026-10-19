@@ -1,0 +1,72 @@
+{
+ "laws": 3271,
+ "articles": 61425,
+ "dup_doc_ids": 0,
+ "empty_text": 357,
+ "vire_csv_rows": 3298,
+ "vire_csv_unique_qid": 3196,
+ "vire_csv_unique_doc": 2232,
+ "vire_qrels": 3298,
+ "vire_qrels_unique_q": 3196,
+ "vire_qrels_unique_docs": 2232,
+ "vire_qrel_scores": {
+  "1": 3298
+ },
+ "titles_filled": 2232,
+ "questions_raw": 3196,
+ "queries": 3196,
+ "gold_refs_missing_from_corpus": 0,
+ "queries_without_positives": 0,
+ "gold_articles": 2232,
+ "gold_laws": 724,
+ "positives_dist": {
+  "1": 3103,
+  "2": 84,
+  "3": 9
+ },
+ "dup_question_text": 0,
+ "vire_q_same_ids": 3196,
+ "vire_q_same_positives": 3196,
+ "vire_docs_in_corpus": 2232,
+ "vire_docs_total": 2232,
+ "nongold": 59193,
+ "nongold_same_law": 19854,
+ "nongold_other_law": 39339,
+ "distractors": 25000,
+ "distractors_same_law": 19854,
+ "hard_size": 27232,
+ "overlap_pool_exact": 1,
+ "overlap_pool_near08": 2,
+ "overlap_pool_examples": [
+  [
+   "alqac_0089",
+   "5dfdd9e3a30365b8ab68c2dbb973928f",
+   0.9
+  ],
+  [
+   "alqac_0480",
+   "46854578998834bb0adf3d5b866ce324",
+   1.0
+  ]
+ ],
+ "overlap_unverified_exact": 1,
+ "overlap_unverified_near08": 1,
+ "overlap_unverified_examples": [
+  [
+   "alqacu_0075",
+   "46854578998834bb0adf3d5b866ce324",
+   1.0
+  ]
+ ],
+ "core_ids_in_zalo_corpus": [
+  "09/2017/qh14",
+  "24/2018/qh14",
+  "43/2019/qh14",
+  "52/2014/qh13",
+  "54/2010/qh12",
+  "58/2010/qh12",
+  "68/2020/qh14",
+  "91/2015/qh13"
+ ],
+ "zalo_queries_gold_in_core_ids": 117
+}

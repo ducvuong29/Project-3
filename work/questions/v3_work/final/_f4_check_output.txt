@@ -1,0 +1,49 @@
+TARGET F:/RAG/work/questions/v3_work/final/E_exception_final.json
+ITEMS 16
+QUOTES 36 MISMATCH 0 PAGEBAD 0 SPAN 0 ART_MISSING 0
+DUP_IDS_WITH_MASTER_W2_F2 [] DUP_SELF []
+GOLD_PAIR_COLLISIONS NONE
+EVIDENCE_ARTICLE_ALSO_IN_EXCEPTION_ELSEWHERE {}
+LAWS ['126/2014/NĐ-CP', '326/2016/UBTVQH14', '52/2010/QH12', '52/2014/QH13', '60/2014/QH13', '91/2015/QH13']
+LAW 126/2014/NĐ-CP eff 2015-02-15 exp - IN_FORCE True status in_force
+LAW 326/2016/UBTVQH14 eff 2017-01-01 exp - IN_FORCE True status in_force
+LAW 52/2010/QH12 eff 2011-01-01 exp - IN_FORCE True status in_force
+LAW 52/2014/QH13 eff 2015-01-01 exp - IN_FORCE True status in_force
+LAW 60/2014/QH13 eff 2016-01-01 exp 2027-02-28 IN_FORCE True status in_force
+LAW 91/2015/QH13 eff 2017-01-01 exp - IN_FORCE True status in_force
+SIM_CORPUS 1577
+SIM e1-001 TOP [(0.013, 'w2-par-014', 'master'), (0.006, 'alqac_0798', 'master'), (0.005, 'v2-cov-016', 'master')]
+SIM_ALQAC e1-001 0.006 alqac_0798
+SIM e1-002 TOP [(0.012, 'alqac_0017', 'master'), (0.011, 'v2-ver-011', 'master'), (0.011, 'alqac_0424', 'master')]
+SIM_ALQAC e1-002 0.012 alqac_0017
+SIM e1-003 TOP [(0.012, 'w3-ver-010', 'master'), (0.011, 'v2-un-027', 'master'), (0.01, 'alqac_0136', 'master')]
+SIM_ALQAC e1-003 0.01 alqac_0136
+SIM e1-004 TOP [(0.03, 'alqac_0999', 'master'), (0.03, 'alqac_1000', 'master'), (0.024, 'w2-exc-013', 'f2drop')]
+SIM_ALQAC e1-004 0.03 alqac_0999
+SIM e1-005 TOP [(0.005, 'w2-exc-018', 'w2'), (0.005, 'w2-exc-018', 'master'), (0.004, 'alqac_0327', 'master')]
+SIM_ALQAC e1-005 0.004 alqac_0327
+SIM e1-006 TOP [(0.06, 'alqac_0341', 'master'), (0.045, 'alqac_0342', 'master'), (0.019, 'alqac_1020', 'master')]
+SIM_ALQAC e1-006 0.06 alqac_0341
+SIM e1-007 TOP [(0.009, 'w3-ver-006', 'master'), (0.008, 'w2-par-016', 'master'), (0.006, 'alqac_1022', 'master')]
+SIM_ALQAC e1-007 0.006 alqac_1022
+SIM e1-008 TOP [(0.021, 'civ-un-037', 'master'), (0.009, 'w2-exc-009', 'w2'), (0.009, 'w2-exc-009', 'master')]
+SIM_ALQAC e1-008 0.006 alqac_0489
+SIM e2-001 TOP [(0.019, 'civ-ev-040', 'master'), (0.013, 'w2-exc-005', 'f2drop'), (0.013, 'alqac_0367', 'master')]
+SIM_ALQAC e2-001 0.013 alqac_0367
+SIM e2-002 TOP [(0.053, 'civ-cmp-007', 'master'), (0.023, 'civ-ver-014', 'master'), (0.023, 'w1-un-fp-05', 'master')]
+SIM_ALQAC e2-002 0.013 alqac_0803
+SIM e2-003 TOP [(0.027, 'alqac_0445', 'master'), (0.022, 'alqac_0401', 'master'), (0.015, 'w2-par-003', 'master')]
+SIM_ALQAC e2-003 0.027 alqac_0445
+SIM e2-004 TOP [(0.018, 'w2-exc-007', 'w2'), (0.018, 'w2-exc-007', 'master'), (0.012, 'w2-exc-005', 'f2drop')]
+SIM_ALQAC e2-004 0.005 alqac_0096
+SIM e2-005 TOP [(0.031, 'alqac_0011', 'master'), (0.027, 'alqac_0255', 'master'), (0.027, 'alqac_0007', 'master')]
+SIM_ALQAC e2-005 0.031 alqac_0011
+SIM e2-006 TOP [(0.029, 'alqac_0323', 'master'), (0.014, 'alqac_0454', 'master'), (0.01, 'w2-exc-010', 'w2')]
+SIM_ALQAC e2-006 0.029 alqac_0323
+SIM e2-007 TOP [(0.029, 'alqac_0448', 'master'), (0.017, 'civ-conv12#1', 'master'), (0.014, 'v2-par-025', 'master')]
+SIM_ALQAC e2-007 0.029 alqac_0448
+SIM e2-008 TOP [(0.028, 'alqac_0438', 'master'), (0.016, 'alqac_0446', 'master'), (0.014, 'alqac_0437', 'master')]
+SIM_ALQAC e2-008 0.028 alqac_0438
+SCHEMA_CMD C:\Users\PC\AppData\Local\Python\pythoncore-3.14-64\python.exe F:\RAG\work\tools\schema.py F:/RAG/work/questions/v3_work/final/E_exception_final.json --no-split --no-refs
+SCHEMA_RC 0
+16 questions, 0 errors

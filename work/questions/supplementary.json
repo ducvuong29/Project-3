@@ -1,0 +1,634 @@
+[
+  {
+    "id": "sup-001",
+    "question": "Đàn ông nghỉ hưu vào năm 2026 trong điều kiện làm việc bình thường thì tuổi nghỉ hưu là bao nhiêu?",
+    "answer": "61 tuổi 6 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "4",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: bảng khoản 2 Điều 4, cột Lao động nam, dòng \"2026 | 61 tuổi 6 tháng\" | nguồn: https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: high | bảng: Điều 4 khoản 2 (bảng lộ trình theo năm nghỉ hưu); dòng: Lao động nam / 2026"
+  },
+  {
+    "id": "sup-002",
+    "question": "Lao động nữ nghỉ hưu sớm vào năm 2030 thì tuổi thấp nhất được nghỉ hưu là bao nhiêu?",
+    "answer": "53 tuổi 4 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "5",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: bảng khoản 2 Điều 5, cột Lao động nữ, dòng \"2030 | 53 tuổi 4 tháng\" | nguồn: https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: high | bảng: Điều 5 khoản 2 (tuổi nghỉ hưu thấp nhất theo năm); dòng: Lao động nữ / 2030; cả TVPL và bản PDF vnuf đều ghi 53 tuổi 4 tháng"
+  },
+  {
+    "id": "sup-003",
+    "question": "Bố tôi sinh tháng 10 năm 1961, làm việc bình thường, thì được hưởng lương hưu từ tháng nào và nghỉ hưu ở tuổi bao nhiêu?",
+    "answer": "Tuổi nghỉ hưu 60 tuổi 6 tháng; thời điểm hưởng lương hưu tháng 5/2022",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "Phụ lục I",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: Phụ lục I, Lao động nam: \"10 | 1961 | 60 tuổi 6 tháng | 5/2022\" | nguồn: https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: medium | Phụ lục I (Lộ trình tuổi nghỉ hưu trong điều kiện lao động bình thường gắn với tháng, năm sinh tương ứng); dòng: nam, tháng sinh 10, năm 1961. Ô tuổi là ô gộp trong PDF: bản vnuf đọc được \"10 1961 5 2022\", còn nhãn tuổi in lệch dòng. Phải đối chiếu ô gộp trên PDF chính thức"
+  },
+  {
+    "id": "sup-004",
+    "question": "Mẹ tôi sinh tháng 1 năm 1966, làm việc bình thường. Bà nghỉ hưu ở tuổi bao nhiêu và hưởng lương hưu từ khi nào?",
+    "answer": "55 tuổi 4 tháng; hưởng lương hưu từ tháng 6/2021",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "Phụ lục I",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: Phụ lục I, Lao động nữ: \"1 | 1966 | 55 tuổi 4 tháng | 6/2021\" | nguồn: https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: medium | Phụ lục I; dòng: nữ, tháng sinh 1, năm 1966. Bản vnuf đọc được \"1 1966 6 2021\". Nhãn tuổi là ô gộp, phải kiểm tra trên PDF"
+  },
+  {
+    "id": "sup-005",
+    "question": "Công ty cho thuê lại lao động có được cho thuê người làm lái xe không?",
+    "answer": "Có. \"Lái xe\" nằm trong danh mục công việc được cho thuê lại lao động (Phụ lục II, STT 17).",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "145/2020/NĐ-CP",
+        "article_id": "Phụ lục II",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: Phụ lục II \"DANH MỤC CÔNG VIỆC ĐƯỢC THỰC HIỆN CHO THUÊ LẠI LAO ĐỘNG\", dòng 17: \"Lái xe\" | nguồn: https://legalzone.vn/wp-content/uploads/legal-sources/labor-insurance/nghi-dinh-145-2020-nd-cp-lao-dong-phan-2.pdf ; cross-check https://thuvienphapluat.vn/lao-dong-tien-luong/nhung-cong-viec-nao-duoc-phep-cho-thue-lai-lao-dong-13687.html | confidence: high | Phụ lục II; dòng STT 17. Điều 30 NĐ 145 dẫn tới Phụ lục II. Hai nguồn khớp nhau. Có thể đổi thành true_false (Đúng)"
+  },
+  {
+    "id": "sup-006",
+    "question": "Pháp luật hiện cho phép cho thuê lại lao động đối với tổng cộng bao nhiêu loại công việc?",
+    "answer": "20 công việc",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "145/2020/NĐ-CP",
+        "article_id": "Phụ lục II",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: Phụ lục II, dòng cuối STT 20: \"Lái tàu bay, phục vụ trên tàu bay/Bảo dưỡng, sửa chữa tàu bay ... /Giám sát bay\" | nguồn: https://legalzone.vn/wp-content/uploads/legal-sources/labor-insurance/nghi-dinh-145-2020-nd-cp-lao-dong-phan-2.pdf ; cross-check https://thuvienphapluat.vn/lao-dong-tien-luong/nhung-cong-viec-nao-duoc-phep-cho-thue-lai-lao-dong-13687.html | confidence: high | Phụ lục II; đếm số dòng (STT 1-20). Câu hỏi gắn với NĐ 145/2020: cần ghi chú nếu sau này có văn bản sửa Phụ lục II"
+  },
+  {
+    "id": "sup-007",
+    "question": "Cần sa thuộc danh mục chất ma túy nào theo Nghị định 57/2022?",
+    "answer": "Danh mục I (các chất ma túy tuyệt đối cấm sử dụng trong y học và đời sống xã hội), mục ID, STT 1 \"Cần sa và các chế phẩm từ cần sa\"",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "57/2022/NĐ-CP",
+        "article_id": "Phụ lục - Danh mục I",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: Danh mục I, mục ID, STT 1: \"Cần sa và các chế phẩm từ cần sa | | 8063-14-7\" | nguồn: https://caselaw.vn/van-ban-phap-luat/411652-nghi-dinh-so-57-2022-nd-cp-ngay-25-08-2022-cua-chinh-phu-quy-dinh-cac-danh-muc-chat-ma-tuy-va-tien-chat ; cross-check https://thuvienphapluat.vn/van-ban/Van-hoa-Xa-hoi/Nghi-dinh-57-2022-ND-CP-danh-muc-chat-ma-tuy-va-tien-chat-527507.aspx | confidence: high | Phụ lục, Danh mục I, mục ID, dòng STT 1. Hai nguồn khớp. LƯU Ý: NĐ 57/2022 đã bị NĐ 28/2026/NĐ-CP thay thế từ 19/01/2026 (thuvienphapluat EN 693213), nên câu hỏi nêu rõ \"theo Nghị định 57/2022\""
+  },
+  {
+    "id": "sup-008",
+    "question": "Theo Nghị định 74/2024, lương tối thiểu tính theo giờ ở vùng I là bao nhiêu?",
+    "answer": "23.800 đồng/giờ",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "74/2024/NĐ-CP",
+        "article_id": "3",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: bảng khoản 1 Điều 3: \"Vùng I | 4.960.000 | 23.800\" | nguồn: https://vnuf.edu.vn/wp-content/uploads/2024/07/2024_787-788_74-2024-ND-CP.pdf (bản Công báo số 787-788) | confidence: high | bảng: Điều 3 khoản 1; dòng Vùng I, cột mức lương tối thiểu giờ (đồng/giờ). Hiệu lực 01/7/2024. Theo báo chí, mức này đã được điều chỉnh từ 01/01/2026 bởi một nghị định mới (chưa kiểm tra số hiệu), nên giữ cụm \"theo Nghị định 74/2024\". Danh sách địa bàn vùng nằm ở Phụ lục"
+  },
+  {
+    "id": "sup-conv1#2",
+    "question": "Còn nếu hợp đồng của tôi chỉ ký 1 năm thì sao?",
+    "answer": "Ít nhất 30 ngày (hợp đồng xác định thời hạn từ 12 tháng đến 36 tháng).",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "35",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi đang làm theo hợp đồng không thời hạn, nếu muốn tự nghỉ việc thì phải báo trước cho công ty bao lâu?",
+        "answer": "Ít nhất 45 ngày."
+      }
+    ],
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng\" (Điều 35 k1 b); lượt 1: điểm a \"Ít nhất 45 ngày ... không xác định thời hạn\" | nguồn: https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-35 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 | confidence: high | hội thoại conv1, lượt 2"
+  },
+  {
+    "id": "sup-conv1#3",
+    "question": "Thế hợp đồng 6 tháng thì phải báo trước mấy ngày?",
+    "answer": "Ít nhất 03 ngày làm việc.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "35",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi đang làm theo hợp đồng không thời hạn, nếu muốn tự nghỉ việc thì phải báo trước cho công ty bao lâu?",
+        "answer": "Ít nhất 45 ngày."
+      },
+      {
+        "question": "Còn nếu hợp đồng của tôi chỉ ký 1 năm thì sao?",
+        "answer": "Ít nhất 30 ngày."
+      }
+    ],
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"Ít nhất 03 ngày làm việc nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng\" (Điều 35 k1 c) | nguồn: https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-35 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 | confidence: high | hội thoại conv1, lượt 3"
+  },
+  {
+    "id": "sup-conv2#2",
+    "question": "Vậy đăng ký xong thì được tạm trú tối đa bao lâu?",
+    "answer": "Tối đa 02 năm và có thể gia hạn nhiều lần.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "68/2020/QH14",
+        "article_id": "27",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Em lên thành phố khác để đi học thì ở bao lâu mới phải đăng ký tạm trú?",
+        "answer": "Từ 30 ngày trở lên thì phải đăng ký tạm trú."
+      }
+    ],
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"Thời hạn tạm trú tối đa là 02 năm và có thể tiếp tục gia hạn nhiều lần\" (Điều 27 k2); lượt 1: Điều 27 k1 \"từ 30 ngày trở lên thì phải thực hiện đăng ký tạm trú\" | nguồn: https://hethongphapluat.com/luat-cu-tru-2020/dieu-27 ; cross-check https://thuvienphapluat.vn/van-ban/quyen-dan-su/Luat-68-2020-QH14-cu-tru-435315.aspx | confidence: high | hội thoại conv2, lượt 2"
+  },
+  {
+    "id": "sup-conv2#3",
+    "question": "Còn muốn gia hạn thì phải làm trước khi hết hạn bao lâu?",
+    "answer": "Trong thời hạn 15 ngày trước ngày kết thúc thời hạn tạm trú đã đăng ký.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "68/2020/QH14",
+        "article_id": "28",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Em lên thành phố khác để đi học thì ở bao lâu mới phải đăng ký tạm trú?",
+        "answer": "Từ 30 ngày trở lên thì phải đăng ký tạm trú."
+      },
+      {
+        "question": "Vậy đăng ký xong thì được tạm trú tối đa bao lâu?",
+        "answer": "Tối đa 02 năm và có thể gia hạn nhiều lần."
+      }
+    ],
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"Trong thời hạn 15 ngày trước ngày kết thúc thời hạn tạm trú đã đăng ký, công dân phải làm thủ tục gia hạn tạm trú.\" (Điều 28 k3) | nguồn: https://hethongphapluat.com/luat-cu-tru-2020/dieu-28 ; cross-check https://thuvienphapluat.vn/van-ban/quyen-dan-su/Luat-68-2020-QH14-cu-tru-435315.aspx | confidence: high | hội thoại conv2, lượt 3"
+  },
+  {
+    "id": "sup-conv3#2",
+    "question": "Còn với người lao động chưa thành niên thì sao?",
+    "answer": "14 ngày làm việc.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "113",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Làm đủ 12 tháng cho một công ty, công việc bình thường, thì được nghỉ phép năm bao nhiêu ngày?",
+        "answer": "12 ngày làm việc, hưởng nguyên lương."
+      }
+    ],
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"14 ngày làm việc đối với người lao động chưa thành niên, lao động là người khuyết tật, người làm nghề, công việc nặng nhọc, độc hại, nguy hiểm\" (Điều 113 k1 b) | nguồn: https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-113 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 | confidence: high | hội thoại conv3, lượt 2. Nguồn chính chỉ một trang (hethongphapluat). Hai nguồn TVPL bị cắt trước Điều 113"
+  },
+  {
+    "id": "sup-conv3#3",
+    "question": "Thế người làm nghề đặc biệt nặng nhọc, độc hại thì được mấy ngày?",
+    "answer": "16 ngày làm việc.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "113",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Làm đủ 12 tháng cho một công ty, công việc bình thường, thì được nghỉ phép năm bao nhiêu ngày?",
+        "answer": "12 ngày làm việc, hưởng nguyên lương."
+      },
+      {
+        "question": "Còn với người lao động chưa thành niên thì sao?",
+        "answer": "14 ngày làm việc."
+      }
+    ],
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"16 ngày làm việc đối với người làm nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm.\" (Điều 113 k1 c) | nguồn: https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-113 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 | confidence: high | hội thoại conv3, lượt 3"
+  },
+  {
+    "id": "sup-015",
+    "question": "Thời hiệu để kiện ra tòa về tranh chấp hợp đồng và thời hiệu khởi kiện theo thủ tục trọng tài thương mại có giống nhau không?",
+    "answer": "Không. Kiện ra Tòa án về tranh chấp hợp đồng: 03 năm (BLDS 2015 Điều 429). Khởi kiện theo thủ tục trọng tài: 02 năm (Luật TTTM 2010 Điều 33), trừ khi luật chuyên ngành có quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "91/2015/QH13",
+        "article_id": "429",
+        "start_page": null,
+        "end_page": null
+      },
+      {
+        "file": null,
+        "law_id": "54/2010/QH12",
+        "article_id": "33",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: BLDS Đ429: \"Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm\"; TTTM Đ33: \"thời hiệu khởi kiện theo thủ tục trọng tài là 02 năm, kể từ thời điểm quyền và lợi ích hợp pháp bị xâm phạm\" | nguồn: https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-429 ; https://hethongphapluat.com/luat-trong-tai-thuong-mai-2010/dieu-33 ; cross-check https://thuvienphapluat.vn/van-ban/thu-tuc-to-tung/Luat-Trong-tai-thuong-mai-2010-108083.aspx | confidence: high | Mốc tính khác nhau: BLDS tính từ ngày biết hoặc phải biết quyền bị xâm phạm; TTTM tính từ thời điểm quyền bị xâm phạm"
+  },
+  {
+    "id": "sup-016",
+    "question": "Khi chấm dứt hợp đồng lao động không xác định thời hạn, thời gian báo trước của người lao động và của công ty có khác nhau không?",
+    "answer": "Không khác. Cả hai đều phải báo trước ít nhất 45 ngày (Điều 35 k1 a với người lao động; Điều 36 k2 a với người sử dụng lao động, khi chấm dứt theo các trường hợp tại điểm a, b, c, đ, g khoản 1 Điều 36).",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "35",
+        "start_page": null,
+        "end_page": null
+      },
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "36",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: Đ35 k1a: \"Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn\"; Đ36 k2a: \"Ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn\" | nguồn: https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-35 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 ; https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-36 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 | confidence: high"
+  },
+  {
+    "id": "sup-017",
+    "question": "Thời gian tập sự của viên chức và thời gian thử việc tối đa với công việc cần trình độ cao đẳng trở lên theo Bộ luật Lao động khác nhau thế nào?",
+    "answer": "Viên chức tập sự từ 03 tháng đến 12 tháng (Luật Viên chức Điều 27 k2). Thử việc với công việc cần trình độ cao đẳng trở lên: không quá 60 ngày (BLLĐ 2019 Điều 25 k2).",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "58/2010/QH12",
+        "article_id": "27",
+        "start_page": null,
+        "end_page": null
+      },
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "25",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: VC Đ27 k2: \"Thời gian tập sự từ 03 tháng đến 12 tháng và phải được quy định trong hợp đồng làm việc\"; BLLĐ Đ25 k2: \"Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên\" | nguồn: https://hethongphapluat.com/luat-vien-chuc-2010/dieu-27 ; cross-check https://thuvienphapluat.vn/van-ban/bo-may-hanh-chinh/Luat-vien-chuc-2010-115271.aspx ; https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-25 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 | confidence: high | Kiểm tra xem bản Luật Viên chức trong corpus là bản gốc 2010 hay bản đã sửa bởi Luật 52/2019/QH14. Các nguồn đã đọc không hiển thị sửa đổi cho Đ27"
+  },
+  {
+    "id": "sup-018",
+    "question": "Bộ luật Lao động và Nghị định 135/2020 có ghi giống nhau về năm tuổi nghỉ hưu đạt mức cuối cùng (nam 62, nữ 60) không?",
+    "answer": "Có. Cả hai đều ghi nam đủ 62 tuổi vào năm 2028 và nữ đủ 60 tuổi vào năm 2035, với mốc khởi đầu từ năm 2021 là nam 60 tuổi 03 tháng, nữ 55 tuổi 04 tháng.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "169",
+        "start_page": null,
+        "end_page": null
+      },
+      {
+        "file": null,
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "4",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: BLLĐ Đ169 k2: \"cho đến khi đủ 62 tuổi đối với lao động nam vào năm 2028 và đủ 60 tuổi đối với lao động nữ vào năm 2035\"; NĐ135 Đ4 k1: \"cho đến khi đủ 62 tuổi vào năm 2028 ... đủ 60 tuổi vào năm 2035\" | nguồn: https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-169 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 ; https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: high | đây là so sánh luật với nghị định hướng dẫn"
+  },
+  {
+    "id": "sup-019",
+    "question": "Luật cho phép nghỉ hưu sớm tối đa bao nhiêu tuổi, và theo Nghị định 135 thì từ năm 2028 tuổi nghỉ hưu thấp nhất của nam là bao nhiêu?",
+    "answer": "BLLĐ Điều 169 k3: được nghỉ hưu ở tuổi thấp hơn nhưng không quá 05 tuổi so với tuổi nghỉ hưu bình thường. NĐ 135 Điều 5 k2: từ năm 2028 trở đi, tuổi nghỉ hưu thấp nhất của nam là 57 tuổi (tức 62 − 5).",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "45/2019/QH14",
+        "article_id": "169",
+        "start_page": null,
+        "end_page": null
+      },
+      {
+        "file": null,
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "5",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: BLLĐ Đ169 k3: \"có thể nghỉ hưu ở tuổi thấp hơn nhưng không quá 05 tuổi so với quy định tại khoản 2 Điều này\"; NĐ135 Đ5 bảng: \"Từ năm 2028 trở đi | 57 tuổi\" | nguồn: https://hethongphapluat.com/bo-luat-lao-dong-2019/dieu-169 ; cross-check https://pbgdpl.cantho.gov.vn/attachment/261 / thuvienphapluat Bo-Luat-lao-dong-2019-333670 ; https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: high | Áp dụng cho các đối tượng tại Đ169 k3: suy giảm khả năng lao động, làm nghề đặc biệt nặng nhọc, độc hại, nguy hiểm, v.v."
+  },
+  {
+    "id": "sup-020",
+    "question": "Mức ký quỹ kinh doanh lữ hành nội địa theo Nghị định 168/2017 ban đầu và theo Nghị định 94/2021 khác nhau thế nào?",
+    "answer": "NĐ 168/2017 (Điều 14 k1): 100.000.000 đồng. NĐ 94/2021 (sửa Điều 14): 20.000.000 đồng, áp dụng đến hết ngày 31/12/2023; từ 01/01/2024 áp dụng lại mức tại Điều 14 NĐ 168/2017.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "14",
+        "start_page": null,
+        "end_page": null
+      },
+      {
+        "file": null,
+        "law_id": "94/2021/NĐ-CP",
+        "article_id": "1",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: NĐ168 Đ14 k1: \"Mức ký quỹ kinh doanh dịch vụ lữ hành nội địa: 100.000.000 (một trăm triệu) đồng\"; NĐ94 Đ1: \"... nội địa: 20.000.000 (hai mươi triệu) đồng\" | nguồn: https://hethongphapluat.com/nghi-dinh-168-2017-nd-cp-ve-huong-dan-luat-du-lich.html ; https://thuvienphapluat.vn/van-ban/Van-hoa-Xa-hoi/Nghi-dinh-94-2021-ND-CP-sua-doi-Dieu-14-Nghi-dinh-168-2017-ND-CP-492691.aspx | confidence: medium | Mỗi văn bản chỉ có một nguồn (không phải cổng chính thức). Chỉ dùng nếu NĐ 168/2017 và NĐ 94/2021 có trong corpus. Nếu không có, thay bằng câu dự phòng (xem báo cáo)"
+  },
+  {
+    "id": "sup-021",
+    "question": "Lệ phí đăng ký tạm trú qua mạng hiện nay là bao nhiêu tiền?",
+    "answer": "7.000 đồng/lần đăng ký (nộp trực tuyến); nộp trực tiếp là 15.000 đồng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "75/2022/TT-BTC",
+        "article_id": "Biểu mức thu",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": null,
+    "notes": "ĐỔI LOẠI (bởi điều phối): bản nháp ghi unanswerable nhưng corpus có 75/2022/TT-BTC (biểu mức thu lệ phí cư trú: tạm trú 15.000/7.000). Cần kiểm trên PDF và kiểm Thông tư 117/2026/TT-BTC (miễn, giảm phí) nếu nhóm thêm vào corpus. | ghi chú gốc: lý do: Luật Cư trú 2020 không quy định mức lệ phí. Mức lệ phí nằm trong thông tư của Bộ Tài chính, không có trong corpus. NĐ 62/2021 cũng không quy định lệ phí: Phụ lục duy nhất của nó là mẫu giấy xác nhận nơi đậu, đỗ phương tiện | confidence: medium (cần grep corpus PDF để khẳng định không có)"
+  },
+  {
+    "id": "sup-022",
+    "question": "Không đăng ký tạm trú thì bị phạt hành chính bao nhiêu tiền?",
+    "answer": "Không có thông tin trong tài liệu",
+    "answer_type": "unanswerable",
+    "evidence": [],
+    "question_type": "unanswerable",
+    "source": "self_written",
+    "split": null,
+    "notes": "lý do: Mức phạt vi phạm hành chính về cư trú nằm trong nghị định xử phạt (lĩnh vực an ninh, trật tự), không nằm trong Luật Cư trú. Câu này trở thành trả lời được nếu nghị định xử phạt được đưa vào corpus | confidence: medium (cần grep corpus PDF để khẳng định không có)"
+  },
+  {
+    "id": "sup-023",
+    "question": "Học phí đại học công lập năm học 2025-2026 tối đa là bao nhiêu một tháng?",
+    "answer": "Không có thông tin trong tài liệu",
+    "answer_type": "unanswerable",
+    "evidence": [],
+    "question_type": "unanswerable",
+    "source": "self_written",
+    "split": null,
+    "notes": "XUNG ĐỘT CẦN KIỂM (bởi điều phối): corpus có 238/2025/NĐ-CP về học phí; nếu nghị định này có khung học phí đại học công lập thì câu này TRẢ LỜI ĐƯỢC -> đổi thành câu table hoặc thay câu không trả lời được khác. | ghi chú gốc: lý do: Luật Giáo dục 2019 không quy định mức học phí cụ thể. Khung học phí nằm ở nghị định riêng về học phí, không có trong corpus | confidence: medium (cần grep corpus PDF để khẳng định không có)"
+  },
+  {
+    "id": "sup-024",
+    "question": "Muốn đổi bằng lái xe Việt Nam sang giấy phép lái xe quốc tế thì cần những giấy tờ gì?",
+    "answer": "Không có thông tin trong tài liệu",
+    "answer_type": "unanswerable",
+    "evidence": [],
+    "question_type": "unanswerable",
+    "source": "self_written",
+    "split": null,
+    "notes": "lý do: Đây là lĩnh vực giao thông đường bộ, nằm ngoài toàn bộ 12 văn bản lõi và các nghị định hướng dẫn được liệt kê | confidence: medium (cần grep corpus PDF để khẳng định không có)"
+  },
+  {
+    "id": "sup-025",
+    "question": "Tiền thưởng Tết có phải đóng thuế thu nhập cá nhân không, tính theo cách nào?",
+    "answer": "Không có thông tin trong tài liệu",
+    "answer_type": "unanswerable",
+    "evidence": [],
+    "question_type": "unanswerable",
+    "source": "self_written",
+    "split": null,
+    "notes": "lý do: Thuế thu nhập cá nhân thuộc Luật Thuế TNCN, không có trong corpus. BLLĐ 2019 có điều về thưởng (Điều 104) nhưng không quy định thuế | confidence: medium (cần grep corpus PDF để khẳng định không có)"
+  },
+  {
+    "id": "sup-026",
+    "question": "Mức lương cơ sở để tính lương cho viên chức hiện nay là bao nhiêu?",
+    "answer": "Không có thông tin trong tài liệu",
+    "answer_type": "unanswerable",
+    "evidence": [],
+    "question_type": "unanswerable",
+    "source": "self_written",
+    "split": null,
+    "notes": "lý do: Luật Viên chức không ghi mức lương cơ sở. Mức này nằm trong nghị định về lương cơ sở, không có trong corpus. Câu này dễ nhầm với lương tối thiểu vùng (NĐ 74/2024), là khái niệm khác: một hệ thống tốt phải từ chối trả lời chứ không được trả lời bằng số của lương tối thiểu vùng | confidence: medium (cần grep corpus PDF để khẳng định không có)"
+  },
+  {
+    "id": "sup-027",
+    "question": "Con trai 19 tuổi đã đủ tuổi kết hôn theo Luật Hôn nhân và gia đình 2014. Đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "alqac",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên\" (Điều 8 k1 a) | nguồn: https://hethongphapluat.com/luat-hon-nhan-va-gia-dinh-2014/dieu-8 ; cross-check https://thuvienphapluat.vn/van-ban/quyen-dan-su/luat-hon-nhan-va-gia-dinh-2014-238640.aspx | confidence: high"
+  },
+  {
+    "id": "sup-028",
+    "question": "Người chồng có quyền yêu cầu ly hôn khi vợ đang nuôi con mới 10 tháng tuổi. Đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "alqac",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"Chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.\" (Điều 51 k3) | nguồn: https://hethongphapluat.com/luat-hon-nhan-va-gia-dinh-2014/dieu-51 ; cross-check https://thuvienphapluat.vn/van-ban/quyen-dan-su/luat-hon-nhan-va-gia-dinh-2014-238640.aspx | confidence: high"
+  },
+  {
+    "id": "sup-029",
+    "question": "Phim được dán nhãn T16 thì được phổ biến cho người xem từ bao nhiêu tuổi?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Từ đủ 13 tuổi trở lên",
+      "B": "Từ đủ 16 tuổi trở lên",
+      "C": "Từ đủ 18 tuổi trở lên",
+      "D": "Mọi độ tuổi nếu có cha mẹ đi cùng"
+    },
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "05/2022/QH15",
+        "article_id": "32",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "alqac",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"Phim được phổ biến đến người xem từ đủ 16 tuổi trở lên;\" (Điều 32 k1 c) | nguồn: https://hethongphapluat.com/luat-dien-anh-2022/dieu-32 ; cross-check https://thuvienphapluat.vn/van-ban/van-hoa-xa-hoi/Luat-Dien-anh-2022-486445.aspx | confidence: high"
+  },
+  {
+    "id": "sup-030",
+    "question": "Người nghiện ma túy từ đủ 12 đến dưới 18 tuổi bị đưa vào cơ sở cai nghiện bắt buộc trong thời hạn bao lâu?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Từ đủ 03 tháng đến 06 tháng",
+      "B": "Từ đủ 06 tháng đến 12 tháng",
+      "C": "Từ đủ 12 tháng đến 24 tháng",
+      "D": "01 năm"
+    },
+    "evidence": [
+      {
+        "file": null,
+        "law_id": "73/2021/QH14",
+        "article_id": "33",
+        "start_page": null,
+        "end_page": null
+      }
+    ],
+    "question_type": "alqac",
+    "source": "self_written",
+    "split": null,
+    "notes": "trích: \"Thời hạn cai nghiện ma túy bắt buộc đối với người nghiện ma túy từ đủ 12 tuổi đến dưới 18 tuổi là từ đủ 06 tháng đến 12 tháng.\" (Điều 33 k3) | nguồn: https://hethongphapluat.com/luat-phong-chong-ma-tuy-2021/dieu-33 ; cross-check https://thuvienphapluat.vn/van-ban/trach-nhiem-hinh-su/luat-phong-chong-ma-tuy-2021-445185.aspx | confidence: high | phương án D (01 năm) là bẫy: đó là thời hạn quản lý người sử dụng trái phép chất ma túy tại Điều 23 k2"
+  }
+]

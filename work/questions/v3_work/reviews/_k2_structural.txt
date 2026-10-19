@@ -1,0 +1,49 @@
+TARGET 215 PATCH 214 SKIPPED 1
+missing from patch: ['alqac_0541']
+extra in patch: []
+skipped not in target: []
+patch ids not matching target constraints: 0
+split counts patch: Counter({'test': 146, 'dev': 68})
+split counts target: Counter({'test': 146, 'dev': 69})
+law_id counts patch: Counter({'91/2015/QH13': 208, '52/2014/QH13': 6})
+
+SHAPE ERRORS 0
+DUP ITEMS 0 []
+BULLETS 743 with citation 743 without citation 0
+bullets citing only article(s) != evidence article: 7
+  ('alqac_1102', '180', ['181'], 'Đối lập với chiếm hữu không ngay tình: người chiếm hữu biết hoặc phải biết rằng mình không có quyền đối với tài sản đang chiếm hữu (Điều 181 BLDS 2015)')
+  ('alqac_1103', '181', ['180'], 'Đối lập với chiếm hữu ngay tình: người chiếm hữu có căn cứ để tin rằng mình có quyền đối với tài sản đang chiếm hữu (Điều 180 BLDS 2015)')
+  ('alqac_1378', '18', ['16'], 'Mọi cá nhân đều có năng lực pháp luật dân sự như nhau (Điều 16 khoản 2 BLDS 2015)')
+  ('alqac_1379', '19', ['20'], 'Người thành niên có năng lực hành vi dân sự đầy đủ, trừ trường hợp quy định tại các điều 22, 23 và 24 của Bộ luật này (Điều 20 khoản 2 BLDS 2015)')
+  ('alqac_1380', '20', ['21'], 'Người chưa thành niên là người chưa đủ mười tám tuổi (Điều 21 khoản 1 BLDS 2015)')
+  ('alqac_1381', '20', ['22', '23', '24'], 'Các trường hợp ngoại lệ gồm: mất năng lực hành vi dân sự (Điều 22), người có khó khăn trong nhận thức, làm chủ hành vi (Điều 23) và người bị hạn chế năng lực hà')
+  ('alqac_1420', '81', ['74'], 'Pháp nhân có tài sản độc lập với cá nhân, pháp nhân khác và tự chịu trách nhiệm bằng tài sản của mình (Điều 74 khoản 1 điểm c BLDS 2015)')
+no-citation bullets:
+
+bullet-question Jaccard >=0.5: 114
+  ('alqac_0305', 0.64, 'Trong thời hạn 15 ngày kể từ ngày có người giám hộ mới, người đã thực hiện việc giám hộ phải chuyển giao giám hộ cho người thay thế mình (Đi')
+  ('alqac_0401', 0.74, 'Con sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân (Điều 88 kh')
+  ('alqac_0455', 0.57, 'Người mẹ nhờ mang thai hộ được hưởng chế độ thai sản theo pháp luật về lao động và bảo hiểm xã hội từ thời điểm nhận con (Điều 98 khoản 2 Lu')
+  ('alqac_0456', 0.59, 'Nhà nước và xã hội khuyến khích việc hòa giải ở cơ sở khi vợ, chồng có yêu cầu ly hôn (Điều 52 Luật HNGĐ 2014)')
+  ('alqac_0542', 0.53, 'Sau 06 tháng kể từ ngày thông báo công khai thì quyền sở hữu gia súc và số gia súc sinh ra trong thời gian nuôi giữ thuộc về người bắt được ')
+  ('alqac_0544', 0.71, 'Mặt dưới mái che cửa sổ quay ra đường đi chung phải cách mặt đất từ 2,5 mét trở lên (Điều 178 khoản 2)')
+  ('alqac_0994', 0.5, 'Không xác định hoặc xác định không rõ ràng thời gian thanh toán thì bên mua phải thanh toán ngay (Điều 434 khoản 3 BLDS 2015)')
+  ('alqac_0995', 0.52, 'Trường hợp bên bán giao tài sản với số lượng nhiều hơn số lượng đã thỏa thuận (Điều 437 khoản 1 BLDS 2015)')
+  ('alqac_0997', 0.5, 'Các bên chỉ thỏa thuận về thời hạn giao tài sản thì thời hạn thanh toán tiền được xác định tương ứng với thời hạn giao tài sản (Điều 440 kho')
+  ('alqac_0999', 0.5, 'Đối với hợp đồng mua bán tài sản mà pháp luật quy định tài sản đó phải đăng ký quyền sở hữu, bên bán chịu rủi ro cho đến khi hoàn thành thủ ')
+  ('alqac_1008', 0.55, 'Hợp đồng tặng cho bất động sản có hiệu lực kể từ thời điểm đăng ký nếu bất động sản phải đăng ký quyền sở hữu theo quy định của luật (Điều 4')
+  ('alqac_1008', 0.55, 'Nếu bất động sản không phải đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm chuyển giao tài sản (Điều 459 khoản 2)')
+  ('alqac_1010', 0.52, 'Không có thỏa thuận về thời hạn trả tiền thuê thì thời hạn được xác định theo tập quán nơi trả tiền (Điều 481 khoản 1 BLDS 2015)')
+  ('alqac_1010', 0.55, 'Không thể xác định được thời hạn theo tập quán thì bên thuê phải trả tiền khi trả lại tài sản thuê (Điều 481 khoản 1)')
+  ('alqac_1017', 0.5, 'Khi bên nhận gia công chậm giao sản phẩm mà có rủi ro đối với sản phẩm gia công thì phải bồi thường thiệt hại xảy ra cho bên đặt gia công (Đ')
+bullet text is substring of question: 15
+  ('alqac_1075', 'Hợp đồng hoặc hành vi pháp lý đơn phương làm phát sinh, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự (Điều 116)')
+  ('alqac_1094', 'Quyền sở hữu bao gồm quyền chiếm hữu (Điều 158 BLDS 2015)')
+  ('alqac_1095', 'Quyền sở hữu bao gồm quyền chiếm hữu (Điều 158 BLDS 2015)')
+  ('alqac_1096', 'Quyền sở hữu bao gồm quyền sử dụng (Điều 158)')
+  ('alqac_1097', 'Quyền khác đối với tài sản bao gồm quyền hưởng dụng (Điều 159 khoản 2 điểm b)')
+  ('alqac_1098', 'Quyền khác đối với tài sản bao gồm quyền đối với bất động sản liền kề (Điều 159 khoản 2 điểm a)')
+  ('alqac_1099', 'Quyền khác đối với tài sản bao gồm quyền đối với bất động sản liền kề (Điều 159 khoản 2 điểm a)')
+  ('alqac_1127', 'Chủ sở hữu tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo quy định của pháp luật (Điều 224 BLDS 2015)')
+  ('alqac_1128', 'Người sử dụng tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo quy định của pháp luật (Điều 224 BLDS 2015)')
+  ('alqac_1129', 'Chủ sở hữu tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo thỏa thuận (Điều 224 BLDS 2015)')

@@ -1,0 +1,43 @@
+====================================================================================================
+ID alqac_1077 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.647 leak=0.608 cite_odd=['117']
+QUESTION: Trừ trường hợp Bộ luật dân sự 2015 có quy định khác, giao dịch dân sự không có một trong các điều kiện được quy định tại điều nào của Bộ luật này thì vô hiệu?
+GOLD: Điều 117
+KEY_FACTS:
+  b0: Giao dịch dân sự không có một trong các điều kiện được quy định tại Điều 117 của Bộ luật này thì vô hiệu (Điều 122 BLDS 2015)
+  b1: Trừ trường hợp Bộ luật Dân sự có quy định khác (Điều 122)
+  b2: Điều kiện có hiệu lực của giao dịch dân sự được quy định tại Điều 117 BLDS 2015 (Điều 122)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "122", "start_page": 34, "end_page": 34}]
+--- ARTICLE 122 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 122. Giao dịch dân sự vô hiệu Giao dịch dân sự không có một trong các điều kiện được quy định tại Điều 117 của Bộ luật này thì vô hiệu, trừ trường hợp Bộ luật này có quy định khác. 
+--- CITED ARTICLE 117 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 117. Điều kiện có hiệu lực của giao dịch dân sự 1. Giao dịch dân sự có hiệu lực khi có đủ các điều kiện sau đây: a) Chủ thể có năng lực pháp luật dân sự, năng lực hành vi dân sự phù hợp với giao dịch dân sự được xác lập; b) Chủ thể tham gia giao dịch dân sự hoàn toàn tự nguyện; c) Mục đích và nội dung của giao dịch dân sự không vi phạm điều cấm của luật, không trái đạo đức xã hội. 2. Hình thức của giao dịch dân sự là điều kiện có hiệu lực của giao dịch dân sự trong trường hợp luật có quy định. 
+
+====================================================================================================
+ID alqac_1401 | split=dev | domain=dan_su | n_bullets=4
+METRICS: gold_recall=0.944 gold_verbatim=False trigram=0.632 leak=0.447 cite_odd=[]
+QUESTION: Theo Điều 34, Bộ luật dân sự 2015, cá nhân bị thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín thì ngoài quyền yêu cầu bác bỏ thông tin đó còn có quyền gì?
+GOLD: yêu cầu người đưa ra thông tin xin lỗi, cải chính công khai và bồi thường thiệt hại.
+KEY_FACTS:
+  b0: Yêu cầu người đưa ra thông tin xin lỗi (Điều 34 khoản 5 BLDS 2015)
+  b1: Yêu cầu cải chính công khai (Điều 34 khoản 5)
+  b2: Yêu cầu bồi thường thiệt hại (Điều 34 khoản 5)
+  b3: Ngoài quyền yêu cầu bác bỏ thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín (Điều 34 khoản 5)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "34", "start_page": 11, "end_page": 11}]
+--- ARTICLE 34 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 34. Quyền được bảo vệ danh dự, nhân phẩm, uy tín 1. Danh dự, nhân phẩm, uy tín của cá nhân là bất khả xâm phạm và được pháp luật bảo vệ. 2. Cá nhân có quyền yêu cầu Tòa án bác bỏ thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của mình. Việc bảo vệ danh dự, nhân phẩm, uy tín có thể được thực hiện sau khi cá nhân chết theo yêu cầu của vợ, chồng hoặc con thành niên; trường hợp không có những người này thì theo yêu cầu của cha, mẹ của người đã chết, trừ trường hợp luật liên quan có quy định khác. 3. Thông tin ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của cá nhân được đăng tải trên phương tiện thông tin đại chúng nào thì phải được gỡ bỏ, cải chính bằng chính phương tiện thông tin đại chúng đó. Nếu thông tin này được cơ quan, tổ chức, cá nhân cất giữ thì phải được hủy bỏ. 4. Trường hợp không xác định được người đã đưa tin ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín của mình thì người bị đưa tin có quyền yêu cầu Tòa án tuyên bố thông tin đó là không đúng. 5. Cá nhân bị thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín thì ngoài quyền yêu cầu bác bỏ thông tin đó còn có quyền yêu cầu người đưa ra thông tin xin lỗi, cải chính công khai và bồi thường thiệt hại. 
+
+====================================================================================================
+ID alqac_1020 | split=test | domain=dan_su | n_bullets=3
+METRICS: gold_recall=1.0 gold_verbatim=True trigram=0.78 leak=0.347 cite_odd=['236']
+QUESTION: Nghĩa vụ của người chiếm hữu, người sử dụng tài sản, người được hưởng lợi về tài sản mà không có căn cứ pháp luật và không ngay tình?
+GOLD: hoàn trả hoa lợi, lợi tức thu được từ thời điểm chiếm hữu, sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật
+KEY_FACTS:
+  b0: Người chiếm hữu, sử dụng tài sản, người được lợi về tài sản mà không có căn cứ pháp luật và không ngay tình thì phải hoàn trả hoa lợi, lợi tức thu được từ thời điểm chiếm hữu, sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật (Điều 581 khoản 1 BLDS 2015)
+  b1: Người chiếm hữu, sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình thì phải hoàn trả hoa lợi, lợi tức thu được từ thời điểm người đó biết hoặc phải biết việc chiếm hữu, sử dụng, được lợi không có căn cứ pháp luật (Điều 581 khoản 2)
+  b2: Trừ trường hợp quy định tại Điều 236 của Bộ luật này (Điều 581 khoản 2)
+EVIDENCE: [{"file": "core_91-2015-QH13_bo-luat-dan-su.pdf", "law_id": "91/2015/QH13", "article_id": "581", "start_page": 144, "end_page": 144}]
+--- ARTICLE 581 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 581. Nghĩa vụ hoàn trả hoa lợi, lợi tức 1. Người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản mà không có căn cứ pháp luật và không ngay tình thì phải hoàn trả hoa lợi, lợi tức thu được từ thời điểm chiếm hữu, sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật. 2. Người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản mà không có căn cứ pháp luật nhưng ngay tình thì phải hoàn trả hoa lợi, lợi tức thu được từ thời điểm người đó biết hoặc phải biết việc chiếm hữu, sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật, trừ trường hợp quy định tại Điều 236 của Bộ luật này. 
+--- CITED ARTICLE 236 (core_91-2015-QH13_bo-luat-dan-su.pdf) ---
+Điều 236. Xác lập quyền sở hữu theo thời hiệu do chiếm hữu, được lợi về tài sản không có căn cứ pháp luật Người chiếm hữu, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác. Tiểu mục 2 CHẤM DỨT QUYỀN SỞ HỮU 

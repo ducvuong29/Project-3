@@ -1,0 +1,376 @@
+[
+  {
+    "id": "tbl-001",
+    "question": "Từ 01/01/2026, mức lương tối thiểu giờ áp dụng đối với người lao động làm việc ở địa bàn vùng III là bao nhiêu?",
+    "answer": "20.000 đồng/giờ (Nghị định 293/2025/NĐ-CP, Điều 3 khoản 1).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Vùng III",
+      "20.000 đồng/giờ"
+    ],
+    "evidence": [
+      {
+        "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+        "law_id": "293/2025/NĐ-CP",
+        "article_id": "3",
+        "clause": "1",
+        "start_page": 2,
+        "end_page": 2,
+        "quote": "Mức lương tối thiểu tháng (Đơn vị: đồng/tháng) Mức lương tối thiểu giờ (Đơn vị: đồng/giờ) Vùng I 5.310.000 25.500 Vùng II 4.730.000 22.700 Vùng III 4.140.000 20.000"
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "Bảng Điều 3.1: hàng 'Vùng III', cột 'Mức lương tối thiểu giờ' = 20.000 (cột tháng = 4.140.000 là cột gây nhiễu)."
+  },
+  {
+    "id": "tbl-002",
+    "question": "Một doanh nghiệp hoạt động tại phường Cam Đường, tỉnh Lào Cai thì từ 01/01/2026 mức lương tối thiểu tháng áp dụng là bao nhiêu?",
+    "answer": "Phường Cam Đường thuộc vùng II nên mức lương tối thiểu tháng là 4.730.000 đồng/tháng (Nghị định 293/2025/NĐ-CP).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "vùng II",
+      "4.730.000 đồng/tháng"
+    ],
+    "evidence": [
+      {
+        "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+        "law_id": "293/2025/NĐ-CP",
+        "article_id": "Phụ lục (mục 7 - Tỉnh Lào Cai)",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "7. Tỉnh Lào Cai - Vùng II, gồm các phường Cam Đường, Lào Cai và các xã Cốc San, Hợp Thành, Gia Phú."
+      },
+      {
+        "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+        "law_id": "293/2025/NĐ-CP",
+        "article_id": "3",
+        "clause": "1",
+        "start_page": 2,
+        "end_page": 2,
+        "quote": "Mức lương tối thiểu tháng (Đơn vị: đồng/tháng) Mức lương tối thiểu giờ (Đơn vị: đồng/giờ) Vùng I 5.310.000 25.500 Vùng II 4.730.000 22.700"
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "Hai bước: tra Phụ lục (Lào Cai, dòng Vùng II có phường Cam Đường) rồi tra bảng Điều 3.1 (hàng Vùng II, cột mức lương tháng)."
+  },
+  {
+    "id": "tbl-003",
+    "question": "Mức trần học phí năm học 2026 - 2027 đối với nhóm ngành công nghệ thông tin ở cơ sở giáo dục đại học công lập chưa tự bảo đảm chi thường xuyên là bao nhiêu?",
+    "answer": "2.090 nghìn đồng/người học/tháng (khoảng 2,09 triệu đồng) theo Nghị định 238/2025/NĐ-CP, Điều 10 khoản 1 điểm a.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "2.090 nghìn đồng/người học/tháng",
+      "năm học 2026 - 2027"
+    ],
+    "evidence": [
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "10",
+        "clause": "1.a",
+        "start_page": 10,
+        "end_page": 10,
+        "quote": "5 Toán, thống kê máy tính, công nghệ thông tin, công nghệ kỹ thuật, kỹ thuật, sản xuất và chế biến, kiến trúc và xây dựng, nông lâm nghiệp và thủy sản, thú y 746, 748, 751, 752, 754, 758, 762, 764 1.850 2.090"
+      },
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "10",
+        "clause": "1.a",
+        "start_page": 10,
+        "end_page": 10,
+        "quote": "Đơn vị: Nghìn đồng/người học/tháng TT Tên ngành Mã ngành Năm học 2025 - 2026 Năm học 2026 - 2027 1 Khoa học giáo dục và đào tạo giáo viên 714 1.590 1.790"
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "Bảng Điều 10.1.a: hàng STT 5 (Toán, thống kê máy tính, CNTT, ...), cột 'Năm học 2026 - 2027' = 2.090 (cột 2025 - 2026 = 1.850). Đơn vị nghìn đồng/người học/tháng."
+  },
+  {
+    "id": "tbl-004",
+    "question": "Khung học phí năm học 2025 - 2026 đối với trung học phổ thông công lập chưa tự bảo đảm chi thường xuyên (mức sàn - mức trần) là bao nhiêu?",
+    "answer": "Từ 100 đến 650 nghìn đồng/người học/tháng (Nghị định 238/2025/NĐ-CP, Điều 8 khoản 2 điểm a).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "từ 100 đến 650",
+      "nghìn đồng/người học/tháng"
+    ],
+    "evidence": [
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "8",
+        "clause": "2.a",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "Năm học 2025 - 2026 Mầm non Tiểu học Trung họccơ sở Trung học phổ thông Từ 50 đến 540 Từ 50 đến 540 Từ 50 đến 650 Từ 100 đến 650"
+      },
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "8",
+        "clause": "2.a",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "Đơn vị: Nghìn đồng/người học/tháng"
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "Bảng Điều 8.2.a: cột 'Trung học phổ thông' (cột thứ 4; THCS là cột thứ 3 = 50-650)."
+  },
+  {
+    "id": "tbl-005",
+    "question": "Mức trần học phí năm học 2026 - 2027 đối với nhóm ngành, nghề Kỹ thuật và công nghệ thông tin trình độ cao đẳng, trung cấp tại cơ sở giáo dục nghề nghiệp công lập chưa tự đảm bảo chi thường xuyên là bao nhiêu?",
+    "answer": "2.400 nghìn đồng/người học/tháng (Nghị định 238/2025/NĐ-CP, Điều 9 khoản 1 điểm a).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "2.400 nghìn đồng/người học/tháng",
+      "năm học 2026 - 2027"
+    ],
+    "evidence": [
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "9",
+        "clause": "1.a",
+        "start_page": 8,
+        "end_page": 8,
+        "quote": "TT Nhóm ngành, nghề đào tạo Năm học 2025 - 2026 Năm học 2026 - 2027 2 Khoa học, pháp luật và toán 1.445 1.700 3 Kỹ thuật và công nghệ thông tin 2.040 2.400"
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "Bảng Điều 9.1.a (trang 8): hàng STT 3 'Kỹ thuật và công nghệ thông tin', cột 'Năm học 2026 - 2027' = 2.400 (cột 2025 - 2026 = 2.040)."
+  },
+  {
+    "id": "tbl-006",
+    "question": "Theo danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm, công việc vận hành điện, vận hành máy trong hang hầm nhà máy thủy điện thuộc điều kiện lao động loại mấy?",
+    "answer": "Điều kiện lao động loại V (mục VI. Điện, Thông tư 11/2020/TT-BLĐTBXH).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "loại V",
+      "mục VI. Điện"
+    ],
+    "evidence": [
+      {
+        "file": "guid_11-2020-TT-BLDTBXH_danh-muc-nghe-nang-nhoc-doc-hai.pdf",
+        "law_id": "11/2020/TT-BLĐTBXH",
+        "article_id": "Danh mục - mục VI. ĐIỆN",
+        "start_page": 48,
+        "end_page": 48,
+        "quote": "VI. ĐIỆN TT Tên nghề hoặc công việc Đặc điểm điều kiện lao động của nghề, công việc Điều kiện lao động loại V"
+      },
+      {
+        "file": "guid_11-2020-TT-BLDTBXH_danh-muc-nghe-nang-nhoc-doc-hai.pdf",
+        "law_id": "11/2020/TT-BLĐTBXH",
+        "article_id": "Danh mục - mục VI. ĐIỆN",
+        "start_page": 48,
+        "end_page": 48,
+        "quote": "2 Vận hành điện, vận hành máy trong hang hầm nhà máy thủy điện Giải quyết công việc phức tạp, phải đi lại nhiều, nơi làm việc thông thoáng khí kém, ảnh hưởng của ồn, rung trong suốt ca làm việc"
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "Bảng mục VI. ĐIỆN: STT 2 nằm dưới tiêu đề cột 'Điều kiện lao động loại V' (cần ghép tiêu đề loại với hàng)."
+  },
+  {
+    "id": "tbl-007",
+    "question": "Trong mục Khai thác khoáng sản của danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm, nghề 'Đội viên cứu hộ mỏ' thuộc điều kiện lao động loại mấy và có đặc điểm gì?",
+    "answer": "Điều kiện lao động loại VI; đặc điểm: nghề đặc biệt nguy hiểm (Thông tư 11/2020/TT-BLĐTBXH, mục I. Khai thác khoáng sản).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "loại VI",
+      "đặc biệt nguy hiểm"
+    ],
+    "evidence": [
+      {
+        "file": "guid_11-2020-TT-BLDTBXH_danh-muc-nghe-nang-nhoc-doc-hai.pdf",
+        "law_id": "11/2020/TT-BLĐTBXH",
+        "article_id": "Danh mục - mục I. KHAI THÁC KHOÁNG SẢN",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "I. KHAI THÁC KHOÁNG SẢN TT Tên nghề hoặc công việc Đặc điểm điều kiện lao động của nghề, công việc Điều kiện lao động loại VI"
+      },
+      {
+        "file": "guid_11-2020-TT-BLDTBXH_danh-muc-nghe-nang-nhoc-doc-hai.pdf",
+        "law_id": "11/2020/TT-BLĐTBXH",
+        "article_id": "Danh mục - mục I. KHAI THÁC KHOÁNG SẢN",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "5 Đội viên cứu hộ mỏ Nghề đặc biệt nguy hiểm"
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "Bảng mục I (trang 4): STT 5 'Đội viên cứu hộ mỏ', cột đặc điểm 'Nghề đặc biệt nguy hiểm', nằm dưới tiêu đề 'Điều kiện lao động loại VI'."
+  },
+  {
+    "id": "tbl-008",
+    "question": "Lao động nam làm nghề, công việc nặng nhọc, độc hại, nguy hiểm đủ điều kiện nghỉ hưu ở tuổi thấp hơn thì nếu nghỉ hưu vào năm 2025, tuổi nghỉ hưu thấp nhất là bao nhiêu?",
+    "answer": "56 tuổi 3 tháng (Nghị định 135/2020/NĐ-CP, Điều 5 khoản 2).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "năm 2025",
+      "56 tuổi 3 tháng",
+      "lao động nam"
+    ],
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "5",
+        "clause": "2",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Lao động nam Lao động nữ Năm nghỉ hưu Tuổi nghỉ hưu thấp nhất Năm nghỉ hưu Tuổi nghỉ hưu thấp nhất 2021 55 tuổi 3 tháng 2021 50 tuổi 4 tháng 2022 55 tuổi 6 tháng 2022 50 tuổi 8 tháng 2023 55 tuổi 9 tháng 2023 51 tuổi 2024 56 tuổi 2024 51 tuổi 4 tháng 2025 56 tuổi 3 tháng 2025 51 tuổi 8 tháng"
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "Bảng Điều 5.2 (nghỉ hưu sớm): dòng năm nghỉ hưu 2025, cột 'Lao động nam' = 56 tuổi 3 tháng (cột 'Lao động nữ' cùng năm = 51 tuổi 8 tháng). Khác sup-002 (nữ, 2030)."
+  },
+  {
+    "id": "sup-001",
+    "question": "Đàn ông nghỉ hưu vào năm 2026 trong điều kiện làm việc bình thường thì tuổi nghỉ hưu là bao nhiêu?",
+    "answer": "61 tuổi 6 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "4",
+        "start_page": 2,
+        "end_page": 3
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "trích: bảng khoản 2 Điều 4, cột Lao động nam, dòng \"2026 | 61 tuổi 6 tháng\" | nguồn: https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: high | bảng: Điều 4 khoản 2 (bảng lộ trình theo năm nghỉ hưu); dòng: Lao động nam / 2026"
+  },
+  {
+    "id": "sup-002",
+    "question": "Lao động nữ nghỉ hưu sớm vào năm 2030 thì tuổi thấp nhất được nghỉ hưu là bao nhiêu?",
+    "answer": "53 tuổi 4 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "5",
+        "start_page": 3,
+        "end_page": 4
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "trích: bảng khoản 2 Điều 5, cột Lao động nữ, dòng \"2030 | 53 tuổi 4 tháng\" | nguồn: https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: high | bảng: Điều 5 khoản 2 (tuổi nghỉ hưu thấp nhất theo năm); dòng: Lao động nữ / 2030; cả TVPL và bản PDF vnuf đều ghi 53 tuổi 4 tháng"
+  },
+  {
+    "id": "sup-003",
+    "question": "Bố tôi sinh tháng 10 năm 1961, làm việc bình thường, thì được hưởng lương hưu từ tháng nào và nghỉ hưu ở tuổi bao nhiêu?",
+    "answer": "Tuổi nghỉ hưu 60 tuổi 6 tháng; thời điểm hưởng lương hưu tháng 5/2022",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "Phụ lục I",
+        "start_page": 7,
+        "end_page": 12
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "trích: Phụ lục I, Lao động nam: \"10 | 1961 | 60 tuổi 6 tháng | 5/2022\" | nguồn: https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: medium | Phụ lục I (Lộ trình tuổi nghỉ hưu trong điều kiện lao động bình thường gắn với tháng, năm sinh tương ứng); dòng: nam, tháng sinh 10, năm 1961. Ô tuổi là ô gộp trong PDF: bản vnuf đọc được \"10 1961 5 2022\", còn nhãn tuổi in lệch dòng. Phải đối chiếu ô gộp trên PDF chính thức"
+  },
+  {
+    "id": "sup-004",
+    "question": "Mẹ tôi sinh tháng 1 năm 1966, làm việc bình thường. Bà nghỉ hưu ở tuổi bao nhiêu và hưởng lương hưu từ khi nào?",
+    "answer": "55 tuổi 4 tháng; hưởng lương hưu từ tháng 6/2021",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "Phụ lục I",
+        "start_page": 7,
+        "end_page": 12
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "trích: Phụ lục I, Lao động nữ: \"1 | 1966 | 55 tuổi 4 tháng | 6/2021\" | nguồn: https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-135-2020-ND-CP-tuoi-nghi-huu-445512.aspx ; cross-check https://vnuf.edu.vn/wp-content/uploads/2021/01/Nghi-dinh_135-2020-ND-CP..pdf | confidence: medium | Phụ lục I; dòng: nữ, tháng sinh 1, năm 1966. Bản vnuf đọc được \"1 1966 6 2021\". Nhãn tuổi là ô gộp, phải kiểm tra trên PDF"
+  },
+  {
+    "id": "sup-005",
+    "question": "Công ty cho thuê lại lao động có được cho thuê người làm lái xe không?",
+    "answer": "Có. \"Lái xe\" nằm trong danh mục công việc được cho thuê lại lao động (Phụ lục II, STT 17).",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong.pdf",
+        "law_id": "145/2020/NĐ-CP",
+        "article_id": "Phụ lục II",
+        "start_page": 113,
+        "end_page": 113
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "trích: Phụ lục II \"DANH MỤC CÔNG VIỆC ĐƯỢC THỰC HIỆN CHO THUÊ LẠI LAO ĐỘNG\", dòng 17: \"Lái xe\" | nguồn: https://legalzone.vn/wp-content/uploads/legal-sources/labor-insurance/nghi-dinh-145-2020-nd-cp-lao-dong-phan-2.pdf ; cross-check https://thuvienphapluat.vn/lao-dong-tien-luong/nhung-cong-viec-nao-duoc-phep-cho-thue-lai-lao-dong-13687.html | confidence: high | Phụ lục II; dòng STT 17. Điều 30 NĐ 145 dẫn tới Phụ lục II. Hai nguồn khớp nhau. Có thể đổi thành true_false (Đúng)"
+  },
+  {
+    "id": "sup-006",
+    "question": "Pháp luật hiện cho phép cho thuê lại lao động đối với tổng cộng bao nhiêu loại công việc?",
+    "answer": "20 công việc",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong.pdf",
+        "law_id": "145/2020/NĐ-CP",
+        "article_id": "Phụ lục II",
+        "start_page": 113,
+        "end_page": 113
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "trích: Phụ lục II, dòng cuối STT 20: \"Lái tàu bay, phục vụ trên tàu bay/Bảo dưỡng, sửa chữa tàu bay ... /Giám sát bay\" | nguồn: https://legalzone.vn/wp-content/uploads/legal-sources/labor-insurance/nghi-dinh-145-2020-nd-cp-lao-dong-phan-2.pdf ; cross-check https://thuvienphapluat.vn/lao-dong-tien-luong/nhung-cong-viec-nao-duoc-phep-cho-thue-lai-lao-dong-13687.html | confidence: high | Phụ lục II; đếm số dòng (STT 1-20). Câu hỏi gắn với NĐ 145/2020: cần ghi chú nếu sau này có văn bản sửa Phụ lục II"
+  },
+  {
+    "id": "sup-007",
+    "question": "Cần sa thuộc danh mục chất ma túy nào theo Nghị định 57/2022?",
+    "answer": "Danh mục I (các chất ma túy tuyệt đối cấm sử dụng trong y học và đời sống xã hội), mục ID, STT 1 \"Cần sa và các chế phẩm từ cần sa\"",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "guid_57-2022-ND-CP_danh-muc-chat-ma-tuy-tien-chat.pdf",
+        "law_id": "57/2022/NĐ-CP",
+        "article_id": "Phụ lục - Danh mục I",
+        "start_page": 7,
+        "end_page": 7
+      }
+    ],
+    "question_type": "table",
+    "source": "self_written",
+    "split": "probe",
+    "notes": "trích: Danh mục I, mục ID, STT 1: \"Cần sa và các chế phẩm từ cần sa | | 8063-14-7\" | nguồn: https://caselaw.vn/van-ban-phap-luat/411652-nghi-dinh-so-57-2022-nd-cp-ngay-25-08-2022-cua-chinh-phu-quy-dinh-cac-danh-muc-chat-ma-tuy-va-tien-chat ; cross-check https://thuvienphapluat.vn/van-ban/Van-hoa-Xa-hoi/Nghi-dinh-57-2022-ND-CP-danh-muc-chat-ma-tuy-va-tien-chat-527507.aspx | confidence: high | Phụ lục, Danh mục I, mục ID, dòng STT 1. Hai nguồn khớp. LƯU Ý: NĐ 57/2022 đã bị NĐ 28/2026/NĐ-CP thay thế từ 19/01/2026 (thuvienphapluat EN 693213), nên câu hỏi nêu rõ \"theo Nghị định 57/2022\""
+  }
+]

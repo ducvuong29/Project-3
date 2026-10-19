@@ -1,0 +1,4738 @@
+[
+  {
+    "id": "alqac_0009",
+    "question": "Quyền sử dụng đất mà vợ, chồng có được sau khi kết hôn là tài sản chung của vợ chồng, kể cả trong trường hợp vợ hoặc chồng được thừa kế riêng, được tặng cho riêng, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "33",
+        "start_page": 10,
+        "end_page": 11
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#DS-9; ALQAC_2024/train#01-DS-9; ALQAC_2025/train#train_alqac25_9"
+  },
+  {
+    "id": "alqac_0010",
+    "question": "Việc sinh con bằng kỹ thuật hỗ trợ sinh sản là hành vi trong đó con người sử dụng phương pháp nhân tạo thụ tinh hoặc thụ tinh trong ống nghiệm để sinh con.",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "3",
+        "start_page": 1,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#DS-10; ALQAC_2024/train#01-DS-10; ALQAC_2025/train#train_alqac25_10"
+  },
+  {
+    "id": "alqac_0011",
+    "question": "Nam nữ có đủ điều kiện kết hôn theo quy định của Luật hôn nhân và gia đình chung sống với nhau như vợ chồng mà không đăng ký kết hôn thì không phát sinh quyền, nghĩa vụ giữa vợ và chồng, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "14",
+        "start_page": 7,
+        "end_page": 7
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#DS-11; ALQAC_2024/train#01-DS-11; ALQAC_2025/train#train_alqac25_11"
+  },
+  {
+    "id": "alqac_0014",
+    "question": "Chồng có nguồn thu nhập nhiều hơn vợ thì chồng có quyền chiếm hữu, sử dụng tài sản chung nhiều hơn so với vợ, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "29",
+        "start_page": 10,
+        "end_page": 10
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#DS-14; ALQAC_2024/train#01-DS-14; ALQAC_2025/train#train_alqac25_14"
+  },
+  {
+    "id": "alqac_0031",
+    "question": "Đối với tài sản đang xảy ra tranh chấp, nếu không có căn cứ chứng minh được đó là tài sản riêng của vợ hay chồng, thì tài sản đó coi là tài sản chung, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "33",
+        "start_page": 10,
+        "end_page": 11
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#DS-31; ALQAC_2024/train#01-DS-31; ALQAC_2025/train#train_alqac25_31"
+  },
+  {
+    "id": "alqac_0038",
+    "question": "Vợ, chồng phải đóng góp tài sản riêng của mình để đáp ứng nhu cầu thiết yếu của gia đình, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "30",
+        "start_page": 10,
+        "end_page": 10
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#DS-38; ALQAC_2024/train#01-DS-38; ALQAC_2025/train#train_alqac25_38"
+  },
+  {
+    "id": "alqac_0043",
+    "question": "Việc lựa chọn nơi cư trú của vợ chồng do phong tục tập quán của gia đình nhà chồng quyết định, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "20",
+        "start_page": 8,
+        "end_page": 8
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#DS-43; ALQAC_2024/train#01-DS-43; ALQAC_2025/train#train_alqac25_43"
+  },
+  {
+    "id": "alqac_0046",
+    "question": "Ly hôn là việc lợi dụng ly hôn để trốn tránh nghĩa vụ tài sản, vi phạm chính sách, pháp luật về dân số hoặc để đạt được mục đích khác mà không nhằm mục đích chấm dứt hôn nhân, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "3",
+        "start_page": 1,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#DS-46; ALQAC_2024/train#01-DS-46; ALQAC_2025/train#train_alqac25_46"
+  },
+  {
+    "id": "alqac_0063",
+    "question": "Đâu không phải là vai trò của nhà nước là gì trong việc bảo hộ hôn nhân và gia đình?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Xác lập hôn nhân tự nguyện, tiến bộ, một vợ một chồng, vợ chồng bình đẳng.",
+      "B": "Xây dựng gia đình ấm no, tiến bộ, hạnh phúc và thực hiện đầy đủ chức năng của mình.",
+      "C": "Cấm đoán giáo dục pháp luật về hôn nhân và gia đình.",
+      "D": "Vận động nhân dân xóa bỏ phong tục, tập quán lạc hậu về hôn nhân và gia đình."
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "4",
+        "start_page": 4,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#TN-13; ALQAC_2024/train#01-TN-13; ALQAC_2025/train#train_alqac25_63"
+  },
+  {
+    "id": "alqac_0064",
+    "question": "Vợ chồng có quyền như nào trong việc chiếm hữu, sử dụng và định đoạt tài sản chung",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Vợ chồng tự thỏa thuận",
+      "B": "Vợ có quyền cao hơn chồng",
+      "C": "Vợ chồng có quyền ngang nhau",
+      "D": "Chồng có quyền cao hơn vợ"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "35",
+        "start_page": 11,
+        "end_page": 11
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#TN-14; ALQAC_2024/train#01-TN-14; ALQAC_2025/train#train_alqac25_64"
+  },
+  {
+    "id": "alqac_0068",
+    "question": "Đâu không phải là nghĩa vụ, quyền của cha, mẹ không trực tiếp nuôi con sau khi ly hôn",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Tôn trọng quyền của con \nđược sống chung với \nngười trực tiếp nuôi.",
+      "B": "Cấp dưỡng cho con",
+      "C": "Lạm dụng việc thăm nom để cản trở hoặc gây ảnh hưởng xấu đến việc trông nom, chăm sóc, nuôi dưỡng, giáo dục con ",
+      "D": "Thăm nom con mà không ai được cản trở. "
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "82",
+        "start_page": 24,
+        "end_page": 25
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#TN-18; ALQAC_2024/train#01-TN-18; ALQAC_2025/train#train_alqac25_68"
+  },
+  {
+    "id": "alqac_0072",
+    "question": "Cha mẹ KHÔNG có nghĩa vụ cùng nhau chăm sóc, nuôi dưỡng con khi nào",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Con chưa thành niên",
+      "B": "Con đã thành niên và kết hôn ",
+      "C": "Con đã thành niên nhưng mất năng lực hành vi dân sự",
+      "D": "Con không có khả năng lao động và không có tài sản để nuôi mình"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "71",
+        "start_page": 21,
+        "end_page": 22
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#TN-22; ALQAC_2024/train#01-TN-22; ALQAC_2025/train#train_alqac25_72"
+  },
+  {
+    "id": "alqac_0096",
+    "question": "Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì cần làm thủ tục gì?",
+    "answer": "đăng ký kết hôn",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "9",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/train#TL-6; ALQAC_2024/train#01-TL-6; ALQAC_2025/train#train_alqac25_96"
+  },
+  {
+    "id": "alqac_0107",
+    "question": "Người chồng có quyền\nhơn người vợ về mọi mặt trong gia đình, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "17",
+        "start_page": 7,
+        "end_page": 7
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#DS-57; ALQAC_2024/public_test_GOLD#03-DS-7; ALQAC_2025/train#train_alqac25_533"
+  },
+  {
+    "id": "alqac_0116",
+    "question": "Vợ chồng có nghĩa vụ sống chung với nhau trong bất kỳ hoàn cảnh, lý do nào, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "19",
+        "start_page": 8,
+        "end_page": 8
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#DS-66; ALQAC_2024/public_test_GOLD#03-DS-16; ALQAC_2025/train#train_alqac25_542"
+  },
+  {
+    "id": "alqac_0118",
+    "question": "Ly hôn giả tạo là việc chấm dứt quan hệ vợ chồng theo bản án, quyết định có hiệu lực pháp luật của Tòa án, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "3",
+        "start_page": 1,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#DS-68; ALQAC_2024/public_test_GOLD#03-DS-18; ALQAC_2025/train#train_alqac25_544"
+  },
+  {
+    "id": "alqac_0129",
+    "question": "Trong quy phạm pháp luật, người thân thích được xác định là những cá nhân liên quan đến một nhân vật cụ thể thông qua quan hệ hôn nhân, nuôi dưỡng hoặc cùng có nguồn gốc dòng máu thuộc trực hệ, cũng như những người có họ thuộc phạm vi ba đời.",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "3",
+        "start_page": 1,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#DS-79; ALQAC_2024/public_test_GOLD#03-DS-29; ALQAC_2025/train#train_alqac25_555"
+  },
+  {
+    "id": "alqac_0164",
+    "question": "Một phụ nữ có thể kết hôn khi nào?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Khi có đủ tiền tổ chức đám cưới",
+      "B": "Từ 18 tuổi trở lên",
+      "C": "Khi bị mất năng lực hành vi dân sự",
+      "D": "Khi bố mẹ đồng ý"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#TN-54; ALQAC_2024/public_test_GOLD#03-TN-14; ALQAC_2025/train#train_alqac25_590"
+  },
+  {
+    "id": "alqac_0165",
+    "question": "\bĐâu không phải là nghĩa vụ và quyền của cha mẹ",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Trông nom, nuôi dưỡng, chăm sóc, bảo vệ quyền, lợi ích hợp pháp của con chưa thành niên, con đã thành niên mất năng lực hành vi dân sự hoặc không có khả năng lao động và không có tài sản để tự nuôi mình.\n",
+      "B": "Lạm dụng sức lao động của con chưa thành niên",
+      "C": "Thương yêu con, \ntôn trọng ý kiến của con; ",
+      "D": "Không được phân biệt đối xử với con trên cơ sở giới hoặc theo tình trạng hôn nhân của cha mẹ"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "69",
+        "start_page": 21,
+        "end_page": 21
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#TN-55; ALQAC_2024/public_test_GOLD#03-TN-15; ALQAC_2025/train#train_alqac25_591"
+  },
+  {
+    "id": "alqac_0174",
+    "question": "Con ở độ tuổi nào được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Dưới 12 tháng tuổi",
+      "B": " Dưới 18 tháng tuổi",
+      "C": " Dưới 24 tháng tuổi",
+      "D": "Dưới 36 tháng tuổi"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "81",
+        "start_page": 24,
+        "end_page": 24
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#TN-64; ALQAC_2024/public_test_GOLD#03-TN-24; ALQAC_2025/train#train_alqac25_600"
+  },
+  {
+    "id": "alqac_0198",
+    "question": "Nam nữ kết hôn với nhau phải tuân theo các điều kiện nào sau đây",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Không bị mất năng lực \nhành vi dân sự",
+      "B": "Nam từ đủ 20 tuổi \ntrở lên, nữ từ đủ 18 tuổi \ntrở lên, không thuộc các \ntrường hợp pháp luật \ncấm kết hôn",
+      "C": "Việc kết hôn do nam và \nnữ tự nguyện quyết định,\nkhông cùng giới tính",
+      "D": "Tất cả các điều kiện trên."
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#TN-88; ALQAC_2024/public_test_GOLD#03-TN-48; ALQAC_2024/private_test_GOLD#04-TN-11; ALQAC_2025/train#train_alqac25_624"
+  },
+  {
+    "id": "alqac_0201",
+    "question": "Việc bán ngôi nhà duy nhất vợ chồng đang ở có thể được thực hiện chỉ cần có sự đồng ý của chồng mà không cần sự đồng ý của vợ, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "31",
+        "start_page": 10,
+        "end_page": 10
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-1; ALQAC_2024/public_test_GOLD#03-DS-51; ALQAC_2025/train#train_alqac25_627"
+  },
+  {
+    "id": "alqac_0213",
+    "question": "Quan hệ giữa nam và nam sau khi kết hôn theo quy định của Luật hôn nhân và gia đình năm 2014 là quan hệ hôn nhân, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "3",
+        "start_page": 1,
+        "end_page": 3
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-14; ALQAC_2024/public_test_GOLD#03-DS-64; ALQAC_2025/train#train_alqac25_639"
+  },
+  {
+    "id": "alqac_0214",
+    "question": "Khoảng thời gian xảy ra trở ngại khách quan làm cho chủ thể có quyền khởi kiện không thể khởi kiện vụ án dân sự trong phạm vi thời hiệu theo quy định của pháp luật thì không tính vào thời hiệu khởi kiện, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "156",
+        "start_page": 44,
+        "end_page": 45
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-15; ALQAC_2024/public_test_GOLD#03-DS-65; ALQAC_2025/train#train_alqac25_640"
+  },
+  {
+    "id": "alqac_0222",
+    "question": "Chị B được chị A nhờ mang thai hộ. Chị A mong muốn có con trai, nhưng chị B sinh ra con gái. Trong trường hợp này, chị A có quyền từ chối nhận con, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "98",
+        "start_page": 30,
+        "end_page": 30
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-23; ALQAC_2024/public_test_GOLD#03-DS-73; ALQAC_2025/train#train_alqac25_648"
+  },
+  {
+    "id": "alqac_0226",
+    "question": "Quyền hưởng dụng là một loại quyền khác đối với tài sản, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "159",
+        "start_page": 45,
+        "end_page": 46
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-27; ALQAC_2024/public_test_GOLD#03-DS-77; ALQAC_2025/train#train_alqac25_652"
+  },
+  {
+    "id": "alqac_0230",
+    "question": "Tòa án cần xem xét nguyện vọng của con khi quyết định giao con chung từ đủ 07 tuổi trở lên cho cha hoặc mẹ trực tiếp nuôi sau khi cha mẹ ly hôn, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "81",
+        "start_page": 24,
+        "end_page": 24
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-31; ALQAC_2024/public_test_GOLD#03-DS-81; ALQAC_2025/train#train_alqac25_656"
+  },
+  {
+    "id": "alqac_0231",
+    "question": "Nguyễn Văn A sinh ngày 03/10/2003 thì ngày 03/10/2023 A đủ tuổi kết hôn, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-32; ALQAC_2024/public_test_GOLD#03-DS-82; ALQAC_2025/train#train_alqac25_657"
+  },
+  {
+    "id": "alqac_0232",
+    "question": "Chồng có nghĩa vụ giúp đỡ vợ trong việc tham gia hoạt động văn hóa, chính trị, kinh tế, xã hội, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "23",
+        "start_page": 8,
+        "end_page": 8
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-33; ALQAC_2024/public_test_GOLD#03-DS-83; ALQAC_2025/train#train_alqac25_658"
+  },
+  {
+    "id": "alqac_0238",
+    "question": "Hợp đồng là một trong những căn cứ làm phát sinh nghĩa vụ, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "275",
+        "start_page": 72,
+        "end_page": 72
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-39; ALQAC_2024/public_test_GOLD#03-DS-89; ALQAC_2025/train#train_alqac25_664"
+  },
+  {
+    "id": "alqac_0242",
+    "question": "Hợp đồng không bắt buộc phải có phụ lục kèm theo, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "403",
+        "start_page": 102,
+        "end_page": 102
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-43; ALQAC_2024/public_test_GOLD#03-DS-93; ALQAC_2025/train#train_alqac25_668"
+  },
+  {
+    "id": "alqac_0250",
+    "question": "Lời nói là một hình thức thể hiện của giao dịch dân sự, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "119",
+        "start_page": 33,
+        "end_page": 33
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-51; ALQAC_2024/public_test_GOLD#03-DS-101; ALQAC_2025/train#train_alqac25_676"
+  },
+  {
+    "id": "alqac_0253",
+    "question": "Một cá nhân, pháp nhân chỉ có thể đại diện cho một cá nhân hoặc pháp nhân khác, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "141",
+        "start_page": 39,
+        "end_page": 40
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-54; ALQAC_2024/public_test_GOLD#03-DS-104; ALQAC_2025/train#train_alqac25_679"
+  },
+  {
+    "id": "alqac_0268",
+    "question": "Người 20 tuổi là người thành niên, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "20",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-69; ALQAC_2024/public_test_GOLD#03-DS-119; ALQAC_2025/train#train_alqac25_694"
+  },
+  {
+    "id": "alqac_0287",
+    "question": "Loại hợp đồng nào sau đây không được BLDS 2015 quy định?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Hợp đồng đơn vụ",
+      "B": "Hợp đồng song vụ",
+      "C": "Hợp đồng đa vụ",
+      "D": "Hợp đồng có điều kiện"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "402",
+        "start_page": 102,
+        "end_page": 102
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TN-7; ALQAC_2024/public_test_GOLD#03-TN-57; ALQAC_2025/train#train_alqac25_712"
+  },
+  {
+    "id": "alqac_0289",
+    "question": "Sau khi ly hôn, nếu người mẹ đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con, trường hợp nào trong các trường hợp dưới đây, con được giao cho mẹ trực tiếp nuôi?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Con được 10 tháng tuổi",
+      "B": "Con được 10 tuổi",
+      "C": "Con được 18 tuổi",
+      "D": "Con được 40 tháng tuổi"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "81",
+        "start_page": 24,
+        "end_page": 24
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TN-9; ALQAC_2024/public_test_GOLD#03-TN-59; ALQAC_2025/train#train_alqac25_714"
+  },
+  {
+    "id": "alqac_0291",
+    "question": "Bên bán phải chịu trách nhiệm về khuyết tật của vật bán trong trường hợp nào sau đây?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Khuyết tật của vật chỉ được bên mua phát hiện sau khi mua",
+      "B": "Sản phẩm là hàng đã qua sử dụng được mua ở cửa hàng đồ cũ",
+      "C": "Sau khi mua hàng, bên mua có lỗi gây ra khuyết tật của vật",
+      "D": "Cả A,B,C đều sai"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "445",
+        "start_page": 113,
+        "end_page": 113
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TN-11; ALQAC_2024/public_test_GOLD#03-TN-61; ALQAC_2025/train#train_alqac25_716"
+  },
+  {
+    "id": "alqac_0296",
+    "question": "Cơ quan nào phân công việc thực hiện quản lý nhà nước về hôn nhân và gia đình?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Các bộ, cơ quan ngang bộ",
+      "B": "Ủy ban nhân dân các cấp",
+      "C": "Chính phủ",
+      "D": "Ủy ban nhân dân cấp tỉnh"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "4",
+        "start_page": 4,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TN-17; ALQAC_2024/public_test_GOLD#03-TN-67; ALQAC_2025/train#train_alqac25_721"
+  },
+  {
+    "id": "alqac_0301",
+    "question": "Trường hợp nào dưới đây các bên trong quan hệ hợp đồng được thỏa thuận lựa chọn pháp luật áp dụng đối với hợp đồng?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Trường hợp hợp đồng có đối tượng là bất động sản",
+      "B": "Trường hợp thoả thuận thay đổi pháp luật áp dụng đối với hợp đồng có ảnh hưởng đến quyền, lợi ích hợp pháp của người thứ ba",
+      "C": "Trường hợp pháp luật do các bên lựa chọn trong hợp đồng lao động, hợp đồng tiêu dùng có ảnh hưởng đến quyền lợi tối thiểu của người lao động, người tiêu dùng theo quy định của pháp luật Việt Nam",
+      "D": "Tất cả đều sai"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "683",
+        "start_page": 169,
+        "end_page": 170
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TN-22; ALQAC_2024/public_test_GOLD#03-TN-72; ALQAC_2025/train#train_alqac25_726"
+  },
+  {
+    "id": "alqac_0303",
+    "question": "Nghĩa vụ cấp dưỡng chấm dứt trong trường hợp nào dưới đây?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Người được cấp dưỡng đã thành niên và có khả năng lao động hoặc có tài sản để tự nuôi mình.",
+      "B": "Người được cấp dưỡng được nhận làm con nuôi hoặc người cấp dưỡng đã trực tiếp nuôi dưỡng người được cấp dưỡng.",
+      "C": "Người cấp dưỡng hoặc người được cấp dưỡng chết hoặc bên được cấp dưỡng sau khi ly hôn đã kết hôn.",
+      "D": "Cả 3 phương án trên đều đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "118",
+        "start_page": 34,
+        "end_page": 34
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TN-25; ALQAC_2024/public_test_GOLD#03-TN-75; ALQAC_2025/train#train_alqac25_728"
+  },
+  {
+    "id": "alqac_0305",
+    "question": "Khi thay đổi người giám hộ thì trong thời hạn bao nhiêu ngày, kể từ ngày có người giám hộ mới, người đã thực hiện việc giám hộ phải chuyển giao giám hộ cho người thay thế mình?",
+    "answer": "15 ngày",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "61",
+        "start_page": 19,
+        "end_page": 19
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TL-1; ALQAC_2025/private_test_GOLD#private_test_alquac25_78"
+  },
+  {
+    "id": "alqac_0320",
+    "question": "Chỉ vợ hoặc chồng mới có quyền \nyêu cầu Tòa án giải quyết ly hôn, \nđúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "start_page": 15,
+        "end_page": 16
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-14"
+  },
+  {
+    "id": "alqac_0322",
+    "question": "Trong trường hợp chồng đã mất và không có thoả thuận về chế độ tài sản, khi có \nyêu cầu về chia di sản thì tài sản chung của vợ chồng thuộc về quyền sở hữu \ncủa vợ, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "66",
+        "start_page": 19,
+        "end_page": 20
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-16"
+  },
+  {
+    "id": "alqac_0324",
+    "question": "Việc thay đổi người trực tiếp nuôi con \nphải xem xét nguyện vọng của con từ \nđủ 07 tuổi trở lên, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "84",
+        "start_page": 25,
+        "end_page": 25
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-18"
+  },
+  {
+    "id": "alqac_0325",
+    "question": "Trong trường hợp người đang có vợ, \nchồng mà nhận con thì việc nhận con \ncần phải có sự đồng ý của người kia, \nđúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "91",
+        "start_page": 27,
+        "end_page": 27
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-19"
+  },
+  {
+    "id": "alqac_0326",
+    "question": "Theo luật hôn nhân và gia đình năm 2014, trong trường hợp xét thấy cả cha và mẹ đều không đủ điều kiện trực tiếp nuôi con thì Tòa án quyết định giao con cho người giám hộ?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "84",
+        "start_page": 25,
+        "end_page": 25
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-20"
+  },
+  {
+    "id": "alqac_0339",
+    "question": "Khi có sự giải quyết bằng một quyết định có hiệu lực pháp luật của cơ quan nhà nước có thẩm quyền đối với quyền, nghĩa vụ dân sự đang được áp dụng thời hiệu thì thời hiệu hưởng quyền dân sự, miễn trừ nghĩa vụ dân sự bị gián đoạn, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "153",
+        "start_page": 43,
+        "end_page": 44
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-33"
+  },
+  {
+    "id": "alqac_0340",
+    "question": "Thời hiệu cũng được tính là gián đoạn trong trường hợp việc hưởng quyền dân sự, miễn trừ nghĩa vụ dân sự được chuyển giao hợp pháp cho người khác, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "153",
+        "start_page": 43,
+        "end_page": 44
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-34"
+  },
+  {
+    "id": "alqac_0341",
+    "question": "Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền đòi lại tài sản từ người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "166",
+        "start_page": 47,
+        "end_page": 47
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-35"
+  },
+  {
+    "id": "alqac_0342",
+    "question": "Chủ sở hữu có quyền đòi lại tài sản từ sự chiếm hữu của chủ thể đang có quyền khác đối với tài sản đó, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "166",
+        "start_page": 47,
+        "end_page": 47
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-36"
+  },
+  {
+    "id": "alqac_0343",
+    "question": "Một người vì muốn tránh một nguy cơ đang thực tế đe dọa trực tiếp lợi ích công cộng, quyền, lợi ích hợp pháp của mình hoặc của người khác mà không còn cách nào khác là phải có hành động gây một thiệt hại nhỏ hơn thiệt hại cần ngăn chặn thì việc gây thiệt hại đó không phải là hành vi xâm phạm quyền sở hữu, quyền khác đối với tài sản, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "171",
+        "start_page": 48,
+        "end_page": 48
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-37"
+  },
+  {
+    "id": "alqac_0344",
+    "question": "Trường hợp ranh giới là kênh, mương, hào, rãnh, bờ ruộng thì mốc giới ngăn cách có thể được thay đổi, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "175",
+        "start_page": 49,
+        "end_page": 49
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-38"
+  },
+  {
+    "id": "alqac_0345",
+    "question": "Người thành niên là người trên 16 tuổi đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "20",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-39"
+  },
+  {
+    "id": "alqac_0346",
+    "question": "A là con nuôi của ông C và bà D và mang họ ông C. Tuy nhiên sau 3 năm A  tìm được bố đẻ của mình là ông E, vậy trong trường hợp này A và ông E có quyền được yêu cầu thay đổi họ của A  từ họ ông C sang họ ông E đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "27",
+        "start_page": 7,
+        "end_page": 8
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-40"
+  },
+  {
+    "id": "alqac_0365",
+    "question": "Trong trường hợp xét thấy cả cha và mẹ đều không đủ điều kiện trực tiếp nuôi con thì Tòa án quyết định giao con cho ai?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Người thân thích",
+      "B": "Người giám hộ",
+      "C": "Cơ quan quản lý nhà nước về trẻ em",
+      "D": "Hội Liên hiệp Phụ nữ "
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "84",
+        "start_page": 25,
+        "end_page": 25
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-12"
+  },
+  {
+    "id": "alqac_0366",
+    "question": "Thế nào được coi là con chung của hai vợ chồng?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Con được sinh ra trong thời kỳ hôn nhân",
+      "B": "Người vợ có thai trong thời kỳ hôn nhân",
+      "C": "Con sinh ra trước ngày đăng ký kết hôn và được cha mẹ thừa nhận là con chung ",
+      "D": "Cả 3 đáp án trên đều đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "88",
+        "start_page": 27,
+        "end_page": 27
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-13"
+  },
+  {
+    "id": "alqac_0368",
+    "question": "Bước nào sau đây là bắt buộc Tòa án thực hiện khi giải quyết yêu cầu ly hôn?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Công nhận việc yêu cầu ly hôn",
+      "B": "Ra quyết định, phán quyết ly hôn",
+      "C": "Hòa giải",
+      "D": "Cả 3 đáp án trên đều sai"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "52",
+        "start_page": 16,
+        "end_page": 16
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-15"
+  },
+  {
+    "id": "alqac_0369",
+    "question": "Trong trường hợp nào sau đây, Tòa án giải quyết cho ly hôn theo yêu cầu của một bên?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Chồng yêu cầu ly hôn do vợ mang thai",
+      "B": "Vợ yêu cầu ly hôn do chồng đi làm xa không quay về",
+      "C": "Vợ, chồng của người bị Tòa án tuyên bố mất tích yêu cầu ly hôn",
+      "D": "Cả 3 đáp án trên đều đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "56",
+        "start_page": 16,
+        "end_page": 17
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-16"
+  },
+  {
+    "id": "alqac_0370",
+    "question": "Người mẹ nhờ mang thai hộ được hưởng chế độ thai sản bao lâu từ khi nhận con?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "03 tháng",
+      "B": "06 tháng",
+      "C": "09 tháng ",
+      "D": "12 tháng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "98",
+        "start_page": 30,
+        "end_page": 30
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-17"
+  },
+  {
+    "id": "alqac_0380",
+    "question": "Trường hợp các bên thoả thuận về thời điểm đầu năm, giữa năm, cuối năm. Phát biểu nào sau đây KHÔNG đúng?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Đầu năm là ngày 01 tháng 01",
+      "B": "Giữa năm là ngày 30 tháng 06",
+      "C": "Cả A, B đều đúng",
+      "D": "Cả A, B đều sai"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-27"
+  },
+  {
+    "id": "alqac_0401",
+    "question": "Con được sinh ra trong thời hạn bao nhiêu ngày ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân?",
+    "answer": "300 ngày",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "88",
+        "start_page": 27,
+        "end_page": 27
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TL-5"
+  },
+  {
+    "id": "alqac_0433",
+    "question": "Khi con gây ra thiệt hại về tài sản cho \nngười khác, cha mẹ không có nghĩa vụ \nphải bồi thường thiệt hại, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "37",
+        "start_page": 11,
+        "end_page": 12
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_128"
+  },
+  {
+    "id": "alqac_0434",
+    "question": "Khi vợ chồng thật sự tự nguyện ly hôn \nvà đã thỏa thuận về việc chia tài sản, \nviệc trông nom, nuôi dưỡng, chăm sóc, \ngiáo dục con trên cơ sở đảm bảo quyền \nlợi chính đáng của vợ và con thì Tòa án \ngiải quyết việc ly hôn, đúng hay sai ?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "55",
+        "start_page": 16,
+        "end_page": 16
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_129"
+  },
+  {
+    "id": "alqac_0436",
+    "question": "Khi cha mẹ già, yếu, không có khả năng \nlao động tự nuôi bản thân, chỉ người con \nđầu có nghĩa vụ chăm sóc, nuôi dưỡng \ncha mẹ, đúng hay sai ?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "68",
+        "start_page": 20,
+        "end_page": 21
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_131"
+  },
+  {
+    "id": "alqac_0437",
+    "question": "Khi ly hôn, cha, mẹ không trực tiếp \nnuôi con không có có nghĩa vụ \ncấp dưỡng cho con, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "82",
+        "start_page": 24,
+        "end_page": 25
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_132"
+  },
+  {
+    "id": "alqac_0439",
+    "question": "Con đã đủ tuổi thành niên khi nhận cha, không cần sự đồng ý của mẹ, \nđúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "90",
+        "start_page": 27,
+        "end_page": 27
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_134"
+  },
+  {
+    "id": "alqac_0441",
+    "question": "Trường hợp cháu chưa thành niên, \ncháu đã thành niên mất năng lực hành \nvi dân sự hoặc không có khả năng lao \nđộng và không có tài sản để tự nuôi \nmình mà không có người nuôi dưỡng \nthì ông bà nội, ông bà ngoại có nghĩa \nvụ nuôi dưỡng cháu, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "104",
+        "start_page": 32,
+        "end_page": 32
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_136"
+  },
+  {
+    "id": "alqac_0442",
+    "question": "Cha mẹ không bị hạn chế quyền nào sau đây đối với con chưa thành niên?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Phá tán tài sản của con",
+      "B": "Có lối sống đồi trụy",
+      "C": "Xúi giục, ép buộc con làm \nnhững việc trái pháp luật, \ntrái đạo đức xã hội.",
+      "D": "Bồi thường thiệt hại do con gây ra"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "85",
+        "start_page": 25,
+        "end_page": 26
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_137"
+  },
+  {
+    "id": "alqac_0443",
+    "question": "Vợ chồng có quyền nhờ người mang thai hộ khi có đủ các điều kiện sau đây?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Vợ chồng đã có con chung",
+      "B": "Có xác nhận của tổ chức y tế có thẩm quyền về việc người vợ không thể mang thai và sinh con ngay cả khi áp dụng kỹ thuật hỗ trợ sinh sản",
+      "C": "Vợ chồng đang không có con chung và đã được tư vấn về y tế, pháp lý, tâm lý",
+      "D": "Đáp án B và C là đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "95",
+        "start_page": 28,
+        "end_page": 28
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_138"
+  },
+  {
+    "id": "alqac_0445",
+    "question": "Đối tượng nào sau đây không có quyền yêu cầu Tòa án xác định cha, mẹ cho con chưa thành niên, con đã thành niên mất năng lực hành vi dân sự; xác định con cho cha, mẹ chưa thành niên hoặc mất năng lực hành vi dân sự",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Cha, mẹ, con, người giám hộ",
+      "B": "Người thân thích",
+      "C": "Cơ quan quản lý nhà nước về gia đình; trẻ em",
+      "D": "Hội liên hiệp phụ nữ."
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "102",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_140"
+  },
+  {
+    "id": "alqac_0447",
+    "question": "Cô, dì, chú, cậu, bác ruột không có nghĩa vụ cấp dưỡng cho cháu ruột trong trường hợp nào sau đây?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Cháu chưa thành niên",
+      "B": "Cháu đã thành niên không có khả năng lao động và không có tài sản để tự nuôi mình",
+      "C": "Cháu đã được ông bà nội cấp dưỡng",
+      "D": "Cháu chưa được ai cấp dưỡng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "114",
+        "start_page": 33,
+        "end_page": 34
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_142"
+  },
+  {
+    "id": "alqac_0450",
+    "question": "Việc định đoạt tài sản chung phải có sự thỏa thuận bằng văn bản của vợ chồng trong những trường hợp sau đây?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Bất động sản",
+      "B": "Động sản mà theo quy định của pháp luật phải đăng ký quyền sở hữu",
+      "C": "Tài sản đang là nguồn tạo ra thu nhập chủ yếu của gia đình",
+      "D": "Cả 3 đáp án trên đều đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "35",
+        "start_page": 11,
+        "end_page": 11
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_145"
+  },
+  {
+    "id": "alqac_0455",
+    "question": "Người mẹ nhờ mang thai hộ được hưởng chế độ thai sản theo quy định của pháp luật về lao động và bảo hiểm xã hội trong bao lâu?",
+    "answer": "Từ thời điểm nhận \ncon cho đến khi con \nđủ 06 tháng tuổi",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "98",
+        "start_page": 30,
+        "end_page": 30
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_150"
+  },
+  {
+    "id": "alqac_0456",
+    "question": "Nhà nước và xã hội khuyến khích việc gì khi vợ, chồng có yêu cầu ly hôn?",
+    "answer": "Hòa giải",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "52",
+        "start_page": 16,
+        "end_page": 16
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_151"
+  },
+  {
+    "id": "alqac_0487",
+    "question": "Theo bộ luật dân sự năm 2015, trường hợp nào có thể áp dụng tập quán?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Trường hợp các bên không có thoả thuận và tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật dân sự",
+      "B": "Trường hợp pháp luật không quy định thì có thể áp dụng tập quán nhưng tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật dân sự",
+      "C": "Trường hợp các bên không có thoả thuận và pháp luật không quy định",
+      "D": "A,B,C đều sai"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "5",
+        "start_page": 2,
+        "end_page": 2
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_182"
+  },
+  {
+    "id": "alqac_0488",
+    "question": "Người giám hộ KHÔNG có nghĩa vụ nào sau đây đối với người được giám hộ từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Chăm sóc, giáo dục người được giám hộ",
+      "B": "Đại diện cho người được giám hộ trong các giao dịch dân sự, trừ trường hợp pháp luật quy định người chưa đủ mười lăm tuổi có thể tự mình xác lập, thực hiện giao dịch dân sự.",
+      "C": "Quản lý tài sản của người được giám hộ, trừ trường hợp pháp luật có quy định khác.",
+      "D": "Bảo vệ quyền, lợi ích hợp pháp của người được giám hộ."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "56",
+        "start_page": 17,
+        "end_page": 17
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_183"
+  },
+  {
+    "id": "alqac_0490",
+    "question": "Điều nào sau đây KHÔNG phải là nghĩa vụ của người quản lý tài sản của người vắng mặt tại nơi cư trú?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Giữ gìn, bảo quản tài sản của người vắng mặt như tài sản của chính mình",
+      "B": "Thực hiện nghĩa vụ cấp dưỡng, thanh toán nợ đến hạn, nghĩa vụ tài chính khác của người vắng mặt bằng tài sản của người đó theo quyết định của Tòa án",
+      "C": "Giữ gìn tài sản là hoa màu, sản phẩm khác có nguy cơ bị hư hỏng",
+      "D": "Giao lại tài sản cho người vắng mặt khi người này trở về và phải thông báo cho Tòa án biết; nếu có lỗi trong việc quản lý tài sản mà gây thiệt hại thì phải bồi thường"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "66",
+        "start_page": 20,
+        "end_page": 21
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_185"
+  },
+  {
+    "id": "alqac_0491",
+    "question": "Điều nào sau đây KHÔNG đúng về tên gọi của pháp nhân?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Tên gọi của pháp nhân phải thể hiện rõ loại hình tổ chức của pháp nhân và phân biệt với các pháp nhân khác trong cùng một lĩnh vực hoạt động",
+      "B": "Pháp nhân phải sử dụng tên gọi của mình trong giao dịch dân sự",
+      "C": "Pháp nhân phải có tên gọi bằng tiếng Việt hoặc tiếng Anh",
+      "D": "Tên gọi của pháp nhân được pháp luật công nhận và bảo vệ."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "78",
+        "start_page": 24,
+        "end_page": 24
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_186"
+  },
+  {
+    "id": "alqac_0492",
+    "question": "Anh Nguyễn Văn C sống cùng bố mẹ từ lúc sinh ra đến năm 12 tuổi thì bố mẹ ở quê bố tại Hà Nội. Sau khi bố mẹ anh ly dị, anh về sống với mẹ tại Tuyên Quang cho đến nay anh 16 tuổi. Hỏi nơi cư trú của anh Nguyễn Văn C là ở đâu?",
+    "answer": "Tuyên Quang",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "41",
+        "start_page": 13,
+        "end_page": 13
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_187"
+  },
+  {
+    "id": "alqac_0493",
+    "question": "Thời hạn đại diện được xác định theo văn bản ủy quyền, theo quyết định của cơ quan có thẩm quyền, theo điều lệ của pháp nhân hoặc theo quy định của pháp luật, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "140",
+        "start_page": 38,
+        "end_page": 39
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_188"
+  },
+  {
+    "id": "alqac_0495",
+    "question": "Người đại diện theo pháp luật của pháp nhân KHÔNG bao gồm điều nào sau đây?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Người được pháp nhân chỉ định theo điều lệ",
+      "B": "Người có thẩm quyền đại diện theo quy định của pháp luật",
+      "C": "Người do Tòa án chỉ định trong quá trình tố tụng tại Tòa án.",
+      "D": "Người giám hộ đối với người được giám hộ"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "137",
+        "start_page": 38,
+        "end_page": 38
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_190"
+  },
+  {
+    "id": "alqac_0496",
+    "question": "Người đại diện không có quyền  xác lập, thực hiện hành vi cần thiết để đạt được mục đích của việc đại diện, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "139",
+        "start_page": 38,
+        "end_page": 38
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_191"
+  },
+  {
+    "id": "alqac_0499",
+    "question": "Điều nào sao KHÔNG phải là một trong các loại thời hiệu",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Thời hiệu hưởng quyền dân sự ",
+      "B": "Thời hiệu miễn trừ nghĩa vụ dân sự ",
+      "C": "Thời hiệu khởi kiện",
+      "D": "Thời hiệu khán kiện"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "150",
+        "start_page": 43,
+        "end_page": 43
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_194"
+  },
+  {
+    "id": "alqac_0500",
+    "question": "Thời hiệu hưởng quyền dân sự, miễn trừ nghĩa vụ dân sự nếu có sự kiện làm gián đoạn thì thời hiệu phải được cộng dồn từ đầu, sau khi sự kiện làm gián đoạn chấm dứt, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "153",
+        "start_page": 43,
+        "end_page": 44
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_195"
+  },
+  {
+    "id": "alqac_0502",
+    "question": "Sự kiện bất khả kháng là sự kiện xảy ra một cách khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "156",
+        "start_page": 44,
+        "end_page": 45
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_197"
+  },
+  {
+    "id": "alqac_0503",
+    "question": "Thời hiệu khởi kiện vụ án dân sự KHÔNG được bắt đầu lại trong trường hợp sau đây?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Bên có nghĩa vụ đã thừa nhận một phần hoặc toàn bộ nghĩa vụ của mình đối với người khởi kiện.",
+      "B": "\nBên có nghĩa vụ thừa nhận nghĩa vụ của mình đối với người khởi kiện.",
+      "C": "\nBên có nghĩa vụ thực hiện xong toàn bộ nghĩa vụ của mình đối với người khởi kiện.",
+      "D": "Các bên đã tự hoà giải với nhau."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "157",
+        "start_page": 45,
+        "end_page": 45
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_198"
+  },
+  {
+    "id": "alqac_0505",
+    "question": "Chủ sở hữu luôn phải chịu rủi ro về tài sản thuộc sở hữu của mình, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "162",
+        "start_page": 46,
+        "end_page": 46
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_200"
+  },
+  {
+    "id": "alqac_0506",
+    "question": "Chủ sở hữu được thực hiện mọi hành vi theo ý chí của mình đối với tài sản, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "160",
+        "start_page": 46,
+        "end_page": 46
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_201"
+  },
+  {
+    "id": "alqac_0507",
+    "question": "Quyền khác đối với tài sản KHÔNG bao gồm điều nào sau đây?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Quyền định đoạt tài sản của chủ sở hữu.",
+      "B": "Quyền đối với bất động sản liền kề.",
+      "C": "Quyền hưởng dụng.",
+      "D": "Quyền bề mặt."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "159",
+        "start_page": 45,
+        "end_page": 46
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_202"
+  },
+  {
+    "id": "alqac_0508",
+    "question": "Trường hợp tài sản chưa được chuyển giao mà phát sinh hoa lợi, lợi tức thì hoa lợi, lợi tức luôn thuộc về bên có tài sản chuyển giao, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "161",
+        "start_page": 46,
+        "end_page": 46
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_203"
+  },
+  {
+    "id": "alqac_0509",
+    "question": "Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền tự bảo vệ, ngăn chặn bất kỳ người nào có hành vi xâm phạm quyền của mình bằng mọi biện pháp, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "164",
+        "start_page": 47,
+        "end_page": 47
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_204"
+  },
+  {
+    "id": "alqac_0510",
+    "question": "Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền yêu cầu Tòa án, cơ quan nhà nước có thẩm quyền khác buộc người có hành vi xâm phạm quyền phải trả lại tài sản, chấm dứt hành vi cản trở trái pháp luật việc thực hiện quyền sở hữu, quyền khác đối với tài sản và yêu cầu bồi thường thiệt hại, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "164",
+        "start_page": 47,
+        "end_page": 47
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_205"
+  },
+  {
+    "id": "alqac_0512",
+    "question": "Trong tình thế cấp thiết, chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền cản trở người khác dùng tài sản của mình hoặc cản trở người khác gây thiệt hại đối với tài sản đó, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "171",
+        "start_page": 48,
+        "end_page": 48
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_207"
+  },
+  {
+    "id": "alqac_0514",
+    "question": "Khi thực hiện quyền sở hữu, quyền khác đối với tài sản thì chủ thể phải tuân theo quy định của pháp luật về bảo vệ môi trường; nếu làm ô nhiễm môi trường thì phải chấm dứt hành vi gây ô nhiễm, thực hiện các biện pháp để khắc phục hậu quả và bồi thường thiệt hại, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "172",
+        "start_page": 48,
+        "end_page": 49
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_209"
+  },
+  {
+    "id": "alqac_0515",
+    "question": "Khi thực hiện quyền sở hữu, quyền khác đối với tài sản thì chủ thể phải tôn trọng, bảo đảm trật tự, an toàn xã hội, không được lạm dụng quyền để gây mất trật tự, an toàn xã hội, làm thiệt hại đến lợi ích quốc gia, dân tộc, lợi ích công cộng, quyền, lợi ích hợp pháp của người khác, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "173",
+        "start_page": 49,
+        "end_page": 49
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_210"
+  },
+  {
+    "id": "alqac_0518",
+    "question": "Điều nào sau đây KHÔNG đúng về vệc bảo đảm an toàn trong trường hợp cây cối, công trình có nguy cơ gây thiệt hại?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Trường hợp cây cối, công trình xây dựng có nguy cơ sập đổ xuống bất động sản liền kề và xung quanh thì chủ sở hữu tài sản thực hiện ngay các biện pháp khắc phục, chặt cây, sửa chữa hoặc dỡ bỏ công trình xây dựng đó theo yêu cầu của chủ sở hữu bất động sản liền kề và xung quanh hoặc theo yêu cầu của cơ quan nhà nước có thẩm quyền",
+      "B": "Trường hợp cây cối, công trình xây dựng có nguy cơ sập đổ xuống bất động sản liền kề và xung quanh và chủ sở hữu tài sản không tự nguyện thực hiện ngay các biện pháp khắc phục, chặt cây, sửa chữa hoặc dỡ bỏ công trình xây dựng đó theo yêu cầu của chủ sở hữu bất động sản liền kề và xung quanh hoặc theo yêu cầu của cơ quan nhà nước có thẩm quyền thì chủ sở hữu bất động sản liền kề và xung quanh có quyền chặt cây, phá dỡ.",
+      "C": "Chi phí chặt cây, phá dỡ do chủ sở hữu cây cối, công trình xây dựng chịu.",
+      "D": "Khi xây dựng công trình vệ sinh, kho chứa chất độc hại và các công trình khác mà việc sử dụng có khả năng gây ô nhiễm môi trường thì chủ sở hữu tài sản đó phải xây cách mốc giới một khoảng cách và ở vị trí hợp lý, phải bảo đảm vệ sinh, an toàn và không làm ảnh hưởng đến chủ sở hữu bất động sản khác."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "177",
+        "start_page": 50,
+        "end_page": 50
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_213"
+  },
+  {
+    "id": "alqac_0519",
+    "question": "Điều nào sau đây đúng về việc xác lập quyền sở hữu đối với tài sản vô chủ, tài sản không xác định được chủ sở hữu",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Người đã phát hiện, người đang quản lý tài sản vô chủ là động sản thì có quyền sở hữu tài sản đó, trừ trường hợp luật có quy định khác",
+      "B": "Người đã phát hiện, người đang quản lý tài sản vô chủ là bất động sản thì có quyền sở hữu tài sản đó, trừ trường hợp luật có quy định khác;",
+      "C": "Sau 02 năm, kể từ ngày thông báo công khai mà không xác định được ai là chủ sở hữu tài sản là động sản thì quyền sở hữu đối với động sản đó thuộc về người phát hiện tài sản.",
+      "D": "Sau 02 năm, kể từ ngày thông báo công khai mà không xác định được ai là chủ sở hữu tài sản là bất động sản thì bất động sản đó thuộc về Nhà nước; người phát hiện được hưởng một khoản tiền thưởng theo quy định của pháp luật."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "228",
+        "start_page": 61,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_214"
+  },
+  {
+    "id": "alqac_0522",
+    "question": "Quyền bề mặt KHÔNG chấm dứt trong trường hợp sau đây?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Thời hạn hưởng quyền bề mặt đã hết",
+      "B": "Chủ thể có quyền bề mặt chết",
+      "C": "Chủ thể có quyền bề mặt và chủ thể có quyền sử dụng đất là một",
+      "D": "Chủ thể có quyền bề mặt từ bỏ quyền của mình"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "272",
+        "start_page": 71,
+        "end_page": 71
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_217"
+  },
+  {
+    "id": "alqac_0523",
+    "question": "Điều nào sau đây KHÔNG đúng về tài sản bảo đảm?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Tài sản bảo đảm có thể được mô tả chung, nhưng phải xác định được.",
+      "B": "Tài sản bảo đảm có thể là tài sản hiện có hoặc tài sản hình thành trong tương lai.",
+      "C": "Giá trị của tài sản bảo đảm có thể lớn hơn, bằng hoặc nhỏ hơn giá trị nghĩa vụ được bảo đảm.",
+      "D": "Tài sản bảo đảm phải luôn thuộc quyền sở hữu của bên bảo đảm"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "295",
+        "start_page": 76,
+        "end_page": 76
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_218"
+  },
+  {
+    "id": "alqac_0525",
+    "question": "Điều nào sau đây KHÔNG đúng về quyền của bên nhận cầm cố?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Sử dụng tài sản cầm cố để bảo đảm thực hiện nghĩa vụ khác",
+      "B": "Bảo quản, giữ gìn tài sản cầm cố; nếu làm mất, thất lạc hoặc hư hỏng tài sản cầm cố thì phải bồi thường thiệt hại cho bên cầm cố.",
+      "C": "Không được cho thuê, cho mượn, khai thác công dụng, hưởng hoa lợi, lợi tức từ tài sản cầm cố, trừ trường hợp có thỏa thuận khác.",
+      "D": "Trả lại tài sản cầm cố và giấy tờ liên quan, nếu có khi nghĩa vụ được bảo đảm bằng cầm cố chấm dứt hoặc được thay thế bằng biện pháp bảo đảm khác."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "313",
+        "start_page": 81,
+        "end_page": 81
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_220"
+  },
+  {
+    "id": "alqac_0526",
+    "question": "Điều nào sau đây KHÔNG đúng về việc chấm dứt thế chấp tài sản?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Nghĩa vụ được bảo đảm bằng thế chấp chấm dứt",
+      "B": "Người giữ tài sản thế chấp đã chết ",
+      "C": "Việc thế chấp tài sản được huỷ bỏ hoặc được thay thế bằng biện pháp bảo đảm khác",
+      "D": "Tài sản thế chấp đã được xử lý"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "327",
+        "start_page": 85,
+        "end_page": 85
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_221"
+  },
+  {
+    "id": "alqac_0528",
+    "question": "Bảo lãnh KHÔNG chấm dứt trong trường hợp nào sau đây?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Bên bảo lãnh đã thực hiện một phần nghĩa vụ bảo lãnh",
+      "B": "Nghĩa vụ được bảo lãnh chấm dứt",
+      "C": "Việc bảo lãnh được hủy bỏ hoặc được thay thế bằng biện pháp bảo đảm khác",
+      "D": "Theo thỏa thuận của các bên"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "343",
+        "start_page": 89,
+        "end_page": 89
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_223"
+  },
+  {
+    "id": "alqac_0529",
+    "question": "Điều nào sau đây là nghĩa vụ của bên cầm giữ?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Bảo quản, giữ gìn tài sản cầm giữ",
+      "B": "Không phải bồi thường thiệt hại nếu làm mất hoặc hư hỏng tài sản cầm giữ",
+      "C": "Chuyển giao, sử dụng tài sản cầm giữ nếu cần thiết",
+      "D": "Thay đổi tình trạng của tài sản cầm giữ để bảo đảm tài sản cầm giữ được nguyên vẹn trong trường hợp cấp thiết"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "349",
+        "start_page": 90,
+        "end_page": 90
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_224"
+  },
+  {
+    "id": "alqac_0530",
+    "question": "Việc cầm giữ tài sản KHÔNG chấm dứt trong trường hợp sau đây?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Bên cầm giữ không còn chiếm giữ tài sản trên thực tế",
+      "B": "Các bên thỏa thuận sử dụng biện pháp bảo đảm khác để thay thế cho cầm giữ",
+      "C": "Một phần nghĩa vụ đã được thực hiện xong",
+      "D": "Tài sản cầm giữ không còn"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "350",
+        "start_page": 90,
+        "end_page": 90
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_225"
+  },
+  {
+    "id": "alqac_0532",
+    "question": "Điều nào sau đây KHÔNG đúng về hậu quả của việc huỷ bỏ hợp đồng?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Các bên phải hoàn trả cho nhau những gì đã nhận sau khi trừ chi phí hợp lý trong thực hiện hợp đồng và chi phí bảo quản, phát triển tài sản.",
+      "B": "Bên bị thiệt hại do hành vi vi phạm nghĩa vụ của bên kia được bồi thường.",
+      "C": "Khi hợp đồng bị hủy bỏ thì hợp đồng không có hiệu lực từ thời điểm giao kết, các bên không phải thực hiện nghĩa vụ trong tất cả các thỏa thuận",
+      "D": "Việc giải quyết hậu quả của việc hủy bỏ hợp đồng liên quan đến quyền nhân thân do Bộ luật này và luật khác có liên quan quy định."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "427",
+        "start_page": 108,
+        "end_page": 109
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_227"
+  },
+  {
+    "id": "alqac_0534",
+    "question": "Điều nào sau đây KHÔNG đúng về chi phí vận chuyển và chi phí liên quan đến việc chuyển quyền sở hữu",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Chi phí vận chuyển và chi phí liên quan đến việc chuyển quyền sở hữu do các bên thỏa thuận trong mọi trường hợp",
+      "B": "Trường hợp các bên không có thoả thuận hoặc thỏa thuận không rõ ràng thì chi phí vận chuyển và chi phí liên quan đến việc chuyển quyền sở hữu được xác định theo chi phí đã được công bố, quy định của cơ quan có thẩm quyền hoặc theo tiêu chuẩn ngành nghề.",
+      "C": "Trường hợp không có căn cứ xác định theo quy định tại khoản 1 và khoản 2 Điều này thì chi phí vận chuyển và chi phí liên quan đến việc chuyển quyền sở hữu được xác định theo tiêu chuẩn thông thường hoặc theo tiêu chuẩn riêng phù hợp với mục đích giao kết hợp đồng.",
+      "D": "Trường hợp các bên không có thoả thuận và pháp luật không quy định về chi phí vận chuyển và chi phí liên quan đến việc chuyển quyền sở hữu thì bên bán phải chịu chi phí vận chuyển đến địa điểm giao tài sản và chi phí liên quan đến việc chuyển quyền sở hữu."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "442",
+        "start_page": 112,
+        "end_page": 113
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_229"
+  },
+  {
+    "id": "alqac_0537",
+    "question": "Nghĩa vụ chấm dứt khi bên có nghĩa vụ trở thành bên có quyền đối với chính nghĩa vụ đó, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "380",
+        "start_page": 98,
+        "end_page": 98
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_232"
+  },
+  {
+    "id": "alqac_0538",
+    "question": "Những vật được định giá thành tiền không thể bù trừ với nghĩa vụ trả tiền, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "378",
+        "start_page": 98,
+        "end_page": 98
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_233"
+  },
+  {
+    "id": "alqac_0541",
+    "question": "Sau bao lâu kể từ ngày người bắt được gia cầm của một người bị thất lạc thông báo công khai mà không có người đến nhận thì quyền sở hữu đối với gia cầm thuộc về người bắt được gia cầm?",
+    "answer": "1 năm",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "232",
+        "start_page": 63,
+        "end_page": 64
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_236"
+  },
+  {
+    "id": "alqac_0544",
+    "question": "Mặt dưới mái che trên cửa ra vào, mặt dưới mái che cửa sổ quay ra đường đi chung phải cách mặt đất từ bao nhiêu mét trở lên?",
+    "answer": "2,5 mét",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "178",
+        "start_page": 50,
+        "end_page": 50
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "test",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_239"
+  },
+  {
+    "id": "alqac_0991",
+    "question": "Nếu các bên không thoả thuận về chất lượng tài sản mua bán thì chất lượng tài sản được xác định như thế nào?",
+    "answer": "xác định theo tiêu chuẩn về chất lượng của tài sản đã được công bố, quy định của cơ quan nhà nước có thẩm quyền hoặc theo tiêu chuẩn ngành nghề",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "432",
+        "start_page": 110,
+        "end_page": 110
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-80"
+  },
+  {
+    "id": "alqac_0993",
+    "question": "Nếu hai bên không có thoả thuận về phương thức thanh toán thì phương thức thanh toán được xác định như thế nào?",
+    "answer": "phương thức thanh toán được xác định theo tập quán tại địa điểm và thời điểm giao kết hợp đồng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "433",
+        "start_page": 110,
+        "end_page": 110
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-82"
+  },
+  {
+    "id": "alqac_0995",
+    "question": "Bên mua có quyền gì khi bên bán giao số lượng tài sản nhiều hơn đã thoả thuận?",
+    "answer": "quyền nhận hoặc không nhận phần dôi ra",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "437",
+        "start_page": 111,
+        "end_page": 111
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-84"
+  },
+  {
+    "id": "alqac_0997",
+    "question": "Nếu bên bán và bên mua chỉ thoả thuận về thời hạn giao tài sản thì thời hạn thanh toán tiền được xác định như thế nào?",
+    "answer": "xác định tương ứng với thời hạn giao tài sản",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "440",
+        "start_page": 112,
+        "end_page": 112
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-86"
+  },
+  {
+    "id": "alqac_0998",
+    "question": "Bên mua cần thanh toán tiền lúc nào trong trường hợp các bên không có thoả thuận về thời gian giao tài sản và thời hạn thanh toán?",
+    "answer": "tại thời điểm nhận tài sản",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "440",
+        "start_page": 112,
+        "end_page": 112
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-87"
+  },
+  {
+    "id": "alqac_0999",
+    "question": "Bên mua chịu rủi ro từ thời điểm nào khi tài sản trong hợp đồng mua bán phải đăng ký quyền sở hữu theo quy định của pháp luật?",
+    "answer": "kể từ thời điểm hoàn thành thủ tục đăng ký",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "441",
+        "start_page": 112,
+        "end_page": 112
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-88"
+  },
+  {
+    "id": "alqac_1004",
+    "question": "Trong thời hạn bảo hành bên bán không phải bồi thường thiệt hại khi nào?",
+    "answer": "nếu chứng minh được thiệt hại xảy ra do lỗi của bên mua",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "449",
+        "start_page": 114,
+        "end_page": 114
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-93"
+  },
+  {
+    "id": "alqac_1006",
+    "question": "Trong thời gian dùng thử vật mua thuộc sở hữu của bên nào?",
+    "answer": "bên bán",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "452",
+        "start_page": 115,
+        "end_page": 115
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-95"
+  },
+  {
+    "id": "alqac_1008",
+    "question": "Hợp đồng tặng cho bất động sản có hiệu lực khi nào nếu bất động sản không phải đăng ký quyền sở hữu?",
+    "answer": "kể từ thời điểm chuyển giao tài sản",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "459",
+        "start_page": 116,
+        "end_page": 117
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-97"
+  },
+  {
+    "id": "alqac_1010",
+    "question": "Nếu các bên không có thoả thuận về thời hạn trả tiền thuê và không thể xác định được thời hạn theo tập quán nơi trả tiền thì khi nào bên thuê cần trả tiền?",
+    "answer": "khi trả lại tài sản thuê",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "481",
+        "start_page": 121,
+        "end_page": 121
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-99"
+  },
+  {
+    "id": "alqac_1011",
+    "question": "Bên cho thuê có quyền gì nếu bên thuê chậm trả tài sản thuê?",
+    "answer": "quyền yêu cầu bên thuê trả lại tài sản thuê, trả tiền thuê trong thời gian chậm trả và phải bồi thường thiệt hại",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "482",
+        "start_page": 121,
+        "end_page": 122
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-100"
+  },
+  {
+    "id": "alqac_1012",
+    "question": "Tài sản chung của các thành viên hợp tác là gì?",
+    "answer": "tài sản do các thành viên đóng góp, cùng tạo lập và tài sản khác theo quy định của pháp luật",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "506",
+        "start_page": 126,
+        "end_page": 127
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-101"
+  },
+  {
+    "id": "alqac_1013",
+    "question": "Thành viên rút khỏi hợp đồng hợp tác có quyền gì?",
+    "answer": "quyền yêu cầu nhận lại tài sản đã đóng góp, được chia phần tài sản trong khối tài sản chung và phải thanh toán các nghĩa vụ theo thỏa thuận",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "510",
+        "start_page": 127,
+        "end_page": 128
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-102"
+  },
+  {
+    "id": "alqac_1014",
+    "question": "Bên sử dụng dịch vụ có quyền gì khi dịch vụ cung ứng không đạt được như thoả thuận?",
+    "answer": "quyền giảm tiền dịch vụ và yêu cầu bồi thường thiệt hại",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "519",
+        "start_page": 129,
+        "end_page": 130
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-103"
+  },
+  {
+    "id": "alqac_1016",
+    "question": "Bên thuê vận chuyển có trách nhiệm gì nếu giao tài sản không đúng thời hạn như thoả thuận?",
+    "answer": "thanh toán chi phí chờ đợi và tiền vận chuyển tài sản đến địa điểm đã thỏa thuận trong hợp đồng cho bên vận chuyển",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "532",
+        "start_page": 133,
+        "end_page": 133
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-105"
+  },
+  {
+    "id": "alqac_1018",
+    "question": "Mức tiền công được xác định như nào khi các bên không có thoả thuận về mức tiền?",
+    "answer": "áp dụng mức tiền công trung bình đối với việc tạo ra sản phẩm cùng loại tại địa điểm gia công và vào thời điểm trả tiền",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "552",
+        "start_page": 137,
+        "end_page": 137
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-107"
+  },
+  {
+    "id": "alqac_1019",
+    "question": "Trả thưởng như thế nào nếu nhiều người cùng cộng tác để hoàn thành công việc được hứa thưởng?",
+    "answer": "mỗi người được nhận một phần của phần thưởng tương ứng với phần đóng góp của mình",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "572",
+        "start_page": 141,
+        "end_page": 141
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-108"
+  },
+  {
+    "id": "alqac_1022",
+    "question": "Có phải bồi thường cho người bị thiệt hại khi phòng vệ chính đáng không?",
+    "answer": "không",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "594",
+        "start_page": 148,
+        "end_page": 148
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-111"
+  },
+  {
+    "id": "alqac_1023",
+    "question": "Bên gây thiệt hại phải bồi thường như thế nào khi người bị thiệt hại mất hoàn toàn khả năng lao động?",
+    "answer": "người bị thiệt hại được hưởng bồi thường từ thời điểm mất hoàn toàn khả năng lao động cho đến khi chết, trừ trường hợp có thỏa thuận khác",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "593",
+        "start_page": 147,
+        "end_page": 148
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-112"
+  },
+  {
+    "id": "alqac_1024",
+    "question": "Ai là người quản lý di sản khi di chúc không chỉ định người quản lý di sản?",
+    "answer": "người đang chiếm hữu, sử dụng, quản lý di sản",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "616",
+        "start_page": 152,
+        "end_page": 152
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-113"
+  },
+  {
+    "id": "alqac_1026",
+    "question": "Thời hiệu khởi kiện về thừa kế tài sản là bất động sản như thế nào?",
+    "answer": "30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "623",
+        "start_page": 154,
+        "end_page": 155
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-115"
+  },
+  {
+    "id": "alqac_1028",
+    "question": "Di chúc của công dân Việt Nam đang ở nước ngoài cần điều kiện gì để có giá trị như di chúc được công chứng?",
+    "answer": "có chứng nhận của cơ quan lãnh sự, đại diện ngoại giao Việt Nam ở nước đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "638",
+        "start_page": 158,
+        "end_page": 158
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-117"
+  },
+  {
+    "id": "alqac_1030",
+    "question": "Đã tiến hành chia di sản mà tìm lại được di chúc thất lạc thì chia như thế nào?",
+    "answer": "chia lại theo di chúc nếu người thừa kế theo di chúc yêu cầu",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "642",
+        "start_page": 159,
+        "end_page": 159
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-119"
+  },
+  {
+    "id": "alqac_1033",
+    "question": "Ai công bố di chúc nếu di chúc bằng văn bản được lưu tại tổ chức hành nghề công chứng?",
+    "answer": "công chứng viên",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "647",
+        "start_page": 160,
+        "end_page": 161
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-122"
+  },
+  {
+    "id": "alqac_1034",
+    "question": "Di chúc không xác định rõ từng phần của từng người thừa kế thì chia thế nào?",
+    "answer": "di sản được chia đều cho những người được chỉ định trong di chúc, trừ trường hợp có thỏa thuận khác",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "659",
+        "start_page": 164,
+        "end_page": 164
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-123"
+  },
+  {
+    "id": "alqac_1077",
+    "question": "Trừ trường hợp Bộ luật dân sự 2015 có quy định khác, giao dịch dân sự không có một trong các điều kiện được quy định tại điều nào của Bộ luật này thì vô hiệu?",
+    "answer": "Điều 117",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "122",
+        "start_page": 34,
+        "end_page": 34
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-166"
+  },
+  {
+    "id": "alqac_1079",
+    "question": "Hết thời hiệu quy định tại khoản 1 Điều 132 bộ luật Dân sự 2015 thì giao dịch dân sự có hiệu lực trong trường hợp nào?",
+    "answer": "không có yêu cầu tuyên bố giao dịch dân sự vô hiệu",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "132",
+        "start_page": 36,
+        "end_page": 36
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-168"
+  },
+  {
+    "id": "alqac_1080",
+    "question": "Đối với giao dịch dân sự quy định tại Điều nào của Bộ luật dân sự 2015 thì thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu không bị hạn chế?",
+    "answer": "Điều 123 và Điều 124",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "132",
+        "start_page": 36,
+        "end_page": 36
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-169"
+  },
+  {
+    "id": "alqac_1081",
+    "question": "Việc cá nhân, pháp nhân nhân danh và vì lợi ích của cá nhân hoặc pháp nhân khác xác lập, thực hiện giao dịch dân sự được gọi là gì?",
+    "answer": "Đại diện",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "134",
+        "start_page": 37,
+        "end_page": 37
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-170"
+  },
+  {
+    "id": "alqac_1083",
+    "question": "Đại diện theo pháp luật của người con chưa thành niên có khó khăn trong nhận thức, làm chủ hành vi là ai?",
+    "answer": "Cha, mẹ",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "136",
+        "start_page": 37,
+        "end_page": 38
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-172"
+  },
+  {
+    "id": "alqac_1085",
+    "question": "Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, một năm được tính là?",
+    "answer": "ba trăm sáu mươi lăm ngày",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-174"
+  },
+  {
+    "id": "alqac_1086",
+    "question": "Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, nửa năm được tính là?",
+    "answer": "sáu tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-175"
+  },
+  {
+    "id": "alqac_1087",
+    "question": "Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, một tháng được tính là?",
+    "answer": "ba mươi ngày",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-176"
+  },
+  {
+    "id": "alqac_1089",
+    "question": "Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, một tuần được tính là?",
+    "answer": "bảy ngày",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-178"
+  },
+  {
+    "id": "alqac_1090",
+    "question": "Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, một ngày được tính là?",
+    "answer": "hai mươi tư giờ",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-179"
+  },
+  {
+    "id": "alqac_1091",
+    "question": "Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, một giờ được tính là?",
+    "answer": "sáu mươi phút",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-180"
+  },
+  {
+    "id": "alqac_1092",
+    "question": "Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, một phút được tính là?",
+    "answer": "sáu mươi giây",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-181"
+  },
+  {
+    "id": "alqac_1093",
+    "question": "Theo luật về thời hạn, khi thời hạn bắt đầu bằng một sự kiện thì thời hạn được tính từ ngày nào?",
+    "answer": "ngày tiếp theo liền kề của ngày xảy ra sự kiện đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "147",
+        "start_page": 42,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-182"
+  },
+  {
+    "id": "alqac_1095",
+    "question": "Quyền sở hữu bao gồm quyền chiếm hữu, quyền định đoạt tài sản và quyền nào của chủ sở hữu theo quy định của luật?",
+    "answer": "quyền sử dụng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "158",
+        "start_page": 45,
+        "end_page": 45
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-184"
+  },
+  {
+    "id": "alqac_1098",
+    "question": "Quyền khác đối với tài sản bao gồm quyền đối với bất động sản liền kề, quyền bề mặt và quyền nào?",
+    "answer": "Quyền hưởng dụng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "159",
+        "start_page": 45,
+        "end_page": 46
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-187"
+  },
+  {
+    "id": "alqac_1099",
+    "question": "Quyền khác đối với tài sản bao gồm quyền đối với bất động sản liền kề, quyền hưởng dụng, và quyền nào.",
+    "answer": "Quyền bề mặt",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "159",
+        "start_page": 45,
+        "end_page": 46
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-188"
+  },
+  {
+    "id": "alqac_1100",
+    "question": "Ranh giới giữa các bất động sản có thể được xác định theo ranh giới đã tồn tại bao lâu mà không có tranh chấp?",
+    "answer": "từ 30 năm trở lên",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "175",
+        "start_page": 49,
+        "end_page": 49
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-189"
+  },
+  {
+    "id": "alqac_1101",
+    "question": "Việc chủ thể nắm giữ, chi phối tài sản một cách trực tiếp hoặc gián tiếp như chủ thể có quyền đối với tài sản được gọi là gì?",
+    "answer": "Chiếm hữu",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "179",
+        "start_page": 50,
+        "end_page": 51
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-190"
+  },
+  {
+    "id": "alqac_1103",
+    "question": "Việc chiếm hữu mà người chiếm hữu biết hoặc phải biết rằng mình không có quyền đối với tài sản đang chiếm hữu được gọi là gì?",
+    "answer": "Chiếm hữu không ngay tình",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "181",
+        "start_page": 51,
+        "end_page": 51
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-192"
+  },
+  {
+    "id": "alqac_1105",
+    "question": "Khi chủ sở hữu giao tài sản cho người khác thông qua giao dịch dân sự mà nội dung không bao gồm việc chuyển quyền sở hữu thì người được giao tài sản phải thực hiện việc chiếm hữu tài sản đó như thế nào?",
+    "answer": "phù hợp với mục đích, nội dung của giao dịch",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "188",
+        "start_page": 52,
+        "end_page": 52
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-194"
+  },
+  {
+    "id": "alqac_1106",
+    "question": "Việc định đoạt tài sản phải do \nchủ thể nào thực hiện?",
+    "answer": "người có năng lực hành vi dân sự",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "193",
+        "start_page": 53,
+        "end_page": 53
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-195"
+  },
+  {
+    "id": "alqac_1107",
+    "question": "Quyền định đoạt bị hạn chế trong trường hợp nào?",
+    "answer": "do luật quy định",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "196",
+        "start_page": 53,
+        "end_page": 54
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-196"
+  },
+  {
+    "id": "alqac_1108",
+    "question": "Chủ thể nào được ưu tiên mua tài sản đem bán là tài sản thuộc di tích lịch sử - văn hoá?",
+    "answer": "Nhà nước",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "196",
+        "start_page": 53,
+        "end_page": 54
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-197"
+  },
+  {
+    "id": "alqac_1110",
+    "question": "Sở hữu của một cá nhân đối với tài sản thuộc loại hình sở hữu nào?",
+    "answer": "Sở hữu riêng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "205",
+        "start_page": 55,
+        "end_page": 55
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-199"
+  },
+  {
+    "id": "alqac_1111",
+    "question": "Sở hữu của một pháp nhân đối với tài sản thuộc loại hình sở hữu nào?",
+    "answer": "Sở hữu riêng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "205",
+        "start_page": 55,
+        "end_page": 55
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-200"
+  },
+  {
+    "id": "alqac_1114",
+    "question": "Cùng với quy định của pháp luật hoặc theo thỏa thuận, quyển sở hữu chung có thể được xác lập theo căn cứ nào?",
+    "answer": "theo tập quán",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "208",
+        "start_page": 55,
+        "end_page": 56
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-203"
+  },
+  {
+    "id": "alqac_1115",
+    "question": "Chủ thể nào có quyền ưu tiên mua tài sản thuộc sở hữu chung từ một chủ sở hữu chung?",
+    "answer": "chủ sở hữu chung khác",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-204"
+  },
+  {
+    "id": "alqac_1116",
+    "question": "Quyền ưu tiên mua tài sản thuộc sở hữu chung của các chủ sở hữu chung đối với bất động sản kéo dài bao lâu?",
+    "answer": "03 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-205"
+  },
+  {
+    "id": "alqac_1118",
+    "question": "Trường hợp một trong các chủ sở hữu chung đối với bất động sản từ bỏ phần quyền sở hữu của mình thì phần quyền sở hữu đó thuộc về chủ thể nào nếu tài sản đó không phải là sở hữu chung của cộng đồng?",
+    "answer": "Nhà nước",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-207"
+  },
+  {
+    "id": "alqac_1119",
+    "question": "Trường hợp một trong các chủ sở hữu chung đối với bất động sản từ bỏ phần quyền sở hữu của mình thì phần quyền sở hữu đó thuộc về chủ thể nào nếu tài sản đó là sở hữu chung của cộng đồng?",
+    "answer": "các chủ sở hữu còn lại",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-208"
+  },
+  {
+    "id": "alqac_1120",
+    "question": "Trường hợp một trong các chủ sở hữu chung đối với bất động sản chết mà không có người thừa kế thì phần quyền sở hữu đó thuộc về chủ thể nào nếu tài sản đó không phải là sở hữu chung của cộng đồng?",
+    "answer": "Nhà nước",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-209"
+  },
+  {
+    "id": "alqac_1121",
+    "question": "Trường hợp một trong các chủ sở hữu chung đối với bất động sản chết mà không có người thừa kế thì phần quyền sở hữu đó thuộc về chủ thể nào nếu tài sản đó là sở hữu chung của cộng đồng?",
+    "answer": "các chủ sở hữu còn lại",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-210"
+  },
+  {
+    "id": "alqac_1124",
+    "question": "Người lao động hợp pháp có quyền sở hữu đối với tài sản có được từ lao động kể từ thời điểm nào?",
+    "answer": "thời điểm có được tài sản đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "222",
+        "start_page": 60,
+        "end_page": 60
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-213"
+  },
+  {
+    "id": "alqac_1125",
+    "question": "Người tiến hành hoạt động sản xuất hợp pháp có quyền sở hữu đối với tài sản có được từ hoạt động sản xuất hợp pháp kể từ thời điểm nào?",
+    "answer": "thời điểm có được tài sản đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "222",
+        "start_page": 60,
+        "end_page": 60
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-214"
+  },
+  {
+    "id": "alqac_1127",
+    "question": "Chủ sở hữu tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo quy định của pháp luật, kể từ thời điểm \nnào?",
+    "answer": "thời điểm thu được hoa lợi, lợi tức đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "224",
+        "start_page": 60,
+        "end_page": 60
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-216"
+  },
+  {
+    "id": "alqac_1131",
+    "question": "Tài sản mà chủ sở hữu đã từ bỏ quyền sở hữu đối với tài sản đó được gọi là gì?",
+    "answer": "Tài sản vô chủ",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "228",
+        "start_page": 61,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-220"
+  },
+  {
+    "id": "alqac_1132",
+    "question": "Quyển sở hữu của bất động sản là tài sản vô chủ thuộc về chủ thể nào?",
+    "answer": "Nhà nước",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "228",
+        "start_page": 61,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-221"
+  },
+  {
+    "id": "alqac_1134",
+    "question": "\bKể từ ngày thông báo công khai mà không xác định được chủ sở hữu của bất động sản thì sau bao lâu bất động sản đó thuộc về Nhà nước?",
+    "answer": "05 năm",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "228",
+        "start_page": 61,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-223"
+  },
+  {
+    "id": "alqac_1135",
+    "question": "Người phát hiện tài sản bị chôn, giấu, bị vùi lấp, chìm đắm mà biết ai là chủ sở hữu thì phải làm gì?",
+    "answer": "phải thông báo hoặc trả lại ngay cho chủ sở hữu",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "229",
+        "start_page": 62,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-224"
+  },
+  {
+    "id": "alqac_1138",
+    "question": "Tài sản vô chủ bị chôn giấu là tài sản thuộc di tích lịch sử - văn hóa theo quy định của Luật di sản văn hóa mà có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở do Nhà nước quy định thì thuộc quyền sở hữu của chủ thể nào?",
+    "answer": "Nhà nước",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "229",
+        "start_page": 62,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-227"
+  },
+  {
+    "id": "alqac_1139",
+    "question": "Tài sản vô chủ bị chôn giấu không là tài sản thuộc di tích lịch sử - văn hóa theo quy định của Luật di sản văn hóa mà có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở do Nhà nước quy định thì thuộc quyền sở hữu của chủ thể nào?",
+    "answer": "người tìm thấy",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "229",
+        "start_page": 62,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-228"
+  },
+  {
+    "id": "alqac_1140",
+    "question": "Người phát hiện tài sản do người khác đánh rơi, bỏ quên mà biết được địa chỉ của người đánh rơi hoặc bỏ quên thì phải làm gì?",
+    "answer": "phải thông báo hoặc trả lại tài sản cho người đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "230",
+        "start_page": 62,
+        "end_page": 63
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-229"
+  },
+  {
+    "id": "alqac_1141",
+    "question": "Người phát hiện tài sản do người khác đánh rơi, bỏ quên mà không biết địa chỉ của người đánh rơi hoặc bỏ quên thì phải làm gì?",
+    "answer": "phải thông báo hoặc giao nộp cho Ủy ban nhân dân cấp xã hoặc công an cấp xã nơi gần nhất",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "230",
+        "start_page": 62,
+        "end_page": 63
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-230"
+  },
+  {
+    "id": "alqac_1142",
+    "question": "Người bắt được gia súc bị thất lạc phải làm gì?",
+    "answer": "phải nuôi giữ và báo ngay cho Ủy ban nhân dân cấp xã nơi người đó cư trú",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "231",
+        "start_page": 63,
+        "end_page": 63
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-231"
+  },
+  {
+    "id": "alqac_1143",
+    "question": "Chủ sở hữu được nhận lại gia súc phải thực hiện nghĩa vụ gì với người bắt được gia súc?",
+    "answer": "phải thanh toán tiền công nuôi giữ và các chi phí khác cho người bắt được gia súc",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "231",
+        "start_page": 63,
+        "end_page": 63
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-232"
+  },
+  {
+    "id": "alqac_1144",
+    "question": "Sau bao lâu kể từ ngày thông báo công khai về gia súc không phải gia súc thả rông theo tập quán thì quyền sở hữu đối với gia súc thuộc về người bắt được gia súc?",
+    "answer": "06 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "231",
+        "start_page": 63,
+        "end_page": 63
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-233"
+  },
+  {
+    "id": "alqac_1148",
+    "question": "Sau bao lâu kể từ ngày thông báo công khai mà không có người đến nhận thì quyền sở hữu vật nuôi dưới nước đó thuộc về người có ruộng, ao, hồ?",
+    "answer": "01 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "233",
+        "start_page": 64,
+        "end_page": 64
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-237"
+  },
+  {
+    "id": "alqac_1149",
+    "question": "Khi tài sản được tiêu dùng hoặc bị tiêu hủy thì quyền sở hữu đối với tài sản đó được xác định như thế nào?",
+    "answer": "quyền sở hữu đối với tài sản đó chấm dứt",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "242",
+        "start_page": 65,
+        "end_page": 65
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-238"
+  },
+  {
+    "id": "alqac_1150",
+    "question": "Trường hợp Nhà nước trưng mua tài sản theo quy định của luật thì quyền sở hữu đối với tài sản của chủ sở hữu đó chấm dứt kể từ thời điểm nào?",
+    "answer": "thời điểm quyết định của cơ quan nhà nước có thẩm quyền có hiệu lực pháp luật",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "243",
+        "start_page": 65,
+        "end_page": 66
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-239"
+  },
+  {
+    "id": "alqac_1151",
+    "question": "Khi tài sản của chủ sở hữu do phạm tội, vi phạm hành chính mà bị tịch thu, sung quỹ nhà nước thì quyền sở hữu đối với tài sản đó chấm dứt kể từ thời điểm nào?",
+    "answer": "thời điểm bản án, quyết định của Tòa án, cơ quan nhà nước có thẩm quyền khác có hiệu lực pháp luật",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "244",
+        "start_page": 66,
+        "end_page": 66
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-240"
+  },
+  {
+    "id": "alqac_1152",
+    "question": "Quyền được thực hiện trên một bất động sản nhằm phục vụ cho việc khai thác một bất động sản khác thuộc quyền sở hữu của người khác là quyền gì?",
+    "answer": "Quyền đối với bất động sản liền kề",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "245",
+        "start_page": 66,
+        "end_page": 66
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-241"
+  },
+  {
+    "id": "alqac_1153",
+    "question": "Quyền đối với bất động sản liền kề được xác lập theo căn cứ nào?",
+    "answer": "do địa thế tự nhiên, theo quy định của luật, theo thỏa thuận hoặc theo di chúc",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "246",
+        "start_page": 66,
+        "end_page": 66
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-242"
+  },
+  {
+    "id": "alqac_1357",
+    "question": "Theo Bộ luật dân sự 2015, trường hợp các bên không có thoả thuận và pháp luật không quy định thì có thể áp dụng tập quán như thế nào?",
+    "answer": "có thể áp dụng tập quán nhưng tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "5",
+        "start_page": 2,
+        "end_page": 2
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-446"
+  },
+  {
+    "id": "alqac_1358",
+    "question": "Theo Bộ luật dân sự 2015, trường hợp phát sinh quan hệ thuộc phạm vi điều chỉnh của pháp luật dân sự mà các bên không có thỏa thuận, pháp luật không có quy định và không có tập quán được áp dụng thì phải áp dụng quy định của pháp luật như thế nào?",
+    "answer": "áp dụng quy định của pháp luật điều chỉnh quan hệ dân sự tương tự.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "6",
+        "start_page": 2,
+        "end_page": 2
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-447"
+  },
+  {
+    "id": "alqac_1359",
+    "question": "Theo Bộ luật dân sự 2015, trường hợp không thể áp dụng tương tự pháp luật theo quy định tại khoản 1 Điều 6 của Bộ luật này thì phải áp dụng như thế nào?",
+    "answer": "áp dụng các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này, án lệ, lẽ công bằng.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "6",
+        "start_page": 2,
+        "end_page": 2
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-448"
+  },
+  {
+    "id": "alqac_1360",
+    "question": "Theo Bộ luật dân sự 2015, việc xác lập, thực hiện, chấm dứt quyền, nghĩa vụ dân sự phải bảo đảm giữ gìn những giá trị gì?",
+    "answer": "bản sắc dân tộc, tôn trọng và phát huy phong tục, tập quán, truyền thống tốt đẹp, tình đoàn kết, tương thân, tương ái, mỗi người vì cộng đồng, cộng đồng vì mỗi người và các giá trị đạo đức cao đẹp của các dân tộc cùng sinh sống trên đất nước Việt Nam.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "7",
+        "start_page": 2,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-449"
+  },
+  {
+    "id": "alqac_1362",
+    "question": "Theo Bộ luật dân sự 2015, hãy liệt kê 9 căn cứ xác lập nên Quyền dân sự.",
+    "answer": "1. Hợp đồng.\n\n2. Hành vi pháp lý đơn phương.\n\n3. Quyết định của Tòa án, cơ quan có thẩm quyền khác theo quy định của luật.\n\n4. Kết quả của lao động, sản xuất, kinh doanh; kết quả của hoạt động sáng tạo ra đối tượng quyền sở hữu trí tuệ.\n\n5. Chiếm hữu tài sản.\n\n6. Sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật.\n\n7. Bị thiệt hại do hành vi trái pháp luật.\n\n8. Thực hiện công việc không có ủy quyền.\n\n9. Căn cứ khác do pháp luật quy định.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "8",
+        "start_page": 3,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-451"
+  },
+  {
+    "id": "alqac_1363",
+    "question": "Theo Bộ luật dân sự 2015, cá nhân, pháp nhân thực hiện quyền dân sự theo ý chí của mình, nhưng không được trái với quy định tại những Điều nào trong Bộ luật này?",
+    "answer": "Điều 3 và Điều 10",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "9",
+        "start_page": 3,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-452"
+  },
+  {
+    "id": "alqac_1365",
+    "question": "Theo Điều 10: Giới hạn việc thực hiện quyền dân sự, trong Bộ luật dân sự 2015, cá nhân, pháp nhân không được lạm dụng quyền dân sự của mình để?",
+    "answer": "gây thiệt hại cho người khác, để vi phạm nghĩa vụ của mình hoặc thực hiện mục đích khác trái pháp luật.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "10",
+        "start_page": 3,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-454"
+  },
+  {
+    "id": "alqac_1366",
+    "question": "Trường hợp cá nhân, pháp nhân không tuân thủ quy định tại khoản 1 Điều 10: Giới hạn việc thực hiện quyền dân sự, trong Bộ luật dân sự 2015, thì Toà án hoặc cơ quan có thẩm quyền khác có thể?",
+    "answer": "căn cứ vào tính chất, hậu quả của hành vi vi phạm mà có thể không bảo vệ một phần hoặc toàn bộ quyền của họ, buộc bồi thường nếu gây thiệt hại và có thể áp dụng chế tài khác do luật quy định.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "10",
+        "start_page": 3,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-455"
+  },
+  {
+    "id": "alqac_1367",
+    "question": "Liệt kê 7 phương thức bảo vệ quyền dân sự mà chủ thể có thể yêu cầu cơ quan, tổ chức có thẩm quyền khi bị xâm phạm trong Bộ luật dân sự 2015.",
+    "answer": "1. Công nhận, tôn trọng, bảo vệ và bảo đảm quyền dân sự của mình.\n\n2. Buộc chấm dứt hành vi xâm phạm.\n\n3. Buộc xin lỗi, cải chính công khai.\n\n4. Buộc thực hiện nghĩa vụ.\n\n5. Buộc bồi thường thiệt hại.\n\n6. Hủy quyết định cá biệt trái pháp luật của cơ quan, tổ chức, người có thẩm quyền.\n\n7. Yêu cầu khác theo quy định của luật.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "11",
+        "start_page": 3,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-456"
+  },
+  {
+    "id": "alqac_1370",
+    "question": "Theo Điều 14: Bảo vệ quyền dân sự thông qua cơ quan có thẩm quyền, trong Bộ luật dân sự 2015, toà án, cơ quan có thẩm quyền khác có trách nhiệm gì?",
+    "answer": "tôn trọng, bảo vệ quyền dân sự của cá nhân, pháp nhân.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "14",
+        "start_page": 4,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-459"
+  },
+  {
+    "id": "alqac_1371",
+    "question": "Theo Điều 14: Bảo vệ quyền dân sự thông qua cơ quan có thẩm quyền, trong Bộ luật dân sự 2015, trường hợp quyền dân sự bị xâm phạm hoặc có tranh chấp thì việc bảo vệ quyền được thực hiện theo?",
+    "answer": "pháp luật tố tụng tại Tòa án hoặc trọng tài.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "14",
+        "start_page": 4,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-460"
+  },
+  {
+    "id": "alqac_1372",
+    "question": "Toà án không được từ chối giải quyết vụ, việc dân sự vì lý do chưa có điều luật để áp dụng; trong trường hợp này, quy định tại điều mấy của Bộ luật dân sự 2015 được áp dụng?",
+    "answer": "Điều 5 và Điều 6",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "14",
+        "start_page": 4,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-461"
+  },
+  {
+    "id": "alqac_1374",
+    "question": "Theo Điều 15, Bộ luật dân sự 2015, trường hợp quyết định cá biệt bị huỷ thì quyền dân sự bị xâm phạm được xử lý như thế nào?",
+    "answer": "quyền dân sự bị xâm phạm được khôi phục và có thể được bảo vệ bằng các phương thức quy định tại Điều 11 của Bộ luật này.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "15",
+        "start_page": 4,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-463"
+  },
+  {
+    "id": "alqac_1377",
+    "question": "Theo Bộ luật dân sự 2015, hãy mô tả nội dung năng lực pháp luật dân sự của cá nhân.",
+    "answer": "1. Quyền nhân thân không gắn với tài sản và quyền nhân thân gắn với tài sản.\n\n2. Quyền sở hữu, quyền thừa kế và quyền khác đối với tài sản.\n\n3. Quyền tham gia quan hệ dân sự và có nghĩa vụ phát sinh từ quan hệ đó.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "17",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-466"
+  },
+  {
+    "id": "alqac_1378",
+    "question": "Theo Điều 18, Bộ luật dân sự 2015, năng lực pháp luật dân sự của cá nhân có bị hạn chế hay không?",
+    "answer": "không bị hạn chế, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "18",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-467"
+  },
+  {
+    "id": "alqac_1382",
+    "question": "Theo Bộ luật dân sự 2015, người chưa thành niên là người như thế nào?",
+    "answer": "người chưa đủ mười tám tuổi.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "21",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-471"
+  },
+  {
+    "id": "alqac_1383",
+    "question": "Theo Điều 21, Bộ luật dân sự 2015, giao dịch dân sự của người chưa đủ sáu tuổi do ai xác lập và thực hiện?",
+    "answer": "người đại diện theo pháp luật của người đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "21",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-472"
+  },
+  {
+    "id": "alqac_1384",
+    "question": "Theo Bộ luật dân sự 2015, công dân bị mất năng lực hành vi dân sự khi nào?",
+    "answer": "Khi một người do bị bệnh tâm thần hoặc mắc bệnh khác mà không thể nhận thức, làm chủ được hành vi thì theo yêu cầu của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án ra quyết định tuyên bố người này là người mất năng lực hành vi dân sự trên cơ sở kết luận giám định pháp y tâm thần.\n\nKhi không còn căn cứ tuyên bố một người mất năng lực hành vi dân sự thì theo yêu cầu của chính người đó hoặc của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án ra quyết định hủy bỏ quyết định tuyên bố mất năng lực hành vi dân sự.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "22",
+        "start_page": 5,
+        "end_page": 6
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-473"
+  },
+  {
+    "id": "alqac_1385",
+    "question": "Theo Bộ luật dân sự 2015, người có khó khăn trong nhận thức và làm chủ hành vi là người như thế nào?",
+    "answer": "1. Người thành niên do tình trạng thể chất hoặc tinh thần mà không đủ khả năng nhận thức, làm chủ hành vi nhưng chưa đến mức mất năng lực hành vi dân sự thì theo yêu cầu của người này, người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, trên cơ sở kết luận giám định pháp y tâm thần, Tòa án ra quyết định tuyên bố người này là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ, xác định quyền, nghĩa vụ của người giám hộ.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "23",
+        "start_page": 6,
+        "end_page": 6
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-474"
+  },
+  {
+    "id": "alqac_1386",
+    "question": "Theo Điều 22, Bộ luật dân sự 2015, giao dịch dân sự của người mất năng lực hành vi dân sự phải do ai xác lập, thực hiện?",
+    "answer": "người đại diện theo pháp luật",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "22",
+        "start_page": 5,
+        "end_page": 6
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-475"
+  },
+  {
+    "id": "alqac_1388",
+    "question": "Theo Điều 25, Bộ luật dân sự 2015, quyền nhân thân là gì?",
+    "answer": "quyền dân sự gắn liền với mỗi cá nhân, không thể chuyển giao cho người khác, trừ trường hợp luật khác có liên quan quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "25",
+        "start_page": 6,
+        "end_page": 7
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-477"
+  },
+  {
+    "id": "alqac_1389",
+    "question": "Theo Điều 25, Bộ luật dân sự 2015, việc xác lập, thực hiện quan hệ dân sự liên quan đến quyền nhân thân của người bị tuyên bố mất tích, người đã chết phải được sự đồng ý của ai?",
+    "answer": "vợ, chồng hoặc con thành niên của người đó; trường hợp không có những người này thì phải được sự đồng ý của cha, mẹ của người bị tuyên bố mất tích, người đã chết, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "25",
+        "start_page": 6,
+        "end_page": 7
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-478"
+  },
+  {
+    "id": "alqac_1390",
+    "question": "Theo Điều 26, Bộ luật dân sự 2015, họ tên của một người được xác định như thế nào?",
+    "answer": "xác định theo họ, tên khai sinh của người đó.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "26",
+        "start_page": 7,
+        "end_page": 7
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-479"
+  },
+  {
+    "id": "alqac_1391",
+    "question": "Theo Điều 27, Bộ luật dân sự 2015, cá nhân có quyền yêu cầu cơ quan nhà nước có thẩm quyền công nhận việc thay đổi họ trong trường hợp nào?",
+    "answer": "a) Thay đổi họ cho con đẻ từ họ của cha đẻ sang họ của mẹ đẻ hoặc ngược lại;\n\nb) Thay đổi họ cho con nuôi từ họ của cha đẻ hoặc mẹ đẻ sang họ của cha nuôi hoặc họ của mẹ nuôi theo yêu cầu của cha nuôi, mẹ nuôi;\n\nc) Khi người con nuôi thôi làm con nuôi và người này hoặc cha đẻ, mẹ đẻ yêu cầu lấy lại họ cho người đó theo họ của cha đẻ hoặc mẹ đẻ;\n\nd) Thay đổi họ cho con theo yêu cầu của cha đẻ, mẹ đẻ hoặc của con khi xác định cha, mẹ cho con;\n\nđ) Thay đổi họ của người bị lưu lạc đã tìm ra nguồn gốc huyết thống của mình;\n\ne) Thay đổi họ theo họ của vợ, họ của chồng trong quan hệ hôn nhân và gia đình có yếu tố nước ngoài để phù hợp với pháp luật của nước mà vợ, chồng người nước ngoài là công dân hoặc lấy lại họ trước khi thay đổi;\n\ng) Thay đổi họ của con khi cha, mẹ thay đổi họ;\n\nh) Trường hợp khác do pháp luật về hộ tịch quy định.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "27",
+        "start_page": 7,
+        "end_page": 8
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-480"
+  },
+  {
+    "id": "alqac_1394",
+    "question": "Mô tả quyền được khai sinh, khai tử theo Bộ luật dân sự 2015.",
+    "answer": "1. Cá nhân từ khi sinh ra có quyền được khai sinh.\n\n2. Cá nhân chết phải được khai tử.\n\n3. Trẻ em sinh ra mà sống được từ hai mươi bốn giờ trở lên mới chết thì phải được khai sinh và khai tử; nếu sinh ra mà sống dưới hai mươi bốn giờ thì không phải khai sinh và khai tử, trừ trường hợp cha đẻ, mẹ đẻ có yêu cầu.\n\n4. Việc khai sinh, khai tử do pháp luật về hộ tịch quy định.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "30",
+        "start_page": 9,
+        "end_page": 9
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-483"
+  },
+  {
+    "id": "alqac_1397",
+    "question": "Theo Điều 32, Bộ luật dân sự 2015, sử dụng hình ảnh trong trường hợp nào thì không cần có sự đồng ý của người có hình ảnh hoặc người đại diện theo pháp luật của họ?",
+    "answer": "a) Hình ảnh được sử dụng vì lợi ích quốc gia, dân tộc, lợi ích công cộng;\n\nb) Hình ảnh được sử dụng từ các hoạt động công cộng, bao gồm hội nghị, hội thảo, hoạt động thi đấu thể thao, biểu diễn nghệ thuật và hoạt động công cộng khác mà không làm tổn hại đến danh dự, nhân phẩm, uy tín của người có hình ảnh.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "32",
+        "start_page": 9,
+        "end_page": 10
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-486"
+  },
+  {
+    "id": "alqac_1398",
+    "question": "Theo Điều 32, Bộ luật dân sự 2015, việc sử dụng hình ảnh mà vi phạm quy định tại Điều này thì người có hình ảnh có quyền?",
+    "answer": "yêu cầu Tòa án ra quyết định buộc người vi phạm, cơ quan, tổ chức, cá nhân có liên quan phải thu hồi, tiêu hủy, chấm dứt việc sử dụng hình ảnh, bồi thường thiệt hại và áp dụng các biện pháp xử lý khác theo quy định của pháp luật.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "32",
+        "start_page": 9,
+        "end_page": 10
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-487"
+  },
+  {
+    "id": "alqac_1402",
+    "question": "Theo Điều 36, Bộ luật dân sự 2015, việc xác định lại giới tính của một người được thực hiện trong trường hợp nào?",
+    "answer": "giới tính của người đó bị khuyết tật bẩm sinh hoặc chưa định hình chính xác mà cần có sự can thiệp của y học nhằm xác định rõ giới tính.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "36",
+        "start_page": 11,
+        "end_page": 12
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-491"
+  },
+  {
+    "id": "alqac_1403",
+    "question": "Theo Điều 36, Bộ luật dân sự 2015, cá nhân đã thực hiện việc xác định lại giới tính có các quyền và nghĩa vụ như thế nào?",
+    "answer": "đăng ký thay đổi hộ tịch theo quy định của pháp luật về hộ tịch; có quyền nhân thân phù hợp với giới tính đã được xác định lại theo quy định của Bộ luật này và luật khác có liên quan.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "36",
+        "start_page": 11,
+        "end_page": 12
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-492"
+  },
+  {
+    "id": "alqac_1404",
+    "question": "Bộ luật dân sự 2015 quy định thế nào về Đại diện tham gia quan hệ dân sự?",
+    "answer": "Việc đại diện cho Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở trung ương, ở địa phương tham gia quan hệ dân sự được thực hiện theo quy định của pháp luật về chức năng, nhiệm vụ, quyền hạn và tổ chức bộ máy của cơ quan nhà nước. Việc đại diện thông qua cá nhân, pháp nhân khác chỉ được thực hiện trong các trường hợp và theo trình tự, thủ tục do pháp luật quy định.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "98",
+        "start_page": 28,
+        "end_page": 28
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-493"
+  },
+  {
+    "id": "alqac_1405",
+    "question": "Theo Điều 102 , Bộ luật dân sự 2015, tài sản chung của các thành viên của tổ chức khác không có tư cách pháp nhân, quyền, nghĩa vụ đối với tài sản này được xác định như thế nào?",
+    "answer": "Việc xác định tài sản chung của các thành viên của tổ chức khác không có tư cách pháp nhân, quyền, nghĩa vụ đối với tài sản này được xác định theo thỏa thuận của các thành viên, trừ trường hợp pháp luật có quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "102",
+        "start_page": 30,
+        "end_page": 30
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-494"
+  },
+  {
+    "id": "alqac_1407",
+    "question": "Bộ luật Dân sự năm 2015 quy định như thế nào về tài sản hiện có?",
+    "answer": "Tài sản hiện có là tài sản đã hình thành và chủ thể đã xác lập quyền sở hữu, quyền khác đối với tài sản trước hoặc tại thời điểm xác lập giao dịch.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "108",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-496"
+  },
+  {
+    "id": "alqac_1408",
+    "question": "Theo Bộ luật Dân sự 2015, Quyền sở hữu, quyền khác đối với tài sản là động sản có được đăng ký tại cơ quan nhà nước có thẩm quyền không?",
+    "answer": "Quyền sở hữu, quyền khác đối với tài sản là động sản không phải đăng ký, trừ trường hợp pháp luật về đăng ký tài sản có quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "106",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-497"
+  },
+  {
+    "id": "alqac_1411",
+    "question": "Theo Bộ luật Dân sự năm 2015, một tổ chức được công nhận là pháp nhân trong trường hợp nào sau đây?",
+    "answer": "Một tổ chức được công nhận là pháp nhân khi có đủ các điều kiện sau đây:\n\na) Được thành lập theo quy định của Bộ luật này, luật khác có liên quan;\n\nb) Có cơ cấu tổ chức theo quy định tại Điều 83 của Bộ luật này;\n\nc) Có tài sản độc lập với cá nhân, pháp nhân khác và tự chịu trách nhiệm bằng tài sản của mình;\n\nd) Nhân danh mình tham gia quan hệ pháp luật một cách độc lập.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "74",
+        "start_page": 23,
+        "end_page": 23
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-500"
+  },
+  {
+    "id": "alqac_1414",
+    "question": "Theo Bộ luật Dân sự 2015, lợi tức được hiểu như thế nào?",
+    "answer": "Lợi tức là khoản lợi thu được từ việc khai thác tài sản.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "109",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-503"
+  },
+  {
+    "id": "alqac_1415",
+    "question": "Bộ luật Dân sự 2015 quy định thế nào về nơi lưu trú cá nhân?",
+    "answer": "Nơi cư trú của cá nhân là nơi người đó thường xuyên sinh sống.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "40",
+        "start_page": 12,
+        "end_page": 13
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-504"
+  },
+  {
+    "id": "alqac_1418",
+    "question": "Bộ luật Dân sự 2015 quy định pháp nhân phi thương mại là gì?",
+    "answer": "1. Pháp nhân phi thương mại là pháp nhân không có mục tiêu chính là tìm kiếm lợi nhuận; nếu có lợi nhuận thì cũng không được phân chia cho các thành viên.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "76",
+        "start_page": 24,
+        "end_page": 24
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-507"
+  },
+  {
+    "id": "alqac_1419",
+    "question": "Bộ luật Dân sự 2015 quy định thế nào về tên gọi của pháp nhân?",
+    "answer": "1. Pháp nhân phải có tên gọi bằng tiếng Việt.\n\n2. Tên gọi của pháp nhân phải thể hiện rõ loại hình tổ chức của pháp nhân và phân biệt với các pháp nhân khác trong cùng một lĩnh vực hoạt động.\n\n3. Pháp nhân phải sử dụng tên gọi của mình trong giao dịch dân sự.\n\n4. Tên gọi của pháp nhân được pháp luật công nhận và bảo vệ.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "78",
+        "start_page": 24,
+        "end_page": 24
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-508"
+  },
+  {
+    "id": "alqac_1420",
+    "question": "Bộ luật Dân sự 2015 quy định thế nào về tài sản của pháp nhân?",
+    "answer": "Tài sản của pháp nhân bao gồm vốn góp của chủ sở hữu, sáng lập viên, thành viên của pháp nhân và tài sản khác mà pháp nhân được xác lập quyền sở hữu theo quy định của Bộ luật này, luật khác có liên quan.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "81",
+        "start_page": 25,
+        "end_page": 25
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-509"
+  },
+  {
+    "id": "alqac_1421",
+    "question": "Bộ luật Dân sự 2015 quy định thế nào về chi nhánh, văn phòng đại diện của pháp nhân?",
+    "answer": "Chi nhánh, văn phòng đại diện là đơn vị phụ thuộc của pháp nhân, không phải là pháp nhân.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "84",
+        "start_page": 25,
+        "end_page": 25
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-510"
+  },
+  {
+    "id": "alqac_1422",
+    "question": "Theo Bộ luật dân sự 2015 năng lực pháp luật dân sự của pháp nhân có bị hạn chế không?",
+    "answer": "Năng lực pháp luật dân sự của pháp nhân là khả năng của pháp nhân có các quyền, nghĩa vụ dân sự. Năng lực pháp luật dân sự của pháp nhân không bị hạn chế, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "86",
+        "start_page": 26,
+        "end_page": 26
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-511"
+  },
+  {
+    "id": "alqac_1423",
+    "question": "Theo Bộ luật dân sự 2015, pháp nhân giải thể trong trường hợp nào?",
+    "answer": "Pháp nhân giải thể trong trường hợp sau đây:\n\na) Theo quy định của điều lệ;\n\nb) Theo quyết định của cơ quan nhà nước có thẩm quyền;\n\nc) Hết thời hạn hoạt động được ghi trong điều lệ hoặc trong quyết định của cơ quan nhà nước có thẩm quyền;\n\nd) Trường hợp khác theo quy định của pháp luật.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "93",
+        "start_page": 27,
+        "end_page": 27
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-512"
+  },
+  {
+    "id": "alqac_1424",
+    "question": "Theo Bộ luật dân sự 2015, pháp nhân chấm dứt tồn tại trong trường hợp nào?",
+    "answer": "1. Pháp nhân chấm dứt tồn tại trong trường hợp sau đây:\n\na) Hợp nhất, sáp nhập, chia, chuyển đổi hình thức, giải thể pháp nhân theo quy định tại các điều 88, 89, 90, 92 và 93 của Bộ luật này;\n\nb) Bị tuyên bố phá sản theo quy định của pháp luật về phá sản.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "96",
+        "start_page": 28,
+        "end_page": 28
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-513"
+  },
+  {
+    "id": "alqac_1427",
+    "question": "Theo Bộ luật Dân sự 2015, hoa lợi được hiểu như thế nào?",
+    "answer": "Hoa lợi là sản vật tự nhiên mà tài sản mang lại.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "109",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-517"
+  },
+  {
+    "id": "alqac_1428",
+    "question": "Theo Bộ luật Dân sự 2015, vật chính được hiểu như thế nào?",
+    "answer": "Vật chính là vật độc lập, có thể khai thác công dụng theo tính năng.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "110",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-518"
+  },
+  {
+    "id": "alqac_1429",
+    "question": "Theo Bộ luật Dân sự 2015, vật phụ được hiểu như thế nào?",
+    "answer": "Vật phụ là vật trực tiếp phục vụ cho việc khai thác công dụng của vật chính, là một bộ phận của vật chính, nhưng có thể tách rời vật chính.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "110",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-519"
+  },
+  {
+    "id": "alqac_1430",
+    "question": "Theo Bộ luật Dân sự 2015, vật chia được được hiểu như thế nào?",
+    "answer": "Vật chia được là vật khi bị phân chia vẫn giữ nguyên tính chất và tính năng sử dụng ban đầu.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "111",
+        "start_page": 31,
+        "end_page": 32
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "test",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-520"
+  },
+  {
+    "id": "sup-028",
+    "question": "Người chồng có quyền yêu cầu ly hôn khi vợ đang nuôi con mới 10 tháng tuổi. Đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "start_page": 15,
+        "end_page": 16
+      }
+    ],
+    "question_type": "alqac",
+    "source": "self_written",
+    "split": "test",
+    "notes": "trích: \"Chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.\" (Điều 51 k3) | nguồn: https://hethongphapluat.com/luat-hon-nhan-va-gia-dinh-2014/dieu-51 ; cross-check https://thuvienphapluat.vn/van-ban/quyen-dan-su/luat-hon-nhan-va-gia-dinh-2014-238640.aspx | confidence: high"
+  }
+]

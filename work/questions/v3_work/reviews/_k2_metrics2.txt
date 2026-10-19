@@ -1,0 +1,197 @@
+== K2 METRICS (fresh, correct gold direction) ==
+items: 214
+gold_recall distribution: [(1.0, 171), (0.944, 3), (0.947, 2), (0.957, 2), (0.963, 2), (0.958, 2), (0.967, 2), (0.917, 2), (0.941, 2), (0.923, 1), (0.966, 1), (0.938, 1), (0.971, 1), (0.911, 1), (0.8, 1), (0.978, 1), (0.9, 1), (0.964, 1), (0.939, 1), (0.992, 1), (0.942, 1), (0.98, 1), (0.95, 1), (0.959, 1), (0.953, 1), (0.926, 1), (0.961, 1), (0.956, 1), (0.906, 1), (0.835, 1), (0.86, 1), (0.97, 1), (0.902, 1), (0.895, 1), (0.897, 1)]
+gold_verbatim True: 121 / 214
+items with gold_recall<1: 43
+   alqac_1363 dev gr= 0.8 gold= 'Điều 3 và Điều 10'
+   alqac_1411 test gr= 0.835 gold= 'Một tổ chức được công nhận là pháp nhân khi có đủ các điều kiện sau đây:\n\na) 
+   alqac_1413 test gr= 0.86 gold= 'Bất động sản bao gồm:\n\na) Đất đai;\n\nb) Nhà, công trình xây dựng gắn liền vớ
+   alqac_1424 test gr= 0.895 gold= '1. Pháp nhân chấm dứt tồn tại trong trường hợp sau đây:\n\na) Hợp nhất, sáp nhậ
+   alqac_1425 test gr= 0.897 gold= '1. Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước ở Trung ương, 
+   alqac_1367 test gr= 0.9 gold= '1. Công nhận, tôn trọng, bảo vệ và bảo đảm quyền dân sự của mình.\n\n2. Buộc ch
+   alqac_1423 test gr= 0.902 gold= 'Pháp nhân giải thể trong trường hợp sau đây:\n\na) Theo quy định của điều lệ;\n
+   alqac_1404 dev gr= 0.906 gold= 'Việc đại diện cho Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, cơ quan nhà nước
+   alqac_1362 dev gr= 0.911 gold= '1. Hợp đồng.\n\n2. Hành vi pháp lý đơn phương.\n\n3. Quyết định của Tòa án, cơ 
+   alqac_1014 test gr= 0.917 gold= 'quyền giảm tiền dịch vụ và yêu cầu bồi thường thiệt hại'
+   alqac_1021 dev gr= 0.917 gold= '03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợ
+   alqac_0455 dev gr= 0.923 gold= 'Từ thời điểm nhận \ncon cho đến khi con \nđủ 06 tháng tuổi'
+   alqac_1397 dev gr= 0.926 gold= 'a) Hình ảnh được sử dụng vì lợi ích quốc gia, dân tộc, lợi ích công cộng;\n\nb)
+   alqac_1027 dev gr= 0.938 gold= 'phải được người làm chứng lập thành văn bản và có công chứng hoặc chứng thực'
+   alqac_1377 dev gr= 0.939 gold= '1. Quyền nhân thân không gắn với tài sản và quyền nhân thân gắn với tài sản.\n\
+   alqac_1147 dev gr= 0.941 gold= 'phải thanh toán tiền công nuôi giữ và chi phí khác cho người bắt được gia cầm'
+   alqac_1395 test gr= 0.941 gold= '1. Cá nhân có quyền có quốc tịch.\n\n2. Việc xác định, thay đổi, nhập, thôi, tr
+   alqac_1385 dev gr= 0.942 gold= '1. Người thành niên do tình trạng thể chất hoặc tinh thần mà không đủ khả năng 
+   alqac_1142 dev gr= 0.944 gold= 'phải nuôi giữ và báo ngay cho Ủy ban nhân dân cấp xã nơi người đó cư trú'
+   alqac_1143 dev gr= 0.944 gold= 'phải thanh toán tiền công nuôi giữ và các chi phí khác cho người bắt được gia s
+   alqac_1401 dev gr= 0.944 gold= 'yêu cầu người đưa ra thông tin xin lỗi, cải chính công khai và bồi thường thiệt
+   alqac_0994 dev gr= 0.947 gold= 'ngay tại thời điểm nhận tài sản mua hoặc nhận giấy tờ chứng nhận quyền sở hữu t
+   alqac_1406 test gr= 0.947 gold= 'Tài sản hình thành trong tương lai bao gồm:\n\na) Tài sản chưa hình thành;\n\nb
+   alqac_1391 dev gr= 0.95 gold= 'a) Thay đổi họ cho con đẻ từ họ của cha đẻ sang họ của mẹ đẻ hoặc ngược lại;\n\
+   alqac_1394 dev gr= 0.953 gold= '1. Cá nhân từ khi sinh ra có quyền được khai sinh.\n\n2. Cá nhân chết phải được
+   alqac_1399 test gr= 0.956 gold= 'a) Có sự đồng ý của người đó trước khi chết;\n\nb) Có sự đồng ý của cha, mẹ, vợ
+   alqac_1001 dev gr= 0.957 gold= 'xác định theo chi phí đã được công bố, quy định của cơ quan có thẩm quyền hoặc 
+   alqac_1426 test gr= 0.957 gold= '1. Tài sản là vật, tiền, giấy tờ có giá và quyền tài sản.\n\n2. Tài sản bao gồm
+   alqac_1011 dev gr= 0.958 gold= 'quyền yêu cầu bên thuê trả lại tài sản thuê, trả tiền thuê trong thời gian chậm
+   alqac_1419 test gr= 0.958 gold= '1. Pháp nhân phải có tên gọi bằng tiếng Việt.\n\n2. Tên gọi của pháp nhân phải 
+   alqac_1393 dev gr= 0.959 gold= 'a) Theo yêu cầu của người có tên mà việc sử dụng tên đó gây nhầm lẫn, ảnh hưởng
+   alqac_1398 dev gr= 0.961 gold= 'yêu cầu Tòa án ra quyết định buộc người vi phạm, cơ quan, tổ chức, cá nhân có l
+   alqac_1009 test gr= 0.963 gold= 'có thể trả bằng tiền theo trị giá của vật đã vay tại địa điểm và thời điểm trả 
+   alqac_1410 dev gr= 0.963 gold= 'Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đ
+   alqac_1374 test gr= 0.964 gold= 'quyền dân sự bị xâm phạm được khôi phục và có thể được bảo vệ bằng các phương t
+   alqac_0996 test gr= 0.966 gold= 'trả lãi đối với số tiền đã trả theo lãi suất thỏa thuận giữa các bên nhưng khôn
+   alqac_1013 dev gr= 0.967 gold= 'quyền yêu cầu nhận lại tài sản đã đóng góp, được chia phần tài sản trong khối t
+   alqac_1387 dev gr= 0.967 gold= 'nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia 
+   alqac_1418 test gr= 0.97 gold= '1. Pháp nhân phi thương mại là pháp nhân không có mục tiêu chính là tìm kiếm lợ
+   alqac_1357 test gr= 0.971 gold= 'có thể áp dụng tập quán nhưng tập quán áp dụng không được trái với các nguyên t
+
+-- trigram support buckets --
+{'0.8+': 86, '0.6+': 97, '0.9+': 17, '<0.6': 14}
+items trigram<0.8 (inspect):
+   alqac_1379 test 0.461 n= 3 len= 335
+   alqac_1149 test 0.467 n= 3 len= 198
+   alqac_1088 dev 0.545 n= 3 len= 160
+   alqac_1381 test 0.548 n= 3 len= 328
+   alqac_1144 dev 0.549 n= 3 len= 231
+   alqac_1078 dev 0.567 n= 3 len= 288
+   alqac_1086 dev 0.571 n= 3 len= 163
+   alqac_1087 dev 0.576 n= 3 len= 160
+   alqac_1089 dev 0.576 n= 3 len= 155
+   alqac_1080 dev 0.588 n= 3 len= 295
+   alqac_1090 dev 0.588 n= 3 len= 159
+   alqac_1091 dev 0.588 n= 3 len= 158
+   alqac_1420 test 0.589 n= 3 len= 334
+   alqac_1145 dev 0.59 n= 3 len= 282
+   alqac_1396 dev 0.612 n= 5 len= 460
+   alqac_1360 dev 0.613 n= 4 len= 358
+   alqac_1372 test 0.625 n= 3 len= 326
+   alqac_1401 dev 0.632 n= 4 len= 185
+   alqac_1027 dev 0.635 n= 4 len= 359
+   alqac_1092 dev 0.636 n= 3 len= 157
+   alqac_1085 dev 0.639 n= 3 len= 168
+   alqac_1367 test 0.639 n= 6 len= 299
+   alqac_1414 test 0.639 n= 3 len= 158
+   alqac_1427 test 0.639 n= 3 len= 158
+   alqac_1077 test 0.647 n= 3 len= 234
+   alqac_0492 test 0.656 n= 4 len= 439
+   alqac_1109 dev 0.657 n= 3 len= 315
+   alqac_1378 test 0.658 n= 3 len= 176
+   alqac_1127 test 0.662 n= 3 len= 303
+   alqac_1128 test 0.662 n= 3 len= 303
+
+-- numeric missing --
+items with numeric expr not found in article: 1
+   alqac_1082 ['2 người']
+
+-- citation anomalies --
+items citing article != evidence article: 24
+   alqac_0996 evidence= ['438'] cited= ['468']
+   alqac_0998 evidence= ['440'] cited= ['357']
+   alqac_1007 evidence= ['455'] cited= ['430', '439', '441', '449', '454']
+   alqac_1012 evidence= ['506'] cited= ['357']
+   alqac_1020 evidence= ['581'] cited= ['236']
+   alqac_1026 evidence= ['623'] cited= ['236']
+   alqac_1077 evidence= ['122'] cited= ['117']
+   alqac_1078 evidence= ['132'] cited= ['125']
+   alqac_1079 evidence= ['132'] cited= ['123', '124', '125']
+   alqac_1080 evidence= ['132'] cited= ['123', '124', '125']
+   alqac_1105 evidence= ['188'] cited= ['236']
+   alqac_1356 evidence= ['5'] cited= ['3']
+   alqac_1357 evidence= ['5'] cited= ['3']
+   alqac_1358 evidence= ['6'] cited= ['3']
+   alqac_1359 evidence= ['6'] cited= ['3']
+   alqac_1363 evidence= ['9'] cited= ['10', '3']
+   alqac_1364 evidence= ['9'] cited= ['10', '3']
+   alqac_1368 evidence= ['12'] cited= ['3']
+   alqac_1370 evidence= ['14'] cited= ['5', '6']
+   alqac_1372 evidence= ['14'] cited= ['5', '6']
+   alqac_1373 evidence= ['15'] cited= ['11']
+   alqac_1374 evidence= ['15'] cited= ['11']
+   alqac_1405 evidence= ['102'] cited= ['212', '506']
+   alqac_1411 evidence= ['74'] cited= ['83']
+items with clause/point not found in article: 40
+   alqac_0305 ['điểm c'] evidence= ['61']
+   alqac_0306 ['điểm p'] evidence= ['140']
+   alqac_0401 ['điểm c'] evidence= ['88']
+   alqac_0455 ['điểm n', 'điểm c'] evidence= ['98']
+   alqac_0992 ['điểm v', 'điểm g'] evidence= ['433']
+   alqac_0993 ['điểm v', 'điểm g'] evidence= ['433']
+   alqac_0994 ['điểm t'] evidence= ['434']
+   alqac_0996 ['điểm p'] evidence= ['438']
+   alqac_0997 ['điểm n', 'điểm v'] evidence= ['440']
+   alqac_0998 ['điểm n'] evidence= ['440']
+   alqac_0999 ['điểm h', 'điểm n'] evidence= ['441']
+   alqac_1000 ['điểm h'] evidence= ['441']
+   alqac_1001 ['điểm g'] evidence= ['442']
+   alqac_1005 ['điểm c', 'điểm b', 'điểm đ'] evidence= ['450']
+   alqac_1008 ['điểm đ', 'điểm c'] evidence= ['459']
+   alqac_1009 ['điểm v', 'điểm t'] evidence= ['466']
+   alqac_1016 ['điểm đ', 'điểm đ', 'điểm v'] evidence= ['532']
+   alqac_1018 ['điểm n', 'điểm g', 'điểm t'] evidence= ['552']
+   alqac_1019 ['điểm t'] evidence= ['572']
+   alqac_1020 ['điểm c', 'điểm n'] evidence= ['581']
+   alqac_1023 ['điểm m', 'điểm n'] evidence= ['593']
+   alqac_1025 ['điểm p'] evidence= ['620']
+   alqac_1026 ['điểm m', 'điểm m', 'điểm m'] evidence= ['623']
+   alqac_1030 ['điểm m'] evidence= ['642']
+   alqac_1031 ['điểm m', 'điểm v', 'điểm m'] evidence= ['643']
+   alqac_1033 ['điểm m'] evidence= ['647']
+   alqac_1034 ['điểm p', 'điểm p'] evidence= ['659']
+   alqac_1124 ['điểm c', 'điểm c'] evidence= ['222']
+   alqac_1125 ['điểm c', 'điểm c'] evidence= ['222']
+   alqac_1126 ['điểm c', 'điểm c'] evidence= ['222']
+   alqac_1127 ['điểm t'] evidence= ['224']
+   alqac_1128 ['điểm t'] evidence= ['224']
+   alqac_1129 ['điểm t'] evidence= ['224']
+   alqac_1130 ['điểm t'] evidence= ['224']
+   alqac_1150 ['điểm q', 'điểm c', 'điểm q'] evidence= ['243']
+   alqac_1151 ['điểm b', 'điểm c'] evidence= ['244']
+   alqac_1406 ['điểm x', 'điểm x'] evidence= ['108']
+   alqac_1407 ['điểm x', 'điểm x', 'điểm x'] evidence= ['108']
+   alqac_1422 ['điểm đ', 'điểm g', 'điểm c'] evidence= ['86']
+   alqac_1424 ['điểm x', 'điểm đ'] evidence= ['96']
+
+-- question leakage (3-gram overlap) --
+items leak>0.25: 91
+   alqac_1369 0.788 n= 3
+   alqac_1368 0.763 n= 3
+   alqac_1095 0.758 n= 3
+   alqac_1096 0.758 n= 3
+   alqac_1094 0.697 n= 3
+   alqac_1120 0.645 n= 3
+   alqac_1075 0.632 n= 3
+   alqac_1127 0.632 n= 3
+   alqac_1128 0.632 n= 3
+   alqac_1077 0.608 n= 3
+   alqac_1102 0.605 n= 3
+   alqac_1103 0.605 n= 3
+   alqac_1125 0.604 n= 3
+   alqac_1126 0.604 n= 3
+   alqac_1153 0.604 n= 3
+   alqac_1129 0.585 n= 3
+   alqac_1130 0.585 n= 3
+   alqac_1118 0.565 n= 3
+   alqac_1098 0.54 n= 4
+   alqac_1099 0.54 n= 4
+   alqac_1078 0.507 n= 3
+   alqac_1123 0.507 n= 3
+   alqac_0401 0.5 n= 3
+   alqac_1150 0.5 n= 3
+   alqac_1364 0.5 n= 3
+   alqac_1392 0.5 n= 3
+   alqac_1121 0.493 n= 3
+   alqac_1363 0.475 n= 3
+   alqac_1138 0.468 n= 3
+   alqac_1122 0.464 n= 3
+   alqac_1097 0.46 n= 4
+   alqac_1152 0.459 n= 3
+   alqac_0542 0.455 n= 3
+   alqac_1401 0.447 n= 4
+   alqac_1145 0.426 n= 3
+   alqac_1105 0.423 n= 4
+   alqac_1124 0.422 n= 3
+   alqac_1149 0.422 n= 3
+   alqac_1114 0.419 n= 3
+   alqac_1119 0.419 n= 3
+
+-- extraction errors --
+items with article extraction errors: 0

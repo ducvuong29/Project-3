@@ -1,0 +1,2389 @@
+[
+ {
+  "id": "civ-ev-001",
+  "question": "Tôi cho một người quen vay 50 triệu và hai bên thỏa thuận lãi 3%/tháng. Mức lãi này có được pháp luật chấp nhận không?",
+  "answer": "Không hoàn toàn. Lãi thỏa thuận không được vượt quá 20%/năm; 3%/tháng tức 36%/năm nên phần lãi vượt quá 20%/năm không có hiệu lực.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "20%/năm",
+   "không có hiệu lực"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "1",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "1",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "Trường hợp lãi suất theo thỏa thuận vượt quá lãi suất giới hạn được quy định tại khoản này thì mức lãi suất vượt quá không có hiệu lực."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-002",
+  "question": "Tôi cho bạn vay tiền, hai bên có nói là sẽ tính lãi nhưng không ghi con số lãi cụ thể, giờ hai bên cãi nhau. Lãi tính theo mức nào?",
+  "answer": "Lãi suất được xác định bằng 50% mức lãi suất giới hạn (20%/năm), tức 10%/năm, tính tại thời điểm trả nợ.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "50% mức lãi suất giới hạn",
+   "10%/năm"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "2",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "2. Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-003",
+  "question": "Tôi đặt cọc 100 triệu để mua nhà, giờ chủ nhà đổi ý không bán nữa. Tôi được đòi lại những gì?",
+  "answer": "Chủ nhà phải trả lại tiền cọc và thêm một khoản tiền tương đương giá trị tiền cọc (tức thêm 100 triệu), trừ khi hai bên có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "trả lại tiền cọc",
+   "một khoản tiền tương đương giá trị tiền cọc"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "328",
+    "clause": "2",
+    "start_page": 85,
+    "end_page": 86,
+    "quote": "nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-004",
+  "question": "Tôi vay tiền của anh bạn ở tỉnh khác và hai bên chưa nói rõ sẽ trả nợ ở đâu. Vậy tôi phải trả nợ ở đâu?",
+  "answer": "Trả tại nơi cư trú của bên cho vay (hoặc nơi đặt trụ sở nếu là tổ chức), trừ khi hai bên có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "nơi cư trú của bên cho vay"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "466",
+    "clause": "3",
+    "start_page": 118,
+    "end_page": 118,
+    "quote": "3. Địa điểm trả nợ là nơi cư trú hoặc nơi đặt trụ sở của bên cho vay, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-005",
+  "question": "Tôi thuê một máy phát điện của một cửa hàng, hai bên không nói thuê bao lâu và cũng không thể suy ra từ mục đích thuê. Khi nào mỗi bên có thể dừng hợp đồng?",
+  "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "bất cứ lúc nào",
+   "trước một thời gian hợp lý"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "474",
+    "clause": "2",
+    "start_page": 120,
+    "end_page": 120,
+    "quote": "2. Trường hợp các bên không thỏa thuận về thời hạn thuê và thời hạn thuê không thể xác định được theo mục đích thuê thì mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-006",
+  "question": "Tôi thuê một máy photocopy nhưng khi nhận về thì máy chạy kém hơn nhiều so với chất lượng chủ cam kết lúc thỏa thuận. Tôi có thể yêu cầu gì?",
+  "answer": "Bạn có quyền yêu cầu chủ máy sửa chữa, giảm giá thuê, hoặc hủy bỏ hợp đồng và yêu cầu bồi thường thiệt hại.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "sửa chữa",
+   "giảm giá thuê",
+   "hủy bỏ hợp đồng"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "476",
+    "clause": "2",
+    "start_page": 120,
+    "end_page": 120,
+    "quote": "nếu tài sản thuê không đúng chất lượng như thỏa thuận thì bên thuê có quyền yêu cầu bên cho thuê sửa chữa, giảm giá thuê hoặc hủy bỏ hợp đồng và yêu cầu bồi thường thiệt hại."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-007",
+  "question": "Tôi thuê một chiếc máy ảnh, lúc trả lại thì máy bị xuống cấp nhiều so với lúc nhận. Chủ máy có quyền đòi tôi điều gì?",
+  "answer": "Bên thuê phải trả lại tài sản trong tình trạng như khi nhận; nếu giá trị bị giảm sút thì chủ có quyền yêu cầu bồi thường thiệt hại, trừ phần hao mòn tự nhiên.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "bồi thường thiệt hại",
+   "trừ phần hao mòn tự nhiên"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "482",
+    "clause": "1",
+    "start_page": 121,
+    "end_page": 122,
+    "quote": "1. Bên thuê phải trả lại tài sản thuê trong tình trạng như khi nhận, trừ hao mòn tự nhiên hoặc theo đúng như tình trạng đã thỏa thuận; nếu giá trị của tài sản thuê bị giảm sút so với tình trạng khi nhận thì bên cho thuê có quyền yêu cầu bồi thường thiệt hại, trừ hao mòn tự nhiên."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-008",
+  "question": "Em họ tôi 16 tuổi muốn tự bán chiếc xe máy đã đăng ký đứng tên em. Em có tự làm được hay phải có bố mẹ đồng ý?",
+  "answer": "Phải có người đại diện theo pháp luật (cha mẹ) đồng ý, vì người từ đủ 15 đến dưới 18 tuổi không được tự mình giao dịch đối với động sản phải đăng ký như xe máy.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "động sản phải đăng ký",
+   "người đại diện theo pháp luật (cha mẹ) đồng ý"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "21",
+    "clause": "4",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "4. Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi tự mình xác lập, thực hiện giao dịch dân sự, trừ giao dịch dân sự liên quan đến bất động sản, động sản phải đăng ký và giao dịch dân sự khác theo quy định của luật phải được người đại diện theo pháp luật đồng ý."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-009",
+  "question": "Chồng tôi bị mất năng lực hành vi dân sự sau một tai nạn nghiêm trọng. Ai là người giám hộ cho anh ấy?",
+  "answer": "Vợ là người giám hộ của chồng (người giám hộ đương nhiên, khi chưa có người giám hộ theo khoản 2 Điều 48).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "vợ là người giám hộ"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "53",
+    "clause": "1",
+    "start_page": 16,
+    "end_page": 16,
+    "quote": "1. Trường hợp vợ là người mất năng lực hành vi dân sự thì chồng là người giám hộ; nếu chồng là người mất năng lực hành vi dân sự thì vợ là người giám hộ."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-010",
+  "question": "Mẹ tôi lớn tuổi, đầu óc lúc tỉnh lúc lẫn, không còn tự quyết định được mọi việc nhưng chưa đến mức mất hẳn khả năng. Có cách nào để pháp luật hỗ trợ bà?",
+  "answer": "Theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án dựa trên kết luận giám định pháp y tâm thần có thể tuyên bố bà là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "giám định pháp y tâm thần",
+   "chỉ định người giám hộ"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "23",
+    "clause": "1",
+    "start_page": 6,
+    "end_page": 6,
+    "quote": "theo yêu cầu của người này, người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, trên cơ sở kết luận giám định pháp y tâm thần, Tòa án ra quyết định tuyên bố người này là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ, xác định quyền, nghĩa vụ của người giám hộ."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-011",
+  "question": "Nhà tôi và nhà hàng xóm tranh chấp ranh giới đất, không có giấy tờ ghi rõ nhưng hàng rào hiện tại đã có từ hơn 30 năm nay không ai tranh chấp. Ranh giới được xác định dựa vào đâu?",
+  "answer": "Ranh giới xác định theo thỏa thuận hoặc quyết định của cơ quan có thẩm quyền; cũng có thể theo tập quán hoặc ranh giới đã tồn tại từ 30 năm trở lên mà không có tranh chấp.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "ranh giới đã tồn tại từ 30 năm trở lên mà không có tranh chấp"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "175",
+    "clause": "1",
+    "start_page": 49,
+    "end_page": 49,
+    "quote": "Ranh giới giữa các bất động sản liền kề được xác định theo thỏa thuận hoặc theo quyết định của cơ quan nhà nước có thẩm quyền. Ranh giới cũng có thể được xác định theo tập quán hoặc theo ranh giới đã tồn tại từ 30 năm trở lên mà không có tranh chấp."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-012",
+  "question": "Cây mít nhà hàng xóm mọc cành sang sân nhà tôi, che hết nắng. Theo luật thì phần cành cây vượt qua ranh giới phải xử lý thế nào?",
+  "answer": "Phần rễ, cành cây vượt quá ranh giới phải được xén, cắt, tỉa bỏ, trừ khi hai bên có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "xén, cắt, tỉa"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "175",
+    "clause": "2",
+    "start_page": 49,
+    "end_page": 49,
+    "quote": "Người sử dụng đất chỉ được trồng cây và làm các việc khác trong khuôn viên đất thuộc quyền sử dụng của mình và theo ranh giới đã được xác định; nếu rễ cây, cành cây vượt quá ranh giới thì phải xén rễ, cắt, tỉa cành phần vượt quá, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-013",
+  "question": "Ba anh em góp tiền mua chung một mảnh đất, mỗi người có phần riêng ghi rõ (50%, 30%, 20%). Quyền và nghĩa vụ của mỗi người đối với mảnh đất được tính thế nào?",
+  "answer": "Mỗi người có quyền, nghĩa vụ đối với mảnh đất chung tương ứng với phần quyền sở hữu của mình, trừ khi có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "tương ứng với phần quyền sở hữu của mình"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "209",
+    "clause": "2",
+    "start_page": 56,
+    "end_page": 56,
+    "quote": "Mỗi chủ sở hữu chung theo phần có quyền, nghĩa vụ đối với tài sản thuộc sở hữu chung tương ứng với phần quyền sở hữu của mình, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-014",
+  "question": "Ông A mất, không để lại di chúc, còn vợ, hai con, mẹ ruột và một anh trai. Trong số này ai thuộc hàng thừa kế thứ nhất?",
+  "answer": "Hàng thứ nhất gồm vợ, chồng, cha mẹ đẻ, cha mẹ nuôi, con đẻ, con nuôi của người chết; nên vợ, hai con và mẹ ruột thuộc hàng thứ nhất, còn anh trai thuộc hàng thứ hai.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "vợ, hai con và mẹ ruột thuộc hàng thứ nhất",
+   "anh trai thuộc hàng thứ hai"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1.a",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "a) Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1.b",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "b) Hàng thừa kế thứ hai gồm: ông nội, bà nội, ông ngoại, bà ngoại, anh ruột, chị ruột, em ruột của người chết;"
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-015",
+  "question": "Cụ ông mất không có di chúc, để lại 600 triệu, cụ bà và hai người con đều còn sống. Số tiền sẽ được chia như thế nào?",
+  "answer": "Vợ và hai con cùng ở hàng thừa kế thứ nhất nên được hưởng phần di sản bằng nhau, mỗi người 200 triệu.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "phần di sản bằng nhau",
+   "200 triệu"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "2",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "2. Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau. 3. Những người ở hàng thừa kế sau chỉ được hưởng thừa kế, nếu không còn ai ở hàng thừa kế trước do đã chết, không có quyền hưởng di sản, bị truất quyền hưởng di sản hoặc từ chối nhận di sản."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null,
+  "notes": "Phép chia 600/3 là suy ra từ nguyên tắc chia đều"
+ },
+ {
+  "id": "civ-ev-016",
+  "question": "Bố tôi lập di chúc để toàn bộ tài sản cho người em trai của ông, không cho mẹ tôi gì cả. Mẹ tôi có còn được hưởng chút nào không?",
+  "answer": "Có. Vợ vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật, nếu không được cho hưởng hoặc được cho ít hơn mức đó.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "hai phần ba suất"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "644",
+    "clause": "1",
+    "start_page": 160,
+    "end_page": 160,
+    "quote": "Những người sau đây vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật nếu di sản được chia theo pháp luật, trong trường hợp họ không được người lập di chúc cho hưởng di sản hoặc chỉ cho hưởng phần di sản ít hơn hai phần ba suất đó: a) Con chưa thành niên, cha, mẹ, vợ, chồng; b) Con thành niên mà không có khả năng lao động."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-017",
+  "question": "Con gái tôi 16 tuổi, sắp phải phẫu thuật nặng nên muốn lập di chúc. Cháu có được lập không và cần điều kiện gì?",
+  "answer": "Được, nhưng di chúc phải lập thành văn bản và phải được cha, mẹ hoặc người giám hộ đồng ý về việc lập di chúc.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "lập thành văn bản",
+   "cha, mẹ hoặc người giám hộ đồng ý"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "630",
+    "clause": "2",
+    "start_page": 156,
+    "end_page": 156,
+    "quote": "2. Di chúc của người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi phải được lập thành văn bản và phải được cha, mẹ hoặc người giám hộ đồng ý về việc lập di chúc."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-018",
+  "question": "Bà ngoại mất để lại căn nhà, tôi không muốn nhận phần của mình mà để cho dì tôi. Tôi phải làm thủ tục thế nào và trước thời điểm nào?",
+  "answer": "Phải lập văn bản từ chối gửi đến người quản lý di sản, những người thừa kế khác, người được giao phân chia di sản; và phải thể hiện trước thời điểm phân chia di sản.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "lập văn bản",
+   "trước thời điểm phân chia di sản"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "620",
+    "clause": "2-3",
+    "start_page": 154,
+    "end_page": 154,
+    "quote": "2. Việc từ chối nhận di sản phải được lập thành văn bản và gửi đến người quản lý di sản, những người thừa kế khác, người được giao nhiệm vụ phân chia di sản để biết. 3. Việc từ chối nhận di sản phải được thể hiện trước thời điểm phân chia di sản."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-019",
+  "question": "Ông nội mất cách đây 12 năm để lại một mảnh đất và một chiếc xe máy, gia đình chưa chia. Giờ muốn chia thì còn kịp không?",
+  "answer": "Mảnh đất (bất động sản) còn kịp vì thời hiệu là 30 năm. Xe máy (động sản) thời hiệu 10 năm đã hết, nên thuộc về người thừa kế đang quản lý nó.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "30 năm",
+   "10 năm"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "623",
+    "clause": "1",
+    "start_page": 154,
+    "end_page": 155,
+    "quote": "Thời hiệu để người thừa kế yêu cầu chia di sản là 30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế. Hết thời hạn này thì di sản thuộc về người thừa kế đang quản lý di sản đó."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-020",
+  "question": "Tôi bị người khác gây tai nạn làm hỏng xe và tôi biết rõ người gây ra. Tối đa bao lâu thì tôi phải khởi kiện đòi bồi thường, tính từ khi nào?",
+  "answer": "Thời hiệu khởi kiện là 03 năm, kể từ ngày người bị thiệt hại biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "03 năm",
+   "biết hoặc phải biết"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "588",
+    "start_page": 146,
+    "end_page": 146,
+    "quote": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-021",
+  "question": "Con trai tôi 12 tuổi đá bóng làm vỡ cửa kính nhà hàng xóm. Ai phải đền?",
+  "answer": "Con chưa đủ 15 tuổi mà còn cha, mẹ thì cha, mẹ phải bồi thường toàn bộ; nếu tài sản của cha mẹ không đủ mà con có tài sản riêng thì lấy tài sản đó bồi thường phần còn thiếu.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "cha, mẹ phải bồi thường toàn bộ"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "586",
+    "clause": "2",
+    "start_page": 145,
+    "end_page": 146,
+    "quote": "Người chưa đủ mười lăm tuổi gây thiệt hại mà còn cha, mẹ thì cha, mẹ phải bồi thường toàn bộ thiệt hại; nếu tài sản của cha, mẹ không đủ để bồi thường mà con chưa thành niên gây thiệt hại có tài sản riêng thì lấy tài sản đó để bồi thường phần còn thiếu, trừ trường hợp quy định tại Điều 599 của Bộ luật này."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-022",
+  "question": "Con tôi 9 tuổi vô tình làm bạn bị thương khi đang học trên lớp. Nhà trường hay gia đình tôi phải bồi thường?",
+  "answer": "Nhà trường đang trực tiếp quản lý phải bồi thường; nếu trường chứng minh được mình không có lỗi trong quản lý thì cha, mẹ hoặc người giám hộ của học sinh phải bồi thường.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Nhà trường đang trực tiếp quản lý phải bồi thường",
+   "không có lỗi trong quản lý"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "599",
+    "clause": "1",
+    "start_page": 149,
+    "end_page": 149,
+    "quote": "1. Người chưa đủ mười lăm tuổi trong thời gian trường học trực tiếp quản lý mà gây thiệt hại thì trường học phải bồi thường thiệt hại xảy ra."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "599",
+    "clause": "3",
+    "start_page": 149,
+    "end_page": 149,
+    "quote": "3. Trường học, bệnh viện, pháp nhân khác quy định tại khoản 1 và khoản 2 Điều này không phải bồi thường nếu chứng minh được mình không có lỗi trong quản lý; trong trường hợp này, cha, mẹ, người giám hộ của người dưới mười lăm tuổi, người mất năng lực hành vi dân sự phải bồi thường."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-023",
+  "question": "Bức tường nhà bên cạnh bị sập đè hỏng chiếc xe của tôi. Ai phải bồi thường cho tôi?",
+  "answer": "Chủ sở hữu, người chiếm hữu hoặc người được giao quản lý, sử dụng ngôi nhà phải bồi thường; nếu người thi công có lỗi thì phải liên đới bồi thường.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Chủ sở hữu, người chiếm hữu hoặc người được giao quản lý"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "605",
+    "start_page": 150,
+    "end_page": 150,
+    "quote": "Chủ sở hữu, người chiếm hữu, người được giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại do nhà cửa, công trình xây dựng khác đó gây thiệt hại cho người khác. Khi người thi công có lỗi trong việc để nhà cửa, công trình xây dựng khác gây thiệt hại thì phải liên đới bồi thường."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-024",
+  "question": "Bố tôi muốn cho tôi căn nhà đã có sổ đỏ bằng một tờ giấy viết tay có hai bên ký. Việc tặng cho này có giá trị không, khi nào có hiệu lực?",
+  "answer": "Tặng cho bất động sản phải lập văn bản có công chứng, chứng thực hoặc phải đăng ký nếu bất động sản phải đăng ký quyền sở hữu; hợp đồng có hiệu lực từ thời điểm đăng ký.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "công chứng, chứng thực hoặc phải đăng ký",
+   "hiệu lực từ thời điểm đăng ký"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "459",
+    "clause": "1",
+    "start_page": 116,
+    "end_page": 117,
+    "quote": "1. Tặng cho bất động sản phải được lập thành văn bản có công chứng, chứng thực hoặc phải đăng ký, nếu bất động sản phải đăng ký quyền sở hữu theo quy định của luật."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "459",
+    "clause": "2",
+    "start_page": 116,
+    "end_page": 117,
+    "quote": "2. Hợp đồng tặng cho bất động sản có hiệu lực kể từ thời điểm đăng ký; nếu bất động sản không phải đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm chuyển giao tài sản."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-025",
+  "question": "Cháu trai 19 tuổi và bạn gái 18 tuổi, cả hai hoàn toàn tự nguyện, muốn đi đăng ký kết hôn. Về độ tuổi đã đủ điều kiện chưa?",
+  "answer": "Chưa. Nam phải từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên; cháu trai mới 19 tuổi nên chưa đủ điều kiện.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Nam phải từ đủ 20 tuổi",
+   "nữ từ đủ 18 tuổi"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "8",
+    "clause": "1.a",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "1. Nam, nữ kết hôn với nhau phải tuân theo các điều kiện sau đây: a) Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên;"
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-026",
+  "question": "Hai chúng tôi sống chung và đã tổ chức đám cưới theo phong tục nhưng chưa đăng ký ở ủy ban. Về pháp lý chúng tôi có được coi là vợ chồng không?",
+  "answer": "Không. Kết hôn phải được đăng ký tại cơ quan nhà nước có thẩm quyền; việc kết hôn không đăng ký thì không có giá trị pháp lý.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "phải được đăng ký",
+   "không có giá trị pháp lý"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "9",
+    "clause": "1",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "1. Việc kết hôn phải được đăng ký và do cơ quan nhà nước có thẩm quyền thực hiện theo quy định của Luật này và pháp luật về hộ tịch. Việc kết hôn không được đăng ký theo quy định tại khoản này thì không có giá trị pháp lý."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-027",
+  "question": "Vợ chồng tôi đang tranh chấp một khoản tiền tiết kiệm, chồng nói là của riêng anh ấy nhưng không có giấy tờ gì chứng minh. Tòa sẽ coi đó là tài sản gì?",
+  "answer": "Nếu không có căn cứ chứng minh là tài sản riêng của mỗi bên thì khoản tiền đang tranh chấp được coi là tài sản chung của vợ chồng.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "được coi là tài sản chung"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "33",
+    "clause": "3",
+    "start_page": 10,
+    "end_page": 11,
+    "quote": "3. Trong trường hợp không có căn cứ để chứng minh tài sản mà vợ, chồng đang có tranh chấp là tài sản riêng của mỗi bên thì tài sản đó được coi là tài sản chung."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-028",
+  "question": "Trước khi cưới tôi đã có căn nhà đứng tên mình, và sau cưới lại được bố mẹ tặng riêng một mảnh đất. Hai tài sản này là của chung hay riêng của tôi?",
+  "answer": "Đều là tài sản riêng: tài sản có trước khi kết hôn và tài sản được thừa kế riêng, tặng cho riêng trong thời kỳ hôn nhân là tài sản riêng của vợ, chồng.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "tài sản có trước khi kết hôn",
+   "tặng cho riêng"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "43",
+    "clause": "1",
+    "start_page": 13,
+    "end_page": 13,
+    "quote": "1. Tài sản riêng của vợ, chồng gồm tài sản mà mỗi người có trước khi kết hôn; tài sản được thừa kế riêng, được tặng cho riêng trong thời kỳ hôn nhân;"
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-029",
+  "question": "Vợ tôi đang mang thai 5 tháng, tôi muốn nộp đơn xin ly hôn thì có được không?",
+  "answer": "Không. Chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "chồng không có quyền yêu cầu ly hôn",
+   "vợ đang có thai"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "51",
+    "clause": "3",
+    "start_page": 15,
+    "end_page": 16,
+    "quote": "3. Chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-030",
+  "question": "Vợ chồng tôi đều muốn ly hôn êm thấm, đã thống nhất việc chia tài sản và nuôi con. Khi nào Tòa án sẽ công nhận cho thuận tình ly hôn?",
+  "answer": "Khi Tòa thấy hai bên thật sự tự nguyện ly hôn và đã thỏa thuận về chia tài sản, nuôi dưỡng con, bảo đảm quyền lợi chính đáng của vợ và con.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "thật sự tự nguyện",
+   "quyền lợi chính đáng của vợ và con"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "55",
+    "start_page": 16,
+    "end_page": 16,
+    "quote": "Trong trường hợp vợ chồng cùng yêu cầu ly hôn, nếu xét thấy hai bên thật sự tự nguyện ly hôn và đã thỏa thuận về việc chia tài sản, việc trông nom, nuôi dưỡng, chăm sóc, giáo dục con trên cơ sở bảo đảm quyền lợi chính đáng của vợ và con thì Tòa án công nhận thuận tình ly hôn;"
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-031",
+  "question": "Tòa án vừa tuyên cho vợ chồng tôi ly hôn. Từ thời điểm nào thì quan hệ hôn nhân của chúng tôi chính thức chấm dứt?",
+  "answer": "Kể từ ngày bản án, quyết định ly hôn của Tòa án có hiệu lực pháp luật.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "ngày bản án, quyết định ly hôn của Tòa án có hiệu lực pháp luật"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "57",
+    "clause": "1",
+    "start_page": 17,
+    "end_page": 17,
+    "quote": "1. Quan hệ hôn nhân chấm dứt kể từ ngày bản án, quyết định ly hôn của Tòa án có hiệu lực pháp luật."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-032",
+  "question": "Ly hôn rồi, vợ chồng tôi không thỏa thuận được ai nuôi bé 9 tuổi. Tòa sẽ dựa vào gì để giao con, và có hỏi ý kiến con không?",
+  "answer": "Tòa giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "quyền lợi về mọi mặt của con",
+   "từ đủ 07 tuổi"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "81",
+    "clause": "2",
+    "start_page": 24,
+    "end_page": 24,
+    "quote": "trường hợp không thỏa thuận được thì Tòa án quyết định giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; nếu con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-033",
+  "question": "Sau ly hôn con ở với mẹ, tôi là bố nhưng bị mẹ cháu cấm đến thăm. Tôi có quyền thăm con không?",
+  "answer": "Có. Người không trực tiếp nuôi con có quyền, nghĩa vụ thăm nom con mà không ai được cản trở.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "có quyền, nghĩa vụ thăm nom con",
+   "không ai được cản trở"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "82",
+    "clause": "3",
+    "start_page": 24,
+    "end_page": 25,
+    "quote": "3. Sau khi ly hôn, người không trực tiếp nuôi con có quyền, nghĩa vụ thăm nom con mà không ai được cản trở."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-034",
+  "question": "Sau ly hôn tôi phải cấp dưỡng cho con. Nếu hai bên không đồng ý với nhau thì mức cấp dưỡng được quyết định thế nào?",
+  "answer": "Hai bên thỏa thuận dựa trên thu nhập, khả năng thực tế của người cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng; không thỏa thuận được thì yêu cầu Tòa án giải quyết.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "thu nhập, khả năng thực tế",
+   "yêu cầu Tòa án giải quyết"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "116",
+    "clause": "1",
+    "start_page": 34,
+    "end_page": 34,
+    "quote": "1. Mức cấp dưỡng do người có nghĩa vụ cấp dưỡng và người được cấp dưỡng hoặc người giám hộ của người đó thỏa thuận căn cứ vào thu nhập, khả năng thực tế của người có nghĩa vụ cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng; nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-035",
+  "question": "Mẹ tôi già yếu, không đi làm được và không có tài sản, còn tôi đã lập gia đình ở riêng. Tôi có bắt buộc phải cấp dưỡng cho mẹ không?",
+  "answer": "Có. Con đã thành niên không sống chung với cha, mẹ có nghĩa vụ cấp dưỡng khi cha, mẹ không có khả năng lao động và không có tài sản để tự nuôi mình.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "nghĩa vụ cấp dưỡng",
+   "không có khả năng lao động và không có tài sản"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "111",
+    "start_page": 33,
+    "end_page": 33,
+    "quote": "Con đã thành niên không sống chung với cha, mẹ có nghĩa vụ cấp dưỡng cho cha, mẹ trong trường hợp cha, mẹ không có khả năng lao động và không có tài sản để tự nuôi mình."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-036",
+  "question": "Ly hôn xong, tôi không có việc làm, sức khỏe yếu nên rất túng thiếu. Tôi có thể yêu cầu chồng cũ giúp đỡ về tiền bạc không?",
+  "answer": "Có thể. Nếu bên khó khăn, túng thiếu yêu cầu cấp dưỡng và có lý do chính đáng thì bên kia có nghĩa vụ cấp dưỡng theo khả năng của mình.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "lý do chính đáng",
+   "cấp dưỡng theo khả năng của mình"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "115",
+    "start_page": 34,
+    "end_page": 34,
+    "quote": "Khi ly hôn nếu bên khó khăn, túng thiếu có yêu cầu cấp dưỡng mà có lý do chính đáng thì bên kia có nghĩa vụ cấp dưỡng theo khả năng của mình."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-037",
+  "question": "Vợ chồng tôi ly hôn xong, 8 tháng sau chị ấy sinh con. Đứa bé có được coi là con chung của chúng tôi không?",
+  "answer": "Có. Con sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân, nên là con chung của vợ chồng.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "300 ngày",
+   "con chung của vợ chồng"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "88",
+    "clause": "1",
+    "start_page": 27,
+    "end_page": 27,
+    "quote": "Con sinh ra trong thời kỳ hôn nhân hoặc do người vợ có thai trong thời kỳ hôn nhân là con chung của vợ chồng. Con được sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null,
+  "notes": "Câu 'có thai trong thời kỳ hôn nhân là con chung' đã nằm trong quote"
+ },
+ {
+  "id": "civ-ev-038",
+  "question": "Tôi 25 tuổi và muốn nhận lại người cha ruột, nhưng mẹ tôi không đồng ý. Tôi có cần mẹ đồng ý mới được nhận cha không?",
+  "answer": "Không. Con đã thành niên nhận cha thì không cần sự đồng ý của mẹ.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "không cần sự đồng ý của mẹ"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "90",
+    "clause": "1-2",
+    "start_page": 27,
+    "end_page": 27,
+    "quote": "Con có quyền nhận cha, mẹ của mình, kể cả trong trường hợp cha, mẹ đã chết. 2. Con đã thành niên nhận cha, không cần phải có sự đồng ý của mẹ; nhận mẹ, không cần phải có sự đồng ý của cha."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-ev-039",
+  "question": "Vợ chồng tôi chưa có con và vợ tôi không thể mang thai. Chị gái tôi đã từng sinh con, đồng ý mang thai hộ. Cần những điều kiện gì?",
+  "answer": "Phải tự nguyện, lập văn bản; vợ có xác nhận y tế không thể mang thai, vợ chồng chưa có con chung, đã được tư vấn; người mang thai hộ là người thân cùng hàng, đã từng sinh con và chỉ mang thai hộ một lần.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "vợ chồng chưa có con chung",
+   "người thân cùng hàng",
+   "chỉ mang thai hộ một lần"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "95",
+    "clause": "2",
+    "start_page": 28,
+    "end_page": 28,
+    "quote": "2. Vợ chồng có quyền nhờ người mang thai hộ khi có đủ các điều kiện sau đây: a) Có xác nhận của tổ chức y tế có thẩm quyền về việc người vợ không thể mang thai và sinh con ngay cả khi áp dụng kỹ thuật hỗ trợ sinh sản; b) Vợ chồng đang không có con chung; c) Đã được tư vấn về y tế, pháp lý, tâm lý."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "95",
+    "clause": "3",
+    "start_page": 28,
+    "end_page": 28,
+    "quote": "3. Người được nhờ mang thai hộ phải có đủ các điều kiện sau đây: a) Là người thân thích cùng hàng của bên vợ hoặc bên chồng nhờ mang thai hộ; b) Đã từng sinh con và chỉ được mang thai hộ một lần;"
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null,
+  "notes": "Answer rút gọn, bỏ điều kiện độ tuổi/xác nhận sức khỏe"
+ },
+ {
+  "id": "civ-ev-040",
+  "question": "Sau ly hôn, căn nhà là tài sản riêng của chồng cũ nhưng tôi không có chỗ ở nào khác. Tôi có được ở lại tạm không?",
+  "answer": "Có thể: người có khó khăn về chỗ ở được lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ khi các bên có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "06 tháng",
+   "từ ngày quan hệ hôn nhân chấm dứt"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "63",
+    "start_page": 19,
+    "end_page": 19,
+    "quote": "Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp các bên có thỏa thuận khác."
+   }
+  ],
+  "question_type": "everyday",
+  "history": [],
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv01#1",
+  "question": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+  "answer": "Không hoàn toàn. 2%/tháng tương đương 24%/năm, vượt giới hạn 20%/năm; phần lãi vượt quá mức này không có hiệu lực.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "20%/năm",
+   "không có hiệu lực"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "1",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "1",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "Trường hợp lãi suất theo thỏa thuận vượt quá lãi suất giới hạn được quy định tại khoản này thì mức lãi suất vượt quá không có hiệu lực."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv01#2",
+  "question": "Nếu hai bên chỉ nói là có tính lãi mà không ghi rõ lãi bao nhiêu rồi sau đó tranh chấp thì sao?",
+  "answer": "Lãi suất được xác định bằng 50% mức lãi suất giới hạn 20%/năm, tức 10%/năm, tính tại thời điểm trả nợ.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "50% mức lãi suất giới hạn",
+   "10%/năm"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "2",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "2. Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+    "answer": "Không hoàn toàn. 2%/tháng tương đương 24%/năm, vượt giới hạn 20%/năm; phần lãi vượt quá mức này không có hiệu lực."
+   }
+  ],
+  "standalone_rewrite": "Nếu hợp đồng vay có thỏa thuận trả lãi nhưng không xác định rõ lãi suất và có tranh chấp thì lãi suất được tính thế nào?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv01#3",
+  "question": "Còn nếu cho vay không tính lãi mà đến hạn người ta không trả thì tôi có đòi lãi được không?",
+  "answer": "Có. Bên cho vay có quyền yêu cầu lãi theo mức tại khoản 2 Điều 468 (50% lãi suất giới hạn) trên số tiền chậm trả, tương ứng thời gian chậm trả, trừ khi có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "quyền yêu cầu lãi",
+   "khoản 2 Điều 468",
+   "trên số tiền chậm trả"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "466",
+    "clause": "4",
+    "start_page": 118,
+    "end_page": 118,
+    "quote": "4. Trường hợp vay không có lãi mà khi đến hạn bên vay không trả nợ hoặc trả không đầy đủ thì bên cho vay có quyền yêu cầu trả tiền lãi với mức lãi suất theo quy định tại khoản 2 Điều 468 của Bộ luật này trên số tiền chậm trả tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "2",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "2. Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+    "answer": "Không hoàn toàn. 2%/tháng tương đương 24%/năm, vượt giới hạn 20%/năm; phần lãi vượt quá mức này không có hiệu lực."
+   },
+   {
+    "question": "Nếu hai bên chỉ nói là có tính lãi mà không ghi rõ lãi bao nhiêu rồi sau đó tranh chấp thì sao?",
+    "answer": "Lãi suất được xác định bằng 50% mức lãi suất giới hạn 20%/năm, tức 10%/năm, tính tại thời điểm trả nợ."
+   }
+  ],
+  "standalone_rewrite": "Nếu hợp đồng vay không có lãi mà đến hạn bên vay không trả nợ thì bên cho vay có quyền đòi lãi không và tính thế nào?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv01#4",
+  "question": "Thế khi đã đến hạn, việc trả nợ diễn ra ở đâu nếu hai bên không nói gì?",
+  "answer": "Địa điểm trả nợ là nơi cư trú hoặc nơi đặt trụ sở của bên cho vay, trừ khi có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "nơi cư trú hoặc nơi đặt trụ sở của bên cho vay"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "466",
+    "clause": "3",
+    "start_page": 118,
+    "end_page": 118,
+    "quote": "3. Địa điểm trả nợ là nơi cư trú hoặc nơi đặt trụ sở của bên cho vay, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+    "answer": "Không hoàn toàn. 2%/tháng tương đương 24%/năm, vượt giới hạn 20%/năm; phần lãi vượt quá mức này không có hiệu lực."
+   },
+   {
+    "question": "Nếu hai bên chỉ nói là có tính lãi mà không ghi rõ lãi bao nhiêu rồi sau đó tranh chấp thì sao?",
+    "answer": "Lãi suất được xác định bằng 50% mức lãi suất giới hạn 20%/năm, tức 10%/năm, tính tại thời điểm trả nợ."
+   },
+   {
+    "question": "Còn nếu cho vay không tính lãi mà đến hạn người ta không trả thì tôi có đòi lãi được không?",
+    "answer": "Có. Bên cho vay có quyền yêu cầu lãi theo mức tại khoản 2 Điều 468 (50% lãi suất giới hạn) trên số tiền chậm trả, tương ứng thời gian chậm trả, trừ khi có thỏa thuận khác."
+   }
+  ],
+  "standalone_rewrite": "Nếu hai bên không có thỏa thuận về địa điểm trả nợ trong hợp đồng vay thì bên vay phải trả nợ ở đâu?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv02#1",
+  "question": "Tôi đặt cọc 50 triệu để mua một mảnh đất. Nếu sau đó hai bên ký hợp đồng và thực hiện xong thì số tiền cọc được xử lý ra sao?",
+  "answer": "Tiền đặt cọc được trả lại cho bên đặt cọc hoặc được trừ vào khoản tiền phải thanh toán theo hợp đồng.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "trả lại cho bên đặt cọc",
+   "trừ vào khoản tiền phải thanh toán"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "328",
+    "clause": "2",
+    "start_page": 85,
+    "end_page": 86,
+    "quote": "2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền;"
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Tôi đặt cọc 50 triệu để mua một mảnh đất. Nếu sau đó hai bên ký hợp đồng và thực hiện xong thì số tiền cọc được xử lý ra sao?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv02#2",
+  "question": "Nếu tôi tự ý không mua nữa thì sao?",
+  "answer": "Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì tiền đặt cọc thuộc về bên nhận đặt cọc, tức là bạn mất 50 triệu.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "thuộc về bên nhận đặt cọc"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "328",
+    "clause": "2",
+    "start_page": 85,
+    "end_page": 86,
+    "quote": "nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc;"
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi đặt cọc 50 triệu để mua một mảnh đất. Nếu sau đó hai bên ký hợp đồng và thực hiện xong thì số tiền cọc được xử lý ra sao?",
+    "answer": "Tiền đặt cọc được trả lại cho bên đặt cọc hoặc được trừ vào khoản tiền phải thanh toán theo hợp đồng."
+   }
+  ],
+  "standalone_rewrite": "Nếu bên đặt cọc mua đất tự ý từ chối giao kết, thực hiện hợp đồng thì tiền đặt cọc 50 triệu xử lý thế nào?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv02#3",
+  "question": "Còn nếu bên bán đổi ý không bán nữa thì sao?",
+  "answer": "Bên bán phải trả lại 50 triệu tiền cọc và thêm một khoản tiền tương đương giá trị tiền cọc (50 triệu), trừ khi có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "trả lại 50 triệu tiền cọc",
+   "thêm một khoản tiền tương đương giá trị tiền cọc"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "328",
+    "clause": "2",
+    "start_page": 85,
+    "end_page": 86,
+    "quote": "nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi đặt cọc 50 triệu để mua một mảnh đất. Nếu sau đó hai bên ký hợp đồng và thực hiện xong thì số tiền cọc được xử lý ra sao?",
+    "answer": "Tiền đặt cọc được trả lại cho bên đặt cọc hoặc được trừ vào khoản tiền phải thanh toán theo hợp đồng."
+   },
+   {
+    "question": "Nếu tôi tự ý không mua nữa thì sao?",
+    "answer": "Nếu bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì tiền đặt cọc thuộc về bên nhận đặt cọc, tức là bạn mất 50 triệu."
+   }
+  ],
+  "standalone_rewrite": "Nếu bên nhận đặt cọc (bên bán đất) từ chối giao kết, thực hiện hợp đồng thì họ phải làm gì với khoản tiền cọc 50 triệu?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv03#1",
+  "question": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+  "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "do các bên thỏa thuận",
+   "theo mục đích thuê"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "474",
+    "clause": "1",
+    "start_page": 120,
+    "end_page": 120,
+    "quote": "1. Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv03#2",
+  "question": "Nếu theo mục đích thuê cũng không xác định được thì sao?",
+  "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "bất cứ lúc nào",
+   "trước một thời gian hợp lý"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "474",
+    "clause": "2",
+    "start_page": 120,
+    "end_page": 120,
+    "quote": "2. Trường hợp các bên không thỏa thuận về thời hạn thuê và thời hạn thuê không thể xác định được theo mục đích thuê thì mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+    "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê."
+   }
+  ],
+  "standalone_rewrite": "Nếu các bên không thỏa thuận thời hạn thuê xe tải và cũng không xác định được theo mục đích thuê thì việc chấm dứt hợp đồng thế nào?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv03#3",
+  "question": "Giả sử chủ xe giao xe chậm hơn ngày hẹn thì tôi làm được gì?",
+  "answer": "Bên thuê có thể gia hạn thời gian giao xe hoặc hủy bỏ hợp đồng và yêu cầu bồi thường thiệt hại.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "gia hạn thời gian giao xe hoặc hủy bỏ hợp đồng",
+   "yêu cầu bồi thường thiệt hại"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "476",
+    "clause": "2",
+    "start_page": 120,
+    "end_page": 120,
+    "quote": "2. Trường hợp bên cho thuê chậm giao tài sản thì bên thuê có thể gia hạn giao tài sản hoặc hủy bỏ hợp đồng và yêu cầu bồi thường thiệt hại;"
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+    "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê."
+   },
+   {
+    "question": "Nếu theo mục đích thuê cũng không xác định được thì sao?",
+    "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+   }
+  ],
+  "standalone_rewrite": "Nếu bên cho thuê chậm giao xe tải thuê thì bên thuê có quyền gì?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv03#4",
+  "question": "Còn khi trả xe, nếu giá trị xe bị giảm so với lúc nhận thì sao?",
+  "answer": "Chủ xe có quyền yêu cầu bồi thường thiệt hại cho phần giá trị giảm sút, trừ phần hao mòn tự nhiên.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "yêu cầu bồi thường thiệt hại",
+   "trừ phần hao mòn tự nhiên"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "482",
+    "clause": "1",
+    "start_page": 121,
+    "end_page": 122,
+    "quote": "1. Bên thuê phải trả lại tài sản thuê trong tình trạng như khi nhận, trừ hao mòn tự nhiên hoặc theo đúng như tình trạng đã thỏa thuận; nếu giá trị của tài sản thuê bị giảm sút so với tình trạng khi nhận thì bên cho thuê có quyền yêu cầu bồi thường thiệt hại, trừ hao mòn tự nhiên."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+    "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê."
+   },
+   {
+    "question": "Nếu theo mục đích thuê cũng không xác định được thì sao?",
+    "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+   },
+   {
+    "question": "Giả sử chủ xe giao xe chậm hơn ngày hẹn thì tôi làm được gì?",
+    "answer": "Bên thuê có thể gia hạn thời gian giao xe hoặc hủy bỏ hợp đồng và yêu cầu bồi thường thiệt hại."
+   }
+  ],
+  "standalone_rewrite": "Khi bên thuê trả lại xe tải mà giá trị xe giảm sút so với lúc nhận thì bên cho thuê có quyền gì?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv04#1",
+  "question": "Con trai tôi 13 tuổi tự đi mua chiếc điện thoại giá mấy triệu mà không hỏi bố mẹ. Giao dịch này có vấn đề gì không?",
+  "answer": "Người từ đủ 6 đến chưa đủ 15 tuổi khi giao dịch phải được người đại diện theo pháp luật đồng ý, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày phù hợp lứa tuổi; mua điện thoại đắt tiền cần bố mẹ đồng ý.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "phải được người đại diện theo pháp luật đồng ý",
+   "trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày phù hợp lứa tuổi"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "21",
+    "clause": "3",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "3. Người từ đủ sáu tuổi đến chưa đủ mười lăm tuổi khi xác lập, thực hiện giao dịch dân sự phải được người đại diện theo pháp luật đồng ý, trừ giao dịch dân sự phục vụ nhu cầu sinh hoạt hàng ngày phù hợp với lứa tuổi."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Con trai tôi 13 tuổi tự đi mua chiếc điện thoại giá mấy triệu mà không hỏi bố mẹ. Giao dịch này có vấn đề gì không?",
+  "source": "self_written",
+  "split": null,
+  "notes": "Việc điện thoại đắt tiền không phải nhu cầu sinh hoạt hàng ngày là suy luận"
+ },
+ {
+  "id": "civ-conv04#2",
+  "question": "Nếu cháu 16 tuổi thì sao?",
+  "answer": "Người từ đủ 15 đến chưa đủ 18 tuổi tự mình xác lập giao dịch, trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký và giao dịch khác luật yêu cầu người đại diện đồng ý; mua điện thoại cháu có thể tự làm.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "tự mình xác lập giao dịch",
+   "trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "21",
+    "clause": "4",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "4. Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi tự mình xác lập, thực hiện giao dịch dân sự, trừ giao dịch dân sự liên quan đến bất động sản, động sản phải đăng ký và giao dịch dân sự khác theo quy định của luật phải được người đại diện theo pháp luật đồng ý."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Con trai tôi 13 tuổi tự đi mua chiếc điện thoại giá mấy triệu mà không hỏi bố mẹ. Giao dịch này có vấn đề gì không?",
+    "answer": "Người từ đủ 6 đến chưa đủ 15 tuổi khi giao dịch phải được người đại diện theo pháp luật đồng ý, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày phù hợp lứa tuổi; mua điện thoại đắt tiền cần bố mẹ đồng ý."
+   }
+  ],
+  "standalone_rewrite": "Người 16 tuổi tự mua điện thoại, xác lập giao dịch dân sự thì có cần người đại diện theo pháp luật đồng ý không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv04#3",
+  "question": "Giả sử cháu 16 tuổi đánh nhau làm người khác bị thương thì ai phải đền?",
+  "answer": "Cháu phải bồi thường bằng tài sản của mình; nếu không đủ thì cha, mẹ phải bồi thường phần còn thiếu bằng tài sản của mình.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "bồi thường bằng tài sản của mình",
+   "cha, mẹ phải bồi thường phần còn thiếu"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "586",
+    "clause": "2",
+    "start_page": 145,
+    "end_page": 146,
+    "quote": "Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi gây thiệt hại thì phải bồi thường bằng tài sản của mình; nếu không đủ tài sản để bồi thường thì cha, mẹ phải bồi thường phần còn thiếu bằng tài sản của mình."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Con trai tôi 13 tuổi tự đi mua chiếc điện thoại giá mấy triệu mà không hỏi bố mẹ. Giao dịch này có vấn đề gì không?",
+    "answer": "Người từ đủ 6 đến chưa đủ 15 tuổi khi giao dịch phải được người đại diện theo pháp luật đồng ý, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày phù hợp lứa tuổi; mua điện thoại đắt tiền cần bố mẹ đồng ý."
+   },
+   {
+    "question": "Nếu cháu 16 tuổi thì sao?",
+    "answer": "Người từ đủ 15 đến chưa đủ 18 tuổi tự mình xác lập giao dịch, trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký và giao dịch khác luật yêu cầu người đại diện đồng ý; mua điện thoại cháu có thể tự làm."
+   }
+  ],
+  "standalone_rewrite": "Người 16 tuổi gây thiệt hại cho người khác thì ai phải bồi thường?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv05#1",
+  "question": "Em gái tôi bị mất năng lực hành vi dân sự sau tai nạn, cô ấy chưa chồng chưa con. Ai sẽ làm người giám hộ?",
+  "answer": "Cha, mẹ là người giám hộ đương nhiên của người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con (khi chưa có người giám hộ theo khoản 2 Điều 48).",
+  "answer_type": "free_text",
+  "key_facts": [
+   "cha, mẹ là người giám hộ"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "53",
+    "clause": "3",
+    "start_page": 16,
+    "end_page": 16,
+    "quote": "3. Trường hợp người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con hoặc có mà vợ, chồng, con đều không có đủ điều kiện làm người giám hộ thì cha, mẹ là người giám hộ."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Em gái tôi bị mất năng lực hành vi dân sự sau tai nạn, cô ấy chưa chồng chưa con. Ai sẽ làm người giám hộ?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv05#2",
+  "question": "Còn nếu cả bố và mẹ tôi đều mất năng lực hành vi dân sự thì ai giám hộ?",
+  "answer": "Người con cả là người giám hộ; nếu người con cả không đủ điều kiện thì người con tiếp theo có đủ điều kiện làm người giám hộ.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "người con cả là người giám hộ"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "53",
+    "clause": "2",
+    "start_page": 16,
+    "end_page": 16,
+    "quote": "2. Trường hợp cha và mẹ đều mất năng lực hành vi dân sự hoặc một người mất năng lực hành vi dân sự, còn người kia không có đủ điều kiện làm người giám hộ thì người con cả là người giám hộ; nếu người con cả không có đủ điều kiện làm người giám hộ thì người con tiếp theo có đủ điều kiện làm người giám hộ là người giám hộ."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Em gái tôi bị mất năng lực hành vi dân sự sau tai nạn, cô ấy chưa chồng chưa con. Ai sẽ làm người giám hộ?",
+    "answer": "Cha, mẹ là người giám hộ đương nhiên của người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con (khi chưa có người giám hộ theo khoản 2 Điều 48)."
+   }
+  ],
+  "standalone_rewrite": "Nếu cả cha và mẹ đều mất năng lực hành vi dân sự thì ai là người giám hộ của họ?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv05#3",
+  "question": "Việc giám hộ này có phải đăng ký không?",
+  "answer": "Có, phải đăng ký tại cơ quan nhà nước có thẩm quyền theo pháp luật về hộ tịch; người giám hộ đương nhiên không đăng ký vẫn phải thực hiện nghĩa vụ của người giám hộ.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "phải đăng ký tại cơ quan nhà nước có thẩm quyền",
+   "giám hộ đương nhiên không đăng ký vẫn phải thực hiện nghĩa vụ"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "46",
+    "clause": "3",
+    "start_page": 13,
+    "end_page": 14,
+    "quote": "3. Việc giám hộ phải được đăng ký tại cơ quan nhà nước có thẩm quyền theo quy định của pháp luật về hộ tịch. Người giám hộ đương nhiên mà không đăng ký việc giám hộ thì vẫn phải thực hiện nghĩa vụ của người giám hộ."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Em gái tôi bị mất năng lực hành vi dân sự sau tai nạn, cô ấy chưa chồng chưa con. Ai sẽ làm người giám hộ?",
+    "answer": "Cha, mẹ là người giám hộ đương nhiên của người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con (khi chưa có người giám hộ theo khoản 2 Điều 48)."
+   },
+   {
+    "question": "Còn nếu cả bố và mẹ tôi đều mất năng lực hành vi dân sự thì ai giám hộ?",
+    "answer": "Người con cả là người giám hộ; nếu người con cả không đủ điều kiện thì người con tiếp theo có đủ điều kiện làm người giám hộ."
+   }
+  ],
+  "standalone_rewrite": "Việc giám hộ có phải đăng ký không, và người giám hộ đương nhiên mà không đăng ký thì có phải thực hiện nghĩa vụ không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv06#1",
+  "question": "Tôi muốn ủy quyền cho anh trai đi làm thủ tục thay tôi, hai bên không ghi thời hạn ủy quyền. Hợp đồng ủy quyền có hiệu lực bao lâu?",
+  "answer": "Nếu không có thỏa thuận và pháp luật không quy định thì hợp đồng ủy quyền có hiệu lực 01 năm kể từ ngày xác lập việc ủy quyền.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "01 năm",
+   "kể từ ngày xác lập việc ủy quyền"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "563",
+    "start_page": 139,
+    "end_page": 139,
+    "quote": "Thời hạn ủy quyền do các bên thỏa thuận hoặc do pháp luật quy định; nếu không có thỏa thuận và pháp luật không có quy định thì hợp đồng ủy quyền có hiệu lực 01 năm, kể từ ngày xác lập việc ủy quyền."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Tôi muốn ủy quyền cho anh trai đi làm thủ tục thay tôi, hai bên không ghi thời hạn ủy quyền. Hợp đồng ủy quyền có hiệu lực bao lâu?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv06#2",
+  "question": "Em họ tôi mới 16 tuổi, nhờ em ấy làm người đại diện cho tôi được không?",
+  "answer": "Được. Người từ đủ 15 đến chưa đủ 18 tuổi có thể là người đại diện theo ủy quyền, trừ khi pháp luật quy định giao dịch đó phải do người từ đủ 18 tuổi trở lên thực hiện.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "người từ đủ 15 đến chưa đủ 18 tuổi có thể là người đại diện theo ủy quyền"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "138",
+    "clause": "3",
+    "start_page": 38,
+    "end_page": 38,
+    "quote": "3. Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi có thể là người đại diện theo ủy quyền, trừ trường hợp pháp luật quy định giao dịch dân sự phải do người từ đủ mười tám tuổi trở lên xác lập, thực hiện."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi muốn ủy quyền cho anh trai đi làm thủ tục thay tôi, hai bên không ghi thời hạn ủy quyền. Hợp đồng ủy quyền có hiệu lực bao lâu?",
+    "answer": "Nếu không có thỏa thuận và pháp luật không quy định thì hợp đồng ủy quyền có hiệu lực 01 năm kể từ ngày xác lập việc ủy quyền."
+   }
+  ],
+  "standalone_rewrite": "Người 16 tuổi có thể làm người đại diện theo ủy quyền cho người khác không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv07#1",
+  "question": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+  "answer": "Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "vợ, chồng",
+   "cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi",
+   "con đẻ, con nuôi"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1.a",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "a) Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv07#2",
+  "question": "Mẹ tôi và ba anh em chúng tôi thì chia như thế nào?",
+  "answer": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau, nên mẹ và ba anh em mỗi người được một phần bằng nhau.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "cùng hàng được hưởng phần di sản bằng nhau"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "2",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "2. Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau. 3. Những người ở hàng thừa kế sau chỉ được hưởng thừa kế, nếu không còn ai ở hàng thừa kế trước do đã chết, không có quyền hưởng di sản, bị truất quyền hưởng di sản hoặc từ chối nhận di sản."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+    "answer": "Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết."
+   }
+  ],
+  "standalone_rewrite": "Vợ và các con của người chết không để lại di chúc cùng ở hàng thừa kế thứ nhất thì phần di sản được chia như thế nào?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv07#3",
+  "question": "Ông bà nội tôi vẫn còn sống thì có được chia phần không?",
+  "answer": "Có. Cha đẻ, mẹ đẻ của người chết (tức ông bà nội bạn) thuộc hàng thừa kế thứ nhất nên được hưởng phần bằng với vợ và các con.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Cha đẻ, mẹ đẻ của người chết"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1.a",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "a) Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "2",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "2. Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau. 3. Những người ở hàng thừa kế sau chỉ được hưởng thừa kế, nếu không còn ai ở hàng thừa kế trước do đã chết, không có quyền hưởng di sản, bị truất quyền hưởng di sản hoặc từ chối nhận di sản."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+    "answer": "Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết."
+   },
+   {
+    "question": "Mẹ tôi và ba anh em chúng tôi thì chia như thế nào?",
+    "answer": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau, nên mẹ và ba anh em mỗi người được một phần bằng nhau."
+   }
+  ],
+  "standalone_rewrite": "Cha đẻ, mẹ đẻ của người chết (ông bà nội của tôi) còn sống thì có được hưởng thừa kế cùng hàng với vợ và các con không?",
+  "source": "self_written",
+  "split": null,
+  "notes": "Bẫy: ông bà nội của con là cha mẹ đẻ của người chết nên thuộc hàng 1"
+ },
+ {
+  "id": "civ-conv07#4",
+  "question": "Nếu bố tôi lập di chúc để lại hết cho người khác thì mẹ tôi có được gì không?",
+  "answer": "Có. Vợ vẫn được hưởng phần bằng hai phần ba suất của một người thừa kế theo pháp luật nếu không được cho hưởng hoặc được cho ít hơn mức đó.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "hai phần ba suất"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "644",
+    "clause": "1",
+    "start_page": 160,
+    "end_page": 160,
+    "quote": "Những người sau đây vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật nếu di sản được chia theo pháp luật, trong trường hợp họ không được người lập di chúc cho hưởng di sản hoặc chỉ cho hưởng phần di sản ít hơn hai phần ba suất đó: a) Con chưa thành niên, cha, mẹ, vợ, chồng; b) Con thành niên mà không có khả năng lao động."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+    "answer": "Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết."
+   },
+   {
+    "question": "Mẹ tôi và ba anh em chúng tôi thì chia như thế nào?",
+    "answer": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau, nên mẹ và ba anh em mỗi người được một phần bằng nhau."
+   },
+   {
+    "question": "Ông bà nội tôi vẫn còn sống thì có được chia phần không?",
+    "answer": "Có. Cha đẻ, mẹ đẻ của người chết (tức ông bà nội bạn) thuộc hàng thừa kế thứ nhất nên được hưởng phần bằng với vợ và các con."
+   }
+  ],
+  "standalone_rewrite": "Nếu người chết lập di chúc để lại toàn bộ tài sản cho người khác thì vợ của người chết có còn được hưởng phần di sản nào không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv08#1",
+  "question": "Ông tôi không biết chữ và muốn lập di chúc. Làm thế nào để di chúc hợp pháp?",
+  "answer": "Di chúc của người không biết chữ phải được người làm chứng lập thành văn bản và có công chứng hoặc chứng thực.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "người làm chứng lập thành văn bản",
+   "công chứng hoặc chứng thực"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "630",
+    "clause": "3",
+    "start_page": 156,
+    "end_page": 156,
+    "quote": "3. Di chúc của người bị hạn chế về thể chất hoặc của người không biết chữ phải được người làm chứng lập thành văn bản và có công chứng hoặc chứng thực."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Ông tôi không biết chữ và muốn lập di chúc. Làm thế nào để di chúc hợp pháp?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv08#2",
+  "question": "Nếu ông chỉ kịp nói miệng trước mặt vài người thân thì sao?",
+  "answer": "Hợp pháp nếu ông nói ý chí cuối cùng trước ít nhất hai người làm chứng, họ ghi chép lại và cùng ký hoặc điểm chỉ ngay; trong 05 ngày làm việc phải được công chứng hoặc chứng thực xác nhận chữ ký.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "ít nhất hai người làm chứng",
+   "05 ngày làm việc"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "630",
+    "clause": "5",
+    "start_page": 156,
+    "end_page": 156,
+    "quote": "5. Di chúc miệng được coi là hợp pháp nếu người di chúc miệng thể hiện ý chí cuối cùng của mình trước mặt ít nhất hai người làm chứng và ngay sau khi người di chúc miệng thể hiện ý chí cuối cùng, người làm chứng ghi chép lại, cùng ký tên hoặc điểm chỉ."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "630",
+    "clause": "5",
+    "start_page": 156,
+    "end_page": 156,
+    "quote": "Trong thời hạn 05 ngày làm việc, kể từ ngày người di chúc miệng thể hiện ý chí cuối cùng thì di chúc phải được công chứng viên hoặc cơ quan có thẩm quyền chứng thực xác nhận chữ ký hoặc điểm chỉ của người làm chứng."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Ông tôi không biết chữ và muốn lập di chúc. Làm thế nào để di chúc hợp pháp?",
+    "answer": "Di chúc của người không biết chữ phải được người làm chứng lập thành văn bản và có công chứng hoặc chứng thực."
+   }
+  ],
+  "standalone_rewrite": "Di chúc miệng của ông có được coi là hợp pháp khi ông chỉ nói trước mặt vài người thân không, và cần điều kiện gì?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv08#3",
+  "question": "Còn người thừa kế từ chối nhận di sản chỉ để khỏi trả nợ của mình thì có được không?",
+  "answer": "Không. Người thừa kế có quyền từ chối nhận di sản, trừ khi việc từ chối nhằm trốn tránh thực hiện nghĩa vụ tài sản của mình đối với người khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "trốn tránh thực hiện nghĩa vụ tài sản"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "620",
+    "clause": "1",
+    "start_page": 154,
+    "end_page": 154,
+    "quote": "1. Người thừa kế có quyền từ chối nhận di sản, trừ trường hợp việc từ chối nhằm trốn tránh việc thực hiện nghĩa vụ tài sản của mình đối với người khác."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Ông tôi không biết chữ và muốn lập di chúc. Làm thế nào để di chúc hợp pháp?",
+    "answer": "Di chúc của người không biết chữ phải được người làm chứng lập thành văn bản và có công chứng hoặc chứng thực."
+   },
+   {
+    "question": "Nếu ông chỉ kịp nói miệng trước mặt vài người thân thì sao?",
+    "answer": "Hợp pháp nếu ông nói ý chí cuối cùng trước ít nhất hai người làm chứng, họ ghi chép lại và cùng ký hoặc điểm chỉ ngay; trong 05 ngày làm việc phải được công chứng hoặc chứng thực xác nhận chữ ký."
+   }
+  ],
+  "standalone_rewrite": "Người thừa kế từ chối nhận di sản nhằm trốn tránh việc trả nợ của chính mình thì có được không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv09#1",
+  "question": "Bố tôi mất, giờ chủ nợ của bố đòi tôi trả khoản ông còn nợ. Họ có thời hạn bao lâu để yêu cầu?",
+  "answer": "Thời hiệu yêu cầu người thừa kế thực hiện nghĩa vụ về tài sản của người chết để lại là 03 năm, kể từ thời điểm mở thừa kế.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "03 năm",
+   "kể từ thời điểm mở thừa kế"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "623",
+    "clause": "3",
+    "start_page": 154,
+    "end_page": 155,
+    "quote": "3. Thời hiệu yêu cầu người thừa kế thực hiện nghĩa vụ về tài sản của người chết để lại là 03 năm, kể từ thời điểm mở thừa kế."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Bố tôi mất, giờ chủ nợ của bố đòi tôi trả khoản ông còn nợ. Họ có thời hạn bao lâu để yêu cầu?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv09#2",
+  "question": "Còn anh trai tôi muốn nhờ Tòa xác nhận quyền thừa kế của anh ấy thì có hạn nào không?",
+  "answer": "Có. Thời hiệu yêu cầu xác nhận quyền thừa kế của mình hoặc bác bỏ quyền thừa kế của người khác là 10 năm, kể từ thời điểm mở thừa kế.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "10 năm",
+   "kể từ thời điểm mở thừa kế"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "623",
+    "clause": "2",
+    "start_page": 154,
+    "end_page": 155,
+    "quote": "2. Thời hiệu để người thừa kế yêu cầu xác nhận quyền thừa kế của mình hoặc bác bỏ quyền thừa kế của người khác là 10 năm, kể từ thời điểm mở thừa kế."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Bố tôi mất, giờ chủ nợ của bố đòi tôi trả khoản ông còn nợ. Họ có thời hạn bao lâu để yêu cầu?",
+    "answer": "Thời hiệu yêu cầu người thừa kế thực hiện nghĩa vụ về tài sản của người chết để lại là 03 năm, kể từ thời điểm mở thừa kế."
+   }
+  ],
+  "standalone_rewrite": "Thời hiệu để người thừa kế yêu cầu xác nhận quyền thừa kế của mình là bao lâu?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv10#1",
+  "question": "Tôi bị hàng xóm đánh gây thương tích, tốn nhiều tiền viện phí. Tôi được đòi bồi thường những gì và có thể thỏa thuận mức đền bù với họ không?",
+  "answer": "Thiệt hại thực tế phải được bồi thường toàn bộ và kịp thời. Các bên có thể thỏa thuận về mức, hình thức bồi thường (tiền, hiện vật hoặc làm một công việc) và bồi thường một lần hay nhiều lần.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "bồi thường toàn bộ và kịp thời",
+   "Các bên có thể thỏa thuận về mức"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "585",
+    "clause": "1",
+    "start_page": 145,
+    "end_page": 145,
+    "quote": "1. Thiệt hại thực tế phải được bồi thường toàn bộ và kịp thời. Các bên có thể thỏa thuận về mức bồi thường, hình thức bồi thường bằng tiền, bằng hiện vật hoặc thực hiện một công việc, phương thức bồi thường một lần hoặc nhiều lần, trừ trường hợp pháp luật có quy định khác."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Tôi bị hàng xóm đánh gây thương tích, tốn nhiều tiền viện phí. Tôi được đòi bồi thường những gì và có thể thỏa thuận mức đền bù với họ không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv10#2",
+  "question": "Còn thời hạn để tôi khởi kiện là bao lâu?",
+  "answer": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là 03 năm, kể từ ngày người có quyền biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "03 năm",
+   "biết hoặc phải biết"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "588",
+    "start_page": 146,
+    "end_page": 146,
+    "quote": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Tôi bị hàng xóm đánh gây thương tích, tốn nhiều tiền viện phí. Tôi được đòi bồi thường những gì và có thể thỏa thuận mức đền bù với họ không?",
+    "answer": "Thiệt hại thực tế phải được bồi thường toàn bộ và kịp thời. Các bên có thể thỏa thuận về mức, hình thức bồi thường (tiền, hiện vật hoặc làm một công việc) và bồi thường một lần hay nhiều lần."
+   }
+  ],
+  "standalone_rewrite": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại do bị đánh gây thương tích là bao lâu và tính từ khi nào?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv11#1",
+  "question": "Con bò nhà hàng xóm húc bị thương con tôi. Ai phải bồi thường?",
+  "answer": "Chủ sở hữu súc vật phải bồi thường thiệt hại do súc vật gây ra cho người khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "chủ sở hữu súc vật phải bồi thường"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "603",
+    "clause": "1",
+    "start_page": 150,
+    "end_page": 150,
+    "quote": "1. Chủ sở hữu súc vật phải bồi thường thiệt hại do súc vật gây ra cho người khác. Người chiếm hữu, sử dụng súc vật phải bồi thường thiệt hại trong thời gian chiếm hữu, sử dụng súc vật, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Con bò nhà hàng xóm húc bị thương con tôi. Ai phải bồi thường?",
+  "source": "self_written",
+  "split": null,
+  "notes": "Quote dài hơn câu đầu nhưng chứa cả vế người chiếm hữu"
+ },
+ {
+  "id": "civ-conv11#2",
+  "question": "Nếu con bò đó đang gửi cho người khác chăn giữ lúc húc người thì sao?",
+  "answer": "Người chiếm hữu, sử dụng súc vật phải bồi thường thiệt hại trong thời gian chiếm hữu, sử dụng, trừ khi có thỏa thuận khác.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Người chiếm hữu, sử dụng súc vật phải bồi thường"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "603",
+    "clause": "1",
+    "start_page": 150,
+    "end_page": 150,
+    "quote": "Người chiếm hữu, sử dụng súc vật phải bồi thường thiệt hại trong thời gian chiếm hữu, sử dụng súc vật, trừ trường hợp có thỏa thuận khác."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Con bò nhà hàng xóm húc bị thương con tôi. Ai phải bồi thường?",
+    "answer": "Chủ sở hữu súc vật phải bồi thường thiệt hại do súc vật gây ra cho người khác."
+   }
+  ],
+  "standalone_rewrite": "Nếu súc vật gây thiệt hại đang do người khác chiếm hữu, sử dụng (chăn giữ) thì ai phải bồi thường?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv12#1",
+  "question": "Cô gái 17 tuổi và bạn trai 22 tuổi muốn đăng ký kết hôn. Về độ tuổi có đủ điều kiện không?",
+  "answer": "Chưa. Nữ phải từ đủ 18 tuổi trở lên (nam từ đủ 20 tuổi), nên cô gái 17 tuổi chưa đủ điều kiện.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Nữ phải từ đủ 18 tuổi trở lên"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "8",
+    "clause": "1.a",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "1. Nam, nữ kết hôn với nhau phải tuân theo các điều kiện sau đây: a) Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên;"
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Cô gái 17 tuổi và bạn trai 22 tuổi muốn đăng ký kết hôn. Về độ tuổi có đủ điều kiện không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv12#2",
+  "question": "Ngoài tuổi ra còn điều kiện nào nữa không?",
+  "answer": "Việc kết hôn phải do nam và nữ tự nguyện quyết định, không bị mất năng lực hành vi dân sự và không thuộc các trường hợp cấm kết hôn.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "tự nguyện",
+   "không bị mất năng lực hành vi dân sự",
+   "không thuộc các trường hợp cấm kết hôn"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "8",
+    "clause": "1.b-d",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "b) Việc kết hôn do nam và nữ tự nguyện quyết định; c) Không bị mất năng lực hành vi dân sự; d) Việc kết hôn không thuộc một trong các trường hợp cấm kết hôn theo quy định tại các Điểm a, b, c và d khoản 2 Điều 5 của Luật này."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Cô gái 17 tuổi và bạn trai 22 tuổi muốn đăng ký kết hôn. Về độ tuổi có đủ điều kiện không?",
+    "answer": "Chưa. Nữ phải từ đủ 18 tuổi trở lên (nam từ đủ 20 tuổi), nên cô gái 17 tuổi chưa đủ điều kiện."
+   }
+  ],
+  "standalone_rewrite": "Ngoài độ tuổi, điều kiện để nam nữ được kết hôn còn gồm những gì?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv12#3",
+  "question": "Hai vợ chồng đã ly hôn rồi, giờ muốn quay lại thì có phải làm gì không?",
+  "answer": "Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì phải đăng ký kết hôn.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "phải đăng ký kết hôn"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "9",
+    "clause": "2",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "2. Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì phải đăng ký kết hôn."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Cô gái 17 tuổi và bạn trai 22 tuổi muốn đăng ký kết hôn. Về độ tuổi có đủ điều kiện không?",
+    "answer": "Chưa. Nữ phải từ đủ 18 tuổi trở lên (nam từ đủ 20 tuổi), nên cô gái 17 tuổi chưa đủ điều kiện."
+   },
+   {
+    "question": "Ngoài tuổi ra còn điều kiện nào nữa không?",
+    "answer": "Việc kết hôn phải do nam và nữ tự nguyện quyết định, không bị mất năng lực hành vi dân sự và không thuộc các trường hợp cấm kết hôn."
+   }
+  ],
+  "standalone_rewrite": "Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì có phải đăng ký kết hôn lại không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv13#1",
+  "question": "Sau khi cưới, vợ chồng tôi mua một mảnh đất, sổ chỉ đứng tên chồng. Đất này là tài sản chung hay riêng?",
+  "answer": "Quyền sử dụng đất có được sau khi kết hôn là tài sản chung của vợ chồng, trừ khi được thừa kế riêng, tặng cho riêng hoặc có được qua giao dịch bằng tài sản riêng.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "quyền sử dụng đất có được sau khi kết hôn là tài sản chung"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "33",
+    "clause": "1",
+    "start_page": 10,
+    "end_page": 11,
+    "quote": "Quyền sử dụng đất mà vợ, chồng có được sau khi kết hôn là tài sản chung của vợ chồng, trừ trường hợp vợ hoặc chồng được thừa kế riêng, được tặng cho riêng hoặc có được thông qua giao dịch bằng tài sản riêng."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Sau khi cưới, vợ chồng tôi mua một mảnh đất, sổ chỉ đứng tên chồng. Đất này là tài sản chung hay riêng?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv13#2",
+  "question": "Nếu chồng muốn bán mảnh đất đó, anh ấy có cần tôi đồng ý không?",
+  "answer": "Có. Việc định đoạt bất động sản là tài sản chung phải có thỏa thuận bằng văn bản của cả vợ và chồng.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "thỏa thuận bằng văn bản của cả vợ và chồng",
+   "bất động sản"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "35",
+    "clause": "2",
+    "start_page": 11,
+    "end_page": 11,
+    "quote": "2. Việc định đoạt tài sản chung phải có sự thỏa thuận bằng văn bản của vợ chồng trong những trường hợp sau đây: a) Bất động sản;"
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Sau khi cưới, vợ chồng tôi mua một mảnh đất, sổ chỉ đứng tên chồng. Đất này là tài sản chung hay riêng?",
+    "answer": "Quyền sử dụng đất có được sau khi kết hôn là tài sản chung của vợ chồng, trừ khi được thừa kế riêng, tặng cho riêng hoặc có được qua giao dịch bằng tài sản riêng."
+   }
+  ],
+  "standalone_rewrite": "Chồng muốn bán bất động sản là tài sản chung của vợ chồng thì có cần sự đồng ý của vợ không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv13#3",
+  "question": "Vợ chồng muốn chia bớt một phần tài sản chung ngay khi vẫn đang là vợ chồng thì có được không?",
+  "answer": "Được. Vợ chồng có thể thỏa thuận chia một phần hoặc toàn bộ tài sản chung; thỏa thuận phải lập thành văn bản, công chứng theo yêu cầu hoặc quy định; không thỏa thuận được thì yêu cầu Tòa án.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "thỏa thuận chia",
+   "lập thành văn bản"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "38",
+    "clause": "1",
+    "start_page": 12,
+    "end_page": 12,
+    "quote": "1. Trong thời kỳ hôn nhân, vợ chồng có quyền thỏa thuận chia một phần hoặc toàn bộ tài sản chung, trừ trường hợp quy định tại Điều 42 của Luật này; nếu không thỏa thuận được thì có quyền yêu cầu Tòa án giải quyết."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "38",
+    "clause": "2",
+    "start_page": 12,
+    "end_page": 12,
+    "quote": "2. Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Sau khi cưới, vợ chồng tôi mua một mảnh đất, sổ chỉ đứng tên chồng. Đất này là tài sản chung hay riêng?",
+    "answer": "Quyền sử dụng đất có được sau khi kết hôn là tài sản chung của vợ chồng, trừ khi được thừa kế riêng, tặng cho riêng hoặc có được qua giao dịch bằng tài sản riêng."
+   },
+   {
+    "question": "Nếu chồng muốn bán mảnh đất đó, anh ấy có cần tôi đồng ý không?",
+    "answer": "Có. Việc định đoạt bất động sản là tài sản chung phải có thỏa thuận bằng văn bản của cả vợ và chồng."
+   }
+  ],
+  "standalone_rewrite": "Trong thời kỳ hôn nhân, vợ chồng có được chia một phần tài sản chung không và thủ tục thế nào?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv14#1",
+  "question": "Vợ chồng tôi sắp ly hôn, con mới 2 tuổi. Con thường được giao cho ai nuôi?",
+  "answer": "Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ khi người mẹ không đủ điều kiện hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Con dưới 36 tháng tuổi được giao cho mẹ"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "81",
+    "clause": "3",
+    "start_page": 24,
+    "end_page": 24,
+    "quote": "3. Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Vợ chồng tôi sắp ly hôn, con mới 2 tuổi. Con thường được giao cho ai nuôi?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv14#2",
+  "question": "Nếu con đã 9 tuổi thì sao, Tòa có hỏi ý kiến cháu không?",
+  "answer": "Tòa giao con cho một bên nuôi căn cứ vào quyền lợi mọi mặt của con; con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "từ đủ 07 tuổi",
+   "xem xét nguyện vọng của con"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "81",
+    "clause": "2",
+    "start_page": 24,
+    "end_page": 24,
+    "quote": "trường hợp không thỏa thuận được thì Tòa án quyết định giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; nếu con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Vợ chồng tôi sắp ly hôn, con mới 2 tuổi. Con thường được giao cho ai nuôi?",
+    "answer": "Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ khi người mẹ không đủ điều kiện hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con."
+   }
+  ],
+  "standalone_rewrite": "Nếu con đã 9 tuổi mà cha mẹ ly hôn không thỏa thuận được người nuôi thì Tòa có xem xét nguyện vọng của con không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv14#3",
+  "question": "Người không được nuôi con thì có nghĩa vụ gì với con?",
+  "answer": "Có nghĩa vụ cấp dưỡng cho con và tôn trọng quyền của con được sống chung với người trực tiếp nuôi.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "nghĩa vụ cấp dưỡng cho con"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "82",
+    "clause": "1-2",
+    "start_page": 24,
+    "end_page": 25,
+    "quote": "1. Cha, mẹ không trực tiếp nuôi con có nghĩa vụ tôn trọng quyền của con được sống chung với người trực tiếp nuôi. 2. Cha, mẹ không trực tiếp nuôi con có nghĩa vụ cấp dưỡng cho con."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Vợ chồng tôi sắp ly hôn, con mới 2 tuổi. Con thường được giao cho ai nuôi?",
+    "answer": "Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ khi người mẹ không đủ điều kiện hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con."
+   },
+   {
+    "question": "Nếu con đã 9 tuổi thì sao, Tòa có hỏi ý kiến cháu không?",
+    "answer": "Tòa giao con cho một bên nuôi căn cứ vào quyền lợi mọi mặt của con; con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con."
+   }
+  ],
+  "standalone_rewrite": "Cha hoặc mẹ không trực tiếp nuôi con sau ly hôn có nghĩa vụ gì đối với con?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv15#1",
+  "question": "Chồng tôi thường xuyên đánh đập tôi, tôi muốn đơn phương ly hôn thì Tòa có cho không?",
+  "answer": "Nếu hòa giải tại Tòa không thành, Tòa cho ly hôn khi có căn cứ về hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ vợ chồng khiến hôn nhân lâm vào tình trạng trầm trọng.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "bạo lực gia đình",
+   "hòa giải tại Tòa không thành"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "56",
+    "clause": "1",
+    "start_page": 16,
+    "end_page": 17,
+    "quote": "1. Khi vợ hoặc chồng yêu cầu ly hôn mà hòa giải tại Tòa án không thành thì Tòa án giải quyết cho ly hôn nếu có căn cứ về việc vợ, chồng có hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ của vợ, chồng làm cho hôn nhân lâm vào tình trạng trầm trọng, đời sống chung không thể kéo dài, mục đích của hôn nhân không đạt được."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [],
+  "standalone_rewrite": "Chồng tôi thường xuyên đánh đập tôi, tôi muốn đơn phương ly hôn thì Tòa có cho không?",
+  "source": "self_written",
+  "split": null
+ },
+ {
+  "id": "civ-conv15#2",
+  "question": "Còn nếu chồng tôi bị Tòa tuyên bố mất tích thì sao?",
+  "answer": "Nếu vợ hoặc chồng của người bị Tòa tuyên bố mất tích yêu cầu ly hôn thì Tòa án giải quyết cho ly hôn.",
+  "answer_type": "free_text",
+  "key_facts": [
+   "Tòa án giải quyết cho ly hôn"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "56",
+    "clause": "2",
+    "start_page": 16,
+    "end_page": 17,
+    "quote": "2. Trong trường hợp vợ hoặc chồng của người bị Tòa án tuyên bố mất tích yêu cầu ly hôn thì Tòa án giải quyết cho ly hôn."
+   }
+  ],
+  "question_type": "follow_up",
+  "history": [
+   {
+    "question": "Chồng tôi thường xuyên đánh đập tôi, tôi muốn đơn phương ly hôn thì Tòa có cho không?",
+    "answer": "Nếu hòa giải tại Tòa không thành, Tòa cho ly hôn khi có căn cứ về hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ vợ chồng khiến hôn nhân lâm vào tình trạng trầm trọng."
+   }
+  ],
+  "standalone_rewrite": "Nếu chồng bị Tòa án tuyên bố mất tích và vợ yêu cầu ly hôn thì Tòa giải quyết thế nào?",
+  "source": "self_written",
+  "split": null
+ }
+]

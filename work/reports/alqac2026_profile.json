@@ -1,0 +1,242 @@
+{
+ "corpus": {
+  "top_level_type": "list",
+  "n_laws": 18,
+  "entry_keys": [
+   "content",
+   "id",
+   "law_id"
+  ],
+  "article_keys": [
+   "aid",
+   "content_Article"
+  ],
+  "n_articles_total": 3352,
+  "aid_globally_unique": true,
+  "laws": [
+   {
+    "law_id": "47/2010/QH12",
+    "type": "luat",
+    "n_articles": 163,
+    "aid_min": 270,
+    "aid_max": 432,
+    "first_article_snippet": "Luật này quy định về việc thành lập, tổ chức, hoạt động, kiểm soát đặc biệt, tổ chức lại, giải thể tổ chức tín dụng; việc thành lập, tổ chức, hoạt động của chi nhánh ngân hàng nước ngoài, văn phòng đại diện của tổ chức t"
+   },
+   {
+    "law_id": "66/2014/QH13",
+    "type": "luat",
+    "n_articles": 82,
+    "aid_min": 819,
+    "aid_max": 900,
+    "first_article_snippet": "Luật này quy định về kinh doanh bất động sản, quyền và nghĩa vụ của tổ chức, cá nhân kinh doanh bất động sản và quản lý nhà nước về kinh doanh bất động sản."
+   },
+   {
+    "law_id": "24/2012/NĐ-CP",
+    "type": "nghi_dinh",
+    "n_articles": 23,
+    "aid_min": 1470,
+    "aid_max": 1492,
+    "first_article_snippet": "1. Nghị định này quy định về hoạt động kinh doanh vàng, bao gồm: Hoạt động sản xuất, gia công vàng trang sức, mỹ nghệ; hoạt động kinh doanh mua, bán vàng trang sức, mỹ nghệ; hoạt động kinh doanh mua, bán vàng miếng; hoạt"
+   },
+   {
+    "law_id": "60/2014/QH13",
+    "type": "luat",
+    "n_articles": 77,
+    "aid_min": 3448,
+    "aid_max": 3524,
+    "first_article_snippet": "1. Luật này quy định về hộ tịch; quyền, nghĩa vụ, nguyên tắc, thẩm quyền, thủ tục đăng ký hộ tịch; Cơ sở dữ liệu hộ tịch và quản lý nhà nước về hộ tịch.\n\n2. Thẩm quyền, thủ tục giải quyết các việc về quốc tịch, nuôi con "
+   },
+   {
+    "law_id": "52/2010/QH12",
+    "type": "luat",
+    "n_articles": 52,
+    "aid_min": 3525,
+    "aid_max": 3576,
+    "first_article_snippet": "Luật này quy định nguyên tắc, điều\r\nkiện nuôi con nuôi; thẩm quyền, trình tự, thủ tục giải quyết việc nuôi con\r\nnuôi; quyền, nghĩa vụ của cha mẹ nuôi, con nuôi và cha mẹ đẻ; trách nhiệm của\r\ncơ quan, tổ chức trong việc n"
+   },
+   {
+    "law_id": "26/2008/QH12",
+    "type": "luat",
+    "n_articles": 183,
+    "aid_min": 5266,
+    "aid_max": 5448,
+    "first_article_snippet": "Luật này quy định nguyên tắc, trình tự, thủ tục thi hành bản án, quyết định dân sự, hình phạt tiền, tịch thu tài sản, truy thu tiền, tài sản thu lợi bất chính, xử lý vật chứng, tài sản, án phí và quyết định dân sự trong "
+   },
+   {
+    "law_id": "19/2011/NĐ-CP",
+    "type": "nghi_dinh",
+    "n_articles": 52,
+    "aid_min": 7613,
+    "aid_max": 7664,
+    "first_article_snippet": "1. Nghị định này quy định chi tiết việc tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo để nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt theo Điều 7; thẩm quyền thu, mức thu, việc miễn, giảm, chế độ quản lý, sử"
+   },
+   {
+    "law_id": "326/2016/UBTVQH14",
+    "type": "luat",
+    "n_articles": 48,
+    "aid_min": 13600,
+    "aid_max": 13647,
+    "first_article_snippet": "Nghị quyết này quy định về mức thu án phí, lệ phí Tòa án, tạm ứng án phí, tạm ứng lệ phí Tòa án; nghĩa vụ nộp tiền tạm ứng án phí, tạm ứng lệ phí Tòa án; nghĩa vụ chịu án phí, lệ phí Tòa án; trường hợp không phải nộp, kh"
+   },
+   {
+    "law_id": "92/2015/QH13",
+    "type": "luat",
+    "n_articles": 517,
+    "aid_min": 50666,
+    "aid_max": 51182,
+    "first_article_snippet": "Bộ luật tố tụng dân sự quy định những nguyên tắc cơ bản trong tố tụng dân sự; trình tự, thủ tục khởi kiện để Tòa án nhân dân (sau đây gọi là Tòa án) giải quyết các vụ án về tranh chấp dân sự, hôn nhân và gia đình, kinh d"
+   },
+   {
+    "law_id": "39/2009/QH12",
+    "type": "luat",
+    "n_articles": 31,
+    "aid_min": 52197,
+    "aid_max": 52227,
+    "first_article_snippet": "Luật này quy định về quyền và nghĩa vụ của người cao tuổi; trách nhiệm của gia đình, Nhà nước và xã hội trong việc phụng dưỡng, chăm sóc và phát huy vai trò người cao tuổi; Hội người cao tuổi Việt Nam. "
+   },
+   {
+    "law_id": "91/2015/QH13",
+    "type": "luat",
+    "n_articles": 689,
+    "aid_min": 52771,
+    "aid_max": 53459,
+    "first_article_snippet": "Bộ luật này quy định địa vị pháp lý, chuẩn mực pháp lý về cách ứng xử của cá nhân, pháp nhân; quyền, nghĩa vụ về nhân thân và tài sản của cá nhân, pháp nhân trong các quan hệ được hình thành trên cơ sở bình đẳng, tự do ý"
+   },
+   {
+    "law_id": "52/2014/QH13",
+    "type": "luat",
+    "n_articles": 133,
+    "aid_min": 53873,
+    "aid_max": 54005,
+    "first_article_snippet": "Luật này quy định chế độ hôn nhân và gia đình; chuẩn mực pháp lý cho cách ứng xử giữa các thành viên gia đình; trách nhiệm của cá nhân, tổ chức, Nhà nước và xã hội trong việc xây dựng, củng cố chế độ hôn nhân và gia đình"
+   },
+   {
+    "law_id": "45/2013/QH13",
+    "type": "luat",
+    "n_articles": 212,
+    "aid_min": 55951,
+    "aid_max": 56162,
+    "first_article_snippet": "Luật này quy định về chế độ sở hữu đất đai, quyền hạn và trách nhiệm của Nhà nước đại diện chủ sở hữu toàn dân về đất đai và thống nhất quản lý về đất đai, chế độ quản lý và sử dụng đất đai, quyền và nghĩa vụ của người s"
+   },
+   {
+    "law_id": "100/2015/QH13",
+    "type": "luat",
+    "n_articles": 426,
+    "aid_min": 56445,
+    "aid_max": 56870,
+    "first_article_snippet": "Bộ luật hình sự có nhiệm vụ bảo vệ chủ quyền quốc gia, an ninh của đất nước, bảo vệ chế độ xã hội chủ nghĩa, quyền con người, quyền công dân, bảo vệ quyền bình đẳng giữa đồng bào các dân tộc, bảo vệ lợi ích của Nhà nước,"
+   },
+   {
+    "law_id": "37/2015/NĐ-CP",
+    "type": "nghi_dinh",
+    "n_articles": 54,
+    "aid_min": 4054,
+    "aid_max": 4107,
+    "first_article_snippet": "1. Nghị định này quy định chi tiết về hợp đồng xây dựng.\n\n2. Nghị định này áp dụng đối với các tổ chức, cá nhân liên quan đến việc xác lập và quản lý thực hiện hợp đồng xây dựng thuộc dự án đầu tư xây dựng (bao gồm cả hợ"
+   },
+   {
+    "law_id": "02/2011/QH13",
+    "type": "luat",
+    "n_articles": 70,
+    "aid_min": 13287,
+    "aid_max": 13356,
+    "first_article_snippet": "Luật này quy định về khiếu nại và giải quyết khiếu nại đối với quyết định hành chính, hành vi hành chính của cơ quan hành chính nhà nước, của người có thẩm quyền trong cơ quan hành chính nhà nước; khiếu nại và giải quyết"
+   },
+   {
+    "law_id": "93/2015/QH13",
+    "type": "luat",
+    "n_articles": 372,
+    "aid_min": 14306,
+    "aid_max": 14677,
+    "first_article_snippet": "Luật tố tụng hành chính quy định những nguyên tắc cơ bản trong tố tụng hành chính; nhiệm vụ, quyền hạn và trách nhiệm của cơ quan tiến hành tố tụng, người tiến hành tố tụng; quyền và nghĩa vụ của người tham gia tố tụng, "
+   },
+   {
+    "law_id": "50/2014/QH13",
+    "type": "luat",
+    "n_articles": 168,
+    "aid_min": 56963,
+    "aid_max": 57130,
+    "first_article_snippet": "Luật này quy định về quyền, nghĩa vụ, trách nhiệm của cơ quan, tổ chức, cá nhân và quản lý nhà nước trong hoạt động đầu tư xây dựng."
+   }
+  ]
+ },
+ "test": {
+  "n_cases": 50,
+  "keys": [
+   "A_description",
+   "A_role",
+   "B_description",
+   "B_role",
+   "annotation_id",
+   "case_fact",
+   "case_id",
+   "case_query",
+   "case_type",
+   "court",
+   "court_level",
+   "court_reasoning",
+   "court_verdict",
+   "judgment_date",
+   "judgment_number",
+   "judgment_text",
+   "raw_sha256",
+   "related_law_provisions",
+   "source_filename",
+   "verdict_label"
+  ],
+  "dist_verdict_label": {
+   "PARTIAL_A_WIN": 19,
+   "A_WIN": 16,
+   "B_WIN": 10,
+   "PARTIAL_B_WIN": 5
+  },
+  "law_ref_keys": [
+   "related_law_provisions"
+  ],
+  "law_id_refs": {},
+  "sample": {
+   "court": "Toà án nhân dân thành phố Lào Cai",
+   "A_role": "Nguyên đơn",
+   "B_role": "Bị đơn",
+   "case_id": "case_4101",
+   "case_fact": "Tại đơn khởi kiện ngày 10/7/2017, quá trình giải quyết tại Tòa án nguyên đơn trình bày: Vào khoảng 16 giờ 45 phút ngày 23 tháng 6 năm 2017, chị Lê Thị T (sau đây gọi là chị T) điều khiển 01 chiếc xe m",
+   "case_type": "Dân sự",
+   "case_query": "Chị Lê Thị T khởi kiện anh Chử Lương D và chị Đỗ Thị Thanh T về tranh chấp bồi thường thiệt hại ngoài hợp đồng do chó nhà bị thả rông đuổi cắn làm chị T ngã xe, gây hư hỏng xe máy và chấn thương. Chị ",
+   "raw_sha256": "3baf11c730d5fe6b12be2d0987a04d68c9114c67c90442c013acf532ee8c2d76",
+   "court_level": "Sơ thẩm",
+   "A_description": "Chị Lê Thị T – sinh năm 1987. Địa chỉ: phường P, thành phố L, tỉnh Lào Cai",
+   "B_description": "Anh Chử Lương D và chị Đỗ Thị Thanh T. Cùng địa chỉ:  phường P, thành phố L, tỉnh Lào Cai",
+   "annotation_id": "0200",
+   "court_verdict": "Căn cứ vào các Điều 584, Điều 558, Điều 590 và Điều 603 của Bộ luật Dân sự năm 2015; Thông tư 48/2009/TT-BTNNPTNT ngày 04/8/2009 của Bộ Tài nguyên và môi trường. Căn cứ khoản 1 Điều 157; Khoản 1 Điều ",
+   "judgment_date": "22/9/2017 ",
+   "judgment_text": "*************************** 4101. row ***************************\n    case_name: Đòi bồi thường thiệt hại ngoài hợp đồng về tài sản\njudgment_text: TOÀ ÁN NHÂN DÂN \nTHÀNH PHỐ LÀO CAI \nTỈNH LÀO CAI \n \nC",
+   "verdict_label": "PARTIAL_A_WIN",
+   "court_reasoning": "Sau khi nghiên cứu các tài liệu có trong hồ sơ vụ án được thẩm tra tại phiên toà. Hội đồng xét xử nhận định: \n[1] Về nội dung tranh chấp: \n- Về việc xác định chủ sở hữu của con chó đã gây tai nạn: The",
+   "judgment_number": "13/2017/DS-ST ",
+   "source_filename": "case_4101.txt",
+   "related_law_provisions": "Bộ luật Dân sự năm 2015 | Điều 584\nBộ luật Dân sự năm 2015 | Điều 558\nBộ luật Dân sự năm 2015 | Điều 590\nBộ luật Dân sự năm 2015 | Điều 603\nBộ luật Tố tụng dân sự | Điều 157\nBộ luật Tố tụng dân sự | Đ"
+  }
+ },
+ "vire_alqac_match": {
+  "n_distinct_contexts": 304,
+  "n_matched_to_2026_corpus": 200,
+  "laws_by_matched_contexts": {
+   "91/2015/QH13": 125,
+   "100/2015/QH13": 74,
+   "52/2014/QH13": 1
+  },
+  "questions_per_law_via_match": {
+   "91/2015/QH13": 187,
+   "100/2015/QH13": 153,
+   "52/2014/QH13": 1
+  },
+  "n_questions_with_matched_context": 341
+ },
+ "overlap_zalo_vs_2026corpus": [
+  "02/2011/qh13",
+  "39/2009/qh12",
+  "52/2014/qh13",
+  "91/2015/qh13",
+  "93/2015/qh13"
+ ]
+}

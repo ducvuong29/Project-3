@@ -1,0 +1,618 @@
+[
+ {
+  "id": "v2-ver-001",
+  "r2_verdict": "drop",
+  "cr_position": "agree",
+  "reason": "Same fact/clause as alqac_1178 (Dieu 25 khoan 1, 180 ngay, nguoi quan ly doanh nghiep). Dieu 25 clauses 1-3 are alqac_1178/1179/1180; clause 4 (06 ngay lam viec) is not in ALQAC but is identical in BLLD 2012 so it is not version-distinct; no lighter rewrite keeps a version trap. Drop confirmed (R2 page values 11-12 / 10-11 are correct but moot).",
+  "final_patch_proposal": null,
+  "final_verdict": "drop",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-ver-002",
+  "r2_verdict": "fix",
+  "cr_position": "disagree",
+  "reason": "R2 missed alqac_0958 (BLHS Dieu 12, answer = the identical article list 123,134,141,...,303,304 for 14-<16 tuoi); R2 compared only alqac_0914 and called it a different clause. ver-002 asks the same fact with a date frame = direct re-ask. Also the distractor (BLHS 100/2015 original Dieu 12.2) never applied in practice (audit item 3: effective date moved 2016-07-01 -> 2018-01-01 by Luat 12/2017), so it is not a real in-force predecessor. No rewrite proposed: any Dieu 12.2 question collides with 0958. R2 page values (ds0 5-6) are right but moot.",
+  "final_patch_proposal": null,
+  "final_verdict": "drop",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-ver-003",
+  "r2_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "R2 pages (26-27) and removal of ev[1] are correct (the 'khong cap moi, cap lai' sentence on p27 concerns the case where registration changes sach data; quote also straddles the page footer). But the retained fact (Dieu 38.3, valid until 31/12/2022) is still alqac_0030/0236/0224 (7 ALQAC items cite Dieu 38): leakage reduced to medium, not removed. Keep as fix with flag; drop if policy strict (ver-014 already covers the 2006->2020 transition).",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 26,
+   "evidence[0].end_page": 27,
+   "evidence[1]": "remove",
+   "question": "Hiện nay, Sổ hộ khẩu và Sổ tạm trú đã được cấp trước đây còn được dùng để xác nhận cư trú không?",
+   "key_facts": [
+    "đến hết ngày 31 tháng 12 năm 2022"
+   ],
+   "answer": "Không. Theo Luật Cư trú 2020 (Điều 38 khoản 3), Sổ hộ khẩu và Sổ tạm trú đã cấp chỉ được dùng như giấy tờ xác nhận cư trú đến hết ngày 31/12/2022. Luật Cư trú 2006 (văn bản hợp nhất 03/VBHN-VPQH) từng quy định sổ hộ khẩu có giá trị xác định nơi thường trú nhưng đã hết hiệu lực từ 01/07/2021."
+  },
+  "final_verdict": "fix",
+  "confidence": 0.55
+ },
+ {
+  "id": "v2-ver-004",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: distractor Dieu 30 spans 15-17; gold 120/2025 Dieu 29.1 verbatim (24/36 thang); law eff 2026-07-01, qdate 2026-10-16 inside window.",
+  "final_patch_proposal": {
+   "distractor_evidence[0].start_page": 15,
+   "distractor_evidence[0].end_page": 17
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-005",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: 116/2025 Dieu 25 = 23-24, core_24 Dieu 26 = 24-25. Note: the split quote (ev0 ends at '24', ev1 starts 'gio') is forced because a contiguous quote would contain the page footer 'CONG BAO/So 35...' and a merged quote is 120 words; do not merge.",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 23,
+   "evidence[0].end_page": 24,
+   "evidence[1].start_page": 23,
+   "evidence[1].end_page": 24,
+   "distractor_evidence[0].start_page": 24,
+   "distractor_evidence[0].end_page": 25
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-006",
+  "r2_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "R2 page patch correct (17-18). Additional defect: Luat 52/2019/QH14 (eff 2020-07-01) amended Luat Vien chuc Dieu 53 (thoi hieu now 02 nam / 05 nam per secondary sources; 129/2025 Dieu 43.2 itself says 58/2010 'da duoc sua doi theo Luat 52/2019'). So the 24-thang distractor (original text in corpus) was not the text in force immediately before 2026-07-01 and the answer sentence 'Muc 24 thang cua Luat Vien chuc 2010 khong con ap dung' is misleading. Gold (129/2025 Dieu 36.1) unaffected.",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 17,
+   "evidence[0].end_page": 18,
+   "answer": "05 năm đối với hành vi vi phạm đến mức phải kỷ luật bằng hình thức khiển trách; 10 năm đối với hành vi vi phạm khác; một số hành vi (ví dụ viên chức là đảng viên vi phạm đến mức khai trừ, sử dụng văn bằng giả) không áp dụng thời hiệu (Điều 36 Luật Viên chức 2025, số 129/2025/QH15, hiệu lực 01/07/2026). Luật Viên chức 2010 (đã sửa đổi bởi Luật 52/2019/QH14) hết hiệu lực từ 01/07/2026.",
+   "distractor_evidence[0]": "keep only as original-text lure (pre-52/2019 wording) or remove"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-ver-007",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: Dieu 468 = 118-119; R2's added 468.1 quote is verbatim (identical to civ-cmp-015 ev0, p118). Extra note: shares its core fact (357.2 -> 468) with civ-cmp-015: internal near-duplicate across sets (low-medium).",
+  "final_patch_proposal": {
+   "evidence[1].start_page": 118,
+   "evidence[1].end_page": 119,
+   "evidence[+]": {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "468",
+    "clause": "1",
+    "start_page": 118,
+    "end_page": 119,
+    "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác."
+   }
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-008",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: BLLD 2012 Dieu 115 = 39-40, BLLD 2019 Dieu 112 = 46-47, Dieu 220 = 92-93. qdate 2019-09-01 inside BLLD 2012 window (2013-05-01..2020-12-31).",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 39,
+   "evidence[0].end_page": 40,
+   "distractor_evidence[0].start_page": 46,
+   "distractor_evidence[0].end_page": 47,
+   "distractor_evidence[1].start_page": 92,
+   "distractor_evidence[1].end_page": 93
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-009",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: Dieu 30 = 15-17. qdate 2025-03-01 inside 73/2021 window (2022-01-01..2025-06-30, before 81/2025). Note cmp-005 first half repeats the same gold fact (Dieu 30.2): internal duplicate.",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 15,
+   "evidence[0].end_page": 17
+  },
+  "final_verdict": "fix",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-ver-010",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified from scratch: BLDS 2005 Dieu 305.2 verbatim p74 (= index), BLDS 2015 eff 2017-01-01 (Dieu 689 p172); qdate 2016-06-01 inside 2006-01-01..2016-12-31. No ALQAC item cites Dieu 305. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-011",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Pages correct (Dieu 37 = 14-15, 05/2022 Dieu 27 = 18-19). R2's amendment worry is reduced: secondary sources say Luat 35/2018 (quy hoach) and 61/2020 (Luat Dau tu, Phu luc IV) touched Luat Dien anh only marginally, not Dieu 37 (unconfirmed). qdate 2022-09-01 inside window (to 2022-12-31).",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 14,
+   "evidence[0].end_page": 15,
+   "evidence[1].start_page": 14,
+   "evidence[1].end_page": 15,
+   "distractor_evidence[0].start_page": 18,
+   "distractor_evidence[0].end_page": 19
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-ver-012",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: Dieu 187 = 63-64, Dieu 220 = 92-93, Dieu 169 = 67-68. qdate 2020-06-01 inside BLLD 2012 window.",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 63,
+   "evidence[0].end_page": 64,
+   "evidence[1].start_page": 92,
+   "evidence[1].end_page": 93,
+   "distractor_evidence[0].start_page": 67,
+   "distractor_evidence[0].end_page": 68
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-013",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Verified: VBHN Dieu 426 p336 contains 'Bộ luật Hình sự số 15/1999/QH10 và Luật số 37/2009/QH12 ... hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực thi hành.' directly after footnote marker 409, so R2's added quote is verbatim; Dieu 426 has no clauses (omitting clause is right). Pages = index. qdate 2017-12-01 correct.",
+  "final_patch_proposal": {
+   "evidence[+]": {
+    "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+    "law_id": "01/VBHN-VPQH",
+    "article_id": "426",
+    "start_page": 336,
+    "end_page": 336,
+    "quote": "Bộ luật Hình sự số 15/1999/QH10 và Luật số 37/2009/QH12 sửa đổi, bổ sung một số điều của Bộ luật Hình sự hết hiệu lực thi hành kể từ ngày Bộ luật này có hiệu lực thi hành."
+   }
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-014",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: Dieu 38 = 26-27 (ev0 and ds0). Leakage: ev0 is Dieu 38.1 effective-date fact = alqac_0246 template with a date flip; low-medium, keep. qdate 2021-03-01 inside Luat Cu tru 2006 window (to 2021-06-30).",
+  "final_patch_proposal": {
+   "evidence[0].start_page": 26,
+   "evidence[0].end_page": 27,
+   "distractor_evidence[0].start_page": 26,
+   "distractor_evidence[0].end_page": 27
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-015",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Pages (ds0 23-24) and added 44.2 quote verified verbatim (tail of Dieu 44.2, p36). Effective-date fact shares evidence with alqac_1352/0803 (24/2018 effective) - low. qdate 2026-03-15 correct.",
+  "final_patch_proposal": {
+   "distractor_evidence[0].start_page": 23,
+   "distractor_evidence[0].end_page": 24,
+   "evidence[+]": {
+    "file": "dist_116-2025-QH15_luat-an-ninh-mang-2025.pdf",
+    "law_id": "116/2025/QH15",
+    "article_id": "44",
+    "clause": "2",
+    "start_page": 36,
+    "end_page": 36,
+    "quote": "Luật An ninh mạng số 24/2018/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành."
+   }
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-016",
+  "r2_verdict": "fix",
+  "cr_position": "disagree",
+  "reason": "R2 accepted gold 'thoi hieu 24 thang' provided Dieu 53.1 was untouched. It was touched: Luat 52/2019/QH14 (eff 2020-07-01) amended Dieu 53 (thoi hieu 02 nam / 05 nam per luatvietnam/thuvienphapluat snippets; 129/2025 Dieu 43.2 itself states 58/2010 'da duoc sua doi theo Luat 52/2019'). The corpus holds only the 2010 original, so on 2026-05-20 the true gold is not 24 thang and cannot be answered from the corpus. Gold is wrong, so fix is more than pages. Lighter fix: drop the thoi hieu half, keep the effectivity half (also removes alqac_0172 overlap).",
+  "final_patch_proposal": {
+   "question": "Ngày 20/05/2026, Luật Viên chức số 129/2025/QH15 đã có hiệu lực chưa, và lúc đó Luật Viên chức nào đang có hiệu lực?",
+   "answer": "Chưa. Luật Viên chức 2025 (129/2025/QH15) có hiệu lực từ 01/07/2026 (Điều 43 khoản 1). Tại 20/05/2026 vẫn áp dụng Luật Viên chức số 58/2010/QH12 đã được sửa đổi, bổ sung bởi Luật số 52/2019/QH14, chỉ hết hiệu lực kể từ 01/07/2026 (Điều 43 khoản 2).",
+   "key_facts": [
+    "01/07/2026",
+    "58/2010/QH12 vẫn có hiệu lực"
+   ],
+   "evidence": [
+    {
+     "file": "dist_129-2025-QH15_luat-vien-chuc-2025.pdf",
+     "law_id": "129/2025/QH15",
+     "article_id": "43",
+     "clause": "1",
+     "start_page": 20,
+     "end_page": 21,
+     "quote": "Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2026."
+    },
+    {
+     "file": "dist_129-2025-QH15_luat-vien-chuc-2025.pdf",
+     "law_id": "129/2025/QH15",
+     "article_id": "43",
+     "clause": "2",
+     "start_page": 20,
+     "end_page": 21,
+     "quote": "Luật Viên chức số 58/2010/QH12 đã được sửa đổi, bổ sung một số điều theo Luật số 52/2019/QH14 hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành."
+    }
+   ],
+   "distractor_evidence": []
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-ver-017",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified: 120/2025 Dieu 55.1/55.2 p33, 73/2021 Dieu 54.1 p30; pages = index; qdate 2026-10-16 after 2026-07-01. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-018",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified: 116/2025 Dieu 44.2 p36 (quote exact), 24/2018 Dieu 43.1 p32; pages = index. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-019",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: dist_81 Dieu 33 = 45-46. Dieu 29.1 of 238/2025 verified; signing date 03/9/2025 in header.",
+  "final_patch_proposal": {
+   "distractor_evidence[0].start_page": 45,
+   "distractor_evidence[0].end_page": 46
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-ver-020",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page convention verified (ALQAC evidence and scripts/civil/lib.py E() use the article_index span, e.g. alqac_0009 Dieu 33 = 10-11 = index). Re-ran quote/page check against fulltext_cache: dist_62 Dieu 15 = 15-16; 154/2024 Dieu 15 verified (eff 2025-01-10).",
+  "final_patch_proposal": {
+   "distractor_evidence[0].start_page": 15,
+   "distractor_evidence[0].end_page": 16
+  },
+  "final_verdict": "fix",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cmp-001",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified: Dieu 105 p44, Dieu 146 (59-60) quotes verbatim, pages = index. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cmp-002",
+  "r2_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Date logic: ND 94/2021 was issued and effective 2021-10-28 (secondary source), so 2021-06-01 lies in [2018-01-01 (168/2017 and Luat Du lich 2017), 2021-10-27]: correct. R2's patch edits the question but leaves '(van ban goc)' in the answer (and notes); remove there too. (94/2021 reductions ran to 2023-12-31, so original amounts may apply again later - unverified; the date stays safest.)",
+  "final_patch_proposal": {
+   "question_date": "2021-06-01",
+   "question": "Công ty tôi định mở dịch vụ lữ hành chỉ đưa khách nước ngoài vào Việt Nam, sau này muốn đưa thêm khách Việt đi nước ngoài. Theo Nghị định 168/2017, tiền ký quỹ mỗi trường hợp là bao nhiêu và Luật Du lịch yêu cầu gì về ký quỹ?",
+   "answer": "Luật Du lịch yêu cầu ký quỹ kinh doanh lữ hành quốc tế tại ngân hàng (Điều 31 khoản 2 điểm b). Theo Điều 14 Nghị định 168/2017: đón khách quốc tế vào Việt Nam ký quỹ 250.000.000 đồng; đưa khách Việt ra nước ngoài 500.000.000 đồng; làm cả hai loại 500.000.000 đồng."
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cmp-003",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Dieu 20.3.b (8 m2) and Dieu 27.1/27.2 text and pages (10-11, 18-19). Second half (Dieu 27.2, tam tru 2 nam) = alqac_0171/0022 fact; first half not in ALQAC -> low leakage. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cmp-004",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified quotes and pages 16 / 16-17. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "v2-cmp-005",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "qdate 2025-03-01 inside 73/2021 window (2022-01-01..2025-06-30). Notes: Dieu 32 has 4 cases (answer gives 2 with 'vi du' - acceptable); first half duplicates ver-009; Dieu 32.2 overlaps alqac_0001 (low).",
+  "final_patch_proposal": {
+   "question_date": "2025-03-01"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-cmp-006",
+  "r2_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Date 2025-10-01 correct: ND 238/2025 eff 2025-09-03, Luat GD amended by 123/2025 eff 2026-01-01 -> window 2025-09-03..2025-12-31. Missed by R2: ev2 quote 'Trẻ em mầm non, học sinh phổ thông, người học chương trình giáo dục phổ thông' stops before the operative condition 'trong cơ sở giáo dục công lập thuộc hệ thống giáo dục quốc dân' (and matches several places), so it does not support 'truong cong lap'. Extend verbatim.",
+  "final_patch_proposal": {
+   "question_date": "2025-10-01",
+   "evidence[2].quote": "Trẻ em mầm non, học sinh phổ thông, người học chương trình giáo dục phổ thông (học viên theo học chương trình giáo dục thường xuyên cấp trung học cơ sở và học viên theo học chương trình giáo dục thường xuyên cấp trung học phổ thông) trong cơ sở giáo dục công lập thuộc hệ thống giáo dục quốc dân."
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cmp-007",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Dieu 113.1.a and 114 (p47), arithmetic 12+2=14. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-cmp-008",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Quotes/pages verified. Correction to R2: alqac_0958 IS Dieu 12 clause 2 (same list); the first half of cmp-008 touches that fact qualitatively (no list asked) and the Dieu 101 half (18/12 nam) is new -> low-medium, keep. Currency: 2017 snapshot, no 'hien nay' wording; optional question_date 2018-06-01.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-cmp-009",
+  "r2_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Date 2021-06-01 correct (ND 115/2020 eff 2020-09-29; ND 85/2023 issued 2023-12-07 amended Dieu 9 - removed the tin hoc part). R2's answer append is right but the evidence quote 'Hình thức thi: Thi trắc nghiệm trên máy vi tính.' omits the sentence that supports the paper-test exception; add it as evidence.",
+  "final_patch_proposal": {
+   "question_date": "2021-06-01",
+   "answer": "Cả hai đều gồm 2 vòng. Thi tuyển, vòng 1 là thi kiểm tra kiến thức chung bằng hình thức trắc nghiệm trên máy vi tính (Điều 9); trường hợp chưa có điều kiện thi trên máy vi tính thì thi trắc nghiệm trên giấy (Điều 9 khoản 1 điểm a). Xét tuyển, vòng 1 chỉ là kiểm tra điều kiện dự tuyển tại Phiếu đăng ký dự tuyển theo yêu cầu vị trí việc làm; nếu đáp ứng thì được dự vòng 2 (Điều 11), vòng 2 thực hiện như vòng 2 của thi tuyển.",
+   "evidence[+]": {
+    "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+    "law_id": "115/2020/NĐ-CP",
+    "article_id": "9",
+    "clause": "1.a",
+    "start_page": 7,
+    "end_page": 9,
+    "quote": "Trường hợp cơ quan, đơn vị có thẩm quyền tuyển dụng chưa có điều kiện tổ chức thi trên máy vi tính thì thi trắc nghiệm trên giấy."
+   }
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-cmp-010",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified table row (Vung II 4.730.000 / 22.700) p2 and Dieu 4.3 p3; pages = index (1-2, 2-3). Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-exc-001",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Dieu 107.2.a p44-45 and Dieu 137.1.a p56; exception is in a different article. Pass (optional clause labels 2.a / 1.a).",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-exc-002",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Dieu 36.1.a and Dieu 37.3 text; different articles. Leakage note: exception fact (37.3, 12 thang) = alqac_1184 (ratio 0.57) in scenario form - low-medium, keep.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-exc-003",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified: Dieu 25 clause 4 (06 ngay lam viec) and Dieu 24.3. Missed by R2: the exception fact (24.3, HDLD < 01 thang) is exactly alqac_1176; rule clause 4 is not in ALQAC. Scenario form; low-medium, keep.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-exc-004",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Dieu 20.1 / 23.2 text (p10-11, p15); Dieu 20.8 also cross-refers. alqac_0053 covers Dieu 23 only as MCQ. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-exc-005",
+  "r2_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "R2 findings right but patch incomplete. Verified Dieu 22.1.b: the same point already says 'tuoi du tuyen co the thap hon theo quy dinh cua phap luat; dong thoi phai co dong y bang van ban cua nguoi dai dien'. R2 wrote 'quote its 2nd sentence' but the patch omits the quote; add it. Date 2021-06-01 is inside ND 115/2020 (eff 2020-09-29) and before 85/2023. Caveat: corpus Luat VC text is the pre-52/2019 original and Dieu 22.1.b is not confirmed unchanged by 52/2019 (eff 2020-07-01).",
+  "final_patch_proposal": {
+   "question_date": "2021-06-01",
+   "evidence[0].clause": "1.b",
+   "evidence[0].quote": "Từ đủ 18 tuổi trở lên. Đối với một số lĩnh vực hoạt động văn hóa, nghệ thuật, thể dục, thể thao, tuổi dự tuyển có thể thấp hơn theo quy định của pháp luật; đồng thời, phải có sự đồng ý bằng văn bản của người đại diện theo pháp luật;"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-exc-006",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Verified Dieu 4/5: max 05 tuoi lower; wording 'som toi da bao nhieu tuoi' ambiguous; R2 reword acceptable.",
+  "final_patch_proposal": {
+   "question": "Cô tôi làm công nhân nghề nặng nhọc, độc hại tổng cộng 16 năm. Theo Nghị định 135/2020, cô có thể nghỉ hưu sớm hơn tuổi nghỉ hưu bình thường không và được nghỉ sớm hơn tối đa bao nhiêu tuổi?"
+  },
+  "final_verdict": "fix",
+  "confidence": 0.75
+ },
+ {
+  "id": "v2-exc-007",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified: Dieu 46.1 carve-out content lives in Dieu 36.1.e (cross-reference, content not inline), unlike exc-009 where the exception text is inline. Consistent with R2. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.8
+ },
+ {
+  "id": "v2-exc-008",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Verified 119.2 and 129.2. Weak point (not fatal): the 'void if form violated' rule is itself the lead-in of Dieu 129, though the Dieu 119.2 rule is in another article. Answer should state the conclusion first (optional). Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.7
+ },
+ {
+  "id": "v2-exc-009",
+  "r2_verdict": "drop",
+  "cr_position": "agree",
+  "reason": "Dieu 6 contains rule and exception in one sentence (not exception_other_article), and alqac_0349 is the same scenario (two firms, arbitration clause, Toa phai tu choi thu ly -> Dung), plus 0153 and 0069. Drop confirmed; relabelling would not cure the leakage.",
+  "final_patch_proposal": null,
+  "final_verdict": "drop",
+  "confidence": 0.85
+ },
+ {
+  "id": "v2-exc-010",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified Dieu 35.1.a p15 and ND 145 Dieu 7.1.a/7.2.a p7. Pass.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.85
+ },
+ {
+  "id": "civ-cmp-001",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page patch verified against article_index and heading positions in fulltext (quote lies on item page; article spans the index range). Copies to patch: civil/new_unanswerable_compare.reviewed.json (build source), new_unanswerable_compare.json, civil_dev/test/smoke (page metadata only for frozen test), v2_drafts/paraphrase.json copy. Dieu 623 -> 154-155. Observation: half of the question (30/10 nam thoi hieu chia di san) = alqac_1026.",
+  "final_patch_proposal": {
+   "Dieu 623.start_page": 154,
+   "Dieu 623.end_page": 155
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-003",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page patch verified against article_index and heading positions in fulltext (quote lies on item page; article spans the index range). Copies to patch: civil/new_unanswerable_compare.reviewed.json (build source), new_unanswerable_compare.json, civil_dev/test/smoke (page metadata only for frozen test), v2_drafts/paraphrase.json copy. Dieu 51 -> 15-16, Dieu 56 -> 16-17. Extra low-severity: ev0 quote is cut at the page break ('...mà không thể') and omits 'đồng thời là nạn nhân của bạo lực gia đình' on which the question relies; optional second quote from p16.",
+  "final_patch_proposal": {
+   "Dieu 51.start_page": 15,
+   "Dieu 51.end_page": 16,
+   "Dieu 56.start_page": 16,
+   "Dieu 56.end_page": 17
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-005",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page patch verified against article_index and heading positions in fulltext (quote lies on item page; article spans the index range). Copies to patch: civil/new_unanswerable_compare.reviewed.json (build source), new_unanswerable_compare.json, civil_dev/test/smoke (page metadata only for frozen test), v2_drafts/paraphrase.json copy. Dieu 12 -> 6-7 (Dieu 11 stays 6-6).",
+  "final_patch_proposal": {
+   "Dieu 12.start_page": 6,
+   "Dieu 12.end_page": 7
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-006",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page patch verified against article_index and heading positions in fulltext (quote lies on item page; article spans the index range). Copies to patch: civil/new_unanswerable_compare.reviewed.json (build source), new_unanswerable_compare.json, civil_dev/test/smoke (page metadata only for frozen test), v2_drafts/paraphrase.json copy. Dieu 33 -> 10-11, Dieu 40 -> 12-13 (Dieu 43 stays 13-13).",
+  "final_patch_proposal": {
+   "Dieu 33.start_page": 10,
+   "Dieu 33.end_page": 11,
+   "Dieu 40.start_page": 12,
+   "Dieu 40.end_page": 13
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-008",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page patch verified against article_index and heading positions in fulltext (quote lies on item page; article spans the index range). Copies to patch: civil/new_unanswerable_compare.reviewed.json (build source), new_unanswerable_compare.json, civil_dev/test/smoke (page metadata only for frozen test), v2_drafts/paraphrase.json copy. Dieu 328 -> 85-86 (heading on p85, clause 2 on p86); Dieu 329 stays 86-86. Old new_unanswerable_compare.json has older question wording - build from reviewed.",
+  "final_patch_proposal": {
+   "Dieu 328.start_page": 85,
+   "Dieu 328.end_page": 86
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-009",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page patch verified against article_index and heading positions in fulltext (quote lies on item page; article spans the index range). Copies to patch: civil/new_unanswerable_compare.reviewed.json (build source), new_unanswerable_compare.json, civil_dev/test/smoke (page metadata only for frozen test), v2_drafts/paraphrase.json copy. Dieu 629 -> 155-156; Dieu 630 stays 156-156.",
+  "final_patch_proposal": {
+   "Dieu 629.start_page": 155,
+   "Dieu 629.end_page": 156
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-010",
+  "r2_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Independently re-checked every copy (reviewed, old json, civil_test, paraphrase v2-para-030): Dieu 651 and 652 both 162-162 = index; headings 651/652/653 all on p162; quotes verbatim; question/answer/key_facts identical across copies; Dieu 651.1.a and 652 support the answer; no ALQAC item cites 651/652. No defect reproducible; claim of no defect confirmed.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": 0.9
+ },
+ {
+  "id": "civ-cmp-012",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page patch verified against article_index and heading positions in fulltext (quote lies on item page; article spans the index range). Copies to patch: civil/new_unanswerable_compare.reviewed.json (build source), new_unanswerable_compare.json, civil_dev/test/smoke (page metadata only for frozen test), v2_drafts/paraphrase.json copy. Dieu 82 -> 24-25; Dieu 81 stays 24-24. Observation: both halves overlap ALQAC (alqac_0174 for Dieu 81.3; alqac_0437/0068 for Dieu 82) - medium, but test split is frozen so only flag.",
+  "final_patch_proposal": {
+   "Dieu 82.start_page": 24,
+   "Dieu 82.end_page": 25
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ },
+ {
+  "id": "civ-cmp-015",
+  "r2_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page patch verified against article_index and heading positions in fulltext (quote lies on item page; article spans the index range). Copies to patch: civil/new_unanswerable_compare.reviewed.json (build source), new_unanswerable_compare.json, civil_dev/test/smoke (page metadata only for frozen test), v2_drafts/paraphrase.json copy. Dieu 468 -> 118-119; Dieu 357 stays 92-92. Near-duplicate of v2-ver-007 core fact.",
+  "final_patch_proposal": {
+   "Dieu 468.start_page": 118,
+   "Dieu 468.end_page": 119
+  },
+  "final_verdict": "fix",
+  "confidence": 0.95
+ }
+]

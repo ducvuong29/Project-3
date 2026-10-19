@@ -1,0 +1,1679 @@
+[
+  {
+    "id": "v2-cov-001",
+    "question": "Em trai tôi 15 tuổi. Bạn tôi nói người từ 14 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm. Đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "key_facts": [
+      "Từ đủ 14 đến dưới 16 tuổi chỉ chịu trách nhiệm hình sự về tội rất nghiêm trọng, đặc biệt nghiêm trọng thuộc các điều liệt kê",
+      "Chịu trách nhiệm về mọi tội phạm là từ đủ 16 tuổi trở lên"
+    ],
+    "evidence": [
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "12",
+        "clause": "1",
+        "start_page": 7,
+        "end_page": 7,
+        "quote": "Người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật này có quy định khác."
+      },
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "12",
+        "clause": "2",
+        "start_page": 7,
+        "end_page": 7,
+        "quote": "Người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Bộ luật Hình sự văn bản hợp nhất 01/VBHN-VPQH (2017), Điều 12.",
+    "inspiration_url": null,
+    "tags": [
+      "alqac_same_fact:alqac_0914,alqac_0958"
+    ],
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "disagree -> pass",
+      "verifier": "CR3 over R3 drop: first-person TF vs ALQAC free-text; same legal fact only -> keep with tag."
+    }
+  },
+  {
+    "id": "v2-cov-002",
+    "question": "Tôi lấy trộm chiếc điện thoại của người khác trị giá khoảng 8 triệu đồng, chưa từng bị xử lý và không có tình tiết đặc biệt nào. Theo Bộ luật Hình sự (văn bản hợp nhất 2017), mức hình phạt theo khoản 1 Điều 173 là gì?",
+    "answer": "Phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm (trộm cắp tài sản trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tài sản trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng",
+      "Cải tạo không giam giữ đến 03 năm hoặc tù từ 06 tháng đến 03 năm"
+    ],
+    "evidence": [
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "173",
+        "clause": "1",
+        "start_page": 93,
+        "end_page": 94,
+        "quote": "Người nào trộm cắp tài sản của người khác trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng"
+      },
+      {
+        "file": "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat.pdf",
+        "law_id": "01/VBHN-VPQH",
+        "article_id": "173",
+        "clause": "1",
+        "start_page": 93,
+        "end_page": 94,
+        "quote": "trộm cắp tài sản của người khác trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng hoặc dưới 2.000.000 đồng nhưng thuộc một trong các trường hợp sau đây, thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "BLHS hợp nhất 2017, Điều 173 khoản 1; nêu rõ phiên bản vì BLHS đã được sửa đổi sau 2017.",
+    "inspiration_url": null,
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "amend -> pass",
+      "verifier": "Adopted counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-003",
+    "question": "Theo Luật An ninh mạng 2018, mạng xã hội nước ngoài thu thập dữ liệu cá nhân của người dùng ở Việt Nam thì có phải lưu dữ liệu đó tại Việt Nam và đặt văn phòng ở Việt Nam không?",
+    "answer": "Có. Doanh nghiệp trong nước và ngoài nước cung cấp dịch vụ trên mạng viễn thông, Internet, dịch vụ gia tăng tại Việt Nam có thu thập, khai thác, phân tích, xử lý dữ liệu cá nhân, dữ liệu về mối quan hệ của người dùng hoặc dữ liệu do người dùng tại Việt Nam tạo ra phải lưu trữ dữ liệu này tại Việt Nam trong thời gian theo quy định của Chính phủ; doanh nghiệp ngoài nước phải đặt chi nhánh hoặc văn phòng đại diện tại Việt Nam.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Phải lưu trữ dữ liệu tại Việt Nam trong thời gian theo quy định của Chính phủ",
+      "Doanh nghiệp ngoài nước phải đặt chi nhánh hoặc văn phòng đại diện tại Việt Nam"
+    ],
+    "evidence": [
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "26",
+        "clause": "3",
+        "start_page": 24,
+        "end_page": 25,
+        "quote": "phải lưu trữ dữ liệu này tại Việt Nam trong thời gian theo quy định của Chính phủ"
+      },
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "26",
+        "clause": "3",
+        "start_page": 24,
+        "end_page": 25,
+        "quote": "Doanh nghiệp ngoài nước quy định tại khoản này phải đặt chi nhánh hoặc văn phòng đại diện tại Việt Nam."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật ANM 24/2018 Điều 26 khoản 3; phrasing trung tính theo yêu cầu (luật đã được thay thế bằng 116/2025).",
+    "inspiration_url": null,
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-004",
+    "question": "Công ty tôi vận hành một diễn đàn trực tuyến. Lúc 08 giờ sáng thứ Hai, lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an gửi yêu cầu gỡ một bài đăng có nội dung xuyên tạc, phỉ báng chính quyền nhân dân. Theo Luật An ninh mạng 2018, chậm nhất đến thời điểm nào công ty phải ngăn chặn việc chia sẻ và xóa bài đăng đó?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Trước 20 giờ cùng ngày thứ Hai",
+      "B": "Trước 08 giờ sáng thứ Ba",
+      "C": "Trước 08 giờ sáng thứ Tư",
+      "D": "Trước 08 giờ sáng thứ Năm"
+    },
+    "key_facts": [
+      "Chậm nhất 24 giờ kể từ thời điểm có yêu cầu (tức 08 giờ sáng thứ Ba)"
+    ],
+    "evidence": [
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "26",
+        "clause": "2",
+        "start_page": 24,
+        "end_page": 25,
+        "quote": "chậm nhất là 24 giờ kể từ thời điểm có yêu cầu của lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật ANM 2018 Điều 26 khoản 2 điểm b. | [Verifier 2026-10-17] Reworded: original question was a near-paraphrase of alqac_1308 (same skeleton); now a time-computation scenario, fact Đ26.2.b unchanged.",
+    "inspiration_url": null,
+    "question_date": "2025-06-01",
+    "tags": [
+      "alqac_same_fact:alqac_1308"
+    ],
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "disagree -> fix",
+      "verifier": "Disagree with R3 drop: wording WAS a near-paraphrase of alqac_1308 but fact is legitimate -> CR3 rewrite (time-computation scenario) adopted."
+    }
+  },
+  {
+    "id": "v2-cov-005",
+    "question": "Theo khoản 1 Điều 14 Luật Giáo dục 2019 (văn bản trước các sửa đổi có hiệu lực từ năm 2026), giáo dục trung học cơ sở là giáo dục bắt buộc. Đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "key_facts": [
+      "Giáo dục tiểu học là giáo dục bắt buộc",
+      "Nhà nước thực hiện phổ cập giáo dục trung học cơ sở (văn bản không gọi là giáo dục bắt buộc)"
+    ],
+    "evidence": [
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "14",
+        "clause": "1",
+        "start_page": 6,
+        "end_page": 7,
+        "quote": "Giáo dục tiểu học là giáo dục bắt buộc. Nhà nước thực hiện phổ cập giáo dục mầm non cho trẻ em 05 tuổi và phổ cập giáo dục trung học cơ sở."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Giáo dục 2019 Điều 14 khoản 1.",
+    "inspiration_url": "https://baochinhphu.vn/doi-tuong-nao-duoc-mien-giam-ho-tro-hoc-phi-102250904160955275.htm",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Adopted counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-006",
+    "question": "Con tôi sắp vào lớp một và sau này lên lớp sáu. Theo Luật Giáo dục 2019, tuổi của học sinh vào học lớp một và lớp sáu là bao nhiêu?",
+    "answer": "Lớp một: 06 tuổi; lớp sáu: 11 tuổi (tính theo năm).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Lớp một: 06 tuổi",
+      "Lớp sáu: 11 tuổi",
+      "Tính theo năm"
+    ],
+    "evidence": [
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "28",
+        "clause": "1",
+        "start_page": 11,
+        "end_page": 12,
+        "quote": "Tuổi của học sinh vào học lớp một là 06 tuổi và được tính theo năm"
+      },
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "28",
+        "clause": "1",
+        "start_page": 11,
+        "end_page": 12,
+        "quote": "Tuổi của học sinh vào học lớp sáu là 11 tuổi và được tính theo năm"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Giáo dục 2019 Điều 28 khoản 1.",
+    "inspiration_url": null,
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-007",
+    "question": "Em tốt nghiệp cao đẳng ngành kế toán, muốn làm hướng dẫn viên du lịch nội địa thì ngoài các điều kiện chung cần có thêm gì về chuyên môn?",
+    "answer": "Vì tốt nghiệp chuyên ngành khác (không phải hướng dẫn du lịch) từ trung cấp trở lên, em phải có chứng chỉ nghiệp vụ hướng dẫn du lịch nội địa.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tốt nghiệp trung cấp trở lên chuyên ngành hướng dẫn du lịch",
+      "Nếu tốt nghiệp chuyên ngành khác phải có chứng chỉ nghiệp vụ hướng dẫn du lịch nội địa"
+    ],
+    "evidence": [
+      {
+        "file": "core_09-2017-QH14_luat-du-lich.pdf",
+        "law_id": "09/2017/QH14",
+        "article_id": "59",
+        "clause": "1",
+        "start_page": 31,
+        "end_page": 32,
+        "quote": "Tốt nghiệp trung cấp trở lên chuyên ngành hướng dẫn du lịch; trường hợp tốt nghiệp trung cấp trở lên chuyên ngành khác phải có chứng chỉ nghiệp vụ hướng dẫn du lịch nội địa."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Du lịch 2017 Điều 59 khoản 1 điểm d.",
+    "inspiration_url": "https://chinhsachonline.chinhphu.vn/ho-so-dieu-kien-cap-the-huong-dan-vien-du-lich-noi-dia-90204.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-008",
+    "question": "Một người nước ngoài đang cư trú tại Việt Nam đi du lịch trong lãnh thổ Việt Nam thì theo Luật Du lịch 2017 được xếp vào loại khách du lịch nào?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Khách du lịch nội địa",
+      "B": "Khách du lịch quốc tế đến Việt Nam",
+      "C": "Khách du lịch ra nước ngoài",
+      "D": "Không được coi là khách du lịch"
+    },
+    "key_facts": [
+      "Khách du lịch nội địa gồm công dân Việt Nam và người nước ngoài cư trú ở Việt Nam đi du lịch trong lãnh thổ Việt Nam"
+    ],
+    "evidence": [
+      {
+        "file": "core_09-2017-QH14_luat-du-lich.pdf",
+        "law_id": "09/2017/QH14",
+        "article_id": "10",
+        "clause": "2",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "Khách du lịch nội địa là công dân Việt Nam, người nước ngoài cư trú ở Việt Nam đi du lịch trong lãnh thổ Việt Nam."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Du lịch 2017 Điều 10 khoản 2.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-009",
+    "question": "Công ty tôi định tuyển một bạn 14 tuổi làm việc nhẹ. Theo Thông tư 09/2020, người đại diện công ty ký hợp đồng lao động cần có giấy tờ gì liên quan đến việc không xâm hại trẻ em?",
+    "answer": "Cần có phiếu lý lịch tư pháp cấp không quá 06 tháng trước ngày giao kết hợp đồng, trong đó không có án tích về hành vi xâm hại trẻ em, và Bản cam kết chưa từng bị truy cứu trách nhiệm hình sự, xử phạt vi phạm hành chính về hành vi xâm hại trẻ em theo Mẫu số 02 Phụ lục I.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Phiếu lý lịch tư pháp cấp không quá 06 tháng, không có án tích xâm hại trẻ em",
+      "Bản cam kết theo Mẫu số 02 Phụ lục I"
+    ],
+    "evidence": [
+      {
+        "file": "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien.pdf",
+        "law_id": "09/2020/TT-BLĐTBXH",
+        "article_id": "4",
+        "clause": "1",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "Có phiếu lý lịch tư pháp được cấp không quá 06 tháng kể từ ngày cấp đến ngày giao kết hợp đồng lao động, trong đó không có án tích về hành vi xâm hại trẻ em"
+      },
+      {
+        "file": "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien.pdf",
+        "law_id": "09/2020/TT-BLĐTBXH",
+        "article_id": "4",
+        "clause": "1",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "Có Bản cam kết chưa từng bị truy cứu trách nhiệm hình sự, xử phạt vi phạm hành chính về hành vi xâm hại trẻ em theo Mẫu số 02 tại Phụ lục I ban hành kèm theo Thông tư này"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "TT 09/2020/TT-BLĐTBXH Điều 4 khoản 1.",
+    "inspiration_url": "https://baochinhphu.vn/nguoi-lao-dong-chua-du-18-tuoi-tra-luong-the-nao-102152626.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-010",
+    "question": "Quán của gia đình tôi muốn mời một bé 12 tuổi biểu diễn ca hát. Theo Thông tư 09/2020, có được sử dụng người chưa đủ 13 tuổi không và cần ai đồng ý?",
+    "answer": "Chỉ được trong các công việc nghệ thuật, thể dục, thể thao không làm tổn hại sự phát triển thể lực, trí lực, nhân cách của trẻ, và phải có sự đồng ý của Sở Lao động - Thương binh và Xã hội; với hộ gia đình hoặc cá nhân là Sở nơi đăng ký hộ khẩu thường trú hoặc tạm trú.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Chỉ công việc nghệ thuật, thể dục, thể thao",
+      "Phải có sự đồng ý của Sở Lao động - Thương binh và Xã hội",
+      "Hộ gia đình, cá nhân: Sở nơi đăng ký thường trú hoặc tạm trú"
+    ],
+    "evidence": [
+      {
+        "file": "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien.pdf",
+        "law_id": "09/2020/TT-BLĐTBXH",
+        "article_id": "3",
+        "clause": "6",
+        "start_page": 2,
+        "end_page": 3,
+        "quote": "Không được tuyển dụng và sử dụng người chưa đủ 13 tuổi làm việc, trừ các công việc nghệ thuật, thể dục, thể thao nhưng không làm tổn hại đến sự phát triển thể lực, trí lực, nhân cách của người chưa đủ 13 tuổi và phải có sự đồng ý của Sở Lao động - Thương binh và Xã hội"
+      },
+      {
+        "file": "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien.pdf",
+        "law_id": "09/2020/TT-BLĐTBXH",
+        "article_id": "5",
+        "clause": "2",
+        "start_page": 3,
+        "end_page": 4,
+        "quote": "Sở Lao động - Thương binh và Xã hội nơi đăng ký hộ khẩu thường trú hoặc tạm trú của hộ gia đình, cá nhân, trong trường hợp người sử dụng lao động là hộ gia đình hoặc cá nhân."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "TT 09/2020 Điều 3 khoản 6, Điều 5 khoản 2.",
+    "inspiration_url": null,
+    "question_date": "2025-01-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "Adopted counter-reviewer final verdict 'fix'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-011",
+    "question": "Theo Nghị định 12/2022/NĐ-CP, công ty trả lương thử việc bằng 70% lương của công việc đó thì bị phạt tiền bao nhiêu?",
+    "answer": "Trả lương thử việc thấp hơn 85% mức lương của công việc là hành vi bị phạt từ 2.000.000 đến 5.000.000 đồng (mức đối với cá nhân); đối với tổ chức như công ty, mức phạt gấp 02 lần, tức 4.000.000 đến 10.000.000 đồng.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Trả lương thử việc thấp hơn 85% mức lương công việc",
+      "Phạt 2.000.000 đến 5.000.000 đồng với cá nhân",
+      "Tổ chức bị phạt gấp 02 lần"
+    ],
+    "evidence": [
+      {
+        "file": "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+        "law_id": "12/2022/NĐ-CP",
+        "article_id": "10",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây"
+      },
+      {
+        "file": "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+        "law_id": "12/2022/NĐ-CP",
+        "article_id": "10",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Trả lương cho người lao động trong thời gian thử việc thấp hơn 85% mức lương của công việc đó"
+      },
+      {
+        "file": "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+        "law_id": "12/2022/NĐ-CP",
+        "article_id": "6",
+        "clause": "1",
+        "start_page": 9,
+        "end_page": 11,
+        "quote": "Mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 12/2022 Điều 10 khoản 2 điểm c, Điều 6 khoản 1; nghị định đã bị thay thế bởi 283/2026 nên câu hỏi nêu tên nghị định.",
+    "inspiration_url": "https://baochinhphu.vn/quy-dinh-ve-hop-dong-thu-viec-102221107140954186.htm",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-012",
+    "question": "Theo Nghị định 12/2022/NĐ-CP, một cá nhân thuê lao động chưa thành niên mà không lập sổ theo dõi riêng thì bị phạt tiền bao nhiêu?",
+    "answer": "Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng (mức đối với cá nhân).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Không lập sổ theo dõi riêng khi sử dụng lao động chưa thành niên",
+      "Phạt 1.000.000 đến 2.000.000 đồng"
+    ],
+    "evidence": [
+      {
+        "file": "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh.pdf",
+        "law_id": "12/2022/NĐ-CP",
+        "article_id": "29",
+        "clause": "1",
+        "start_page": 49,
+        "end_page": 51,
+        "quote": "Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với người sử dụng lao động có hành vi không lập sổ theo dõi riêng"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 12/2022 Điều 29 khoản 1.",
+    "inspiration_url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-muc-phat-hanh-vi-vi-pham-quy-dinh-su-dung-lao-dong-chua-thanh-nien-119260717184200358.htm",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-013",
+    "question": "Vợ tôi vừa sinh con và đã có giấy khai sinh. Theo Nghị định 154/2024, trong thời hạn bao lâu phải làm thủ tục đăng ký thường trú cho bé?",
+    "answer": "Trong thời hạn tối đa 60 ngày kể từ ngày người chưa thành niên được đăng ký khai sinh, cha hoặc mẹ hoặc chủ hộ hoặc người giám hộ có trách nhiệm thực hiện thủ tục đăng ký thường trú, đăng ký tạm trú, khai báo thông tin về cư trú cho bé.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tối đa 60 ngày kể từ ngày đăng ký khai sinh",
+      "Cha, mẹ, chủ hộ hoặc người giám hộ thực hiện"
+    ],
+    "evidence": [
+      {
+        "file": "guid_154-2024-ND-CP_quy-dinh-chi-tiet-luat-cu-tru.pdf",
+        "law_id": "154/2024/NĐ-CP",
+        "article_id": "7",
+        "clause": "2",
+        "start_page": 8,
+        "end_page": 9,
+        "quote": "Trong thời hạn tối đa 60 ngày, kể từ ngày người chưa thành niên được đăng ký khai sinh thì cha hoặc mẹ hoặc chủ hộ hoặc người giám hộ có trách nhiệm thực hiện thủ tục đăng ký thường trú, đăng ký tạm trú, khai báo thông tin về cư trú cho người chưa thành niên."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 154/2024 Điều 7 khoản 2.",
+    "inspiration_url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-ve-dang-ky-cu-tru-cho-nguoi-chua-thanh-nien-tu-10-1-2025-119241127165324656.htm",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-014",
+    "question": "Tôi thuê nhà của chủ nhà và muốn đăng ký thường trú ở đó. Theo Nghị định 154/2024, hợp đồng cho thuê nhà cần thỏa mãn gì để dùng làm giấy tờ chứng minh chỗ ở hợp pháp?",
+    "answer": "Hợp đồng, văn bản về việc cho thuê, cho mượn, cho ở nhờ phải được công chứng hoặc chứng thực theo quy định của pháp luật.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Hợp đồng, văn bản cho thuê, cho mượn, cho ở nhờ",
+      "Phải được công chứng hoặc chứng thực"
+    ],
+    "evidence": [
+      {
+        "file": "guid_154-2024-ND-CP_quy-dinh-chi-tiet-luat-cu-tru.pdf",
+        "law_id": "154/2024/NĐ-CP",
+        "article_id": "5",
+        "clause": "2",
+        "start_page": 4,
+        "end_page": 6,
+        "quote": "Hợp đồng, văn bản về việc cho thuê, cho mượn, cho ở nhờ được công chứng hoặc chứng thực theo quy định của pháp luật"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 154/2024 Điều 5 khoản 2 điểm l (áp dụng cho đăng ký thường trú).",
+    "inspiration_url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-119260414165903409.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-015",
+    "question": "Chủ một khu tham quan muốn được công nhận là điểm du lịch. Theo Nghị định 168/2017, về an ninh trật tự khu này phải bố trí bảo vệ thế nào và công khai thông tin gì?",
+    "answer": "Phải có bộ phận bảo vệ trực 24 giờ mỗi ngày và công khai số điện thoại, địa chỉ của tổ chức, cá nhân quản lý điểm du lịch.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Bộ phận bảo vệ trực 24 giờ mỗi ngày",
+      "Công khai số điện thoại, địa chỉ của tổ chức, cá nhân quản lý điểm du lịch"
+    ],
+    "evidence": [
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "11",
+        "clause": "3",
+        "start_page": 5,
+        "end_page": 6,
+        "quote": "Có bộ phận bảo vệ trực 24 giờ mỗi ngày"
+      },
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "11",
+        "clause": "3",
+        "start_page": 5,
+        "end_page": 6,
+        "quote": "Công khai số điện thoại, địa chỉ của tổ chức, cá nhân quản lý điểm du lịch"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 168/2017 Điều 11 khoản 3.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-016",
+    "question": "Công ty tôi tổ chức dù lượn cho khách du lịch. Theo Nghị định 168/2017, cần có những biện pháp bảo đảm an toàn nào về cảnh báo, cứu hộ và nhân sự?",
+    "answer": "Phải có cảnh báo, chỉ dẫn về điều kiện khí hậu, thời tiết, sức khỏe; có phương án cứu hộ, cứu nạn và bố trí lực lượng cứu hộ; bố trí huấn luyện viên, kỹ thuật viên, hướng dẫn viên có chuyên môn phù hợp.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Cảnh báo, chỉ dẫn về khí hậu, thời tiết, sức khỏe",
+      "Có phương án cứu hộ, cứu nạn",
+      "Huấn luyện viên, kỹ thuật viên, hướng dẫn viên có chuyên môn phù hợp"
+    ],
+    "evidence": [
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "9",
+        "clause": "1",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Có cảnh báo, chỉ dẫn về điều kiện khí hậu, thời tiết, sức khỏe và các yếu tố liên quan khi cung cấp các sản phẩm du lịch có nguy cơ ảnh hưởng đến tính mạng, sức khỏe của khách du lịch."
+      },
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "9",
+        "clause": "2",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Có phương án cứu hộ, cứu nạn; bố trí lực lượng cứu hộ khách du lịch"
+      },
+      {
+        "file": "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich.pdf",
+        "law_id": "168/2017/NĐ-CP",
+        "article_id": "9",
+        "clause": "3",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "Bố trí, sử dụng huấn luyện viên, kỹ thuật viên, hướng dẫn viên có chuyên môn phù hợp."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 168/2017 Điều 9.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-017",
+    "question": "Trẻ em dưới 13 tuổi và dưới 16 tuổi xem phim ở rạp thì suất chiếu phải kết thúc trước mấy giờ theo Nghị định 131/2022?",
+    "answer": "Suất chiếu cho trẻ em dưới 13 tuổi tại rạp phải kết thúc trước 22 giờ; cho trẻ em dưới 16 tuổi kết thúc trước 23 giờ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Dưới 13 tuổi: kết thúc trước 22 giờ",
+      "Dưới 16 tuổi: kết thúc trước 23 giờ"
+    ],
+    "evidence": [
+      {
+        "file": "guid_131-2022-ND-CP_quy-dinh-chi-tiet-luat-dien-anh.pdf",
+        "law_id": "131/2022/NĐ-CP",
+        "article_id": "9",
+        "clause": "4",
+        "start_page": 8,
+        "end_page": 8,
+        "quote": "Gid chieu phim cho tre em dudi 13 tudi tai rap ket thuc trudc 22"
+      },
+      {
+        "file": "guid_131-2022-ND-CP_quy-dinh-chi-tiet-luat-dien-anh.pdf",
+        "law_id": "131/2022/NĐ-CP",
+        "article_id": "9",
+        "clause": "4",
+        "start_page": 8,
+        "end_page": 8,
+        "quote": "cho tre em dudi 16 tudi ket thuc trudc 23 gid"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 131/2022 Điều 9 khoản 4. Text layer của file là OCR không dấu nên quote là chuỗi OCR nguyên văn (có lỗi chính tả OCR); article index của file không có Điều 9 nên start/end_page lấy theo trang chứa quote.",
+    "inspiration_url": null,
+    "tags": [
+      "ocr_noisy"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "OCR-noisy quotes (usable for page/article-level scoring only)."
+    }
+  },
+  {
+    "id": "v2-cov-018",
+    "question": "Người khuyết tật đặc biệt nặng và người khuyết tật nặng đi xem phim ở rạp được miễn hay giảm giá vé theo Nghị định 131/2022?",
+    "answer": "Người khuyết tật đặc biệt nặng được miễn giá vé; người khuyết tật nặng được giảm tối thiểu 50% giá vé xem phim.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Khuyết tật đặc biệt nặng: miễn giá vé",
+      "Khuyết tật nặng: giảm tối thiểu 50% giá vé"
+    ],
+    "evidence": [
+      {
+        "file": "guid_131-2022-ND-CP_quy-dinh-chi-tiet-luat-dien-anh.pdf",
+        "law_id": "131/2022/NĐ-CP",
+        "article_id": "10",
+        "clause": "2",
+        "start_page": 8,
+        "end_page": 9,
+        "quote": "Nguai khuyet tat dac biet nang dugc mien gia ve"
+      },
+      {
+        "file": "guid_131-2022-ND-CP_quy-dinh-chi-tiet-luat-dien-anh.pdf",
+        "law_id": "131/2022/NĐ-CP",
+        "article_id": "10",
+        "clause": "2",
+        "start_page": 8,
+        "end_page": 9,
+        "quote": "nguai khuyet tat nang dugc giam toi thieu 50% gia ve xem phim"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 131/2022 Điều 10 khoản 2. Quote là chuỗi OCR không dấu nguyên văn của file. | [Verifier 2026-10-17] article_index for guid_131-2022 is unreliable (no Đ9 entry; Đ10 end_page 12 is wrong). Đ10 spans pp8-9 (khoản 2 on p9), verified on page image.",
+    "inspiration_url": null,
+    "tags": [
+      "ocr_noisy"
+    ],
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "CR3 span fix 8-9 adopted (NĐ 131/2022 index broken: no Đ9, Đ10 end_page 12); OCR file."
+    }
+  },
+  {
+    "id": "v2-cov-019",
+    "question": "Tôi trúng tuyển viên chức vào vị trí yêu cầu trình độ cao đẳng. Theo Nghị định 115/2020, tôi tập sự bao lâu, và nếu nghỉ ốm 20 ngày thì thời gian đó có tính vào tập sự không?",
+    "answer": "Thời gian tập sự là 09 tháng. Thời gian nghỉ ốm đau từ 14 ngày trở lên không được tính vào thời gian tập sự, nên 20 ngày nghỉ ốm không được tính.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Cao đẳng: tập sự 09 tháng",
+      "Nghỉ ốm từ 14 ngày trở lên không tính vào thời gian tập sự"
+    ],
+    "evidence": [
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "21",
+        "clause": "2",
+        "start_page": 19,
+        "end_page": 21,
+        "quote": "09 tháng đối với trường hợp tuyển dụng vào chức danh nghề nghiệp có yêu cầu tiêu chuẩn trình độ đào tạo cao đẳng"
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "21",
+        "clause": "2",
+        "start_page": 19,
+        "end_page": 21,
+        "quote": "thời gian nghỉ ốm đau từ 14 ngày trở lên, thời gian nghỉ không hưởng lương"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 115/2020 Điều 21 khoản 2 điểm b, d.",
+    "inspiration_url": "https://baochinhphu.vn/vien-chuc-xin-thoi-viec-co-duoc-huong-tro-cap-khong-102213688.htm",
+    "question_date": "2023-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "amend -> pass",
+      "verifier": "Adopted counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-020",
+    "question": "Tôi là con thương binh và cũng đã hoàn thành nghĩa vụ quân sự, đăng ký thi tuyển viên chức. Theo Nghị định 115/2020, tôi được cộng bao nhiêu điểm ưu tiên?",
+    "answer": "Chỉ được cộng điểm ưu tiên cao nhất: con thương binh được cộng 5 điểm vào kết quả điểm vòng 2 (người hoàn thành nghĩa vụ quân sự chỉ được 2,5 điểm), không cộng dồn.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Con thương binh: cộng 5 điểm vào kết quả điểm vòng 2",
+      "Thuộc nhiều diện ưu tiên chỉ được cộng điểm ưu tiên cao nhất"
+    ],
+    "evidence": [
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "6",
+        "clause": "1",
+        "start_page": 4,
+        "end_page": 5,
+        "quote": "con liệt sĩ, con thương binh, con bệnh binh"
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "6",
+        "clause": "1",
+        "start_page": 4,
+        "end_page": 5,
+        "quote": "Được cộng 5 điểm vào kết quả điểm vòng 2"
+      },
+      {
+        "file": "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc.pdf",
+        "law_id": "115/2020/NĐ-CP",
+        "article_id": "6",
+        "clause": "2",
+        "start_page": 4,
+        "end_page": 5,
+        "quote": "thì chỉ được cộng điểm ưu tiên cao nhất vào kết quả điểm vòng 2"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 115/2020 Điều 6.",
+    "inspiration_url": null,
+    "question_date": "2023-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "amend -> pass",
+      "verifier": "Adopted counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-021",
+    "question": "Bạn tôi vừa nhận Giấy phép thành lập Trung tâm trọng tài nhưng chưa đăng ký hoạt động ở Sở Tư pháp. Theo Nghị định 63/2011, sau bao lâu thì Giấy phép có thể bị thu hồi?",
+    "answer": "Nếu trong thời hạn 30 ngày kể từ ngày nhận Giấy phép thành lập mà không đăng ký hoạt động tại Sở Tư pháp nơi đặt trụ sở thì Trung tâm trọng tài bị thu hồi Giấy phép thành lập, Giấy đăng ký hoạt động.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "30 ngày kể từ ngày nhận Giấy phép thành lập",
+      "Không đăng ký hoạt động tại Sở Tư pháp nơi đặt trụ sở"
+    ],
+    "evidence": [
+      {
+        "file": "guid_63-2011-ND-CP_huong-dan-luat-trong-tai-thuong-mai.pdf",
+        "law_id": "63/2011/NĐ-CP",
+        "article_id": "15",
+        "clause": "1",
+        "start_page": 7,
+        "end_page": 8,
+        "quote": "Trung tâm trọng tài bị thu hồi Giấy phép thành lập, Giấy đăng ký hoạt động trong các trường hợp sau"
+      },
+      {
+        "file": "guid_63-2011-ND-CP_huong-dan-luat-trong-tai-thuong-mai.pdf",
+        "law_id": "63/2011/NĐ-CP",
+        "article_id": "15",
+        "clause": "1",
+        "start_page": 7,
+        "end_page": 8,
+        "quote": "Trong thời hạn 30 ngày, kể từ ngày nhận được Giấy phép thành lập Trung tâm trọng tài không tiến hành đăng ký hoạt động tại Sở Tư pháp"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 63/2011 Điều 15 khoản 1 điểm c; article index của file không liệt kê Điều 15, lấy trang theo tiêu đề Điều.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-022",
+    "question": "Hội đồng trọng tài đã ra quyết định áp dụng biện pháp khẩn cấp tạm thời nhưng bên kia không chấp hành. Theo Nghị định 63/2011, việc thi hành quyết định này thực hiện theo quy định nào?",
+    "answer": "Thực hiện theo quy định của pháp luật thi hành án dân sự về thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời của Tòa án.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Theo pháp luật thi hành án dân sự",
+      "Như thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời của Tòa án"
+    ],
+    "evidence": [
+      {
+        "file": "guid_63-2011-ND-CP_huong-dan-luat-trong-tai-thuong-mai.pdf",
+        "law_id": "63/2011/NĐ-CP",
+        "article_id": "26",
+        "start_page": 15,
+        "end_page": 15,
+        "quote": "được thực hiện theo quy định của pháp luật thi hành án dân sự về thi hành quyết định áp dụng biện pháp khẩn cấp tạm thời của Tòa án."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 63/2011 Điều 26.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-023",
+    "question": "Theo Nghị định 293/2025, mức lương tối thiểu tháng và lương tối thiểu giờ ở vùng III là bao nhiêu?",
+    "answer": "Vùng III: 4.140.000 đồng/tháng và 20.000 đồng/giờ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "4.140.000 đồng/tháng",
+      "20.000 đồng/giờ"
+    ],
+    "evidence": [
+      {
+        "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+        "law_id": "293/2025/NĐ-CP",
+        "article_id": "3",
+        "clause": "1",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Vùng III 4.140.000 20.000"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 293/2025 Điều 3 khoản 1 (bảng).",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "No question_date: NĐ 293/2025 is current (eff 2026-01-01); CR3 warns against a 2025-06-01 date."
+    }
+  },
+  {
+    "id": "v2-cov-024",
+    "question": "Công ty tôi nằm trong một khu công nghiệp trải dài trên hai địa bàn có mức lương tối thiểu vùng khác nhau. Theo Nghị định 293/2025, công ty áp dụng mức lương tối thiểu của vùng nào?",
+    "answer": "Áp dụng theo địa bàn có mức lương tối thiểu cao nhất.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Khu công nghiệp nằm trên các địa bàn có mức khác nhau",
+      "Áp dụng mức lương tối thiểu cao nhất"
+    ],
+    "evidence": [
+      {
+        "file": "guid_293-2025-ND-CP_muc-luong-toi-thieu.pdf",
+        "law_id": "293/2025/NĐ-CP",
+        "article_id": "3",
+        "clause": "3",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Người sử dụng lao động hoạt động trong khu công nghiệp, khu chế xuất, khu công nghệ cao, khu công nghệ số tập trung nằm trên các địa bàn có mức lương tối thiểu khác nhau thì áp dụng theo địa bàn có mức lương tối thiểu cao nhất."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 293/2025 Điều 3 khoản 3 điểm c.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "No question_date: NĐ 293/2025 is current."
+    }
+  },
+  {
+    "id": "v2-cov-025",
+    "question": "Theo Nghị định 135/2020, \"thời điểm nghỉ hưu\" và \"thời điểm hưởng lương hưu\" khác nhau thế nào?",
+    "answer": "Thời điểm nghỉ hưu là kết thúc ngày cuối cùng của tháng đủ tuổi nghỉ hưu; thời điểm hưởng chế độ hưu trí là bắt đầu ngày đầu tiên của tháng liền kề sau thời điểm nghỉ hưu.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Nghỉ hưu: kết thúc ngày cuối cùng của tháng đủ tuổi",
+      "Hưởng hưu trí: ngày đầu tiên của tháng liền kề sau thời điểm nghỉ hưu"
+    ],
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "3",
+        "clause": "1",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Thời điểm nghỉ hưu là kết thúc ngày cuối cùng của tháng đủ tuổi nghỉ hưu theo quy định."
+      },
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "3",
+        "clause": "2",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Thời điểm hưởng chế độ hưu trí là bắt đầu ngày đầu tiên của tháng liền kề sau thời điểm nghỉ hưu."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 135/2020 Điều 3 khoản 1, 2.",
+    "inspiration_url": "https://baochinhphu.vn/muon-nghi-huu-som-can-dap-ung-dieu-kien-gi-102250324155421593.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-026",
+    "question": "Hồ sơ của bố tôi chỉ ghi năm sinh, không có ngày tháng sinh. Theo Nghị định 135/2020, lấy ngày nào để xác định thời điểm nghỉ hưu?",
+    "answer": "Lấy ngày 01 tháng 01 của năm sinh.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Chỉ có năm sinh thì lấy ngày 01 tháng 01 của năm sinh"
+    ],
+    "evidence": [
+      {
+        "file": "guid_135-2020-ND-CP_tuoi-nghi-huu.pdf",
+        "law_id": "135/2020/NĐ-CP",
+        "article_id": "3",
+        "clause": "3",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Trường hợp hồ sơ của người lao động không xác định được ngày, tháng sinh mà chỉ có năm sinh thì lấy ngày 01 tháng 01 của năm sinh"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 135/2020 Điều 3 khoản 3.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-027",
+    "question": "Danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm theo Thông tư 11/2020 được ai rà soát, đề xuất sửa đổi hằng năm?",
+    "answer": "Hằng năm các bộ quản lý ngành, lĩnh vực và người sử dụng lao động chủ động rà soát, đánh giá Danh mục để đề xuất sửa đổi, bổ sung.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Các bộ quản lý ngành, lĩnh vực",
+      "Người sử dụng lao động",
+      "Rà soát hằng năm"
+    ],
+    "evidence": [
+      {
+        "file": "guid_11-2020-TT-BLDTBXH_danh-muc-nghe-nang-nhoc-doc-hai.pdf",
+        "law_id": "11/2020/TT-BLĐTBXH",
+        "article_id": "2",
+        "start_page": 1,
+        "end_page": 2,
+        "quote": "Hằng năm, các bộ quản lý ngành, lĩnh vực, người sử dụng lao động chủ động rà soát, đánh giá Danh mục nghề, công việc nặng nhọc, độc hại, nguy hiểm và nghề, công việc đặc biệt nặng nhọc, độc hại, nguy hiểm"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "TT 11/2020/TT-BLĐTBXH Điều 2. Phần danh mục (bảng 155 trang) chưa dùng được vì cấu trúc bảng.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-028",
+    "question": "Bệnh viện nơi tôi làm yêu cầu bác sĩ làm thêm quá 200 giờ một năm. Theo Nghị định 145/2020, cung ứng dịch vụ khám bệnh, chữa bệnh có thuộc trường hợp được làm thêm từ trên 200 giờ đến 300 giờ trong năm không?",
+    "answer": "Có. Cung ứng dịch vụ công; dịch vụ khám bệnh, chữa bệnh; dịch vụ giáo dục, giáo dục nghề nghiệp là trường hợp được tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong năm.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Dịch vụ khám bệnh, chữa bệnh là trường hợp được làm thêm trên 200 đến 300 giờ/năm"
+    ],
+    "evidence": [
+      {
+        "file": "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong.pdf",
+        "law_id": "145/2020/NĐ-CP",
+        "article_id": "61",
+        "clause": "2",
+        "start_page": 56,
+        "end_page": 57,
+        "quote": "Cung ứng dịch vụ công; dịch vụ khám bệnh, chữa bệnh; dịch vụ giáo dục, giáo dục nghề nghiệp."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 145/2020 Điều 61 khoản 2.",
+    "inspiration_url": "https://baochinhphu.vn/quy-dinh-lam-them-gio-doi-voi-nguoi-lao-dong-102121069.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-029",
+    "question": "Làm thêm vào ngày lễ, Tết hoặc ngày nghỉ hằng tuần thì theo Nghị định 145/2020 tổng số giờ làm thêm trong một ngày tối đa là bao nhiêu?",
+    "answer": "Không quá 12 giờ trong một ngày.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Không quá 12 giờ trong một ngày khi làm thêm ngày lễ, Tết, ngày nghỉ hằng tuần"
+    ],
+    "evidence": [
+      {
+        "file": "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong.pdf",
+        "law_id": "145/2020/NĐ-CP",
+        "article_id": "60",
+        "clause": "4",
+        "start_page": 56,
+        "end_page": 56,
+        "quote": "Tổng số giờ làm thêm không quá 12 giờ trong một ngày, khi làm thêm vào ngày nghỉ lễ, tết và ngày nghỉ hằng tuần."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 145/2020 Điều 60 khoản 4.",
+    "inspiration_url": "https://baochinhphu.vn/quy-dinh-lam-them-gio-doi-voi-nguoi-lao-dong-102121069.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-030",
+    "question": "Em là sinh viên khuyết tật đang học đại học. Theo Nghị định 238/2025, em có thuộc đối tượng được miễn học phí không?",
+    "answer": "Có. Học sinh, sinh viên trong các cơ sở giáo dục nghề nghiệp và giáo dục đại học là người khuyết tật thuộc đối tượng được miễn học phí.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Học sinh, sinh viên giáo dục nghề nghiệp và đại học là người khuyết tật được miễn học phí"
+    ],
+    "evidence": [
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "15",
+        "clause": "3",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "Học sinh, sinh viên trong các cơ sở giáo dục nghề nghiệp và giáo dục đại học là người khuyết tật."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 238/2025 Điều 15 khoản 3.",
+    "inspiration_url": "https://baochinhphu.vn/hoc-sinh-khuyet-tat-co-duoc-mien-toan-bo-hoc-phi-102251120144548707.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "No question_date: NĐ 238/2025 is current (eff 2025-09-03)."
+    }
+  },
+  {
+    "id": "v2-cov-031",
+    "question": "Cháu tôi đang học trung học cơ sở và mồ côi cả cha lẫn mẹ. Theo Nghị định 238/2025, cháu có thuộc đối tượng được hỗ trợ chi phí học tập không?",
+    "answer": "Có. Học sinh phổ thông mồ côi cả cha lẫn mẹ thuộc đối tượng được hỗ trợ chi phí học tập.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Học sinh phổ thông mồ côi cả cha lẫn mẹ được hỗ trợ chi phí học tập"
+    ],
+    "evidence": [
+      {
+        "file": "guid_238-2025-ND-CP_hoc-phi.pdf",
+        "law_id": "238/2025/NĐ-CP",
+        "article_id": "17",
+        "clause": "1",
+        "start_page": 18,
+        "end_page": 19,
+        "quote": "Trẻ em mầm non, học sinh phổ thông, học viên học tại cơ sở giáo dục thường xuyên theo chương trình giáo dục phổ thông mồ côi cả cha lẫn mẹ."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 238/2025 Điều 17 khoản 1.",
+    "inspiration_url": "https://baochinhphu.vn/doi-tuong-nao-duoc-mien-giam-ho-tro-hoc-phi-102250904160955275.htm",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "No question_date: NĐ 238/2025 is current."
+    }
+  },
+  {
+    "id": "v2-cov-032",
+    "question": "Heroin thuộc danh mục chất ma túy nào theo Nghị định 57/2022?",
+    "answer": "Danh mục I (các chất ma túy tuyệt đối cấm sử dụng trong y học và đời sống xã hội), mục IA, STT 9 \"Heroin\".",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Danh mục I",
+      "Mục IA",
+      "STT 9 Heroin"
+    ],
+    "evidence": [
+      {
+        "file": "guid_57-2022-ND-CP_danh-muc-chat-ma-tuy-tien-chat.pdf",
+        "law_id": "57/2022/NĐ-CP",
+        "article_id": "Phụ lục - Danh mục I",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "DANH MỤC I CÁC CHẤT MA TÚY TUYỆT ĐỐI CẤM SỬ DỤNG TRONG Y HỌC"
+      },
+      {
+        "file": "guid_57-2022-ND-CP_danh-muc-chat-ma-tuy-tien-chat.pdf",
+        "law_id": "57/2022/NĐ-CP",
+        "article_id": "Phụ lục - Danh mục I",
+        "start_page": 4,
+        "end_page": 4,
+        "quote": "9 Heroin Diacetylmorphine 561-27-3"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "NĐ 57/2022 Phụ lục Danh mục I (IA); câu hỏi nêu rõ nghị định vì đã có NĐ 28/2026 thay thế.",
+    "inspiration_url": null,
+    "question_date": "2023-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "amend -> pass",
+      "verifier": "Adopted counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-033",
+    "question": "Bố tôi ký hợp đồng có điều khoản trọng tài rồi mất. Theo Luật Trọng tài thương mại 2010, thỏa thuận trọng tài còn hiệu lực với người thừa kế như tôi không?",
+    "answer": "Còn. Khi một bên là cá nhân chết hoặc mất năng lực hành vi, thỏa thuận trọng tài vẫn có hiệu lực đối với người thừa kế hoặc người đại diện theo pháp luật, trừ khi các bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Vẫn có hiệu lực với người thừa kế",
+      "Trừ trường hợp các bên có thỏa thuận khác"
+    ],
+    "evidence": [
+      {
+        "file": "core_54-2010-QH12_luat-trong-tai-thuong-mai.pdf",
+        "law_id": "54/2010/QH12",
+        "article_id": "5",
+        "clause": "2",
+        "start_page": 3,
+        "end_page": 3,
+        "quote": "thỏa thuận trọng tài vẫn có hiệu lực đối với người thừa kế hoặc người đại diện theo pháp luật của người đó, trừ trường hợp các bên có thỏa thuận khác."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Trọng tài thương mại 2010 Điều 5 khoản 2.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-034",
+    "question": "Tôi là viên chức ký hợp đồng làm việc không xác định thời hạn tại một đơn vị sự nghiệp công lập. Sau trận lũ lớn, đơn vị buộc phải thu hẹp quy mô khiến vị trí việc làm của tôi không còn, và đơn vị chấm dứt hợp đồng làm việc với tôi. Theo Luật Viên chức 2010, đơn vị phải báo trước cho tôi ít nhất bao nhiêu ngày?",
+    "answer": "Ít nhất 45 ngày đối với hợp đồng làm việc không xác định thời hạn (30 ngày với hợp đồng xác định thời hạn).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Hợp đồng không xác định thời hạn: báo trước ít nhất 45 ngày",
+      "Hợp đồng xác định thời hạn: ít nhất 30 ngày"
+    ],
+    "evidence": [
+      {
+        "file": "core_58-2010-QH12_luat-vien-chuc.pdf",
+        "law_id": "58/2010/QH12",
+        "article_id": "29",
+        "clause": "2",
+        "start_page": 11,
+        "end_page": 13,
+        "quote": "phải báo cho viên chức biết trước ít nhất 45 ngày đối với hợp đồng làm việc không xác định thời hạn hoặc ít nhất 30 ngày đối với hợp đồng làm việc xác định thời hạn"
+      },
+      {
+        "file": "core_58-2010-QH12_luat-vien-chuc.pdf",
+        "law_id": "58/2010/QH12",
+        "article_id": "29",
+        "clause": "1.d",
+        "start_page": 11,
+        "end_page": 13,
+        "quote": "Do thiên tai, hỏa hoạn hoặc những lý do bất khả kháng khác theo quy định của Chính phủ làm cho đơn vị sự nghiệp công lập buộc phải thu hẹp quy mô, khiến vị trí việc làm mà viên chức đang đảm nhận không còn"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Viên chức 58/2010 Điều 29 khoản 2; nêu rõ năm luật theo yêu cầu phrasing trung tính. | [Verifier 2026-10-17] Reworded first-person scenario (original shared the skeleton of alqac_0407) and added the Đ29.1.d quote that the scenario relies on.",
+    "inspiration_url": "https://baochinhphu.vn/vien-chuc-xin-thoi-viec-co-duoc-huong-tro-cap-khong-102213688.htm",
+    "question_date": "2025-06-01",
+    "tags": [
+      "alqac_same_fact:alqac_0407"
+    ],
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "disagree -> fix",
+      "verifier": "Disagree with R3 drop: CR3 first-person rewrite + Đ29.1.d quote adopted."
+    }
+  },
+  {
+    "id": "v2-cov-035",
+    "question": "Theo Luật Phòng, chống ma túy 2021, những ai bị xét nghiệm chất ma túy trong cơ thể?",
+    "answer": "Gồm người bị phát hiện sử dụng trái phép chất ma túy; người mà cơ quan, người có thẩm quyền có căn cứ cho rằng có hành vi sử dụng trái phép chất ma túy; người sử dụng trái phép chất ma túy đang trong thời hạn quản lý; và người đang bị áp dụng biện pháp giáo dục tại xã, phường, thị trấn, đang cai nghiện, điều trị nghiện thay thế hoặc đang trong thời hạn quản lý sau cai nghiện.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Người bị phát hiện sử dụng trái phép chất ma túy",
+      "Người có căn cứ cho rằng sử dụng trái phép chất ma túy",
+      "Người sử dụng trái phép chất ma túy đang trong thời hạn quản lý",
+      "Người đang bị áp dụng biện pháp giáo dục tại xã, phường, thị trấn, đang cai nghiện, điều trị nghiện thay thế hoặc đang trong thời hạn quản lý sau cai nghiện"
+    ],
+    "evidence": [
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "22",
+        "clause": "1",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "Người bị phát hiện sử dụng trái phép chất ma túy"
+      },
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "22",
+        "clause": "1",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "Người mà cơ quan, người có thẩm quyền có căn cứ cho rằng có hành vi sử dụng trái phép chất ma túy"
+      },
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "22",
+        "clause": "1",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "Người sử dụng trái phép chất ma túy đang trong thời hạn quản lý"
+      },
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "22",
+        "clause": "1.d",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "Người đang trong thời gian bị áp dụng biện pháp xử lý hành chính giáo dục tại xã, phường, thị trấn do có hành vi sử dụng trái phép chất ma túy; đang cai"
+      },
+      {
+        "file": "core_73-2021-QH14_luat-phong-chong-ma-tuy.pdf",
+        "law_id": "73/2021/QH14",
+        "article_id": "22",
+        "clause": "1.d",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "đang điều trị nghiện các chất dạng thuốc phiện bằng thuốc thay thế; đang trong thời hạn quản lý sau cai nghiện ma túy"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật PCMT 73/2021 Điều 22 khoản 1.",
+    "inspiration_url": null,
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "fix",
+      "counter_reviewer": "amend -> fix",
+      "verifier": "CR3 quotes adopted (R3's single Đ22.1.d quote was not verbatim: page footer inside it)."
+    }
+  },
+  {
+    "id": "v2-cov-036",
+    "question": "Em bé 10 tuổi có được xem phim loại K ở rạp không theo Luật Điện ảnh 2022?",
+    "answer": "Chỉ được xem khi đi cùng cha, mẹ hoặc người giám hộ: phim loại K được phổ biến đến người xem dưới 13 tuổi với điều kiện xem cùng cha, mẹ hoặc người giám hộ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Phim loại K phổ biến đến người dưới 13 tuổi",
+      "Điều kiện: xem cùng cha, mẹ hoặc người giám hộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_05-2022-QH15_luat-dien-anh.pdf",
+        "law_id": "05/2022/QH15",
+        "article_id": "32",
+        "clause": "1",
+        "start_page": 20,
+        "end_page": 21,
+        "quote": "Loại K: Phim được phổ biến đến người xem dưới 13 tuổi với điều kiện xem cùng cha, mẹ hoặc người giám hộ;"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Điện ảnh 05/2022 Điều 32 khoản 1 điểm đ.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-037",
+    "question": "Bạn tôi đến ngủ nhà tôi lúc 23 giờ 30 phút. Theo Luật Cư trú 2020, việc thông báo lưu trú phải thực hiện trước mấy giờ?",
+    "answer": "Vì người đến lưu trú sau 23 giờ nên phải thông báo lưu trú trước 08 giờ ngày hôm sau.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Đến lưu trú sau 23 giờ: thông báo trước 08 giờ ngày hôm sau"
+    ],
+    "evidence": [
+      {
+        "file": "core_68-2020-QH14_luat-cu-tru.pdf",
+        "law_id": "68/2020/QH14",
+        "article_id": "30",
+        "clause": "4",
+        "start_page": 20,
+        "end_page": 21,
+        "quote": "trường hợp người đến lưu trú sau 23 giờ thì việc thông báo lưu trú được thực hiện trước 08 giờ ngày hôm sau"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Cư trú 2020 Điều 30 khoản 4.",
+    "inspiration_url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-119260414165903409.htm",
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-038",
+    "question": "Một nền tảng chia sẻ video phát hiện có clip nội dung gây nguy hại cho trẻ em đang được chia sẻ trên dịch vụ do mình cung cấp. Theo Luật An ninh mạng 2018, nền tảng phải xử lý thế nào và phải thông báo, phối hợp với ai?",
+    "answer": "Phải ngăn chặn việc chia sẻ và xóa bỏ thông tin có nội dung gây nguy hại cho trẻ em, xâm phạm đến trẻ em, quyền trẻ em; đồng thời kịp thời thông báo, phối hợp với lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an để xử lý.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Ngăn chặn chia sẻ và xóa bỏ thông tin gây nguy hại cho trẻ em",
+      "Kịp thời thông báo, phối hợp với lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an"
+    ],
+    "evidence": [
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "29",
+        "clause": "2",
+        "start_page": 26,
+        "end_page": 27,
+        "quote": "ngăn chặn việc chia sẻ và xóa bỏ thông tin có nội dung gây nguy hại cho trẻ em, xâm phạm đến trẻ em, quyền trẻ em"
+      },
+      {
+        "file": "core_24-2018-QH14_luat-an-ninh-mang.pdf",
+        "law_id": "24/2018/QH14",
+        "article_id": "29",
+        "clause": "2",
+        "start_page": 26,
+        "end_page": 27,
+        "quote": "kịp thời thông báo, phối hợp với lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an để xử lý"
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật ANM 24/2018 Điều 29 khoản 2; phrasing trung tính. | [Verifier 2026-10-17] Reworded: original was a synonym-level paraphrase of alqac_1312 ('kiểm soát nội dung'); now asks the reactive duties of Đ29.2 (ngăn chặn/xóa/thông báo), avoiding the kiểm soát duty (alqac_1312), Đ29.1 (alqac_0790) and Đ29.4 (alqac_1313).",
+    "inspiration_url": null,
+    "question_date": "2025-06-01",
+    "tags": [
+      "alqac_same_article:alqac_1312"
+    ],
+    "review_log": {
+      "reviewer": "drop",
+      "counter_reviewer": "disagree -> fix",
+      "verifier": "Disagree with R3 drop: CR3 reactive-duty scenario adopted (avoids alqac_1312 'kiểm soát nội dung', 0790, 1313)."
+    }
+  },
+  {
+    "id": "v2-cov-039",
+    "question": "Khi đi du lịch, khách du lịch có quyền yêu cầu nhà cung cấp dịch vụ cung cấp thông tin và được bồi thường thiệt hại không theo Luật Du lịch 2017?",
+    "answer": "Có. Khách du lịch có quyền yêu cầu tổ chức, cá nhân kinh doanh du lịch cung cấp thông tin về chương trình, dịch vụ, điểm đến theo hợp đồng đã ký, và được bồi thường thiệt hại theo quy định của pháp luật.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Yêu cầu cung cấp thông tin về chương trình, dịch vụ, điểm đến theo hợp đồng",
+      "Được bồi thường thiệt hại theo quy định của pháp luật"
+    ],
+    "evidence": [
+      {
+        "file": "core_09-2017-QH14_luat-du-lich.pdf",
+        "law_id": "09/2017/QH14",
+        "article_id": "11",
+        "clause": "2",
+        "start_page": 6,
+        "end_page": 7,
+        "quote": "Yêu cầu tổ chức, cá nhân kinh doanh du lịch cung cấp thông tin về chương trình, dịch vụ, điểm đến du lịch theo hợp đồng đã ký kết."
+      },
+      {
+        "file": "core_09-2017-QH14_luat-du-lich.pdf",
+        "law_id": "09/2017/QH14",
+        "article_id": "11",
+        "clause": "8",
+        "start_page": 6,
+        "end_page": 7,
+        "quote": "Được bồi thường thiệt hại theo quy định của pháp luật."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Du lịch 2017 Điều 11 khoản 2, 8.",
+    "inspiration_url": null,
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  },
+  {
+    "id": "v2-cov-040",
+    "question": "Học sinh, sinh viên đi tham quan bảo tàng hoặc di tích lịch sử thì có được miễn, giảm giá vé không theo Luật Giáo dục 2019?",
+    "answer": "Có. Học sinh, sinh viên được hưởng chế độ miễn, giảm giá vé khi sử dụng các dịch vụ công cộng về giao thông, giải trí, tham quan viện bảo tàng, di tích lịch sử, công trình văn hóa theo quy định của Chính phủ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Được miễn, giảm giá vé dịch vụ công cộng (giao thông, giải trí, bảo tàng, di tích)",
+      "Theo quy định của Chính phủ"
+    ],
+    "evidence": [
+      {
+        "file": "core_43-2019-QH14_luat-giao-duc.pdf",
+        "law_id": "43/2019/QH14",
+        "article_id": "86",
+        "start_page": 38,
+        "end_page": 38,
+        "quote": "Học sinh, sinh viên được hưởng chế độ miễn, giảm giá vé khi sử dụng các dịch vụ công cộng về giao thông, giải trí, tham quan viện bảo tàng, di tích lịch sử, công trình văn hóa theo quy định của Chính phủ."
+      }
+    ],
+    "question_type": "everyday",
+    "subtype": "coverage",
+    "source": "self_written",
+    "split": null,
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Luật Giáo dục 2019 Điều 86.",
+    "inspiration_url": null,
+    "question_date": "2025-06-01",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    }
+  }
+]

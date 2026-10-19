@@ -1,0 +1,727 @@
+[
+ {
+  "id": "v2-par-001",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified from scratch: Đ46.1-3 quotes verbatim on p21 = index span 21-21. Gap (TNCN on severance) re-searched ('chiu thue','mien thue','thue ... tro cap thoi viec') over BLLĐ/ND145/ND12/Luật VC/ND115: only Đ102 payroll-deduction mention. Holds. BLLĐ 2019 amended 2026 (71/2025, 124/2025, 113/2025) but Đ46 not known affected.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-002",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Đ25.3 12-12 -> 11-12 correct. Gap (BHXH in probation) holds. BLLĐ amended from 2026-01-01; Đ25/26 not known affected (unverified).",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ25.3: 12-12 -> 11-12"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-003",
+  "r1_verdict": "pass",
+  "cr_position": "disagree",
+  "reason": "R1 passed but currency was missed: Luật Dân số 113/2025/QH15 Điều 29 amends BLLĐ Đ139 from 2026-07-01 (web: second child 7 months; first child stays 6 months). Question is undated, so for a 2026-10-17 asker the Đ139.1 quote is no longer the in-force wording. Quotes themselves verbatim p57 = index 57-57; gap (mức hưởng %) holds.",
+  "final_patch_proposal": {
+   "question_date": "2025-10-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-004",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Đ169.2 67-67 -> 67-68 correct.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ169.2: 67-67 -> 67-68"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-005",
+  "r1_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans 10-11 and 14-15 correct. Currency: Luật Cư trú amended by 59/2024 (eff 2026-01-01) and 118/2025 (eff 2026-07-01) per manifest; undated question hits post-amendment law. Make the date mandatory, not optional.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ20.3: 10-10 -> 10-11; Đ22.3: 14-14 -> 14-15",
+   "question_date": "2025-10-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-006",
+  "r1_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans 18-19 correct. Same Cư trú currency issue as par-005.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ27.1: 18-18 -> 18-19; Đ27.2: 18-18 -> 18-19",
+   "question_date": "2025-10-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-007",
+  "r1_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans 15-16 correct for all 3 rows; 3rd quote (7 words) should be dropped (agree). Same Cư trú currency issue.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ24.1 (3 rows): -> 15-16",
+   "evidence row 3 + parts[0].evidence row 3": "delete",
+   "question_date": "2025-10-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-008",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans Đ8.1 6-7, Đ16.5 14-15, Đ26.2 24-25 correct. Date 2026-03-01 is inside Luật ANM 2018 window (2019-01-01..2026-06-30; 116/2025 from 2026-07-01).",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ8.1: 6-7; Đ16.5: 14-15; Đ26.2: 24-25",
+   "question_date": "2026-03-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-009",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 26-27 correct. Under 116/2025 Đ16.2 the gap is partly answered (parent registers account), confirmed in text; with date 2026-03-01 the 2018 law governs so the gap holds.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ29.2 (2 rows): -> 26-27",
+   "question_date": "2026-03-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-010",
+  "r1_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 15-17 correct. R1 claim confirmed: gold (06-12 months, Chủ tịch UBND cấp xã) is wrong for today; with a date it is right. But Luật PCMT 73/2021 is also listed as amended by 81/2025/QH15 from 2025-07-01 (manifest), scope unverified, so the safest date is before that, not 2026-03-01 (both inside 2022-01-01..2026-06-30).",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ30.2: 15-17; Đ30.5: 15-17",
+   "question_date": "2025-03-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-011",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 193-195 correct. 86/2025 effective 2025-07-01 (web confirmed), 59/2024 (Luật Tư pháp NCTN) effective 2026-01-01, so 2025-03-01 lies in the VBHN-2017 window (2018-01-01..2025-06-30). Note: Heroin quote 2 text also occurs on pages 196,201 (other articles): unique only via article_id; acceptable.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ249.1 (2 rows): -> 193-195",
+   "question_date": "2025-03-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-012",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans Đ32.1 20-21, Đ19.3 13-14, Đ27.4 18-19 correct. Gap holds.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ32.1: 20-21; Đ19.3: 13-14; Đ27.4: 18-19"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-013",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Đ33.2 p21 = index. R1 added Đ41 quote verified verbatim: core_05 article 41, pages 26-26 (index 26-26). Adding is better than deleting the sentence.",
+  "final_patch_proposal": {
+   "parts[1].evidence": "add {file core_05, law_id 05/2022/QH15, article_id 41, start_page 26, end_page 26, quote 'Tổ chức nước ngoài sản xuất phim sử dụng bối cảnh quay tại Việt Nam, các dịch vụ sản xuất phim do tổ chức của Việt Nam cung cấp được ưu đãi về thuế theo quy định của pháp luật về thuế.'}"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-014",
+  "r1_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans 11-12, 42-43 correct. Luật GD 123/2025 eff 2026-01-01. Question says 'năm học này' for a child born 2020 (school year 2026-27, post-amendment). Fix with a date AND consistent birth year.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ28.1: 11-12; Đ99.3: 42-43",
+   "question_date": "2025-08-01",
+   "question": "replace 'sinh năm 2020' with 'sinh năm 2019'"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-015",
+  "r1_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans 33-34, 34-35 correct; Đ76 quote verified (core_43 art 76 span 34-34, 'được ưu tiên hưởng phụ cấp đặc thù nghề theo quy định của Chính phủ'). Add a date before Luật GD 123/2025 / Luật Nhà giáo (2026-01-01).",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ72.1: 33-34; Đ77.3: 34-35",
+   "parts[2].evidence": "add Đ76 quote, start_page 34 end_page 34",
+   "question_date": "2025-08-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-016",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 31-32 correct. Đ58.5 context quote verified (core_09 art 58 span 31-31: 'Phí thẩm định cấp thẻ hướng dẫn viên du lịch được thực hiện theo quy định của pháp luật về phí và lệ phí.'): add it for the parenthetical.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ59.1: 31-32",
+   "parts[1].evidence": "add Đ58.5 quote, 31-31"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-017",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 16-17 correct; ND168 Đ14 8-8 ok. Currency: ND 94/2021 amended Đ14; any date between 2018-01-01 and its entry into force (late 2021) is safe, 2021-06-01 acceptable (exact effective date not verified).",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ31.1: 16-17",
+   "question_date": "2021-06-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-018",
+  "r1_verdict": "fix",
+  "cr_position": "disagree",
+  "reason": "NEW CONTENT ERROR missed by R1: p1 gold 'từ đủ 12 tháng đến 36 tháng (Điều 25 Luật VC 2010)' was changed to 12-60 tháng by Luật 52/2019/QH14 (eff 2020-07-01; web-confirmed) and the corpus itself says so: guid_115 ND 115/2020 Điều 19.1 'từ đủ 12 tháng đến 60 tháng'. core_58 is the unamended 2010 text. So question_date 2026-03-01 does NOT fix it (amended law and ND 115 both in force then). Page spans 9-10, 11-13 are correct.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ25.1: 9-10; Đ29.2: 11-13",
+   "question_date": "2020-03-01 (before 52/2019 effect, NOT 2026-03-01)",
+   "alternative": "keep 2026-03-01 but re-gold p1 to 12-60 months using ND 115/2020 Đ19.1 (guid_115) and cite Luật VC as amended"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-019",
+  "r1_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans 21-22 correct. Date: 2026-03-01 is risky because core_58 is the unamended 2010 text (52/2019 amended Luật VC from 2020-07-01, scope of Đ27/Đ52 changes unverified). Use 2020-03-01. ND 115/2020 Đ21.2 gives tập sự 12/9/6/3 months by qualification (range 3-12 still consistent). New ND 259/2026 (not in corpus) has no 'thu nhập tăng thêm' text, gap unaffected.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ52.1 x2, Đ52.3: 21-22",
+   "question_date": "2020-03-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-020",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans 6-7 correct; Đ34 context quote verified (core_54 art 34 span 12-13, quote on p12: 'Phí trọng tài là khoản thu từ việc cung cấp dịch vụ giải quyết tranh chấp bằng Trọng tài...'). Luật TTTM has a 2025 consolidation (60/VBHN) so some amendment exists; scope unknown.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ16.1: 6-7; Đ16.2: 6-7",
+   "parts[1].evidence": "add Đ34.1 quote, start_page 12 end_page 13"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-021",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 31-32 correct. Đ20 verified: 1.c and khoản 2 are on p8 (span 8-8); add both quotes. Fix key_fact to substring 'có trình độ đại học và đã qua thực tế công tác theo ngành đã học từ 5 năm trở lên'. Gap holds.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ69.1: 31-32",
+   "parts[1].evidence": "add Đ20.1.c and Đ20.2.a (8-8)",
+   "parts[1].key_facts": "use substring above"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-022",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 93-94 correct. Đ12.2 list ('một trong các điều 123, 134, ... 173, 178 ... 304 của Bộ luật này') verified on p7 (index 7-7). Age 15->17 correct: Đ173.1 is ít nghiêm trọng (max 3 years), so a 15-year-old is not liable; a 5-triệu theft meets the 2-50 triệu limb without extra conditions, so a 17-year-old is liable. 86/2025 (2025-07-01) and 59/2024 (2026-01-01) do not touch the 2025-03-01 window.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ173.1: 93-94",
+   "question": "'15 tuổi' -> '17 tuổi'",
+   "question_date": "2025-03-01",
+   "parts[0].evidence[1].quote": "extend through '... 173, 178, 248, 249, 250, 251, 252, 265, 266, 286, 287, 289, 290, 299, 303 và 304 của Bộ luật này' (p7)"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-023",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 210-212 correct. Quote 1 text also occurs on other pages, unique only via article_id.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ260.1: 210-212; Đ260.2: 210-212",
+   "question_date": "2025-03-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-024",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 59-61 correct.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ134.1: 59-61",
+   "question_date": "2025-03-01"
+  },
+  "final_verdict": "fix",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-par-025",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Re-verified from scratch: Đ8.1 quote p5 = index 5-5; gap (khám sức khỏe tiền hôn nhân) re-searched 'kham suc khoe', 'tien hon nhan', 'suc khoe' x 'ket hon' over HNGĐ 2014/2000, ND126, Hộ tịch, BLDS: 0 hits. Luật HNGĐ listed as amended by 81/2025 (2025-07-01), Đ8 not plausibly affected.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-026",
+  "r1_verdict": "fix",
+  "cr_position": "amend",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 15-16 correct. R1 says Đ116 is at core_52 p33-34, but index and text give Đ116 span 34-34 (khoản 1 on p34): use 34-34.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ51.3: 15-16",
+   "parts[2].evidence": "add Đ116.1 quote ('Mức cấp dưỡng do người có nghĩa vụ cấp dưỡng và người được cấp dưỡng ... thỏa thuận ...; nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết.'), start_page 34, end_page 34"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-027",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Spans 17-18, 10-11 correct.",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ59.2: 17-18; Đ33.1: 10-11"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-028",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Đ630 pages ok. Đ633 verified (core_91 art 633 span 157-157, 'Người lập di chúc phải tự viết và ký vào bản di chúc.').",
+  "final_patch_proposal": {
+   "parts[0].evidence": "add Đ633 quote, 157-157",
+   "parts[0].key_facts": "add 'tự viết và ký vào bản di chúc'",
+   "answer": "append Đ633 sentence"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-029",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Page spans re-computed independently from article_index and compared with every evidence row (top-level and parts duplicates): R1 patch matches the index span exactly; all quotes found verbatim (NFC) on a single page inside the span. Span 85-86 correct. Đ119.2 verified (core_91 art 119 span 33-33): 'Trường hợp luật quy định giao dịch dân sự phải được thể hiện bằng văn bản có công chứng, chứng thực, đăng ký thì phải tuân theo quy định đó.'",
+  "final_patch_proposal": {
+   "evidence[*] and parts[*].evidence[*] start_page,end_page": "Đ328.2: 85-86",
+   "parts[1].evidence": "add Đ119.2 quote, 33-33"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-par-030",
+  "r1_verdict": "fix",
+  "cr_position": "agree",
+  "reason": "Đ468.1 verified: core_91 art 468 span 118-119, quote on p118 'lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay'. Existing pages fine.",
+  "final_patch_proposal": {
+   "parts[0].evidence": "add Đ468.1 quote, start_page 118, end_page 119"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-001",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Only BLLĐ cross-refs, ND12 fines and BLHS Đ214; no rate. ND 283/2026 (not in corpus) has fine tables, no contribution rate.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-002",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. 'tro cap that nghiep' appears only in ND12, ND115, Luật VC 2025 as references.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-003",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Label right (no support-cost rule). BLLĐ Đ167 'nhận việc về làm tại nhà' exists but says nothing on electricity/internet. R1's notes are inaccurate (Đ28 vs Đ167): correct notes only.",
+  "final_patch_proposal": {
+   "notes": "replace Đ28 reference with Đ167 (làm việc tại nhà)"
+  },
+  "final_verdict": "pass",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-004",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật Cư trú/ND154 only update residence data; no card-replacement deadline.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-005",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Residual risk: ND 53/2022 is image-only (unsearched by anyone); decrees rarely carry hotline numbers.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-006",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. No ng/mL anywhere; ND 105/2021 and ND 28/2026 image-only (unsearched), threshold unlikely there.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-007",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật PCMT Đ22 only says the state funds some tests; no price. ND 105/2021 unsearched.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-008",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. ND131 (OCR) Điều 10: discount at least 20% / 50%, not a price cap.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-009",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật Điện ảnh Đ27 has no fee; ND131 OCR no phí thẩm định phân loại.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-010",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Đ25/26 refer to advertising law; Đ18 thời lượng only for Vietnamese films/children's slots.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-011",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. ND81 mentions 'định mức học sinh/lớp' without figure.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-012",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật GD only forbids forcing students to take extra classes to collect money.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-013",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. IELTS 0 hits; ND115 'miễn thi ngoại ngữ' concerns viên chức recruitment.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-014",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật Du lịch Đ49-50 and ND168 Đ22: no area figures.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-015",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật Du lịch only obliges buying insurance; no ceiling.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-016",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật GD Đ56 delegates to Bộ trưởng.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-017",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật TTTM Đ34/Đ21, ND63: no hourly rate.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-018",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. BLHS only mentions tạm giữ as time deducted / Đ377; BLTTHS absent; Luật PCMT hits are 24h management, not this.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-019",
+  "r1_verdict": "pass",
+  "cr_position": "disagree",
+  "reason": "ANSWERABLE/INFERABLE: BLDS Đ591.1.b lists 'Chi phí hợp lý cho việc mai táng' and fixes no cap for burial cost; the only statutory cap in Đ591.2 (100 lần lương cơ sở) is for moral damage. So the corpus answers: no fixed maximum, compensation = reasonable actual cost. A correct system answering that would be marked wrong against 'Không tìm thấy'. R1's own note admits Đ591 content.",
+  "final_patch_proposal": {
+   "action": "remove from unanswerable; convert to answerable item (evidence Đ591.1.b, 147-147) or reword to something truly absent"
+  },
+  "final_verdict": "drop",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-020",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Adjacent content exists: Luật HNGĐ Đ5.2.c prohibits cohabiting with another person, BLHS Đ182 criminal; the administrative fine decree is absent. 'Không tìm thấy mức phạt hành chính' is right; mention Đ5.2.c/Đ182 in notes so a grader tolerates a system citing them.",
+  "final_patch_proposal": {
+   "notes": "append: Đ5.2.c HNGĐ and BLHS Đ182 are adjacent, not the administrative fine"
+  },
+  "final_verdict": "pass",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-021",
+  "r1_verdict": "pass",
+  "cr_position": "disagree",
+  "reason": "Reasonably inferable from the corpus: Luật HNGĐ 2014 Đ8.1 lists the marriage conditions (age, voluntariness, capacity, not in Đ5.2.a-d), Đ9.2 only requires re-registration for divorced spouses; no waiting period appears and Đ8 is the exhaustive list. A system answering 'luật không đòi hỏi thời gian chờ; điều kiện kết hôn gồm...' is correct but would be scored as failing to abstain. R1 itself rated confidence low.",
+  "final_patch_proposal": {
+   "action": "drop, replace with a cleanly absent topic"
+  },
+  "final_verdict": "drop",
+  "confidence": "medium"
+ },
+ {
+  "id": "v2-un-022",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. 'lãi suất cơ bản' only in BLDS 2005 (expired); BLDS 2015 Đ468 uses 20%/năm; no published value.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-023",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. 'đèn đỏ', 'tín hiệu', 'trừ điểm' = 0 hits",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-024",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. GPLX: only BLHS Đ260 mentions license",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-025",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. giảm trừ gia cảnh / người phụ thuộc = 0",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-026",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. 'nhà ở xã hội' = 0",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-027",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. giấy phép xây dựng only as a document type in ND62/154",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-028",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. 'hộ kinh doanh' = 0",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-029",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. tạm hoãn NVQS = 0; only BLHS offences",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-030",
+  "r1_verdict": "pass",
+  "cr_position": "amend",
+  "reason": "Near-miss risk: BLHS Đ200.1.c (core_01, p123-124) lists 'Không xuất hóa đơn khi bán hàng hóa, dịch vụ' as a tax-evasion act with criminal fines 100-500 triệu. The question says only 'bị phạt bao nhiêu tiền', so a system citing Đ200 gives a defensible answer. Gap is true only for the administrative fine.",
+  "final_patch_proposal": {
+   "question": "add 'bị xử phạt vi phạm hành chính' (e.g. '...thì bị xử phạt vi phạm hành chính bao nhiêu tiền?')"
+  },
+  "final_verdict": "fix",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-031",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. NHCSXH only in ND131 distribution list",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-032",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. 'trước bạ' = 0",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-033",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. BLLĐ 2019 has 220 articles (index) verified; no 'phép sinh nhật'",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-034",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Luật Cư trú 2020 has 38 articles (index) verified; fines are in an absent decree",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-035",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. BLDS 2015 has 689 articles (index) verified; 'tài sản số' only in Luật ANM 2025 (cybercrime acts); general succession (Đ649+) exists but Đ700 does not",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-036",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. Đ8 Luật ANM 2018 read in full: no VPN; 'vpn' 0 hits in ANM 2018/2025. The 2018 law is repealed from 2026-07-01 (cosmetic)",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-037",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Own searches (synonyms, accent-insensitive, all text files + reading likely articles): no answer found. ND168 has 33 articles (index) verified; ký quỹ is Đ14 (100/250/500 triệu) and applies to doanh nghiệp lữ hành, not đại lý; Đ14 later amended by 94/2021",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-038",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Non-legal topic; hits are incidental words in job lists.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-039",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Non-legal topic; hits are incidental words in job lists.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ },
+ {
+  "id": "v2-un-040",
+  "r1_verdict": "pass",
+  "cr_position": "agree",
+  "reason": "Non-legal topic; hits are incidental words in job lists.",
+  "final_patch_proposal": null,
+  "final_verdict": "pass",
+  "confidence": "high"
+ }
+]

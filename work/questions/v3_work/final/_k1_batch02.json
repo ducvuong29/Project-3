@@ -1,0 +1,61 @@
+{
+ "facts": {
+  "alqac_1011": [
+   "Khi bên thuê chậm trả tài sản thuê, bên cho thuê có quyền yêu cầu bên thuê trả lại tài sản thuê (Điều 482 khoản 4 BLDS 2015)",
+   "Bên cho thuê có quyền yêu cầu trả tiền thuê trong thời gian chậm trả (Điều 482 khoản 4)",
+   "Bên cho thuê có quyền yêu cầu bồi thường thiệt hại (Điều 482 khoản 4)",
+   "Bên thuê phải trả tiền phạt vi phạm do chậm trả tài sản thuê nếu có thỏa thuận (Điều 482 khoản 4)"
+  ],
+  "alqac_1013": [
+   "Thành viên rút khỏi hợp đồng hợp tác có quyền yêu cầu nhận lại tài sản đã đóng góp (Điều 510 khoản 2 BLDS 2015)",
+   "Thành viên rút khỏi hợp đồng được chia phần tài sản trong khối tài sản chung (Điều 510 khoản 2)",
+   "Thành viên rút khỏi hợp đồng phải thanh toán các nghĩa vụ theo thỏa thuận (Điều 510 khoản 2)",
+   "Nếu chia bằng hiện vật làm ảnh hưởng đến hoạt động hợp tác thì tài sản được tính giá trị thành tiền để chia (Điều 510 khoản 2)"
+  ],
+  "alqac_1016": [
+   "Bên thuê vận chuyển giao tài sản không đúng thời hạn, địa điểm đã thỏa thuận thì phải thanh toán chi phí chờ đợi (Điều 532 khoản 2 BLDS 2015)",
+   "Bên thuê vận chuyển phải thanh toán tiền vận chuyển tài sản đến địa điểm đã thỏa thuận trong hợp đồng cho bên vận chuyển (Điều 532 khoản 2)",
+   "Bên thuê vận chuyển có nghĩa vụ giao tài sản đúng thời hạn, địa điểm và đóng gói theo đúng quy cách đã thỏa thuận (Điều 532 khoản 1)"
+  ],
+  "alqac_1021": [
+   "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là 03 năm (Điều 588 BLDS 2015)",
+   "Thời hiệu tính từ ngày người có quyền yêu cầu biết quyền, lợi ích hợp pháp của mình bị xâm phạm (Điều 588)",
+   "Thời hiệu cũng tính từ ngày người có quyền yêu cầu phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm (Điều 588)"
+  ],
+  "alqac_1022": [
+   "Người gây thiệt hại trong trường hợp phòng vệ chính đáng không phải bồi thường cho người bị thiệt hại (Điều 594 BLDS 2015)",
+   "Người gây thiệt hại do vượt quá giới hạn phòng vệ chính đáng phải bồi thường cho người bị thiệt hại (Điều 594)",
+   "Trách nhiệm bồi thường chỉ phát sinh khi hành vi vượt quá giới hạn phòng vệ chính đáng (Điều 594)"
+  ],
+  "alqac_1025": [
+   "Việc từ chối nhận di sản phải được thể hiện trước thời điểm phân chia di sản (Điều 620 khoản 3 BLDS 2015)",
+   "Người thừa kế có quyền từ chối nhận di sản (Điều 620 khoản 1)",
+   "Không được từ chối nhằm trốn tránh việc thực hiện nghĩa vụ tài sản của mình đối với người khác (Điều 620 khoản 1)",
+   "Việc từ chối phải được lập thành văn bản và gửi đến người quản lý di sản, những người thừa kế khác, người được giao nhiệm vụ phân chia di sản (Điều 620 khoản 2)"
+  ],
+  "alqac_1027": [
+   "Di chúc của người không biết chữ phải được người làm chứng lập thành văn bản (Điều 630 khoản 3 BLDS 2015)",
+   "Di chúc của người không biết chữ phải có công chứng hoặc chứng thực (Điều 630 khoản 3)",
+   "Người lập di chúc phải minh mẫn, sáng suốt khi lập di chúc; không bị lừa dối, đe dọa, cưỡng ép (Điều 630 khoản 1 điểm a)",
+   "Nội dung di chúc không vi phạm điều cấm của luật, không trái đạo đức xã hội; hình thức không trái quy định của luật (Điều 630 khoản 1 điểm b)"
+  ],
+  "alqac_1029": [
+   "Di chúc đã lập và phần bổ sung có hiệu lực pháp luật như nhau (Điều 640 khoản 2 BLDS 2015)",
+   "Nếu một phần của di chúc đã lập và phần bổ sung mâu thuẫn nhau thì chỉ phần bổ sung có hiệu lực pháp luật (Điều 640 khoản 2)",
+   "Người lập di chúc có thể sửa đổi, bổ sung, thay thế, hủy bỏ di chúc đã lập vào bất cứ lúc nào (Điều 640 khoản 1)"
+  ],
+  "alqac_1031": [
+   "Di chúc có hiệu lực từ thời điểm mở thừa kế (Điều 643 khoản 1 BLDS 2015)",
+   "Di chúc không có hiệu lực nếu người thừa kế theo di chúc chết trước hoặc chết cùng thời điểm với người lập di chúc (Điều 643 khoản 2 điểm a)",
+   "Di chúc không có hiệu lực nếu cơ quan, tổ chức được chỉ định là người thừa kế không còn tồn tại vào thời điểm mở thừa kế (Điều 643 khoản 2 điểm b)",
+   "Khi một người để lại nhiều bản di chúc đối với một tài sản thì chỉ bản di chúc sau cùng có hiệu lực (Điều 643 khoản 5)"
+  ],
+  "alqac_1033": [
+   "Di chúc bằng văn bản được lưu giữ tại tổ chức hành nghề công chứng thì công chứng viên là người công bố di chúc (Điều 647 khoản 1 BLDS 2015)",
+   "Nếu người để lại di chúc chỉ định người công bố di chúc thì người này có nghĩa vụ công bố (Điều 647 khoản 2)",
+   "Nếu không chỉ định hoặc người được chỉ định từ chối thì những người thừa kế còn lại thỏa thuận cử người công bố di chúc (Điều 647 khoản 2)",
+   "Sau thời điểm mở thừa kế, người công bố phải sao gửi di chúc tới tất cả những người có liên quan đến nội dung di chúc (Điều 647 khoản 3)"
+  ]
+ },
+ "skipped": {}
+}

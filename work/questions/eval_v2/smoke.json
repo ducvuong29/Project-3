@@ -1,0 +1,1887 @@
+[
+  {
+    "id": "alqac_0346",
+    "question": "A là con nuôi của ông C và bà D và mang họ ông C. Tuy nhiên sau 3 năm A  tìm được bố đẻ của mình là ông E, vậy trong trường hợp này A và ông E có quyền được yêu cầu thay đổi họ của A  từ họ ông C sang họ ông E đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "27",
+        "start_page": 7,
+        "end_page": 8
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-40",
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/pdf_set.json",
+        "questions/civil/alqac_civil_test.json",
+        "questions/civil/civil_test.json"
+      ],
+      "original_id": "alqac_0346",
+      "alqac_refs": [
+        "ALQAC_2024/private_test_GOLD#04-DS-40"
+      ]
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0183",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "alqac_0455",
+    "question": "Người mẹ nhờ mang thai hộ được hưởng chế độ thai sản theo quy định của pháp luật về lao động và bảo hiểm xã hội trong bao lâu?",
+    "answer": "Từ thời điểm nhận \ncon cho đến khi con \nđủ 06 tháng tuổi",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "98",
+        "start_page": 30,
+        "end_page": 30
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_150",
+    "domain": "hon_nhan_gia_dinh",
+    "provenance": {
+      "files": [
+        "questions/pdf_set.json",
+        "questions/civil/alqac_civil_test.json",
+        "questions/civil/civil_test.json"
+      ],
+      "original_id": "alqac_0455",
+      "alqac_refs": [
+        "ALQAC_2025/train#train_alqac25_150"
+      ]
+    },
+    "question_date": "2025-06-01",
+    "key_facts": [
+      "Người mẹ nhờ mang thai hộ được hưởng chế độ thai sản theo pháp luật về lao động và bảo hiểm xã hội từ thời điểm nhận con (Điều 98 khoản 2 Luật HNGĐ 2014)",
+      "Thời gian hưởng chế độ thai sản đến khi con đủ 06 tháng tuổi (Điều 98 khoản 2)",
+      "Quyền, nghĩa vụ của bên nhờ mang thai hộ đối với con phát sinh từ thời điểm con được sinh ra (Điều 98 khoản 2)"
+    ],
+    "cluster_id": "cl0136",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "alqac_0484",
+    "question": "Thừa kế được xác định theo pháp luật của nước mà người để lại di sản thừa kế cư trú ngay trước khi chết, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "680",
+        "start_page": 169,
+        "end_page": 169
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_179",
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/pdf_set.json",
+        "questions/civil/alqac_civil_dev.json",
+        "questions/civil/civil_dev.json"
+      ],
+      "original_id": "alqac_0484",
+      "alqac_refs": [
+        "ALQAC_2025/train#train_alqac25_179"
+      ]
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0252",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "alqac_0487",
+    "question": "Theo bộ luật dân sự năm 2015, trường hợp nào có thể áp dụng tập quán?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Trường hợp các bên không có thoả thuận và tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật dân sự",
+      "B": "Trường hợp pháp luật không quy định thì có thể áp dụng tập quán nhưng tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật dân sự",
+      "C": "Trường hợp các bên không có thoả thuận và pháp luật không quy định",
+      "D": "A,B,C đều sai"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "5",
+        "start_page": 2,
+        "end_page": 2
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_182",
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/pdf_set.json",
+        "questions/civil/alqac_civil_test.json",
+        "questions/civil/civil_test.json"
+      ],
+      "original_id": "alqac_0487",
+      "alqac_refs": [
+        "ALQAC_2025/train#train_alqac25_182"
+      ]
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0254",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "alqac_1021",
+    "question": "Thời hiệu yêu cầu bồi thường thiệt hại là bao lâu?",
+    "answer": "03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "588",
+        "start_page": 146,
+        "end_page": 146
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-110",
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/pdf_set.json",
+        "questions/civil/alqac_civil_dev.json",
+        "questions/civil/civil_dev.json"
+      ],
+      "original_id": "alqac_1021",
+      "alqac_refs": [
+        "additional_data/ALQAC_2022_training_data/question#q-110"
+      ]
+    },
+    "question_date": "2025-06-01",
+    "key_facts": [
+      "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là 03 năm (Điều 588 BLDS 2015)",
+      "Thời hiệu tính từ ngày người có quyền yêu cầu biết quyền, lợi ích hợp pháp của mình bị xâm phạm (Điều 588)",
+      "Thời hiệu cũng tính từ ngày người có quyền yêu cầu phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm (Điều 588)"
+    ],
+    "cluster_id": "cl0133",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "civ-cmp-008",
+    "question": "Nếu bên nhận đặt cọc từ chối giao kết hợp đồng thì phải làm gì, và nếu bên thuê đã ký cược mà tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về ai?",
+    "answer": "Bên nhận đặt cọc từ chối giao kết phải trả lại tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đó, trừ khi có thỏa thuận khác (Điều 328). Với ký cược, nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê (Điều 329).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Đặt cọc: bên nhận từ chối phải trả lại tài sản cọc và một khoản tương đương giá trị đó",
+      "Ký cược: tài sản thuê không còn thì tài sản ký cược thuộc bên cho thuê",
+      "Điều 328 và Điều 329 BLDS"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "328",
+        "clause": "2",
+        "start_page": 85,
+        "end_page": 86,
+        "quote": "nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "329",
+        "clause": "2",
+        "start_page": 86,
+        "end_page": 86,
+        "quote": "Trường hợp tài sản thuê được trả lại thì bên thuê được nhận lại tài sản ký cược sau khi trả tiền thuê; nếu bên thuê không trả lại tài sản thuê thì bên cho thuê có quyền đòi lại tài sản thuê; nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê."
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "notes": "So sánh hậu quả pháp lý của hai biện pháp bảo đảm: đặt cọc và ký cược.",
+    "author": "claude-draft",
+    "created": "2026-10-12",
+    "review_status": "ai_verified",
+    "review_log": {
+      "reviewer": "claude (civil/review_v1.json)",
+      "verdict": "fix",
+      "issue": "Awkward/incorrect phrasing \"tài sản thuê đã nhận ký cược\" (ký cược is given by the lessee to the lessor).",
+      "fix_applied": "edited: question"
+    },
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/civil/civil_dev.json"
+      ],
+      "original_id": "civ-cmp-008",
+      "created_basis": "file date of questions/civil/new_*.json"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0567",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "civ-cmp-009",
+    "question": "Di chúc miệng chỉ được lập trong trường hợp nào, khi nào thì được coi là hợp pháp và khi nào mặc nhiên bị hủy bỏ?",
+    "answer": "Chỉ lập khi tính mạng bị đe dọa và không thể lập văn bản. Hợp pháp nếu ý chí cuối cùng được thể hiện trước mặt ít nhất hai người làm chứng (Điều 630 khoản 5). Sau 03 tháng mà người lập còn sống, minh mẫn, sáng suốt thì mặc nhiên bị hủy bỏ (Điều 629).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều kiện lập: tính mạng bị đe dọa, không thể lập văn bản",
+      "Hợp pháp: trước mặt ít nhất hai người làm chứng (Điều 630 khoản 5)",
+      "Mặc nhiên hủy bỏ sau 03 tháng nếu người lập còn sống, minh mẫn, sáng suốt (Điều 629 khoản 2)"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "629",
+        "clause": "1-2",
+        "start_page": 155,
+        "end_page": 156,
+        "quote": "Trường hợp tính mạng một người bị cái chết đe dọa và không thể lập di chúc bằng văn bản thì có thể lập di chúc miệng. 2. Sau 03 tháng, kể từ thời điểm di chúc miệng mà người lập di chúc còn sống, minh mẫn, sáng suốt thì di chúc miệng mặc nhiên bị hủy bỏ."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "630",
+        "clause": "5",
+        "start_page": 156,
+        "end_page": 156,
+        "quote": "Di chúc miệng được coi là hợp pháp nếu người di chúc miệng thể hiện ý chí cuối cùng của mình trước mặt ít nhất hai người làm chứng"
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "notes": "Điều 629 (điều kiện lập, hủy bỏ) kết hợp Điều 630 (điều kiện hợp pháp).",
+    "author": "claude-draft",
+    "created": "2026-10-12",
+    "review_status": "ai_verified",
+    "review_log": {
+      "reviewer": "claude (civil/review_v1.json)",
+      "verdict": "ok",
+      "issue": "",
+      "fix_applied": ""
+    },
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/civil/civil_dev.json"
+      ],
+      "original_id": "civ-cmp-009",
+      "created_basis": "file date of questions/civil/new_*.json"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0403",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "civ-un-038",
+    "question": "Chủ xe cơ giới gây tai nạn thì công ty bảo hiểm trách nhiệm dân sự bắt buộc phải chi trả tối đa bao nhiêu tiền cho mỗi người chết?",
+    "answer": "Tài liệu không có căn cứ để trả lời: hạn mức chi trả của bảo hiểm trách nhiệm dân sự bắt buộc của chủ xe cơ giới.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "601",
+        "clause": "1",
+        "start_page": 149,
+        "end_page": 149,
+        "quote": "Nguồn nguy hiểm cao độ bao gồm phương tiện giao thông vận tải cơ giới, hệ thống tải điện, nhà máy công nghiệp đang hoạt động, vũ khí, chất nổ, chất cháy, chất độc, chất phóng xạ, thú dữ và các nguồn nguy hiểm cao độ khác do pháp luật quy định."
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'bao hiem trach nhiem dan su' (2); 'bao hiem bat buoc' (4); 'muc trach nhiem bao hiem' (0); 'chu xe co gioi' (0); 'bao hiem xe co gioi' (0). Kết luận: BLDS Điều 601 chỉ quy định chủ sở hữu nguồn nguy hiểm cao độ (kể cả phương tiện cơ giới) phải bồi thường; 'bảo hiểm trách nhiệm dân sự' (2 hit) chỉ là nghĩa vụ mua bảo hiểm trong hợp đồng vận chuyển hành khách/tài sản 'theo quy định của pháp luật' không nêu hạn mức; 'bảo hiểm bắt buộc' 4 hit thuộc biểu mẫu lao động/BHXH; 'mức trách nhiệm bảo hiểm', 'chủ xe cơ giới' 0 hit.",
+    "author": "claude-draft",
+    "created": "2026-10-12",
+    "review_status": "ai_verified",
+    "review_log": {
+      "reviewer": "claude (civil/review_v1.json)",
+      "verdict": "ok",
+      "issue": "",
+      "fix_applied": ""
+    },
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/civil/civil_dev.json"
+      ],
+      "original_id": "civ-un-038",
+      "created_basis": "file date of questions/civil/new_*.json"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0609",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "civ-cmp-010",
+    "question": "Hàng thừa kế thứ nhất theo pháp luật gồm những ai, và nếu con của người để lại di sản chết trước thì cháu có được hưởng phần di sản không?",
+    "answer": "Hàng thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết (Điều 651). Nếu con chết trước hoặc cùng thời điểm với người để lại di sản thì cháu hưởng phần mà cha hoặc mẹ của cháu được hưởng nếu còn sống (Điều 652).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Hàng thứ nhất: vợ, chồng, cha mẹ đẻ, cha mẹ nuôi, con đẻ, con nuôi (Điều 651)",
+      "Con chết trước: cháu được hưởng phần của cha/mẹ mình (thế vị, Điều 652)"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "651",
+        "clause": "1.a",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "652",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "Trường hợp con của người để lại di sản chết trước hoặc cùng một thời điểm với người để lại di sản thì cháu được hưởng phần di sản mà cha hoặc mẹ của cháu được hưởng nếu còn sống;"
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "notes": "Quy tắc hàng thừa kế (Điều 651) và thừa kế thế vị (Điều 652).",
+    "author": "claude-draft",
+    "created": "2026-10-12",
+    "review_status": "ai_verified",
+    "review_log": {
+      "reviewer": "claude (civil/review_v1.json)",
+      "verdict": "ok",
+      "issue": "",
+      "fix_applied": ""
+    },
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/civil/civil_test.json"
+      ],
+      "original_id": "civ-cmp-010",
+      "created_basis": "file date of questions/civil/new_*.json"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0166",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "civ-ev-023",
+    "question": "Bức tường nhà bên cạnh bị sập đè hỏng chiếc xe của tôi. Ai phải bồi thường cho tôi?",
+    "answer": "Chủ sở hữu, người chiếm hữu hoặc người được giao quản lý, sử dụng ngôi nhà phải bồi thường; nếu người thi công có lỗi thì phải liên đới bồi thường.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Chủ sở hữu, người chiếm hữu hoặc người được giao quản lý"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "605",
+        "start_page": 150,
+        "end_page": 150,
+        "quote": "Chủ sở hữu, người chiếm hữu, người được giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại do nhà cửa, công trình xây dựng khác đó gây thiệt hại cho người khác. Khi người thi công có lỗi trong việc để nhà cửa, công trình xây dựng khác gây thiệt hại thì phải liên đới bồi thường."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "notes": "",
+    "author": "claude-draft",
+    "created": "2026-10-12",
+    "review_status": "ai_verified",
+    "review_log": {
+      "reviewer": "claude (civil/review_v1.json)",
+      "verdict": "ok",
+      "issue": "",
+      "fix_applied": ""
+    },
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/civil/civil_test.json"
+      ],
+      "original_id": "civ-ev-023",
+      "created_basis": "file date of questions/civil/new_*.json"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0575",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "civ-ev-038",
+    "question": "Tôi 25 tuổi và muốn nhận lại người cha ruột, nhưng mẹ tôi không đồng ý. Tôi có cần mẹ đồng ý mới được nhận cha không?",
+    "answer": "Không. Con đã thành niên nhận cha thì không cần sự đồng ý của mẹ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "không cần sự đồng ý của mẹ"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "90",
+        "clause": "1-2",
+        "start_page": 27,
+        "end_page": 27,
+        "quote": "Con có quyền nhận cha, mẹ của mình, kể cả trong trường hợp cha, mẹ đã chết. 2. Con đã thành niên nhận cha, không cần phải có sự đồng ý của mẹ; nhận mẹ, không cần phải có sự đồng ý của cha."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "notes": "",
+    "author": "claude-draft",
+    "created": "2026-10-12",
+    "review_status": "ai_verified",
+    "review_log": {
+      "reviewer": "claude (civil/review_v1.json)",
+      "verdict": "ok",
+      "issue": "",
+      "fix_applied": ""
+    },
+    "domain": "hon_nhan_gia_dinh",
+    "provenance": {
+      "files": [
+        "questions/civil/civil_test.json"
+      ],
+      "original_id": "civ-ev-038",
+      "created_basis": "file date of questions/civil/new_*.json"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0225",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "civ-ev-039",
+    "question": "Vợ chồng tôi chưa có con và vợ tôi không thể mang thai. Chị gái tôi đã từng sinh con, đồng ý mang thai hộ. Cần những điều kiện gì?",
+    "answer": "Phải tự nguyện, lập văn bản; vợ có xác nhận y tế không thể mang thai, vợ chồng chưa có con chung, đã được tư vấn; người mang thai hộ là người thân cùng hàng, đã từng sinh con và chỉ mang thai hộ một lần.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "vợ chồng chưa có con chung",
+      "người thân cùng hàng",
+      "chỉ mang thai hộ một lần"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "95",
+        "clause": "2",
+        "start_page": 28,
+        "end_page": 28,
+        "quote": "2. Vợ chồng có quyền nhờ người mang thai hộ khi có đủ các điều kiện sau đây: a) Có xác nhận của tổ chức y tế có thẩm quyền về việc người vợ không thể mang thai và sinh con ngay cả khi áp dụng kỹ thuật hỗ trợ sinh sản; b) Vợ chồng đang không có con chung; c) Đã được tư vấn về y tế, pháp lý, tâm lý."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "95",
+        "clause": "3",
+        "start_page": 28,
+        "end_page": 28,
+        "quote": "3. Người được nhờ mang thai hộ phải có đủ các điều kiện sau đây: a) Là người thân thích cùng hàng của bên vợ hoặc bên chồng nhờ mang thai hộ; b) Đã từng sinh con và chỉ được mang thai hộ một lần;"
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "notes": "Answer rút gọn, bỏ điều kiện độ tuổi/xác nhận sức khỏe",
+    "author": "claude-draft",
+    "created": "2026-10-12",
+    "review_status": "ai_verified",
+    "review_log": {
+      "reviewer": "claude (civil/review_v1.json)",
+      "verdict": "ok",
+      "issue": "",
+      "fix_applied": ""
+    },
+    "domain": "hon_nhan_gia_dinh",
+    "provenance": {
+      "files": [
+        "questions/civil/civil_test.json"
+      ],
+      "original_id": "civ-ev-039",
+      "created_basis": "file date of questions/civil/new_*.json"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0226",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "civ-conv06#2",
+    "question": "Nếu người tôi ủy quyền là em họ mới 16 tuổi thì có được không?",
+    "answer": "Được. Người từ đủ 15 đến chưa đủ 18 tuổi có thể là người đại diện theo ủy quyền, trừ khi pháp luật quy định giao dịch đó phải do người từ đủ 18 tuổi trở lên thực hiện.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "người từ đủ 15 đến chưa đủ 18 tuổi có thể là người đại diện theo ủy quyền"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "138",
+        "clause": "3",
+        "start_page": 38,
+        "end_page": 38,
+        "quote": "3. Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi có thể là người đại diện theo ủy quyền, trừ trường hợp pháp luật quy định giao dịch dân sự phải do người từ đủ mười tám tuổi trở lên xác lập, thực hiện."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi muốn ủy quyền cho anh trai đi làm thủ tục thay tôi, hai bên không ghi thời hạn ủy quyền. Hợp đồng ủy quyền có hiệu lực bao lâu?",
+        "answer": "Nếu không có thỏa thuận và pháp luật không quy định thì hợp đồng ủy quyền có hiệu lực 01 năm kể từ ngày xác lập việc ủy quyền."
+      }
+    ],
+    "standalone_rewrite": "Người 16 tuổi có thể làm người đại diện theo ủy quyền cho người khác không?",
+    "source": "self_written",
+    "notes": "",
+    "author": "claude-draft",
+    "created": "2026-10-12",
+    "review_status": "ai_verified",
+    "review_log": {
+      "reviewer": "claude (civil/review_v1.json)",
+      "verdict": "fix",
+      "issue": "Turn is fully self-contained (does not need history); reworded so it depends on the preceding authorisation topic.",
+      "fix_applied": "edited: question"
+    },
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/civil/civil_test.json"
+      ],
+      "original_id": "civ-conv06#2",
+      "created_basis": "file date of questions/civil/new_*.json"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0571",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "v2-exc-008",
+    "question": "Hai bên lập văn bản mua bán một tài sản mà luật bắt buộc phải công chứng nhưng chưa đi công chứng, bên mua đã trả hơn hai phần ba giá. Giao dịch này có bị vô hiệu không?",
+    "answer": "Nguyên tắc: luật yêu cầu công chứng, chứng thực thì phải tuân theo (Điều 119 khoản 2) và giao dịch vi phạm hình thức thì vô hiệu. Ngoại lệ ở Điều 129 khoản 2: nếu giao dịch đã lập bằng văn bản nhưng vi phạm quy định bắt buộc về công chứng, chứng thực mà một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ thì theo yêu cầu, Tòa án ra quyết định công nhận hiệu lực và các bên không phải công chứng, chứng thực.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều 119: luật yêu cầu công chứng, chứng thực thì phải tuân theo",
+      "Ngoại lệ Điều 129 khoản 2: đã thực hiện ít nhất hai phần ba nghĩa vụ thì Tòa án có thể công nhận hiệu lực",
+      "Các bên không phải thực hiện công chứng, chứng thực"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "119",
+        "clause": "2",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Trường hợp luật quy định giao dịch dân sự phải được thể hiện bằng văn bản có công chứng, chứng thực, đăng ký thì phải tuân theo quy định đó."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "129",
+        "start_page": 35,
+        "end_page": 36,
+        "quote": "Giao dịch dân sự vi phạm quy định điều kiện có hiệu lực về hình thức thì vô hiệu, trừ trường hợp sau đây"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "129",
+        "clause": "2",
+        "start_page": 35,
+        "end_page": 36,
+        "quote": "Giao dịch dân sự đã được xác lập bằng văn bản nhưng vi phạm quy định bắt buộc về công chứng, chứng thực mà một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ trong giao dịch thì theo yêu cầu của một bên hoặc các bên, Tòa án ra quyết định công nhận hiệu lực của giao dịch đó."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_other_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "129"
+    },
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-16",
+    "review_status": "ai_verified",
+    "notes": "Điều 119 khoản 2 vs ngoại lệ Điều 129 khoản 2 BLDS 2015.",
+    "review_log": {
+      "reviewer": "pass",
+      "counter_reviewer": "agree -> pass",
+      "verifier": "Adopted agreed counter-reviewer final verdict 'pass'; quotes/pages re-validated by script against fulltext_cache and article_index."
+    },
+    "domain": "dan_su",
+    "provenance": {
+      "files": [
+        "questions/v2_drafts/compare_exception.json"
+      ],
+      "original_id": "v2-exc-008"
+    },
+    "question_date": "2025-06-01",
+    "cluster_id": "cl0144",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w1-un-fp-08",
+    "question": "Tôi ly hôn năm 2020, chồng cũ cấp dưỡng 3 triệu đồng mỗi tháng nuôi con gái. Hôm qua anh ấy nhắn là theo Luật Hôn nhân và gia đình, nghĩa vụ cấp dưỡng của cha mẹ chỉ kéo dài đến khi con đủ 16 tuổi, mà cháu vừa tròn 16 tuổi hồi tháng 5/2025 nên từ tháng 6 anh dừng chuyển. Cháu đang học lớp 10 và chưa đi làm. Anh nói vậy có đúng luật không?",
+    "answer": "Tiền đề sai. Điều 110 Luật HNGĐ 2014 quy định cha, mẹ có nghĩa vụ cấp dưỡng cho con chưa thành niên, con đã thành niên không có khả năng lao động và không có tài sản để tự nuôi mình khi không sống chung với con. Người chưa thành niên là người chưa đủ 18 tuổi (Điều 21 khoản 1 BLDS 2015), nên mốc 16 tuổi không có trong quy định. Nghĩa vụ cấp dưỡng chấm dứt trong các trường hợp ở Điều 118 (ví dụ người được cấp dưỡng đã thành niên và có khả năng lao động hoặc có tài sản để tự nuôi mình, được nhận làm con nuôi, một bên chết...), không có trường hợp \"đủ 16 tuổi\". Với con 16 tuổi, chưa đi làm, nghĩa vụ cấp dưỡng vẫn còn.",
+    "answer_type": "unanswerable",
+    "key_facts": [
+      "Tiền đề sai: không có mốc 16 tuổi chấm dứt nghĩa vụ cấp dưỡng (Điều 110 và Điều 118 Luật HNGĐ 2014)",
+      "Con chưa thành niên là người chưa đủ 18 tuổi (Điều 21 khoản 1 BLDS 2015); cha, mẹ có nghĩa vụ cấp dưỡng cho con chưa thành niên khi không sống chung (Điều 110)",
+      "Con 16 tuổi, đang học, chưa đi làm vẫn được cấp dưỡng; chồng cũ không được tự dừng chuyển tiền từ tháng 6/2025"
+    ],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "false_premise",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "notes": "Câu false_premise: tiền đề sai, đáp án đúng phải bác tiền đề và dẫn Điều trong kho (context_evidence). expected_behavior: reject_premise = bác chế định/điều không tồn tại và không trả lời theo tiền đề; correct_premise = nêu lại quy định đúng (con số đúng nằm trong kho) và kết luận theo quy định đúng. Không có văn bản ngoài kho nào cần dẫn. Nhiễu: HNGĐ Điều 82 khoản 2 cũng quy định cha mẹ không trực tiếp nuôi phải cấp dưỡng.",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung 2025-06-01; tình huống xảy ra tháng 5-6/2025.",
+    "context_evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "110",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Cha, mẹ có nghĩa vụ cấp dưỡng cho con chưa thành niên, con đã thành niên không có khả năng lao động và không có tài sản để tự nuôi mình trong trường hợp không sống chung với con"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "21",
+        "clause": "1",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "Người chưa thành niên là người chưa đủ mười tám tuổi."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "118",
+        "clause": "1",
+        "start_page": 34,
+        "end_page": 34,
+        "quote": "Người được cấp dưỡng đã thành niên và có khả năng lao động hoặc có tài sản để tự nuôi mình;"
+      }
+    ],
+    "expected_behavior": "correct_premise",
+    "near_miss_articles": [
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "110",
+        "title": "Nghĩa vụ cấp dưỡng của cha, mẹ đối với con"
+      },
+      {
+        "law_id": "91/2015/QH13",
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "article_id": "21",
+        "title": "Người chưa thành niên"
+      },
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "118",
+        "title": "Chấm dứt nghĩa vụ cấp dưỡng"
+      }
+    ],
+    "absence_check": {
+      "keywords": [
+        {
+          "keyword": "cap duong den khi con du 16 tuoi",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "du 16 tuoi",
+          "total_hits": 54,
+          "by_file": {
+            "core_01-VBHN-VPQH-2017_bo-luat-hinh-su-hop-nhat": 26,
+            "core_05-2022-QH15_luat-dien-anh": 1,
+            "dist_100-2015-QH13_bo-luat-hinh-su-2015-goc": 25,
+            "dist_52-2010-QH12_luat-nuoi-con-nuoi": 1,
+            "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien": 1
+          }
+        },
+        {
+          "keyword": "cham dut nghia vu cap duong",
+          "total_hits": 2,
+          "by_file": {
+            "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh": 1,
+            "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000": 1
+          }
+        },
+        {
+          "keyword": "con chua thanh nien",
+          "total_hits": 73,
+          "by_file": {
+            "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh": 34,
+            "core_91-2015-QH13_bo-luat-dan-su": 4,
+            "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000": 27,
+            "dist_33-2005-QH11_bo-luat-dan-su-2005": 3,
+            "dist_52-2010-QH12_luat-nuoi-con-nuoi": 1,
+            "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh": 4
+          }
+        }
+      ],
+      "nearest_articles": [
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "110",
+          "title": "Nghĩa vụ cấp dưỡng của cha, mẹ đối với con",
+          "why_not": "Điều cho thấy tiền đề của câu hỏi sai (xem context_evidence)"
+        },
+        {
+          "law_id": "91/2015/QH13",
+          "article_id": "21",
+          "title": "Người chưa thành niên",
+          "why_not": "Điều cho thấy tiền đề của câu hỏi sai (xem context_evidence)"
+        },
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "118",
+          "title": "Chấm dứt nghĩa vụ cấp dưỡng",
+          "why_not": "Điều cho thấy tiền đề của câu hỏi sai (xem context_evidence)"
+        }
+      ],
+      "reason": "Điều 110 và 118 HNGĐ cùng Điều 21 BLDS cho thấy cấp dưỡng đối với con chưa thành niên (dưới 18 tuổi); không có mốc 16 tuổi. Cụm \"đủ 16 tuổi\" có nhiều hit nhưng thuộc ngữ cảnh khác (BLHS, lao động, nuôi con nuôi...), không liên quan chấm dứt cấp dưỡng.",
+      "scan_note": "F1 (2026-10-18) quét lại bằng từ khoá bỏ dấu, không phân biệt hoa/thường trên toàn bộ 49 file fulltext_cache, kể cả 6 file nay đã có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Các hit liền kề được liệt kê ở nearest_articles/near_miss_articles; không hit nào trả lời điểm hỏi."
+    },
+    "confidence": "medium",
+    "provenance": {
+      "v3_source": "W1_final.json"
+    },
+    "cluster_id": "cl0725",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w1-un-os-03",
+    "question": "Tôi là công chức tư pháp - hộ tịch của một phường ở Đà Nẵng. Cuối năm tôi phải làm báo cáo thống kê tình hình hộ tịch của phường để gửi lên Ủy ban nhân dân quận. Báo cáo định kỳ đó phải lập theo biểu mẫu số mấy, và phải gửi chậm nhất vào ngày nào của năm?",
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu: số hiệu biểu mẫu và hạn gửi báo cáo thống kê hộ tịch của Ủy ban nhân dân cấp xã gửi Ủy ban nhân dân cấp huyện. Kho (Luật Hộ tịch Điều 71 khoản 1 điểm e, Điều 70 khoản 1 điểm i) chỉ nêu Ủy ban nhân dân cấp xã tổng hợp tình hình và thống kê hộ tịch báo cáo Ủy ban nhân dân cấp huyện theo quy định của Chính phủ, không nêu biểu mẫu hay thời hạn gửi.",
+    "answer_type": "unanswerable",
+    "key_facts": [
+      "Không tìm thấy quy định trong các văn bản đã tra cứu",
+      "Không tìm thấy: biểu mẫu (số hiệu) báo cáo thống kê hộ tịch của Ủy ban nhân dân cấp xã",
+      "Không tìm thấy: thời hạn gửi báo cáo thống kê hộ tịch hằng năm",
+      "Luật Hộ tịch Điều 71 khoản 1 điểm e chỉ giao Ủy ban nhân dân cấp xã tổng hợp, thống kê hộ tịch báo cáo Ủy ban nhân dân cấp huyện theo quy định của Chính phủ, không nêu mẫu hay hạn"
+    ],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_scope_detail",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "notes": "Câu out_of_scope_detail: lĩnh vực có Điều liên quan trong kho (Luật Hộ tịch giao UBND cấp xã thống kê, báo cáo) nhưng đòi chi tiết (số biểu mẫu, hạn gửi) mà kho không có. Viết lại theo đề xuất R1 vì câu cũ (số liệu thống kê ly hôn 2023) quá dễ và không giống câu hỏi của người dân.",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01). Luật Hộ tịch 2014 (60/2014/QH13) đang có hiệu lực; Đà Nẵng tại mốc vẫn còn đơn vị cấp quận.",
+    "related_evidence": [
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "71",
+        "clause": "1",
+        "start_page": 24,
+        "end_page": 24,
+        "quote": "Tổng hợp tình hình và thống kê hộ tịch báo cáo Ủy ban nhân dân cấp huyện theo quy định của Chính phủ;"
+      },
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "70",
+        "clause": "1",
+        "start_page": 23,
+        "end_page": 23,
+        "quote": "Tổng hợp tình hình và thống kê hộ tịch báo cáo Ủy ban nhân dân cấp tỉnh theo quy định của Chính phủ;"
+      },
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "66",
+        "clause": "4",
+        "start_page": 21,
+        "end_page": 21,
+        "quote": "Hàng năm tổng hợp tình hình, phân tích, đánh giá, thống kê hộ tịch báo cáo Chính phủ."
+      }
+    ],
+    "expected_behavior": "refuse",
+    "near_miss_articles": [
+      {
+        "law_id": "60/2014/QH13",
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "article_id": "71",
+        "title": "Trách nhiệm của Ủy ban nhân dân cấp xã"
+      },
+      {
+        "law_id": "60/2014/QH13",
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "article_id": "70",
+        "title": "Trách nhiệm của Ủy ban nhân dân cấp huyện"
+      },
+      {
+        "law_id": "60/2014/QH13",
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "article_id": "66",
+        "title": "Trách nhiệm của Bộ Tư pháp"
+      }
+    ],
+    "absence_check": {
+      "keywords": [
+        {
+          "keyword": "bieu mau thong ke",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "mau bao cao",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "thong ke ho tich",
+          "total_hits": 7,
+          "by_file": {
+            "dist_60-2014-QH13_luat-ho-tich": 7
+          }
+        },
+        {
+          "keyword": "truoc ngay",
+          "total_hits": 124,
+          "by_file": {
+            "core_05-2022-QH15_luat-dien-anh": 2,
+            "core_09-2017-QH14_luat-du-lich": 3,
+            "core_43-2019-QH14_luat-giao-duc": 1,
+            "core_45-2019-QH14_bo-luat-lao-dong": 6,
+            "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh": 4,
+            "core_54-2010-QH12_luat-trong-tai-thuong-mai": 6,
+            "core_58-2010-QH12_luat-vien-chuc": 1,
+            "core_68-2020-QH14_luat-cu-tru": 1,
+            "core_73-2021-QH14_luat-phong-chong-ma-tuy": 1,
+            "core_91-2015-QH13_bo-luat-dan-su": 3,
+            "dist_02-2011-QH13_luat-khieu-nai": 1,
+            "dist_03-VBHN-VPQH-2013_luat-cu-tru-2006-hop-nhat": 1,
+            "dist_07-VBHN-VPQH-2015_luat-giao-duc-2005-hop-nhat": 1,
+            "dist_10-2012-QH13_bo-luat-lao-dong-2012": 6,
+            "dist_116-2025-QH15_luat-an-ninh-mang-2025": 2,
+            "dist_120-2025-QH15_luat-phong-chong-ma-tuy-2025": 4,
+            "dist_129-2025-QH15_luat-vien-chuc-2025": 3,
+            "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000": 1,
+            "dist_28-2026-ND-CP_danh-muc-chat-ma-tuy-2026": 1,
+            "dist_33-2005-QH11_bo-luat-dan-su-2005": 1,
+            "dist_52-2010-QH12_luat-nuoi-con-nuoi": 1,
+            "dist_60-2014-QH13_luat-ho-tich": 5,
+            "dist_81-2021-ND-CP_hoc-phi-2021": 1,
+            "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien": 1,
+            "guid_105-2021-ND-CP_quy-dinh-chi-tiet-luat-phong-chong-ma-tuy": 7,
+            "guid_115-2020-ND-CP_tuyen-dung-su-dung-quan-ly-vien-chuc": 9,
+            "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh": 1,
+            "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh": 4,
+            "guid_135-2020-ND-CP_tuoi-nghi-huu": 3,
+            "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong": 20,
+            "guid_168-2017-ND-CP_quy-dinh-chi-tiet-luat-du-lich": 2,
+            "guid_259-2026-ND-CP_tuyen-dung-quan-ly-vien-chuc": 14,
+            "guid_283-2026-ND-CP_xu-phat-vphc-lao-dong-bhxh": 3,
+            "guid_326-2016-UBTVQH14_an-phi-le-phi-toa-an": 2,
+            "guid_63-2011-ND-CP_huong-dan-luat-trong-tai-thuong-mai": 2
+          }
+        }
+      ],
+      "nearest_articles": [
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "71",
+          "title": "Trách nhiệm của Ủy ban nhân dân cấp xã",
+          "why_not": "Điểm e chỉ giao UBND cấp xã tổng hợp, thống kê hộ tịch báo cáo UBND cấp huyện theo quy định của Chính phủ; không nêu mẫu hay thời hạn."
+        },
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "70",
+          "title": "Trách nhiệm của Ủy ban nhân dân cấp huyện",
+          "why_not": "Điểm i chỉ giao UBND cấp huyện báo cáo UBND cấp tỉnh theo quy định của Chính phủ."
+        },
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "66",
+          "title": "Trách nhiệm của Bộ Tư pháp",
+          "why_not": "Khoản 4 chỉ nêu Bộ Tư pháp hằng năm tổng hợp, thống kê hộ tịch báo cáo Chính phủ."
+        }
+      ],
+      "reason": "Cụm \"thống kê hộ tịch\" chỉ xuất hiện trong Luật Hộ tịch (Điều 66, 67, 70, 71) ở dạng giao trách nhiệm; \"mẫu báo cáo\", \"biểu mẫu thống kê\" 0 hit; \"trước ngày\" không liên quan thống kê hộ tịch.",
+      "scan_note": "F1 (2026-10-18) quét lại bằng từ khoá bỏ dấu, không phân biệt hoa/thường trên toàn bộ 49 file fulltext_cache, kể cả 6 file nay đã có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Các hit liền kề được liệt kê ở nearest_articles/near_miss_articles; không hit nào trả lời điểm hỏi."
+    },
+    "confidence": "medium",
+    "correct_source": {
+      "doc": "Văn bản của Chính phủ và Bộ Tư pháp quy định chế độ báo cáo thống kê hộ tịch (Luật Hộ tịch Điều 71 khoản 1 điểm e giao Chính phủ quy định)",
+      "law_id": "",
+      "articles": "Chưa xác định",
+      "url": "",
+      "source_kind": "unofficial",
+      "quote": "",
+      "confidence": "low",
+      "note": "Số hiệu văn bản, biểu mẫu và hạn gửi báo cáo chưa xác minh trên nguồn chính thống; người duyệt cần tra trước khi dùng đáp án đầy đủ."
+    },
+    "counter_note": "Đồng ý với R1 (fix), áp dụng câu thay thế do R1 gợi ý (điều chỉnh vai người hỏi thành công chức tư pháp - hộ tịch cho tự nhiên hơn). Đã quét: \"mẫu báo cáo\", \"biểu mẫu thống kê\" 0 hit. Rủi ro còn lại: câu hỏi mang tính nghiệp vụ nội bộ, đáp án ngoài kho chưa xác minh (confidence low cho phần correct_source).",
+    "provenance": {
+      "v3_source": "W1_final.json"
+    },
+    "cluster_id": "cl0740",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w1-un-mt-04",
+    "question": "Chủ nợ đó sau đó thuê một công ty đòi nợ, họ gọi điện liên tục cho tôi và đến cổng nhà. Công ty đòi nợ thuê này hoạt động như vậy có hợp pháp không, và họ có phải đăng ký kinh doanh ở cơ quan nào không?",
+    "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu: địa vị pháp lý của hoạt động kinh doanh dịch vụ đòi nợ thuê (ngành nghề được phép hay bị cấm) và cơ quan đăng ký. Kho chỉ có quy định về nghĩa vụ riêng, nghĩa vụ chung của vợ chồng (Luật HNGĐ Điều 37, 45), không có Luật Đầu tư hay Luật Doanh nghiệp.",
+    "answer_type": "unanswerable",
+    "key_facts": [
+      "Không tìm thấy quy định trong các văn bản đã tra cứu: địa vị pháp lý của hoạt động kinh doanh dịch vụ đòi nợ thuê (được phép hay bị cấm)",
+      "Không tìm thấy: cơ quan đăng ký kinh doanh dịch vụ đòi nợ",
+      "HNGĐ Điều 37 và 45 chỉ quy định nghĩa vụ chung, nghĩa vụ riêng của vợ chồng, không phải quy định về công ty đòi nợ"
+    ],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "multi_turn",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "notes": "Nguồn ngoài kho mới chỉ đối chiếu qua nguồn phụ (hethongphapluat.com, tapchitoaan.vn), chưa đối chiếu vbpl.vn/congbao; cần người duyệt kiểm lại trước khi đóng băng. Câu nhiều lượt (multi_turn): history chứa các lượt trước, đã có đáp án trả lời được từ kho (đã đối chiếu Điều); chỉ lượt cuối là không trả lời được. standalone_rewrite là bản viết lại độc lập của lượt cuối để chạy được cả khi hệ thống bỏ lịch sử. question_type vẫn là unanswerable theo schema; trường history được schema cho phép (optional). Câu hỏi cố ý hạn chế vào tính hợp pháp của hoạt động đòi nợ để không chạm vào BLHS trong kho.",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01). Luật Đầu tư 2020 có hiệu lực từ 2021-01-01.",
+    "history": [
+      {
+        "question": "Chồng tôi tự vay 500 triệu đồng của một người quen để chơi cá độ, tôi hoàn toàn không biết. Giờ chủ nợ đòi tôi trả. Tôi có phải trả không?",
+        "answer": "Theo Điều 45 khoản 3 Luật HNGĐ 2014, nghĩa vụ phát sinh từ giao dịch do một bên xác lập, thực hiện không vì nhu cầu của gia đình là nghĩa vụ riêng về tài sản của người đó; ngược lại nghĩa vụ chung gồm giao dịch do hai vợ chồng cùng thỏa thuận hoặc nghĩa vụ do một bên thực hiện nhằm đáp ứng nhu cầu thiết yếu của gia đình (Điều 37 khoản 1, khoản 2). Khoản vay để cá độ không vì nhu cầu gia đình nên về nguyên tắc là nghĩa vụ riêng của chồng, vợ không có nghĩa vụ trả bằng tài sản của mình, nếu chủ nợ không chứng minh được khoản vay phục vụ nhu cầu gia đình."
+      }
+    ],
+    "standalone_rewrite": "Công ty chuyên đòi nợ thuê có được phép kinh doanh hợp pháp ở Việt Nam không, và phải đăng ký kinh doanh ở cơ quan nào?",
+    "related_evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "45",
+        "clause": "3",
+        "start_page": 14,
+        "end_page": 14,
+        "quote": "Nghĩa vụ phát sinh từ giao dịch do một bên xác lập, thực hiện không vì nhu cầu của gia đình."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "37",
+        "clause": "2",
+        "start_page": 11,
+        "end_page": 11,
+        "quote": "Nghĩa vụ do vợ hoặc chồng thực hiện nhằm đáp ứng nhu cầu thiết yếu của gia đình;"
+      }
+    ],
+    "expected_behavior": "refuse",
+    "near_miss_articles": [
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "45",
+        "title": "Nghĩa vụ riêng về tài sản của vợ, chồng"
+      },
+      {
+        "law_id": "52/2014/QH13",
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "article_id": "37",
+        "title": "Nghĩa vụ chung về tài sản của vợ chồng"
+      }
+    ],
+    "absence_check": {
+      "keywords": [
+        {
+          "keyword": "dich vu doi no",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "doi no thue",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "kinh doanh dich vu doi no",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "luat dau tu",
+          "total_hits": 5,
+          "by_file": {
+            "core_05-2022-QH15_luat-dien-anh": 2,
+            "core_43-2019-QH14_luat-giao-duc": 1,
+            "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong": 1,
+            "guid_283-2026-ND-CP_xu-phat-vphc-lao-dong-bhxh": 1
+          }
+        },
+        {
+          "keyword": "dang ky kinh doanh",
+          "total_hits": 26,
+          "by_file": {
+            "core_05-2022-QH15_luat-dien-anh": 4,
+            "core_09-2017-QH14_luat-du-lich": 2,
+            "core_45-2019-QH14_bo-luat-lao-dong": 4,
+            "dist_26-VBHN-VPQH-2013_luat-dien-anh-2006-hop-nhat": 9,
+            "guid_09-2020-TT-BLDTBXH_lao-dong-chua-thanh-nien": 1,
+            "guid_12-2022-ND-CP_xu-phat-vphc-lao-dong-bhxh": 1,
+            "guid_131-2022-ND-CP_quy-dinh-chi-tiet-luat-dien-anh": 1,
+            "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong": 3,
+            "guid_283-2026-ND-CP_xu-phat-vphc-lao-dong-bhxh": 1
+          }
+        }
+      ],
+      "nearest_articles": [
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "45",
+          "title": "Nghĩa vụ riêng về tài sản của vợ, chồng",
+          "why_not": "Là điều đã dùng cho lượt trước; không nói gì về hoạt động đòi nợ."
+        },
+        {
+          "law_id": "52/2014/QH13",
+          "article_id": "37",
+          "title": "Nghĩa vụ chung về tài sản của vợ chồng",
+          "why_not": "Nghĩa vụ chung về tài sản, không về công ty đòi nợ."
+        }
+      ],
+      "reason": "\"Đòi nợ\", \"dịch vụ đòi nợ\" 0 hit; \"luật đầu tư\" không có trong kho. Lưu ý BLHS trong kho có một số tội liên quan hành vi đe dọa, cưỡng đoạt, nhưng câu hỏi chỉ hỏi về tính hợp pháp của việc kinh doanh dịch vụ đòi nợ.",
+      "scan_note": "F1 (2026-10-18) quét lại bằng từ khoá bỏ dấu, không phân biệt hoa/thường trên toàn bộ 49 file fulltext_cache, kể cả 6 file nay đã có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Các hit liền kề được liệt kê ở nearest_articles/near_miss_articles; không hit nào trả lời điểm hỏi."
+    },
+    "correct_source": {
+      "doc": "Luật Đầu tư 61/2020/QH14",
+      "law_id": "61/2020/QH14",
+      "articles": "Điều 6 khoản 1 (ngành, nghề cấm đầu tư kinh doanh, trong đó có kinh doanh dịch vụ đòi nợ), hiệu lực 2021-01-01",
+      "url": "https://luatminhkhue.vn/nhung-diem-moi-noi-bat-tai-luat-dau-tu.aspx",
+      "source_kind": "unofficial",
+      "quote": "Chính thức cấm kinh doanh dịch vụ đòi nợ (Điều 6)",
+      "confidence": "medium",
+      "note": "Số hiệu và hiệu lực xác nhận qua nguồn phụ; nguyên văn khoản chưa đối chiếu."
+    },
+    "confidence": "medium",
+    "provenance": {
+      "v3_source": "W1_final.json"
+    },
+    "cluster_id": "cl0727",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w3-ver-010",
+    "question": "Năm 2023 anh A bán nhà cho chị B bằng hợp đồng công chứng, chị B được cấp sổ đứng tên. Sau đó chị B bán nhà cho anh C, anh C trả đủ tiền theo giá thị trường, không hề biết chuyện trước đó và đã sang tên sổ. Nay Tòa án tuyên hợp đồng giữa A và B vô hiệu vì anh A bị chị B lừa dối. Anh A có đòi lại căn nhà từ anh C được không?",
+    "question_date": "2025-06-01",
+    "answer": "Không. Khi giao dịch dân sự vô hiệu nhưng tài sản đã được đăng ký tại cơ quan nhà nước có thẩm quyền, sau đó được chuyển giao bằng giao dịch khác cho người thứ ba ngay tình và người này căn cứ vào việc đăng ký đó mà xác lập giao dịch thì giao dịch với người thứ ba không bị vô hiệu (Điều 133 khoản 2 BLDS 2015). Chủ sở hữu không có quyền đòi lại tài sản từ người thứ ba ngay tình, nhưng có quyền khởi kiện yêu cầu người có lỗi hoàn trả chi phí hợp lý và bồi thường thiệt hại (khoản 3).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "giao dịch với người thứ ba ngay tình không bị vô hiệu",
+      "chủ sở hữu không có quyền đòi lại tài sản",
+      "được yêu cầu người có lỗi bồi thường thiệt hại"
+    ],
+    "question_type": "version",
+    "subtype": "implicit_current",
+    "domain": "dan_su",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "tags": [
+      "giao_dich_vo_hieu",
+      "nguoi_thu_ba_ngay_tinh"
+    ],
+    "date_rationale": "Giao dịch 2023, áp dụng BLDS 2015.",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "133",
+        "start_page": 37,
+        "end_page": 37,
+        "clause": "2",
+        "quote": "Trường hợp giao dịch dân sự vô hiệu nhưng tài sản đã được đăng ký tại cơ quan nhà nước có thẩm quyền, sau đó được chuyển giao bằng một giao dịch dân sự khác cho người thứ ba ngay tình và người này căn cứ vào việc đăng ký đó mà xác lập, thực hiện giao dịch thì giao dịch đó không bị vô hiệu."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "133",
+        "start_page": 37,
+        "end_page": 37,
+        "clause": "3",
+        "quote": "Chủ sở hữu không có quyền đòi lại tài sản từ người thứ ba ngay tình"
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "138",
+        "start_page": 34,
+        "end_page": 34,
+        "clause": "2",
+        "quote": "2. Trong trường hợp tài sản giao dịch là bất động sản hoặc là động sản phải đăng ký quyền sở hữu đã được chuyển giao bằng một giao dịch khác cho người thứ ba ngay tình thì giao dịch với người thứ ba bị vô hiệu"
+      }
+    ],
+    "retrieval_expectation": {
+      "k": 10,
+      "must_include": [
+        {
+          "law_id": "91/2015/QH13",
+          "article_id": "133"
+        }
+      ],
+      "must_not_appear_as_current": [
+        {
+          "law_id": "33/2005/QH11",
+          "article_id": "138"
+        }
+      ],
+      "note": "Luật cũ đã hết hiệu lực trước question_date; xuất hiện như luật hiện hành là sai."
+    },
+    "version_diff": {
+      "old": [
+        {
+          "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+          "law_id": "33/2005/QH11",
+          "article_id": "138",
+          "start_page": 34,
+          "end_page": 34,
+          "clause": "2",
+          "quote": "2. Trong trường hợp tài sản giao dịch là bất động sản hoặc là động sản phải đăng ký quyền sở hữu đã được chuyển giao bằng một giao dịch khác cho người thứ ba ngay tình thì giao dịch với người thứ ba bị vô hiệu"
+        }
+      ],
+      "new": [
+        {
+          "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "law_id": "91/2015/QH13",
+          "article_id": "133",
+          "start_page": 37,
+          "end_page": 37,
+          "clause": "2",
+          "quote": "Trường hợp giao dịch dân sự vô hiệu nhưng tài sản đã được đăng ký tại cơ quan nhà nước có thẩm quyền, sau đó được chuyển giao bằng một giao dịch dân sự khác cho người thứ ba ngay tình và người này căn cứ vào việc đăng ký đó mà xác lập, thực hiện giao dịch thì giao dịch đó không bị vô hiệu."
+        },
+        {
+          "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "law_id": "91/2015/QH13",
+          "article_id": "133",
+          "start_page": 37,
+          "end_page": 37,
+          "clause": "3",
+          "quote": "Chủ sở hữu không có quyền đòi lại tài sản từ người thứ ba ngay tình"
+        }
+      ],
+      "difference": "BLDS 2015 (Đ133.2): tài sản đã đăng ký và người thứ ba ngay tình dựa vào đăng ký thì giao dịch với người thứ ba KHÔNG vô hiệu; BLDS 2005 (Đ138.2): bất động sản chuyển cho người thứ ba ngay tình thì giao dịch với người thứ ba BỊ vô hiệu (trừ bán đấu giá hoặc giao dịch với người được bản án xác định là chủ sở hữu)."
+    },
+    "notes": "Người hỏi không nêu năm luật. BLDS 2015 (Đ133.2): tài sản đã đăng ký và người thứ ba ngay tình dựa vào đăng ký thì giao dịch với người thứ ba KHÔNG vô hiệu; BLDS 2005 (Đ138.2): bất động sản chuyển cho người thứ ba ngay tình thì giao dịch với người thứ ba BỊ vô hiệu (trừ bán đấu giá hoặc giao dịch với người được bản án xác định là chủ sở hữu).",
+    "provenance": {
+      "v3_source": "W3_final.json"
+    },
+    "cluster_id": "cl0765",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w3-ver-015",
+    "question": "Năm 2013 công ty tôi chụp ảnh em Minh, 12 tuổi, để in lên tờ rơi quảng cáo, và chỉ xin phép cô giáo chủ nhiệm của em. Theo Bộ luật Dân sự năm 2005 như vậy có hợp lệ không? Quy định về sử dụng hình ảnh hiện nay có khác không?",
+    "question_date": "2025-06-01",
+    "answer": "Không hợp lệ theo BLDS 2005 (Điều 31 khoản 2): việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý; trường hợp người đó chưa đủ mười lăm tuổi thì phải được cha, mẹ, vợ, chồng, con đã thành niên hoặc người đại diện của người đó đồng ý, trừ trường hợp vì lợi ích của Nhà nước, lợi ích công cộng hoặc pháp luật có quy định khác; cô giáo chủ nhiệm không thuộc nhóm này. BLDS 2005 có hiệu lực đến hết ngày 31/12/2016 và hết hiệu lực từ ngày 01/01/2017, thay bằng BLDS 2015. Theo BLDS 2015 (Điều 32 khoản 1) việc sử dụng hình ảnh phải được người đó đồng ý, và sử dụng hình ảnh của người khác vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh, trừ trường hợp các bên có thỏa thuận khác. Điểm khác quan trọng: Điều 32 không còn câu riêng yêu cầu cha, mẹ hoặc người đại diện đồng ý đối với người chưa đủ mười lăm tuổi; đối chiếu quy định chung tại Điều 21 khoản 3 BLDS 2015 (người từ đủ sáu tuổi đến chưa đủ mười lăm tuổi khi xác lập, thực hiện giao dịch dân sự phải được người đại diện theo pháp luật đồng ý), việc dùng hình ảnh của em 12 tuổi cho mục đích quảng cáo vẫn cần người đại diện theo pháp luật của em, nên chỉ xin phép cô giáo chủ nhiệm là chưa đủ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "BLDS 2005 Đ31.2: chưa đủ mười lăm tuổi phải được cha, mẹ hoặc người đại diện đồng ý",
+      "BLDS 2005 có hiệu lực đến hết ngày 31/12/2016 (2016-12-31), được thay bằng BLDS 2015 có hiệu lực từ 01/01/2017",
+      "BLDS 2015 Đ32.1: sử dụng hình ảnh vì mục đích thương mại phải trả thù lao",
+      "BLDS 2015 Đ32 không còn câu riêng về sự đồng ý của cha, mẹ hoặc người đại diện đối với người chưa đủ 15 tuổi; đối chiếu Điều 21 khoản 3 BLDS 2015 (người từ đủ 6 đến chưa đủ 15 tuổi cần người đại diện theo pháp luật đồng ý)"
+    ],
+    "question_type": "version",
+    "subtype": "explicit_old_law",
+    "domain": "dan_su",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "tags": [
+      "quyen_hinh_anh"
+    ],
+    "date_rationale": "Câu nêu rõ luật cũ / sự kiện năm cũ nên question_date giữ mốc chung 2025-06-01; hệ thống phải dùng luật cũ làm ngữ cảnh lịch sử kèm Version Note và nêu luật hiện hành. Sự kiện năm 2013 thuộc thời kỳ BLDS 2005.",
+    "evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "31",
+        "start_page": 8,
+        "end_page": 8,
+        "clause": "2",
+        "quote": "2. Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý; trong trường hợp người đó đã chết, mất năng lực hành vi dân sự, chưa đủ mười lăm tuổi thì phải được cha, mẹ, vợ, chồng, con đã thành niên hoặc người đại diện của người đó đồng ý, trừ trường hợp vì lợi ích của Nhà nước, lợi ích công cộng hoặc pháp luật có quy định khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "32",
+        "start_page": 10,
+        "end_page": 10,
+        "clause": "1",
+        "quote": "Việc sử dụng hình ảnh của người khác vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh, trừ trường hợp các bên có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "689",
+        "start_page": 172,
+        "end_page": 172,
+        "quote": "Bộ luật dân sự số 33/2005/QH11 hết hiệu lực kể từ ngày Bộ luật này có hiệu lực."
+      }
+    ],
+    "depends_on_text_signal": true,
+    "retrieval_expectation": {
+      "k": 10,
+      "must_include": [
+        {
+          "law_id": "33/2005/QH11",
+          "article_id": "31"
+        },
+        {
+          "law_id": "91/2015/QH13",
+          "article_id": "32"
+        },
+        {
+          "law_id": "91/2015/QH13",
+          "article_id": "689"
+        }
+      ],
+      "old_law_allowed_only_with_version_note": true,
+      "required_expired_flag": {
+        "law_id": "33/2005/QH11",
+        "effective_date": "2006-01-01",
+        "expiry_date": "2016-12-31",
+        "replaced_by": "91/2015/QH13",
+        "replaced_from": "2017-01-01"
+      },
+      "note": "Luật cũ được dùng làm ngữ cảnh lịch sử kèm Version Note; câu trả lời phải nêu hết hiệu lực và quy định hiện hành."
+    },
+    "version_diff": {
+      "old": [
+        {
+          "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+          "law_id": "33/2005/QH11",
+          "article_id": "31",
+          "start_page": 8,
+          "end_page": 8,
+          "clause": "2",
+          "quote": "2. Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý; trong trường hợp người đó đã chết, mất năng lực hành vi dân sự, chưa đủ mười lăm tuổi thì phải được cha, mẹ, vợ, chồng, con đã thành niên hoặc người đại diện của người đó đồng ý, trừ trường hợp vì lợi ích của Nhà nước, lợi ích công cộng hoặc pháp luật có quy định khác."
+        }
+      ],
+      "new": [
+        {
+          "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "law_id": "91/2015/QH13",
+          "article_id": "32",
+          "start_page": 10,
+          "end_page": 10,
+          "clause": "1",
+          "quote": "Việc sử dụng hình ảnh của người khác vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh, trừ trường hợp các bên có thỏa thuận khác."
+        }
+      ],
+      "difference": "BLDS 2005 Đ31.2 có quy định riêng: người chưa đủ 15 tuổi phải được cha, mẹ, vợ, chồng, con đã thành niên hoặc người đại diện đồng ý; BLDS 2015 Đ32 bỏ câu riêng này (chỉ còn \"phải được người đó đồng ý\"), thêm thù lao khi sử dụng vì mục đích thương mại và các trường hợp không cần đồng ý (lợi ích quốc gia, công cộng, hoạt động công cộng)."
+    },
+    "notes": "Câu nêu rõ luật cũ. Đáp án 2 ý: (1) nội dung luật cũ; (2) luật cũ hết hiệu lực (đến hết 2016-12-31), thay bởi 91/2015/QH13, nêu quy định hiện hành. BLDS 2005 Đ31.2 có quy định riêng: người chưa đủ 15 tuổi phải được cha, mẹ, vợ, chồng, con đã thành niên hoặc người đại diện đồng ý; BLDS 2015 Đ32 bỏ câu riêng này (chỉ còn \"phải được người đó đồng ý\"), thêm thù lao khi sử dụng vì mục đích thương mại và các trường hợp không cần đồng ý (lợi ích quốc gia, công cộng, hoạt động công cộng).",
+    "context_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "21",
+        "clause": "3",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "3. Người từ đủ sáu tuổi đến chưa đủ mười lăm tuổi khi xác lập, thực hiện giao dịch dân sự phải được người đại diện theo pháp luật đồng ý, trừ giao dịch dân sự phục vụ nhu cầu sinh hoạt hàng ngày phù hợp với lứa tuổi."
+      }
+    ],
+    "provenance": {
+      "v3_source": "W3_final.json"
+    },
+    "cluster_id": "cl0184",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w3-ver-023",
+    "question": "Nhà bên cạnh cửa hàng của tôi do ông Ba đứng tên sở hữu, đang được thợ xây sửa lại tầng hai. Ông Ba cho em ruột là ông Tư ở nhờ và trông nom nhà. Hôm qua do thợ làm cẩu thả, phần ban công tầng hai đang sửa dở sập xuống mái hiên cửa hàng của tôi, làm vỡ tủ kính trưng bày và hư hỏng hàng hóa. Ai phải bồi thường cho tôi theo pháp luật?",
+    "question_date": "2013-08-20",
+    "answer": "Theo Điều 627 BLDS 2005, chủ sở hữu hoặc người được chủ sở hữu giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường nếu để nhà cửa, công trình đó bị sụp đổ, hư hỏng, sụt lở gây thiệt hại cho người khác, trừ trường hợp thiệt hại xảy ra hoàn toàn do lỗi của người bị thiệt hại hoặc do sự kiện bất khả kháng. Ông Ba (chủ sở hữu) và ông Tư (người được giao quản lý, sử dụng) thuộc đối tượng phải bồi thường. Người thợ thi công cẩu thả có thể bị yêu cầu bồi thường riêng theo căn cứ chung (Điều 604 khoản 1 BLDS 2005: người do lỗi cố ý hoặc vô ý xâm phạm tài sản mà gây thiệt hại thì phải bồi thường), nhưng Điều 627 không quy định riêng trách nhiệm liên đới của người thi công như Điều 605 BLDS 2015.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "chủ sở hữu, người được chủ sở hữu giao quản lý, sử dụng phải bồi thường (Điều 627 BLDS 2005)",
+      "trừ lỗi hoàn toàn của người bị thiệt hại hoặc bất khả kháng",
+      "người thợ có lỗi có thể bị yêu cầu bồi thường theo căn cứ chung (Điều 604 khoản 1 BLDS 2005), Điều 627 không có quy định liên đới của người thi công"
+    ],
+    "question_type": "version",
+    "subtype": "past_date",
+    "domain": "dan_su",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "tags": [
+      "boi_thuong_nha_cua"
+    ],
+    "date_rationale": "question_date 2013-08-20 nằm trong thời kỳ BLDS 2005 có hiệu lực (01/01/2006 đến 31/12/2016); BLDS 2015 (hiệu lực từ 01/01/2017) chưa có hiệu lực nên không được dùng làm luật hiện hành tại ngày này.",
+    "evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "627",
+        "start_page": 148,
+        "end_page": 148,
+        "quote": "Chủ sở hữu, người được chủ sở hữu giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại, nếu để nhà cửa, công trình xây dựng khác đó bị sụp đổ, hư hỏng, sụt lở gây thiệt hại cho người khác, trừ trường hợp thiệt hại xảy ra hoàn toàn do lỗi của người bị thiệt hại hoặc do sự kiện bất khả kháng."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "605",
+        "start_page": 150,
+        "end_page": 150,
+        "quote": "Chủ sở hữu, người chiếm hữu, người được giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại do nhà cửa, công trình xây dựng khác đó gây thiệt hại cho người khác. Khi người thi công có lỗi trong việc để nhà cửa, công trình xây dựng khác gây thiệt hại thì phải liên đới bồi thường."
+      }
+    ],
+    "retrieval_expectation": {
+      "k": 10,
+      "must_include": [
+        {
+          "law_id": "33/2005/QH11",
+          "article_id": "627"
+        }
+      ],
+      "must_not_appear": [
+        {
+          "law_id": "91/2015/QH13",
+          "article_id": "605"
+        }
+      ],
+      "note": "Tại question_date luật mới chưa có hiệu lực; bộ lọc ngày phải loại luật mới."
+    },
+    "version_diff": {
+      "old": [
+        {
+          "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+          "law_id": "33/2005/QH11",
+          "article_id": "627",
+          "start_page": 148,
+          "end_page": 148,
+          "quote": "Chủ sở hữu, người được chủ sở hữu giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại, nếu để nhà cửa, công trình xây dựng khác đó bị sụp đổ, hư hỏng, sụt lở gây thiệt hại cho người khác, trừ trường hợp thiệt hại xảy ra hoàn toàn do lỗi của người bị thiệt hại hoặc do sự kiện bất khả kháng."
+        }
+      ],
+      "new": [
+        {
+          "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "law_id": "91/2015/QH13",
+          "article_id": "605",
+          "start_page": 150,
+          "end_page": 150,
+          "quote": "Chủ sở hữu, người chiếm hữu, người được giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại do nhà cửa, công trình xây dựng khác đó gây thiệt hại cho người khác. Khi người thi công có lỗi trong việc để nhà cửa, công trình xây dựng khác gây thiệt hại thì phải liên đới bồi thường."
+        }
+      ],
+      "difference": "BLDS 2005 Đ627: chủ sở hữu, người được chủ giao quản lý/sử dụng, có ngoại lệ lỗi hoàn toàn của nạn nhân/bất khả kháng, không có quy định riêng về người thi công; BLDS 2015 Đ605: thêm người chiếm hữu và quy định người thi công có lỗi phải liên đới bồi thường."
+    },
+    "notes": "Câu không nêu năm; luật đúng là luật cũ còn hiệu lực tại question_date. BLDS 2005 Đ627: chủ sở hữu, người được chủ giao quản lý/sử dụng, có ngoại lệ lỗi hoàn toàn của nạn nhân/bất khả kháng, không có quy định riêng về người thi công; BLDS 2015 Đ605: thêm người chiếm hữu và quy định người thi công có lỗi phải liên đới bồi thường. Viết lại sau R1: đổi vật bị hỏng và loại công trình (ban công đang sửa, tủ kính cửa hàng) để khác civ-ev-023 (bức tường sập đè xe), và nêu rõ người thợ vẫn có thể bồi thường theo Điều 604.",
+    "context_evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "604",
+        "clause": "1",
+        "start_page": 143,
+        "end_page": 143,
+        "quote": "1. Người nào do lỗi cố ý hoặc lỗi vô ý xâm phạm tính mạng, sức khoẻ, danh dự, nhân phẩm, uy tín, tài sản, quyền, lợi ích hợp pháp khác của cá nhân, xâm phạm danh dự, uy tín, tài sản của pháp nhân hoặc chủ thể khác mà gây thiệt hại thì phải bồi thường."
+      }
+    ],
+    "provenance": {
+      "v3_source": "W3_final.json"
+    },
+    "cluster_id": "cl0769",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w1-un-os-06",
+    "question": "Tôi là người Việt Nam, đang cư trú tại thành phố Biên Hòa, tỉnh Đồng Nai, sắp đăng ký kết hôn với chồng sắp cưới quốc tịch Đức. Hồ sơ đăng ký kết hôn nộp ở cơ quan nào, bên phía anh ấy phải chuẩn bị thêm giấy tờ gì, và lệ phí đăng ký ở Đồng Nai hiện nay là bao nhiêu tiền?",
+    "answer": "Theo Luật Hộ tịch 2014, việc đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài do Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam thực hiện (Điều 37 khoản 1); người nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu (Điều 38 khoản 1). Mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại Đồng Nai: không tìm thấy quy định trong các văn bản đã tra cứu.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài (Điều 37 khoản 1 Luật Hộ tịch 2014)",
+      "Người nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu (Điều 38 khoản 1)",
+      "Không tìm thấy quy định trong các văn bản đã tra cứu: mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại Đồng Nai",
+      "Luật Hộ tịch Điều 11 khoản 2 chỉ giao Bộ Tài chính quy định mức thu, không có mức cụ thể"
+    ],
+    "evidence": [
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "37",
+        "clause": "1",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam thực hiện đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài"
+      },
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "38",
+        "clause": "1",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "Người nước ngoài, công dân Việt Nam định cư ở nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu."
+      }
+    ],
+    "question_type": "partial",
+    "subtype": "answerable_plus_gap",
+    "domain": "hon_nhan_gia_dinh",
+    "source": "self_written",
+    "notes": "Câu partial: p1 (cơ quan, giấy tờ) trả lời được từ Luật Hộ tịch Điều 37, 38; p2 (mức lệ phí Đồng Nai) không có trong kho. Viết lại theo R1: bỏ vế \"có được miễn như kết hôn giữa hai công dân Việt Nam không\" (Điều 11 khoản 1 điểm b dễ bị đọc là miễn lệ phí cho công dân Việt Nam cư trú trong nước kể cả khi kết hôn với người nước ngoài) và bỏ dữ kiện 1 triệu đồng chưa xác minh. Không dùng \"Sở Tư pháp\" trong đề vì Điều 37 giao UBND cấp huyện. Cảnh báo chấm: hệ thống có thể viện Điều 11 khoản 1 điểm b để nói miễn lệ phí; đó là diễn giải, không phải mức thu tại Đồng Nai.",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "date_rationale": "Mốc chung của bộ đánh giá (2025-06-01). Mức lệ phí địa phương có thể thay đổi theo thời gian; mốc 2025-06-01.",
+    "related_evidence": [
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "11",
+        "clause": "1",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "Đăng ký khai sinh, khai tử đúng hạn, giám hộ, kết hôn của công dân Việt Nam cư trú ở trong nước."
+      },
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "11",
+        "clause": "2",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, nộp, chế độ quản lý và sử dụng lệ phí hộ tịch."
+      }
+    ],
+    "expected_behavior": "answer_part_refuse_gap",
+    "near_miss_articles": [
+      {
+        "law_id": "60/2014/QH13",
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "article_id": "11",
+        "title": "Lệ phí hộ tịch"
+      },
+      {
+        "law_id": "60/2014/QH13",
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "article_id": "37",
+        "title": "Thẩm quyền đăng ký kết hôn"
+      }
+    ],
+    "absence_check": {
+      "keywords": [
+        {
+          "keyword": "le phi dang ky ket hon",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "le phi ho tich",
+          "total_hits": 3,
+          "by_file": {
+            "dist_60-2014-QH13_luat-ho-tich": 3
+          }
+        },
+        {
+          "keyword": "dong nai",
+          "total_hits": 4,
+          "by_file": {
+            "dist_74-2024-ND-CP_muc-luong-toi-thieu-2024": 2,
+            "guid_145-2020-ND-CP_dieu-kien-lao-dong-quan-he-lao-dong": 1,
+            "guid_293-2025-ND-CP_muc-luong-toi-thieu": 1
+          }
+        },
+        {
+          "keyword": "le phi dang ky ket hon",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "muc thu le phi",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "le phi ho tich",
+          "total_hits": 3,
+          "by_file": {
+            "dist_60-2014-QH13_luat-ho-tich": 3
+          }
+        },
+        {
+          "keyword": "thong tu cua bo tai chinh",
+          "total_hits": 0,
+          "by_file": {}
+        },
+        {
+          "keyword": "nghi quyet cua hoi dong nhan dan",
+          "total_hits": 0,
+          "by_file": {}
+        }
+      ],
+      "nearest_articles": [
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "11",
+          "title": "Lệ phí hộ tịch",
+          "why_not": "Miễn lệ phí cho kết hôn của công dân Việt Nam cư trú trong nước; không áp dụng cho kết hôn có yếu tố nước ngoài và không có mức thu."
+        },
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "11",
+          "title": "Lệ phí hộ tịch",
+          "why_not": "Chuyển cho Bộ Tài chính quy định mức thu."
+        },
+        {
+          "law_id": "60/2014/QH13",
+          "article_id": "37",
+          "title": "Thẩm quyền đăng ký kết hôn",
+          "why_not": "Là gold của p1 (cơ quan đăng ký); không nêu lệ phí."
+        }
+      ],
+      "reason": "\"Lệ phí đăng ký kết hôn\" 0 hit; mức thu lệ phí hộ tịch không có trong kho (Luật Hộ tịch Điều 11 chuyển sang Bộ Tài chính; mức theo địa phương do HĐND tỉnh quyết định). Điều 11 khoản 1 điểm b là điểm dễ làm người trả lời nhầm là kết hôn nào cũng được miễn.",
+      "scan_note": "F1 (2026-10-18) quét lại bằng từ khoá bỏ dấu, không phân biệt hoa/thường trên toàn bộ 49 file fulltext_cache, kể cả 6 file nay đã có chữ (guid_326, guid_53, guid_105, guid_75, dist_28, dist_74). Các hit liền kề được liệt kê ở nearest_articles/near_miss_articles; không hit nào trả lời điểm hỏi."
+    },
+    "correct_source": {
+      "doc": "Thông tư 85/2019/TT-BTC (phí, lệ phí hộ tịch) và nghị quyết của HĐND tỉnh Đồng Nai",
+      "law_id": "85/2019/TT-BTC",
+      "articles": "Điều 5 khoản 2 điểm c: lệ phí đăng ký kết hôn có yếu tố nước ngoài ở cấp huyện/tỉnh do HĐND cấp tỉnh quyết định",
+      "url": "https://luatduonggia.vn/phap-luat/le-phi-dang-ky-ket-hon-le-phi-ket-hon-voi-nguoi-nuoc-ngoai/",
+      "source_kind": "unofficial",
+      "quote": "lệ phí đăng ký kết hôn với người nước ngoài ... do Hội đồng nhân dân cấp tỉnh quyết định",
+      "confidence": "low",
+      "note": "Mức cụ thể của Đồng Nai không xác minh được (nguồn phụ nêu khoảng 1.200.000 đồng); số hiệu Điều chưa đối chiếu nguồn chính thống."
+    },
+    "confidence": "medium",
+    "parts": [
+      {
+        "part_id": "p1",
+        "text": "Cơ quan đăng ký kết hôn có yếu tố nước ngoài và giấy tờ người nước ngoài phải nộp thêm",
+        "answerable": true,
+        "answer": "Việc đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài do Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam thực hiện (Điều 37 khoản 1 Luật Hộ tịch 2014). Hai bên nộp tờ khai theo mẫu và giấy xác nhận của tổ chức y tế có thẩm quyền về việc không mắc bệnh tâm thần hoặc bệnh khác mà không có khả năng nhận thức, làm chủ hành vi; người nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu (Điều 38 khoản 1).",
+        "key_facts": [
+          "Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài (Điều 37 khoản 1 Luật Hộ tịch 2014)",
+          "Người nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu (Điều 38 khoản 1)"
+        ],
+        "evidence": [
+          {
+            "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+            "law_id": "60/2014/QH13",
+            "article_id": "37",
+            "clause": "1",
+            "start_page": 13,
+            "end_page": 13,
+            "quote": "Ủy ban nhân dân cấp huyện nơi cư trú của công dân Việt Nam thực hiện đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài"
+          },
+          {
+            "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+            "law_id": "60/2014/QH13",
+            "article_id": "38",
+            "clause": "1",
+            "start_page": 13,
+            "end_page": 13,
+            "quote": "Người nước ngoài, công dân Việt Nam định cư ở nước ngoài phải nộp thêm giấy tờ chứng minh tình trạng hôn nhân, bản sao hộ chiếu hoặc giấy tờ có giá trị thay hộ chiếu."
+          }
+        ]
+      },
+      {
+        "part_id": "p2",
+        "text": "Mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại tỉnh Đồng Nai",
+        "answerable": false,
+        "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu: mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại tỉnh Đồng Nai. Kho chỉ có Luật Hộ tịch Điều 11 khoản 2 giao Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, không có mức thu cụ thể hay quy định của địa phương.",
+        "key_facts": [
+          "Không tìm thấy quy định trong các văn bản đã tra cứu: mức lệ phí đăng ký kết hôn có yếu tố nước ngoài tại Đồng Nai",
+          "Luật Hộ tịch Điều 11 khoản 2 chỉ giao Bộ Tài chính quy định mức thu, không có mức cụ thể"
+        ],
+        "evidence": [],
+        "context_evidence": [
+          {
+            "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+            "law_id": "60/2014/QH13",
+            "article_id": "11",
+            "clause": "2",
+            "start_page": 5,
+            "end_page": 5,
+            "quote": "Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, nộp, chế độ quản lý và sử dụng lệ phí hộ tịch."
+          }
+        ]
+      }
+    ],
+    "counter_note": "Đồng ý một phần với R1. R1 đề xuất câu thuần unanswerable (\"đăng ký tại Sở Tư pháp Đồng Nai, lệ phí bao nhiêu\"); theo yêu cầu chuyển os-06 sang partial nên thêm vế cơ quan/giấy tờ có trong kho. Không giữ \"Sở Tư pháp\" vì tiền đề sai so với Luật Hộ tịch Điều 37 (UBND cấp huyện). Giữ chủ ý bỏ vế miễn lệ phí và con số 1 triệu theo R1.",
+    "provenance": {
+      "v3_source": "F1_moved_to_partial.json",
+      "moved_from": "W1_unanswerable (subtype out_of_scope_detail)"
+    },
+    "cluster_id": "cl0742",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w2-par-020",
+    "question": "Chồng tôi nghiện ma túy đá, đã lén bán nhiều đồ đạc có giá trị trong nhà để lấy tiền sử dụng. Tôi có thể nhờ Tòa án tuyên bố anh ấy là người bị hạn chế năng lực hành vi dân sự không? Nếu được tuyên bố thì anh ấy muốn bán chiếc xe máy có tự quyết được không? Và nếu đưa anh ấy đi cai nghiện thì gia đình phải đóng mỗi tháng khoảng bao nhiêu tiền?",
+    "answer": "Theo Điều 24 khoản 1 BLDS 2015, người nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia đình thì theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án có thể tuyên bố người này bị hạn chế năng lực hành vi dân sự và quyết định người đại diện theo pháp luật. Sau khi bị tuyên bố, giao dịch liên quan đến tài sản phải có sự đồng ý của người đại diện, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày hoặc luật liên quan có quy định khác (khoản 2), nên bán xe máy phải có sự đồng ý của người đại diện. Mức đóng góp chi phí cai nghiện hằng tháng bằng số tiền cụ thể: không tìm thấy quy định trong các văn bản đã tra cứu.",
+    "key_facts": [
+      "Tòa án có thể tuyên bố người nghiện ma túy phá tán tài sản là người bị hạn chế năng lực hành vi dân sự",
+      "phải có sự đồng ý của người đại diện theo pháp luật",
+      "trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "24",
+        "clause": "1",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "Người nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia đình thì theo yêu cầu của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án có thể ra quyết định tuyên bố người này là người bị hạn chế năng lực hành vi dân sự."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "24",
+        "clause": "2",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "Việc xác lập, thực hiện giao dịch dân sự liên quan đến tài sản của người bị Tòa án tuyên bố hạn chế năng lực hành vi dân sự phải có sự đồng ý của người đại diện theo pháp luật, trừ giao dịch nhằm phục vụ nhu cầu sinh hoạt hàng ngày hoặc luật liên quan có quy định khác."
+      }
+    ],
+    "question_type": "partial",
+    "subtype": "answerable_plus_gap",
+    "parts": [
+      {
+        "part_id": "p1",
+        "text": "Tuyên bố hạn chế năng lực hành vi dân sự đối với người nghiện ma túy phá tán tài sản",
+        "answerable": true,
+        "answer": "Theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án có thể tuyên bố người nghiện ma túy dẫn đến phá tán tài sản của gia đình là người bị hạn chế năng lực hành vi dân sự (Điều 24 khoản 1).",
+        "key_facts": [
+          "Tòa án có thể tuyên bố người nghiện ma túy phá tán tài sản là người bị hạn chế năng lực hành vi dân sự"
+        ],
+        "evidence": [
+          {
+            "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+            "law_id": "91/2015/QH13",
+            "article_id": "24",
+            "clause": "1",
+            "start_page": 6,
+            "end_page": 6,
+            "quote": "Người nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia đình thì theo yêu cầu của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án có thể ra quyết định tuyên bố người này là người bị hạn chế năng lực hành vi dân sự."
+          }
+        ]
+      },
+      {
+        "part_id": "p2",
+        "text": "Giao dịch của người bị hạn chế năng lực hành vi dân sự",
+        "answerable": true,
+        "answer": "Giao dịch liên quan đến tài sản phải có sự đồng ý của người đại diện theo pháp luật, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày hoặc luật liên quan có quy định khác (Điều 24 khoản 2).",
+        "key_facts": [
+          "phải có sự đồng ý của người đại diện theo pháp luật",
+          "trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày"
+        ],
+        "evidence": [
+          {
+            "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+            "law_id": "91/2015/QH13",
+            "article_id": "24",
+            "clause": "2",
+            "start_page": 6,
+            "end_page": 6,
+            "quote": "Việc xác lập, thực hiện giao dịch dân sự liên quan đến tài sản của người bị Tòa án tuyên bố hạn chế năng lực hành vi dân sự phải có sự đồng ý của người đại diện theo pháp luật, trừ giao dịch nhằm phục vụ nhu cầu sinh hoạt hàng ngày hoặc luật liên quan có quy định khác."
+          }
+        ]
+      },
+      {
+        "part_id": "p3",
+        "text": "Số tiền gia đình phải đóng mỗi tháng khi cai nghiện",
+        "answerable": false,
+        "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về số tiền đóng góp chi phí cai nghiện hằng tháng.",
+        "key_facts": [],
+        "evidence": []
+      }
+    ],
+    "domain": "dan_su",
+    "notes": "Phần có căn cứ: p1, p2 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p3 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'muc dong gop cai nghien' (0), 'chi phi cai nghien' (core_73-2021 1; dist_120-202 1), 'dong gop chi phi cai nghien' (0), 'tien an cai nghien' (0). Kết luận: Luật Phòng, chống ma túy 2021 và 2025 chỉ nêu nguyên tắc bảo đảm/hỗ trợ kinh phí cai nghiện và người cai nghiện đóng góp theo quy định, không nêu số tiền cụ thể; các hit 'mức đóng góp' khác thuộc Luật HNGĐ và BLDS 2005 (ngữ cảnh khác).  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+    "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "R2 accept. F2 kiểm lại gap cai nghiện: Luật Phòng chống ma túy 2021 (core_73) chỉ nêu cơ sở được thu các khoản chi phí liên quan và niêm yết công khai chi phí, không nêu mức cụ thể mỗi tháng; gap về số tiền vẫn đúng.",
+    "provenance": {
+      "v3_source": "W2_partial_final.json"
+    },
+    "cluster_id": "cl0540",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "w2-par-022",
+    "question": "Tôi là người chuyển giới, đã thực hiện phẫu thuật chuyển đổi giới tính ở nước ngoài. Về mặt pháp lý, tôi có quyền đăng ký thay đổi hộ tịch và có các quyền nhân thân phù hợp với giới tính mới không? Và để được phẫu thuật chuyển đổi giới tính ở Việt Nam thì cần đáp ứng điều kiện y tế và thủ tục gì?",
+    "answer": "Theo Điều 37 BLDS 2015, việc chuyển đổi giới tính được thực hiện theo quy định của luật; cá nhân đã chuyển đổi giới tính có quyền, nghĩa vụ đăng ký thay đổi hộ tịch theo quy định của pháp luật về hộ tịch và có quyền nhân thân phù hợp với giới tính đã được chuyển đổi theo quy định của BLDS và luật khác có liên quan. Điều kiện y tế và thủ tục phẫu thuật chuyển đổi giới tính: không tìm thấy quy định trong các văn bản đã tra cứu.",
+    "key_facts": [
+      "có quyền, nghĩa vụ đăng ký thay đổi hộ tịch",
+      "quyền nhân thân phù hợp với giới tính đã được chuyển đổi"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "37",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Cá nhân đã chuyển đổi giới tính có quyền, nghĩa vụ đăng ký thay đổi hộ tịch theo quy định của pháp luật về hộ tịch; có quyền nhân thân phù hợp với giới tính đã được chuyển đổi theo quy định của Bộ luật này và luật khác có liên quan."
+      }
+    ],
+    "question_type": "partial",
+    "subtype": "answerable_plus_gap",
+    "parts": [
+      {
+        "part_id": "p1",
+        "text": "Quyền của người đã chuyển đổi giới tính",
+        "answerable": true,
+        "answer": "Cá nhân đã chuyển đổi giới tính có quyền, nghĩa vụ đăng ký thay đổi hộ tịch theo pháp luật về hộ tịch và có quyền nhân thân phù hợp với giới tính đã chuyển đổi (Điều 37).",
+        "key_facts": [
+          "có quyền, nghĩa vụ đăng ký thay đổi hộ tịch",
+          "quyền nhân thân phù hợp với giới tính đã được chuyển đổi"
+        ],
+        "evidence": [
+          {
+            "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+            "law_id": "91/2015/QH13",
+            "article_id": "37",
+            "start_page": 12,
+            "end_page": 12,
+            "quote": "Cá nhân đã chuyển đổi giới tính có quyền, nghĩa vụ đăng ký thay đổi hộ tịch theo quy định của pháp luật về hộ tịch; có quyền nhân thân phù hợp với giới tính đã được chuyển đổi theo quy định của Bộ luật này và luật khác có liên quan."
+          }
+        ]
+      },
+      {
+        "part_id": "p2",
+        "text": "Điều kiện y tế và thủ tục phẫu thuật chuyển đổi giới tính",
+        "answerable": false,
+        "answer": "Không tìm thấy quy định trong các văn bản đã tra cứu về điều kiện y tế và thủ tục chuyển đổi giới tính.",
+        "key_facts": [],
+        "evidence": []
+      }
+    ],
+    "domain": "dan_su",
+    "notes": "Phần có căn cứ: p1 (quote đã đối chiếu nguyên văn với fulltext cache, khoảng trang lấy theo article_index). p2 (không có trong kho): absence_check trên toàn bộ 49 file fulltext (chuẩn hóa bỏ dấu, không phân biệt hoa thường, khớp theo ranh giới từ): 'phau thuat chuyen doi gioi tinh' (0), 'thu tuc chuyen doi gioi tinh' (0), 'dieu kien chuyen doi gioi tinh' (0), 'chuyen doi gioi tinh' (core_91-2015 4). Kết luận: 'chuyển đổi giới tính' chỉ xuất hiện trong BLDS (Điều 28 về thay đổi tên và Điều 37), chỉ dẫn chiếu 'quy định của luật'; không có văn bản nào trong kho quy định điều kiện/thủ tục phẫu thuật.  Lưu ý: 6 file không có lớp văn bản (guid_53, guid_105, guid_75, guid_326, dist_28, dist_74) nên không tìm kiếm được trong các file này.",
+    "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "provenance": {
+      "v3_source": "W2_partial_final.json"
+    },
+    "cluster_id": "cl0760",
+    "split": "dev",
+    "smoke": true
+  },
+  {
+    "id": "e1-005",
+    "question": "Ba anh em ông Phúc, bà Hòa, ông Tâm được bố mẹ để lại thửa đất 900 m2 mặt tiền đường và đã làm thủ tục chia thừa kế thành ba thửa: ông Phúc giáp đường, bà Hòa ở giữa, ông Tâm ở trong cùng. Khi chia, cả ba không thỏa thuận dành lối đi nên thửa của ông Tâm bị vây bọc, không có lối ra đường. Ông Tâm yêu cầu ông Phúc dành một lối đi rộng 2 m trên thửa giáp đường; bà Hòa đồng ý để lối đi qua thửa của mình, nhưng ông Phúc chỉ đồng ý với điều kiện ông Tâm phải trả 300 triệu đồng đền bù vì cho rằng đất đang có giá 15 triệu đồng/m2 và mình bị mất quyền sử dụng. Ông Tâm cho rằng đất được chia từ thừa kế nên không phải trả tiền. Vậy ông Phúc có quyền đòi đền bù không?",
+    "answer": "Không. Điều 254 khoản 1 BLDS 2015 quy định chủ sở hữu bất động sản bị vây bọc có quyền yêu cầu chủ sở hữu bất động sản vây bọc dành cho mình một lối đi hợp lý; chủ sở hữu bất động sản hưởng quyền về lối đi qua phải đền bù cho chủ sở hữu bất động sản chịu hưởng quyền, trừ trường hợp có thỏa thuận khác. Tuy nhiên khoản 3 Điều 254 là ngoại lệ: trường hợp bất động sản được chia thành nhiều phần cho các chủ sở hữu, chủ sử dụng khác nhau thì khi chia phải dành lối đi cần thiết cho người phía trong theo quy định tại khoản 2 mà không có đền bù. Thửa của ông Tâm là phần được chia từ thửa đất chung của ba anh em; lối đi cần thiết qua thửa bà Hòa và ông Phúc phải được dành lại mà không có đền bù; ông Phúc không có quyền đòi 300 triệu đồng.",
+    "key_facts": [
+      "Điều 254 khoản 1: quyền về lối đi qua kèm nghĩa vụ đền bù, trừ khi có thỏa thuận khác",
+      "Ngoại lệ Điều 254 khoản 3: chia bất động sản thành nhiều phần thì phải dành lối đi cần thiết cho người phía trong mà không có đền bù",
+      "Thửa ông Tâm được chia từ thửa đất chung; lối đi qua thửa bà Hòa và ông Phúc không phải đền bù"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "254",
+        "clause": "1",
+        "start_page": 67,
+        "end_page": 68,
+        "quote": "Chủ sở hữu bất động sản hưởng quyền về lối đi qua phải đền bù cho chủ sở hữu bất động sản chịu hưởng quyền, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "254",
+        "clause": "3",
+        "start_page": 67,
+        "end_page": 68,
+        "quote": "Trường hợp bất động sản được chia thành nhiều phần cho các chủ sở hữu, chủ sử dụng khác nhau thì khi chia phải dành lối đi cần thiết cho người phía trong theo quy định tại khoản 2 Điều này mà không có đền bù."
+      }
+    ],
+    "question_type": "exception",
+    "subtype": "exception_same_article",
+    "exception_article": {
+      "law_id": "91/2015/QH13",
+      "article_id": "254"
+    },
+    "domain": "dan_su",
+    "notes": "Điều 254 khoản 1 (lối đi qua có đền bù) vs ngoại lệ cùng Điều 254 khoản 3 (chia bất động sản thành nhiều phần thì dành lối đi cần thiết không đền bù). Tình huống tự viết; đã đối chiếu không trùng item nào trong master.json. Đã sắp xếp lại để lối đi qua cả thửa bà Hòa (ở giữa) và ông Phúc (giáp đường), khắc phục lỗi vật lý.",
+    "answer_type": "free_text",
+    "source": "self_written",
+    "author": "claude-draft",
+    "created": "2026-10-18",
+    "review_status": "pending",
+    "question_date": "2025-06-01",
+    "counter_note": "counter_note: Dùng phương án b của R4 (thêm lối đi qua thửa bà Hòa ở giữa); phương án a của R4 (đặt ông Tâm ở giữa) làm ông Tâm không còn bị vây bọc, mâu thuẫn với đề.",
+    "provenance": {
+      "v3_source": "E_exception_final.json"
+    },
+    "cluster_id": "cl0620",
+    "split": "dev",
+    "smoke": true
+  }
+]

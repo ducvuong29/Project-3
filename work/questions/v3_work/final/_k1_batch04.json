@@ -1,0 +1,58 @@
+{
+ "facts": {
+  "alqac_1090": [
+   "Một ngày là hai mươi tư giờ (Điều 146 khoản 1 điểm e BLDS 2015)",
+   "Quy tắc áp dụng khi các bên thỏa thuận thời hạn là một ngày mà khoảng thời gian diễn ra không liền nhau (Điều 146 khoản 1)",
+   "Một giờ là sáu mươi phút (Điều 146 khoản 1 điểm g)"
+  ],
+  "alqac_1091": [
+   "Một giờ là sáu mươi phút (Điều 146 khoản 1 điểm g BLDS 2015)",
+   "Quy tắc áp dụng khi các bên thỏa thuận thời hạn là một giờ mà khoảng thời gian diễn ra không liền nhau (Điều 146 khoản 1)",
+   "Một ngày là hai mươi tư giờ (Điều 146 khoản 1 điểm e)"
+  ],
+  "alqac_1092": [
+   "Một phút là sáu mươi giây (Điều 146 khoản 1 điểm h BLDS 2015)",
+   "Quy tắc áp dụng khi các bên thỏa thuận thời hạn là một phút mà khoảng thời gian diễn ra không liền nhau (Điều 146 khoản 1)",
+   "Một giờ là sáu mươi phút (Điều 146 khoản 1 điểm g)"
+  ],
+  "alqac_1093": [
+   "Khi thời hạn bắt đầu bằng một sự kiện thì ngày xảy ra sự kiện không được tính (Điều 147 khoản 3 BLDS 2015)",
+   "Thời hạn được tính từ ngày tiếp theo liền kề của ngày xảy ra sự kiện đó (Điều 147 khoản 3)",
+   "Khi thời hạn xác định bằng ngày, tuần, tháng, năm thì ngày đầu tiên không được tính mà tính từ ngày tiếp theo liền kề ngày được xác định (Điều 147 khoản 2)"
+  ],
+  "alqac_1100": [
+   "Ranh giới giữa các bất động sản liền kề được xác định theo thỏa thuận hoặc quyết định của cơ quan nhà nước có thẩm quyền (Điều 175 khoản 1 BLDS 2015)",
+   "Ranh giới cũng có thể được xác định theo tập quán (Điều 175 khoản 1)",
+   "Ranh giới đã tồn tại từ 30 năm trở lên mà không có tranh chấp cũng được dùng để xác định ranh giới (Điều 175 khoản 1)",
+   "Không được lấn, chiếm, thay đổi mốc giới ngăn cách (Điều 175 khoản 1)"
+  ],
+  "alqac_1109": [
+   "Đất đai, tài nguyên nước, tài nguyên khoáng sản, nguồn lợi ở vùng biển, vùng trời, tài nguyên thiên nhiên khác là tài sản công thuộc sở hữu toàn dân (Điều 197 BLDS 2015)",
+   "Các tài sản do Nhà nước đầu tư, quản lý cũng là tài sản công thuộc sở hữu toàn dân (Điều 197)",
+   "Nhà nước đại diện chủ sở hữu và thống nhất quản lý tài sản thuộc sở hữu toàn dân (Điều 197)"
+  ],
+  "alqac_1112": [
+   "Sở hữu chung là sở hữu của nhiều chủ thể đối với tài sản (Điều 207 khoản 1 BLDS 2015)",
+   "Sở hữu chung bao gồm sở hữu chung theo phần (Điều 207 khoản 2)",
+   "Sở hữu chung bao gồm sở hữu chung hợp nhất (Điều 207 khoản 2)"
+  ],
+  "alqac_1142": [
+   "Người bắt được gia súc bị thất lạc phải nuôi giữ gia súc (Điều 231 khoản 1 BLDS 2015)",
+   "Phải báo ngay cho Ủy ban nhân dân cấp xã nơi người đó cư trú (Điều 231 khoản 1)",
+   "Ủy ban nhân dân cấp xã thông báo công khai để chủ sở hữu biết mà nhận lại (Điều 231 khoản 1)",
+   "Sau 06 tháng kể từ ngày thông báo công khai (hoặc 01 năm với gia súc thả rông theo tập quán) thì quyền sở hữu thuộc về người bắt được (Điều 231 khoản 1)"
+  ],
+  "alqac_1143": [
+   "Chủ sở hữu được nhận lại gia súc phải thanh toán tiền công nuôi giữ cho người bắt được gia súc (Điều 231 khoản 2 BLDS 2015)",
+   "Chủ sở hữu phải thanh toán các chi phí khác cho người bắt được gia súc (Điều 231 khoản 2)",
+   "Người bắt được gia súc được hưởng một nửa số gia súc sinh ra hoặc 50% giá trị số gia súc sinh ra (Điều 231 khoản 2)",
+   "Người bắt được gia súc phải bồi thường thiệt hại nếu có lỗi cố ý làm chết gia súc (Điều 231 khoản 2)"
+  ],
+  "alqac_1144": [
+   "Sau 06 tháng kể từ ngày thông báo công khai thì quyền sở hữu gia súc thuộc về người bắt được (Điều 231 khoản 1 BLDS 2015)",
+   "Thời hạn 01 năm áp dụng đối với gia súc thả rông theo tập quán (Điều 231 khoản 1)",
+   "Quyền sở hữu bao gồm cả số gia súc được sinh ra trong thời gian nuôi giữ (Điều 231 khoản 1)"
+  ]
+ },
+ "skipped": {}
+}

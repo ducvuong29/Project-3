@@ -1,0 +1,47 @@
+[
+ {
+  "id": "w2-exc-011",
+  "source_file": "W2_exception.json",
+  "question": "Người mẹ bị Tòa án ra quyết định hạn chế quyền đối với con chưa thành niên trong 3 năm vì có hành vi ép con làm việc trái pháp luật. Trong thời gian đó người mẹ không được trông nom, chăm sóc con. Vậy trong 3 năm này chị ấy có được miễn luôn nghĩa vụ cấp dưỡng cho con không?",
+  "reason": "Gần như trùng alqac_0438 (cùng Điều 87, cùng mệnh đề cha/mẹ bị hạn chế quyền vẫn phải cấp dưỡng) và không phải bẫy ngoại lệ thật: Điều 85 khoản 2 không liệt kê cấp dưỡng trong các quyền bị cấm nên đọc quy định chung vẫn không ra kết luận miễn cấp dưỡng. F2 đã đọc alqac_0438 trong master.json và xác nhận trùng.",
+  "r2_verdict": "drop",
+  "f2_decision": "R2 drop, F2 đồng ý",
+  "kind": "item"
+ },
+ {
+  "id": "w2-exc-013",
+  "source_file": "W2_exception.json",
+  "question": "Vợ chồng ông K đã nộp đơn ly hôn, tháng 4/2024 Tòa sơ thẩm tuyên cho ly hôn, bà K kháng cáo nên bản án chưa có hiệu lực. Tháng 6/2024 ông K đột ngột qua đời, không để lại di chúc, còn hai người con chung. Vì Tòa đã tuyên ly hôn nên anh em trong nhà cho rằng bà K không còn là vợ, không được chia di sản của ông. Nói vậy có đúng không?",
+  "reason": "Không phải bẫy ngoại lệ thật (Điều 651 'vợ, chồng' đã đủ để trả lời: bà K vẫn là vợ cho tới khi bản án có hiệu lực, Điều 655 khoản 2 chỉ khẳng định) và gần civ-ev-031 (HNGĐ Điều 57, hiệu lực ly hôn) cùng nhóm item hàng thừa kế Điều 651. F2 đã đọc civ-ev-031 trong master.json.",
+  "r2_verdict": "drop",
+  "f2_decision": "R2 drop, F2 đồng ý",
+  "kind": "item"
+ },
+ {
+  "id": "w2-exc-005",
+  "source_file": "W2_exception.json",
+  "question": "Vợ chồng tôi có một chiếc xe tải đăng ký đứng tên cả hai và là tài sản chung. Hai vợ chồng đã lập văn bản thỏa thuận để vợ tôi đưa chiếc xe vào chạy vận tải kinh doanh. Giờ vợ tôi tự ký hợp đồng cho một công ty thuê chiếc xe đó mà không hỏi tôi. Tôi nghe nói động sản phải đăng ký thì vợ chồng đều phải đồng ý bằng văn bản mới định đoạt được. Vợ tôi làm vậy có chắc chắn là vượt quyền không?",
+  "reason": "Không chứng minh được đáp án từ text. Cả bản gốc (cho thuê xe, không phải 'định đoạt' nên không thuộc Điều 35 khoản 2) lẫn bản sửa theo R2 (vợ bán chính chiếc xe đang kinh doanh) đều phụ thuộc cách hiểu 'giao dịch liên quan đến tài sản chung đó' của Điều 36 so với Điều 35 khoản 2 điểm b và điểm c (tài sản đang là nguồn thu nhập chủ yếu của gia đình): Điều 36 không giới hạn loại giao dịch, nhưng thỏa thuận ở Điều 36 chỉ là thỏa thuận đưa tài sản vào kinh doanh, không rõ có bao gồm quyền bán/định đoạt hay không; Điều 25 khoản 2 chỉ dẫn chiếu Điều 36. Không có văn bản nào trong kho giải thích thêm nên đáp án chỉ ở mức suy đoán (confidence: low), theo quy định của task thì drop.",
+  "r2_verdict": "fix (drop nếu không chứng minh được)",
+  "f2_decision": "Theo chỉ thị của người giao việc (drop nếu không chứng minh được đáp án từ text)",
+  "kind": "item"
+ },
+ {
+  "id": "w2-par-001#p2",
+  "kind": "part",
+  "source_file": "W2_partial.json",
+  "question": "Hậu quả khi việc kết hôn trái pháp luật bị hủy (Điều 12 khoản 1 Luật HNGĐ 2014)",
+  "reason": "Trùng civ-cmp-005 và v2-para-027 (cùng hậu quả khi hủy kết hôn trái pháp luật, Điều 11, 12). Thay bằng part lệ phí theo NQ 326/2016/UBTVQH14 Điều 11 khoản 2 điểm d.",
+  "r2_verdict": "fix (thay hoặc bỏ p2)",
+  "f2_decision": "Bỏ part, giữ item"
+ },
+ {
+  "id": "w2-par-019#p3",
+  "kind": "part",
+  "source_file": "W2_partial.json",
+  "question": "Quyền dùng tài sản của người được giám hộ (Điều 58 khoản 1 điểm a BLDS 2015)",
+  "reason": "Trùng alqac_0489 (quyền của người giám hộ, Điều 58); câu quá dài với 4 part. Theo chỉ thị, bỏ p3, giữ p1, p2, p4 (p4 đổi số thành p3).",
+  "r2_verdict": "fix (bỏ p3)",
+  "f2_decision": "Bỏ part, giữ item"
+ }
+]

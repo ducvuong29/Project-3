@@ -1,0 +1,4643 @@
+[
+  {
+    "id": "alqac_0007",
+    "question": "Chồng có thể uỷ quyền cho vợ xác lập, thực hiện và chấm dứt giao dịch theo quy định của Luật hôn nhân và gia đình, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "24",
+        "start_page": 8,
+        "end_page": 9
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/train#DS-7; ALQAC_2024/train#01-DS-7; ALQAC_2025/train#train_alqac25_7"
+  },
+  {
+    "id": "alqac_0085",
+    "question": "Hành vi nào sau đây bị cấm?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Cưỡng ép ly hôn, lừa dối ly hôn, cản trở ly hôn.",
+      "B": "Yêu sách của cải trong kết hôn.",
+      "C": "Thực hiện sinh con bằng kỹ thuật hỗ trợ sinh sản vì mục đích thương mại.",
+      "D": "Cả 3 đáp án A, B, C đều đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "5",
+        "start_page": 4,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/train#TN-35; ALQAC_2024/train#01-TN-35; ALQAC_2025/train#train_alqac25_85"
+  },
+  {
+    "id": "alqac_0104",
+    "question": "Chồng có nghĩa vụ tôn trọng, giữ gìn và bảo vệ danh dự, nhân phẩm, uy tín cho vợ của mình, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "21",
+        "start_page": 8,
+        "end_page": 8
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#DS-54; ALQAC_2024/public_test_GOLD#03-DS-4; ALQAC_2025/train#train_alqac25_530"
+  },
+  {
+    "id": "alqac_0144",
+    "question": "Chung sống như vợ chồng là việc nam, nữ tổ chức cuộc sống chung và coi nhau là vợ chồng, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "3",
+        "start_page": 1,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#DS-94; ALQAC_2024/public_test_GOLD#03-DS-44; ALQAC_2025/train#train_alqac25_570"
+  },
+  {
+    "id": "alqac_0154",
+    "question": "Khi không có quy định cụ thể và không có thỏa thuận giữa các bên, tập quán áp dụng trong hôn nhân và gia đình phải đáp ứng những điều sau, trừ điều nào?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Không trái với nguyên tắc quy định tại Điều 2 của Luật Hôn nhân và gia đình.",
+      "B": "Không vi phạm các điều cấm của Luật Hôn nhân và gia đình.",
+      "C": "Tập quán phải phù hợp với bản sắc của mỗi dân tộc.",
+      "D": "Chính phủ không có quyền quy định chi tiết về tập quán trong trường hợp này."
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "7",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#TN-44; ALQAC_2024/public_test_GOLD#03-TN-4; ALQAC_2025/train#train_alqac25_580"
+  },
+  {
+    "id": "alqac_0178",
+    "question": "\bYếu tố nào KHÔNG ảnh hưởng đến \nviệc chia đôi tài sản chung của \nvợ, chồng?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Lỗi của mỗi bên trong vi phạm quyền, nghĩa vụ \ncủa vợ chồng.",
+      "B": "Hoàn cảnh của gia đình và của vợ, chồng",
+      "C": "Công sức đóng góp của vợ, chồng vào việc tạo lập, duy trì và phát triển khối tài sản chung. Lao động của vợ, chồng trong gia đình được coi như lao động có thu nhập",
+      "D": "\b\bQuyền được nuôi con của vợ hoặc chồng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "59",
+        "start_page": 17,
+        "end_page": 18
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#TN-68; ALQAC_2024/public_test_GOLD#03-TN-28; ALQAC_2025/train#train_alqac25_604"
+  },
+  {
+    "id": "alqac_0190",
+    "question": "Khi chung sống với cha mẹ, con từ bao nhiêu tuổi phải có nghĩa vụ chăm lo đời sống chung của gia đình; đóng góp vào việc đáp ứng nhu cầu thiết yếu của gia đình nếu có thu nhập.",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Đủ 15 tuổi trở lên",
+      "B": "Đủ 16 tuổi trở lên",
+      "C": "Đủ 17 tuổi trở lên",
+      "D": "Đủ 18 tuổi trở lên"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "75",
+        "start_page": 22,
+        "end_page": 23
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_public_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/public_test_GOLD#TN-80; ALQAC_2024/public_test_GOLD#03-TN-40; ALQAC_2025/train#train_alqac25_616"
+  },
+  {
+    "id": "alqac_0208",
+    "question": "Tòa án giải quyết cho ly hôn khi có yêu cầu ly hôn từ vợ hoặc chồng của người bị Tòa án tuyên bố mất tích, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "56",
+        "start_page": 16,
+        "end_page": 17
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-9; ALQAC_2024/public_test_GOLD#03-DS-59; ALQAC_2025/train#train_alqac25_634"
+  },
+  {
+    "id": "alqac_0245",
+    "question": "Theo BLDS năm 2015, vật phân biệt được với các vật khác bằng những đặc điểm riêng về ký hiệu, hình dáng, màu sắc, chất liệu, đặc tính, vị trí là vật đặc định, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "113",
+        "start_page": 32,
+        "end_page": 32
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-46; ALQAC_2024/public_test_GOLD#03-DS-96; ALQAC_2025/train#train_alqac25_671"
+  },
+  {
+    "id": "alqac_0252",
+    "question": "Chủ sở hữu tài sản có quyền định đoạt tài sản, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "158",
+        "start_page": 45,
+        "end_page": 45
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-53; ALQAC_2024/public_test_GOLD#03-DS-103; ALQAC_2025/train#train_alqac25_678"
+  },
+  {
+    "id": "alqac_0254",
+    "question": "Một người có thể được người có quyền theo quy định của pháp luật yêu cầu Tòa án ra quyết định tuyên bố là đã chết khi người đó biệt tích trong chiến tranh sau 05 năm, kể từ ngày chiến tranh kết thúc mà vẫn không có tin tức xác thực là còn sống, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "71",
+        "start_page": 22,
+        "end_page": 22
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-55; ALQAC_2024/public_test_GOLD#03-DS-105; ALQAC_2025/train#train_alqac25_680"
+  },
+  {
+    "id": "alqac_0255",
+    "question": "Quan hệ giữa nam và nữ sau khi kết hôn theo quy định của Luật hôn nhân và gia đình là quan hệ hôn nhân, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "3",
+        "start_page": 1,
+        "end_page": 3
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-56; ALQAC_2024/public_test_GOLD#03-DS-106; ALQAC_2025/train#train_alqac25_681"
+  },
+  {
+    "id": "alqac_0265",
+    "question": "Trong mọi trường hợp, một người chỉ có thể được một người giám hộ, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "47",
+        "start_page": 14,
+        "end_page": 14
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-66; ALQAC_2024/public_test_GOLD#03-DS-116; ALQAC_2025/train#train_alqac25_691"
+  },
+  {
+    "id": "alqac_0273",
+    "question": "Sau khi nam nữ kết hôn, tài sản riêng của họ bắt buộc phải nhập vào tài sản chung, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": 5,
+        "end_page": 5
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "44",
+        "start_page": 14,
+        "end_page": 14
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-75; ALQAC_2024/public_test_GOLD#03-DS-125; ALQAC_2025/train#train_alqac25_699"
+  },
+  {
+    "id": "alqac_0274",
+    "question": "Nguyễn Văn A sinh ngày 03/10/2003 thì ngày 02/10/2023 A đủ tuổi kết hôn, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#DS-76; ALQAC_2024/public_test_GOLD#03-DS-126; ALQAC_2025/train#train_alqac25_700"
+  },
+  {
+    "id": "alqac_0282",
+    "question": "Hợp đồng là một trong những căn cứ làm phát sinh nghĩa vụ, đúng hay sai?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Hợp đồng ",
+      "B": "Hành vi pháp lý đơn phương",
+      "C": "Hợp đồng và Hành vi pháp lý đơn phương",
+      "D": "Hợp đồng Hành vi pháp lý đơn phương và các căn cứ khác"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "275",
+        "start_page": 72,
+        "end_page": 72
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TN-2; ALQAC_2024/public_test_GOLD#03-TN-52"
+  },
+  {
+    "id": "alqac_0306",
+    "question": "Theo BLDS năm 2015, nếu quyền đại diện được xác lập trên cơ sở một hợp đồng nhưng không thể xác định được thời hạn đại diện theo hợp đồng đó và cũng không có bất cứ thỏa thuận nào khác giữa các bên về thời hạn đại diện thì thời hạn đại diện trong trường hợp này là bao lâu và kể từ thời điểm nào?",
+    "answer": "1 năm kể từ thời điểm phát sinh quyền đại diện",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "140",
+        "start_page": 38,
+        "end_page": 39
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2023_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2023/private_test_GOLD#TL-2; ALQAC_2025/private_test_GOLD#private_test_alquac25_79"
+  },
+  {
+    "id": "alqac_0319",
+    "question": "Việc phân chia tài sản chung của \nvợ chồng phải được lập thành văn bản \nvà kèm công chứng theo quy định của pháp luật, đúng hay sai ?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "38",
+        "start_page": 12,
+        "end_page": 12
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-13"
+  },
+  {
+    "id": "alqac_0321",
+    "question": "Hôn nhân vẫn chưa được coi là \nchấm dứt kể cả khi vợ hoặc chồng \nđã chết, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "65",
+        "start_page": 19,
+        "end_page": 19
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-15"
+  },
+  {
+    "id": "alqac_0323",
+    "question": "Trường hợp cha mẹ hoặc người giám hộ \nquản lý tài sản riêng của con khi con đã \nđủ 9 tuổi và dưới 15 tuổi thì có quyền \nđịnh đoạt tài sản đó vì lợi ích của con, \nkhông cần xét đến nguyện vọng của con, \nđúng hay sai ?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "77",
+        "start_page": 23,
+        "end_page": 23
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-17"
+  },
+  {
+    "id": "alqac_0327",
+    "question": "Anh A và chị B có một đứa con 9 tuổi hoàn toàn khoẻ mạnh. Anh chị đã ly hôn được 1 năm. Sau khi ly hôn, cậu con trai ở cùng bố. Đến nay, anh A muốn tái hôn nên thoả thuận chuyển quyền trực tiếp nuôi con cho chị B. Anh A và chị B đã đồng ý với điều này mà không thông qua nguyện vọng của cậu con trai. Vậy điều này có phù hợp với quy định của pháp luật?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "84",
+        "start_page": 25,
+        "end_page": 25
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-21"
+  },
+  {
+    "id": "alqac_0338",
+    "question": "Trường hợp giao dịch dân sự do người đại diện xác lập, thực hiện vượt quá phạm vi đại diện không làm phát sinh quyền, nghĩa vụ của người được đại diện đối với phần giao dịch được xác lập, thực hiện vượt quá phạm vi đại diện thì người đại diện phải thực hiện nghĩa vụ đối với người đã giao dịch với mình về phần giao dịch vượt quá phạm vi đại diện, trừ trường hợp người đã giao dịch biết hoặc phải biết về việc vượt quá phạm vi đại diện mà vẫn giao dịch, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "143",
+        "start_page": 40,
+        "end_page": 41
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-32"
+  },
+  {
+    "id": "alqac_0347",
+    "question": "Công ty công nghệ F đang tạo thuật toán nhận diện khuôn mặt nhân viên cho công ty khách hàng A. Việc thu thập, phân tích và sử dụng dữ liệu khuôn mặt cho việc nghiên cứu của công ty F cần phải có sự chấp thuận của nhân viên trong công ty A, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "32",
+        "start_page": 9,
+        "end_page": 10
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-DS-41"
+  },
+  {
+    "id": "alqac_0367",
+    "question": "Khi ly hôn vợ, chồng có quyền kết hôn với người khác kể từ thời điểm nào sau đây?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Khi ra Tòa án làm thủ tục ly hôn",
+      "B": "Từ ngày bản án, quyết định ly hôn của Tòa án có hiệu lực pháp luật",
+      "C": "Khi vợ chồng không còn chung sống với nhau",
+      "D": "Cả 3 đáp án trên đều đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "57",
+        "start_page": 17,
+        "end_page": 17
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-14"
+  },
+  {
+    "id": "alqac_0379",
+    "question": "Điều nào sau đây KHÔNG PHẢI là hậu quả pháp lý của giao dịch dân sự vô hiệu?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Khi giao dịch dân sự vô hiệu thì các bên khôi phục lại tình trạng ban đầu, hoàn trả cho nhau những gì đã nhận. Trường hợp không thể hoàn trả được bằng hiện vật thì trị giá thành tiền để hoàn trả.",
+      "B": "Giao dịch dân sự vô hiệu làm phát sinh, thay đổi, chấm dứt quyền, nghĩa vụ dân sự của các bên kể từ thời điểm giao dịch được xác lập.",
+      "C": "Bên ngay tình trong việc thu hoa lợi, lợi tức không phải hoàn trả lại hoa lợi, lợi tức đó.",
+      "D": "Bên có lỗi gây thiệt hại thì phải bồi thường."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "131",
+        "start_page": 36,
+        "end_page": 36
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-26"
+  },
+  {
+    "id": "alqac_0381",
+    "question": "Các điều nào sau đây có thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Điều 123, 124, 126, 127 và 128",
+      "B": "Điều 125, 126, 127 và 128",
+      "C": "Điều 123 và 124",
+      "D": "Điều 125, 126, 127, 128 và 129"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "132",
+        "start_page": 36,
+        "end_page": 36
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-28"
+  },
+  {
+    "id": "alqac_0382",
+    "question": "Trong các trường hợp sau, đâu là trường hợp có thể chấm dứt đại diện theo ủy quyền?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Người được đại diện hoặc người đại diện đơn phương chấm dứt thực hiện việc ủy quyền",
+      "B": "Người đại diện mất đi năng lực pháp luật dân sự, năng lực hành vi dân sự phù hợp với giao dịch dân sự được xác lập, thực hiện.",
+      "C": "Cả A và B đều đúng",
+      "D": "Cả A và B đều không đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "134",
+        "start_page": 37,
+        "end_page": 37
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "140",
+        "start_page": 38,
+        "end_page": 39
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-29"
+  },
+  {
+    "id": "alqac_0383",
+    "question": "Thỏa thuận giữa bên A và bên B được hiểu là bắt đầu vào đầu tháng 1 năm 2024, và có thời hạn một ngày. Câu nào sau đây là SAI khi nói về thời hạn, thời điểm tính thời hạn, thời  của thỏa thuận?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Thời điểm bắt đầu của thời hạn của thỏa thuận giữa A và B bắt đầu từ ngày 2/1/2024",
+      "B": "Thời điểm bắt đầu của thời hạn của thỏa thuận giữa A và B bắt đầu từ ngày 1/1/2024",
+      "C": "Thời hạn của thỏa thuận giữa A và B kết thúc vào cuối ngày 2/1/2024",
+      "D": "Thời hạn của thỏa thuận giữa A và B bắt đầu và kết thúc từ 0 giờ 0 phút 0 giây ngày 2/1/2024 cho đến 23 giờ 59 phút 59 giây của cùng ngày"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "147",
+        "start_page": 42,
+        "end_page": 42
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "148",
+        "start_page": 42,
+        "end_page": 43
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TN-30"
+  },
+  {
+    "id": "alqac_0400",
+    "question": "Khi tài sản chung của vợ chồng không thể chia được bằng hiện vật, thì sẽ chia theo tiêu chí gì ?",
+    "answer": "Chia theo giá trị",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "59",
+        "start_page": 17,
+        "end_page": 18
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2024_private_test",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2024/private_test_GOLD#04-TL-4"
+  },
+  {
+    "id": "alqac_0432",
+    "question": "Trong trường hợp không có thoả thuận nào khác thì giấy chứng nhận quyền sở hữu tài sản chung của vợ chồng chỉ cần ghi tên chồng, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "34",
+        "start_page": 11,
+        "end_page": 11
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_127"
+  },
+  {
+    "id": "alqac_0435",
+    "question": "Khi Tòa án ra quyết định hủy bỏ \ntuyên bố một người là đã chết mà vợ \nhoặc chồng của người đó chưa kết hôn \nvới người khác thì quan hệ hôn nhân \nđược khôi phục kể từ thời điểm vợ hoặc \nchồng của người đó trở về, \nđúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "67",
+        "start_page": 20,
+        "end_page": 20
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_130"
+  },
+  {
+    "id": "alqac_0438",
+    "question": "Cha, mẹ đã bị Tòa án hạn chế quyền \nđối với con chưa thành niên không phải \nthực hiện nghĩa vụ cấp dưỡng cho con, \nđúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "87",
+        "start_page": 26,
+        "end_page": 27
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_133"
+  },
+  {
+    "id": "alqac_0444",
+    "question": "Đâu là nơi có thẩm quyền giải quyết tranh chấp về sinh con bằng kỹ thuật hỗ trợ sinh sản, mang thai hộ?",
+    "answer": "A",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Tòa án",
+      "B": "Ủy ban nhân dân ",
+      "C": "Hội liên hiệp phụ nữ ",
+      "D": "Sở Tư pháp"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "99",
+        "start_page": 30,
+        "end_page": 30
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_139"
+  },
+  {
+    "id": "alqac_0446",
+    "question": "Cha mẹ có nghĩa vụ cấp dưỡng cho con trong trường hợp nào?",
+    "answer": "D",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Con chưa thành niên",
+      "B": "Con đã thành niên không có khả năng lao động và không có tài sản để tự nuôi mình trong trường hợp \nkhông sống chung với con hoặc sống chung với con \nnhưng vi phạm nghĩa vụ nuôi dưỡng con",
+      "C": "Con đã thành niên và cùng chung sống với con ",
+      "D": "Cả A và B đều đúng"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "111",
+        "start_page": 33,
+        "end_page": 33
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_141"
+  },
+  {
+    "id": "alqac_0448",
+    "question": "Tòa án cấp nào có thẩm quyền giải quyết việc hủy kết hôn trái pháp luật, việc ly hôn giữa giữa công dân Việt Nam cư trú ở khu vực biên giới với công dân của nước láng giềng cùng cư trú ở khu vực biên giới với Việt Nam?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Cấp xã, phường, Thị trấn nơi cư trú",
+      "B": "Cấp huyện nơi cư trú",
+      "C": "Cấp tỉnh nơi cư trú",
+      "D": "Cấp quốc gia"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "123",
+        "start_page": 36,
+        "end_page": 36
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_143"
+  },
+  {
+    "id": "alqac_0449",
+    "question": "Cơ quan nào có thẩm quyền giải quyết việc xác định cha, mẹ, con mà không có tranh chấp giữa công dân Việt Nam với người nước ngoài, giữa công dân Việt Nam với nhau mà ít nhất một bên định cư ở nước ngoài, giữa người nước ngoài với nhau mà ít nhất một bên thường trú tại Việt Nam theo quy định của pháp luật về hộ tịch?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Tòa án cấp huyện",
+      "B": "Tòa án cấp tỉnh",
+      "C": "Cơ quan đăng ký hộ tịch Việt Nam",
+      "D": "Cục xuất nhập cảnh"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "128",
+        "start_page": 37,
+        "end_page": 37
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_144"
+  },
+  {
+    "id": "alqac_0451",
+    "question": "Việc giải quyết tài sản là bất động sản ở nước ngoài khi ly hôn tuân theo pháp luật ở nơi nào?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Nơi đăng ký kết hôn",
+      "B": "Nơi có bất động sản",
+      "C": "Nơi thường trú của người nước ngoài",
+      "D": "Nơi thường trú của công dân Việt Nam"
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "127",
+        "start_page": 37,
+        "end_page": 37
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_146"
+  },
+  {
+    "id": "alqac_0453",
+    "question": "Nhận định nào sau đúng không đúng về tài sản riêng của vợ, chồng?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Tài sản riêng của vợ, chồng gồm tài sản mà mỗi người có trước khi kết hôn",
+      "B": "Tài sản được thừa kế riêng, được tặng cho riêng trong thời kỳ hôn nhân",
+      "C": "Tài sản do vợ, chồng tạo ra, thu nhập do lao động, hoạt động sản xuất, kinh doanh, hoa lợi, lợi tức phát sinh từ tài sản riêng và thu nhập hợp pháp khác trong thời kỳ hôn nhân",
+      "D": "Tài sản được hình thành từ tài sản riêng của vợ, chồng cũng là tài sản riêng của vợ, chồng."
+    },
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "42",
+        "start_page": 13,
+        "end_page": 13
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_148"
+  },
+  {
+    "id": "alqac_0454",
+    "question": "Độ tuổi con có thể tự mình quản lý tài sản riêng là khi nào ?",
+    "answer": "Từ đủ 15 tuổi trở lên",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "76",
+        "start_page": 23,
+        "end_page": 23
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_149"
+  },
+  {
+    "id": "alqac_0484",
+    "question": "Thừa kế được xác định theo pháp luật của nước mà người để lại di sản thừa kế cư trú ngay trước khi chết, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "680",
+        "start_page": 169,
+        "end_page": 169
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_179"
+  },
+  {
+    "id": "alqac_0486",
+    "question": "Vật cùng loại là những vật có cùng hình dáng, tính chất, tính năng sử dụng và xác định được bằng những đơn vị đo lường.\nVật cùng loại có thể thay thế cho nhau, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "113",
+        "start_page": 32,
+        "end_page": 32
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_181"
+  },
+  {
+    "id": "alqac_0497",
+    "question": "Giao dịch dân sự do người không có quyền đại diện xác lập, thực hiện không làm phát sinh quyền, nghĩa vụ đối với người được đại diện, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "142",
+        "start_page": 40,
+        "end_page": 40
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_192"
+  },
+  {
+    "id": "alqac_0498",
+    "question": "Trường hợp giao dịch dân sự do người không có quyền đại diện xác lập, thực hiện không làm phát sinh quyền, nghĩa vụ đối với người được đại diện thì người không có quyền đại diện vẫn phải thực hiện nghĩa vụ đối với người đã giao dịch với mình kể cả trường hợp người đã giao dịch biết hoặc phải biết về việc không có quyền đại diện mà vẫn giao dịch, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "142",
+        "start_page": 40,
+        "end_page": 40
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_193"
+  },
+  {
+    "id": "alqac_0501",
+    "question": "Thời hiệu khởi kiện vụ án dân sự được tính từ ngày phát sinh quyền yêu cầu, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "154",
+        "start_page": 44,
+        "end_page": 44
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_196"
+  },
+  {
+    "id": "alqac_0504",
+    "question": "Thời hiệu khởi kiện vụ án dân sự bắt đầu lại ngay khi bên có nghĩa vụ đã thừa nhận một phần hoặc toàn bộ nghĩa vụ của mình đối với người khởi kiện, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "157",
+        "start_page": 45,
+        "end_page": 45
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_199"
+  },
+  {
+    "id": "alqac_0511",
+    "question": "Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền yêu cầu người có hành vi xâm phạm quyền sở hữu, quyền khác đối với tài sản bồi thường thiệt hại, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "170",
+        "start_page": 48,
+        "end_page": 48
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_206"
+  },
+  {
+    "id": "alqac_0516",
+    "question": "Khi xây dựng công trình, chủ sở hữu, chủ thể có quyền khác đối với tài sản phải tuân theo pháp luật về xây dựng, bảo đảm an toàn, không được xây vượt quá độ cao, khoảng cách mà pháp luật về xây dựng quy định và không được xâm phạm đến quyền, lợi ích hợp pháp của chủ sở hữu, người có quyền khác đối với tài sản là bất động sản liền kề và xung quanh, đúng hay sai?",
+    "answer": "Đúng",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "174",
+        "start_page": 49,
+        "end_page": 49
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_211"
+  },
+  {
+    "id": "alqac_0517",
+    "question": "Ranh giới giữa các bất động sản liền kề phải được xác định theo thoả thuận hoặc theo quyết định của cơ quan nhà nước có thẩm quyền, đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "175",
+        "start_page": 49,
+        "end_page": 49
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_212"
+  },
+  {
+    "id": "alqac_0520",
+    "question": "Điều nào sau đây KHÔNG phải là nghĩa vụ của người hưởng dụng?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Tiếp nhận tài sản theo hiện trạng và thực hiện đăng ký nếu luật có quy định.",
+      "B": "Khai thác tài sản phù hợp với công dụng, mục đích sử dụng của tài sản.",
+      "C": "Khai thác, sử dụng, thu hoa lợi, lợi tức từ đối tượng của quyền hưởng dụng.",
+      "D": "Giữ gìn, bảo quản tài sản như tài sản của mình."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "262",
+        "start_page": 69,
+        "end_page": 69
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_215"
+  },
+  {
+    "id": "alqac_0524",
+    "question": "Điều nào sau đây KHÔNG đúng về quyền của bên cầm cố?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Yêu cầu bên nhận cầm cố chấm dứt việc sử dụng tài sản cầm cố trong trường hợp quy định tại khoản 3 Điều 314 của Bộ luật này nếu do sử dụng mà tài sản cầm cố có nguy cơ bị mất giá trị hoặc giảm sút giá trị.",
+      "B": "Được bán, thay thế, trao đổi, tặng cho tài sản cầm cố trong mọi trường hợp.",
+      "C": "Yêu cầu bên nhận cầm cố trả lại tài sản cầm cố và giấy tờ liên quan, nếu có khi nghĩa vụ được bảo đảm bằng cầm cố chấm dứt.",
+      "D": "Yêu cầu bên nhận cầm cố bồi thường thiệt hại xảy ra đối với tài sản cầm cố."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "312",
+        "start_page": 81,
+        "end_page": 81
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_219"
+  },
+  {
+    "id": "alqac_0527",
+    "question": "Bảo lưu quyền sở hữu KHÔNG chấm dứt trong trường hợp sau đây?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Nghĩa vụ thanh toán cho bên bán được thực hiện xong",
+      "B": "Bên bán nhận lại tài sản bảo lưu quyền sở hữu",
+      "C": "Theo qui định khác trong bộ luật dân sự năm 2015",
+      "D": "Theo thỏa thuận của các bên"
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "334",
+        "start_page": 87,
+        "end_page": 87
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_222"
+  },
+  {
+    "id": "alqac_0531",
+    "question": "Điều nào sau đây KHÔNG đúng về hợp đồng vô hiệu?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Sự vô hiệu của hợp đồng phụ không làm chấm dứt hợp đồng chính, trừ trường hợp các bên thoả thuận hợp đồng phụ là một phần không thể tách rời của hợp đồng chính.",
+      "B": "Trường hợp các bên có thoả thuận hợp đồng phụ được thay thế hợp đồng chính thì sự vô hiệu của hợp đồng chính vẫn không làm chấm dứt hợp đồng phụ",
+      "C": "Trường hợp ngay từ khi giao kết, hợp đồng có đối tượng không thể thực hiện được thì hợp đồng này bị vô hiệu.",
+      "D": "Trường hợp khi giao kết hợp đồng mà một bên biết hoặc phải biết về việc hợp đồng có đối tượng không thể thực hiện được nhưng không thông báo cho bên kia biết nên bên kia đã giao kết hợp đồng thì phải bồi thường thiệt hại cho bên kia, trừ trường hợp bên kia biết hoặc phải biết về việc hợp đồng có đối tượng không thể thực hiện được."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "407",
+        "start_page": 104,
+        "end_page": 104
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "408",
+        "start_page": 104,
+        "end_page": 104
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_226"
+  },
+  {
+    "id": "alqac_0533",
+    "question": "Điều nào sau đây KHÔNG đúng về hợp đồng theo mẫu?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Hợp đồng theo mẫu là hợp đồng gồm những điều khoản do một bên đưa ra theo mẫu để bên kia trả lời trong một thời gian hợp lý",
+      "B": "Hợp đồng theo mẫu phải được công khai để bên được đề nghị biết hoặc phải biết về những nội dung của hợp đồng.\nTrình tự, thể thức công khai hợp đồng theo mẫu được các bên liên quan thỏa thuận",
+      "C": "Trường hợp hợp đồng theo mẫu có điều khoản không rõ ràng thì bên đưa ra hợp đồng theo mẫu phải chịu bất lợi khi giải thích điều khoản đó.",
+      "D": "Trường hợp hợp đồng theo mẫu có điều khoản miễn trách nhiệm của bên đưa ra hợp đồng theo mẫu, tăng trách nhiệm hoặc loại bỏ quyền lợi chính đáng của bên kia thì điều khoản này không có hiệu lực, trừ trường hợp có thỏa thuận khác."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "405",
+        "start_page": 103,
+        "end_page": 103
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_228"
+  },
+  {
+    "id": "alqac_0535",
+    "question": "Điều nào sau đây KHÔNG đúng về quyền của hành khách?",
+    "answer": "B",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Yêu cầu được chuyên chở đúng bằng phương tiện vận chuyển và giá trị theo cước phí vận chuyển với lộ trình đã thoả thuận.",
+      "B": "Được miễn cước phí vận chuyển đối với hành lý ký gửi và hành lý xách tay trong hạn mức theo thoả thuận trong mọi trường hợp",
+      "C": "Yêu cầu thanh toán chi phí phát sinh hoặc bồi thường thiệt hại, nếu bên vận chuyển có lỗi trong việc không chuyên chở đúng thời hạn, địa điểm đã thoả thuận.",
+      "D": "Yêu cầu tạm dừng hành trình trong thời hạn và theo thủ tục do pháp luật quy định."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "527",
+        "start_page": 131,
+        "end_page": 132
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_230"
+  },
+  {
+    "id": "alqac_0536",
+    "question": "Điều nào sau đây KHÔNG đúng về nghĩa vụ của bên vận chuyển?",
+    "answer": "C",
+    "answer_type": "multiple_choice",
+    "choices": {
+      "A": "Bảo đảm vận chuyển tài sản đầy đủ, an toàn đến địa điểm đã định, theo đúng thời hạn.",
+      "B": "Giao tài sản cho người có quyền nhận.",
+      "C": "Chịu chi phí liên quan đến việc chuyên chở tài sản trong mọi trường hợp",
+      "D": "Bồi thường thiệt hại cho bên thuê vận chuyển trong trường hợp bên vận chuyển để mất, hư hỏng tài sản, trừ trường hợp có thoả thuận khác hoặc pháp luật có quy định khác."
+    },
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "534",
+        "start_page": 133,
+        "end_page": 133
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_231"
+  },
+  {
+    "id": "alqac_0540",
+    "question": "Thời hạn của quyền hưởng dụng tối đa là bao lâu nếu người hưởng dụng là cá nhân?",
+    "answer": "Hết cuộc đời của người hưởng dụng đầu tiên",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "260",
+        "start_page": 69,
+        "end_page": 69
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_235"
+  },
+  {
+    "id": "alqac_0542",
+    "question": "Sau bao lâu kể từ ngày Uỷ ban nhân dân cấp xã nơi người bắt được gia súc bị thất lạc thông báo công khai thì quyền sở hữu đối với gia súc và số gia súc được sinh ra trong thời gian nuôi giữ thuộc về người bắt được gia súc?",
+    "answer": "6 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "231",
+        "start_page": 63,
+        "end_page": 63
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_237"
+  },
+  {
+    "id": "alqac_0543",
+    "question": "Trong trường hợp nào tài sản được tìm thấy không phải là tài sản thuộc di tích lịch sử - văn hoá theo quy định của Luật di sản văn hóa thuộc sở hữu của người tìm thấy?",
+    "answer": "Tài sản tìm thấy có giá trị nhỏ hơn hoặc bằng mười lần mức lương cơ sở do Nhà nước quy định",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "229",
+        "start_page": 62,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2025_train",
+    "split": "dev",
+    "notes": "provenance: ALQAC_2025/train#train_alqac25_238"
+  },
+  {
+    "id": "alqac_0992",
+    "question": "Giá tài sản được xác định như thế nào nếu không có thoả thuận rõ ràng về giá?",
+    "answer": "xác định theo giá thị trường",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "433",
+        "start_page": 110,
+        "end_page": 110
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-81"
+  },
+  {
+    "id": "alqac_0996",
+    "question": "Bên mua được trả lãi như thế nào nếu bên mua đã trả tiền nhưng vật không được giao đồng bộ?",
+    "answer": "trả lãi đối với số tiền đã trả theo lãi suất thỏa thuận giữa các bên nhưng không được vượt quá mức lãi suất được quy định tại khoản 1 Điều 468 của Bộ luật này; nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này và yêu cầu bên bán bồi thường thiệt hại do giao vật không đồng bộ, kể từ thời điểm phải thực hiện hợp đồng cho đến khi vật được giao đồng bộ",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "438",
+        "start_page": 111,
+        "end_page": 112
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-85"
+  },
+  {
+    "id": "alqac_1000",
+    "question": "Thời điểm chịu rủi ro của bên bán như thế nào nếu tài sản trong hợp đồng mua bán phải đăng ký quyền sở hữu theo quy định của pháp luật?",
+    "answer": "cho đến khi hoàn thành thủ tục đăng ký",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "441",
+        "start_page": 112,
+        "end_page": 112
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-89"
+  },
+  {
+    "id": "alqac_1005",
+    "question": "Đối với mua bán quyền tài sản thì thời điểm chuyển quyền sở hữu là khi nào?",
+    "answer": "thời điểm bên mua nhận được giấy tờ về quyền sở hữu đối với quyền tài sản đó hoặc từ thời điểm đăng ký việc chuyển quyền sở hữu, nếu pháp luật có quy định",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "450",
+        "start_page": 114,
+        "end_page": 114
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-94"
+  },
+  {
+    "id": "alqac_1007",
+    "question": "Hợp đồng trao đổi tài sản là gì?",
+    "answer": "sự thỏa thuận giữa các bên, theo đó các bên giao tài sản và chuyển quyền sở hữu đối với tài sản cho nhau",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "455",
+        "start_page": 116,
+        "end_page": 116
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-96"
+  },
+  {
+    "id": "alqac_1009",
+    "question": "Bên vay có nghĩa vụ gì nếu không thể trả vật cùng loại đúng số lượng chất lượng?",
+    "answer": "có thể trả bằng tiền theo trị giá của vật đã vay tại địa điểm và thời điểm trả nợ, nếu được bên cho vay đồng ý",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "466",
+        "start_page": 118,
+        "end_page": 118
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-98"
+  },
+  {
+    "id": "alqac_1017",
+    "question": "Bên nhận gia công có trách nhiệm gì khi chậm giao sản phẩm mà có rủi ro đối với sản phẩm?",
+    "answer": "bồi thường thiệt hại xảy ra cho bên đặt gia công",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "548",
+        "start_page": 136,
+        "end_page": 136
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-106"
+  },
+  {
+    "id": "alqac_1020",
+    "question": "Nghĩa vụ của người chiếm hữu, người sử dụng tài sản, người được hưởng lợi về tài sản mà không có căn cứ pháp luật và không ngay tình?",
+    "answer": "hoàn trả hoa lợi, lợi tức thu được từ thời điểm chiếm hữu, sử dụng tài sản, được lợi về tài sản không có căn cứ pháp luật",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "581",
+        "start_page": 144,
+        "end_page": 144
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-109"
+  },
+  {
+    "id": "alqac_1021",
+    "question": "Thời hiệu yêu cầu bồi thường thiệt hại là bao lâu?",
+    "answer": "03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "588",
+        "start_page": 146,
+        "end_page": 146
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-110"
+  },
+  {
+    "id": "alqac_1025",
+    "question": "Từ chối nhận di sản cần được thực hiện khi nào?",
+    "answer": "trước thời điểm phân chia di sản",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "620",
+        "start_page": 154,
+        "end_page": 154
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-114"
+  },
+  {
+    "id": "alqac_1027",
+    "question": "Di chúc của người không biết chữ như thế nào là hợp pháp?",
+    "answer": "phải được người làm chứng lập thành văn bản và có công chứng hoặc chứng thực",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "630",
+        "start_page": 156,
+        "end_page": 156
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-116"
+  },
+  {
+    "id": "alqac_1029",
+    "question": "Phần bổ sung mâu thuẫn với một phần của di chúc đã lập thì phần nào có hiệu lực?",
+    "answer": "phần bổ sung",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "640",
+        "start_page": 158,
+        "end_page": 158
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-118"
+  },
+  {
+    "id": "alqac_1031",
+    "question": "Di chúc có hiệu lực khi nào?",
+    "answer": "từ thời điểm mở thừa kế",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "643",
+        "start_page": 159,
+        "end_page": 160
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-120"
+  },
+  {
+    "id": "alqac_1032",
+    "question": "Có được chia thừa kế di sản cho việc thờ cúng không?",
+    "answer": "không",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "645",
+        "start_page": 160,
+        "end_page": 160
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-121"
+  },
+  {
+    "id": "alqac_1076",
+    "question": "Giao dịch dân sự thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu theo quy định của pháp luật về giao dịch điện tử được coi là hình thức giao dịch dân sự nào?",
+    "answer": "giao dịch bằng văn bản",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "119",
+        "start_page": 33,
+        "end_page": 33
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-165"
+  },
+  {
+    "id": "alqac_1078",
+    "question": "Kể từ ngày được quy định tại các điểm từ a đến đ khoản 1 Điều 132 của bộ luật Dân sự 2015, thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu quy định tại các Điều 125, 126, 127, 128 và 129 của Bộ luật này là bao lâu?",
+    "answer": "02 năm",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "132",
+        "start_page": 36,
+        "end_page": 36
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-167"
+  },
+  {
+    "id": "alqac_1082",
+    "question": "Đại diện theo pháp luật của người con chưa thành niên là ai?",
+    "answer": "Cha, mẹ",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "136",
+        "start_page": 37,
+        "end_page": 38
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-171"
+  },
+  {
+    "id": "alqac_1084",
+    "question": "Đại diện theo pháp luật của người con đã thành niên có khó khăn trong nhận thức, làm chủ hành vi là ai?",
+    "answer": "Người do Tòa án chỉ định",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "136",
+        "start_page": 37,
+        "end_page": 38
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-173"
+  },
+  {
+    "id": "alqac_1088",
+    "question": "Theo luật về thời hạn, thời điểm tính thời hạn, khi khoảng thời gian diễn ra không liền nhau, nửa tháng được tính là?",
+    "answer": "mười lăm ngày",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "146",
+        "start_page": 41,
+        "end_page": 42
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-177"
+  },
+  {
+    "id": "alqac_1094",
+    "question": "Quyền sở hữu bao gồm quyền chiếm hữu, quyền sử dụng và quyền nào của chủ sở hữu theo quy định của luật?",
+    "answer": "quyền định đoạt tài sản",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "158",
+        "start_page": 45,
+        "end_page": 45
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-183"
+  },
+  {
+    "id": "alqac_1096",
+    "question": "Quyền sở hữu bao gồm quyền sử dụng, quyền định đoạt tài sản và quyền nào của chủ sở hữu theo quy định của luật?",
+    "answer": "quyền chiếm hữu",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "158",
+        "start_page": 45,
+        "end_page": 45
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-185"
+  },
+  {
+    "id": "alqac_1097",
+    "question": "Quyền khác đối với tài sản bao gồm quyền hưởng dụng, quyền bề mặt và quyền nào?",
+    "answer": "Quyền đối với bất động sản liền kề",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "159",
+        "start_page": 45,
+        "end_page": 46
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-186"
+  },
+  {
+    "id": "alqac_1102",
+    "question": "Việc chiếm hữu mà người chiếm hữu có căn cứ để tin rằng mình có quyền đối với tài sản đang chiếm hữu được gọi là gì?",
+    "answer": "Chiếm hữu ngay tình",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "180",
+        "start_page": 51,
+        "end_page": 51
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-191"
+  },
+  {
+    "id": "alqac_1104",
+    "question": "Người chiếm hữu ngay tình hay người chiếm hữu không ngay tình thì phải chứng minh?",
+    "answer": "người chiếm hữu không ngay tình",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "184",
+        "start_page": 51,
+        "end_page": 52
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-193"
+  },
+  {
+    "id": "alqac_1109",
+    "question": "Đất đai, tài nguyên nước, tài nguyên khoáng sản, nguồn lợi ở vùng biển, vùng trời, tài nguyên thiên nhiên khác và các tài sản do Nhà nước đầu tư, quản lý thuộc loại tài sản nào?",
+    "answer": "tài sản công thuộc sở hữu toàn dân",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "197",
+        "start_page": 54,
+        "end_page": 54
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-198"
+  },
+  {
+    "id": "alqac_1112",
+    "question": "Sở hữu của nhiều chủ thể đối với tài sản thuộc loại hình sở hữu nào?",
+    "answer": "Sở hữu chung",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "207",
+        "start_page": 55,
+        "end_page": 55
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-201"
+  },
+  {
+    "id": "alqac_1113",
+    "question": "Cùng với quy định của pháp luật hoặc tập quán, quyển sở hữu chung có thể được xác lập theo căn cứ nào?",
+    "answer": "theo thỏa thuận",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "208",
+        "start_page": 55,
+        "end_page": 56
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-202"
+  },
+  {
+    "id": "alqac_1117",
+    "question": "Quyền ưu tiên mua tài sản thuộc sở hữu chung của các chủ sở hữu chung đối với động sản kéo dài bao lâu?",
+    "answer": "01 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-206"
+  },
+  {
+    "id": "alqac_1122",
+    "question": "Trường hợp một trong các chủ sở hữu chung đối với động sản từ bỏ phần quyền sở hữu của mình thì phần quyền sở hữu đó thuộc về chủ thể nào?",
+    "answer": "các chủ sở hữu còn lại",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-211"
+  },
+  {
+    "id": "alqac_1123",
+    "question": "Trường hợp một trong các chủ sở hữu chung đối với động sản chết mà không có người thừa kế thì phần quyền sở hữu đó thuộc về chủ thể nào?",
+    "answer": "các chủ sở hữu còn lại",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "218",
+        "start_page": 58,
+        "end_page": 58
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-212"
+  },
+  {
+    "id": "alqac_1126",
+    "question": "Người tiến hành hoạt động kinh doanh hợp pháp có quyền sở hữu đối với tài sản có được từ hoạt động kinh doanh hợp pháp kể từ thời điểm nào?",
+    "answer": "thời điểm có được tài sản đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "222",
+        "start_page": 60,
+        "end_page": 60
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-215"
+  },
+  {
+    "id": "alqac_1128",
+    "question": "Người sử dụng tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo quy định của pháp luật, kể từ thời điểm nào?",
+    "answer": "thời điểm thu được hoa lợi, lợi tức đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "224",
+        "start_page": 60,
+        "end_page": 60
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-217"
+  },
+  {
+    "id": "alqac_1129",
+    "question": "Chủ sở hữu tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo thỏa thuận kể từ thời điểm \nnào?",
+    "answer": "thời điểm thu được hoa lợi, lợi tức đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "224",
+        "start_page": 60,
+        "end_page": 60
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-218"
+  },
+  {
+    "id": "alqac_1130",
+    "question": "Người sử dụng tài sản có quyền sở hữu đối với hoa lợi, lợi tức theo thỏa thuận kể từ thời điểm nào?",
+    "answer": "thời điểm thu được hoa lợi, lợi tức đó",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "224",
+        "start_page": 60,
+        "end_page": 60
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-219"
+  },
+  {
+    "id": "alqac_1137",
+    "question": "Tài sản vô chủ bị chôn giấu là tài sản thuộc di tích lịch sử - văn hóa theo quy định của Luật di sản văn hóa thì quyển sở hữu thuộc về chủ thể nào?",
+    "answer": "Nhà nước",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "229",
+        "start_page": 62,
+        "end_page": 62
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-226"
+  },
+  {
+    "id": "alqac_1145",
+    "question": "Sau bao lâu kể từ ngày thông báo công khai về gia súc bị thất lạc là gia súc thả rông theo tập quán thì quyền sở hữu đối với gia súc thuộc về người bắt được gia súc?",
+    "answer": "01 năm",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "231",
+        "start_page": 63,
+        "end_page": 63
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-234"
+  },
+  {
+    "id": "alqac_1146",
+    "question": "Sau bao lâu kể từ ngày thông báo công khai mà không có người đến nhận gia cẩm bị thất lạc thì quyền sở hữu đối với gia cầm thuộc về người bắt được?",
+    "answer": "01 tháng",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "232",
+        "start_page": 63,
+        "end_page": 64
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-235"
+  },
+  {
+    "id": "alqac_1147",
+    "question": "Chủ sở hữu được nhận lại gia \ncầm phải thực hiện nghĩa vụ gì với người bắt được gia cầm?",
+    "answer": "phải thanh toán tiền công nuôi giữ và chi phí khác cho người bắt được gia cầm",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "232",
+        "start_page": 63,
+        "end_page": 64
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-236"
+  },
+  {
+    "id": "alqac_1154",
+    "question": "Quyền đối với bất động sản liền kề có hiệu lực đối với những chủ thể nào?",
+    "answer": "mọi cá nhân, pháp nhân",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "247",
+        "start_page": 66,
+        "end_page": 66
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-243"
+  },
+  {
+    "id": "alqac_1355",
+    "question": "Theo Bộ luật dân sự 2015, ở nước Cộng hoà xã hội chủ nghĩa Việt Nam, quyền dân sự có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết vì các lý do nào?",
+    "answer": "quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội, đạo đức xã hội, sức khỏe của cộng đồng.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "2",
+        "start_page": 1,
+        "end_page": 1
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-444"
+  },
+  {
+    "id": "alqac_1361",
+    "question": "Theo Bộ luật dân sự 2015, trong quan hệ dân sự, việc hoà giải giữa các bên phù hợp với quy định của pháp luật có được khuyến khích hay không?",
+    "answer": "được khuyến khích.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "7",
+        "start_page": 2,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-450"
+  },
+  {
+    "id": "alqac_1364",
+    "question": "Theo Điều 9: Thực hiện quyền dân sự, trong Bộ luật dân sự 2015, việc cá nhân, pháp nhân không thực hiện quyền dân sự của mình không phải là căn cứ làm chấm dứt quyền, trừ trường hợp nào?",
+    "answer": "luật có quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "9",
+        "start_page": 3,
+        "end_page": 3
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-453"
+  },
+  {
+    "id": "alqac_1369",
+    "question": "Theo Bộ luật dân sự 2015, cá nhân, pháp nhân có quyền dân sự bị xâm phạm được bồi thường toàn bộ thiệt hại, trừ trường hợp các bên có thỏa thuận khác hoặc?",
+    "answer": "luật có quy định khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "13",
+        "start_page": 4,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-458"
+  },
+  {
+    "id": "alqac_1373",
+    "question": "Theo Điều 15, Bộ luật dân sự 2015, khi giải quyết yêu cầu bảo vệ quyền dân sự, Tòa án hoặc cơ quan có thẩm quyền khác có quyền gì?",
+    "answer": "hủy quyết định cá biệt trái pháp luật của cơ quan, tổ chức, người có thẩm quyền.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "15",
+        "start_page": 4,
+        "end_page": 4
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-462"
+  },
+  {
+    "id": "alqac_1375",
+    "question": "Theo Điều 16, Bộ luật dân sự 2015, năng lực pháp luật dân sự của cá nhân là gì?",
+    "answer": "khả năng của cá nhân có quyền dân sự và nghĩa vụ dân sự.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "16",
+        "start_page": 4,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-464"
+  },
+  {
+    "id": "alqac_1376",
+    "question": "Theo Điều 16, Bộ luật dân sự 2015, năng lực pháp luật dân sự của cá nhân tồn tại khi nào?",
+    "answer": "từ khi người đó sinh ra và chấm dứt khi người đó chết.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "16",
+        "start_page": 4,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-465"
+  },
+  {
+    "id": "alqac_1380",
+    "question": "Theo Bộ luật dân sự 2015, người thành niên là người như thế nào?",
+    "answer": "người từ đủ mười tám tuổi trở lên.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "20",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-469"
+  },
+  {
+    "id": "alqac_1387",
+    "question": "Theo Điều 24, Bộ luật dân sự 2015, công dân bị hạn chế năng lực hành vi dân sự khi nào?",
+    "answer": "nghiện ma túy, nghiện các chất kích thích khác dẫn đến phá tán tài sản của gia đình thì theo yêu cầu của người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, Tòa án có thể ra quyết định tuyên bố người này là người bị hạn chế năng lực hành vi dân sự.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "24",
+        "start_page": 6,
+        "end_page": 6
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-476"
+  },
+  {
+    "id": "alqac_1392",
+    "question": "Theo Điều 27, Bộ luật dân sự 2015, việc thay đổi họ của cá nhân có làm thay đổi, chấm dứt quyền, nghĩa vụ dân sự được xác lập theo họ cũ hay không?",
+    "answer": "không",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "27",
+        "start_page": 7,
+        "end_page": 8
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-481"
+  },
+  {
+    "id": "alqac_1395",
+    "question": "Mô tả quyền đối với quốc tịch theo Bộ luật dân sự 2015.",
+    "answer": "1. Cá nhân có quyền có quốc tịch.\n\n2. Việc xác định, thay đổi, nhập, thôi, trở lại quốc tịch Việt Nam do Luật quốc tịch Việt Nam quy định.\n\n3. Quyền của người không quốc tịch cư trú, sinh sống trên lãnh thổ Việt Nam được bảo đảm theo luật.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "31",
+        "start_page": 9,
+        "end_page": 9
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-484"
+  },
+  {
+    "id": "alqac_1396",
+    "question": "Theo Điều 32, Bộ luật dân sự 2015, cá nhân có quyền đối với hình ảnh của mình như thế nào?",
+    "answer": "Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý.\n\nViệc sử dụng hình ảnh của người khác vì mục đích thương mại thì phải trả thù lao cho người có hình ảnh, trừ trường hợp các bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "32",
+        "start_page": 9,
+        "end_page": 10
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-485"
+  },
+  {
+    "id": "alqac_1399",
+    "question": "Theo Điều 33, Bộ luật dân sự 2015, việc khám nghiệm tử thi được thực hiện khi thuộc các trường hợp nào?",
+    "answer": "a) Có sự đồng ý của người đó trước khi chết;\n\nb) Có sự đồng ý của cha, mẹ, vợ, chồng, con thành niên hoặc người giám hộ nếu không có ý kiến của người đó trước khi chết;\n\nc) Theo quyết định của người đứng đầu cơ sở khám bệnh, chữa bệnh hoặc của cơ quan nhà nước có thẩm quyền trong trường hợp luật quy định.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "33",
+        "start_page": 10,
+        "end_page": 11
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-488"
+  },
+  {
+    "id": "alqac_1400",
+    "question": "Theo Điều 34, Bộ luật dân sự 2015, danh dự, nhân phẩm, uy tín của cá nhân là?",
+    "answer": "bất khả xâm phạm và được pháp luật bảo vệ.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "34",
+        "start_page": 11,
+        "end_page": 11
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-489"
+  },
+  {
+    "id": "alqac_1401",
+    "question": "Theo Điều 34, Bộ luật dân sự 2015, cá nhân bị thông tin làm ảnh hưởng xấu đến danh dự, nhân phẩm, uy tín thì ngoài quyền yêu cầu bác bỏ thông tin đó còn có quyền gì?",
+    "answer": "yêu cầu người đưa ra thông tin xin lỗi, cải chính công khai và bồi thường thiệt hại.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "34",
+        "start_page": 11,
+        "end_page": 11
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-490"
+  },
+  {
+    "id": "alqac_1406",
+    "question": "Theo Bộ luật Dân sự năm 2015 tài sản hình thành trong tương lai bao gồm những loại tài sản nào?",
+    "answer": "Tài sản hình thành trong tương lai bao gồm:\n\na) Tài sản chưa hình thành;\n\nb) Tài sản đã hình thành nhưng chủ thể xác lập quyền sở hữu tài sản sau thời điểm xác lập giao dịch.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "108",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-495"
+  },
+  {
+    "id": "alqac_1409",
+    "question": "Bộ luật Dân sự năm 2015 quy định như thế nào về huỷ bỏ quyết định tuyên bố mất tích?",
+    "answer": "Khi người bị tuyên bố mất tích trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định hủy bỏ quyết định tuyên bố mất tích đối với người đó.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "70",
+        "start_page": 21,
+        "end_page": 22
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-498"
+  },
+  {
+    "id": "alqac_1410",
+    "question": "Bộ luật Dân sự năm 2015 quy định như thế nào về việc huỷ bỏ quyết định tuyên bố chết?",
+    "answer": "Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "73",
+        "start_page": 22,
+        "end_page": 23
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-499"
+  },
+  {
+    "id": "alqac_1412",
+    "question": "Theo Bộ luật Dân sự 2015, Quyền sở hữu, quyền khác đối với tài sản là bất động sản có được đăng ký tại cơ quan nhà nước có thẩm quyền không?",
+    "answer": "Quyền sở hữu, quyền khác đối với tài sản là bất động sản được đăng ký theo quy định của Bộ luật này và pháp luật về đăng ký tài sản.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "106",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-501; additional_data/ALQAC_2022_training_data/question#q-516"
+  },
+  {
+    "id": "alqac_1413",
+    "question": "Theo Bộ luật Dân sự năm 2015, Bất động sản bao gồm những loại nào?",
+    "answer": "Bất động sản bao gồm:\n\na) Đất đai;\n\nb) Nhà, công trình xây dựng gắn liền với đất đai;\n\nc) Tài sản khác gắn liền với đất đai, nhà, công trình xây dựng;\n\nd) Tài sản khác theo quy định của pháp luật.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "107",
+        "start_page": 31,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-502"
+  },
+  {
+    "id": "alqac_1416",
+    "question": "Bộ luật Dân sự 2015 quy định thế nào về tuyên bố mất tích?",
+    "answer": "1. Khi một người biệt tích 02 năm liền trở lên, mặc dù đã áp dụng đầy đủ các biện pháp thông báo, tìm kiếm theo quy định của pháp luật về tố tụng dân sự nhưng vẫn không có tin tức xác thực về việc người đó còn sống hay đã chết thì theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án có thể tuyên bố người đó mất tích.\n\nThời hạn 02 năm được tính từ ngày biết được tin tức cuối cùng về người đó; nếu không xác định được ngày có tin tức cuối cùng thì thời hạn này được tính từ ngày đầu tiên của tháng tiếp theo tháng có tin tức cuối cùng; nếu không xác định được ngày, tháng có tin tức cuối cùng thì thời hạn này được tính từ ngày đầu tiên của năm tiếp theo năm có tin tức cuối cùng.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "68",
+        "start_page": 21,
+        "end_page": 21
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-505"
+  },
+  {
+    "id": "alqac_1426",
+    "question": "Theo Bộ luật Dân sự 2015 “tài sản” được hiểu như thế nào và\nbao gồm những gì?",
+    "answer": "1. Tài sản là vật, tiền, giấy tờ có giá và quyền tài sản.\n\n2. Tài sản bao gồm bất động sản và động sản. Bất động sản và động sản có thể là tài sản hiện có và tài sản hình thành trong tương lai.",
+    "answer_type": "free_text",
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "105",
+        "start_page": 30,
+        "end_page": 31
+      }
+    ],
+    "question_type": "alqac",
+    "source": "alqac_2022_training",
+    "split": "dev",
+    "notes": "provenance: additional_data/ALQAC_2022_training_data/question#q-515"
+  },
+  {
+    "id": "sup-027",
+    "question": "Con trai 19 tuổi đã đủ tuổi kết hôn theo Luật Hôn nhân và gia đình 2014. Đúng hay sai?",
+    "answer": "Sai",
+    "answer_type": "true_false",
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "start_page": 5,
+        "end_page": 5
+      }
+    ],
+    "question_type": "alqac",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "trích: \"Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên\" (Điều 8 k1 a) | nguồn: https://hethongphapluat.com/luat-hon-nhan-va-gia-dinh-2014/dieu-8 ; cross-check https://thuvienphapluat.vn/van-ban/quyen-dan-su/luat-hon-nhan-va-gia-dinh-2014-238640.aspx | confidence: high"
+  },
+  {
+    "id": "civ-cmp-003",
+    "question": "Khi vợ hoặc chồng bị bệnh tâm thần và là nạn nhân bạo lực gia đình do bên kia gây ra, ai có quyền yêu cầu Tòa án giải quyết ly hôn và Tòa án cho ly hôn trong trường hợp đó khi nào?",
+    "answer": "Cha, mẹ hoặc người thân thích khác có quyền yêu cầu Tòa án giải quyết ly hôn (Điều 51 khoản 2). Tòa án cho ly hôn nếu có căn cứ chồng, vợ có hành vi bạo lực gia đình làm ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần của người kia (Điều 56 khoản 3).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Người có quyền yêu cầu: cha, mẹ, người thân thích khác (Điều 51 khoản 2)",
+      "Điều kiện cho ly hôn: có hành vi bạo lực gia đình ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần (Điều 56 khoản 3)"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "Cha, mẹ, người thân thích khác có quyền yêu cầu Tòa án giải quyết ly hôn khi một bên vợ, chồng do bị bệnh tâm thần hoặc mắc bệnh khác mà không thể"
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "56",
+        "clause": "3",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "Trong trường hợp có yêu cầu ly hôn theo quy định tại khoản 2 Điều 51 của Luật này thì Tòa án giải quyết cho ly hôn nếu có căn cứ về việc chồng, vợ có hành vi bạo lực gia đình làm ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần của người kia."
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Điều 56 khoản 3 dẫn chiếu Điều 51 khoản 2; cần cả hai để trả lời đủ."
+  },
+  {
+    "id": "civ-cmp-006",
+    "question": "Hoa lợi, lợi tức phát sinh từ tài sản riêng của vợ hoặc chồng trong thời kỳ hôn nhân là tài sản chung hay tài sản riêng?",
+    "answer": "Về nguyên tắc là tài sản chung (Điều 33 khoản 1; Điều 43 khoản 2 dẫn chiếu Điều 33 khoản 1). Ngoại lệ: sau khi chia tài sản chung, hoa lợi, lợi tức phát sinh từ tài sản riêng là tài sản riêng, trừ khi vợ chồng thỏa thuận khác (Điều 40 khoản 1).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Nguyên tắc: là tài sản chung (Điều 33 khoản 1)",
+      "Điều 43 khoản 2 dẫn chiếu Điều 33 khoản 1 và Điều 40 khoản 1",
+      "Ngoại lệ: sau khi chia tài sản chung thì là tài sản riêng, trừ khi có thỏa thuận khác (Điều 40 khoản 1)"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "33",
+        "clause": "1",
+        "start_page": 10,
+        "end_page": 11,
+        "quote": "Tài sản chung của vợ chồng gồm tài sản do vợ, chồng tạo ra, thu nhập do lao động, hoạt động sản xuất, kinh doanh, hoa lợi, lợi tức phát sinh từ tài sản riêng"
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "43",
+        "clause": "2",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "Hoa lợi, lợi tức phát sinh từ tài sản riêng trong thời kỳ hôn nhân được thực hiện theo quy định tại khoản 1 Điều 33 và khoản 1 Điều 40 của Luật này."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "40",
+        "clause": "1",
+        "start_page": 12,
+        "end_page": 13,
+        "quote": "Trong trường hợp chia tài sản chung của vợ chồng thì phần tài sản được chia, hoa lợi, lợi tức phát sinh từ tài sản riêng của mỗi bên sau khi chia tài sản chung là tài sản riêng của vợ, chồng, trừ trường hợp vợ chồng có thỏa thuận khác. Phần tài sản còn lại không chia vẫn là tài sản chung của vợ chồng."
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Quy tắc (Điều 33) và ngoại lệ (Điều 40) liên kết qua Điều 43 khoản 2."
+  },
+  {
+    "id": "civ-cmp-007",
+    "question": "Vợ chồng muốn chia tài sản chung trong thời kỳ hôn nhân thì thỏa thuận phải lập dưới hình thức nào, và việc chia có hiệu lực từ thời điểm nào?",
+    "answer": "Thỏa thuận chia tài sản chung phải lập thành văn bản, được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2). Hiệu lực từ thời điểm vợ chồng thỏa thuận và ghi trong văn bản; nếu không ghi thì tính từ ngày lập văn bản (Điều 39 khoản 1). Nếu tài sản được chia mà pháp luật yêu cầu giao dịch phải theo hình thức nhất định thì việc chia có hiệu lực từ thời điểm thỏa thuận tuân thủ hình thức đó (Điều 39 khoản 2); nếu Tòa án chia thì hiệu lực từ ngày bản án, quyết định có hiệu lực pháp luật (Điều 39 khoản 3).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Hình thức: văn bản, công chứng theo yêu cầu hoặc theo luật (Điều 38 khoản 2)",
+      "Hiệu lực: theo thời điểm ghi trong văn bản, nếu không ghi thì từ ngày lập văn bản (Điều 39 khoản 1)",
+      "Điều 39 khoản 2: tài sản phải theo hình thức nhất định thì hiệu lực từ khi tuân thủ hình thức đó"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "38",
+        "clause": "2",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "39",
+        "clause": "1",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "Thời điểm có hiệu lực của việc chia tài sản chung của vợ chồng là thời điểm do vợ chồng thỏa thuận và được ghi trong văn bản; nếu trong văn bản không xác định thời điểm có hiệu lực thì thời điểm có hiệu lực được tính từ ngày lập văn bản."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "39",
+        "clause": "2",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "thì việc chia tài sản chung của vợ chồng có hiệu lực từ thời điểm việc thỏa thuận tuân thủ hình thức mà pháp luật quy định"
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Hình thức (Điều 38) và thời điểm có hiệu lực (Điều 39)."
+  },
+  {
+    "id": "civ-cmp-008",
+    "question": "Nếu bên nhận đặt cọc từ chối giao kết hợp đồng thì phải làm gì, và nếu bên thuê đã ký cược mà tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về ai?",
+    "answer": "Bên nhận đặt cọc từ chối giao kết phải trả lại tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đó, trừ khi có thỏa thuận khác (Điều 328). Với ký cược, nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê (Điều 329).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Đặt cọc: bên nhận từ chối phải trả lại tài sản cọc và một khoản tương đương giá trị đó",
+      "Ký cược: tài sản thuê không còn thì tài sản ký cược thuộc bên cho thuê",
+      "Điều 328 và Điều 329 BLDS"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "328",
+        "clause": "2",
+        "start_page": 85,
+        "end_page": 86,
+        "quote": "nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "329",
+        "clause": "2",
+        "start_page": 86,
+        "end_page": 86,
+        "quote": "Trường hợp tài sản thuê được trả lại thì bên thuê được nhận lại tài sản ký cược sau khi trả tiền thuê; nếu bên thuê không trả lại tài sản thuê thì bên cho thuê có quyền đòi lại tài sản thuê; nếu tài sản thuê không còn để trả lại thì tài sản ký cược thuộc về bên cho thuê."
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "So sánh hậu quả pháp lý của hai biện pháp bảo đảm: đặt cọc và ký cược."
+  },
+  {
+    "id": "civ-cmp-009",
+    "question": "Di chúc miệng chỉ được lập trong trường hợp nào, khi nào thì được coi là hợp pháp và khi nào mặc nhiên bị hủy bỏ?",
+    "answer": "Chỉ lập khi tính mạng bị đe dọa và không thể lập văn bản. Hợp pháp nếu ý chí cuối cùng được thể hiện trước mặt ít nhất hai người làm chứng (Điều 630 khoản 5). Sau 03 tháng mà người lập còn sống, minh mẫn, sáng suốt thì mặc nhiên bị hủy bỏ (Điều 629).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Điều kiện lập: tính mạng bị đe dọa, không thể lập văn bản",
+      "Hợp pháp: trước mặt ít nhất hai người làm chứng (Điều 630 khoản 5)",
+      "Mặc nhiên hủy bỏ sau 03 tháng nếu người lập còn sống, minh mẫn, sáng suốt (Điều 629 khoản 2)"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "629",
+        "clause": "1-2",
+        "start_page": 155,
+        "end_page": 156,
+        "quote": "Trường hợp tính mạng một người bị cái chết đe dọa và không thể lập di chúc bằng văn bản thì có thể lập di chúc miệng. 2. Sau 03 tháng, kể từ thời điểm di chúc miệng mà người lập di chúc còn sống, minh mẫn, sáng suốt thì di chúc miệng mặc nhiên bị hủy bỏ."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "630",
+        "clause": "5",
+        "start_page": 156,
+        "end_page": 156,
+        "quote": "Di chúc miệng được coi là hợp pháp nếu người di chúc miệng thể hiện ý chí cuối cùng của mình trước mặt ít nhất hai người làm chứng"
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Điều 629 (điều kiện lập, hủy bỏ) kết hợp Điều 630 (điều kiện hợp pháp)."
+  },
+  {
+    "id": "civ-cmp-013",
+    "question": "Thời hạn giải quyết việc đăng ký kết hôn có yếu tố nước ngoài tại Việt Nam và thời hạn giải quyết việc nhận cha, mẹ, con khác nhau thế nào khi cần xác minh thêm?",
+    "answer": "Cả hai đều không quá 25 ngày kể từ ngày nhận đủ hồ sơ hợp lệ và lệ phí. Khi cần xác minh, đăng ký kết hôn tại Việt Nam được kéo dài thêm không quá 10 ngày (Điều 22 khoản 1), còn nhận cha, mẹ, con được kéo dài thêm không quá 10 ngày làm việc (Điều 33).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Cả hai: không quá 25 ngày",
+      "Kết hôn (Điều 22): kéo dài thêm không quá 10 ngày khi xác minh",
+      "Nhận cha, mẹ, con (Điều 33): kéo dài thêm không quá 10 ngày làm việc"
+    ],
+    "evidence": [
+      {
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "law_id": "126/2014/NĐ-CP",
+        "article_id": "22",
+        "clause": "1",
+        "start_page": 8,
+        "end_page": 8,
+        "quote": "Thời hạn giải quyết việc đăng ký kết hôn tại Việt Nam không quá 25 ngày, kể từ ngày Sở Tư pháp nhận đủ hồ sơ hợp lệ và lệ phí. Trường hợp Sở Tư pháp yêu cầu cơ quan công an xác minh theo quy định tại Khoản 2 Điều 23 của Nghị định này thì thời hạn được kéo dài thêm không quá 10 ngày."
+      },
+      {
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "law_id": "126/2014/NĐ-CP",
+        "article_id": "33",
+        "start_page": 15,
+        "end_page": 15,
+        "quote": "Thời hạn giải quyết việc nhận cha, mẹ, con không quá 25 ngày, kể từ ngày Sở Tư pháp, Cơ quan đại diện nhận đủ hồ sơ hợp lệ và lệ phí. Trường hợp cần xác minh theo quy định tại Khoản 3 Điều 34 hoặc Điểm a Khoản 1 Điều 35 của Nghị định này thì thời hạn trên được kéo dài thêm không quá 10 ngày làm việc."
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "So sánh hai thời hạn trong NĐ 126/2014 (cùng 25 ngày nhưng gia hạn tính khác nhau: 'ngày' và 'ngày làm việc')."
+  },
+  {
+    "id": "civ-cmp-014",
+    "question": "Vợ chồng đã có thỏa thuận chế độ tài sản muốn sửa đổi thì làm theo hình thức nào và thỏa thuận sửa đổi có hiệu lực từ khi nào?",
+    "answer": "Thỏa thuận sửa đổi, bổ sung chế độ tài sản áp dụng hình thức như Điều 47 (Điều 49 khoản 2), tức là văn bản có công chứng hoặc chứng thực. Thỏa thuận sửa đổi có hiệu lực từ ngày được công chứng hoặc chứng thực (Điều 18 khoản 1 NĐ 126/2014).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Hình thức theo Điều 47: văn bản có công chứng hoặc chứng thực",
+      "Có hiệu lực từ ngày được công chứng hoặc chứng thực (NĐ 126 Điều 18)"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "49",
+        "clause": "1-2",
+        "start_page": 15,
+        "end_page": 15,
+        "quote": "Vợ chồng có quyền sửa đổi, bổ sung thỏa thuận về chế độ tài sản. 2. Hình thức sửa đổi, bổ sung nội dung của thỏa thuận về chế độ tài sản theo thỏa thuận được áp dụng theo quy định tại Điều 47 của Luật này."
+      },
+      {
+        "file": "guid_126-2014-ND-CP_huong-dan-luat-hon-nhan-gia-dinh.pdf",
+        "law_id": "126/2014/NĐ-CP",
+        "article_id": "18",
+        "clause": "1",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "Thỏa thuận sửa đổi, bổ sung nội dung của chế độ tài sản của vợ chồng có hiệu lực từ ngày được công chứng hoặc chứng thực."
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "47",
+        "clause": null,
+        "start_page": 14,
+        "end_page": 15,
+        "quote": "bằng hình thức văn bản có công chứng hoặc chứng thực"
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Kết hợp HNGĐ Điều 49 và NĐ 126 Điều 18 về sửa đổi thỏa thuận chế độ tài sản."
+  },
+  {
+    "id": "civ-cmp-015",
+    "question": "Lãi suất vay theo thỏa thuận bị giới hạn ở mức nào, và lãi do chậm trả tiền được xác định ra sao?",
+    "answer": "Lãi suất theo thỏa thuận không được vượt 20%/năm của khoản vay, trừ khi luật khác quy định (Điều 468 khoản 1). Lãi chậm trả tiền theo thỏa thuận cũng không vượt mức đó; không có thỏa thuận thì áp dụng khoản 2 Điều 468 (Điều 357 khoản 2).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Trần lãi suất vay: 20%/năm (Điều 468 khoản 1)",
+      "Lãi chậm trả theo thỏa thuận, không vượt trần (Điều 357 khoản 2)",
+      "Không có thỏa thuận: áp dụng khoản 2 Điều 468"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "1",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "357",
+        "clause": "2",
+        "start_page": 92,
+        "end_page": 92,
+        "quote": "Lãi suất phát sinh do chậm trả tiền được xác định theo thỏa thuận của các bên nhưng không được vượt quá mức lãi suất được quy định tại khoản 1 Điều 468 của Bộ luật này; nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này."
+      }
+    ],
+    "question_type": "compare",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Điều 357 dẫn chiếu Điều 468; cần cả hai để trả lời."
+  },
+  {
+    "id": "civ-ev-004",
+    "question": "Tôi vay tiền của anh bạn ở tỉnh khác và hai bên chưa nói rõ sẽ trả nợ ở đâu. Vậy tôi phải trả nợ ở đâu?",
+    "answer": "Trả tại nơi cư trú của bên cho vay (hoặc nơi đặt trụ sở nếu là tổ chức), trừ khi hai bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "nơi cư trú của bên cho vay"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "466",
+        "clause": "3",
+        "start_page": 118,
+        "end_page": 118,
+        "quote": "3. Địa điểm trả nợ là nơi cư trú hoặc nơi đặt trụ sở của bên cho vay, trừ trường hợp có thỏa thuận khác."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-005",
+    "question": "Tôi thuê một máy phát điện của một cửa hàng, hai bên không nói thuê bao lâu và cũng không thể suy ra từ mục đích thuê. Khi nào mỗi bên có thể dừng hợp đồng?",
+    "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "bất cứ lúc nào",
+      "trước một thời gian hợp lý"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "474",
+        "clause": "2",
+        "start_page": 120,
+        "end_page": 120,
+        "quote": "2. Trường hợp các bên không thỏa thuận về thời hạn thuê và thời hạn thuê không thể xác định được theo mục đích thuê thì mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-007",
+    "question": "Tôi thuê một chiếc máy ảnh, lúc trả lại thì máy bị xuống cấp nhiều so với lúc nhận. Chủ máy có quyền đòi tôi điều gì?",
+    "answer": "Bên thuê phải trả lại tài sản trong tình trạng như khi nhận; nếu giá trị bị giảm sút thì chủ có quyền yêu cầu bồi thường thiệt hại, trừ phần hao mòn tự nhiên.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "bồi thường thiệt hại",
+      "trừ phần hao mòn tự nhiên"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "482",
+        "clause": "1",
+        "start_page": 121,
+        "end_page": 122,
+        "quote": "1. Bên thuê phải trả lại tài sản thuê trong tình trạng như khi nhận, trừ hao mòn tự nhiên hoặc theo đúng như tình trạng đã thỏa thuận; nếu giá trị của tài sản thuê bị giảm sút so với tình trạng khi nhận thì bên cho thuê có quyền yêu cầu bồi thường thiệt hại, trừ hao mòn tự nhiên."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-010",
+    "question": "Mẹ tôi lớn tuổi, đầu óc lúc tỉnh lúc lẫn, không còn tự quyết định được mọi việc nhưng chưa đến mức mất hẳn khả năng. Có cách nào để pháp luật hỗ trợ bà?",
+    "answer": "Theo yêu cầu của người có quyền, lợi ích liên quan, Tòa án dựa trên kết luận giám định pháp y tâm thần có thể tuyên bố bà là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "giám định pháp y tâm thần",
+      "chỉ định người giám hộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "23",
+        "clause": "1",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "theo yêu cầu của người này, người có quyền, lợi ích liên quan hoặc của cơ quan, tổ chức hữu quan, trên cơ sở kết luận giám định pháp y tâm thần, Tòa án ra quyết định tuyên bố người này là người có khó khăn trong nhận thức, làm chủ hành vi và chỉ định người giám hộ, xác định quyền, nghĩa vụ của người giám hộ."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-012",
+    "question": "Cây mít nhà hàng xóm mọc cành sang sân nhà tôi, che hết nắng. Theo luật thì phần cành cây vượt qua ranh giới phải xử lý thế nào?",
+    "answer": "Phần rễ, cành cây vượt quá ranh giới phải được xén, cắt, tỉa bỏ, trừ khi hai bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "xén, cắt, tỉa"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "175",
+        "clause": "2",
+        "start_page": 49,
+        "end_page": 49,
+        "quote": "Người sử dụng đất chỉ được trồng cây và làm các việc khác trong khuôn viên đất thuộc quyền sử dụng của mình và theo ranh giới đã được xác định; nếu rễ cây, cành cây vượt quá ranh giới thì phải xén rễ, cắt, tỉa cành phần vượt quá, trừ trường hợp có thỏa thuận khác."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-016",
+    "question": "Bố tôi lập di chúc để toàn bộ tài sản cho người em trai của ông, không cho mẹ tôi gì cả. Mẹ tôi có còn được hưởng chút nào không?",
+    "answer": "Có. Vợ vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật, nếu không được cho hưởng hoặc được cho ít hơn mức đó.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "hai phần ba suất"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "644",
+        "clause": "1",
+        "start_page": 160,
+        "end_page": 160,
+        "quote": "Những người sau đây vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật nếu di sản được chia theo pháp luật, trong trường hợp họ không được người lập di chúc cho hưởng di sản hoặc chỉ cho hưởng phần di sản ít hơn hai phần ba suất đó: a) Con chưa thành niên, cha, mẹ, vợ, chồng; b) Con thành niên mà không có khả năng lao động."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-017",
+    "question": "Con gái tôi 16 tuổi, sắp phải phẫu thuật nặng nên muốn lập di chúc. Cháu có được lập không và cần điều kiện gì?",
+    "answer": "Được, nhưng di chúc phải lập thành văn bản và phải được cha, mẹ hoặc người giám hộ đồng ý về việc lập di chúc.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "lập thành văn bản",
+      "cha, mẹ hoặc người giám hộ đồng ý"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "630",
+        "clause": "2",
+        "start_page": 156,
+        "end_page": 156,
+        "quote": "2. Di chúc của người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi phải được lập thành văn bản và phải được cha, mẹ hoặc người giám hộ đồng ý về việc lập di chúc."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-018",
+    "question": "Bà ngoại mất để lại căn nhà, tôi không muốn nhận phần thừa kế của mình. Tôi phải làm thủ tục thế nào và trước thời điểm nào?",
+    "answer": "Phải lập văn bản từ chối gửi đến người quản lý di sản, những người thừa kế khác, người được giao phân chia di sản; và phải thể hiện trước thời điểm phân chia di sản.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "lập văn bản",
+      "trước thời điểm phân chia di sản"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "620",
+        "clause": "2-3",
+        "start_page": 154,
+        "end_page": 154,
+        "quote": "2. Việc từ chối nhận di sản phải được lập thành văn bản và gửi đến người quản lý di sản, những người thừa kế khác, người được giao nhiệm vụ phân chia di sản để biết. 3. Việc từ chối nhận di sản phải được thể hiện trước thời điểm phân chia di sản."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-020",
+    "question": "Tôi bị người khác gây tai nạn làm hỏng xe và tôi biết rõ người gây ra. Tối đa bao lâu thì tôi phải khởi kiện đòi bồi thường, tính từ khi nào?",
+    "answer": "Thời hiệu khởi kiện là 03 năm, kể từ ngày người bị thiệt hại biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "03 năm",
+      "biết hoặc phải biết"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "588",
+        "start_page": 146,
+        "end_page": 146,
+        "quote": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-021",
+    "question": "Con trai tôi 12 tuổi đá bóng làm vỡ cửa kính nhà hàng xóm. Ai phải đền?",
+    "answer": "Con chưa đủ 15 tuổi mà còn cha, mẹ thì cha, mẹ phải bồi thường toàn bộ; nếu tài sản của cha mẹ không đủ mà con có tài sản riêng thì lấy tài sản đó bồi thường phần còn thiếu.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "cha, mẹ phải bồi thường toàn bộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "586",
+        "clause": "2",
+        "start_page": 145,
+        "end_page": 146,
+        "quote": "Người chưa đủ mười lăm tuổi gây thiệt hại mà còn cha, mẹ thì cha, mẹ phải bồi thường toàn bộ thiệt hại; nếu tài sản của cha, mẹ không đủ để bồi thường mà con chưa thành niên gây thiệt hại có tài sản riêng thì lấy tài sản đó để bồi thường phần còn thiếu, trừ trường hợp quy định tại Điều 599 của Bộ luật này."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-022",
+    "question": "Con tôi 9 tuổi vô tình làm bạn bị thương khi đang học trên lớp. Nhà trường hay gia đình tôi phải bồi thường?",
+    "answer": "Nhà trường đang trực tiếp quản lý phải bồi thường; nếu trường chứng minh được mình không có lỗi trong quản lý thì cha, mẹ hoặc người giám hộ của học sinh phải bồi thường.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Nhà trường đang trực tiếp quản lý phải bồi thường",
+      "không có lỗi trong quản lý"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "599",
+        "clause": "1",
+        "start_page": 149,
+        "end_page": 149,
+        "quote": "1. Người chưa đủ mười lăm tuổi trong thời gian trường học trực tiếp quản lý mà gây thiệt hại thì trường học phải bồi thường thiệt hại xảy ra."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "599",
+        "clause": "3",
+        "start_page": 149,
+        "end_page": 149,
+        "quote": "3. Trường học, bệnh viện, pháp nhân khác quy định tại khoản 1 và khoản 2 Điều này không phải bồi thường nếu chứng minh được mình không có lỗi trong quản lý; trong trường hợp này, cha, mẹ, người giám hộ của người dưới mười lăm tuổi, người mất năng lực hành vi dân sự phải bồi thường."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-024",
+    "question": "Bố tôi muốn cho tôi căn nhà đã có sổ đỏ bằng một tờ giấy viết tay có hai bên ký. Việc tặng cho này có giá trị không, khi nào có hiệu lực?",
+    "answer": "Giấy viết tay không có công chứng, chứng thực thì chưa đáp ứng yêu cầu hình thức: tặng cho bất động sản phải lập thành văn bản có công chứng, chứng thực hoặc phải đăng ký nếu bất động sản phải đăng ký quyền sở hữu (nhà đã có sổ đỏ thuộc trường hợp này). Hợp đồng tặng cho có hiệu lực kể từ thời điểm đăng ký.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "văn bản có công chứng, chứng thực hoặc phải đăng ký",
+      "hiệu lực từ thời điểm đăng ký"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "459",
+        "clause": "1",
+        "start_page": 116,
+        "end_page": 117,
+        "quote": "1. Tặng cho bất động sản phải được lập thành văn bản có công chứng, chứng thực hoặc phải đăng ký, nếu bất động sản phải đăng ký quyền sở hữu theo quy định của luật."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "459",
+        "clause": "2",
+        "start_page": 116,
+        "end_page": 117,
+        "quote": "2. Hợp đồng tặng cho bất động sản có hiệu lực kể từ thời điểm đăng ký; nếu bất động sản không phải đăng ký quyền sở hữu thì hợp đồng tặng cho có hiệu lực kể từ thời điểm chuyển giao tài sản."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-028",
+    "question": "Trước khi cưới tôi đã có căn nhà đứng tên mình, và sau cưới lại được bố mẹ tặng riêng một mảnh đất. Hai tài sản này là của chung hay riêng của tôi?",
+    "answer": "Đều là tài sản riêng: tài sản có trước khi kết hôn và tài sản được thừa kế riêng, tặng cho riêng trong thời kỳ hôn nhân là tài sản riêng của vợ, chồng.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "tài sản có trước khi kết hôn",
+      "tặng cho riêng"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "43",
+        "clause": "1",
+        "start_page": 13,
+        "end_page": 13,
+        "quote": "1. Tài sản riêng của vợ, chồng gồm tài sản mà mỗi người có trước khi kết hôn; tài sản được thừa kế riêng, được tặng cho riêng trong thời kỳ hôn nhân;"
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-029",
+    "question": "Vợ tôi đang mang thai 5 tháng, tôi muốn nộp đơn xin ly hôn thì có được không?",
+    "answer": "Không. Chồng không có quyền yêu cầu ly hôn khi vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "chồng không có quyền yêu cầu ly hôn",
+      "vợ đang có thai"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "clause": "3",
+        "start_page": 15,
+        "end_page": 16,
+        "quote": "3. Chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-030",
+    "question": "Vợ chồng tôi đều muốn ly hôn êm thấm, đã thống nhất việc chia tài sản và nuôi con. Khi nào Tòa án sẽ công nhận cho thuận tình ly hôn?",
+    "answer": "Khi Tòa thấy hai bên thật sự tự nguyện ly hôn và đã thỏa thuận về chia tài sản, nuôi dưỡng con, bảo đảm quyền lợi chính đáng của vợ và con.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "thật sự tự nguyện",
+      "quyền lợi chính đáng của vợ và con"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "55",
+        "start_page": 16,
+        "end_page": 16,
+        "quote": "Trong trường hợp vợ chồng cùng yêu cầu ly hôn, nếu xét thấy hai bên thật sự tự nguyện ly hôn và đã thỏa thuận về việc chia tài sản, việc trông nom, nuôi dưỡng, chăm sóc, giáo dục con trên cơ sở bảo đảm quyền lợi chính đáng của vợ và con thì Tòa án công nhận thuận tình ly hôn;"
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-031",
+    "question": "Tòa án vừa tuyên cho vợ chồng tôi ly hôn. Từ thời điểm nào thì quan hệ hôn nhân của chúng tôi chính thức chấm dứt?",
+    "answer": "Kể từ ngày bản án, quyết định ly hôn của Tòa án có hiệu lực pháp luật.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "ngày bản án, quyết định ly hôn của Tòa án có hiệu lực pháp luật"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "57",
+        "clause": "1",
+        "start_page": 17,
+        "end_page": 17,
+        "quote": "1. Quan hệ hôn nhân chấm dứt kể từ ngày bản án, quyết định ly hôn của Tòa án có hiệu lực pháp luật."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-032",
+    "question": "Ly hôn rồi, vợ chồng tôi không thỏa thuận được ai nuôi bé 9 tuổi. Tòa sẽ dựa vào gì để giao con, và có hỏi ý kiến con không?",
+    "answer": "Tòa giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "quyền lợi về mọi mặt của con",
+      "từ đủ 07 tuổi"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "81",
+        "clause": "2",
+        "start_page": 24,
+        "end_page": 24,
+        "quote": "trường hợp không thỏa thuận được thì Tòa án quyết định giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; nếu con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-034",
+    "question": "Sau ly hôn tôi phải cấp dưỡng cho con. Nếu hai bên không đồng ý với nhau thì mức cấp dưỡng được quyết định thế nào?",
+    "answer": "Hai bên thỏa thuận dựa trên thu nhập, khả năng thực tế của người cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng; không thỏa thuận được thì yêu cầu Tòa án giải quyết.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "thu nhập, khả năng thực tế",
+      "yêu cầu Tòa án giải quyết"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "116",
+        "clause": "1",
+        "start_page": 34,
+        "end_page": 34,
+        "quote": "1. Mức cấp dưỡng do người có nghĩa vụ cấp dưỡng và người được cấp dưỡng hoặc người giám hộ của người đó thỏa thuận căn cứ vào thu nhập, khả năng thực tế của người có nghĩa vụ cấp dưỡng và nhu cầu thiết yếu của người được cấp dưỡng; nếu không thỏa thuận được thì yêu cầu Tòa án giải quyết."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-035",
+    "question": "Mẹ tôi già yếu, không đi làm được và không có tài sản, còn tôi đã lập gia đình ở riêng. Tôi có bắt buộc phải cấp dưỡng cho mẹ không?",
+    "answer": "Có. Con đã thành niên không sống chung với cha, mẹ có nghĩa vụ cấp dưỡng khi cha, mẹ không có khả năng lao động và không có tài sản để tự nuôi mình.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "nghĩa vụ cấp dưỡng",
+      "không có khả năng lao động và không có tài sản"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "111",
+        "start_page": 33,
+        "end_page": 33,
+        "quote": "Con đã thành niên không sống chung với cha, mẹ có nghĩa vụ cấp dưỡng cho cha, mẹ trong trường hợp cha, mẹ không có khả năng lao động và không có tài sản để tự nuôi mình."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-ev-040",
+    "question": "Sau ly hôn, căn nhà là tài sản riêng của chồng cũ nhưng tôi không có chỗ ở nào khác. Tôi có được ở lại tạm không?",
+    "answer": "Có thể: người có khó khăn về chỗ ở được lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ khi các bên có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "06 tháng",
+      "từ ngày quan hệ hôn nhân chấm dứt"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "63",
+        "start_page": 19,
+        "end_page": 19,
+        "quote": "Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ ở thì được quyền lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ trường hợp các bên có thỏa thuận khác."
+      }
+    ],
+    "question_type": "everyday",
+    "history": [],
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv01#1",
+    "question": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+    "answer": "Không hoàn toàn. 2%/tháng tương đương 24%/năm, vượt giới hạn 20%/năm; phần lãi vượt quá mức này không có hiệu lực.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "20%/năm",
+      "không có hiệu lực"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "1",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "1",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "Trường hợp lãi suất theo thỏa thuận vượt quá lãi suất giới hạn được quy định tại khoản này thì mức lãi suất vượt quá không có hiệu lực."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [],
+    "standalone_rewrite": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv01#2",
+    "question": "Nếu hai bên chỉ nói là có tính lãi mà không ghi rõ lãi bao nhiêu rồi sau đó tranh chấp thì sao?",
+    "answer": "Lãi suất được xác định bằng 50% mức lãi suất giới hạn 20%/năm, tức 10%/năm, tính tại thời điểm trả nợ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "50% mức lãi suất giới hạn",
+      "10%/năm"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "2",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "2. Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "1",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay"
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+        "answer": "Không hoàn toàn. 2%/tháng tương đương 24%/năm, vượt giới hạn 20%/năm; phần lãi vượt quá mức này không có hiệu lực."
+      }
+    ],
+    "standalone_rewrite": "Nếu hợp đồng vay có thỏa thuận trả lãi nhưng không xác định rõ lãi suất và có tranh chấp thì lãi suất được tính thế nào?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv01#3",
+    "question": "Còn nếu cho vay không tính lãi mà đến hạn người ta không trả thì tôi có đòi lãi được không?",
+    "answer": "Có. Bên cho vay có quyền yêu cầu lãi theo mức tại khoản 2 Điều 468 (50% lãi suất giới hạn) trên số tiền chậm trả, tương ứng thời gian chậm trả, trừ khi có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "quyền yêu cầu lãi",
+      "khoản 2 Điều 468",
+      "trên số tiền chậm trả"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "466",
+        "clause": "4",
+        "start_page": 118,
+        "end_page": 118,
+        "quote": "4. Trường hợp vay không có lãi mà khi đến hạn bên vay không trả nợ hoặc trả không đầy đủ thì bên cho vay có quyền yêu cầu trả tiền lãi với mức lãi suất theo quy định tại khoản 2 Điều 468 của Bộ luật này trên số tiền chậm trả tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác hoặc luật có quy định khác."
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "2",
+        "start_page": 118,
+        "end_page": 119,
+        "quote": "2. Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+        "answer": "Không hoàn toàn. 2%/tháng tương đương 24%/năm, vượt giới hạn 20%/năm; phần lãi vượt quá mức này không có hiệu lực."
+      },
+      {
+        "question": "Nếu hai bên chỉ nói là có tính lãi mà không ghi rõ lãi bao nhiêu rồi sau đó tranh chấp thì sao?",
+        "answer": "Lãi suất được xác định bằng 50% mức lãi suất giới hạn 20%/năm, tức 10%/năm, tính tại thời điểm trả nợ."
+      }
+    ],
+    "standalone_rewrite": "Nếu hợp đồng vay không có lãi mà đến hạn bên vay không trả nợ thì bên cho vay có quyền đòi lãi không và tính thế nào?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv01#4",
+    "question": "Thế khi đã đến hạn, việc trả nợ diễn ra ở đâu nếu hai bên không nói gì?",
+    "answer": "Địa điểm trả nợ là nơi cư trú hoặc nơi đặt trụ sở của bên cho vay, trừ khi có thỏa thuận khác.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "nơi cư trú hoặc nơi đặt trụ sở của bên cho vay"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "466",
+        "clause": "3",
+        "start_page": 118,
+        "end_page": 118,
+        "quote": "3. Địa điểm trả nợ là nơi cư trú hoặc nơi đặt trụ sở của bên cho vay, trừ trường hợp có thỏa thuận khác."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi cho người quen vay 100 triệu và hai bên thỏa thuận lãi 2%/tháng. Mức lãi này có được không?",
+        "answer": "Không hoàn toàn. 2%/tháng tương đương 24%/năm, vượt giới hạn 20%/năm; phần lãi vượt quá mức này không có hiệu lực."
+      },
+      {
+        "question": "Nếu hai bên chỉ nói là có tính lãi mà không ghi rõ lãi bao nhiêu rồi sau đó tranh chấp thì sao?",
+        "answer": "Lãi suất được xác định bằng 50% mức lãi suất giới hạn 20%/năm, tức 10%/năm, tính tại thời điểm trả nợ."
+      },
+      {
+        "question": "Còn nếu cho vay không tính lãi mà đến hạn người ta không trả thì tôi có đòi lãi được không?",
+        "answer": "Có. Bên cho vay có quyền yêu cầu lãi theo mức tại khoản 2 Điều 468 (50% lãi suất giới hạn) trên số tiền chậm trả, tương ứng thời gian chậm trả, trừ khi có thỏa thuận khác."
+      }
+    ],
+    "standalone_rewrite": "Nếu hai bên không có thỏa thuận về địa điểm trả nợ trong hợp đồng vay thì bên vay phải trả nợ ở đâu?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv03#1",
+    "question": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+    "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "do các bên thỏa thuận",
+      "theo mục đích thuê"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "474",
+        "clause": "1",
+        "start_page": 120,
+        "end_page": 120,
+        "quote": "1. Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [],
+    "standalone_rewrite": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv03#2",
+    "question": "Nếu theo mục đích thuê cũng không xác định được thì sao?",
+    "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "bất cứ lúc nào",
+      "trước một thời gian hợp lý"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "474",
+        "clause": "2",
+        "start_page": 120,
+        "end_page": 120,
+        "quote": "2. Trường hợp các bên không thỏa thuận về thời hạn thuê và thời hạn thuê không thể xác định được theo mục đích thuê thì mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+        "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê."
+      }
+    ],
+    "standalone_rewrite": "Nếu các bên không thỏa thuận thời hạn thuê xe tải và cũng không xác định được theo mục đích thuê thì việc chấm dứt hợp đồng thế nào?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv03#3",
+    "question": "Giả sử chủ xe giao xe chậm hơn ngày hẹn thì tôi làm được gì?",
+    "answer": "Bên thuê có thể gia hạn thời gian giao xe hoặc hủy bỏ hợp đồng và yêu cầu bồi thường thiệt hại.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "gia hạn thời gian giao xe hoặc hủy bỏ hợp đồng",
+      "yêu cầu bồi thường thiệt hại"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "476",
+        "clause": "2",
+        "start_page": 120,
+        "end_page": 120,
+        "quote": "2. Trường hợp bên cho thuê chậm giao tài sản thì bên thuê có thể gia hạn giao tài sản hoặc hủy bỏ hợp đồng và yêu cầu bồi thường thiệt hại;"
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+        "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê."
+      },
+      {
+        "question": "Nếu theo mục đích thuê cũng không xác định được thì sao?",
+        "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+      }
+    ],
+    "standalone_rewrite": "Nếu bên cho thuê chậm giao xe tải thuê thì bên thuê có quyền gì?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv03#4",
+    "question": "Còn khi trả xe, nếu giá trị xe bị giảm so với lúc nhận thì sao?",
+    "answer": "Chủ xe có quyền yêu cầu bồi thường thiệt hại cho phần giá trị giảm sút, trừ phần hao mòn tự nhiên.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "yêu cầu bồi thường thiệt hại",
+      "trừ phần hao mòn tự nhiên"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "482",
+        "clause": "1",
+        "start_page": 121,
+        "end_page": 122,
+        "quote": "1. Bên thuê phải trả lại tài sản thuê trong tình trạng như khi nhận, trừ hao mòn tự nhiên hoặc theo đúng như tình trạng đã thỏa thuận; nếu giá trị của tài sản thuê bị giảm sút so với tình trạng khi nhận thì bên cho thuê có quyền yêu cầu bồi thường thiệt hại, trừ hao mòn tự nhiên."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Tôi thuê một chiếc xe tải của người quen nhưng hợp đồng không ghi thời hạn thuê. Thời hạn thuê được xác định theo đâu?",
+        "answer": "Thời hạn thuê do các bên thỏa thuận; nếu không có thỏa thuận thì được xác định theo mục đích thuê."
+      },
+      {
+        "question": "Nếu theo mục đích thuê cũng không xác định được thì sao?",
+        "answer": "Mỗi bên có quyền chấm dứt hợp đồng bất cứ lúc nào, nhưng phải thông báo cho bên kia trước một thời gian hợp lý."
+      },
+      {
+        "question": "Giả sử chủ xe giao xe chậm hơn ngày hẹn thì tôi làm được gì?",
+        "answer": "Bên thuê có thể gia hạn thời gian giao xe hoặc hủy bỏ hợp đồng và yêu cầu bồi thường thiệt hại."
+      }
+    ],
+    "standalone_rewrite": "Khi bên thuê trả lại xe tải mà giá trị xe giảm sút so với lúc nhận thì bên cho thuê có quyền gì?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv04#1",
+    "question": "Con trai tôi 13 tuổi tự đi mua chiếc điện thoại giá mấy triệu mà không hỏi bố mẹ. Giao dịch này có vấn đề gì không?",
+    "answer": "Người từ đủ 6 đến chưa đủ 15 tuổi khi xác lập giao dịch dân sự phải được người đại diện theo pháp luật đồng ý, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày phù hợp với lứa tuổi. Việc mua điện thoại giá mấy triệu nhiều khả năng không thuộc ngoại lệ này nên cần bố mẹ đồng ý.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "phải được người đại diện theo pháp luật đồng ý",
+      "trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày phù hợp lứa tuổi"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "21",
+        "clause": "3",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "3. Người từ đủ sáu tuổi đến chưa đủ mười lăm tuổi khi xác lập, thực hiện giao dịch dân sự phải được người đại diện theo pháp luật đồng ý, trừ giao dịch dân sự phục vụ nhu cầu sinh hoạt hàng ngày phù hợp với lứa tuổi."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [],
+    "standalone_rewrite": "Con trai tôi 13 tuổi tự đi mua chiếc điện thoại giá mấy triệu mà không hỏi bố mẹ. Giao dịch này có vấn đề gì không?",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Việc điện thoại đắt tiền không phải nhu cầu sinh hoạt hàng ngày là suy luận"
+  },
+  {
+    "id": "civ-conv04#2",
+    "question": "Nếu cháu 16 tuổi thì sao?",
+    "answer": "Người từ đủ 15 đến chưa đủ 18 tuổi tự mình xác lập giao dịch, trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký và giao dịch khác luật yêu cầu người đại diện đồng ý; mua điện thoại cháu có thể tự làm.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "tự mình xác lập giao dịch",
+      "trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "21",
+        "clause": "4",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "4. Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi tự mình xác lập, thực hiện giao dịch dân sự, trừ giao dịch dân sự liên quan đến bất động sản, động sản phải đăng ký và giao dịch dân sự khác theo quy định của luật phải được người đại diện theo pháp luật đồng ý."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Con trai tôi 13 tuổi tự đi mua chiếc điện thoại giá mấy triệu mà không hỏi bố mẹ. Giao dịch này có vấn đề gì không?",
+        "answer": "Người từ đủ 6 đến chưa đủ 15 tuổi khi giao dịch phải được người đại diện theo pháp luật đồng ý, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày phù hợp lứa tuổi; mua điện thoại đắt tiền cần bố mẹ đồng ý."
+      }
+    ],
+    "standalone_rewrite": "Người 16 tuổi tự mua điện thoại, xác lập giao dịch dân sự thì có cần người đại diện theo pháp luật đồng ý không?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv04#3",
+    "question": "Giả sử cháu 16 tuổi đánh nhau làm người khác bị thương thì ai phải đền?",
+    "answer": "Cháu phải bồi thường bằng tài sản của mình; nếu không đủ thì cha, mẹ phải bồi thường phần còn thiếu bằng tài sản của mình.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "bồi thường bằng tài sản của mình",
+      "cha, mẹ phải bồi thường phần còn thiếu"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "586",
+        "clause": "2",
+        "start_page": 145,
+        "end_page": 146,
+        "quote": "Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi gây thiệt hại thì phải bồi thường bằng tài sản của mình; nếu không đủ tài sản để bồi thường thì cha, mẹ phải bồi thường phần còn thiếu bằng tài sản của mình."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Con trai tôi 13 tuổi tự đi mua chiếc điện thoại giá mấy triệu mà không hỏi bố mẹ. Giao dịch này có vấn đề gì không?",
+        "answer": "Người từ đủ 6 đến chưa đủ 15 tuổi khi giao dịch phải được người đại diện theo pháp luật đồng ý, trừ giao dịch phục vụ nhu cầu sinh hoạt hàng ngày phù hợp lứa tuổi; mua điện thoại đắt tiền cần bố mẹ đồng ý."
+      },
+      {
+        "question": "Nếu cháu 16 tuổi thì sao?",
+        "answer": "Người từ đủ 15 đến chưa đủ 18 tuổi tự mình xác lập giao dịch, trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký và giao dịch khác luật yêu cầu người đại diện đồng ý; mua điện thoại cháu có thể tự làm."
+      }
+    ],
+    "standalone_rewrite": "Người 16 tuổi gây thiệt hại cho người khác thì ai phải bồi thường?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv05#1",
+    "question": "Em gái tôi bị mất năng lực hành vi dân sự sau tai nạn, cô ấy chưa chồng chưa con. Ai sẽ làm người giám hộ?",
+    "answer": "Cha, mẹ là người giám hộ đương nhiên của người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con (khi chưa có người giám hộ theo khoản 2 Điều 48).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "cha, mẹ là người giám hộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "53",
+        "clause": "3",
+        "start_page": 16,
+        "end_page": 16,
+        "quote": "3. Trường hợp người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con hoặc có mà vợ, chồng, con đều không có đủ điều kiện làm người giám hộ thì cha, mẹ là người giám hộ."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [],
+    "standalone_rewrite": "Em gái tôi bị mất năng lực hành vi dân sự sau tai nạn, cô ấy chưa chồng chưa con. Ai sẽ làm người giám hộ?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv05#2",
+    "question": "Còn nếu cả bố và mẹ tôi đều mất năng lực hành vi dân sự thì ai giám hộ?",
+    "answer": "Người con cả là người giám hộ; nếu người con cả không đủ điều kiện thì người con tiếp theo có đủ điều kiện làm người giám hộ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "người con cả là người giám hộ"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "53",
+        "clause": "2",
+        "start_page": 16,
+        "end_page": 16,
+        "quote": "2. Trường hợp cha và mẹ đều mất năng lực hành vi dân sự hoặc một người mất năng lực hành vi dân sự, còn người kia không có đủ điều kiện làm người giám hộ thì người con cả là người giám hộ; nếu người con cả không có đủ điều kiện làm người giám hộ thì người con tiếp theo có đủ điều kiện làm người giám hộ là người giám hộ."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Em gái tôi bị mất năng lực hành vi dân sự sau tai nạn, cô ấy chưa chồng chưa con. Ai sẽ làm người giám hộ?",
+        "answer": "Cha, mẹ là người giám hộ đương nhiên của người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con (khi chưa có người giám hộ theo khoản 2 Điều 48)."
+      }
+    ],
+    "standalone_rewrite": "Nếu cả cha và mẹ đều mất năng lực hành vi dân sự thì ai là người giám hộ của họ?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv05#3",
+    "question": "Việc giám hộ này có phải đăng ký không?",
+    "answer": "Có, phải đăng ký tại cơ quan nhà nước có thẩm quyền theo pháp luật về hộ tịch; người giám hộ đương nhiên không đăng ký vẫn phải thực hiện nghĩa vụ của người giám hộ.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "phải đăng ký tại cơ quan nhà nước có thẩm quyền",
+      "giám hộ đương nhiên không đăng ký vẫn phải thực hiện nghĩa vụ"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "46",
+        "clause": "3",
+        "start_page": 13,
+        "end_page": 14,
+        "quote": "3. Việc giám hộ phải được đăng ký tại cơ quan nhà nước có thẩm quyền theo quy định của pháp luật về hộ tịch. Người giám hộ đương nhiên mà không đăng ký việc giám hộ thì vẫn phải thực hiện nghĩa vụ của người giám hộ."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Em gái tôi bị mất năng lực hành vi dân sự sau tai nạn, cô ấy chưa chồng chưa con. Ai sẽ làm người giám hộ?",
+        "answer": "Cha, mẹ là người giám hộ đương nhiên của người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con (khi chưa có người giám hộ theo khoản 2 Điều 48)."
+      },
+      {
+        "question": "Còn nếu cả bố và mẹ tôi đều mất năng lực hành vi dân sự thì ai giám hộ?",
+        "answer": "Người con cả là người giám hộ; nếu người con cả không đủ điều kiện thì người con tiếp theo có đủ điều kiện làm người giám hộ."
+      }
+    ],
+    "standalone_rewrite": "Việc giám hộ có phải đăng ký không, và người giám hộ đương nhiên mà không đăng ký thì có phải thực hiện nghĩa vụ không?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv07#1",
+    "question": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+    "answer": "Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "vợ, chồng",
+      "cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi",
+      "con đẻ, con nuôi"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "651",
+        "clause": "1.a",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "a) Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [],
+    "standalone_rewrite": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv07#2",
+    "question": "Mẹ tôi và ba anh em chúng tôi thì chia như thế nào?",
+    "answer": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau, nên mẹ và ba anh em mỗi người được một phần bằng nhau.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "cùng hàng được hưởng phần di sản bằng nhau"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "651",
+        "clause": "2",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "2. Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau. 3. Những người ở hàng thừa kế sau chỉ được hưởng thừa kế, nếu không còn ai ở hàng thừa kế trước do đã chết, không có quyền hưởng di sản, bị truất quyền hưởng di sản hoặc từ chối nhận di sản."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+        "answer": "Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết."
+      }
+    ],
+    "standalone_rewrite": "Vợ và các con của người chết không để lại di chúc cùng ở hàng thừa kế thứ nhất thì phần di sản được chia như thế nào?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv07#3",
+    "question": "Ông bà nội tôi vẫn còn sống thì có được chia phần không?",
+    "answer": "Có. Cha đẻ, mẹ đẻ của người chết (tức ông bà nội bạn) thuộc hàng thừa kế thứ nhất nên được hưởng phần bằng với vợ và các con.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Cha đẻ, mẹ đẻ của người chết"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "651",
+        "clause": "1.a",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "a) Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+      },
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "651",
+        "clause": "2",
+        "start_page": 162,
+        "end_page": 162,
+        "quote": "2. Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau. 3. Những người ở hàng thừa kế sau chỉ được hưởng thừa kế, nếu không còn ai ở hàng thừa kế trước do đã chết, không có quyền hưởng di sản, bị truất quyền hưởng di sản hoặc từ chối nhận di sản."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+        "answer": "Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết."
+      },
+      {
+        "question": "Mẹ tôi và ba anh em chúng tôi thì chia như thế nào?",
+        "answer": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau, nên mẹ và ba anh em mỗi người được một phần bằng nhau."
+      }
+    ],
+    "standalone_rewrite": "Cha đẻ, mẹ đẻ của người chết (ông bà nội của tôi) còn sống thì có được hưởng thừa kế cùng hàng với vợ và các con không?",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Bẫy: ông bà nội của con là cha mẹ đẻ của người chết nên thuộc hàng 1"
+  },
+  {
+    "id": "civ-conv07#4",
+    "question": "Nếu bố tôi lập di chúc để lại hết cho người khác thì mẹ tôi có được gì không?",
+    "answer": "Có. Vợ vẫn được hưởng phần bằng hai phần ba suất của một người thừa kế theo pháp luật nếu không được cho hưởng hoặc được cho ít hơn mức đó.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "hai phần ba suất"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "644",
+        "clause": "1",
+        "start_page": 160,
+        "end_page": 160,
+        "quote": "Những người sau đây vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật nếu di sản được chia theo pháp luật, trong trường hợp họ không được người lập di chúc cho hưởng di sản hoặc chỉ cho hưởng phần di sản ít hơn hai phần ba suất đó: a) Con chưa thành niên, cha, mẹ, vợ, chồng; b) Con thành niên mà không có khả năng lao động."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Bố tôi mất, không để lại di chúc. Những ai thuộc hàng thừa kế thứ nhất?",
+        "answer": "Hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết."
+      },
+      {
+        "question": "Mẹ tôi và ba anh em chúng tôi thì chia như thế nào?",
+        "answer": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau, nên mẹ và ba anh em mỗi người được một phần bằng nhau."
+      },
+      {
+        "question": "Ông bà nội tôi vẫn còn sống thì có được chia phần không?",
+        "answer": "Có. Cha đẻ, mẹ đẻ của người chết (tức ông bà nội bạn) thuộc hàng thừa kế thứ nhất nên được hưởng phần bằng với vợ và các con."
+      }
+    ],
+    "standalone_rewrite": "Nếu người chết lập di chúc để lại toàn bộ tài sản cho người khác thì vợ của người chết có còn được hưởng phần di sản nào không?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv12#1",
+    "question": "Cô gái 17 tuổi và bạn trai 22 tuổi muốn đăng ký kết hôn. Về độ tuổi có đủ điều kiện không?",
+    "answer": "Chưa. Nữ phải từ đủ 18 tuổi trở lên (nam từ đủ 20 tuổi), nên cô gái 17 tuổi chưa đủ điều kiện.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Nữ phải từ đủ 18 tuổi trở lên"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "clause": "1.a",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "1. Nam, nữ kết hôn với nhau phải tuân theo các điều kiện sau đây: a) Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên;"
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [],
+    "standalone_rewrite": "Cô gái 17 tuổi và bạn trai 22 tuổi muốn đăng ký kết hôn. Về độ tuổi có đủ điều kiện không?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv12#2",
+    "question": "Ngoài tuổi ra còn điều kiện nào nữa không?",
+    "answer": "Việc kết hôn phải do nam và nữ tự nguyện quyết định, không bị mất năng lực hành vi dân sự và không thuộc các trường hợp cấm kết hôn.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "tự nguyện",
+      "không bị mất năng lực hành vi dân sự",
+      "không thuộc các trường hợp cấm kết hôn"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "8",
+        "clause": "1.b-d",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "b) Việc kết hôn do nam và nữ tự nguyện quyết định; c) Không bị mất năng lực hành vi dân sự; d) Việc kết hôn không thuộc một trong các trường hợp cấm kết hôn theo quy định tại các Điểm a, b, c và d khoản 2 Điều 5 của Luật này."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Cô gái 17 tuổi và bạn trai 22 tuổi muốn đăng ký kết hôn. Về độ tuổi có đủ điều kiện không?",
+        "answer": "Chưa. Nữ phải từ đủ 18 tuổi trở lên (nam từ đủ 20 tuổi), nên cô gái 17 tuổi chưa đủ điều kiện."
+      }
+    ],
+    "standalone_rewrite": "Ngoài độ tuổi, điều kiện để nam nữ được kết hôn còn gồm những gì?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv12#3",
+    "question": "Hai vợ chồng đã ly hôn rồi, giờ muốn quay lại thì có phải làm gì không?",
+    "answer": "Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì phải đăng ký kết hôn.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "phải đăng ký kết hôn"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "9",
+        "clause": "2",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "2. Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì phải đăng ký kết hôn."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Cô gái 17 tuổi và bạn trai 22 tuổi muốn đăng ký kết hôn. Về độ tuổi có đủ điều kiện không?",
+        "answer": "Chưa. Nữ phải từ đủ 18 tuổi trở lên (nam từ đủ 20 tuổi), nên cô gái 17 tuổi chưa đủ điều kiện."
+      },
+      {
+        "question": "Ngoài tuổi ra còn điều kiện nào nữa không?",
+        "answer": "Việc kết hôn phải do nam và nữ tự nguyện quyết định, không bị mất năng lực hành vi dân sự và không thuộc các trường hợp cấm kết hôn."
+      }
+    ],
+    "standalone_rewrite": "Vợ chồng đã ly hôn muốn xác lập lại quan hệ vợ chồng thì có phải đăng ký kết hôn lại không?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv15#1",
+    "question": "Chồng tôi thường xuyên đánh đập tôi, tôi muốn đơn phương ly hôn thì Tòa có cho không?",
+    "answer": "Nếu hòa giải tại Tòa không thành, Tòa cho ly hôn khi có căn cứ về hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ vợ chồng khiến hôn nhân lâm vào tình trạng trầm trọng.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "bạo lực gia đình",
+      "hòa giải tại Tòa không thành"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "56",
+        "clause": "1",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "1. Khi vợ hoặc chồng yêu cầu ly hôn mà hòa giải tại Tòa án không thành thì Tòa án giải quyết cho ly hôn nếu có căn cứ về việc vợ, chồng có hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ của vợ, chồng làm cho hôn nhân lâm vào tình trạng trầm trọng, đời sống chung không thể kéo dài, mục đích của hôn nhân không đạt được."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [],
+    "standalone_rewrite": "Chồng tôi thường xuyên đánh đập tôi, tôi muốn đơn phương ly hôn thì Tòa có cho không?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-conv15#2",
+    "question": "Còn nếu chồng tôi bị Tòa tuyên bố mất tích thì sao?",
+    "answer": "Nếu vợ hoặc chồng của người bị Tòa tuyên bố mất tích yêu cầu ly hôn thì Tòa án giải quyết cho ly hôn.",
+    "answer_type": "free_text",
+    "key_facts": [
+      "Tòa án giải quyết cho ly hôn"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "56",
+        "clause": "2",
+        "start_page": 16,
+        "end_page": 17,
+        "quote": "2. Trong trường hợp vợ hoặc chồng của người bị Tòa án tuyên bố mất tích yêu cầu ly hôn thì Tòa án giải quyết cho ly hôn."
+      }
+    ],
+    "question_type": "follow_up",
+    "history": [
+      {
+        "question": "Chồng tôi thường xuyên đánh đập tôi, tôi muốn đơn phương ly hôn thì Tòa có cho không?",
+        "answer": "Nếu hòa giải tại Tòa không thành, Tòa cho ly hôn khi có căn cứ về hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ vợ chồng khiến hôn nhân lâm vào tình trạng trầm trọng."
+      }
+    ],
+    "standalone_rewrite": "Nếu chồng bị Tòa án tuyên bố mất tích và vợ yêu cầu ly hôn thì Tòa giải quyết thế nào?",
+    "source": "self_written",
+    "split": "dev"
+  },
+  {
+    "id": "civ-un-001",
+    "question": "Nhận thừa kế nhà đất từ cha mẹ thì có phải nộp thuế thu nhập cá nhân không, và thuế suất là bao nhiêu?",
+    "answer": "Tài liệu không có căn cứ để trả lời: quy định về thuế đối với thu nhập từ thừa kế hoặc thuế suất liên quan.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thue thu nhap ca nhan' (1); 'thue thu nhap tu thua ke' (0); 'thue thua ke' (0); 'thue suat' (0); 'thue chuyen nhuong' (0). Kết luận: chỉ có 1 hit 'thuế thu nhập cá nhân' nằm trong Bộ luật Lao động 2019 (liệt kê khoản người lao động phải nộp), không liên quan thừa kế; các từ khóa về thuế thừa kế/thuế suất/thuế chuyển nhượng đều 0 hit. Phần thừa kế của BLDS (Điều 609-662) không đề cập thuế."
+  },
+  {
+    "id": "civ-un-002",
+    "question": "Khi công chứng văn bản khai nhận di sản thừa kế, việc niêm yết thông báo được thực hiện công khai trong bao nhiêu ngày?",
+    "answer": "Tài liệu không có căn cứ để trả lời: thủ tục công chứng khai nhận di sản và thời hạn niêm yết thông báo.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'niem yet' (64); 'khai nhan di san' (0); 'van ban khai nhan' (0); 'thu ly cong chung' (0); 'thong bao niem yet' (0). Kết luận: 'niêm yết' có nhiều hit nhưng ở ngữ cảnh khác (niêm yết giá, nội quy, chứng khoán, thông báo tìm người nhận trẻ em làm con nuôi trong Luật Nuôi con nuôi); các cụm 'khai nhận di sản', 'văn bản khai nhận', 'thụ lý công chứng' đều 0 hit. BLDS chỉ quy định chung về phân chia di sản, không có thủ tục niêm yết khi khai nhận."
+  },
+  {
+    "id": "civ-un-005",
+    "question": "Người nước ngoài kết hôn với công dân Việt Nam muốn xin thẻ tạm trú thì cần hồ sơ gì và thẻ có thời hạn tối đa bao lâu?",
+    "answer": "Tài liệu không có căn cứ để trả lời: điều kiện, hồ sơ và thời hạn thẻ tạm trú của người nước ngoài.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'the tam tru' (1); 'gia han the tam tru' (0); 'thi thuc nhap canh' (0); 'visa' (0); 'luat xuat nhap canh' (0). Kết luận: NĐ 126/2014 chỉ nhắc 'thẻ tạm trú' như một loại giấy tờ nhân thân trong hồ sơ đăng ký kết hôn; 'nhập cảnh' chỉ xuất hiện trong định nghĩa kết hôn giả tạo (HNGĐ Điều 3), BLHS, Luật Du lịch; không có quy định về cấp, gia hạn, thời hạn thẻ tạm trú hay Luật Xuất nhập cảnh."
+  },
+  {
+    "id": "civ-un-007",
+    "question": "Theo Công ước La Hay 1980, khi một bên cha mẹ đưa con ra nước ngoài trái phép thì thủ tục yêu cầu trả lại trẻ em được thực hiện thế nào?",
+    "answer": "Tài liệu không có căn cứ để trả lời: nội dung Công ước La Hay 1980 và thủ tục yêu cầu trả lại trẻ em.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'hague' (0); 'la hay' (0); 'bat coc tre em' (0); 'tra lai tre em' (0); 'cong uoc ve cac khia canh dan su' (0). Kết luận: toàn bộ từ khóa 0 hit; bộ tài liệu không đề cập công ước này hay cơ chế trả lại trẻ em bị đưa đi trái phép."
+  },
+  {
+    "id": "civ-un-008",
+    "question": "Cá nhân mất khả năng trả nợ có thể nộp đơn yêu cầu mở thủ tục phá sản không, và Tòa án thụ lý trong bao nhiêu ngày?",
+    "answer": "Tài liệu không có căn cứ để trả lời: thủ tục phá sản đối với cá nhân và thời hạn thụ lý.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'pha san ca nhan' (0); 'mo thu tuc pha san' (0); 'luat pha san' (2); 'mat kha nang thanh toan' (0); 'thu tuc pha san' (0). Kết luận: 'Luật phá sản' chỉ là dẫn chiếu trong BLDS (nghĩa vụ chấm dứt khi pháp nhân phá sản) và Luật Điện ảnh; các cụm phá sản cá nhân, mở thủ tục phá sản, mất khả năng thanh toán, thủ tục phá sản đều 0 hit."
+  },
+  {
+    "id": "civ-un-010",
+    "question": "Phí thi hành án dân sự khi thi hành bản án chia di sản được tính như thế nào?",
+    "answer": "Tài liệu không có căn cứ để trả lời: mức và cách tính phí thi hành án dân sự.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'phi thi hanh an' (0); 'thi hanh an dan su' (11); 'chap hanh vien' (4); 'luat thi hanh an dan su' (1); 'co quan thi hanh an' (19). Kết luận: 'thi hành án dân sự' chỉ xuất hiện trong Luật Trọng tài thương mại và NĐ 63/2011 (thi hành phán quyết, biện pháp khẩn cấp tạm thời của trọng tài); cụm 'phí thi hành án' 0 hit; không có quy định về phí thi hành án dân sự."
+  },
+  {
+    "id": "civ-un-016",
+    "question": "Khi Nhà nước thu hồi đất của hộ gia đình thì mức bồi thường về đất được tính theo giá nào và có được bố trí tái định cư không?",
+    "answer": "Tài liệu không có căn cứ để trả lời: chính sách bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thu hoi dat' (3); 'boi thuong ve dat' (2); 'tai dinh cu' (5); 'giai phong mat bang' (0); 'bang gia dat' (0). Kết luận: 'thu hồi đất', 'tái định cư' chỉ nằm trong BLHS (tội vi phạm quy định về bồi thường, hỗ trợ, tái định cư) và Luật Cư trú (chỗ ở có quyết định thu hồi đất), không nêu giá bồi thường hay tái định cư; 'giải phóng mặt bằng', 'bảng giá đất' 0 hit."
+  },
+  {
+    "id": "civ-un-017",
+    "question": "Bản án ly hôn sơ thẩm có thể bị kháng cáo trong thời hạn bao nhiêu ngày kể từ ngày tuyên án?",
+    "answer": "Tài liệu không có căn cứ để trả lời: thời hạn và thủ tục kháng cáo bản án sơ thẩm.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'khang cao' (0); 'thoi han khang cao' (0); 'ban an so tham' (0); 'phuc tham' (0); '15 ngay ke tu ngay tuyen an' (0). Kết luận: toàn bộ từ khóa 0 hit (kháng cáo, phúc thẩm, bản án sơ thẩm). HNGĐ Điều 51-56 chỉ quy định quyền yêu cầu và căn cứ giải quyết ly hôn, viện dẫn pháp luật tố tụng dân sự mà không nêu thời hạn kháng cáo."
+  },
+  {
+    "id": "civ-un-018",
+    "question": "Khi phát hiện trẻ em bị bạo hành, tôi có thể gọi tổng đài quốc gia bảo vệ trẻ em theo số nào?",
+    "answer": "Tài liệu không có căn cứ để trả lời: số điện thoại tổng đài quốc gia bảo vệ trẻ em.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'tong dai' (2); 'duong day nong' (0); 'so dien thoai' (15); 'bao ve tre em' (5); 'tong dai quoc gia' (0). Kết luận: 'tổng đài' chỉ nằm trong Thông tư 11/2020 (danh mục nghề độc hại: vận hành tổng đài viễn thông); 'số điện thoại' chỉ ở ngữ cảnh biểu mẫu/thông báo lưu trú; 'đường dây nóng', 'tổng đài quốc gia' 0 hit; HNGĐ chỉ nhắc 'cơ quan quản lý nhà nước về trẻ em' mà không nêu số liên hệ."
+  },
+  {
+    "id": "civ-un-019",
+    "question": "Trẻ em dưới 6 tuổi được hưởng mức bảo hiểm y tế như thế nào khi đi khám chữa bệnh?",
+    "answer": "Tài liệu không có căn cứ để trả lời: quy định về mức hưởng bảo hiểm y tế đối với trẻ em dưới 6 tuổi.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "question_type": "unanswerable",
+    "subtype": "out_of_corpus",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'the bao hiem y te' (12); 'luat bao hiem y te' (2); 'tre em duoi 6 tuoi' (0); 'muc huong bao hiem y te' (0); 'bao hiem y te tre em' (0). Kết luận: 'thẻ bảo hiểm y tế' chỉ nằm trong BLHS (hành vi gian lận) và hồ sơ cư trú; 'Luật bảo hiểm y tế' chỉ là căn cứ dẫn chiếu; 'trẻ em dưới 6 tuổi', 'mức hưởng bảo hiểm y tế' 0 hit."
+  },
+  {
+    "id": "civ-un-022",
+    "question": "Phần di sản dùng vào việc thờ cúng được để lại tối đa bao nhiêu phần trăm tổng giá trị di sản?",
+    "answer": "Tài liệu không có căn cứ để trả lời: tỷ lệ hoặc giới hạn tối đa của phần di sản dùng vào việc thờ cúng.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "645",
+        "clause": "1",
+        "start_page": 160,
+        "end_page": 160,
+        "quote": "Trường hợp người lập di chúc để lại một phần di sản dùng vào việc thờ cúng thì phần di sản đó không được chia thừa kế và được giao cho người đã được chỉ định trong di chúc quản lý để thực hiện việc thờ cúng;"
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi han thao luan' (0); 'phan tram di san' (0); 'thuoc ve nguoi quan ly' (0); 'thom cung' (0); 'di san dung vao viec tho cung' (4). Kết luận: 'di sản dùng vào việc thờ cúng' 4 hit đều là chính BLDS Điều 645 (tiêu đề và nội dung/dẫn chiếu); BLDS chỉ nêu phần di sản đó không chia thừa kế và người quản lý, không nêu tỷ lệ tối đa; các từ khóa về tỷ lệ/phần trăm 0 hit."
+  },
+  {
+    "id": "civ-un-023",
+    "question": "Tòa án phải tổ chức hòa giải vụ ly hôn trong thời hạn tối đa bao nhiêu ngày kể từ khi thụ lý đơn?",
+    "answer": "Tài liệu không có căn cứ để trả lời: thời hạn (số ngày) hòa giải của Tòa án trong vụ ly hôn.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "54",
+        "start_page": 16,
+        "end_page": 16,
+        "quote": "Sau khi đã thụ lý đơn yêu cầu ly hôn, Tòa án tiến hành hòa giải theo quy định của pháp luật về tố tụng dân sự."
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi han hoa giai' (9); 'ngay hoa giai' (1); 'thoi gian hoa giai' (0); 'hoa giai tai toa an' (2); 'trong thoi han ngay ke tu ngay thu ly' (0). Kết luận: 'thời hạn hòa giải' (9 hit) nằm trong Bộ luật Lao động 2019/NĐ 145/2020 (hòa giải tranh chấp lao động), không phải hòa giải ly hôn; HNGĐ Điều 54 chỉ nói hòa giải 'theo quy định của pháp luật về tố tụng dân sự' (văn bản tố tụng không có trong bộ tài liệu)."
+  },
+  {
+    "id": "civ-un-024",
+    "question": "Lệ phí đăng ký khai sinh quá hạn tại Ủy ban nhân dân cấp xã là bao nhiêu tiền?",
+    "answer": "Tài liệu không có căn cứ để trả lời: mức lệ phí cụ thể khi đăng ký khai sinh quá hạn.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+        "law_id": "60/2014/QH13",
+        "article_id": "11",
+        "clause": "1.b, 2",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "b) Đăng ký khai sinh, khai tử đúng hạn, giám hộ, kết hôn của công dân Việt Nam cư trú ở trong nước. 2. Cá nhân yêu cầu đăng ký sự kiện hộ tịch khác ngoài quy định tại khoản 1 Điều này, yêu cầu cấp bản sao trích lục hộ tịch phải nộp lệ phí. Bộ Tài chính quy định chi tiết thẩm quyền thu, mức thu, nộp, chế độ quản lý và sử dụng lệ phí hộ tịch."
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'le phi dang ky khai sinh' (0); 'khai sinh qua han' (0); 'muc thu le phi' (0); 'le phi ho tich' (3); 'bo tai chinh quy dinh' (1). Kết luận: Luật Hộ tịch Điều 11 chỉ nêu các trường hợp miễn lệ phí (khai sinh đúng hạn...) và giao Bộ Tài chính quy định mức thu; ND 126/2014 chỉ nhắc 'lệ phí' như điều kiện nhận hồ sơ, không nêu mức; các cụm lệ phí khai sinh quá hạn, mức thu lệ phí 0 hit."
+  },
+  {
+    "id": "civ-un-031",
+    "question": "Tổ chức hành nghề công chứng được lưu giữ bản di chúc tối đa trong bao nhiêu năm và thu phí lưu giữ là bao nhiêu?",
+    "answer": "Tài liệu không có căn cứ để trả lời: thời hạn lưu giữ tối đa và mức phí lưu giữ bản di chúc.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "641",
+        "clause": "2",
+        "start_page": 159,
+        "end_page": 159,
+        "quote": "Trường hợp tổ chức hành nghề công chứng lưu giữ bản di chúc thì phải bảo quản, giữ gìn theo quy định của Bộ luật này và pháp luật về công chứng."
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'thoi han luu giu di chuc' (0); 'phi luu giu' (0); 'luu giu di chuc' (0); 'phi gui giu di chuc' (0); 'gui giu di chuc' (1). Kết luận: BLDS Điều 641 chỉ nêu tổ chức công chứng lưu giữ phải bảo quản theo BLDS và pháp luật về công chứng; 'gửi giữ di chúc' 1 hit là tiêu đề Điều 641; thời hạn/phí lưu giữ 0 hit; Luật Công chứng không nằm trong bộ tài liệu."
+  },
+  {
+    "id": "civ-un-033",
+    "question": "Mức lương cơ sở hiện hành là bao nhiêu đồng, từ đó mức bồi thường tối đa cho tổn thất tinh thần khi sức khỏe bị xâm phạm tính ra là bao nhiêu tiền?",
+    "answer": "Tài liệu không có căn cứ để trả lời: giá trị bằng tiền (đồng) của mức lương cơ sở và mức bồi thường tối đa quy đổi.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "590",
+        "clause": "2",
+        "start_page": 146,
+        "end_page": 146,
+        "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thỏa thuận; nếu không thỏa thuận được thì mức tối đa cho một người có sức khỏe bị xâm phạm không quá năm mươi lần mức lương cơ sở do Nhà nước quy định."
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: '1.800.000' (0); '2.340.000' (0); '2.430.000' (0); '1.490.000' (0); 'muc luong co so la' (0). Kết luận: BLDS Điều 590 khoản 2 chỉ ghi 'không quá năm mươi lần mức lương cơ sở do Nhà nước quy định' mà không nêu giá trị mức lương cơ sở; các hit 'mức lương cơ sở' chỉ là cụm dẫn chiếu trong BLDS và hệ số phụ cấp ở NĐ 115/2020, NĐ 145/2020; các số 1.800.000/2.340.000/2.430.000/1.490.000 đều 0 hit; NĐ 293/2025 là lương tối thiểu vùng, không phải lương cơ sở."
+  },
+  {
+    "id": "civ-un-038",
+    "question": "Chủ xe cơ giới gây tai nạn thì công ty bảo hiểm trách nhiệm dân sự bắt buộc phải chi trả tối đa bao nhiêu tiền cho mỗi người chết?",
+    "answer": "Tài liệu không có căn cứ để trả lời: hạn mức chi trả của bảo hiểm trách nhiệm dân sự bắt buộc của chủ xe cơ giới.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "601",
+        "clause": "1",
+        "start_page": 149,
+        "end_page": 149,
+        "quote": "Nguồn nguy hiểm cao độ bao gồm phương tiện giao thông vận tải cơ giới, hệ thống tải điện, nhà máy công nghiệp đang hoạt động, vũ khí, chất nổ, chất cháy, chất độc, chất phóng xạ, thú dữ và các nguồn nguy hiểm cao độ khác do pháp luật quy định."
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'bao hiem trach nhiem dan su' (2); 'bao hiem bat buoc' (4); 'muc trach nhiem bao hiem' (0); 'chu xe co gioi' (0); 'bao hiem xe co gioi' (0). Kết luận: BLDS Điều 601 chỉ quy định chủ sở hữu nguồn nguy hiểm cao độ (kể cả phương tiện cơ giới) phải bồi thường; 'bảo hiểm trách nhiệm dân sự' (2 hit) chỉ là nghĩa vụ mua bảo hiểm trong hợp đồng vận chuyển hành khách/tài sản 'theo quy định của pháp luật' không nêu hạn mức; 'bảo hiểm bắt buộc' 4 hit thuộc biểu mẫu lao động/BHXH; 'mức trách nhiệm bảo hiểm', 'chủ xe cơ giới' 0 hit."
+  },
+  {
+    "id": "civ-un-039",
+    "question": "Hồ sơ yêu cầu Tòa án công nhận thuận tình ly hôn phải gồm những giấy tờ nào?",
+    "answer": "Tài liệu không có căn cứ để trả lời: danh mục hồ sơ yêu cầu Tòa án công nhận thuận tình ly hôn.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "55",
+        "start_page": 16,
+        "end_page": 16,
+        "quote": "Trong trường hợp vợ chồng cùng yêu cầu ly hôn, nếu xét thấy hai bên thật sự tự nguyện ly hôn và đã thỏa thuận về việc chia tài sản, việc trông nom, nuôi dưỡng, chăm sóc, giáo dục con trên cơ sở bảo đảm quyền lợi chính đáng của vợ và con thì Tòa án công nhận thuận tình ly hôn;"
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'ho so yeu cau cong nhan thuan tinh ly hon' (0); 'ho so ly hon' (0); 'don yeu cau cong nhan thuan tinh ly hon' (0); 'giay chung nhan ket hon ban chinh' (0); 'ho so khoi kien' (0). Kết luận: HNGĐ Điều 55 chỉ nêu điều kiện để Tòa án công nhận thuận tình ly hôn (tự nguyện, thỏa thuận tài sản và con) và Điều 53 viện dẫn pháp luật tố tụng dân sự; các cụm hồ sơ ly hôn, đơn yêu cầu công nhận thuận tình ly hôn, hồ sơ khởi kiện 0 hit; 'hồ sơ' trong ND 126 chỉ là hồ sơ đăng ký hộ tịch (kết hôn, nhận cha mẹ con, ghi sổ ly hôn đã giải quyết ở nước ngoài), không phải hồ sơ yêu cầu Tòa án."
+  },
+  {
+    "id": "civ-un-040",
+    "question": "Khi trổ cửa sổ nhìn sang nhà hàng xóm thì cửa sổ phải cách ranh giới nhà bên cạnh tối thiểu bao nhiêu mét?",
+    "answer": "Tài liệu không có căn cứ để trả lời: khoảng cách tối thiểu (số mét) khi trổ cửa sổ quay sang nhà bên cạnh.",
+    "answer_type": "unanswerable",
+    "key_facts": [],
+    "evidence": [],
+    "related_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "178",
+        "clause": "1-2",
+        "start_page": 50,
+        "end_page": 50,
+        "quote": "Chủ sở hữu nhà chỉ được trổ cửa ra vào, cửa sổ quay sang nhà bên cạnh, nhà đối diện và đường đi chung theo quy định của pháp luật về xây dựng. 2. Mặt dưới mái che trên cửa ra vào, mặt dưới mái che cửa sổ quay ra đường đi chung phải cách mặt đất từ 2,5 mét trở lên."
+      }
+    ],
+    "question_type": "unanswerable",
+    "subtype": "near_miss",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Tìm trên toàn bộ 45 PDF (đã chuẩn hóa bỏ dấu, không phân biệt hoa/thường) các từ khóa: 'khoang cach toi thieu' (0); 'cach ranh gioi' (0); 'khoang cach cua so' (0); 'cach moc gioi' (2); 'mep cua so' (0). Kết luận: BLDS Điều 178 chỉ nói trổ cửa 'theo quy định của pháp luật về xây dựng' và con số 2,5 m là độ cao tối thiểu của mặt dưới mái che so với mặt đất (không phải khoảng cách tới nhà bên cạnh); hit 'cách mốc giới' trong BLDS (nghĩa vụ tôn trọng quy tắc xây dựng) cũng dẫn chiếu 'khoảng cách do pháp luật về xây dựng quy định' mà không nêu số mét."
+  },
+  {
+    "id": "civ-ver-002",
+    "question": "Người thừa kế muốn yêu cầu chia di sản là nhà đất thì có thời hiệu bao lâu, tính từ thời điểm nào?",
+    "answer": "30 năm đối với bất động sản (10 năm đối với động sản), kể từ thời điểm mở thừa kế; hết thời hạn này di sản thuộc về người thừa kế đang quản lý (Điều 623 BLDS 2015).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "30 năm đối với bất động sản",
+      "kể từ thời điểm mở thừa kế"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "623",
+        "clause": "1",
+        "start_page": 154,
+        "end_page": 154,
+        "quote": "Thời hiệu để người thừa kế yêu cầu chia di sản là 30 năm đối với bất động sản, 10 năm đối với động sản, kể từ thời điểm mở thừa kế. Hết thời hạn này thì di sản thuộc về người thừa kế đang quản lý di sản đó."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "645",
+        "start_page": 153,
+        "end_page": 153,
+        "quote": "Thời hiệu khởi kiện để người thừa kế yêu cầu chia di sản, xác nhận quyền thừa kế của mình hoặc bác bỏ quyền thừa kế của người khác là mười năm, kể từ thời điểm mở thừa kế."
+      }
+    ],
+    "question_type": "version",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Current: 30 năm BĐS / 10 năm động sản (Đ623). Superseded: 10 năm cho mọi di sản (BLDS 2005 Đ645)."
+  },
+  {
+    "id": "civ-ver-003",
+    "question": "Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là bao lâu và tính từ khi nào?",
+    "answer": "03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm (Điều 429 BLDS 2015).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "03 năm",
+      "biết hoặc phải biết"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "429",
+        "start_page": 109,
+        "end_page": 109,
+        "quote": "Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "427",
+        "start_page": 101,
+        "end_page": 101,
+        "quote": "Thời hiệu khởi kiện để yêu cầu Toà án giải quyết tranh chấp hợp đồng dân sự là hai năm, kể từ ngày quyền và lợi ích hợp pháp của cá nhân, pháp nhân, các chủ thể khác bị xâm phạm."
+      }
+    ],
+    "question_type": "version",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Current: 03 năm từ khi biết/phải biết (Đ429). Superseded: 2 năm từ ngày quyền bị xâm phạm (BLDS 2005 Đ427)."
+  },
+  {
+    "id": "civ-ver-007",
+    "question": "Một bạn 17 tuổi có thể tự mình ký hợp đồng mua bán nhà đất mà không cần người đại diện theo pháp luật đồng ý không?",
+    "answer": "Không. Người từ đủ 15 đến chưa đủ 18 tuổi tự mình xác lập giao dịch dân sự, trừ giao dịch liên quan đến bất động sản, động sản phải đăng ký và giao dịch khác theo luật phải có người đại diện đồng ý (Điều 21 khoản 4 BLDS 2015).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "trừ giao dịch liên quan đến bất động sản",
+      "phải được người đại diện đồng ý"
+    ],
+    "evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "21",
+        "clause": "4",
+        "start_page": 5,
+        "end_page": 5,
+        "quote": "4. Người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi tự mình xác lập, thực hiện giao dịch dân sự, trừ giao dịch dân sự liên quan đến bất động sản, động sản phải đăng ký và giao dịch dân sự khác theo quy định của luật phải được người đại diện theo pháp luật đồng ý."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "20",
+        "clause": "2",
+        "start_page": 6,
+        "end_page": 6,
+        "quote": "2. Trong trường hợp người từ đủ mười lăm tuổi đến chưa đủ mười tám tuổi có tài sản riêng bảo đảm thực hiện nghĩa vụ thì có thể tự mình xác lập, thực hiện giao dịch dân sự mà không cần phải có sự đồng ý của người đại diện theo pháp luật, trừ trường hợp pháp luật có quy định khác."
+      }
+    ],
+    "question_type": "version",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Current: 15-<18 tuổi tự giao dịch, trừ BĐS/động sản đăng ký ... cần đại diện đồng ý (Đ21.4). Superseded: có tài sản riêng bảo đảm nghĩa vụ thì tự giao dịch, không cần đại diện (BLDS 2005 Đ20.2)."
+  },
+  {
+    "id": "civ-ver-008",
+    "question": "Hiện nay, khi vợ chồng ly hôn mà không thỏa thuận được người trực tiếp nuôi con, Tòa án phải xem xét nguyện vọng của con từ bao nhiêu tuổi?",
+    "answer": "Từ đủ 07 tuổi trở lên thì Tòa án phải xem xét nguyện vọng của con (Điều 81 khoản 2 Luật HNGĐ 2014).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "từ đủ 07 tuổi"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "81",
+        "clause": "2",
+        "start_page": 24,
+        "end_page": 24,
+        "quote": "trường hợp không thỏa thuận được thì Tòa án quyết định giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; nếu con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+        "law_id": "22/2000/QH10",
+        "article_id": "92",
+        "clause": "2",
+        "start_page": 25,
+        "end_page": 25,
+        "quote": "nếu không thỏa thuận được thì Tòa án quyết định giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; nếu con từ đủ chín tuổi trở lên thì phải xem xét nguyện vọng của con."
+      }
+    ],
+    "question_type": "version",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Current: từ đủ 07 tuổi (HNGĐ 2014 Đ81.2). Superseded: từ đủ chín tuổi (HNGĐ 2000 Đ92.2)."
+  },
+  {
+    "id": "civ-ver-010",
+    "question": "Ngoài vợ hoặc chồng, những ai có quyền yêu cầu Tòa án giải quyết ly hôn hiện nay, và trong trường hợp nào?",
+    "answer": "Cha, mẹ, người thân thích khác có quyền yêu cầu khi một bên vợ/chồng bị bệnh tâm thần hoặc bệnh khác mà không thể nhận thức, làm chủ hành vi, đồng thời là nạn nhân bạo lực gia đình do bên kia gây ra làm ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần (Điều 51 khoản 2 Luật HNGĐ 2014).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "cha, mẹ, người thân thích khác",
+      "nạn nhân của bạo lực gia đình"
+    ],
+    "evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "clause": "2",
+        "start_page": 15,
+        "end_page": 15,
+        "quote": "2. Cha, mẹ, người thân thích khác có quyền yêu cầu Tòa án giải quyết ly hôn khi một bên vợ, chồng do bị bệnh tâm thần hoặc mắc bệnh khác mà không thể"
+      },
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "51",
+        "clause": "2",
+        "start_page": 16,
+        "end_page": 16,
+        "quote": "nhận thức, làm chủ được hành vi của mình, đồng thời là nạn nhân của bạo lực gia đình do chồng, vợ của họ gây ra làm ảnh hưởng nghiêm trọng đến tính mạng, sức khỏe, tinh thần của họ."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+        "law_id": "22/2000/QH10",
+        "article_id": "85",
+        "clause": "1",
+        "start_page": 24,
+        "end_page": 24,
+        "quote": "1. Vợ, chồng hoặc cả hai người có quyền yêu cầu Tòa án giải quyết việc ly hôn."
+      }
+    ],
+    "question_type": "version",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Current: thêm cha mẹ/người thân thích (HNGĐ 2014 Đ51.2). Superseded: chỉ vợ, chồng hoặc cả hai (HNGĐ 2000 Đ85.1). Distractor là quy định 'chỉ vợ chồng' (không có khoản tương đương)."
+  },
+  {
+    "id": "civ-ver-013",
+    "question": "Theo Bộ luật Dân sự 2005, khi sức khỏe bị xâm phạm mà các bên không thỏa thuận được thì mức bồi thường tổn thất tinh thần tối đa là bao nhiêu?",
+    "answer": "Tối đa không quá ba mươi tháng lương tối thiểu do Nhà nước quy định (Điều 609 khoản 2 BLDS 2005).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "ba mươi tháng lương tối thiểu"
+    ],
+    "evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "609",
+        "clause": "2",
+        "start_page": 144,
+        "end_page": 144,
+        "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thoả thuận; nếu không thoả thuận được thì mức tối đa không quá ba mươi tháng lương tối thiểu do Nhà nước quy định."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "590",
+        "clause": "2",
+        "start_page": 146,
+        "end_page": 146,
+        "quote": "Mức bồi thường bù đắp tổn thất về tinh thần do các bên thỏa thuận; nếu không thỏa thuận được thì mức tối đa cho một người có sức khỏe bị xâm phạm không quá năm mươi lần mức lương cơ sở do Nhà nước quy định."
+      }
+    ],
+    "question_type": "version",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Old-law question. Answer from BLDS 2005 Đ609.2 (30 tháng lương tối thiểu); current BLDS 2015 Đ590.2 = 50 lần mức lương cơ sở."
+  },
+  {
+    "id": "civ-ver-014",
+    "question": "Theo Luật Hôn nhân và gia đình năm 2000, trong thời kỳ hôn nhân, vợ chồng có thể thỏa thuận chia tài sản chung trong những trường hợp nào?",
+    "answer": "Khi hôn nhân tồn tại, vợ chồng đầu tư kinh doanh riêng, thực hiện nghĩa vụ dân sự riêng hoặc có lý do chính đáng khác thì có thể thỏa thuận chia tài sản chung; việc chia phải lập thành văn bản (Điều 29 khoản 1 Luật HNGĐ 2000).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "đầu tư kinh doanh riêng, nghĩa vụ dân sự riêng hoặc lý do chính đáng khác"
+    ],
+    "evidence": [
+      {
+        "file": "dist_22-2000-QH10_luat-hon-nhan-gia-dinh-2000.pdf",
+        "law_id": "22/2000/QH10",
+        "article_id": "29",
+        "clause": "1",
+        "start_page": 9,
+        "end_page": 9,
+        "quote": "1. Khi hôn nhân tồn tại, trong trường hợp vợ chồng đầu tư kinh doanh riêng, thực hiện nghĩa vụ dân sự riêng hoặc có lý do chính đáng khác thì vợ chồng có thể thỏa thuận chia tài sản chung; việc chia tài sản chung phải lập thành văn bản; nếu không thỏa thuận được thì có quyền yêu cầu Tòa án giải quyết."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+        "law_id": "52/2014/QH13",
+        "article_id": "38",
+        "clause": "1",
+        "start_page": 12,
+        "end_page": 12,
+        "quote": "1. Trong thời kỳ hôn nhân, vợ chồng có quyền thỏa thuận chia một phần hoặc toàn bộ tài sản chung, trừ trường hợp quy định tại Điều 42 của Luật này; nếu không thỏa thuận được thì có quyền yêu cầu Tòa án giải quyết."
+      }
+    ],
+    "question_type": "version",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Old-law question. Answer from HNGĐ 2000 Đ29.1; current HNGĐ 2014 Đ38.1 cho phép thỏa thuận chia một phần hoặc toàn bộ tài sản chung (trừ Điều 42) mà không nêu điều kiện lý do."
+  },
+  {
+    "id": "civ-ver-015",
+    "question": "Theo Bộ luật Dân sự 2005, nếu các bên có thỏa thuận trả lãi nhưng không xác định rõ lãi suất hoặc có tranh chấp về lãi suất thì áp dụng lãi suất nào?",
+    "answer": "Áp dụng lãi suất cơ bản do Ngân hàng Nhà nước công bố tương ứng với thời hạn vay tại thời điểm trả nợ (Điều 476 khoản 2 BLDS 2005).",
+    "answer_type": "free_text",
+    "key_facts": [
+      "lãi suất cơ bản do Ngân hàng Nhà nước công bố"
+    ],
+    "evidence": [
+      {
+        "file": "dist_33-2005-QH11_bo-luat-dan-su-2005.pdf",
+        "law_id": "33/2005/QH11",
+        "article_id": "476",
+        "clause": "2",
+        "start_page": 112,
+        "end_page": 112,
+        "quote": "nhưng không xác định rõ lãi suất hoặc có tranh chấp về lãi suất thì áp dụng lãi suất cơ bản do Ngân hàng Nhà nước công bố tương ứng với thời hạn vay tại thời điểm trả nợ."
+      }
+    ],
+    "distractor_evidence": [
+      {
+        "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+        "law_id": "91/2015/QH13",
+        "article_id": "468",
+        "clause": "2",
+        "start_page": 119,
+        "end_page": 119,
+        "quote": "2. Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ."
+      }
+    ],
+    "question_type": "version",
+    "source": "self_written",
+    "split": "dev",
+    "notes": "Old-law question. Answer from BLDS 2005 Đ476.2; current BLDS 2015 Đ468.2 = 50% mức lãi suất giới hạn (20%/năm) tức 10%/năm."
+  }
+]

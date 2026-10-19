@@ -1,0 +1,144 @@
+====================================================================================================
+alqac_0341 | type alqac | domain dan_su | source alqac_2024_private_test | answer_type true_false
+Q: Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền đòi lại tài sản từ người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật, đúng hay sai?
+A: Đúng
+  EV: 91/2015/QH13 166 clause None | quote: None
+====================================================================================================
+alqac_0342 | type alqac | domain dan_su | source alqac_2024_private_test | answer_type true_false
+Q: Chủ sở hữu có quyền đòi lại tài sản từ sự chiếm hữu của chủ thể đang có quyền khác đối với tài sản đó, đúng hay sai?
+A: Sai
+  EV: 91/2015/QH13 166 clause None | quote: None
+====================================================================================================
+w2-par-016 | type partial | domain dan_su | source self_written | answer_type free_text
+Q: Anh trai tôi đi xe máy trên đường trơn sau mưa, bị trượt bánh và đâm vào một người đi bộ làm gãy chân. Anh nói mình không có lỗi gì vì đường trơn. Anh có phải bồi thường không? Nếu người bị thương đòi bồi thường tổn thất tinh thần mà hai bên không thỏa thuận được thì mức tối đa là bao nhiêu lần mức lương cơ sở, và quy ra số tiền hiện nay là bao nhiêu đồng?
+A: Xe máy là phương tiện giao thông vận tải cơ giới, thuộc nguồn nguy hiểm cao độ (Điều 601 khoản 1) nên theo Điều 601 khoản 3 BLDS 2015, chủ sở hữu, người chiếm hữu, sử dụng phải bồi thường thiệt hại cả khi không có lỗi, trừ các trường hợp thiệt hại hoàn toàn do lỗi cố ý của người bị thiệt hại hoặc xảy ra do bất khả kháng, tình thế cấp thiết; đường trơn không thuộc các trường hợp này. Về tổn thất ti
+  EV: 91/2015/QH13 601 clause 1 | quote: Nguồn nguy hiểm cao độ bao gồm phương tiện giao thông vận tải cơ giới, hệ thống tải điện, nhà máy công nghiệp đang hoạt động, vũ khí, chất nổ, chất cháy, chất đ
+  EV: 91/2015/QH13 601 clause 3 | quote: Chủ sở hữu, người chiếm hữu, sử dụng nguồn nguy hiểm cao độ phải bồi thường thiệt hại cả khi không có lỗi, trừ trường hợp sau đây: a) Thiệt hại xảy ra hoàn toàn
+  EV: 91/2015/QH13 590 clause 2 | quote: Mức bồi thường bù đắp tổn thất về tinh thần do các bên thỏa thuận; nếu không thỏa thuận được thì mức tối đa cho một người có sức khỏe bị xâm phạm không quá năm 
+  PART p1 answerable True | Q: Trách nhiệm bồi thường khi gây tai nạn bằng xe máy dù không có lỗi | A: Chủ sở hữu, người chiếm hữu, sử dụng nguồn nguy hiểm cao độ (kể cả phương tiện giao thông cơ giới) phải bồi thường cả khi không có lỗi, trừ khi thiệt hại hoàn toàn do lỗi cố ý của người bị thiệt hại h
+  PART p2 answerable True | Q: Mức tối đa bồi thường tổn thất tinh thần khi sức khỏe bị xâm phạm | A: Nếu không thỏa thuận được thì mức tối đa cho một người có sức khỏe bị xâm phạm không quá 50 lần mức lương cơ sở do Nhà nước quy định (Điều 590 khoản 2).
+  PART p3 answerable False | Q: Số tiền cụ thể của một lần mức lương cơ sở hiện hành | A: Không tìm thấy quy định trong các văn bản đã tra cứu về số tiền cụ thể của mức lương cơ sở.
+====================================================================================================
+civ-ev-040 | type everyday | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Sau ly hôn, căn nhà là tài sản riêng của chồng cũ nhưng tôi không có chỗ ở nào khác. Tôi có được ở lại tạm không?
+A: Có thể: người có khó khăn về chỗ ở được lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ khi các bên có thỏa thuận khác.
+  EV: 52/2014/QH13 63 clause None | quote: Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ 
+====================================================================================================
+v2-para-022 | type everyday | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Sau ly hon can nha la tai san rieng cua chong cu, toi khong con cho nao khac de o. Toi co duoc o nho tam thoi khong?
+A: Có thể: người có khó khăn về chỗ ở được lưu cư trong thời hạn 06 tháng kể từ ngày quan hệ hôn nhân chấm dứt, trừ khi các bên có thỏa thuận khác.
+  EV: 52/2014/QH13 63 clause None | quote: Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ 
+====================================================================================================
+w3-ver-012 | type version | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Vợ chồng tôi ly hôn năm 2013. Căn nhà là của riêng chồng (bố mẹ anh cho trước khi cưới) nhưng suốt nhiều năm tôi đã cùng sửa chữa, nâng cấp. Theo Luật Hôn nhân và gia đình năm 2000 lúc đó, nhà riêng của một bên đã đưa vào sử dụng chung thì khi ly hôn được giải quyết thế nào? Luật hiện nay còn quy định như vậy không?
+A: Theo Luật HNGĐ 2000 (Điều 99), nhà ở thuộc sở hữu riêng của một bên đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của chủ nhà, nhưng chủ nhà phải thanh toán cho bên kia một phần giá trị nhà, căn cứ vào công sức bảo dưỡng, nâng cấp, cải tạo, sửa chữa nhà. Luật HNGĐ 2000 có hiệu lực đến hết ngày 31/12/2014 và hết hiệu lực từ ngày 01/01/2015, được thay bằng Luật HNGĐ 2014. Luật hiện 
+  EV: 22/2000/QH10 99 clause None | quote: Trong trường hợp nhà ở thuộc sở hữu riêng của một bên đã được đưa vào sử dụng chung thì khi ly hôn, nhà ở đó vẫn thuộc sở hữu riêng của chủ sở hữu nhà, nhưng ph
+  EV: 52/2014/QH13 63 clause None | quote: Nhà ở thuộc sở hữu riêng của vợ, chồng đã đưa vào sử dụng chung thì khi ly hôn vẫn thuộc sở hữu riêng của người đó; trường hợp vợ hoặc chồng có khó khăn về chỗ 
+  EV: 52/2014/QH13 131 clause 1 | quote: 1. Quan hệ hôn nhân và gia đình được xác lập trước ngày Luật này có hiệu lực thì áp dụng pháp luật về hôn nhân và gia đình tại thời điểm xác lập để giải quyết.
+  EV: 52/2014/QH13 132 clause None | quote: Luật hôn nhân và gia đình số 22/2000/QH10 hết hiệu lực kể từ ngày Luật này có hiệu lực.
+====================================================================================================
+civ-cmp-007 | type compare | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Vợ chồng muốn chia tài sản chung trong thời kỳ hôn nhân thì thỏa thuận phải lập dưới hình thức nào, và việc chia có hiệu lực từ thời điểm nào?
+A: Thỏa thuận chia tài sản chung phải lập thành văn bản, được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2). Hiệu lực từ thời điểm vợ chồng thỏa thuận và ghi trong văn bản; nếu không ghi thì tính từ ngày lập văn bản (Điều 39 khoản 1). Nếu tài sản được chia mà pháp luật yêu cầu giao dịch phải theo hình thức nhất định thì việc chia có hiệu lực từ thời điểm thỏa
+  EV: 52/2014/QH13 38 clause 2 | quote: Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật.
+  EV: 52/2014/QH13 39 clause 1 | quote: Thời điểm có hiệu lực của việc chia tài sản chung của vợ chồng là thời điểm do vợ chồng thỏa thuận và được ghi trong văn bản; nếu trong văn bản không xác định t
+  EV: 52/2014/QH13 39 clause 2 | quote: thì việc chia tài sản chung của vợ chồng có hiệu lực từ thời điểm việc thỏa thuận tuân thủ hình thức mà pháp luật quy định
+====================================================================================================
+v2-para-028 | type compare | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Thỏa thuận chia tài sản chung của vợ chồng khi còn đang trong hôn nhân phải lập thành hình thức nào, và có hiệu lực từ lúc nào?
+A: Thỏa thuận chia tài sản chung phải lập thành văn bản, được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật (Điều 38 khoản 2). Hiệu lực từ thời điểm vợ chồng thỏa thuận và ghi trong văn bản; nếu không ghi thì tính từ ngày lập văn bản (Điều 39 khoản 1). Nếu tài sản được chia mà pháp luật yêu cầu giao dịch phải theo hình thức nhất định thì việc chia có hiệu lực từ thời điểm thỏa
+  EV: 52/2014/QH13 38 clause 2 | quote: Thỏa thuận về việc chia tài sản chung phải lập thành văn bản. Văn bản này được công chứng theo yêu cầu của vợ chồng hoặc theo quy định của pháp luật.
+  EV: 52/2014/QH13 39 clause 1 | quote: Thời điểm có hiệu lực của việc chia tài sản chung của vợ chồng là thời điểm do vợ chồng thỏa thuận và được ghi trong văn bản; nếu trong văn bản không xác định t
+  EV: 52/2014/QH13 39 clause 2 | quote: thì việc chia tài sản chung của vợ chồng có hiệu lực từ thời điểm việc thỏa thuận tuân thủ hình thức mà pháp luật quy định
+====================================================================================================
+alqac_0366 | type alqac | domain hon_nhan_gia_dinh | source alqac_2024_private_test | answer_type multiple_choice
+Q: Thế nào được coi là con chung của hai vợ chồng?
+A: D
+  EV: 52/2014/QH13 88 clause None | quote: None
+====================================================================================================
+alqac_0401 | type alqac | domain hon_nhan_gia_dinh | source alqac_2024_private_test | answer_type free_text
+Q: Con được sinh ra trong thời hạn bao nhiêu ngày ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân?
+A: 300 ngày
+  EV: 52/2014/QH13 88 clause None | quote: None
+====================================================================================================
+civ-ev-037 | type everyday | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Vợ chồng tôi ly hôn xong, 8 tháng sau chị ấy sinh con. Đứa bé có được coi là con chung của chúng tôi không?
+A: Có, về nguyên tắc. Con sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân nên là con chung của vợ chồng (8 tháng sau ly hôn nằm trong 300 ngày); nếu người cha không thừa nhận thì phải có chứng cứ và phải được Tòa án xác định.
+  EV: 52/2014/QH13 88 clause 1 | quote: Con sinh ra trong thời kỳ hôn nhân hoặc do người vợ có thai trong thời kỳ hôn nhân là con chung của vợ chồng. Con được sinh ra trong thời hạn 300 ngày kể từ thờ
+  EV: 52/2014/QH13 88 clause 2 | quote: Trong trường hợp cha, mẹ không thừa nhận con thì phải có chứng cứ và phải được Tòa án xác định.
+====================================================================================================
+v2-para-020 | type everyday | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Ly hôn được 8 tháng thì chị ấy sinh con. Em bé đó có được xem là con chung của hai vợ chồng cũ không?
+A: Có, về nguyên tắc. Con sinh ra trong thời hạn 300 ngày kể từ thời điểm chấm dứt hôn nhân được coi là con do người vợ có thai trong thời kỳ hôn nhân nên là con chung của vợ chồng (8 tháng sau ly hôn nằm trong 300 ngày); nếu người cha không thừa nhận thì phải có chứng cứ và phải được Tòa án xác định.
+  EV: 52/2014/QH13 88 clause 1 | quote: Con sinh ra trong thời kỳ hôn nhân hoặc do người vợ có thai trong thời kỳ hôn nhân là con chung của vợ chồng. Con được sinh ra trong thời hạn 300 ngày kể từ thờ
+  EV: 52/2014/QH13 88 clause 2 | quote: Trong trường hợp cha, mẹ không thừa nhận con thì phải có chứng cứ và phải được Tòa án xác định.
+====================================================================================================
+w2-par-001 | type partial | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Chồng của chị gái tôi vẫn đang có vợ hợp pháp là chị tôi, nhưng lại đi đăng ký kết hôn với một người phụ nữ khác ở tỉnh bên. Chị tôi muốn nhờ Tòa án hủy cuộc hôn nhân thứ hai đó. Chị tôi có quyền tự yêu cầu hủy không, và khi nộp đơn thì chị tôi có phải đóng tiền gì cho Tòa án không? Sau khi Tòa nhận đơn thì bao lâu phải giải quyết xong?
+A: Theo Điều 10 khoản 2 điểm a Luật Hôn nhân và gia đình 2014, vợ của người đang có chồng mà kết hôn với người khác có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật. Yêu cầu hủy kết hôn trái pháp luật là việc dân sự nên không có "án phí" mà chỉ có lệ phí; theo Điều 11 khoản 2 điểm d Nghị quyết 326/2016/UBTVQH14, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật theo khoản 2 
+  EV: 52/2014/QH13 10 clause 2 | quote: Cá nhân, cơ quan, tổ chức sau đây, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật do việc kết hôn vi phạ
+  EV: 326/2016/UBTVQH14 11 clause 2 | quote: Những trường hợp sau đây không phải nộp tiền tạm ứng lệ phí Tòa án, không phải chịu lệ phí Tòa án:
+  EV: 326/2016/UBTVQH14 11 clause 2 | quote: Cơ quan, tổ chức, cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật; thay đổi người trực tiếp nuôi con; hạn chế quyền của cha, mẹ đối với con
+  PART p1 answerable True | Q: Quyền yêu cầu hủy kết hôn trái pháp luật của vợ cả | A: Vợ, chồng của người đang có vợ, có chồng mà kết hôn với người khác có quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật (Điều 10 khoản 2 điểm a Luật HNGĐ 2014).
+  PART p2 answerable True | Q: Tiền tạm ứng lệ phí và lệ phí Tòa án khi yêu cầu hủy kết hôn trái pháp luật | A: Đây là việc dân sự nên áp dụng lệ phí, không phải án phí. Cá nhân có thẩm quyền yêu cầu Tòa án hủy việc kết hôn trái pháp luật theo khoản 2 Điều 10 Luật HNGĐ không phải nộp tiền tạm ứng lệ phí Tòa án 
+  PART p3 answerable False | Q: Thời hạn Tòa án giải quyết yêu cầu hủy kết hôn kể từ khi nhận đơn | A: Không tìm thấy quy định trong các văn bản đã tra cứu về thời hạn Tòa án giải quyết yêu cầu hủy kết hôn trái pháp luật kể từ khi nhận đơn.
+====================================================================================================
+w1-un-mt-02 | type partial | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Chồng tôi nói sẽ sang Hàn Quốc làm việc theo hợp đồng lao động 3 năm và sẽ không chuyển tiền nữa. Nếu anh ấy ở nước ngoài và cứ không gửi thì tôi nhờ cơ quan nào ở Việt Nam để buộc anh ấy cấp dưỡng, có phải ủy thác tư pháp sang Hàn Quốc không?
+A: Theo Luật HNGĐ 2014, khi người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng (Điều 107 khoản 2); người được cấp dưỡng, cha, mẹ hoặc người giám hộ có quyền yêu cầu Tòa án buộc người không tự nguyện cấp dưỡng thực hiện nghĩa vụ đó (Điều 119 khoản 1). Thủ tục ủy thác tư pháp sang Hàn Quốc: không tìm thấy quy định trong các văn bản đã tra cứu; kh
+  EV: 52/2014/QH13 107 clause 2 | quote: Trong trường hợp người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì theo yêu cầu của cá nhân, cơ quan, tổ chức được quy định tại Điều 119 của Luật này, Tòa án
+  EV: 52/2014/QH13 119 clause 1 | quote: Người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện
+  PART p1 answerable True | Q: Cơ quan có thể buộc người cha cấp dưỡng | A: Khi người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì Tòa án buộc người đó phải thực hiện nghĩa vụ cấp dưỡng (Điều 107 khoản 2 Luật HNGĐ 2014). Người được cấp dưỡng, cha, mẹ hoặc người giám hộ của 
+  PART p2 answerable False | Q: Thủ tục ủy thác tư pháp sang Hàn Quốc khi người cha ở nước ngoài | A: Không tìm thấy quy định trong các văn bản đã tra cứu: thủ tục ủy thác tư pháp sang Hàn Quốc (trình tự, thời gian, có bắt buộc ủy thác hay không). Kho chỉ có quy định người yêu cầu Tòa án giải quyết vụ
+====================================================================================================
+w2-par-004 | type partial | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Bố mẹ tôi mất, để lại em trai 15 tuổi không có tài sản gì. Tôi 28 tuổi, ở riêng thành phố khác. Tôi có bắt buộc phải cấp dưỡng cho em không? Nếu tôi trốn tránh thì ai có thể yêu cầu, và Tòa án có thể khấu trừ trực tiếp vào lương của tôi theo tỷ lệ bao nhiêu phần trăm mỗi tháng?
+A: Theo Điều 112 Luật Hôn nhân và gia đình 2014, khi không còn cha mẹ (hoặc cha mẹ không có khả năng lao động và không có tài sản để cấp dưỡng), anh, chị đã thành niên không sống chung với em có nghĩa vụ cấp dưỡng cho em chưa thành niên không có tài sản để tự nuôi mình. Nếu người có nghĩa vụ trốn tránh thì Tòa án buộc người đó thực hiện nghĩa vụ theo yêu cầu của những người nêu ở Điều 119 (Điều 107 k
+  EV: 52/2014/QH13 112 clause None | quote: Trong trường hợp không còn cha mẹ hoặc cha mẹ không có khả năng lao động và không có tài sản để cấp dưỡng cho con thì anh, chị đã thành niên không sống chung vớ
+  EV: 52/2014/QH13 107 clause 2 | quote: Trong trường hợp người có nghĩa vụ nuôi dưỡng trốn tránh nghĩa vụ thì theo yêu cầu của cá nhân, cơ quan, tổ chức được quy định tại Điều 119 của Luật này, Tòa án
+  EV: 52/2014/QH13 119 clause 1 | quote: Người được cấp dưỡng, cha, mẹ hoặc người giám hộ của người đó, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện
+  EV: 52/2014/QH13 119 clause 2 | quote: Cá nhân, cơ quan, tổ chức sau đây, theo quy định của pháp luật về tố tụng dân sự, có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡn
+  PART p1 answerable True | Q: Nghĩa vụ cấp dưỡng của anh chị đối với em | A: Khi không còn cha mẹ, anh, chị đã thành niên không sống chung với em có nghĩa vụ cấp dưỡng cho em chưa thành niên không có tài sản để tự nuôi mình (Điều 112).
+  PART p2 answerable True | Q: Khi người có nghĩa vụ trốn tránh | A: Theo yêu cầu của người được quy định tại Điều 119, Tòa án buộc người trốn tránh phải thực hiện nghĩa vụ cấp dưỡng (Điều 107 khoản 2). Người có quyền yêu cầu gồm: người được cấp dưỡng, cha, mẹ hoặc ngư
+  PART p3 answerable False | Q: Tỷ lệ khấu trừ lương để thi hành nghĩa vụ cấp dưỡng | A: Không tìm thấy quy định trong các văn bản đã tra cứu về tỷ lệ khấu trừ lương để thi hành nghĩa vụ cấp dưỡng.
+====================================================================================================
+w2-exc-018 | type exception | domain dan_su | source self_written | answer_type free_text
+Q: Anh P mất đột ngột vì tai nạn, không để lại di chúc, di sản là một căn nhà. Anh còn bố mẹ và vợ đang mang thai 6 tháng, tháng sau đứa bé mới chào đời. Gia đình họp bàn chia nhà ngay, cho rằng người chưa sinh ra thì chưa phải người thừa kế nên không tính phần. Cách làm đó có đúng không?
+A: Điều 613 BLDS 2015 đặt nguyên tắc người thừa kế là cá nhân phải còn sống vào thời điểm mở thừa kế, nhưng cho phép ngoại lệ: người sinh ra và còn sống sau thời điểm mở thừa kế mà đã thành thai trước khi người để lại di sản chết vẫn là người thừa kế. Điều 660 khoản 1 yêu cầu khi phân chia di sản theo pháp luật mà có người thừa kế cùng hàng đã thành thai nhưng chưa sinh ra thì phải dành lại một phần 
+  EV: 91/2015/QH13 613 clause None | quote: Người thừa kế là cá nhân phải là người còn sống vào thời điểm mở thừa kế hoặc sinh ra và còn sống sau thời điểm mở thừa kế nhưng đã thành thai trước khi người đ
+  EV: 91/2015/QH13 660 clause 1 | quote: Khi phân chia di sản, nếu có người thừa kế cùng hàng đã thành thai nhưng chưa sinh ra thì phải dành lại một phần di sản bằng phần mà người thừa kế khác được hưở
+====================================================================================================
+w2-exc-009 | type exception | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Chồng tôi bị tai biến, mất hoàn toàn năng lực hành vi dân sự theo quyết định của Tòa án, và tôi là người giám hộ của anh ấy. Do bị chồng bạo hành nhiều năm trước khi bệnh nên tôi muốn nộp đơn ly hôn. Vì tôi là người đại diện theo pháp luật của chồng nên tôi tự đại diện cho anh ấy trong cả vụ ly hôn này luôn được không?
+A: Điều 24 khoản 3 Luật Hôn nhân và gia đình 2014 cho phép vợ, chồng đại diện cho nhau khi một bên mất năng lực hành vi dân sự mà bên kia đủ điều kiện làm người giám hộ. Tuy nhiên có ngoại lệ ngay sau đó: trong trường hợp một bên mất năng lực hành vi dân sự mà bên kia yêu cầu Tòa án giải quyết ly hôn thì căn cứ quy định về giám hộ trong BLDS, Tòa án chỉ định người khác đại diện cho người bị mất năng 
+  EV: 52/2014/QH13 24 clause 3 | quote: Vợ, chồng đại diện cho nhau khi một bên mất năng lực hành vi dân sự mà bên kia có đủ điều kiện làm người giám hộ
+  EV: 52/2014/QH13 24 clause 3 | quote: Tòa án chỉ định người khác đại diện cho người bị mất năng lực hành vi dân sự để giải quyết việc ly hôn.
+====================================================================================================
+w2-exc-007 | type exception | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Vợ chồng tôi cùng góp vốn mở một tiệm sửa xe, toàn bộ máy móc, dụng cụ và cửa hàng là tài sản chung. Từ lúc mở tiệm tới giờ chỉ mình chồng tôi trực tiếp điều hành. Khi ly hôn, tôi nghĩ mọi thứ phải chia bằng hiện vật hoặc bán đi chia tiền. Tòa có buộc chia như vậy không?
+A: Điều 59 khoản 3 Luật Hôn nhân và gia đình 2014: tài sản chung được chia bằng hiện vật, nếu không chia được thì chia theo giá trị. Điều 64 là quy định riêng cho tài sản chung đưa vào kinh doanh: vợ hoặc chồng đang thực hiện hoạt động kinh doanh liên quan đến tài sản chung có quyền được nhận tài sản đó và phải thanh toán cho bên kia phần giá trị tài sản mà họ được hưởng, trừ trường hợp pháp luật về 
+  EV: 52/2014/QH13 59 clause 3 | quote: Tài sản chung của vợ chồng được chia bằng hiện vật, nếu không chia được bằng hiện vật thì chia theo giá trị;
+  EV: 52/2014/QH13 64 clause None | quote: Vợ, chồng đang thực hiện hoạt động kinh doanh liên quan đến tài sản chung có quyền được nhận tài sản đó và phải thanh toán cho bên kia phần giá trị tài sản mà h
+====================================================================================================
+w2-exc-010 | type exception | domain hon_nhan_gia_dinh | source self_written | answer_type free_text
+Q: Ông nội tặng cho cháu trai 8 tuổi của tôi một mảnh đất, trong văn bản tặng cho ghi rõ giao chú ruột của cháu quản lý mảnh đất này cho đến khi cháu đủ 18 tuổi. Bố mẹ cháu cho rằng con dưới 15 tuổi thì tài sản riêng của con luôn do cha mẹ quản lý nên đòi lấy lại quyền quản lý. Bố mẹ cháu đòi như vậy có đúng không?
+A: Điều 76 khoản 2 Luật Hôn nhân và gia đình 2014: tài sản riêng của con dưới 15 tuổi do cha mẹ quản lý. Ngoại lệ tại khoản 3: cha mẹ không quản lý tài sản riêng của con trong các trường hợp con đang được người khác giám hộ; người tặng cho tài sản hoặc để lại tài sản thừa kế theo di chúc cho người con đã chỉ định người khác quản lý tài sản đó; hoặc trường hợp khác theo quy định của pháp luật. Vì ngườ
+  EV: 52/2014/QH13 76 clause 2 | quote: Tài sản riêng của con dưới 15 tuổi, con mất năng lực hành vi dân sự do cha mẹ quản lý.
+  EV: 52/2014/QH13 76 clause 3 | quote: Cha mẹ không quản lý tài sản riêng của con trong trường hợp con đang được người khác giám hộ theo quy định của Bộ luật dân sự; người tặng cho tài sản hoặc để lạ
+====================================================================================================
+w2-exc-025 | type exception | domain dan_su | source self_written | answer_type free_text
+Q: Tôi đang làm việc xa nhà, bạn gái ở quê. Chúng tôi muốn đăng ký kết hôn nhưng không thu xếp được thời gian về cùng lúc. Tôi nghe nói theo Luật Hộ tịch giờ có thể nộp hồ sơ đăng ký hộ tịch qua bưu điện hoặc trực tuyến. Vậy chúng tôi chỉ cần gửi hồ sơ đăng ký kết hôn qua mạng hoặc bưu điện rồi nhận giấy chứng nhận, không cần cả hai có mặt có được không?
+A: Điều 9 khoản 1 Luật Hộ tịch 2014 cho phép cá nhân nộp hồ sơ đăng ký hộ tịch trực tiếp, qua hệ thống bưu chính hoặc hệ thống đăng ký hộ tịch trực tuyến. Nhưng đối với đăng ký kết hôn có quy định riêng: Điều 6 khoản 2 yêu cầu trường hợp kết hôn, nhận cha, mẹ, con thì các bên phải trực tiếp thực hiện tại cơ quan đăng ký hộ tịch; Điều 18 khoản 1 yêu cầu hai bên nam, nữ cùng có mặt khi đăng ký kết hôn.
+  EV: 60/2014/QH13 9 clause 1 | quote: Khi yêu cầu đăng ký hộ tịch, cấp bản sao trích lục hộ tịch, cá nhân nộp hồ sơ trực tiếp cho cơ quan đăng ký hộ tịch hoặc gửi hồ sơ qua hệ thống bưu chính hoặc g
+  EV: 60/2014/QH13 6 clause 2 | quote: Trường hợp kết hôn, nhận cha, mẹ, con thì các bên phải trực tiếp thực hiện tại cơ quan đăng ký hộ tịch.
+  EV: 60/2014/QH13 18 clause 1 | quote: Hai bên nam, nữ nộp tờ khai đăng ký kết hôn theo mẫu quy định cho cơ quan đăng ký hộ tịch và cùng có mặt khi đăng ký kết hôn.
+====================================================================================================
+alqac_0999 | type alqac | domain dan_su | source alqac_2022_training | answer_type free_text
+Q: Bên mua chịu rủi ro từ thời điểm nào khi tài sản trong hợp đồng mua bán phải đăng ký quyền sở hữu theo quy định của pháp luật?
+A: kể từ thời điểm hoàn thành thủ tục đăng ký
+  EV: 91/2015/QH13 441 clause None | quote: None
+====================================================================================================
+alqac_1000 | type alqac | domain dan_su | source alqac_2022_training | answer_type free_text
+Q: Thời điểm chịu rủi ro của bên bán như thế nào nếu tài sản trong hợp đồng mua bán phải đăng ký quyền sở hữu theo quy định của pháp luật?
+A: cho đến khi hoàn thành thủ tục đăng ký
+  EV: 91/2015/QH13 441 clause None | quote: None

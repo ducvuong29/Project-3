@@ -1,0 +1,1152 @@
+[
+ {
+  "id": "w2-exc-001",
+  "question": "Căn nhà chúng tôi mua sau cưới, ghi nhận là tài sản chung nhưng sổ đỏ chỉ đứng tên chồng tôi. Tháng 3 năm ngoái anh ấy tự ký hợp đồng bán nhà cho một người ở tỉnh khác, tôi không biết và không ký gì. Người mua nói họ chỉ nhìn sổ đỏ và không hề biết anh ấy đã có vợ. Bây giờ tôi muốn kiện thì có chắc chắn giao dịch này vô hiệu không?",
+  "answer": "Nguyên tắc ở Điều 26 khoản 2 Luật Hôn nhân và gia đình 2014: người có tên trên giấy chứng nhận tự mình xác lập, thực hiện, chấm dứt giao dịch với người thứ ba trái quy định về đại diện giữa vợ và chồng thì giao dịch đó vô hiệu. Tuy nhiên cùng khoản này có ngoại lệ: không vô hiệu nếu theo quy định của pháp luật mà người thứ ba ngay tình được bảo vệ quyền lợi. Vì vậy không thể khẳng định chắc chắn giao dịch vô hiệu; nếu người mua được xác định là ngay tình thì quyền lợi của họ có thể được bảo vệ.",
+  "key_facts": [
+   "giao dịch trái quy định về đại diện giữa vợ chồng thì vô hiệu",
+   "ngoại lệ: trừ trường hợp người thứ ba ngay tình được bảo vệ quyền lợi"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "26",
+    "clause": "2",
+    "start_page": 9,
+    "end_page": 9,
+    "quote": "Trong trường hợp vợ hoặc chồng có tên trên giấy chứng nhận quyền sở hữu, giấy chứng nhận quyền sử dụng tài sản tự mình xác lập, thực hiện và chấm dứt giao dịch với người thứ ba trái với quy định về đại diện giữa vợ và chồng của Luật này thì giao dịch đó vô hiệu, trừ trường hợp theo quy định của pháp luật mà người thứ ba ngay tình được bảo vệ quyền lợi."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "26"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Quy tắc chung và ngoại lệ cùng nằm ở Điều 26 khoản 2 (vế đầu: vô hiệu; vế sau: trừ người thứ ba ngay tình). NĐ 126/2014 Điều 8 hướng dẫn 'người thứ ba không ngay tình' nhưng không dùng làm gold.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-002",
+  "question": "Chồng tôi bỏ đi làm ăn xa từ năm 2019, không liên lạc, gia đình tìm khắp nơi không có tin tức. Tòa án đã ra quyết định tuyên bố anh ấy mất tích. Tôi muốn ly hôn để lo cho con, nhưng nghe nói muốn ly hôn đơn phương thì phải chứng minh chồng có bạo lực gia đình hoặc vi phạm nghiêm trọng nghĩa vụ vợ chồng. Trường hợp của tôi có phải chứng minh những căn cứ đó không?",
+  "answer": "Quy định chung tại Điều 56 khoản 1 Luật Hôn nhân và gia đình 2014: khi một bên yêu cầu ly hôn mà hòa giải không thành, Tòa chỉ cho ly hôn nếu có căn cứ về bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ vợ chồng làm hôn nhân lâm vào tình trạng trầm trọng. Ngoại lệ tại khoản 2 cùng Điều: nếu vợ hoặc chồng của người bị Tòa án tuyên bố mất tích yêu cầu ly hôn thì Tòa án giải quyết cho ly hôn, tức không đòi hỏi chứng minh các căn cứ ở khoản 1 (Điều 68 khoản 2 BLDS 2015 cũng quy định Tòa giải quyết cho ly hôn).",
+  "key_facts": [
+   "Điều 56 khoản 1: cần căn cứ bạo lực gia đình hoặc vi phạm nghiêm trọng quyền nghĩa vụ",
+   "ngoại lệ Điều 56 khoản 2: vợ/chồng của người bị tuyên bố mất tích yêu cầu ly hôn thì Tòa án giải quyết cho ly hôn"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "56",
+    "clause": "1",
+    "start_page": 16,
+    "end_page": 17,
+    "quote": "Khi vợ hoặc chồng yêu cầu ly hôn mà hòa giải tại Tòa án không thành thì Tòa án giải quyết cho ly hôn nếu có căn cứ về việc vợ, chồng có hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ của vợ, chồng làm cho hôn nhân lâm vào tình trạng trầm trọng, đời sống chung không thể kéo dài, mục đích của hôn nhân không đạt được."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "56",
+    "clause": "2",
+    "start_page": 16,
+    "end_page": 17,
+    "quote": "Trong trường hợp vợ hoặc chồng của người bị Tòa án tuyên bố mất tích yêu cầu ly hôn thì Tòa án giải quyết cho ly hôn."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "68",
+    "clause": "2",
+    "start_page": 21,
+    "end_page": 21,
+    "quote": "Trường hợp vợ hoặc chồng của người bị tuyên bố mất tích xin ly hôn thì Tòa án giải quyết cho ly hôn theo quy định của pháp luật về hôn nhân và gia đình."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "56"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Điều 56 khoản 1 (chung) vs khoản 2 (ngoại lệ mất tích). Khác civ-cmp-003 (bệnh tâm thần + bạo lực, Điều 51/56 khoản 3).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-003",
+  "question": "Vợ chồng tôi đang ở một căn nhà là chỗ ở duy nhất của gia đình. Căn nhà này tôi được bố mẹ thừa kế riêng từ trước khi cưới, đứng tên một mình tôi. Nay tôi cần tiền kinh doanh nên muốn bán, nhưng vợ tôi không đồng ý ký vào hợp đồng. Tôi có được tự bán không?",
+  "answer": "Điều 31 Luật Hôn nhân và gia đình 2014 đặt nguyên tắc: giao dịch liên quan đến nhà là nơi ở duy nhất của vợ chồng phải có sự thỏa thuận của vợ chồng. Nhưng trong trường hợp nhà ở thuộc sở hữu riêng của vợ hoặc chồng thì chủ sở hữu có quyền xác lập, thực hiện, chấm dứt giao dịch liên quan đến tài sản đó, với điều kiện phải bảo đảm chỗ ở cho vợ chồng. Vì vậy chủ sở hữu riêng vẫn có quyền bán mà không bắt buộc vợ phải ký, nhưng phải bảo đảm chỗ ở cho vợ chồng.",
+  "key_facts": [
+   "nguyên tắc: nhà ở duy nhất cần sự thỏa thuận của vợ chồng",
+   "ngoại lệ: nhà thuộc sở hữu riêng thì chủ sở hữu có quyền giao dịch",
+   "nhưng phải bảo đảm chỗ ở cho vợ chồng"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "31",
+    "start_page": 10,
+    "end_page": 10,
+    "quote": "Việc xác lập, thực hiện, chấm dứt các giao dịch liên quan đến nhà là nơi ở duy nhất của vợ chồng phải có sự thỏa thuận của vợ chồng."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "31",
+    "start_page": 10,
+    "end_page": 10,
+    "quote": "Trong trường hợp nhà ở thuộc sở hữu riêng của vợ hoặc chồng thì chủ sở hữu có quyền xác lập, thực hiện, chấm dứt giao dịch liên quan đến tài sản đó nhưng phải bảo đảm chỗ ở cho vợ chồng."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "31"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Nguyên tắc và ngoại lệ cùng Điều 31 (hai câu).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-004",
+  "question": "Chồng tôi có một dãy phòng trọ là tài sản riêng từ trước hôn nhân, tiền cho thuê hằng tháng là nguồn sống chính duy nhất của cả nhà vì tôi nội trợ còn anh ấy không đi làm. Gần đây anh ấy định bán dãy trọ đó để chơi chứng khoán mà không hỏi ý kiến tôi, nói rằng tài sản riêng thì anh ấy toàn quyền định đoạt. Anh ấy nói vậy có đúng không?",
+  "answer": "Điều 44 khoản 1 Luật Hôn nhân và gia đình 2014: vợ, chồng có quyền chiếm hữu, sử dụng, định đoạt tài sản riêng của mình. Tuy nhiên khoản 4 Điều này là ngoại lệ: nếu hoa lợi, lợi tức từ tài sản riêng đó là nguồn sống duy nhất của gia đình thì việc định đoạt tài sản này phải có sự đồng ý của chồng, vợ. Với dãy phòng trọ mà tiền cho thuê là nguồn sống duy nhất, người chồng không thể tự bán mà phải có sự đồng ý của vợ.",
+  "key_facts": [
+   "khoản 1: có quyền định đoạt tài sản riêng",
+   "ngoại lệ khoản 4: hoa lợi, lợi tức là nguồn sống duy nhất của gia đình thì định đoạt phải có sự đồng ý của vợ/chồng"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "44",
+    "clause": "1",
+    "start_page": 14,
+    "end_page": 14,
+    "quote": "Vợ, chồng có quyền chiếm hữu, sử dụng, định đoạt tài sản riêng của mình; nhập hoặc không nhập tài sản riêng vào tài sản chung."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "44",
+    "clause": "4",
+    "start_page": 14,
+    "end_page": 14,
+    "quote": "Trong trường hợp vợ, chồng có tài sản riêng mà hoa lợi, lợi tức từ tài sản riêng đó là nguồn sống duy nhất của gia đình thì việc định đoạt tài sản này phải có sự đồng ý của chồng, vợ."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "44"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Khoản 1 vs khoản 4 cùng Điều 44.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-005",
+  "question": "Vợ chồng tôi có một chiếc xe tải đăng ký đứng tên cả hai và là tài sản chung. Hai vợ chồng đã lập văn bản thỏa thuận để vợ tôi đưa chiếc xe vào chạy vận tải kinh doanh. Giờ vợ tôi tự ký hợp đồng cho một công ty thuê chiếc xe đó mà không hỏi tôi. Tôi nghe nói động sản phải đăng ký thì vợ chồng đều phải đồng ý bằng văn bản mới định đoạt được. Vợ tôi làm vậy có chắc chắn là vượt quyền không?",
+  "answer": "Điều 35 khoản 2 Luật Hôn nhân và gia đình 2014 yêu cầu việc định đoạt tài sản chung là động sản phải đăng ký quyền sở hữu phải có thỏa thuận bằng văn bản của vợ chồng. Ngoại lệ ở Điều 36: nếu vợ chồng có thỏa thuận (lập thành văn bản) về việc một bên đưa tài sản chung vào kinh doanh thì người này có quyền tự mình thực hiện giao dịch liên quan đến tài sản chung đó. Vì đã có văn bản thỏa thuận cho vợ đưa xe vào kinh doanh, việc vợ tự ký hợp đồng liên quan đến chiếc xe đó không đương nhiên là vượt quyền.",
+  "key_facts": [
+   "Điều 35 khoản 2: định đoạt động sản phải đăng ký cần thỏa thuận bằng văn bản của vợ chồng",
+   "ngoại lệ Điều 36: có thỏa thuận đưa tài sản chung vào kinh doanh thì người đó tự mình thực hiện giao dịch liên quan",
+   "thỏa thuận phải lập thành văn bản"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "35",
+    "clause": "2",
+    "start_page": 11,
+    "end_page": 11,
+    "quote": "Việc định đoạt tài sản chung phải có sự thỏa thuận bằng văn bản của vợ chồng trong những trường hợp sau đây:"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "36",
+    "start_page": 11,
+    "end_page": 11,
+    "quote": "Trong trường hợp vợ chồng có thỏa thuận về việc một bên đưa tài sản chung vào kinh doanh thì người này có quyền tự mình thực hiện giao dịch liên quan đến tài sản chung đó. Thỏa thuận này phải lập thành văn bản."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "36"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Điều 35 khoản 2 (chung) vs Điều 36 (ngoại lệ). Điều 36 không giới hạn rõ loại giao dịch; đáp án dùng ngôn ngữ 'không đương nhiên vượt quyền' (confidence: medium).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-006",
+  "question": "Gia đình tôi có 3 sào ruộng chuyên trồng lúa (đất nông nghiệp trồng cây hàng năm) do hai vợ chồng cùng đứng tên, là tài sản chung. Khi ly hôn, chồng tôi vẫn ở quê trực tiếp làm ruộng, còn tôi lên thành phố làm công nhân và không có nhu cầu canh tác. Tòa sẽ chia đôi thửa ruộng này như mọi tài sản chung khác phải không?",
+  "answer": "Nguyên tắc chung tại Điều 59 khoản 2 Luật Hôn nhân và gia đình 2014: tài sản chung được chia đôi có tính đến các yếu tố. Riêng quyền sử dụng đất nông nghiệp trồng cây hàng năm, Điều 62 khoản 2 điểm a quy định: nếu chỉ một bên có nhu cầu và có điều kiện trực tiếp sử dụng đất thì bên đó được tiếp tục sử dụng nhưng phải thanh toán cho bên kia phần giá trị quyền sử dụng đất mà họ được hưởng (chỉ khi cả hai bên đều có nhu cầu và điều kiện thì mới chia theo thỏa thuận, không thỏa thuận được thì Tòa giải quyết theo Điều 59). Vì vậy không đơn giản chia đôi thửa ruộng.",
+  "key_facts": [
+   "Điều 59 khoản 2: chia đôi có tính đến các yếu tố",
+   "ngoại lệ Điều 62 khoản 2 điểm a: đất nông nghiệp trồng cây hàng năm, chỉ một bên có nhu cầu và điều kiện trực tiếp sử dụng thì bên đó tiếp tục sử dụng",
+   "phải thanh toán cho bên kia phần giá trị quyền sử dụng đất"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "59",
+    "clause": "2",
+    "start_page": 17,
+    "end_page": 18,
+    "quote": "Tài sản chung của vợ chồng được chia đôi nhưng có tính đến các yếu tố sau đây:"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "62",
+    "clause": "2",
+    "start_page": 18,
+    "end_page": 19,
+    "quote": "Trong trường hợp chỉ một bên có nhu cầu và có điều kiện trực tiếp sử dụng đất thì bên đó được tiếp tục sử dụng nhưng phải thanh toán cho bên kia phần giá trị quyền sử dụng đất mà họ được hưởng;"
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "62"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Điều 59 khoản 2 vs Điều 62 khoản 2 điểm a. Không trùng v2-par-027 (Điều 59/33).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-007",
+  "question": "Vợ chồng tôi cùng góp vốn mở một tiệm sửa xe, toàn bộ máy móc, dụng cụ và cửa hàng là tài sản chung. Từ lúc mở tiệm tới giờ chỉ mình chồng tôi trực tiếp điều hành. Khi ly hôn, tôi nghĩ mọi thứ phải chia bằng hiện vật hoặc bán đi chia tiền. Tòa có buộc chia như vậy không?",
+  "answer": "Điều 59 khoản 3 Luật Hôn nhân và gia đình 2014: tài sản chung được chia bằng hiện vật, nếu không chia được thì chia theo giá trị. Điều 64 là quy định riêng cho tài sản chung đưa vào kinh doanh: vợ hoặc chồng đang thực hiện hoạt động kinh doanh liên quan đến tài sản chung có quyền được nhận tài sản đó và phải thanh toán cho bên kia phần giá trị tài sản mà họ được hưởng, trừ trường hợp pháp luật về kinh doanh có quy định khác. Do đó người chồng đang điều hành tiệm có thể nhận lại tài sản kinh doanh và thanh toán giá trị phần của vợ, không nhất thiết chia hiện vật hay bán để chia.",
+  "key_facts": [
+   "nguyên tắc chia bằng hiện vật, không chia được thì chia theo giá trị (Điều 59 khoản 3)",
+   "ngoại lệ Điều 64: bên đang kinh doanh có quyền được nhận tài sản đó",
+   "phải thanh toán cho bên kia phần giá trị được hưởng"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "59",
+    "clause": "3",
+    "start_page": 17,
+    "end_page": 18,
+    "quote": "Tài sản chung của vợ chồng được chia bằng hiện vật, nếu không chia được bằng hiện vật thì chia theo giá trị;"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "64",
+    "start_page": 19,
+    "end_page": 19,
+    "quote": "Vợ, chồng đang thực hiện hoạt động kinh doanh liên quan đến tài sản chung có quyền được nhận tài sản đó và phải thanh toán cho bên kia phần giá trị tài sản mà họ được hưởng, trừ trường hợp pháp luật về kinh doanh có quy định khác."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "64"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Điều 59 khoản 3 vs Điều 64.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-008",
+  "question": "Vợ chồng tôi sống chung với bố mẹ chồng trong căn nhà do ông bà đứng tên, nhiều năm nay cùng góp tiền xây thêm tầng và sinh hoạt chung một quỹ gia đình. Nay chúng tôi ly hôn. Tôi muốn Tòa chia đôi giá trị căn nhà vì nghĩ đó là tài sản chung của vợ chồng. Có chia đôi theo nguyên tắc tài sản chung vợ chồng được không?",
+  "answer": "Điều 59 khoản 2 Luật Hôn nhân và gia đình 2014 chia đôi tài sản chung của vợ chồng. Nhưng Điều 61 quy định riêng cho trường hợp vợ chồng sống chung với gia đình: nếu tài sản của vợ chồng trong khối tài sản chung của gia đình không xác định được thì vợ hoặc chồng chỉ được chia một phần trong khối tài sản chung của gia đình, căn cứ vào công sức đóng góp vào việc tạo lập, duy trì, phát triển khối tài sản chung và vào đời sống chung của gia đình; việc chia do vợ chồng thỏa thuận với gia đình, không thỏa thuận được thì yêu cầu Tòa giải quyết. Nếu xác định được phần của vợ chồng theo phần thì phần đó được trích ra để chia theo Điều 59 (khoản 2 Điều 61).",
+  "key_facts": [
+   "Điều 59 khoản 2: chia đôi tài sản chung của vợ chồng",
+   "ngoại lệ Điều 61 khoản 1: sống chung với gia đình mà không xác định được tài sản của vợ chồng thì chỉ được chia một phần căn cứ công sức đóng góp",
+   "nếu xác định được theo phần thì trích ra chia theo Điều 59"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "59",
+    "clause": "2",
+    "start_page": 17,
+    "end_page": 18,
+    "quote": "Tài sản chung của vợ chồng được chia đôi nhưng có tính đến các yếu tố sau đây:"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "61",
+    "clause": "1",
+    "start_page": 18,
+    "end_page": 18,
+    "quote": "Trong trường hợp vợ chồng sống chung với gia đình mà ly hôn, nếu tài sản của vợ chồng trong khối tài sản chung của gia đình không xác định được thì vợ hoặc chồng được chia một phần trong khối tài sản chung của gia đình căn cứ vào công sức đóng góp của vợ chồng vào việc tạo lập, duy trì, phát triển khối tài sản chung cũng như vào đời sống chung của gia đình."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "61"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Điều 59 khoản 2 vs Điều 61.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/ly-hon-co-duoc-chia-tai-san-do-me-chong-dung-ten-12043.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-009",
+  "question": "Chồng tôi bị tai biến, mất hoàn toàn năng lực hành vi dân sự theo quyết định của Tòa án, và tôi là người giám hộ của anh ấy. Do bị chồng bạo hành nhiều năm trước khi bệnh nên tôi muốn nộp đơn ly hôn. Vì tôi là người đại diện theo pháp luật của chồng nên tôi tự đại diện cho anh ấy trong cả vụ ly hôn này luôn được không?",
+  "answer": "Điều 24 khoản 3 Luật Hôn nhân và gia đình 2014 cho phép vợ, chồng đại diện cho nhau khi một bên mất năng lực hành vi dân sự mà bên kia đủ điều kiện làm người giám hộ. Tuy nhiên có ngoại lệ ngay sau đó: trong trường hợp một bên mất năng lực hành vi dân sự mà bên kia yêu cầu Tòa án giải quyết ly hôn thì căn cứ quy định về giám hộ trong BLDS, Tòa án chỉ định người khác đại diện cho người bị mất năng lực hành vi dân sự để giải quyết việc ly hôn. Do đó người vợ không tự đại diện cho chồng trong vụ ly hôn do chính mình yêu cầu.",
+  "key_facts": [
+   "vợ chồng đại diện cho nhau khi một bên mất năng lực hành vi dân sự",
+   "ngoại lệ: khi bên kia yêu cầu ly hôn thì Tòa án chỉ định người khác đại diện cho người mất năng lực hành vi dân sự"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "24",
+    "clause": "3",
+    "start_page": 8,
+    "end_page": 9,
+    "quote": "Vợ, chồng đại diện cho nhau khi một bên mất năng lực hành vi dân sự mà bên kia có đủ điều kiện làm người giám hộ"
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "24",
+    "clause": "3",
+    "start_page": 8,
+    "end_page": 9,
+    "quote": "Tòa án chỉ định người khác đại diện cho người bị mất năng lực hành vi dân sự để giải quyết việc ly hôn."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "24"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Cùng Điều 24 khoản 3: đoạn đầu (đại diện) và đoạn cuối (ngoại lệ ly hôn); hai đoạn nằm trên hai trang (8 và 9) của Điều.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-010",
+  "question": "Ông nội tặng cho cháu trai 8 tuổi của tôi một mảnh đất, trong văn bản tặng cho ghi rõ giao chú ruột của cháu quản lý mảnh đất này cho đến khi cháu đủ 18 tuổi. Bố mẹ cháu cho rằng con dưới 15 tuổi thì tài sản riêng của con luôn do cha mẹ quản lý nên đòi lấy lại quyền quản lý. Bố mẹ cháu đòi như vậy có đúng không?",
+  "answer": "Điều 76 khoản 2 Luật Hôn nhân và gia đình 2014: tài sản riêng của con dưới 15 tuổi do cha mẹ quản lý. Ngoại lệ tại khoản 3: cha mẹ không quản lý tài sản riêng của con trong các trường hợp con đang được người khác giám hộ; người tặng cho tài sản hoặc để lại tài sản thừa kế theo di chúc cho người con đã chỉ định người khác quản lý tài sản đó; hoặc trường hợp khác theo quy định của pháp luật. Vì người tặng cho đã chỉ định chú ruột quản lý, cha mẹ cháu không có quyền đòi quản lý mảnh đất này.",
+  "key_facts": [
+   "khoản 2: tài sản riêng của con dưới 15 tuổi do cha mẹ quản lý",
+   "ngoại lệ khoản 3: người tặng cho đã chỉ định người khác quản lý thì cha mẹ không quản lý"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "76",
+    "clause": "2",
+    "start_page": 23,
+    "end_page": 23,
+    "quote": "Tài sản riêng của con dưới 15 tuổi, con mất năng lực hành vi dân sự do cha mẹ quản lý."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "76",
+    "clause": "3",
+    "start_page": 23,
+    "end_page": 23,
+    "quote": "Cha mẹ không quản lý tài sản riêng của con trong trường hợp con đang được người khác giám hộ theo quy định của Bộ luật dân sự; người tặng cho tài sản hoặc để lại tài sản thừa kế theo di chúc cho người con đã chỉ định người khác quản lý tài sản đó hoặc trường hợp khác theo quy định của pháp luật."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "76"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Khoản 2 vs khoản 3 Điều 76.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-011",
+  "question": "Người mẹ bị Tòa án ra quyết định hạn chế quyền đối với con chưa thành niên trong 3 năm vì có hành vi ép con làm việc trái pháp luật. Trong thời gian đó người mẹ không được trông nom, chăm sóc con. Vậy trong 3 năm này chị ấy có được miễn luôn nghĩa vụ cấp dưỡng cho con không?",
+  "answer": "Theo Điều 85 khoản 2 Luật Hôn nhân và gia đình 2014, Tòa án có thể ra quyết định không cho cha, mẹ trông nom, chăm sóc, giáo dục con, quản lý tài sản riêng của con hoặc đại diện cho con trong thời hạn từ 01 năm đến 05 năm. Tuy nhiên Điều 87 khoản 3 quy định cha, mẹ đã bị Tòa án hạn chế quyền đối với con chưa thành niên vẫn phải thực hiện nghĩa vụ cấp dưỡng cho con. Vì vậy người mẹ không được miễn nghĩa vụ cấp dưỡng.",
+  "key_facts": [
+   "Điều 85: Tòa có thể không cho cha mẹ trông nom, chăm sóc... trong thời hạn từ 01 năm đến 05 năm",
+   "ngoại lệ Điều 87 khoản 3: cha mẹ bị hạn chế quyền vẫn phải cấp dưỡng cho con"
+  ],
+  "evidence": [
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "85",
+    "clause": "2",
+    "start_page": 25,
+    "end_page": 26,
+    "quote": "Căn cứ vào từng trường hợp cụ thể, Tòa án có thể tự mình hoặc theo yêu cầu của cá nhân, cơ quan, tổ chức quy định tại Điều 86 của Luật này ra quyết định không cho cha, mẹ trông nom, chăm sóc, giáo dục con, quản lý tài sản riêng của con hoặc đại diện theo pháp luật cho con trong thời hạn từ 01 năm đến 05 năm."
+   },
+   {
+    "file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+    "law_id": "52/2014/QH13",
+    "article_id": "87",
+    "clause": "3",
+    "start_page": 26,
+    "end_page": 27,
+    "quote": "Cha, mẹ đã bị Tòa án hạn chế quyền đối với con chưa thành niên vẫn phải thực hiện nghĩa vụ cấp dưỡng cho con."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "52/2014/QH13",
+   "article_id": "87"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Điều 85 khoản 2 vs Điều 87 khoản 3.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-012",
+  "question": "Ông A bị Tòa tuyên bố đã chết từ năm 2018 sau khi mất tích trong một trận lũ. Vợ ông, bà B, đến năm 2021 kết hôn với ông C và đã đăng ký hợp pháp. Đầu năm 2025 ông A bất ngờ trở về, Tòa án ra quyết định hủy quyết định tuyên bố ông A đã chết. Quan hệ hôn nhân giữa ông A và bà B có được khôi phục không?",
+  "answer": "Theo Điều 73 khoản 2 BLDS 2015, quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án hủy quyết định tuyên bố chết, nhưng có ngoại lệ: nếu vợ hoặc chồng của người đó đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật (và trường hợp đã được Tòa cho ly hôn theo Điều 68 khoản 2 thì quyết định cho ly hôn vẫn có hiệu lực). Vì bà B đã kết hôn với ông C, quan hệ hôn nhân giữa ông A và bà B không được khôi phục; hôn nhân của bà B với ông C vẫn có hiệu lực.",
+  "key_facts": [
+   "quan hệ nhân thân được khôi phục khi hủy quyết định tuyên bố chết",
+   "ngoại lệ: vợ hoặc chồng đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "73",
+    "clause": "2",
+    "start_page": 22,
+    "end_page": 23,
+    "quote": "Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết, trừ trường hợp sau đây:"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "73",
+    "clause": "2",
+    "start_page": 22,
+    "end_page": 23,
+    "quote": "Vợ hoặc chồng của người bị tuyên bố là đã chết đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "73"
+  },
+  "domain": "dan_su",
+  "notes": "BLDS Điều 73 khoản 2 (điểm b). HNGĐ Điều 67 khoản 1 có nội dung tương tự (không dùng làm gold).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-013",
+  "question": "Vợ chồng ông K đã nộp đơn ly hôn, tháng 4/2024 Tòa sơ thẩm tuyên cho ly hôn, bà K kháng cáo nên bản án chưa có hiệu lực. Tháng 6/2024 ông K đột ngột qua đời, không để lại di chúc, còn hai người con chung. Vì Tòa đã tuyên ly hôn nên anh em trong nhà cho rằng bà K không còn là vợ, không được chia di sản của ông. Nói vậy có đúng không?",
+  "answer": "Theo Điều 651 khoản 1 điểm a BLDS 2015, vợ, chồng thuộc hàng thừa kế thứ nhất. Điều 655 khoản 2 là quy định riêng: trường hợp vợ, chồng xin ly hôn mà chưa được hoặc đã được Tòa án cho ly hôn bằng bản án hoặc quyết định chưa có hiệu lực pháp luật, nếu một người chết thì người còn sống vẫn được thừa kế di sản. Vì bản án ly hôn sơ thẩm chưa có hiệu lực, bà K vẫn được thừa kế di sản của ông K cùng hàng với hai người con; nhận định của anh em trong nhà là sai.",
+  "key_facts": [
+   "vợ, chồng thuộc hàng thừa kế thứ nhất",
+   "ngoại lệ Điều 655 khoản 2: bản án/quyết định cho ly hôn chưa có hiệu lực pháp luật thì người còn sống vẫn được thừa kế di sản"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "655",
+    "clause": "2",
+    "start_page": 162,
+    "end_page": 163,
+    "quote": "Trường hợp vợ, chồng xin ly hôn mà chưa được hoặc đã được Tòa án cho ly hôn bằng bản án hoặc quyết định chưa có hiệu lực pháp luật, nếu một người chết thì người còn sống vẫn được thừa kế di sản."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "655"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 651 khoản 1 điểm a vs Điều 655 khoản 2. Khác civ-ev-031 (HNGĐ Điều 57, thời điểm ly hôn có hiệu lực).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-014",
+  "question": "Ông A lập một di chúc hợp pháp, trong đó chỉ ghi để lại căn nhà cho người con cả. Khi ông mất, ngoài căn nhà còn một sổ tiết kiệm 600 triệu đồng không được nhắc đến trong di chúc. Ông còn vợ và ba người con. Anh con cả cho rằng đã có di chúc hợp pháp nên mọi tài sản của bố phải làm theo di chúc, tức sổ tiết kiệm không chia cho ai khác. Khoản tiền này xử lý theo cách nào?",
+  "answer": "Điều 659 khoản 1 BLDS 2015 chia di sản theo di chúc theo ý chí của người lập, nhưng Điều 650 khoản 2 điểm a quy định thừa kế theo pháp luật cũng được áp dụng đối với phần di sản không được định đoạt trong di chúc. Vì vậy sổ tiết kiệm không được ghi trong di chúc sẽ chia theo pháp luật cho những người thừa kế hàng thứ nhất (vợ và ba người con, kể cả người con cả) theo Điều 651, được hưởng phần bằng nhau (cần trừ phần tài sản chung của vợ chồng nếu khoản tiền là tài sản chung).",
+  "key_facts": [
+   "di chúc hợp pháp thì chia theo ý chí người lập di chúc",
+   "ngoại lệ Điều 650 khoản 2 điểm a: phần di sản không được định đoạt trong di chúc thì chia theo pháp luật",
+   "những người thừa kế cùng hàng được hưởng phần bằng nhau"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "659",
+    "clause": "1",
+    "start_page": 164,
+    "end_page": 164,
+    "quote": "Việc phân chia di sản được thực hiện theo ý chí của người để lại di chúc;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "650",
+    "clause": "2",
+    "start_page": 161,
+    "end_page": 162,
+    "quote": "Thừa kế theo pháp luật cũng được áp dụng đối với các phần di sản sau đây: a) Phần di sản không được định đoạt trong di chúc;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "2",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Những người thừa kế cùng hàng được hưởng phần di sản bằng nhau."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "650"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 659 khoản 1 (chia theo di chúc) vs Điều 650 khoản 2 điểm a. Vế trừ tài sản chung vợ chồng là gợi ý (HNGĐ Điều 66 khoản 2), không phải key fact.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-015",
+  "question": "Bà M tái hôn với ông L, ông L có con riêng là anh T. Anh T sống cùng và chăm sóc, nuôi dưỡng bà M như mẹ ruột suốt 20 năm. Bà M mất, không để lại di chúc; bà còn chồng là ông L và một người con ruột. Em ruột của bà M cho rằng anh T chỉ là con riêng của chồng, không thuộc hàng thừa kế thứ nhất nên không được chia gì. Anh T có được hưởng di sản của bà M không?",
+  "answer": "Điều 651 BLDS 2015 liệt kê hàng thừa kế thứ nhất gồm vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi, không có con riêng của chồng. Tuy nhiên Điều 654 quy định riêng: con riêng và bố dượng, mẹ kế nếu có quan hệ chăm sóc, nuôi dưỡng nhau như cha con, mẹ con thì được thừa kế di sản của nhau. Do anh T đã chăm sóc, nuôi dưỡng bà M như mẹ con suốt nhiều năm, anh T được thừa kế di sản của bà M (và còn được thừa kế theo Điều 652, 653).",
+  "key_facts": [
+   "Điều 651: hàng thừa kế thứ nhất không liệt kê con riêng",
+   "ngoại lệ Điều 654: con riêng và mẹ kế/bố dượng có quan hệ chăm sóc, nuôi dưỡng nhau như cha con, mẹ con thì được thừa kế di sản của nhau"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "651",
+    "clause": "1",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "654",
+    "start_page": 162,
+    "end_page": 162,
+    "quote": "Con riêng và bố dượng, mẹ kế nếu có quan hệ chăm sóc, nuôi dưỡng nhau như cha con, mẹ con thì được thừa kế di sản của nhau và còn được thừa kế di sản theo quy định tại Điều 652 và Điều 653 của Bộ luật này."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "654"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 651 vs Điều 654. Cách trả lời không nói anh T cùng hàng với con ruột về phần chia; chỉ khẳng định anh có quyền thừa kế.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/con-rieng-nhung-co-the-nhan-di-san-thua-ke-tu-bo-duong-khong-291782.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-016",
+  "question": "Chồng tôi mất đột ngột, không để lại di chúc. Di sản chủ yếu là căn nhà hai vợ chồng đang ở, là nơi ở duy nhất của tôi và con nhỏ. Các con riêng của chồng tôi đòi chia di sản ngay và bán nhà để chia tiền. Họ nói người thừa kế có quyền yêu cầu chia di sản bất cứ lúc nào. Tôi có cách nào để chưa phải chia ngay không?",
+  "answer": "Điều 660 khoản 2 BLDS 2015 cho người thừa kế quyền yêu cầu phân chia di sản bằng hiện vật. Tuy nhiên Điều 661 có ngoại lệ: nếu việc chia di sản ảnh hưởng nghiêm trọng đến đời sống của bên vợ hoặc chồng còn sống và gia đình thì bên còn sống có quyền yêu cầu Tòa án xác định phần di sản mà những người thừa kế được hưởng nhưng chưa cho chia di sản trong một thời hạn nhất định; thời hạn này không quá 03 năm kể từ thời điểm mở thừa kế, hết thời hạn mà việc chia vẫn ảnh hưởng nghiêm trọng thì có quyền yêu cầu Tòa án gia hạn một lần nhưng không quá 03 năm.",
+  "key_facts": [
+   "người thừa kế có quyền yêu cầu phân chia di sản",
+   "ngoại lệ Điều 661: vợ/chồng còn sống có quyền yêu cầu Tòa án chưa cho chia di sản trong thời hạn nhất định",
+   "thời hạn không quá 03 năm kể từ thời điểm mở thừa kế, gia hạn một lần không quá 03 năm"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "660",
+    "clause": "2",
+    "start_page": 164,
+    "end_page": 164,
+    "quote": "Những người thừa kế có quyền yêu cầu phân chia di sản bằng hiện vật;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "661",
+    "start_page": 164,
+    "end_page": 164,
+    "quote": "Trường hợp yêu cầu chia di sản thừa kế mà việc chia di sản ảnh hưởng nghiêm trọng đến đời sống của bên vợ hoặc chồng còn sống và gia đình thì bên còn sống có quyền yêu cầu Tòa án xác định phần di sản mà những người thừa kế được hưởng nhưng chưa cho chia di sản trong một thời hạn nhất định. Thời hạn này không quá 03 năm, kể từ thời điểm mở thừa kế."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "661"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 660 khoản 2 vs Điều 661. HNGĐ Điều 66 khoản 3 dẫn chiếu cùng nội dung (không dùng làm gold).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-017",
+  "question": "Cụ ông N có người con trai cả bỏ mặc cha già ốm đau nhiều năm, không nuôi dưỡng, vi phạm nghiêm trọng nghĩa vụ nuôi dưỡng và cụ biết rõ chuyện đó. Dù vậy, trước khi mất cụ vẫn lập di chúc hợp pháp để lại căn nhà cho người con cả này. Hai người em cho rằng anh cả vi phạm nghĩa vụ nuôi dưỡng nên đương nhiên bị mất quyền hưởng di sản. Anh cả có còn được hưởng căn nhà theo di chúc không?",
+  "answer": "Điều 621 khoản 1 điểm b BLDS 2015 quy định người vi phạm nghiêm trọng nghĩa vụ nuôi dưỡng người để lại di sản không được quyền hưởng di sản. Nhưng khoản 2 là ngoại lệ: những người này vẫn được hưởng di sản nếu người để lại di sản đã biết hành vi của họ mà vẫn cho họ hưởng di sản theo di chúc. Vì cụ N đã biết rõ và vẫn để lại nhà cho anh cả trong di chúc hợp pháp, anh cả vẫn được hưởng căn nhà theo di chúc.",
+  "key_facts": [
+   "khoản 1 điểm b: vi phạm nghiêm trọng nghĩa vụ nuôi dưỡng thì không được quyền hưởng di sản",
+   "ngoại lệ khoản 2: người để lại di sản đã biết hành vi nhưng vẫn cho hưởng theo di chúc thì vẫn được hưởng"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "621",
+    "clause": "1",
+    "start_page": 154,
+    "end_page": 154,
+    "quote": "Người vi phạm nghiêm trọng nghĩa vụ nuôi dưỡng người để lại di sản;"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "621",
+    "clause": "2",
+    "start_page": 154,
+    "end_page": 154,
+    "quote": "Những người quy định tại khoản 1 Điều này vẫn được hưởng di sản, nếu người để lại di sản đã biết hành vi của những người đó, nhưng vẫn cho họ hưởng di sản theo di chúc."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "621"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 621 khoản 1 vs khoản 2 (cùng Điều). Khác civ-cmp-011 (Điều 644 và 621 khoản 1, người không phụ thuộc nội dung di chúc).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-018",
+  "question": "Anh P mất đột ngột vì tai nạn, không để lại di chúc, di sản là một căn nhà. Anh còn bố mẹ và vợ đang mang thai 6 tháng, tháng sau đứa bé mới chào đời. Gia đình họp bàn chia nhà ngay, cho rằng người chưa sinh ra thì chưa phải người thừa kế nên không tính phần. Cách làm đó có đúng không?",
+  "answer": "Điều 613 BLDS 2015 đặt nguyên tắc người thừa kế là cá nhân phải còn sống vào thời điểm mở thừa kế, nhưng cho phép ngoại lệ: người sinh ra và còn sống sau thời điểm mở thừa kế mà đã thành thai trước khi người để lại di sản chết vẫn là người thừa kế. Điều 660 khoản 1 yêu cầu khi phân chia di sản theo pháp luật mà có người thừa kế cùng hàng đã thành thai nhưng chưa sinh ra thì phải dành lại một phần di sản bằng phần của người thừa kế khác để nếu sinh ra còn sống thì được hưởng; nếu chết trước khi sinh ra thì những người thừa kế khác được hưởng. Do đó cách chia bỏ qua đứa bé là sai.",
+  "key_facts": [
+   "người thừa kế là cá nhân phải còn sống vào thời điểm mở thừa kế",
+   "ngoại lệ Điều 613: thành thai trước khi người để lại di sản chết, sinh ra và còn sống thì vẫn là người thừa kế",
+   "Điều 660 khoản 1: phải dành lại một phần di sản bằng phần của người thừa kế khác"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "613",
+    "start_page": 152,
+    "end_page": 152,
+    "quote": "Người thừa kế là cá nhân phải là người còn sống vào thời điểm mở thừa kế hoặc sinh ra và còn sống sau thời điểm mở thừa kế nhưng đã thành thai trước khi người để lại di sản chết."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "660",
+    "clause": "1",
+    "start_page": 164,
+    "end_page": 164,
+    "quote": "Khi phân chia di sản, nếu có người thừa kế cùng hàng đã thành thai nhưng chưa sinh ra thì phải dành lại một phần di sản bằng phần mà người thừa kế khác được hưởng để nếu người thừa kế đó còn sống khi sinh ra được hưởng; nếu chết trước khi sinh ra thì những người thừa kế khác được hưởng."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "613"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 613 (nguyên tắc và ngoại lệ cùng Điều) và Điều 660 khoản 1.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-019",
+  "question": "Ông H lập di chúc để lại cho các con phần lớn tài sản, đồng thời di tặng cho cháu nội K căn nhà trị giá 2 tỷ đồng. Khi ông mất mới biết ông còn nợ 3 tỷ đồng, trong khi toàn bộ di sản (kể cả căn nhà di tặng) chỉ khoảng 2,5 tỷ đồng. Cháu K cho rằng người được di tặng không phải trả nợ của người chết, nên giữ nguyên căn nhà. Có đúng không?",
+  "answer": "Điều 646 khoản 3 BLDS 2015: người được di tặng không phải thực hiện nghĩa vụ tài sản đối với phần được di tặng. Ngoại lệ cùng khoản: nếu toàn bộ di sản không đủ để thanh toán nghĩa vụ tài sản của người lập di chúc thì phần di tặng cũng được dùng để thực hiện phần nghĩa vụ còn lại. Với di sản không đủ để trả hết nợ, cháu K không được giữ nguyên căn nhà một cách tuyệt đối; phần di tặng có thể được dùng để thanh toán phần nghĩa vụ còn lại.",
+  "key_facts": [
+   "người được di tặng không phải thực hiện nghĩa vụ tài sản đối với phần được di tặng",
+   "ngoại lệ Điều 646 khoản 3: toàn bộ di sản không đủ trả nghĩa vụ thì phần di tặng cũng dùng để thực hiện phần nghĩa vụ còn lại"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "646",
+    "clause": "1",
+    "start_page": 160,
+    "end_page": 160,
+    "quote": "Di tặng là việc người lập di chúc dành một phần di sản để tặng cho người khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "646",
+    "clause": "3",
+    "start_page": 160,
+    "end_page": 160,
+    "quote": "Người được di tặng không phải thực hiện nghĩa vụ tài sản đối với phần được di tặng, trừ trường hợp toàn bộ di sản không đủ để thanh toán nghĩa vụ tài sản của người lập di chúc thì phần di tặng cũng được dùng để thực hiện phần nghĩa vụ còn lại của người này."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "646"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 646 khoản 3 (nguyên tắc và ngoại lệ cùng khoản). Dữ kiện: di sản 2,5 tỷ < nợ 3 tỷ nên thuộc ngoại lệ.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thac-mac-ve-chia-di-san-thua-ke-108552.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-020",
+  "question": "Con trai tôi 13 tuổi tự ý nhận một chiếc xe đạp điện do người chú ruột tặng mà không hỏi ý kiến bố mẹ. Vợ chồng tôi không muốn cháu nhận quà đắt tiền nên muốn nhờ Tòa án tuyên bố việc nhận tặng cho này vô hiệu vì cháu chưa đủ tuổi tự xác lập giao dịch. Chúng tôi có yêu cầu được không?",
+  "answer": "Điều 125 khoản 1 BLDS 2015: giao dịch do người chưa thành niên xác lập, thực hiện thì theo yêu cầu của người đại diện, Tòa án tuyên bố vô hiệu nếu theo pháp luật giao dịch đó phải do người đại diện xác lập hoặc đồng ý, trừ khoản 2. Khoản 2 điểm b là ngoại lệ: giao dịch chỉ làm phát sinh quyền hoặc chỉ miễn trừ nghĩa vụ cho người chưa thành niên với người đã xác lập giao dịch thì không bị vô hiệu. Việc cháu chỉ nhận tặng cho (chỉ phát sinh quyền cho cháu) nên không bị vô hiệu theo Điều 125.",
+  "key_facts": [
+   "Điều 125 khoản 1: giao dịch của người chưa thành niên có thể bị Tòa tuyên vô hiệu theo yêu cầu của người đại diện",
+   "ngoại lệ khoản 2 điểm b: giao dịch chỉ làm phát sinh quyền cho người chưa thành niên thì không bị vô hiệu"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "125",
+    "clause": "1",
+    "start_page": 34,
+    "end_page": 35,
+    "quote": "Khi giao dịch dân sự do người chưa thành niên, người mất năng lực hành vi dân sự, người có khó khăn trong nhận thức, làm chủ hành vi hoặc người bị hạn chế năng lực hành vi dân sự xác lập, thực hiện thì theo yêu cầu của người đại diện của người đó, Tòa án tuyên bố giao dịch đó vô hiệu nếu theo quy định của pháp luật giao dịch này phải do người đại diện của họ xác lập, thực hiện hoặc đồng ý, trừ trường hợp quy định tại khoản 2 Điều này."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "125",
+    "clause": "2",
+    "start_page": 34,
+    "end_page": 35,
+    "quote": "Giao dịch dân sự chỉ làm phát sinh quyền hoặc chỉ miễn trừ nghĩa vụ cho người chưa thành niên, người mất năng lực hành vi dân sự, người có khó khăn trong nhận thức, làm chủ hành vi, người bị hạn chế năng lực hành vi dân sự với người đã xác lập, thực hiện giao dịch với họ;"
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "125"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 125 khoản 1 vs khoản 2 điểm b (cùng Điều). Không nhắc Điều 21 làm gold để tránh trùng civ-ver-007/civ-ev-008.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-021",
+  "question": "Năm 2019, anh T nợ tôi 800 triệu đồng không trả. Để tránh bị tôi đòi nợ và thi hành án, anh T làm hợp đồng tặng cho căn nhà duy nhất của mình cho em trai nhưng trên thực tế vẫn ở và sử dụng căn nhà. Đến năm 2025 tôi mới phát hiện. Em trai anh T cho rằng yêu cầu tuyên bố giao dịch vô hiệu chỉ có thời hiệu 02 năm nên tôi đã hết quyền. Có đúng không?",
+  "answer": "Điều 132 khoản 1 BLDS 2015 quy định thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu của các trường hợp tại Điều 125 đến 129 là 02 năm. Nhưng khoản 3 Điều này là ngoại lệ: đối với giao dịch quy định tại Điều 123 (vi phạm điều cấm, trái đạo đức) và Điều 124 (giả tạo) thì thời hiệu yêu cầu Tòa án tuyên bố giao dịch vô hiệu không bị hạn chế. Giao dịch tặng cho giả tạo nhằm trốn tránh nghĩa vụ với người thứ ba thuộc Điều 124 khoản 2 nên không bị giới hạn thời hiệu 02 năm; lập luận của em trai anh T là sai.",
+  "key_facts": [
+   "Điều 132 khoản 1: thời hiệu 02 năm đối với các Điều 125-129",
+   "ngoại lệ khoản 3: giao dịch giả tạo (Điều 124) và vi phạm điều cấm (Điều 123) thì thời hiệu không bị hạn chế",
+   "giao dịch giả tạo nhằm trốn tránh nghĩa vụ với người thứ ba thì vô hiệu (Điều 124 khoản 2)"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "132",
+    "clause": "1",
+    "start_page": 36,
+    "end_page": 36,
+    "quote": "Thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu quy định tại các Điều 125, 126, 127, 128 và 129 của Bộ luật này là 02 năm, kể từ ngày:"
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "132",
+    "clause": "3",
+    "start_page": 36,
+    "end_page": 36,
+    "quote": "Đối với giao dịch dân sự quy định tại Điều 123 và Điều 124 của Bộ luật này thì thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu không bị hạn chế."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "124",
+    "clause": "2",
+    "start_page": 34,
+    "end_page": 34,
+    "quote": "Trường hợp xác lập giao dịch dân sự giả tạo nhằm trốn tránh nghĩa vụ với người thứ ba thì giao dịch dân sự đó vô hiệu."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "132"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 132 khoản 1 vs khoản 3 (cùng Điều), Điều 124 khoản 2.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-022",
+  "question": "Năm 2013, nhà hàng xóm xây tường rào lấn sang đất nhà tôi khoảng 15 m2 (đất có sổ đỏ đứng tên tôi). Tôi ngại va chạm nên không kiện. Nay năm 2025 tôi muốn khởi kiện đòi lại phần đất bị lấn. Hàng xóm nói thời hiệu khởi kiện chỉ có vài năm, đã hết từ lâu nên tòa sẽ không thụ lý. Hết thời hiệu khởi kiện thì tôi mất quyền kiện trong mọi trường hợp phải không?",
+  "answer": "Điều 150 khoản 3 BLDS 2015: thời hiệu khởi kiện là thời hạn chủ thể được quyền khởi kiện; nếu thời hạn đó kết thúc thì mất quyền khởi kiện. Tuy nhiên Điều 155 liệt kê các trường hợp không áp dụng thời hiệu khởi kiện, trong đó có yêu cầu bảo vệ quyền sở hữu (trừ trường hợp luật khác quy định khác) và tranh chấp về quyền sử dụng đất theo quy định của Luật đất đai. Vì vậy với tranh chấp quyền sử dụng đất bị lấn chiếm, lập luận 'đã hết thời hiệu nên mất quyền kiện' không đúng một cách tuyệt đối.",
+  "key_facts": [
+   "Điều 150 khoản 3: kết thúc thời hiệu khởi kiện thì mất quyền khởi kiện",
+   "ngoại lệ Điều 155: không áp dụng thời hiệu khởi kiện đối với tranh chấp về quyền sử dụng đất theo Luật đất đai và yêu cầu bảo vệ quyền sở hữu"
+  ],
+  "evidence": [
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "150",
+    "clause": "3",
+    "start_page": 43,
+    "end_page": 43,
+    "quote": "Thời hiệu khởi kiện là thời hạn mà chủ thể được quyền khởi kiện để yêu cầu Tòa án giải quyết vụ án dân sự bảo vệ quyền và lợi ích hợp pháp bị xâm phạm; nếu thời hạn đó kết thúc thì mất quyền khởi kiện."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "155",
+    "clause": "2",
+    "start_page": 44,
+    "end_page": 44,
+    "quote": "Yêu cầu bảo vệ quyền sở hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác."
+   },
+   {
+    "file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+    "law_id": "91/2015/QH13",
+    "article_id": "155",
+    "clause": "3",
+    "start_page": 44,
+    "end_page": 44,
+    "quote": "Tranh chấp về quyền sử dụng đất theo quy định của Luật đất đai."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "91/2015/QH13",
+   "article_id": "155"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 150 khoản 3 vs Điều 155 khoản 2, 3. Luật đất đai không nằm trong kho nên chỉ trả lời ở mức BLDS.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tranh-chap-tai-san-khi-ly-hon-119493.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-023",
+  "question": "Tôi 17 tuổi, bố mẹ mất sớm, hiện sống cùng chú ruột (em trai bố tôi) 31 tuổi, chưa có vợ. Chú muốn nhận tôi làm con nuôi. Tôi nghe nói người nhận nuôi phải hơn con nuôi ít nhất 20 tuổi, trong khi chú chỉ hơn tôi 14 tuổi, và người được nhận nuôi phải dưới 16 tuổi. Như vậy chú tôi có được nhận tôi làm con nuôi không?",
+  "answer": "Luật Nuôi con nuôi 2010: Điều 8 khoản 1 thì người được nhận làm con nuôi là trẻ em dưới 16 tuổi, nhưng khoản 2 cho phép người từ đủ 16 đến dưới 18 tuổi nếu được cô, cậu, dì, chú, bác ruột nhận làm con nuôi. Điều 14 khoản 1 điểm b yêu cầu người nhận con nuôi hơn con nuôi từ 20 tuổi trở lên; nhưng khoản 3 Điều 14 nêu rõ trường hợp cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi thì không áp dụng điểm b (và điểm c) khoản 1. Vì vậy chú ruột vẫn có thể nhận bạn làm con nuôi dù chênh lệch tuổi chỉ 14 và bạn đã 17 tuổi, miễn các điều kiện còn lại (năng lực hành vi dân sự đầy đủ, tư cách đạo đức tốt...) được đáp ứng.",
+  "key_facts": [
+   "Điều 14 khoản 1 điểm b: hơn con nuôi từ 20 tuổi trở lên",
+   "ngoại lệ Điều 14 khoản 3: cô, cậu, dì, chú, bác ruột nhận cháu thì không áp dụng điểm b",
+   "Điều 8 khoản 2: người từ đủ 16 đến dưới 18 tuổi được cô, cậu, dì, chú, bác ruột nhận làm con nuôi"
+  ],
+  "evidence": [
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "14",
+    "clause": "1",
+    "start_page": 4,
+    "end_page": 5,
+    "quote": "Hơn con nuôi từ 20 tuổi trở lên;"
+   },
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "14",
+    "clause": "3",
+    "start_page": 4,
+    "end_page": 5,
+    "quote": "Trường hợp cha dượng nhận con riêng của vợ, mẹ kế nhận con riêng của chồng làm con nuôi hoặc cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi thì không áp dụng quy định tại điểm b và điểm c khoản 1 Điều này."
+   },
+   {
+    "file": "dist_52-2010-QH12_luat-nuoi-con-nuoi.pdf",
+    "law_id": "52/2010/QH12",
+    "article_id": "8",
+    "clause": "2",
+    "start_page": 3,
+    "end_page": 3,
+    "quote": "Người từ đủ 16 tuổi đến dưới 18 tuổi nếu thuộc một trong các trường hợp sau đây: a) Được cha dượng, mẹ kế nhận làm con nuôi; b) Được cô, cậu, dì, chú, bác ruột nhận làm con nuôi."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "52/2010/QH12",
+   "article_id": "14"
+  },
+  "domain": "hon_nhan_gia_dinh",
+  "notes": "Luật Nuôi con nuôi 52/2010/QH12 (file dist_ trong kho; còn hiệu lực tại 2025-06-01 theo hiểu biết hiện tại - reviewer xác nhận). Điều 14 khoản 1b vs khoản 3 và Điều 8 khoản 2.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/con-rieng-nhung-co-the-nhan-di-san-thua-ke-tu-bo-duong-khong-291782.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-024",
+  "question": "Cháu ngoại tôi sinh cách đây 4 tháng, gia đình ở xa trạm y tế nên chưa đi đăng ký khai sinh. Gia đình thuộc diện hộ nghèo của xã. Tôi nghe nói chỉ khai sinh đúng hạn mới được miễn lệ phí, còn quá hạn thì phải nộp phí. Trường hợp của cháu có phải nộp lệ phí không?",
+  "answer": "Luật Hộ tịch 2014 Điều 15 khoản 1 quy định cha mẹ phải đăng ký khai sinh trong thời hạn 60 ngày kể từ ngày sinh con, nên khai sinh khi con 4 tháng là quá hạn. Điều 11 khoản 1 điểm b chỉ miễn lệ phí khai sinh đúng hạn, nhưng điểm a cùng khoản miễn lệ phí đăng ký hộ tịch cho người thuộc hộ nghèo (không phân biệt đúng hạn hay quá hạn); khoản 2 chỉ bắt nộp lệ phí đối với các sự kiện ngoài khoản 1. Vì cháu thuộc hộ nghèo nên vẫn được miễn lệ phí đăng ký khai sinh quá hạn.",
+  "key_facts": [
+   "khai sinh phải đăng ký trong thời hạn 60 ngày kể từ ngày sinh",
+   "Điều 11 khoản 1 điểm b: miễn lệ phí khai sinh đúng hạn",
+   "ngoại lệ Điều 11 khoản 1 điểm a: người thuộc hộ nghèo được miễn lệ phí đăng ký hộ tịch"
+  ],
+  "evidence": [
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "15",
+    "clause": "1",
+    "start_page": 7,
+    "end_page": 7,
+    "quote": "Trong thời hạn 60 ngày kể từ ngày sinh con, cha hoặc mẹ có trách nhiệm đăng ký khai sinh cho con;"
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "11",
+    "clause": "1",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "Miễn lệ phí đăng ký hộ tịch trong những trường hợp sau: a) Đăng ký hộ tịch cho người thuộc gia đình có công với cách mạng; người thuộc hộ nghèo; người khuyết tật; b) Đăng ký khai sinh, khai tử đúng hạn, giám hộ, kết hôn của công dân Việt Nam cư trú ở trong nước."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_same_article",
+  "exception_article": {
+   "law_id": "60/2014/QH13",
+   "article_id": "11"
+  },
+  "domain": "dan_su",
+  "notes": "Luật Hộ tịch Điều 15 khoản 1 và Điều 11 khoản 1 (điểm a vs điểm b). Domain gán dan_su (hộ tịch thuộc nhóm Dân sự-Gia đình). Văn bản hướng dẫn mức thu do Bộ Tài chính, ngoài kho.",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ },
+ {
+  "id": "w2-exc-025",
+  "question": "Tôi đang làm việc xa nhà, bạn gái ở quê. Chúng tôi muốn đăng ký kết hôn nhưng không thu xếp được thời gian về cùng lúc. Tôi nghe nói theo Luật Hộ tịch giờ có thể nộp hồ sơ đăng ký hộ tịch qua bưu điện hoặc trực tuyến. Vậy chúng tôi chỉ cần gửi hồ sơ đăng ký kết hôn qua mạng hoặc bưu điện rồi nhận giấy chứng nhận, không cần cả hai có mặt có được không?",
+  "answer": "Điều 9 khoản 1 Luật Hộ tịch 2014 cho phép cá nhân nộp hồ sơ đăng ký hộ tịch trực tiếp, qua hệ thống bưu chính hoặc hệ thống đăng ký hộ tịch trực tuyến. Nhưng đối với đăng ký kết hôn có quy định riêng: Điều 6 khoản 2 yêu cầu trường hợp kết hôn, nhận cha, mẹ, con thì các bên phải trực tiếp thực hiện tại cơ quan đăng ký hộ tịch; Điều 18 khoản 1 yêu cầu hai bên nam, nữ cùng có mặt khi đăng ký kết hôn. Vì vậy không thể hoàn tất đăng ký kết hôn chỉ bằng hồ sơ gửi qua bưu điện hoặc trực tuyến mà không có mặt.",
+  "key_facts": [
+   "Điều 9 khoản 1: có thể nộp hồ sơ qua bưu chính hoặc trực tuyến",
+   "ngoại lệ Điều 6 khoản 2: kết hôn, nhận cha mẹ con các bên phải trực tiếp thực hiện tại cơ quan đăng ký hộ tịch",
+   "Điều 18 khoản 1: hai bên cùng có mặt khi đăng ký kết hôn"
+  ],
+  "evidence": [
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "9",
+    "clause": "1",
+    "start_page": 5,
+    "end_page": 5,
+    "quote": "Khi yêu cầu đăng ký hộ tịch, cấp bản sao trích lục hộ tịch, cá nhân nộp hồ sơ trực tiếp cho cơ quan đăng ký hộ tịch hoặc gửi hồ sơ qua hệ thống bưu chính hoặc gửi qua hệ thống đăng ký hộ tịch trực tuyến."
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "6",
+    "clause": "2",
+    "start_page": 4,
+    "end_page": 4,
+    "quote": "Trường hợp kết hôn, nhận cha, mẹ, con thì các bên phải trực tiếp thực hiện tại cơ quan đăng ký hộ tịch."
+   },
+   {
+    "file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+    "law_id": "60/2014/QH13",
+    "article_id": "18",
+    "clause": "1",
+    "start_page": 8,
+    "end_page": 8,
+    "quote": "Hai bên nam, nữ nộp tờ khai đăng ký kết hôn theo mẫu quy định cho cơ quan đăng ký hộ tịch và cùng có mặt khi đăng ký kết hôn."
+   }
+  ],
+  "question_type": "exception",
+  "subtype": "exception_other_article",
+  "exception_article": {
+   "law_id": "60/2014/QH13",
+   "article_id": "6"
+  },
+  "domain": "dan_su",
+  "notes": "Điều 9 khoản 1 (chung) vs Điều 6 khoản 2 và Điều 18 khoản 1 (ngoại lệ). Khác civ-ev-026 / civ-cmp-013 (không dùng Điều 6, 9, 18 Luật Hộ tịch).",
+  "inspiration_url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/tai-san-cua-vo-chong-khi-ly-hon-121036.html",
+  "answer_type": "free_text",
+  "source": "self_written",
+  "author": "claude-draft",
+  "created": "2026-10-18",
+  "review_status": "pending",
+  "question_date": "2025-06-01"
+ }
+]
