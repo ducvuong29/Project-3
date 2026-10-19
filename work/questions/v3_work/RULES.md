@@ -23,5 +23,5 @@ Dự án: RAG pháp luật Việt Nam (đồ án tốt nghiệp HUST). Bộ câu
 ## Làm việc
 - **Lưu dần từng phần** sau mỗi 5–10 item. Phiên có thể bị ngắt do giới hạn lượt dùng; file đã lưu phải dùng được ngay.
 - Chỉ ghi vào thư mục được giao trong `F:\RAG\work\questions\v3_work\`. **Không sửa** `master.json`, `dev.json`, `test.json`, `manifest.csv` hay tài liệu PRD/architecture.
-- Console Windows: chạy Python với `PYTHONIOENCODING=utf-8`.
+- Console Windows: chạy Python với `PYTHONUTF8=1`.
 - Kết thúc bằng một file `*-summary.md` ngắn: đã làm gì, số lượng, các điểm chưa chắc chắn.

@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock A — Hỏi đáp · Căn Cứ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+  /* ------------------------------------------------------------------
+     Căn Cứ — Surface A key-screen mock.
+     Tokens are the DESIGN.md front-matter values, inlined so this file
+     opens directly with no build step. Both frames live side by side, so
+     frame-specific layout is class-scoped, never viewport-media-scoped.
+     ------------------------------------------------------------------ */
+  :root{
+    --bg:#F4F5F2;
+    --fg:#1B1F1D;
+    --primary:#1F4E79;
+    --primary-fg:#FFFFFF;
+    --ok:#1E6B50;
+    --ok-tint:#E7F2EC;
+    --warn:#8A5300;
+    --warn-tint:#FBF1DC;
+    --refuse:#3D424A;
+    --refuse-tint:#ECEDEF;
+    --surface:#FFFFFF;
+    --surface-muted:#F7F8F6;
+    --border:#E2E5E1;
+    --border-strong:#767F7B;
+    --divider:#C9CFCB;
+    --muted:#4A534F;
+    --subtle:#59625E;
+    --primary-tint:#EAF0F6;
+    --primary-tint-strong:#DCE7F2;
+    --highlight:#FFF4CF;
+    --highlight-rule:#8A6508;
+    --gap-border:#7B8581;
+    --destructive:#B3261E;
+    --destructive-tint:#FCEBEA;
+    --font-ui:"Be Vietnam Pro", system-ui, Roboto, "Segoe UI", sans-serif;
+    --font-law:"Noto Serif", Georgia, "Times New Roman", serif;
+    --touch:44px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#E5E8E3;color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.6}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--primary)}
+  svg{display:block}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  [hidden]{display:none !important}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* Review chrome (not product UI) ---------------------------------- */
+  .review{max-width:1440px;margin:0 auto;padding:28px 24px 72px}
+  .review-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #C9CFCB}
+  .review-kicker{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#59625E}
+  .review-title{margin:0;font-size:22px;line-height:1.3;font-weight:700}
+  .review-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .review-tab{min-height:44px;padding:0 16px;border-radius:9999px;border:1px solid var(--border-strong);background:var(--surface);font-size:14px;font-weight:600}
+  .review-tab[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+  .frames{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin-top:24px}
+  .frame-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .frame-col--desktop{max-width:100%;overflow-x:auto;padding-bottom:6px}
+  .frame-label{margin:0;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4A534F}
+  .frame-note{margin:0;font-size:12px;color:#59625E;max-width:390px}
+  .frame{border:1px solid #D6DAD5;overflow:hidden;background:var(--bg);color:var(--fg);flex:none}
+  .frame-mobile{width:390px;min-height:844px;display:flex;flex-direction:column}
+  .frame-desktop{width:1280px;min-height:900px;display:flex;flex-direction:column}
+
+  /* App shell ------------------------------------------------------ */
+  .app{position:relative;display:flex;flex-direction:column;flex:1;min-height:inherit;background:var(--bg);color:var(--fg)}
+  .skip-link{
+    position:absolute;left:16px;top:8px;z-index:60;transform:translateY(-220%);
+    background:var(--surface);color:var(--primary);border:1px solid var(--border-strong);
+    border-radius:8px;padding:10px 14px;font-size:14px;font-weight:600;text-decoration:none;
+  }
+  .skip-link:focus{transform:none}
+
+  /* Header ---------------------------------------------------------- */
+  .app-header{background:var(--surface);border-bottom:1px solid var(--border);flex:none}
+  .app-header-inner{padding:10px 16px 12px;display:flex;flex-direction:column;gap:10px}
+  .header-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .header-left{display:flex;align-items:center;gap:4px;min-width:0}
+  .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg);min-width:0}
+  .brand-mark{width:28px;height:28px;color:var(--primary);flex:none}
+  .brand-name{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+  .tagline{display:none;font-size:12px;line-height:1.5;color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+  .header-actions{display:flex;align-items:center;gap:2px;flex:none}
+  .icon-btn{width:44px;height:44px;border:0;border-radius:9999px;background:transparent;color:var(--fg);display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:600}
+  .icon-btn:hover{background:var(--surface-muted)}
+  .account-btn{width:44px;height:44px;border-radius:9999px;border:1px solid var(--border-strong);background:var(--primary-tint);color:var(--primary);font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+  .data-freshness{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .data-freshness svg{flex:none}
+  .data-inline{display:none}
+  .data-line-mobile{display:flex}
+  .filters{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .overline{margin:0;font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.04em;color:var(--subtle)}
+  .filter-group{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+  .filter{min-height:44px;padding:0 16px;border-radius:9999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--fg);font-size:14px;font-weight:600;line-height:1;white-space:nowrap}
+  .filter[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-fg)}
+
+  /* Main / empty state --------------------------------------------- */
+  .app-main{flex:1;padding:20px 16px 12px;min-width:0}
+  .empty-state{display:flex;flex-direction:column;gap:20px}
+  .empty-copy{display:flex;flex-direction:column;gap:8px}
+  .empty-copy h1{margin:0;font-size:24px;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+  .subline{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+  .samples{display:flex;flex-direction:column;gap:10px}
+  .sample-list{display:flex;flex-direction:column;gap:8px}
+  .sample{
+    width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--border-strong);
+    border-radius:12px;background:var(--surface);color:var(--fg);
+    font-size:15px;line-height:1.5;text-align:left;
+  }
+  .sample:hover{background:var(--surface-muted)}
+  .legend{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:14px}
+  .legend-title{margin:0 0 10px;font-size:13px;line-height:1.45;font-weight:600;color:var(--fg)}
+  .legend-row{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--fg)}
+  .legend-row + .legend-row{margin-top:8px}
+  .legend-glyph{width:18px;height:18px;flex:none;margin-top:1px}
+  .legend-row strong{font-weight:600}
+  .legend-ok .legend-glyph,.legend-ok strong{color:var(--ok)}
+  .legend-warn .legend-glyph,.legend-warn strong{color:var(--warn)}
+  .legend-refuse .legend-glyph,.legend-refuse strong{color:var(--refuse)}
+
+  /* Conversation / waiting ----------------------------------------- */
+  .conversation{display:flex;flex-direction:column;gap:16px}
+  .user-row{display:flex;justify-content:flex-end}
+  .bubble{
+    max-width:85%;margin:0;padding:12px 16px;border-radius:16px 16px 4px 16px;
+    background:var(--primary);color:var(--primary-fg);font-size:15px;line-height:1.5;
+  }
+  .wait-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+  .steps{display:flex;flex-direction:column;gap:10px}
+  .step{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.45}
+  .step-icon{width:16px;height:16px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+  .step--active{color:var(--primary);font-weight:600}
+  .step--done{color:var(--ok)}
+  .step--pending{color:var(--muted)}
+  .spinner{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--primary);animation:spin .8s linear infinite}
+  .pending-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);opacity:.55}
+  .retrieved{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--border)}
+  .chips-static{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .chip-static{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:8px;background:var(--primary-tint);color:var(--primary);font-size:12px;font-weight:600;line-height:1.2}
+  .skeleton{display:flex;flex-direction:column;gap:8px;padding-top:6px}
+  .skeleton-line{height:12px;border-radius:4px;background:var(--border);animation:pulse 1.4s ease-in-out infinite}
+  .skeleton-line:nth-child(1){width:92%}
+  .skeleton-line:nth-child(2){width:78%}
+  .skeleton-line:nth-child(3){width:64%}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* Composer ------------------------------------------------------- */
+  .composer-shell{
+    flex:none;background:var(--surface);border-top:1px solid var(--border);
+    padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;
+  }
+  .notice{display:flex;gap:6px;margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .notice svg{flex:none;margin-top:2px}
+  .composer-form{display:flex;align-items:flex-end;gap:8px}
+  .composer-input{
+    flex:1;min-height:52px;max-height:160px;resize:none;
+    border:1px solid var(--border-strong);border-radius:14px;background:var(--surface);
+    padding:14px;font-size:15px;line-height:1.5;color:var(--fg);
+  }
+  .composer-input::placeholder{color:var(--subtle);opacity:1}
+  .send-btn{
+    flex:none;width:52px;height:52px;border:0;border-radius:14px;
+    background:var(--primary);color:var(--primary-fg);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .send-btn:disabled{opacity:.55;cursor:default}
+  .send-btn--text{width:auto;min-width:88px;padding:0 20px;font-size:15px;font-weight:600}
+  .disclaimer{margin:0;text-align:center;font-size:12px;line-height:1.5;color:var(--muted)}
+
+  /* Desktop frame: header, 3-column shell -------------------------- */
+  .frame-desktop .app-header-inner{max-width:1360px;width:100%;margin:0 auto;padding:14px 24px;gap:12px}
+  .frame-desktop .header-top{gap:16px}
+  .frame-desktop .header-left{gap:10px;flex:1}
+  .frame-desktop .tagline{display:inline}
+  .frame-desktop .brand-name{font-size:19px}
+  .frame-desktop .data-line-mobile{display:none}
+  .frame-desktop .data-inline{display:flex}
+  .frame-desktop .header-actions{gap:6px}
+  .frame-desktop .history-toggle{display:none}
+  .frame-desktop .filters{gap:8px}
+  .frame-desktop .filter-group{gap:8px}
+
+  .desktop-shell{
+    display:flex;align-items:stretch;gap:24px;
+    width:100%;max-width:1360px;margin:0 auto;padding:0 24px;flex:1;min-height:0;
+  }
+
+  .rail{
+    width:280px;flex:0 0 280px;background:var(--surface);border-right:1px solid var(--border);
+    display:flex;flex-direction:column;min-height:100%;
+  }
+  .rail-head{padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px}
+  .rail-title{margin:0;font-size:16px;line-height:1.4;font-weight:700}
+  .new-conv{
+    min-height:44px;padding:0 12px;border:1px solid var(--border-strong);border-radius:10px;
+    background:var(--surface);color:var(--primary);font-size:14px;font-weight:600;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .rail-list-wrap{flex:1;min-height:0;overflow:auto;padding:0 8px 12px}
+  .rail-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  .rail-item{position:relative}
+  .rail-link{
+    width:100%;min-height:56px;padding:10px 44px 10px 12px;border:0;border-radius:10px;
+    background:transparent;text-align:left;display:flex;flex-direction:column;gap:4px;
+  }
+  .rail-link:hover{background:var(--surface-muted)}
+  .rail-item.is-active .rail-link{background:var(--primary-tint)}
+  .rail-active-rule{position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--primary)}
+  .rail-item-title{
+    font-size:14px;line-height:1.45;font-weight:600;color:var(--fg);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .rail-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;line-height:1.4;color:var(--muted)}
+  .rail-label{font-weight:600}
+  .rail-label--ok{color:var(--ok)}
+  .rail-label--warn{color:var(--warn)}
+  .rail-label--refuse{color:var(--refuse)}
+  .rail-more{
+    position:absolute;right:4px;top:6px;width:44px;height:44px;border:0;border-radius:9999px;
+    background:transparent;color:var(--muted);font-size:18px;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .rail-more:hover{background:var(--surface-muted)}
+  .rail-privacy{margin:0;padding:14px 16px;border-top:1px solid var(--border);font-size:12px;line-height:1.5;color:var(--muted)}
+
+  .qa{flex:1;min-width:0;display:flex;flex-direction:column;padding:24px 0}
+  .qa-content{width:100%;max-width:720px}
+  .frame-desktop .empty-state{gap:22px}
+  .frame-desktop .empty-copy h1{font-size:24px}
+  .frame-desktop .sample{background:var(--surface)}
+  .frame-desktop .bubble{max-width:70%}
+  .frame-desktop .composer-shell{
+    margin-top:auto;background:transparent;border-top:0;padding:20px 0 0;
+  }
+  .frame-desktop .composer-shell .composer-input{background:var(--surface)}
+  .frame-desktop .composer-shell .disclaimer{text-align:left}
+
+  .source-panel{
+    width:380px;flex:0 0 380px;margin:24px 0;background:var(--surface);
+    border:1px solid var(--border);border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column;align-self:stretch;
+  }
+  .source-head{padding:16px 20px 14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+  .source-title{margin:0;font-size:17px;line-height:1.4;font-weight:700;color:var(--fg)}
+  .source-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;line-height:1.5;color:var(--muted)}
+  .badge{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:9999px;font-size:12px;font-weight:600;line-height:1.4}
+  .badge--ok{background:var(--ok-tint);color:var(--ok)}
+  .law-scroll{
+    flex:1;min-height:0;max-height:460px;overflow:auto;padding:16px 20px 18px;
+    font-family:var(--font-law);font-size:15px;line-height:1.75;color:#22282A;
+  }
+  .law-scroll p{margin:0}
+  .law-scroll p + p{margin-top:12px}
+  .law-title{font-weight:600}
+  .clause{background:var(--highlight);border-radius:10px;padding:10px 12px;box-shadow:inset 3px 0 0 var(--highlight-rule)}
+  .source-foot{padding:12px 20px 16px;border-top:1px solid var(--border)}
+  .pdf-link{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    padding:0 14px;border:1px solid var(--border-strong);border-radius:12px;
+    background:var(--surface);color:var(--primary);font-size:14px;font-weight:600;text-decoration:none;
+  }
+  .pdf-link:hover{background:var(--primary-tint)}
+  .source-empty{
+    margin:16px;padding:32px 24px;border:1px dashed var(--divider);border-radius:12px;
+    text-align:center;font-size:14px;line-height:1.55;color:var(--muted);background:var(--surface);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .spinner,.skeleton-line{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="review">
+  <div class="review-bar">
+    <div>
+      <p class="review-kicker">BMad UX Finalize · Key screens</p>
+      <h1 class="review-title">Bề mặt A — Hỏi đáp</h1>
+    </div>
+    <div class="review-tabs" role="group" aria-label="Chọn trạng thái để xem">
+      <button type="button" class="review-tab" data-state-tab="empty" aria-pressed="true">Trạng thái trống</button>
+      <button type="button" class="review-tab" data-state-tab="waiting" aria-pressed="false">Đang chờ trả lời</button>
+    </div>
+  </div>
+
+  <!-- =============================================================
+       STATE 1 — EMPTY
+       ============================================================= -->
+  <section data-state-panel="empty">
+    <div class="frames">
+
+      <!-- Mobile 390 ------------------------------------------------ -->
+      <div class="frame-col">
+        <p class="frame-label">Mobile · 390px — Trạng thái trống</p>
+        <div class="frame frame-mobile">
+          <div class="app">
+            <a class="skip-link" href="#main-empty-mobile">Bỏ qua điều hướng</a>
+
+            <header class="app-header">
+              <div class="app-header-inner">
+                <div class="header-top">
+                  <div class="header-left">
+                    <button class="icon-btn history-toggle" type="button" aria-label="Lịch sử hội thoại">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+                    </button>
+                    <a class="brand" href="#">
+                      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 6h6L7 7z"/><path d="M17 7l-3 6h6l-3-6z"/><path d="M8 21h8"/>
+                      </svg>
+                      <span class="brand-name">Căn Cứ</span>
+                    </a>
+                    <span class="tagline">Hỏi luật, biết rõ phần nào có căn cứ</span>
+                  </div>
+                  <div class="header-actions">
+                    <button class="icon-btn" type="button" aria-label="Giải thích các nhãn tin cậy"><span aria-hidden="true">?</span></button>
+                    <button class="account-btn" type="button" aria-label="Tài khoản"><span aria-hidden="true">L</span></button>
+                  </div>
+                </div>
+
+                <p class="data-freshness data-line-mobile">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Dữ liệu pháp luật cập nhật đến 01/10/2026</span>
+                </p>
+
+                <div class="filters">
+                  <span class="overline">Lĩnh vực</span>
+                  <div class="filter-group" role="group" aria-label="Lĩnh vực pháp luật">
+                    <button class="filter" type="button" aria-pressed="true">Tất cả</button>
+                    <button class="filter" type="button" aria-pressed="false">Dân sự – Gia đình</button>
+                    <button class="filter" type="button" aria-pressed="false">Lao động</button>
+                    <button class="filter" type="button" aria-pressed="false">Hình sự</button>
+                    <button class="filter" type="button" aria-pressed="false">Cư trú</button>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <main class="app-main" id="main-empty-mobile">
+              <div class="empty-state">
+                <div class="empty-copy">
+                  <h1>Bạn đang gặp chuyện gì?</h1>
+                  <p class="subline">Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra.</p>
+                </div>
+
+                <div class="samples">
+                  <p class="overline">CÂU HỎI THƯỜNG GẶP</p>
+                  <div class="sample-list">
+                    <button class="sample" type="button">Ly hôn thì con 5 tuổi ở với ai?</button>
+                    <button class="sample" type="button">Nhà mua trước khi cưới có phải chia khi ly hôn không?</button>
+                    <button class="sample" type="button">Cho bạn vay tiền không có giấy tờ thì có đòi được không?</button>
+                    <button class="sample" type="button">Bố mất không để lại di chúc thì tài sản chia thế nào?</button>
+                  </div>
+                </div>
+
+                <section class="legend" aria-labelledby="legend-title-empty-mobile">
+                  <h2 class="legend-title" id="legend-title-empty-mobile">Cách đọc nhãn ở đầu mỗi câu trả lời</h2>
+                  <div class="legend-row legend-ok">
+                    <svg class="legend-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5.5"/></svg>
+                    <span><strong>Đủ căn cứ</strong> — mọi ý đều có trong điều luật được trích.</span>
+                  </div>
+                  <div class="legend-row legend-warn">
+                    <svg class="legend-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+                    <span><strong>Một phần</strong> — có phần chưa tìm thấy căn cứ, được nêu rõ.</span>
+                  </div>
+                  <div class="legend-row legend-refuse">
+                    <svg class="legend-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>
+                    <span><strong>Không đủ căn cứ</strong> — hệ thống không đoán, chỉ gợi ý nên hỏi ở đâu.</span>
+                  </div>
+                </section>
+              </div>
+            </main>
+
+            <footer class="composer-shell">
+              <p class="notice" role="note">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+                <span>Câu hỏi được xử lý qua một số dịch vụ bên thứ ba ngoài Việt Nam và được lưu lại để đánh giá chất lượng. Đừng nhập thông tin cá nhân của người khác.</span>
+              </p>
+              <div class="composer-form">
+                <label class="sr-only" for="ask-empty-mobile">Câu hỏi của bạn</label>
+                <textarea class="composer-input" id="ask-empty-mobile" rows="1" placeholder="Nhập câu hỏi, ví dụ: Tôi muốn ly hôn thì cần làm gì?"></textarea>
+                <button class="send-btn" type="button" aria-label="Gửi câu hỏi" disabled>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                </button>
+              </div>
+              <p class="disclaimer">Thông tin pháp luật, không phải tư vấn pháp lý.</p>
+            </footer>
+          </div>
+        </div>
+        <p class="frame-note">Đăng nhập bắt buộc để hỏi. Ô soạn thảo hiển thị dạng thật, nút gửi là mục thứ hai trong thứ tự tab.</p>
+      </div>
+
+      <!-- Desktop 1280 ---------------------------------------------- -->
+      <div class="frame-col frame-col--desktop">
+        <p class="frame-label">Desktop · 1280px — Trạng thái trống</p>
+        <div class="frame frame-desktop">
+          <div class="app">
+            <a class="skip-link" href="#main-empty-desktop">Bỏ qua điều hướng</a>
+
+            <header class="app-header">
+              <div class="app-header-inner">
+                <div class="header-top">
+                  <div class="header-left">
+                    <a class="brand" href="#">
+                      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 6h6L7 7z"/><path d="M17 7l-3 6h6l-3-6z"/><path d="M8 21h8"/>
+                      </svg>
+                      <span class="brand-name">Căn Cứ</span>
+                    </a>
+                    <span class="tagline">Hỏi luật, biết rõ phần nào có căn cứ</span>
+                  </div>
+                  <div class="header-actions">
+                    <p class="data-freshness data-inline">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      <span>Dữ liệu pháp luật cập nhật đến 01/10/2026</span>
+                    </p>
+                    <button class="icon-btn" type="button" aria-label="Giải thích các nhãn tin cậy"><span aria-hidden="true">?</span></button>
+                    <button class="account-btn" type="button" aria-label="Tài khoản"><span aria-hidden="true">L</span></button>
+                  </div>
+                </div>
+
+                <p class="data-freshness data-line-mobile">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Dữ liệu pháp luật cập nhật đến 01/10/2026</span>
+                </p>
+
+                <div class="filters">
+                  <span class="overline">Lĩnh vực</span>
+                  <div class="filter-group" role="group" aria-label="Lĩnh vực pháp luật">
+                    <button class="filter" type="button" aria-pressed="true">Tất cả</button>
+                    <button class="filter" type="button" aria-pressed="false">Dân sự – Gia đình</button>
+                    <button class="filter" type="button" aria-pressed="false">Lao động</button>
+                    <button class="filter" type="button" aria-pressed="false">Hình sự</button>
+                    <button class="filter" type="button" aria-pressed="false">Cư trú</button>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <div class="desktop-shell">
+              <nav class="rail" aria-label="Lịch sử hội thoại">
+                <div class="rail-head">
+                  <h2 class="rail-title">Lịch sử hội thoại</h2>
+                  <button class="new-conv" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    Cuộc trò chuyện mới
+                  </button>
+                </div>
+                <div class="rail-list-wrap">
+                  <ul class="rail-list">
+                    <li class="rail-item">
+                      <button class="rail-link" type="button">
+                        <span class="rail-item-title">Ly hôn thì 2 đứa con 5 tuổi và 9 tuổi của tôi ở với ai?</span>
+                        <span class="rail-meta"><span>19/10/2026</span><span class="rail-label rail-label--ok">Đủ căn cứ</span></span>
+                      </button>
+                      <button class="rail-more" type="button" aria-label="Tùy chọn cuộc trò chuyện"><span aria-hidden="true">⋯</span></button>
+                    </li>
+                    <li class="rail-item">
+                      <button class="rail-link" type="button">
+                        <span class="rail-item-title">Thế anh ấy phải đưa bao nhiêu tiền nuôi con, nộp đơn tốn bao nhiêu?</span>
+                        <span class="rail-meta"><span>19/10/2026</span><span class="rail-label rail-label--warn">Một phần</span></span>
+                      </button>
+                      <button class="rail-more" type="button" aria-label="Tùy chọn cuộc trò chuyện"><span aria-hidden="true">⋯</span></button>
+                    </li>
+                    <li class="rail-item">
+                      <button class="rail-link" type="button">
+                        <span class="rail-item-title">Nhà mua trước khi cưới có phải chia khi ly hôn không?</span>
+                        <span class="rail-meta"><span>18/10/2026</span><span class="rail-label rail-label--ok">Đủ căn cứ</span></span>
+                      </button>
+                      <button class="rail-more" type="button" aria-label="Tùy chọn cuộc trò chuyện"><span aria-hidden="true">⋯</span></button>
+                    </li>
+                    <li class="rail-item">
+                      <button class="rail-link" type="button">
+                        <span class="rail-item-title">Bán mảnh đất nông nghiệp thì phải nộp những loại thuế, phí nào?</span>
+                        <span class="rail-meta"><span>17/10/2026</span><span class="rail-label rail-label--refuse">Không đủ căn cứ</span></span>
+                      </button>
+                      <button class="rail-more" type="button" aria-label="Tùy chọn cuộc trò chuyện"><span aria-hidden="true">⋯</span></button>
+                    </li>
+                  </ul>
+                </div>
+                <p class="rail-privacy">Lịch sử của bạn chỉ bạn xem được. Bạn có thể xóa bất cứ lúc nào.</p>
+              </nav>
+
+              <main class="qa" id="main-empty-desktop">
+                <div class="qa-content empty-state">
+                  <div class="empty-copy">
+                    <h1>Bạn đang gặp chuyện gì?</h1>
+                    <p class="subline">Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra.</p>
+                  </div>
+
+                  <div class="samples">
+                    <p class="overline">CÂU HỎI THƯỜNG GẶP</p>
+                    <div class="sample-list">
+                      <button class="sample" type="button">Ly hôn thì con 5 tuổi ở với ai?</button>
+                      <button class="sample" type="button">Nhà mua trước khi cưới có phải chia khi ly hôn không?</button>
+                      <button class="sample" type="button">Cho bạn vay tiền không có giấy tờ thì có đòi được không?</button>
+                      <button class="sample" type="button">Bố mất không để lại di chúc thì tài sản chia thế nào?</button>
+                    </div>
+                  </div>
+
+                  <section class="legend" aria-labelledby="legend-title-empty-desktop">
+                    <h2 class="legend-title" id="legend-title-empty-desktop">Cách đọc nhãn ở đầu mỗi câu trả lời</h2>
+                    <div class="legend-row legend-ok">
+                      <svg class="legend-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5.5"/></svg>
+                      <span><strong>Đủ căn cứ</strong> — mọi ý đều có trong điều luật được trích.</span>
+                    </div>
+                    <div class="legend-row legend-warn">
+                      <svg class="legend-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+                      <span><strong>Một phần</strong> — có phần chưa tìm thấy căn cứ, được nêu rõ.</span>
+                    </div>
+                    <div class="legend-row legend-refuse">
+                      <svg class="legend-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>
+                      <span><strong>Không đủ căn cứ</strong> — hệ thống không đoán, chỉ gợi ý nên hỏi ở đâu.</span>
+                    </div>
+                  </section>
+                </div>
+
+                <footer class="composer-shell">
+                  <p class="notice" role="note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+                    <span>Câu hỏi được xử lý qua một số dịch vụ bên thứ ba ngoài Việt Nam và được lưu lại để đánh giá chất lượng. Đừng nhập thông tin cá nhân của người khác.</span>
+                  </p>
+                  <div class="composer-form">
+                    <label class="sr-only" for="ask-empty-desktop">Câu hỏi của bạn</label>
+                    <textarea class="composer-input" id="ask-empty-desktop" rows="1" placeholder="Nhập câu hỏi, ví dụ: Tôi muốn ly hôn thì cần làm gì?"></textarea>
+                    <button class="send-btn send-btn--text" type="button" aria-label="Gửi câu hỏi" disabled>Gửi</button>
+                  </div>
+                  <p class="disclaimer">Thông tin pháp luật, không phải tư vấn pháp lý.</p>
+                </footer>
+              </main>
+
+              <aside class="source-panel" aria-label="Nguồn được trích">
+                <div class="source-empty">Chọn một trích dẫn để xem nguồn.</div>
+              </aside>
+            </div>
+          </div>
+        </div>
+        <p class="frame-note">Cột nguồn giữ trạng thái trống khi chưa chọn trích dẫn. Ba cột: lịch sử 280px · hỏi đáp · nguồn 380px.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================================
+       STATE 2 — WAITING
+       ============================================================= -->
+  <section data-state-panel="waiting" hidden>
+    <div class="frames">
+
+      <!-- Mobile 390 ------------------------------------------------ -->
+      <div class="frame-col">
+        <p class="frame-label">Mobile · 390px — Đang chờ trả lời · giai đoạn tra cứu</p>
+        <div class="frame frame-mobile">
+          <div class="app">
+            <a class="skip-link" href="#main-waiting-mobile">Bỏ qua điều hướng</a>
+
+            <header class="app-header">
+              <div class="app-header-inner">
+                <div class="header-top">
+                  <div class="header-left">
+                    <button class="icon-btn history-toggle" type="button" aria-label="Lịch sử hội thoại">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+                    </button>
+                    <a class="brand" href="#">
+                      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 6h6L7 7z"/><path d="M17 7l-3 6h6l-3-6z"/><path d="M8 21h8"/>
+                      </svg>
+                      <span class="brand-name">Căn Cứ</span>
+                    </a>
+                    <span class="tagline">Hỏi luật, biết rõ phần nào có căn cứ</span>
+                  </div>
+                  <div class="header-actions">
+                    <button class="icon-btn" type="button" aria-label="Giải thích các nhãn tin cậy"><span aria-hidden="true">?</span></button>
+                    <button class="account-btn" type="button" aria-label="Tài khoản"><span aria-hidden="true">L</span></button>
+                  </div>
+                </div>
+
+                <p class="data-freshness data-line-mobile">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Dữ liệu pháp luật cập nhật đến 01/10/2026</span>
+                </p>
+
+                <div class="filters">
+                  <span class="overline">Lĩnh vực</span>
+                  <div class="filter-group" role="group" aria-label="Lĩnh vực pháp luật">
+                    <button class="filter" type="button" aria-pressed="true">Tất cả</button>
+                    <button class="filter" type="button" aria-pressed="false">Dân sự – Gia đình</button>
+                    <button class="filter" type="button" aria-pressed="false">Lao động</button>
+                    <button class="filter" type="button" aria-pressed="false">Hình sự</button>
+                    <button class="filter" type="button" aria-pressed="false">Cư trú</button>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <main class="app-main" id="main-waiting-mobile">
+              <h1 class="sr-only">Hỏi đáp</h1>
+              <div class="conversation">
+                <div class="user-row">
+                  <p class="bubble">Ly hôn thì 2 đứa con 5 tuổi và 9 tuổi của tôi ở với ai?</p>
+                </div>
+
+                <section class="wait-card" aria-label="Trạng thái xử lý câu hỏi">
+                  <div class="steps" role="status" aria-live="polite" aria-atomic="true">
+                    <div class="step step--active">
+                      <span class="step-icon"><span class="spinner" aria-hidden="true"></span></span>
+                      <span>Đang tra cứu</span>
+                    </div>
+                    <div class="step step--pending">
+                      <span class="step-icon"><span class="pending-dot" aria-hidden="true"></span></span>
+                      <span>Đang kiểm tra căn cứ</span>
+                    </div>
+                  </div>
+
+                  <div class="retrieved" aria-live="off">
+                    <p class="overline">ĐIỀU LUẬT ĐANG ĐƯỢC XEM XÉT</p>
+                    <ul class="chips-static">
+                      <li class="chip-static">Điều 81 · Luật HNGĐ 2014</li>
+                      <li class="chip-static">Điều 82 · Luật HNGĐ 2014</li>
+                      <li class="chip-static">Điều 116 · Luật HNGĐ 2014</li>
+                    </ul>
+                    <div class="skeleton" aria-hidden="true">
+                      <span class="skeleton-line"></span>
+                      <span class="skeleton-line"></span>
+                      <span class="skeleton-line"></span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </main>
+
+            <footer class="composer-shell">
+              <p class="notice" role="note">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+                <span>Câu hỏi được xử lý qua một số dịch vụ bên thứ ba ngoài Việt Nam và được lưu lại để đánh giá chất lượng. Đừng nhập thông tin cá nhân của người khác.</span>
+              </p>
+              <div class="composer-form">
+                <label class="sr-only" for="ask-waiting-mobile">Câu hỏi của bạn</label>
+                <textarea class="composer-input" id="ask-waiting-mobile" rows="1" placeholder="Hỏi tiếp…"></textarea>
+                <button class="send-btn" type="button" aria-label="Gửi câu hỏi" aria-disabled="true" aria-describedby="send-hint-waiting-mobile">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                </button>
+                <span class="sr-only" id="send-hint-waiting-mobile">Đang xử lý câu trả lời trước</span>
+              </div>
+              <p class="disclaimer">Thông tin pháp luật, không phải tư vấn pháp lý.</p>
+            </footer>
+          </div>
+        </div>
+        <p class="frame-note">Vùng live chỉ chứa hai nhãn bước. Chip điều luật nằm ngoài vùng live và có aria-live="off". Không có văn xuôi giả.</p>
+      </div>
+
+      <!-- Desktop 1280 ---------------------------------------------- -->
+      <div class="frame-col frame-col--desktop">
+        <p class="frame-label">Desktop · 1280px — Đang chờ trả lời · giai đoạn kiểm tra căn cứ</p>
+        <div class="frame frame-desktop">
+          <div class="app">
+            <a class="skip-link" href="#main-waiting-desktop">Bỏ qua điều hướng</a>
+
+            <header class="app-header">
+              <div class="app-header-inner">
+                <div class="header-top">
+                  <div class="header-left">
+                    <a class="brand" href="#">
+                      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 6h6L7 7z"/><path d="M17 7l-3 6h6l-3-6z"/><path d="M8 21h8"/>
+                      </svg>
+                      <span class="brand-name">Căn Cứ</span>
+                    </a>
+                    <span class="tagline">Hỏi luật, biết rõ phần nào có căn cứ</span>
+                  </div>
+                  <div class="header-actions">
+                    <p class="data-freshness data-inline">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      <span>Dữ liệu pháp luật cập nhật đến 01/10/2026</span>
+                    </p>
+                    <button class="icon-btn" type="button" aria-label="Giải thích các nhãn tin cậy"><span aria-hidden="true">?</span></button>
+                    <button class="account-btn" type="button" aria-label="Tài khoản"><span aria-hidden="true">L</span></button>
+                  </div>
+                </div>
+
+                <p class="data-freshness data-line-mobile">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Dữ liệu pháp luật cập nhật đến 01/10/2026</span>
+                </p>
+
+                <div class="filters">
+                  <span class="overline">Lĩnh vực</span>
+                  <div class="filter-group" role="group" aria-label="Lĩnh vực pháp luật">
+                    <button class="filter" type="button" aria-pressed="true">Tất cả</button>
+                    <button class="filter" type="button" aria-pressed="false">Dân sự – Gia đình</button>
+                    <button class="filter" type="button" aria-pressed="false">Lao động</button>
+                    <button class="filter" type="button" aria-pressed="false">Hình sự</button>
+                    <button class="filter" type="button" aria-pressed="false">Cư trú</button>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <div class="desktop-shell">
+              <nav class="rail" aria-label="Lịch sử hội thoại">
+                <div class="rail-head">
+                  <h2 class="rail-title">Lịch sử hội thoại</h2>
+                  <button class="new-conv" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    Cuộc trò chuyện mới
+                  </button>
+                </div>
+                <div class="rail-list-wrap">
+                  <ul class="rail-list">
+                    <li class="rail-item is-active">
+                      <span class="rail-active-rule" aria-hidden="true"></span>
+                      <button class="rail-link" type="button" aria-current="page">
+                        <span class="rail-item-title">Ly hôn thì 2 đứa con 5 tuổi và 9 tuổi của tôi ở với ai?</span>
+                        <span class="rail-meta"><span>19/10/2026</span><span class="rail-label rail-label--ok">Đủ căn cứ</span></span>
+                      </button>
+                      <button class="rail-more" type="button" aria-label="Tùy chọn cuộc trò chuyện"><span aria-hidden="true">⋯</span></button>
+                    </li>
+                    <li class="rail-item">
+                      <button class="rail-link" type="button">
+                        <span class="rail-item-title">Thế anh ấy phải đưa bao nhiêu tiền nuôi con, nộp đơn tốn bao nhiêu?</span>
+                        <span class="rail-meta"><span>19/10/2026</span><span class="rail-label rail-label--warn">Một phần</span></span>
+                      </button>
+                      <button class="rail-more" type="button" aria-label="Tùy chọn cuộc trò chuyện"><span aria-hidden="true">⋯</span></button>
+                    </li>
+                    <li class="rail-item">
+                      <button class="rail-link" type="button">
+                        <span class="rail-item-title">Nhà mua trước khi cưới có phải chia khi ly hôn không?</span>
+                        <span class="rail-meta"><span>18/10/2026</span><span class="rail-label rail-label--ok">Đủ căn cứ</span></span>
+                      </button>
+                      <button class="rail-more" type="button" aria-label="Tùy chọn cuộc trò chuyện"><span aria-hidden="true">⋯</span></button>
+                    </li>
+                    <li class="rail-item">
+                      <button class="rail-link" type="button">
+                        <span class="rail-item-title">Bán mảnh đất nông nghiệp thì phải nộp những loại thuế, phí nào?</span>
+                        <span class="rail-meta"><span>17/10/2026</span><span class="rail-label rail-label--refuse">Không đủ căn cứ</span></span>
+                      </button>
+                      <button class="rail-more" type="button" aria-label="Tùy chọn cuộc trò chuyện"><span aria-hidden="true">⋯</span></button>
+                    </li>
+                  </ul>
+                </div>
+                <p class="rail-privacy">Lịch sử của bạn chỉ bạn xem được. Bạn có thể xóa bất cứ lúc nào.</p>
+              </nav>
+
+              <main class="qa" id="main-waiting-desktop">
+                <div class="qa-content conversation">
+                  <h1 class="sr-only">Hỏi đáp</h1>
+                  <div class="user-row">
+                    <p class="bubble">Ly hôn thì 2 đứa con 5 tuổi và 9 tuổi của tôi ở với ai?</p>
+                  </div>
+
+                  <section class="wait-card" aria-label="Trạng thái xử lý câu hỏi">
+                    <div class="steps" role="status" aria-live="polite" aria-atomic="true">
+                      <div class="step step--done">
+                        <span class="step-icon">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5.5"/></svg>
+                        </span>
+                        <span>Đang tra cứu</span>
+                      </div>
+                      <div class="step step--active">
+                        <span class="step-icon"><span class="spinner" aria-hidden="true"></span></span>
+                        <span>Đang kiểm tra căn cứ</span>
+                      </div>
+                    </div>
+
+                    <div class="retrieved" aria-live="off">
+                      <p class="overline">ĐIỀU LUẬT ĐANG ĐƯỢC XEM XÉT</p>
+                      <ul class="chips-static">
+                        <li class="chip-static">Điều 81 · Luật HNGĐ 2014</li>
+                        <li class="chip-static">Điều 82 · Luật HNGĐ 2014</li>
+                        <li class="chip-static">Điều 116 · Luật HNGĐ 2014</li>
+                      </ul>
+                      <div class="skeleton" aria-hidden="true">
+                        <span class="skeleton-line"></span>
+                        <span class="skeleton-line"></span>
+                        <span class="skeleton-line"></span>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <footer class="composer-shell">
+                  <p class="notice" role="note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+                    <span>Câu hỏi được xử lý qua một số dịch vụ bên thứ ba ngoài Việt Nam và được lưu lại để đánh giá chất lượng. Đừng nhập thông tin cá nhân của người khác.</span>
+                  </p>
+                  <div class="composer-form">
+                    <label class="sr-only" for="ask-waiting-desktop">Câu hỏi của bạn</label>
+                    <textarea class="composer-input" id="ask-waiting-desktop" rows="1" placeholder="Hỏi tiếp…"></textarea>
+                    <button class="send-btn send-btn--text" type="button" aria-label="Gửi câu hỏi" aria-disabled="true" aria-describedby="send-hint-waiting-desktop">Gửi</button>
+                    <span class="sr-only" id="send-hint-waiting-desktop">Đang xử lý câu trả lời trước</span>
+                  </div>
+                  <p class="disclaimer">Thông tin pháp luật, không phải tư vấn pháp lý.</p>
+                </footer>
+              </main>
+
+              <aside class="source-panel" aria-label="Nguồn được trích">
+                <div class="source-head">
+                  <p class="overline">NGUỒN ĐANG XEM</p>
+                  <h2 class="source-title" id="source-title-waiting-desktop">Điều 81 · Luật Hôn nhân và gia đình 2014</h2>
+                  <div class="source-meta">
+                    <span>Số hiệu 52/2014/QH13</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Hiệu lực từ 01/01/2015</span>
+                    <span class="badge badge--ok">Còn hiệu lực</span>
+                  </div>
+                </div>
+
+                <div class="law-scroll" tabindex="0" role="region" aria-label="Nội dung điều luật">
+                  <p class="law-title">Điều 81. Việc trông nom, chăm sóc, nuôi dưỡng, giáo dục con sau khi ly hôn</p>
+                  <p>1. Sau khi ly hôn, cha mẹ vẫn có quyền, nghĩa vụ trông nom, chăm sóc, nuôi dưỡng, giáo dục con chưa thành niên, con đã thành niên mất năng lực hành vi dân sự hoặc không có khả năng lao động và không có tài sản để tự nuôi mình theo quy định của Luật này, Bộ luật dân sự và các luật khác có liên quan.</p>
+                  <p class="clause"><span class="sr-only">Khoản được trích: </span>2. Vợ, chồng thỏa thuận về người trực tiếp nuôi con, nghĩa vụ, quyền của mỗi bên sau khi ly hôn đối với con; trường hợp không thỏa thuận được thì Tòa án quyết định giao con cho một bên trực tiếp nuôi căn cứ vào quyền lợi về mọi mặt của con; nếu con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con.</p>
+                  <p>3. Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con.</p>
+                </div>
+
+                <div class="source-foot">
+                  <a class="pdf-link" href="#">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+                    Mở PDF gốc tại trang của điều này
+                  </a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+        <p class="frame-note">Vùng cuộn điều luật nhận focus (tabindex="0"). Khoản được trích tô sáng bằng #FFF4CF và vạch 3px #8A6508.</p>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('[data-state-tab]');
+    var panels = document.querySelectorAll('[data-state-panel]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          t.setAttribute('aria-pressed', String(t === tab));
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-state-panel') !== tab.getAttribute('data-state-tab');
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – Văn bản trong kho</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F4E79}a:hover{color:#163A5C}
+</style>
+</head>
+<body style="background:#E9EBE7">
+<div style="display:flex;justify-content:center"><div style="flex:1;max-width:none">
+<div style="min-height: 960px; box-sizing: border-box; background: #F4F5F2; color: #1B1F1D; font-family: 'Be Vietnam Pro', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+  <nav aria-label="Quản trị" style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 20px 16px; background: #FFFFFF; border-right: 1px solid #E2E5E1; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M19 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg>
+      <span style="font-weight: 700; font-size: 17px">Căn Cứ · Quản trị</span>
+    </div>
+    <a href="#" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; background: #EAF0F6; color: #1F4E79">Văn bản trong kho</a>
+    <a href="AdminUpload.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; text-decoration: none; color: #2D3532">Tải văn bản lên</a>
+    <a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; text-decoration: none; color: #2D3532">Kiểm tra tự động</a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 style="margin: 0; font-size: 24px">Văn bản trong kho</h1>
+        <p style="margin: 0; font-size: 14px; color: #4A534F">Kho sản phẩm · dữ liệu pháp luật tính đến 01/10/2026. Bộ đánh giá dùng bản đóng băng riêng, không bị ảnh hưởng khi thêm văn bản.</p>
+      </div>
+      <a href="AdminUpload.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #1F4E79; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        Tải văn bản lên
+      </a>
+    </div>
+
+    <section aria-labelledby="check-title" style="padding: 14px 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #CFE3D7; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E6B50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 2px">
+        <span id="check-title" style="font-size: 14px; font-weight: 600; color: #17573F">Kiểm tra tìm kiếm sau lần tải lên gần nhất: ổn định</span>
+        <span style="font-size: 13px; color: #3E4743">Recall@5 trên bộ kiểm tra: [0,82] → [0,81] · ngưỡng cảnh báo: giảm quá 3 điểm</span>
+      </div>
+      <a href="#" style="font-size: 13px; font-weight: 600">Xem chi tiết</a>
+    </section>
+
+    <div style="overflow-x: auto; border-radius: 14px; border: 1px solid #E2E5E1; background: #FFFFFF">
+      <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px">
+        <thead>
+          <tr style="background: #F7F8F6; text-align: left">
+            <th scope="col" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: #4A534F">Văn bản</th>
+            <th scope="col" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: #4A534F">Số hiệu</th>
+            <th scope="col" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: #4A534F">Lĩnh vực</th>
+            <th scope="col" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: #4A534F">Hiệu lực từ</th>
+            <th scope="col" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: #4A534F">Trạng thái hiệu lực</th>
+            <th scope="col" style="padding: 12px 16px; font-size: 12px; font-weight: 600; color: #4A534F">Xử lý</th>
+            <th scope="col" style="padding: 12px 16px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Thao tác</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-top: 1px solid #ECEEEB">
+              <td style="padding: 12px 16px; font-weight: 500">[Nghị định mới tải lên]</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">[Số]/[Năm]/NĐ-CP</td>
+              <td style="padding: 12px 16px; color: #3E4743">Lao động</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">[dd/mm/yyyy]</td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #FBF1DC; color: #6E4300">Chưa có hiệu lực</span></td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #FBF1DC; color: #6E4300">Đang xử lý…</span></td>
+              <td style="padding: 8px 16px; text-align: right"><button type="button" aria-label="Xóa văn bản" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E2E5E1; background: #FFFFFF; color: #4A534F; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #ECEEEB">
+              <td style="padding: 12px 16px; font-weight: 500">Bộ luật Dân sự 2015</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">91/2015/QH13</td>
+              <td style="padding: 12px 16px; color: #3E4743">Dân sự – Gia đình</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">01/01/2017</td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E7F2EC; color: #17573F">Còn hiệu lực</span></td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EAF0F6; color: #1F4E79">Sẵn sàng</span></td>
+              <td style="padding: 8px 16px; text-align: right"><button type="button" aria-label="Xóa văn bản" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E2E5E1; background: #FFFFFF; color: #4A534F; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #ECEEEB">
+              <td style="padding: 12px 16px; font-weight: 500">Luật Hôn nhân và gia đình 2014</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">52/2014/QH13</td>
+              <td style="padding: 12px 16px; color: #3E4743">Dân sự – Gia đình</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">01/01/2015</td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E7F2EC; color: #17573F">Còn hiệu lực</span></td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EAF0F6; color: #1F4E79">Sẵn sàng</span></td>
+              <td style="padding: 8px 16px; text-align: right"><button type="button" aria-label="Xóa văn bản" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E2E5E1; background: #FFFFFF; color: #4A534F; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #ECEEEB">
+              <td style="padding: 12px 16px; font-weight: 500">Nghị định hướng dẫn Luật HNGĐ</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">126/2014/NĐ-CP</td>
+              <td style="padding: 12px 16px; color: #3E4743">Dân sự – Gia đình</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">15/02/2015</td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E7F2EC; color: #17573F">Còn hiệu lực</span></td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EAF0F6; color: #1F4E79">Sẵn sàng</span></td>
+              <td style="padding: 8px 16px; text-align: right"><button type="button" aria-label="Xóa văn bản" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E2E5E1; background: #FFFFFF; color: #4A534F; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #ECEEEB">
+              <td style="padding: 12px 16px; font-weight: 500">Bộ luật Lao động 2019</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">45/2019/QH14</td>
+              <td style="padding: 12px 16px; color: #3E4743">Lao động</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">01/01/2021</td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #E7F2EC; color: #17573F">Còn hiệu lực</span></td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EAF0F6; color: #1F4E79">Sẵn sàng</span></td>
+              <td style="padding: 8px 16px; text-align: right"><button type="button" aria-label="Xóa văn bản" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E2E5E1; background: #FFFFFF; color: #4A534F; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #ECEEEB">
+              <td style="padding: 12px 16px; font-weight: 500">Bộ luật Dân sự 2005</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">33/2005/QH11</td>
+              <td style="padding: 12px 16px; color: #3E4743">Dân sự – Gia đình</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">01/01/2006</td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #ECEDEF; color: #3D424A">Hết hiệu lực</span></td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EAF0F6; color: #1F4E79">Sẵn sàng</span></td>
+              <td style="padding: 8px 16px; text-align: right"><button type="button" aria-label="Xóa văn bản" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E2E5E1; background: #FFFFFF; color: #4A534F; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></td>
+            </tr>
+          
+            <tr style="border-top: 1px solid #ECEEEB">
+              <td style="padding: 12px 16px; font-weight: 500">Luật Hôn nhân và gia đình 2000</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">22/2000/QH10</td>
+              <td style="padding: 12px 16px; color: #3E4743">Dân sự – Gia đình</td>
+              <td style="padding: 12px 16px; color: #3E4743; white-space: nowrap">01/01/2001</td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #ECEDEF; color: #3D424A">Hết hiệu lực</span></td>
+              <td style="padding: 12px 16px"><span style="display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #EAF0F6; color: #1F4E79">Sẵn sàng</span></td>
+              <td style="padding: 8px 16px; text-align: right"><button type="button" aria-label="Xóa văn bản" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #E2E5E1; background: #FFFFFF; color: #4A534F; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</div></div>
+</body>
+</html>

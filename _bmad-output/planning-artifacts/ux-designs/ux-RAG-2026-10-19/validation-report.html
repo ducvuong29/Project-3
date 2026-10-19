@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UX Design Validation: Vietnamese Legal RAG with Trust Labels</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --muted: #78716c;
+
+    --verdict-strong: #16a34a;
+    --verdict-adequate: #65a30d;
+    --verdict-thin: #d97706;
+    --verdict-broken: #dc2626;
+
+    --sev-low: #64748b;
+    --sev-medium: #ca8a04;
+    --sev-high: #ea580c;
+    --sev-critical: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  header.report-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .title h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .title .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+  .synthesis {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--muted);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-size: 15.5px;
+  }
+  .synthesis p { margin: 0 0 10px; }
+  .synthesis p:last-child { margin-bottom: 0; }
+
+  .dimension-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .dim-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .dim-card .dim-name { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .dim-card .dim-verdict { font-size: 14px; font-weight: 600; }
+
+  section.dimension, section.reviewer-section { margin-bottom: 14px; }
+  section.dimension details, section.reviewer-section details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  section summary {
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  section summary::-webkit-details-marker { display: none; }
+  section summary::before {
+    content: "▸";
+    display: inline-block;
+    color: var(--muted);
+    transition: transform 0.15s ease;
+  }
+  section details[open] summary::before { transform: rotate(90deg); }
+  section summary h2 {
+    display: inline;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    flex: 1;
+  }
+  .verdict-pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: white;
+  }
+  .verdict-strong { background: var(--verdict-strong); }
+  .verdict-adequate { background: var(--verdict-adequate); }
+  .verdict-thin { background: var(--verdict-thin); }
+  .verdict-broken { background: var(--verdict-broken); }
+
+  .dim-body { padding: 4px 20px 18px; }
+  .dim-judgment { color: var(--text); font-size: 14.5px; }
+  .dim-judgment p { margin: 0 0 10px; }
+
+  .findings-list { padding: 0 20px 4px; }
+  article.finding {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+  article.finding:first-child { border-top: none; }
+  article.finding header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .badge {
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+  .badge-sev-low { background: rgba(100, 116, 139, 0.12); color: var(--sev-low); }
+  .badge-sev-medium { background: rgba(202, 138, 4, 0.14); color: var(--sev-medium); }
+  .badge-sev-high { background: rgba(234, 88, 12, 0.14); color: var(--sev-high); }
+  .badge-sev-critical { background: rgba(220, 38, 38, 0.14); color: var(--sev-critical); }
+  .finding-title { margin: 0; font-size: 15px; font-weight: 500; flex: 1; min-width: 200px; }
+  .finding-location { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: var(--muted); }
+  .finding-note, .finding-fix { margin-top: 6px; font-size: 14px; }
+  .finding-fix strong { color: var(--muted); font-weight: 500; }
+
+  .reviewer-source {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .mechanical {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .mechanical h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .mechanical ul { margin: 0; padding-left: 20px; }
+  .mechanical li { margin-bottom: 4px; color: var(--text); }
+
+  footer.report-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  footer .meta { display: flex; gap: 24px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="report-header">
+      <div class="title">
+        <h1>Vietnamese Legal RAG with Trust Labels — UX Design Validation Report</h1>
+        <div class="subtitle">F:\RAG\_bmad-output\planning-artifacts\ux-designs\ux-RAG-2026-10-19</div>
+      </div>
+    </header>
+
+    <div class="synthesis">
+      <p><strong>fix-then-ready.</strong> The rubric walker finds coverage strong: both user journeys have complete Key Flows, all 33 components have visual and behavioural specs, and state and visual-reference coverage is broader than the rubric requires. Three high-severity issues block <em>ready</em>: two explicit memlog decision reversals (the admin frozen-eval copy/recall banner and the exception applicability verdict) and a security-boundary contradiction with AD-12 (per-user RLS vs deny-by-default service-role access). The five medium issues are numeric, token and variant inconsistencies that will diverge in implementation if left.</p>
+      <p>The accessibility reviewer agrees: the pair is unusually strong on the hard parts — icon+text trust labels with <code>aria-hidden</code> glyphs, the neutral dashed not-found block, error-vs-refusal separation, focus rings, form error semantics, reduced motion. Seven high findings are formal AA failures, all localized contract fixes: control boundaries at 1.58:1, colour-only link identification, no 320px reflow contract, a 3-column breakpoint that cannot fit its own minimums at 1200–1315px, admin locked out at 200% zoom, an unspecified guest-composer control, and a source viewer keyboard users cannot scroll. Combined: <strong>41 findings — 0 critical, 10 high, 20 medium, 11 low.</strong> No structural rework required.</p>
+    </div>
+
+    <div class="dimension-summary">
+      <div class="dim-card"><div class="dim-name">1. Flow coverage</div><div class="dim-verdict" style="color: var(--verdict-strong)">strong</div></div>
+      <div class="dim-card"><div class="dim-name">2. Token completeness</div><div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div></div>
+      <div class="dim-card"><div class="dim-name">3. Component coverage</div><div class="dim-verdict" style="color: var(--verdict-strong)">strong</div></div>
+      <div class="dim-card"><div class="dim-name">4. State coverage</div><div class="dim-verdict" style="color: var(--verdict-strong)">strong</div></div>
+      <div class="dim-card"><div class="dim-name">5. Visual reference coverage</div><div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div></div>
+      <div class="dim-card"><div class="dim-name">6. Bloat &amp; overspecification</div><div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div></div>
+      <div class="dim-card"><div class="dim-name">7. Inheritance discipline</div><div class="dim-verdict" style="color: var(--verdict-thin)">needs work</div></div>
+      <div class="dim-card"><div class="dim-name">8. Shape fit</div><div class="dim-verdict" style="color: var(--verdict-strong)">strong</div></div>
+    </div>
+
+    <section class="dimension">
+      <details open>
+        <summary><h2>1. Flow coverage</h2><span class="verdict-pill verdict-strong">strong</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>UJ-1 and UJ-2 each have a protagonist, numbered steps, a marked climax and a failure path. UJ-3 is documented as non-product. Flow 1 covers auth, waiting steps, grounded and partial answers, the source sheet, history and refusal. Flow 2 covers scan rejection, metadata, "Thay thế cho", four ingest stages, computed status, search check, test questions and the Version Note. The four owner-promoted mockup details all appear in the flows. No structural gaps — the findings below are content-compliance issues inside otherwise complete flows.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">H-01 — Admin frozen-eval copy + recall banner present despite no-promote decision</h3><span class="finding-location">memlog:32 · EXPERIENCE:38,236,275–276,391 · DESIGN:281–284,312,473 · wireframes:345–351,382</span></header>
+            <div class="finding-note">The owner declined to promote the frozen-eval copy ("Bộ đánh giá dùng bản đóng băng riêng…") and the recall/stability banner, keeping only the Journey 2 check badge. Spines and wireframes still carry <code>search-check-banner</code> and the copy.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Keep the Journey 2 check badge only. Remove <code>search-check-banner</code> from the DESIGN YAML, composition reference and Components table; remove the EXPERIENCE composition reference, Component Patterns row, state row and Flow 2 banner copy; remove the E subline, banner and F frozen-eval paraphrase from the wireframes.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">H-02 — Exception applicability verdict present despite no-promote decision</h3><span class="finding-location">memlog:32 · DESIGN:458 · EXPERIENCE:221 · wireframes:150–154</span></header>
+            <div class="finding-note">The owner declined the applicability verdict ("Hai bé nhà bạn đều trên 36 tháng nên không áp dụng.") but kept the exception block itself, which Journey 1 requires.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Keep <code>exception-callout</code>; remove the verdict clause from DESIGN:458 and EXPERIENCE:221 and the verdict line from wireframes:154.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary><h2>2. Token completeness</h2><span class="verdict-pill verdict-adequate">adequate</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>All 33 colour tokens are hex; typography/rounded/spacing tokens are well-formed; every <code>{path.to.token}</code> reference resolves (PyYAML). The stated load-bearing pairs check out (foreground/background 15.2:1, ok/ok-tint 5.59:1, warn/warn-tint 5.64:1, refuse/refuse-tint 8.63:1). Two token issues below; dark-mode pairs are N/A (deferred by owner decision).</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">M-02 — subtle-foreground hex mismatch</h3><span class="finding-location">DESIGN:32 (YAML) vs 358, 374</span></header>
+            <div class="finding-note">YAML <code>#5B6460</code> (5.58:1) vs table <code>#59625E</code> (5.76:1); falls 0.01 below the spine's stated ≥5.59 floor.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Set the YAML token to <code>#59625E</code>; re-run the contrast check.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">M-05 — Off-ramp type specs bypass the ramp</h3><span class="finding-location">DESIGN:389,446,452,455,458,464,465,471,472,475,495</span></header>
+            <div class="finding-note">Component specs use sizes/weights not in the ramp; <code>citation-chip</code> overrides <code>{typography.caption}</code>; the freshness line allows 11px against the 12px floor.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add ramp entries (<code>caption-strong</code>, <code>title-xs</code>, <code>title-md</code>, <code>body-md</code>) or normalize to existing tokens; remove the 11px option; reference tokens in component rows.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary><h2>3. Component coverage</h2><span class="verdict-pill verdict-strong">strong</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>The same 33 component names appear in the DESIGN frontmatter, DESIGN Components table and EXPERIENCE Component Patterns table — 33/33, every row a real rule. The trust-label, answer-status-line, corpus-disclosure, citation-chip, exception-callout and version-note rows carry the locked product language.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">M-03 — status-badge has three divergent variant sets</h3><span class="finding-location">DESIGN YAML 260–280 · DESIGN table 472 · EXPERIENCE:235</span></header>
+            <div class="finding-note">YAML defines known/warn/expired/processing/failed; the table describes In force/Not yet/Expired/Processing; EXPERIENCE adds Ready and Failed. Ready has no visual token; Failed has a token but no visual row.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One set — add <code>ready</code> to the YAML and table, add Failed to the table (<code>destructive-tint</code>/<code>destructive</code>); state which variants apply to the effective-status column vs the processing column.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">L-02 — Toast has behaviour but no component row</h3><span class="finding-location">EXPERIENCE:302, 435</span></header>
+            <div class="finding-note">Sonner toasts are specified behaviourally but have no component row or visual spec in either spine.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a <code>toast</code> row with tokens and placement in both spines, or state Sonner defaults are used.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary><h2>4. State coverage</h2><span class="verdict-pill verdict-strong">strong</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>The State Patterns table covers cold load, empty states, waiting, grounded/partial/refused, analysis error, offline, session expired, permission denied, narrow admin viewport, history loading/error/empty, old-conversation opening, source states, upload/ingest states, auth states, focus, reduced motion and long content. The "never show ❌ on an error" and "no streaming before the check" rules are explicit. Three low gaps below.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">L-04 — G6 wrong-current-password string missing</h3><span class="finding-location">EXPERIENCE:281, 238</span></header>
+            <div class="finding-note">G6 changes the password but the locked auth-error list has no wrong-current-password string; an implementer must invent one or reuse the login error.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Owner-approved string (e.g. "Mật khẩu hiện tại không đúng") bound to that field, or Supabase session-only update without the field. <em>Owner decision required.</em></div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">L-05 — Old-conversation load has no failure state</h3><span class="finding-location">EXPERIENCE:261 vs 260</span></header>
+            <div class="finding-note">Opening an old conversation has a loading state but no failure state, while H and C have theirs.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add "Không tải được cuộc trò chuyện. Thử lại." with a retry that keeps the history rail and the selected item.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">L-06 — F role ambiguous for editors</h3><span class="finding-location">EXPERIENCE:47, 257 · AD-12</span></header>
+            <div class="finding-note">F is admin-only in the IA, but the permission-denied trigger is "user hits admin" and AD-12 gives editor and admin the same rights.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Follow AD-12 → F access <code>editor</code>, <code>admin</code>; extend the permission-denied state accordingly.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary><h2>5. Visual reference coverage</h2><span class="verdict-pill verdict-adequate">adequate</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>All eight <code>imports/*.html</code> files are listed and described in both spines; the IA table maps each surface to its visual reference; both spines state "spine wins on conflict". The 390px mockups and the two-column <code>Desktop.html</code> are correctly caveated against the three-column decision.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">L-03 — Text wireframes unreferenced</h3><span class="finding-location">.working/wireframes-text.md</span></header>
+            <div class="finding-note">The only text-wireframe artifact is unreferenced by either spine; no <code>wireframes/</code> directory exists, so a downstream consumer can miss it.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Promote to <code>wireframes/wireframes-text.md</code> and link it from both spines' composition references.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary><h2>6. Bloat &amp; overspecification</h2><span class="verdict-pill verdict-adequate">adequate</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>DESIGN carries the product's editorial voice; EXPERIENCE prose is behavioural. Key Flows are narrative by design. The Open Questions/Assumptions appendix is long but decision-relevant. H-01 is scope creep (a non-promoted component) rather than bloat.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details open>
+        <summary><h2>7. Inheritance discipline</h2><span class="verdict-pill verdict-thin">needs work</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>The named sources resolve; the stack restatement matches the architecture; backend-owns-content matches AD-2/FR-32; UJ names are verbatim; component names are identical across spines; no broken FR/AD reference was found. The memlog no-promote decisions (H-01, H-02), the AD-12 security boundary (H-03) and two smaller items below need work.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">H-03 — RLS mechanism contradicts AD-12</h3><span class="finding-location">EXPERIENCE:29,310,403 · ARCHITECTURE-SPINE:132 (AD-12)</span></header>
+            <div class="finding-note">The spine says per-user RLS scoped to <code>auth.uid()</code>. AD-12 says RLS denies <code>anon</code>/<code>authenticated</code> and only the API's service-role key reads/writes. Both cannot be implemented; the privacy guarantee depends on which is true.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Align the UX text to AD-12 (API scopes rows to the signed-in user; Postgres deny-by-default; service-role API only; no admin chat screen). Keep the user-visible privacy line. If per-user RLS is intended instead, update AD-12 with owner approval. <em>Owner decision required.</em></div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">M-04 — Post-login route undefined</h3><span class="finding-location">EXPERIENCE:28,47,387 · architecture:354</span></header>
+            <div class="finding-note">Line 28 claims only <code>/eval</code> is named in the architecture, but it names <code>/</code>, <code>/admin</code> and <code>/eval</code>; IA gives E the route <code>/admin/documents</code>, so <code>/admin</code> has no row.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Make E's route <code>/admin</code> (matching architecture) or add an explicit redirect; correct line 28.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">L-01 — Glossary mapping incomplete</h3><span class="finding-location">EXPERIENCE:25–26</span></header>
+            <div class="finding-note">Trust Summary, Question Part, Grounded Claim and Searchable Documents are not mapped to UI components, though the PRD glossary and AD-2 name them.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add the four canonical-term mappings (Trust Summary → trust-label; Question Part → interpretation-box items / parts events; Grounded Claim → claim rows; Searchable Documents → corpus-disclosure items).</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary><h2>8. Shape fit</h2><span class="verdict-pill verdict-strong">strong</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>DESIGN follows the canonical order (Brand &amp; Style → Colors → Typography → Layout &amp; Spacing → Elevation &amp; Depth → Shapes → Components → Do's and Don'ts). EXPERIENCE contains every required default plus Responsive &amp; Platform. The invented sections (Trust &amp; Refusal Language, Data Freshness &amp; Version Notes, Privacy &amp; Deletion) earn their place: they carry the product's core contract. No findings.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="reviewer-section">
+      <details>
+        <summary><h2>Accessibility review</h2><span class="reviewer-source">review-accessibility.md · WCAG 2.1 AA + practical mobile 360px</span></summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p><strong>fix-then-ready.</strong> The pair is unusually strong on the hard parts: icon+text trust labels with <code>aria-hidden</code> glyphs, neutral dashed not-found block, errors separated from refusals, focus rings and return-to-trigger, <code>aria-describedby</code> form errors, reduced motion. Not ready as written: seven high findings are formal AA failures, all localized contract fixes. Counts: 7 high, 15 medium, 5 low.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">A11Y-01 — No 320px reflow contract</h3><span class="finding-location">DESIGN:123,400 · EXPERIENCE:347 · WCAG 1.4.10</span></header>
+            <div class="finding-note">Only 360px is declared; WCAG 1.4.10 tests at 320 CSS px. Downstream may hard-code a 360px minimum and force horizontal page scroll at high zoom.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add 320px as a supported width (fluid columns, wrapping header/filter rows, no fixed min widths on citizen surfaces) plus a 320px regression test.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">A11Y-02 — 3-column breakpoint cannot fit its own minimums</h3><span class="finding-location">DESIGN:404 · EXPERIENCE:349 · WCAG 1.4.10</span></header>
+            <div class="finding-note">280 + 24 + 560 + 24 + 380 = 1,268px; at the stated ≥1200px breakpoint the layout cannot honour its minimums. Fits only at ≥~1,316px.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Move the 3-column breakpoint to ≥1320px, or keep source as a sheet and history as a drawer until 1320px. Add 1200/1280/1366px no-horizontal-scroll tests.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">A11Y-03 — Admin locked out at 200% zoom</h3><span class="finding-location">EXPERIENCE:34,258,348 · DESIGN:406 · WCAG 1.4.4, 1.4.10</span></header>
+            <div class="finding-note">Admin is unavailable below 1024 CSS px; at 200% zoom a 1920px screen becomes 960 CSS px — a low-vision admin loses all admin functionality.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Reflow admin below 1024px (stacked form fields, stacked card representation of the document table) or record a known AA exception. <em>Owner decision required.</em></div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">A11Y-04 — border-strong at 1.58:1</h3><span class="finding-location">DESIGN:356,447,449,468,469 · EXPERIENCE:212,231,232 · WCAG 1.4.11</span></header>
+            <div class="finding-note">The only boundary for the composer, auth/admin inputs, dropzone and resting filter pills is below 3:1.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Darken <code>border-strong</code> to a control-border token ≥3:1 on white and canvas (e.g. <code>#767F7B</code>, 4.12:1 / 3.77:1); keep <code>#C9CFCB</code> for non-control dividers only.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">A11Y-05 — Links identified by colour alone</h3><span class="finding-location">DESIGN:340,454 · EXPERIENCE:335 · WCAG 1.4.1</span></header>
+            <div class="finding-note">Inline links have no persistent underline; primary vs body text is 1.92:1. Citation chips rely on a 1.15:1 fill.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Underline inline text links by default; add a persistent ≥3:1 border or underline to citation chips; descriptive accessible names for generic links.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">A11Y-06 — Guest composer has no committed semantics</h3><span class="finding-location">EXPERIENCE:88,211 · wireframes:51–55 · WCAG 2.1.1, 4.1.2, 3.3.2</span></header>
+            <div class="finding-note">"A textarea-looking control" with no element/role specified; may end up a non-focusable div or disabled textarea.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Real <code>&lt;button type="button"&gt;</code> (or link to login) styled as the composer, accessible name "Đăng nhập để đặt câu hỏi"; keep the send button as a second entry.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-high">high</span><h3 class="finding-title">A11Y-07 — Source viewer not keyboard-scrollable</h3><span class="finding-location">EXPERIENCE:222 · DESIGN:459 · wireframes:279 · WCAG 2.1.1</span></header>
+            <div class="finding-note">The ScrollArea containing the cited article text is not focusable; keyboard users cannot scroll the core evidence.</div>
+            <div class="finding-fix"><strong>Fix:</strong> <code>tabindex="0"</code>, <code>role="region"</code>, <code>aria-label="Nội dung điều luật"</code>, visible focus ring; same for the desktop right column.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-08 — gap-border at 2.43:1</h3><span class="finding-location">DESIGN:363,455 · WCAG 1.4.11</span></header>
+            <div class="finding-note">The neutral dashed boundary of the gap block is below 3:1.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Darken <code>gap-border</code> to ≥3:1 (e.g. <code>#7B8581</code>, 3.57:1), keep the 1.5px dash and neutral hue; note the verified pair next to the red prohibition.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-09 — Resting citation chip boundary invisible</h3><span class="finding-location">DESIGN:454 · WCAG 1.4.11</span></header>
+            <div class="finding-note"><code>primary-tint</code> on white is 1.15:1, no border, no underline.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a 1px ≥3:1 border or underline in the rest state; keep the 1.5px primary selected border.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-10 — Clause highlight rule at 2.35–2.59:1</h3><span class="finding-location">DESIGN:362,460 · WCAG 1.4.11</span></header>
+            <div class="finding-note">Low-vision users may not see which clause is cited.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Darken <code>highlight-rule</code> to ≥3:1 against <code>#FFF4CF</code> and white (e.g. <code>#8A6508</code>, 4.84:1 / 5.32:1).</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-11 — Filter pills hidden in horizontal scroll at 360px</h3><span class="finding-location">DESIGN:447 · EXPERIENCE:210 · wireframes:17,62 · WCAG 1.4.10</span></header>
+            <div class="finding-note">"Hình sự" and "Cư trú" sit off-screen with no affordance on a primary scoping control.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Wrap filters to multiple rows below ~480px, or a visible scroll affordance with touch/keyboard scroll; keep <code>aria-pressed</code> and active-chip scroll-into-view.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-12 — Touch-target conflicts</h3><span class="finding-location">DESIGN:410,446,471 · EXPERIENCE:234,294,328 · wireframes:362 · WCAG 2.5.8</span></header>
+            <div class="finding-note">Trash is 40×40 against the 44×44 rule; account menu unspecified; inline-chip 44px padding overlaps adjacent lines.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Trash 44×44; account menu 44×44; define inline-chip spacing strategy or accept the 24px 2.5.8 minimum with ≥8px spacing, documented.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-13 — Filter group has no accessible name</h3><span class="finding-location">EXPERIENCE:210 · wireframes:17 · WCAG 1.3.1, 4.1.2</span></header>
+            <div class="finding-note">Five isolated toggle buttons with no group context for screen readers.</div>
+            <div class="finding-fix"><strong>Fix:</strong> <code>role="group"</code> with <code>aria-label="Lĩnh vực pháp luật"</code>; optional visible "Lĩnh vực" overline.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-14 — Open-focus destinations unspecified</h3><span class="finding-location">EXPERIENCE:88,211,222,229,331 · wireframes:281,421 · WCAG 2.4.3, 3.2.1</span></header>
+            <div class="finding-note">Sheets/drawer/help don't say where focus lands; help sheet lacks the dialog contract; post-auth mobile focus opens the keyboard over the prefilled question.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Focus the dialog heading or close button on open; label all dialogs; help sheet gets the same contract; post-auth focus rules per case.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-15 — Active conversation not exposed to AT</h3><span class="finding-location">EXPERIENCE:229 · wireframes:79–82,406,433–435 · WCAG 4.1.2, 2.4.3</span></header>
+            <div class="finding-note">Active item is colour/rule only; no <code>aria-current</code>; no focus/announcement after selection.</div>
+            <div class="finding-fix"><strong>Fix:</strong> <code>aria-current="page"</code>; move focus to the conversation heading after selection and announce the loaded state.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-16 — Heading levels and glyph hiding</h3><span class="finding-location">EXPERIENCE:214–216,222 · wireframes:B1/B2,46–50,569–573 · WCAG 1.3.1, 2.4.6, 1.1.1</span></header>
+            <div class="finding-note">Trust label not a heading; answer section titles and source title have no heading levels; no H1 in an active conversation; glyphs <code>aria-hidden</code> only for answer headers.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Trust label text as <code>&lt;h2&gt;</code>/<code>&lt;h3&gt;</code> (glyph <code>aria-hidden="true" focusable="false"</code>); heading levels for section and source titles; stable H1; apply the glyph rule to legend rows too.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-17 — Noisy/ineffective live regions</h3><span class="finding-location">EXPERIENCE:226,251,330 · DESIGN:463 · WCAG 4.1.3</span></header>
+            <div class="finding-note">Retrieved chips share the phase live region; answer-ready announcement may not fire because the progress node is replaced.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Only the two phase strings in the live region; chips <code>aria-live="off"</code>; one persistent visually hidden polite region outside the replaced block.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-18 — Unannounced state changes</h3><span class="finding-location">EXPERIENCE:255–258,282 · wireframes:472,496,583–586 · WCAG 4.1.3, 3.3.1</span></header>
+            <div class="finding-note">Session expiry, offline, permission redirect, resend re-enable and loading skeletons are visual-only or silent.</div>
+            <div class="finding-fix"><strong>Fix:</strong> <code>role="alert"</code>/<code>role="status"</code> + focus targets; countdown milestones announced; <code>aria-busy="true"</code> + hidden "Đang tải…" per skeleton.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-19 — Send-button disabled conflict between spines</h3><span class="finding-location">DESIGN:449 vs EXPERIENCE:212,299 · wireframes:120 · WCAG 2.4.3, 4.1.2</span></header>
+            <div class="finding-note">DESIGN says never disabled while processing; EXPERIENCE/wireframes disable it. Contradiction blocks implementation.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One rule — prefer enabled with <code>aria-disabled="true"</code> and an announced "Đang xử lý câu trả lời trước", keeping focus in the textarea.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-20 — Freshness line at 11–12px</h3><span class="finding-location">DESIGN:465 vs 394 · EXPERIENCE:228</span></header>
+            <div class="finding-note">Violates the spine's own 12px floor for the legally important provenance line.</div>
+            <div class="finding-fix"><strong>Fix:</strong> 12px caption token minimum everywhere; allow wrapping; never tooltip-only.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-21 — Sticky header heavy at 200% text</h3><span class="finding-location">DESIGN:400,446 · EXPERIENCE:209 · wireframes:15–16,59–65 · WCAG 2.4.11, 1.4.10</span></header>
+            <div class="finding-note">Can grow to 4–5 rows on 360×640; hard-coded <code>scroll-padding-top</code> can't match.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One compact sticky row below ~480px or non-sticky; dynamic <code>scroll-padding-top</code> from the measured header; test 360×640 at 200% text.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-medium">medium</span><h3 class="finding-title">A11Y-22 — Expired-link error has no recovery; credential error association</h3><span class="finding-location">EXPERIENCE:281,334 · wireframes:495 · WCAG 3.3.1, 3.3.3, 2.4.4</span></header>
+            <div class="finding-note">"Link đã hết hạn, yêu cầu link mới" has no action; "Email hoặc mật khẩu không đúng" is form-level with no association rule.</div>
+            <div class="finding-fix"><strong>Fix:</strong> "Gửi link mới" button/link to G4; associate the credential error via <code>aria-describedby</code> + <code>role="alert"</code>, focus the first field.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">A11Y-23 — subtle-foreground mismatch</h3><span class="finding-location">DESIGN:32 vs 358,416 · same as M-02</span></header>
+            <div class="finding-note">Both values pass AA; <code>#5B6460</code> falls just below the spine's stated 5.59 floor.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Pick <code>#59625E</code>; update YAML and table; re-verify against white and canvas. Resolve together with M-02.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">A11Y-24 — px-only type, no fallback stacks, no browser matrix</h3><span class="finding-location">DESIGN:41–98,459,467 · EXPERIENCE:354,356 · WCAG 1.4.4, 1.4.12</span></header>
+            <div class="finding-note">Fixed heights can overflow at 200% text zoom; two Vietnamese font families on old phones need subsetting; browser matrix excludes older Chrome/WebView.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Rem-based tokens or verified 200% text zoom; fallback stacks (system-ui/Roboto; Georgia/serif); Vietnamese subset + preload with <code>font-display: swap</code>; min-height for wrapping buttons; minimum Chrome/WebView version + font/JS budget.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">A11Y-25 — Spinner keeps rotating under reduced motion</h3><span class="finding-location">EXPERIENCE:288 · DESIGN:463 · WCAG 2.3.3</span></header>
+            <div class="finding-note">Continuous rotation is exactly the motion the preference asks to avoid.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Static processing glyph or text in reduced-motion mode.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">A11Y-26 — Admin table scroll container not focusable</h3><span class="finding-location">EXPERIENCE:234,289 · DESIGN:471 · WCAG 2.1.1</span></header>
+            <div class="finding-note">A keyboard-only admin may be unable to scroll the table horizontally at 1024–1199px.</div>
+            <div class="finding-fix"><strong>Fix:</strong> <code>tabindex="0"</code>, <code>role="region"</code>, <code>aria-label="Bảng văn bản"</code> with a visible focus ring, or stacked rows at narrow widths.</div>
+          </article>
+          <article class="finding">
+            <header><span class="badge badge-sev-low">low</span><h3 class="finding-title">A11Y-27 — aria-pressed misuse on mobile chips</h3><span class="finding-location">EXPERIENCE:217 · DESIGN:454 · wireframes:159 · WCAG 4.1.2</span></header>
+            <div class="finding-note">A toggle-button role would mislead screen reader users on mobile, where the chip opens a dialog.</div>
+            <div class="finding-fix"><strong>Fix:</strong> <code>aria-pressed</code> only on desktop (persistent selection); mobile chips are plain buttons/links with <code>aria-haspopup="dialog"</code> and names ending "Mở nguồn".</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <div class="mechanical">
+      <h3>Mechanical notes</h3>
+      <ul>
+        <li>Frontmatter: both spines complete (<code>name</code>, <code>description</code>, <code>status: draft</code>, <code>created</code>, <code>updated</code>, <code>sources</code>); sources resolve; DESIGN YAML parses (PyYAML).</li>
+        <li>Component cross-check: 33/33 names match across DESIGN frontmatter, DESIGN table and EXPERIENCE Component Patterns table. H-01 removal leaves 32.</li>
+        <li>Contrast: foreground/background 15.23:1; primary/white 8.66:1; ok/ok-tint 5.59:1; warn/warn-tint 5.64:1; refuse/refuse-tint 8.63:1. Only failure: YAML <code>subtle-foreground</code> 5.58:1 (M-02). <code>highlight-rule</code>/<code>highlight</code> 2.35:1 is a decorative 3px inset, not text.</li>
+        <li>Mermaid: the IA flowchart uses quoted labels, standard edges and a self-loop; no syntax issue.</li>
+        <li>Routes/FRs/ADs: the only discrepancy is M-04. The architecture names <code>/</code>, <code>/admin</code> and <code>/eval</code>.</li>
+        <li>Journey naming: UJ-1 verbatim; Flow 2 uses "Anh Minh" (conflict #12 records the PRD change) — not a finding.</li>
+        <li>Product rules: locked refusal sentence exact; no "Chính xác"; no answer-confidence percentage; icon+text always; not-found block neutral and dashed; no streaming before the check; light mode only; no follow-up suggestions. All pass.</li>
+        <li>Promoted details: all four owner-approved details present and correct; not flagged.</li>
+      </ul>
+    </div>
+
+    <footer class="report-footer">
+      <div class="meta">
+        <span>Rubric: F:\RAG\.claude\skills\bmad-ux\references\validate.md</span>
+        <span>Generated: 2026-10-19T23:18:12+07:00</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

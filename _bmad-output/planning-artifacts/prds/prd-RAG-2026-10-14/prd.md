@@ -8,6 +8,8 @@ updated: 2026-10-19
 # PRD: Vietnamese Legal RAG with Trust Labels
 *Working title — confirm.*
 
+> **Revision 2026-10-19 — auth mandatory, server-side history, per-user RLS** (owner-approved; see UX run `ux-RAG-2026-10-19`). Asking now requires a signed-in Supabase account (email + password); `profiles.role` is `user` (self sign-up), `editor` or `admin` (granted by an Admin). Conversation history is stored server-side (`conversations`, `messages`) with per-user RLS (`auth.uid() = user_id`); users can delete one conversation, all history or their account, and the Admin has no screen to read chats. Changed: UJ-1 (revision note); FR-5, FR-9, FR-10, FR-19, FR-20; glossary (User, Admin/Editor, Conversation); NFR-1; §8; §9.1; §9.3; §10; §13. The guest home still shows the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the label legend.
+
 ## 0. Document Purpose
 
 This PRD defines what the product must do for its users and how success is measured. It is written for Vượng (builder, operator, thesis author), the IT3943 and thesis reviewers, and the downstream BMad workflows (`bmad-ux`, `bmad-architecture`, `bmad-create-epics-and-stories`). It builds on the hardened idea in `_bmad-output/forge/vn-legal-rag-trust/forged-idea.md` and on the research reports under `_bmad-output/planning-artifacts/research/`, and does not repeat them.
@@ -32,7 +34,7 @@ This PRD defines what the product must do for its users and how success is measu
 | **Who benefits** | **Citizens** learn which parts of an answer to trust. **Organizations** building RAG on their own normative documents get a method and measuring tools. **Researchers** get a Vietnamese honesty evaluation set |
 | **Evidence** | The cumulative Ablation Ladder, with numbers for every Rung; a comparison with a commercial system (manual case study) and a general chatbot on the same questions (§4) |
 
-**How it works for a citizen.** Anyone can ask a question, signed in or not, against the Corpus of Documents that logged-in Admins have uploaded with accountable metadata, optionally narrowing the search to one legal domain. The citizen web app is the **demonstrator** of the method.
+**How it works for a citizen.** The guest home is public: it shows the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the ✅/⚠️/❌ legend. To ask a question, a citizen signs in with an account (email + password) and searches the Corpus of Documents that logged-in Admins have uploaded with accountable metadata, optionally narrowing the search to one legal domain. The citizen web app is the **demonstrator** of the method.
 - Every sentence that states a legal rule carries a Citation to the exact Article and Clause the system verified.
 - Any part of the question for which the system finds no supporting provision in the Documents it searched is named as not found. It is never invented, and never dressed up as fact.
 - A one-line Trust Summary in plain Vietnamese tells the reader at a glance how much of the question was answered on solid ground.
@@ -75,6 +77,7 @@ This PRD defines what the product must do for its users and how success is measu
   - **Resolution:** her conversation history stays in her own browser (FR-20).
   - **Edge case:** she narrows the filter to "Hôn nhân và gia đình" and asks about a labor-law matter. The answer says no provision was found in the Documents searched, and the Gap Statement names the filter, so she can widen it (FR-31).
   - Realizes FR-10 through FR-18, FR-20, FR-21 and FR-31.
+  - **Revision 2026-10-19:** sign-in is now required to ask. Lan taps a sample question or the composer while signed out, signs in, and returns to the exact question prefilled (not auto-sent). Her conversation history is stored server-side under her account (FR-20) instead of in her browser. The guest home still shows the product name, the data date, sample questions and the label legend.
 
 - **UJ-2. Vượng, as Admin, adds a new decree the Corpus does not have yet.**
   - **Persona + context:** a month later, a new decree affects child support. Vượng reads about it in the news. It is not in the Corpus.
@@ -106,8 +109,8 @@ This PRD defines what the product must do for its users and how success is measu
 - **Corpus version** — a named snapshot of the Corpus (index snapshot, whose file is also kept in Supabase Storage, plus a git-tagged manifest, or a SHA-256 freeze manifest until the project is a git repository) that evaluation runs against (FR-3). If the snapshot is unusable, a rebuild from Supabase checked against the version's fingerprint is the fallback. Every answer records the corpus version it used (FR-32).
 - **Searchable Documents** — what a Question searches: the whole Corpus, or the Documents of the chosen domain (FR-31).
 - **Domain (lĩnh vực)** — the legal field an Admin assigns to a Document. Users can filter by it; the default is "Tất cả".
-- **User** — anyone using the web app to ask Questions. No sign-in is needed.
-- **Admin / Editor** — a signed-in person whose JWT carries the admin or editor role. Only they can upload or delete Documents. Both roles have the same rights `[ASSUMPTION]`.
+- **User** — a person with an account (email + password, self sign-up, role `user`) who asks Questions. Sign-in is required to ask; the guest home is public.
+- **Admin / Editor** — a signed-in person whose JWT carries the admin or editor role, granted by an Admin. Only they can upload or delete Documents. Both roles have the same rights `[ASSUMPTION]`. Admin tooling has no screen to read user conversations (FR-20).
 - **Operator** — Vượng, who seeds the Corpus, runs evaluation and holds an Admin account.
 - **Document** — one Corpus file: a statute or other normative document, structured as Part / Chapter / Section / Article / Clause, and receiving full legal handling. Every Document records its metadata and the Admin who uploaded it.
 - **Article (Điều)** — the unit of legal provision, and the scoring unit for retrieval: `(law_id, article_id)`.
@@ -133,7 +136,7 @@ This PRD defines what the product must do for its users and how success is measu
 - **Known-exceptions list** — the recorded Corpus Documents that are not fully indexed, each with its reason (FR-1).
 - **Degraded** — a flag on an answer record when reranking was skipped (FR-23).
 - **Documents page** — the Admin page that lists Documents with their metadata, uploader and Effective Status, and offers upload and delete (FR-6, FR-9).
-- **Conversation** — the series of Questions and answers a User sees in the history kept in their browser (FR-20).
+- **Conversation** — the series of Questions and answers stored server-side for one User (`conversations`, `messages`, FR-20), shown in their history and scoped to them by RLS.
 - **Eval Mode** — an evaluation-only parameter on the same endpoint, for example to answer true/false and multiple-choice items (FR-25). Users never see it.
 - **Graders** — three: the two human graders (Vượng, the author, and one other human) and the AI judge. Only the two humans count as human grading; the AI judge is reported separately (FR-28).
 - **Eval tiers** — smoke, Dev, retrieval gate and Test (FR-33).
@@ -228,11 +231,13 @@ The system splits a Document along Part / Chapter / Section / Article / Clause. 
 
 Realizes UJ-2.
 
-#### FR-5: Admin sign-in and role check
-An Admin or Editor signs in with Supabase Auth. The role is a claim in the JWT. Asking Questions needs no sign-in.
+#### FR-5: Sign-in, roles and route access
+Everyone signs in with Supabase Auth (email + password). `profiles.role` is `user` (self sign-up), `editor` or `admin` (granted by an Admin). The role is a claim in the JWT.
 **Consequences (testable):**
-- The backend verifies the JWT and the role on every upload and delete request. A request with no valid JWT is rejected, and so is one without the admin or editor role. An automated test covers anonymous, signed-in non-admin and admin callers.
-- Admin accounts are created by the Operator, with no self sign-up `[ASSUMPTION]`.
+- **To ask:** `/v1/ask` and the conversation routes require a valid JWT of any signed-in role. An anonymous request is rejected with a sign-in prompt.
+- **To administer:** the backend verifies the JWT and the role on every upload and delete request. A request with no valid JWT is rejected, and so is one without the admin or editor role. An automated test covers anonymous, signed-in user, editor and admin callers.
+- **Roles:** Users self sign up; the editor and admin roles are granted by an Admin, with no self sign-up to those roles `[ASSUMPTION]`.
+- **Public routes:** `/v1/domains` and `/v1/articles/{chunk_id}` stay public; the guest home uses them for the domain list, sample questions and the label legend, and Articles are public law text.
 - Every Document records the Admin who uploaded it and when. Every deletion is logged with the Admin and the time.
 
 #### FR-6: Upload a text PDF with mandatory metadata
@@ -268,7 +273,7 @@ An Admin can upload a PDF with a text layer, up to **50 MB** `[ASSUMPTION: limit
 An Admin can list Documents and delete them.
 **Consequences (testable):**
 - After deletion, the Document's file, Chunks and index points are removed, and the Document never appears in new retrieval or new Citations.
-- Past answers keep their text and Trust Summary in the history kept in the User's browser. A Citation to a deleted Document is shown as "Tài liệu đã bị xóa" and cannot be opened. `[ASSUMPTION: history keeps the answer text]`
+- Past answers keep their text and Trust Summary in the User's server-side history (FR-20). A Citation to a deleted Document is shown as "Tài liệu đã bị xóa" and cannot be opened. `[ASSUMPTION: history keeps the answer text]`
 
 #### FR-10a: Protect against instructions inside uploaded Documents
 *Removed 2026-10-16:* uploads now come only from accountable Admins, and the prompt-injection test set for user uploads is dropped. Document text is still passed to the model as data, never as instructions (addendum §A).
@@ -278,8 +283,9 @@ An Admin can list Documents and delete them.
 **Description:** a User asks a Question in Vietnamese. The system splits it into Question Parts, finds the Articles that bear on each part, and follows Cross-references within the same Document, so referenced rules and exceptions are not missed. Realizes UJ-1.
 
 #### FR-10: Ask a Question with progressive feedback
-A User, signed in or not, can ask a free-text Question in Vietnamese against the Corpus.
+A signed-in User can ask a free-text Question in Vietnamese against the Corpus. Sign-in is mandatory to ask (FR-5); the guest home still shows the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the label legend.
 **Consequences (testable):**
+- **Sign-in return:** tapping a sample question or the composer while signed out opens the auth flow and then returns to the exact question prefilled, not auto-sent.
 - **Status streaming:** while the answer is prepared, the UI streams status steps, e.g. "Đang tìm điều luật…" and "Đang kiểm tra căn cứ…", along with the list of retrieved Articles.
 - **No unchecked text:** the answer text is displayed only after the Grounding Check has finished. No unchecked Claim is ever visible, even briefly.
 - **Coverage:** every Question Part receives either Grounded Claims with Citations or a Gap Statement, except when the Grounding Check is unavailable (FR-16).
@@ -388,19 +394,26 @@ Realizes UJ-1.
 
 #### FR-19: Follow-up questions (minimal in Project 3)
 **Consequences (testable):**
-- The client sends the last 3 turns with each Question. The server keeps no conversation state between requests. History is stored separately, for display only (FR-20).
+- The client sends the last 3 turns with each Question, or the server reads them from the stored conversation (FR-20). Conversation history is persisted server-side but is display-only: earlier answers are never a source for the Grounding Check.
 - **Until V4 lands:** `[ASSUMPTION]`
   - Retrieval uses the current Question concatenated with the previous User Questions from the last 3 turns.
   - Earlier answers are never a source for the Grounding Check.
   - A follow-up to a Refused answer is treated as a new Question.
 - Follow-up quality is reported on `new_everyday_followup` once V4 exists.
 
-#### FR-20: Conversation history
-A User can see and reopen their past conversations in the same browser. History is stored in the browser, not on the server, and is not synced across devices. `[ASSUMPTION: because Users need no sign-in]`
+#### FR-20: Conversation history (server-side, per-user)
+A signed-in User can see and reopen their past conversations from any device. History is stored in Supabase, in `conversations` and `messages` scoped by `user_id`; it is not kept in the browser.
+**Consequences (testable):**
+- **Stored per message:** every user Question and every answer message stores the Answer Status (the ✅/⚠️/❌ label), the displayed Citations and `corpus_as_of` (the legal data date, FR-39).
+- **Old answers are not re-run:** opening an old conversation displays the stored answer and never re-runs retrieval or generation. An old answer shows "Trả lời ngày … · dữ liệu đến …" and a "Hỏi lại với dữ liệu mới" button; the button starts a new Question.
+- **Deletion:** a User can delete one conversation, all history, or their account. Deletion also removes or anonymizes the corresponding debug log rows (`pipeline_log`), so a deleted conversation cannot be read back from logs.
+- **Access control:** RLS is enabled on every table. `conversations` and `messages` have per-user policies for the `authenticated` role (`auth.uid() = user_id`); all other tables keep no policy for `anon` or `authenticated` (deny-by-default). The API's service-role key mediates all access, and the web app never holds it. The Storage bucket stays private with signed URLs.
+- **Privacy:** there is no Admin screen for reading user conversations. Admin tooling reads Documents, jobs and evaluation data only.
+- **Isolation test:** an automated test shows that user A cannot read, list or delete user B's conversations or messages.
 
 ### 5.8 Polished Web Experience
 
-**Description:** the UI must feel easy and trustworthy to a non-technical citizen on phone and desktop. **The full UI, including the Admin sign-in and upload pages, is completed in Project 3**, subject to the slip order in §7. The UI only renders what the backend sends (FR-32). `[NOTE FOR PM: visual direction and the exact Trust Summary and Citation presentation are owned by bmad-ux, including whether the wording "Đủ căn cứ" over-promises correctness. That question is deferred to UX.]`
+**Description:** the UI must feel easy and trustworthy to a non-technical citizen on phone and desktop. **The full UI, including the user auth screens (register, verify email, login, forgot password, reset password, account) and the Admin sign-in and upload pages, is completed in Project 3**, subject to the slip order in §7. The UI only renders what the backend sends (FR-32). `[NOTE FOR PM: visual direction and the exact Trust Summary and Citation presentation are owned by bmad-ux, including whether the wording "Đủ căn cứ" over-promises correctness. That question is deferred to UX.]`
 
 #### FR-21: Responsive web app
 **Consequences (testable):**
@@ -585,7 +598,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 
 ## 6. Cross-Cutting NFRs
 
-- **NFR-1 Access control:** only Admins and Editors can write to the Corpus. This is enforced in the backend (JWT and role check, FR-5) and again at the database and storage layer, not just in the UI. Reading the Corpus and asking Questions need no sign-in.
+- **NFR-1 Access control:** asking Questions and every conversation route require a signed-in User (any role). Only Admins and Editors can write to the Corpus. This is enforced in the backend (JWT and role check, FR-5) and again at the database and storage layer, not just in the UI. RLS is enabled on every table: `conversations` and `messages` have per-user policies for the `authenticated` role (`auth.uid() = user_id`), and all other tables are deny-by-default (no `anon` or `authenticated` policies); the API's service-role key mediates access and never reaches the web app. `/v1/domains` and `/v1/articles/{chunk_id}` stay public (FR-5, FR-20).
 - **NFR-2 Responsiveness and latency:**
   - The first visible response (a status step) appears in < 3 s.
   - The full verified answer appears in `[ASSUMPTION: ≤ 20 s p50]` on the Dev Set. p50 and p95 are measured at the week-4 checkpoint; targets, including a p95 target, are then set from the measurement and replace the assumption.
@@ -640,7 +653,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
     | 2 | Admin extras: replace-on-duplicate prompt, deletion UI, the Documents page polish | Minimal admin: sign-in and PDF upload with the mandatory metadata. Seed ingest by script |
     | 3 | FR-18 version switching on time signals | No *repealed/replaced* Document is cited, so SM-6 still holds. "Ask about old law, get old law" is not built |
     | 4 | FR-13 Cross-reference following | Per-Article Chunks keep exceptions together. SM-7 is reported at baseline |
-    | 5 | FR-20 conversation history list | Only the current conversation is kept |
+    | 5 | FR-20 history list and old-answer replay UI | Only the current conversation is kept (server-side, per-user); RLS and account/conversation deletion stay |
     | 6 | "Polished" UI | A functional UI on default shadcn components that still works on a phone |
     | 7 | RAGAS and human-grading volume | The minimum of 50 hand-graded answers (SM-1 ≤ 5% is then reported with its CI but not claimed, §11). RAGAS moves to the thesis phase |
     | 8 | B-thr and B-prompt (FR-38). They are not cut first: they are built after V5 runs, and cut only after items 1 to 7 | V5b is compared with V3 and B0 only. The report states that the cheap refusal baselines were not run |
@@ -660,10 +673,10 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - **Personal data:** Documents are public normative texts uploaded by Admins. Questions may contain personal data, such as names and family circumstances. Handling follows **Nghị định 13/2023/NĐ-CP** on personal data protection, as far as applies to a non-commercial academic prototype:
   - notice before the first Question (FR-23a);
   - purpose limited to answering the Question and evaluating the system;
-  - a person can ask the Operator to delete a logged Question `[ASSUMPTION]`.
+  - a User can delete one conversation, all history or their account (FR-20); the matching debug log rows are removed or anonymized; an Admin has no screen to read user chats; a person may also ask the Operator to delete a logged Question `[ASSUMPTION]`.
 - **Cross-border processing:** Questions and retrieved text are sent to third-party model APIs outside Vietnam. The notice says so. No content is used for any other purpose.
-- **Admin accounts:** Admin and Editor accounts hold an email address in Supabase Auth, and each Document records its uploader (FR-5).
-- **Retention:** `[ASSUMPTION: the pipeline log is kept until after the thesis defense, then purged]`.
+- **Accounts:** User, Editor and Admin accounts hold an email address in Supabase Auth, and each Document records its uploader (FR-5).
+- **Retention:** `[ASSUMPTION: the pipeline log is kept until after the thesis defense, then purged]`. Account or conversation deletion removes or anonymizes the corresponding rows earlier (FR-20).
 - **Legal positioning:** see §7. The product is legal information, not legal advice.
 - `[NOTE FOR PM: a public launch beyond the academic prototype needs a proper legal review of Nghị định 13/2023 obligations, a hosting plan that allows commercial use, and a review of the PyMuPDF AGPL licence, which is accepted now only because the project is private and non-commercial.]`
 
@@ -674,7 +687,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Rungs V0–V3, V5a and V5b, plus Baseline Arms B0, B-thr and B-prompt (§4, FR-38), with full evaluation (FR-24 to FR-30), including the confirmatory Test run.
 - Grounded answers, Citations, the Grounding Check, the Trust Summary and refusal, with status streaming (FR-10 to FR-17).
 - Version handling on explicit signals (FR-18) and minimal follow-ups (FR-19).
-- The full responsive UI, with Admin sign-in (Supabase Auth) and text-PDF upload with mandatory metadata, the domain filter and conversation history in the browser (FR-5, FR-6, FR-8, FR-9, FR-20 to FR-23a, FR-31), subject to the §7 slip order.
+- The full responsive UI, with user auth screens (register, verify email, login, forgot password, reset password, account), role-based landing (user → Q&A `/`; editor/admin → `/admin`), Admin sign-in (Supabase Auth) and text-PDF upload with mandatory metadata, the domain filter and server-side conversation history (FR-5, FR-6, FR-8, FR-9, FR-20 to FR-23a, FR-31), subject to the §7 slip order.
 - The single data contract and the four evaluation tiers, with the cost-controlled runner, structured-output robustness and the question gold format (FR-32 to FR-36), the question date (FR-37), the two refusal baselines (FR-38) and the legal reference date with the two evaluation scopes (FR-39).
 
 ### 9.2 Thesis Phase
@@ -694,7 +707,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
   - GraphRAG or agentic RAG, only if time remains.
 
 ### 9.3 Out of Scope for MVP
-- Question-time upload by ordinary Users, Notebooks, a community store, per-user stores and per-user permissions. **Tradeoff:** Users cannot ask about their own private documents. This is future work.
+- Question-time upload by ordinary Users, Notebooks, a community store, per-user stores and per-user permissions for Documents. (Conversation history is per-user by design, FR-20.) **Tradeoff:** Users cannot ask about their own private documents. This is future work.
 - Upload formats other than text PDF: URL, pasted text, DOCX/DOC, MD and TXT. They are candidates once the PDF path is stable. URLs carry the most risk (SSRF, JS-rendered pages, snapshotting, site terms).
 - Scanned PDFs uploaded by Admins (the 6 former scanned seed files were replaced by text-layer copies, FR-1).
 
@@ -707,9 +720,9 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - No OCR or scanned-document support for uploads.
 - No automatic detection of whether a Document is in force. The Admin enters the dates (effective, expiry, `replaced_by`) from which the status is computed.
 - No assertion that the law is silent on a point (FR-17).
-- No long-term memory or conversation summarization.
+- No long-term memory used in answering or conversation summarization; the conversation history is stored for display only (FR-20).
 - No self-hosted models in the live system.
-- No end-user upload, Notebooks, per-user stores or per-user permissions. Users cannot ask about their own private documents.
+- No end-user upload, Notebooks, per-user stores or per-user permissions for Documents. (Conversation history is per-user by design, FR-20.) Users cannot ask about their own private documents.
 - No monetization in v1.
 
 ## 11. Success Metrics
@@ -803,7 +816,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 ## 13. Assumptions Index
 
 - Glossary Admin/Editor — both roles have the same rights.
-- FR-5 — Admin accounts are created by the Operator, with no self sign-up.
+- FR-5 — Users self sign up; the Admin and Editor roles are granted by an Admin, with no self sign-up to those roles.
 - FR-6 — the 50 MB limit carried over, and the text-layer threshold of 90% of non-blank pages.
 - FR-6 — a failed replacement leaves the old Document untouched.
 - FR-8 — a Document past its expiry date is treated as *repealed/replaced*; the expiry date is the last day in force, inclusive.
@@ -811,15 +824,16 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - FR-18 — a supplied `question_date` fixes the version window, so text signals are not consulted.
 - FR-37 — "today" is the date in Vietnam (Asia/Ho_Chi_Minh); a public request carrying `question_date` has it ignored.
 - FR-38 — B-thr gates at the Question level on the top reranked score, and partial-gold questions are left out of the threshold tuning.
-- FR-9 — history keeps the answer text after a Document is deleted.
+- FR-9 — server-side history keeps the answer text after a Document is deleted.
 - FR-10 — non-Vietnamese and no-diacritics handling.
+- FR-10 — sign-in is required to ask; a guest who taps a sample question or the composer returns to the exact question prefilled, not auto-sent.
 - FR-13 — Cross-reference expansion is one hop.
 - FR-14 — Citations open in a side panel or expand inline (for UX).
 - FR-15 — the exact wording of the reminder (for UX).
 - FR-16 — the Grounding Check gets one retry before failing honestly.
 - FR-18 — how a *not yet in force* Document is cited.
 - FR-19 — before V4, retrieval concatenates the previous User Questions.
-- FR-20 — history is kept in the browser because Users need no sign-in.
+- FR-20 — history is stored server-side per user; account/conversation deletion removes or anonymizes debug logs; Admins have no screen to read user chats.
 - FR-27 — the short/long free-text threshold is set after V0.
 - FR-30 — the near-duplicate threshold (token Jaccard ≥ 0.85), merging of repeated topics, and **63** unanswerable items on the Test side (**24** in the Civil–Family LLM slice); FR-36 — the target counts (paraphrase target ≈ 60; frozen **58** whole-set, **32** in the Civil–Family slice).
 - FR-33 — smoke is 24 Dev questions; tier counts are 527 Dev / 1,039 Test (Civil–Family LLM slice 231 / 441).
@@ -836,6 +850,12 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Removal of Basic Mode (non-legal upload handling) — it existed only for end-user uploads, and Admin uploads require a document number.
 
 ## 14. Changelog
+
+- **2026-10-19 (b) — auth mandatory, server-side history, per-user RLS** (owner-approved, from UX session `ux-RAG-2026-10-19`).
+  - **Auth mandatory to ask:** Supabase Auth email + password; `profiles.role` is `user` (self sign-up), `editor` or `admin` (granted by an Admin); after sign-in a user lands on `/`, an editor/admin on `/admin`. The guest home keeps the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the label legend; a guest who taps a sample question or the composer signs in and returns to the exact question prefilled, not auto-sent. Auth screens G1–G6. No OAuth/2FA. Updated FR-5, FR-10, UJ-1 (revision note), glossary, NFR-1, §9.1.
+  - **Server-side history:** Supabase `conversations` + `messages` scoped by `user_id`; every message stores the label, Citations and `corpus_as_of`; old answers show "Trả lời ngày … · dữ liệu đến …" and a "Hỏi lại với dữ liệu mới" button; opening an old conversation never re-runs it; deletion of one conversation, all history or the account also removes/anonymizes debug logs; no Admin screen reads chats. Rewrote FR-20; updated FR-9, FR-19, glossary, §8.
+  - **RLS:** enabled on every table; per-user policies on `conversations`/`messages` (`auth.uid() = user_id`) for `authenticated`; all other tables deny-by-default; the API service-role key mediates all access and never reaches `web/`; Storage stays private with signed URLs. Updated NFR-1, §9.3, §10.
+  - **Compass and architecture:** `project-compass.md` and AD-12 were updated together (AGENTS.md policy).
 
 - **2026-10-19 — corpus state and question-set status after v3.** §5.1, FR-37 and OQ5 corrected from 47 to 49 Documents: all 49 rows carry `effective_date` and `domain`, `expiry_date`/`replaced_by` where they apply, and the dates were audited on 2026-10-18 (A1/A2 summaries). OQ5 keeps one recorded exception (`100/2015/QH13`, nominal text window, no item cites it). OQ16 marked resolved: the v3 evaluation set is frozen and the counts are in `work/questions/README_eval_v2.md`. No decision changed.
   - **Phase 2 (counts and cost):** FR-30, FR-33, FR-36 and OQ16 now carry the frozen counts — 1,566 items (Dev 527 / Test 1,039 / smoke 24), Civil–Family 672 (231 / 441), and 214 ALQAC free-text `key_facts`; FR-36 gains a Current column. FR-34 budget (and NFR-3) updated to ≈ 27–33 USD optimized / ≈ 60–75 USD unoptimized from addendum §E5 (estimates). No decision changed.

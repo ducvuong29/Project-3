@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock B1 — Đủ căn cứ · Căn Cứ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+  /* ------------------------------------------------------------------
+     Căn Cứ — Surface B1 (✅ Đủ căn cứ) + Version Note variant.
+     Tokens inlined from DESIGN.md. Self-contained, no build step.
+     ------------------------------------------------------------------ */
+  :root{
+    --bg:#F4F5F2; --fg:#1B1F1D; --primary:#1F4E79; --primary-fg:#FFFFFF;
+    --ok:#1E6B50; --ok-tint:#E7F2EC; --warn:#8A5300; --warn-tint:#FBF1DC;
+    --refuse:#3D424A; --refuse-tint:#ECEDEF; --surface:#FFFFFF; --surface-muted:#F7F8F6;
+    --border:#E2E5E1; --border-strong:#767F7B; --divider:#C9CFCB;
+    --muted:#4A534F; --subtle:#59625E; --primary-tint:#EAF0F6; --primary-tint-strong:#DCE7F2;
+    --highlight:#FFF4CF; --highlight-rule:#8A6508; --gap-border:#7B8581;
+    --font-ui:"Be Vietnam Pro", system-ui, Roboto, "Segoe UI", sans-serif;
+    --font-law:"Noto Serif", Georgia, "Times New Roman", serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:#E5E8E3;color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.6}
+  button{font:inherit;color:inherit;cursor:pointer}
+  svg{display:block}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Review chrome (not product UI) ---------------------------------- */
+  .review{max-width:980px;margin:0 auto;padding:28px 24px 72px}
+  .review-kicker{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#59625E}
+  .review-title{margin:0;font-size:22px;line-height:1.3;font-weight:700}
+  .review-note{margin:8px 0 0;font-size:13px;color:#4A534F;max-width:760px}
+  .frames{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin-top:24px}
+  .frame-col{display:flex;flex-direction:column;gap:10px}
+  .frame-label{margin:0;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4A534F}
+  .frame{border:1px solid #D6DAD5;overflow:hidden;width:390px;min-height:844px;background:var(--bg);display:flex;flex-direction:column}
+  .frame-note{margin:0;font-size:12px;line-height:1.5;color:#59625E;max-width:390px}
+
+  /* Product shell --------------------------------------------------- */
+  .app{display:flex;flex-direction:column;flex:1;background:var(--bg);color:var(--fg)}
+  .app-header{
+    flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);
+  }
+  .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg)}
+  .brand-mark{width:26px;height:26px;color:var(--primary);flex:none}
+  .brand-name{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+  .data-freshness{display:flex;align-items:center;gap:5px;margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .data-freshness svg{flex:none}
+  .app-main{flex:1;padding:16px 16px 20px;display:flex;flex-direction:column;gap:12px}
+
+  .user-row{display:flex;justify-content:flex-end}
+  .bubble{
+    max-width:85%;margin:0;padding:12px 16px;border-radius:16px 16px 4px 16px;
+    background:var(--primary);color:var(--primary-fg);font-size:15px;line-height:1.5;
+  }
+  .status-line{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .status-line svg{flex:none}
+
+  /* Answer card ---------------------------------------------------- */
+  .answer-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .trust-label{
+    display:flex;align-items:flex-start;gap:10px;padding:14px 16px;
+    background:var(--ok-tint);border-bottom:1px solid #CFE3D7;
+  }
+  .trust-glyph{width:22px;height:22px;flex:none;margin-top:2px;color:var(--ok)}
+  .trust-copy{flex:1;min-width:0}
+  .trust-copy h2{margin:0;font-size:16px;line-height:1.45;font-weight:600;color:var(--ok)}
+  .trust-copy p{margin:2px 0 0;font-size:14px;line-height:1.55;color:var(--fg)}
+  .help-btn{
+    flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:transparent;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .help-visual{
+    width:32px;height:32px;border-radius:9999px;border:1px solid var(--border-strong);
+    background:var(--surface);display:inline-flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:600;line-height:1;color:var(--ok);
+  }
+
+  .answer-body{padding:16px;display:flex;flex-direction:column;gap:14px}
+  .claim{margin:0;font-size:15px;line-height:1.6;color:var(--fg)}
+
+  /* Citation chip: 28px min (DESIGN §citation-chip), 12/600, 1px border-strong.
+     The WCAG 2.2 2.5.8 inline-target exception permits sub-44px chips; mx 4px
+     gives the required 8px spacing when two chips sit side by side. */
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;min-height:28px;
+    margin:2px 4px;padding:2px 8px;border:1px solid var(--border-strong);border-radius:8px;
+    background:var(--primary-tint);color:var(--primary);
+    font-size:12px;line-height:1.3;font-weight:600;white-space:nowrap;vertical-align:middle;
+  }
+  .chip:hover{background:var(--primary-tint-strong)}
+  .chip--on-white{background:var(--surface)}
+  .chip--on-white:hover{background:var(--primary-tint)}
+  .badge-expired{
+    display:inline-flex;align-items:center;min-height:20px;padding:0 6px;border-radius:9999px;
+    background:var(--refuse-tint);color:var(--refuse);font-size:12px;line-height:1.4;font-weight:600;
+  }
+
+  /* Exception callout: warn tint, no dashed border, no applicability verdict */
+  .exception{
+    border-radius:12px;background:var(--warn-tint);padding:14px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .exception h3{
+    margin:0;font-size:14px;line-height:1.45;font-weight:600;color:var(--warn);
+    display:flex;align-items:center;gap:6px;
+  }
+  .exception h3 svg{flex:none}
+  .exception p{margin:0;font-size:14px;line-height:1.55;color:var(--fg)}
+  .exception .chip{margin-left:0}
+
+  /* Version note: warn tint, 3px left rule, persistent, never replaces label */
+  .version-note{
+    margin:14px 16px 0;padding:14px 16px;border-left:3px solid var(--warn);
+    border-radius:12px;background:var(--warn-tint);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .version-note h3{margin:0;font-size:14px;line-height:1.45;font-weight:600;color:var(--warn)}
+  .version-note p{margin:0;font-size:14px;line-height:1.55;color:var(--fg)}
+  .reask{
+    align-self:flex-start;min-height:44px;padding:0 14px;border:1px solid var(--border-strong);
+    border-radius:10px;background:var(--surface);color:var(--primary);
+    font-size:14px;font-weight:600;
+  }
+  .reask:hover{background:var(--primary-tint)}
+
+  .answer-foot{
+    border-top:1px solid var(--border);padding:12px 16px;
+    font-size:12px;line-height:1.5;color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="review">
+  <p class="review-kicker">BMad UX Finalize · Key screens</p>
+  <h1 class="review-title">Bề mặt B — Thẻ câu trả lời · Đủ căn cứ</h1>
+  <p class="review-note">Hai khung: B1 đầy đủ và biến thể Version Note. Nhãn tin cậy là H2; biểu tượng chỉ mang tính trang trí (aria-hidden). Không có gợi ý hỏi tiếp, không có phán quyết áp dụng ngoại lệ.</p>
+
+  <div class="frames">
+
+    <!-- B1 — full grounded answer ---------------------------------- -->
+    <div class="frame-col">
+      <p class="frame-label">B1 · Mobile 390px — Đủ căn cứ</p>
+      <div class="frame">
+        <div class="app">
+          <header class="app-header">
+            <a class="brand" href="#">
+              <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 6h6L7 7z"/><path d="M17 7l-3 6h6l-3-6z"/><path d="M8 21h8"/>
+              </svg>
+              <span class="brand-name">Căn Cứ</span>
+            </a>
+            <p class="data-freshness">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Dữ liệu đến 01/10/2026</span>
+            </p>
+          </header>
+
+          <main class="app-main">
+            <h1 class="sr-only">Hỏi đáp</h1>
+
+            <div class="user-row">
+              <p class="bubble">Ly hôn thì 2 đứa con 5 tuổi và 9 tuổi của tôi ở với ai?</p>
+            </div>
+
+            <p class="status-line">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              <span>Đã tra 4 điều luật · Đã kiểm tra căn cứ 3 ý</span>
+            </p>
+
+            <article class="answer-card" aria-labelledby="trust-heading-full">
+              <header class="trust-label">
+                <svg class="trust-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5.5"/>
+                </svg>
+                <div class="trust-copy">
+                  <h2 id="trust-heading-full">Đủ căn cứ</h2>
+                  <p>Mọi ý dưới đây đều có trong điều luật được trích.</p>
+                </div>
+                <button class="help-btn" type="button" aria-label="Nhãn này nghĩa là gì?">
+                  <span class="help-visual" aria-hidden="true">?</span>
+                </button>
+              </header>
+
+              <div class="answer-body">
+                <p class="claim">
+                  Vợ chồng tự thỏa thuận ai trực tiếp nuôi con. Nếu không thỏa thuận được, Tòa án quyết định giao con cho một bên, dựa trên quyền lợi về mọi mặt của con.
+                  <button class="chip" type="button" aria-haspopup="dialog" aria-label="Điều 81 k2, Luật Hôn nhân và gia đình 2014. Mở nguồn.">Điều 81 k2 · Luật HNGĐ 2014</button>
+                </p>
+
+                <p class="claim">
+                  Con từ đủ 7 tuổi trở lên thì phải xem xét nguyện vọng của con.
+                  <button class="chip" type="button" aria-haspopup="dialog" aria-label="Điều 81 k2, Luật Hôn nhân và gia đình 2014. Mở nguồn.">Điều 81 k2 · Luật HNGĐ 2014</button>
+                </p>
+
+                <p class="claim">
+                  Dù con ở với ai, cả bố và mẹ vẫn có quyền và nghĩa vụ trông nom, chăm sóc, nuôi dưỡng, giáo dục con.
+                  <button class="chip" type="button" aria-haspopup="dialog" aria-label="Điều 81 k1, Luật Hôn nhân và gia đình 2014. Mở nguồn.">Điều 81 k1 · Luật HNGĐ 2014</button>
+                </p>
+
+                <section class="exception" aria-labelledby="exception-heading-full">
+                  <h3 id="exception-heading-full">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
+                    Ngoại lệ cần lưu ý
+                  </h3>
+                  <p>Con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp người mẹ không đủ điều kiện hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con.</p>
+                  <div>
+                    <button class="chip chip--on-white" type="button" aria-haspopup="dialog" aria-label="Điều 81 k3, Luật Hôn nhân và gia đình 2014. Mở nguồn.">Điều 81 k3 · Luật HNGĐ 2014</button>
+                  </div>
+                </section>
+              </div>
+
+              <footer class="answer-foot">
+                Thông tin pháp luật, không phải tư vấn pháp lý. Tình huống cụ thể có thể có ngoại lệ khác — nên hỏi luật sư trước khi quyết định.
+              </footer>
+            </article>
+          </main>
+        </div>
+      </div>
+      <p class="frame-note">Chip trích dẫn giữ viền 1px #767F7B khi nghỉ; chip cao tối thiểu 28px (trên mức sàn 24px của WCAG 2.5.8), cách nhau 8px. Nút "?" có hit area 44×44.</p>
+    </div>
+
+    <!-- B4 — Version Note variant ---------------------------------- -->
+    <div class="frame-col">
+      <p class="frame-label">B4 · Mobile 390px — Version Note trong thẻ Đủ căn cứ</p>
+      <div class="frame">
+        <div class="app">
+          <header class="app-header">
+            <a class="brand" href="#">
+              <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 6h6L7 7z"/><path d="M17 7l-3 6h6l-3-6z"/><path d="M8 21h8"/>
+              </svg>
+              <span class="brand-name">Căn Cứ</span>
+            </a>
+            <p class="data-freshness">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Dữ liệu đến 01/10/2026</span>
+            </p>
+          </header>
+
+          <main class="app-main">
+            <h1 class="sr-only">Hỏi đáp</h1>
+
+            <div class="user-row">
+              <p class="bubble">Con tôi 3 tuổi thì sau khi ly hôn sẽ ở với ai?</p>
+            </div>
+
+            <p class="status-line">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              <span>Đã tra 3 điều luật · Đã kiểm tra căn cứ 2 ý</span>
+            </p>
+
+            <article class="answer-card" aria-labelledby="trust-heading-version">
+              <header class="trust-label">
+                <svg class="trust-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5.5"/>
+                </svg>
+                <div class="trust-copy">
+                  <h2 id="trust-heading-version">Đủ căn cứ</h2>
+                  <p>Mọi ý dưới đây đều có trong điều luật được trích.</p>
+                </div>
+                <button class="help-btn" type="button" aria-label="Nhãn này nghĩa là gì?">
+                  <span class="help-visual" aria-hidden="true">?</span>
+                </button>
+              </header>
+
+              <aside class="version-note" aria-labelledby="version-note-title">
+                <h3 id="version-note-title">Câu trả lời dựa trên văn bản đã hết hiệu lực</h3>
+                <p>Trả lời theo quy định tại thời điểm bạn hỏi. Văn bản Luật Hôn nhân và gia đình 2000 hết hiệu lực từ 01/01/2015. Văn bản hiện hành là Luật Hôn nhân và gia đình 2014.</p>
+                <button class="reask" type="button">Hỏi lại với dữ liệu mới</button>
+              </aside>
+
+              <div class="answer-body">
+                <p class="claim">
+                  Khi ly hôn, Tòa án quyết định giao con cho một bên trực tiếp nuôi, căn cứ vào quyền lợi về mọi mặt của con.
+                  <button class="chip" type="button" aria-haspopup="dialog" aria-label="Điều 9 k1, Luật Hôn nhân và gia đình 2000. Hết hiệu lực. Mở nguồn.">
+                    Điều 9 k1 · Luật HNGĐ 2000
+                    <span class="badge-expired">Hết hiệu lực</span>
+                  </button>
+                </p>
+              </div>
+
+              <footer class="answer-foot">
+                Thông tin pháp luật, không phải tư vấn pháp lý. Tình huống cụ thể có thể có ngoại lệ khác — nên hỏi luật sư trước khi quyết định.
+              </footer>
+            </article>
+          </main>
+        </div>
+      </div>
+      <p class="frame-note">Version Note dùng nền #FBF1DC, vạch trái 3px #8A5300, không thay thế nhãn tin cậy. Chip của văn bản cũ mang badge "Hết hiệu lực".</p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

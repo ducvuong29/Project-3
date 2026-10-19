@@ -34,8 +34,8 @@
 **Đánh giá**
 - Mọi việc tinh chỉnh chỉ làm trên **Dev Set** (FR-29).
 - Test Set chạy **1 lần xác nhận** cuối Project 3, **gồm cả retrieval** (không chạy retrieval trên test trước đó). Lần chạy cuối đồ án là **thí nghiệm riêng** trên kho v2 (FR-29).
-- **Chia lại dev/test theo cụm Điều trước khi báo bất kỳ con số nào.** Cách chia hiện tại đang rò rỉ (130/630 Điều nằm ở cả hai phía), nên mọi số chạy trên nó không dùng được (FR-30).
-- Đóng băng ranh giới dev/test và các target bằng git tag trước lần chạy test đầu tiên (FR-29). Đóng băng danh sách câu bằng hash (gồm cả `question_date`) trước lần chạy V5 đầu tiên (FR-30). **Thư mục dự án chưa phải git repository:** phải `git init` và commit trước lần đóng băng đầu tiên; cho tới lúc đó mọi chỗ ghi "đóng băng bằng git tag" được thay bằng manifest SHA-256 của file câu hỏi và kho (FR-3, OQ15).
+- **Đã chia lại dev/test theo cụm Điều (v3, 19/10/2026):** `verify_split.py` sạch (0/845 gold Articles rò rỉ). Mọi con số chỉ báo từ bộ `eval_v2` đã chia lại; chạy lại `verify_split.py` sau bất kỳ thay đổi dữ liệu (FR-30).
+- Đóng băng ranh giới dev/test và các target bằng git tag trước lần chạy test đầu tiên (FR-29). Đóng băng danh sách câu bằng hash (gồm cả `question_date`) trước lần chạy V5 đầu tiên (FR-30). **Repo git đã có** (init + commit 19/10/2026); bộ câu hỏi hiện đóng băng bằng `questions/eval_v2/FREEZE.sha256` — chạy `python scripts/eval_v2/freeze.py` sau mọi thay đổi dữ liệu (FR-3, OQ15).
 - Code eval không được tự viết lại chunking, retrieval hay generation (FR-24).
 - **Mỗi câu eval được chấm theo `question_date` của nó** (thiếu thì lấy ngày chạy): tình trạng hiệu lực tính từ ngày, không từ cột `role`; câu hỏi có ngày quá khứ đảo vai trò luật cũ và luật mới (FR-37).
 - **Chấm tay = hai người** (Vượng và một người chấm thứ hai, bắt buộc). Judge AI (họ model thứ ba) báo riêng dưới dạng đồng thuận người–AI và **không bao giờ tính là chấm tay**. Claude chỉ hỗ trợ chuẩn bị (FR-28).
@@ -48,11 +48,11 @@
 |---|---|---|
 | Chuyên luật; chỉ văn bản quy phạm có số hiệu (đã bỏ Basic Mode) | Giữ đóng góp tập trung | §1, §10 |
 | **Một kho duy nhất.** Chỉ admin/editor đã đăng nhập mới upload PDF, kèm bắt buộc số hiệu, ngày hiệu lực, lĩnh vực (và ngày hết hiệu lực, văn bản thay thế nếu có; **admin không còn nhập tình trạng hiệu lực**, hệ thống tự tính); được xóa văn bản. Mỗi văn bản có người chịu trách nhiệm | Đơn giản, có trách nhiệm giải trình | FR-5, FR-6, FR-9 |
-| Người dùng thường: hỏi, xem trích dẫn, lọc theo lĩnh vực (mặc định "Tất cả"), **không cần đăng nhập** | Dễ dùng cho người dân | FR-10, FR-31 |
-| **Đã bỏ hẳn:** Notebook, kho cộng đồng, kho riêng từng người, phân quyền theo người (owner_id), kiểm thử cô lập giữa tài khoản, trạng thái "chưa xác minh", trộn kết quả nhiều kho. **Đánh đổi:** người dùng không hỏi được về tài liệu riêng của mình (việc tương lai) | Cắt phạm vi để kịp lịch | §9.3, §10 |
+| Người dùng thường: **bắt buộc đăng nhập** (Supabase Auth email + mật khẩu) mới hỏi được; hỏi, xem trích dẫn, lọc theo lĩnh vực (mặc định "Tất cả"). Vai trò `user` tự đăng ký; `editor`/`admin` do admin cấp. Trang chủ cho khách vẫn hiện tên sản phẩm, "Dữ liệu pháp luật cập nhật đến…", câu hỏi mẫu, chú giải nhãn; bấm câu hỏi mẫu hoặc ô hỏi thì mở đăng nhập rồi quay lại đúng câu hỏi đã điền sẵn (**không tự gửi**) | Lịch sử phía máy chủ theo người dùng; khách vẫn thấy giá trị trước khi đăng ký | FR-5, FR-10, FR-20, FR-31 |
+| **Đã bỏ hẳn:** Notebook, kho cộng đồng, kho văn bản riêng từng người, phân quyền theo người (owner_id) cho kho văn bản, trạng thái "chưa xác minh", trộn kết quả nhiều kho. **Riêng lịch sử hội thoại là dữ liệu theo người:** lưu phía máy chủ (`conversations`/`messages`), RLS `auth.uid() = user_id`, có kiểm thử cô lập giữa tài khoản và quyền xóa. **Đánh đổi:** người dùng không hỏi được về tài liệu riêng của mình (việc tương lai) | Cắt phạm vi để kịp lịch | §9.3, §10 |
 | Form upload kiểm tra: ngày hiệu lực bắt buộc; ngày hết hiệu lực (nếu có) phải sau ngày hiệu lực; số hiệu đã có thì hỏi "Thay thế văn bản cũ?" | Dữ liệu sạch, không trùng | FR-6 |
-| Kho eval = các văn bản hiện có. **Cơ chế đóng băng đã thiết kế** (snapshot Qdrant + git tag manifest, hoặc manifest SHA-256 khi chưa có repo git, + tên phiên bản kho; **file snapshot cũng được lưu trong Supabase Storage** nên xóa cluster Qdrant không mất; nếu snapshot hỏng thì dựng lại từ Supabase và kiểm fingerprint); admin vẫn upload tiếp, eval chạy trên bản đã đặt tên. **Thời điểm đóng băng và bộ văn bản eval: chưa chốt** | Eval tái lập được | FR-3, OQ11 |
-| Kho 47 văn bản, 12 mảng là bộ khởi tạo; eval và demo tập trung Dân sự – HNGĐ | Kho đã kiểm | §3, FR-1 |
+| Kho eval = các văn bản hiện có. **Cơ chế đóng băng đã thiết kế** (snapshot Qdrant + git tag manifest + tên phiên bản kho; bộ câu hỏi đã đóng băng bằng `FREEZE.sha256`; **file snapshot cũng được lưu trong Supabase Storage** nên xóa cluster Qdrant không mất; nếu snapshot hỏng thì dựng lại từ Supabase và kiểm fingerprint); admin vẫn upload tiếp, eval chạy trên bản đã đặt tên. **Thời điểm đóng băng kho và bộ văn bản eval: chưa chốt** | Eval tái lập được | FR-3, OQ11 |
+| Kho 49 văn bản, 12 mảng là bộ khởi tạo; eval và demo tập trung Dân sự – HNGĐ | Kho đã kiểm | §3, FR-1 |
 | Nhãn 3 mức ✅/⚠️/❌, tính **chỉ từ thứ hệ thống thấy được** | Máy không tự phân biệt được "luật im lặng" với "kho thiếu" | FR-17 |
 | "Luật để ngỏ" chỉ được ✅ khi có điều luật nói rõ (ví dụ Điều 116) | Không khẳng định điều không có căn cứ | FR-17 |
 | *(Đã bỏ)* Quy tắc "upload chưa xác minh vẫn ✅ nhưng có cảnh báo" | Không còn trạng thái chưa xác minh | FR-17 |
@@ -60,8 +60,8 @@
 | **Tình trạng hiệu lực tính tự động theo `question_date`** (còn hiệu lực / chưa có hiệu lực / hết hiệu lực) từ ngày hiệu lực, ngày hết hiệu lực (ngày cuối còn hiệu lực) và `replaced_by`; không suy từ cột `role` (core/distractor chỉ để tham khảo) | Ba luật lõi (ANM, ma túy, viên chức) đã bị thay từ 01/07/2026 mà manifest vẫn ghi là core; nhãn tĩnh sẽ sai | §3, FR-8, FR-37 |
 | **Chính sách `question_date` (chốt 18/10/2026).** Mọi câu eval có thể mang `question_date` (ISO); thiếu thì lấy ngày chạy. `/v1/ask` có tham số tùy chọn `question_date`, chỉ có hiệu lực ở chế độ eval (`X-Eval-Key` hoặc JWT admin, cùng cổng với `rung` và `corpus_version`); người dùng thật luôn là hôm nay. Ghi log mỗi câu trả lời cùng cấu hình Rung, commit, phiên bản kho. Bộ lọc retrieval theo ngày: văn bản không còn hiệu lực tại ngày đó không được trích như luật hiện hành (SM-6), chỉ được làm ngữ cảnh lịch sử qua đường FR-18 kèm Version Note. Câu ALQAC gắn với bản luật cũ được gán `question_date` trong khoảng bản gold còn hiệu lực; 50 câu tự soạn đã có ngày (liệt kê trong `VERIFY-report.md`) | Chấm đúng luật theo thời điểm hỏi | FR-37, kiến trúc AD-18 |
 | **Hai baseline rẻ ngoài ladder, như B0 (chốt 18/10/2026).** **B-thr:** trên pipeline V3, từ chối không gọi generator khi điểm rerank cao nhất dưới ngưỡng; ngưỡng chỉ chọn trên Dev bằng cách tối đa hóa F1 của việc từ chối (câu unanswerable so với answerable ở Dev); gần như 0 chi phí LLM. **B-prompt:** V3 cộng chỉ dẫn nói "không tìm thấy trong các văn bản đã tra cứu" khi tài liệu không đủ, không kiểm từng ý; khoảng một lần chạy Dev. So sánh định trước V5b với B-thr và V5b với B-prompt trên SM-1, SM-2, SM-C1, SM-11, SM-12 (bootstrap ghép cặp 95%; Dev để tinh chỉnh, Test một lần). Thêm vào bảng cắt lịch ở mục 6, sau V5, không phải mục cắt đầu tiên. Ngân sách tăng nhỏ | Trả lời "sao không chỉ dùng prompt hay ngưỡng?" | FR-38, addendum §C, §E5 |
-| **Chưa có repo git.** Phải `git init` và commit trước lần đóng băng đầu tiên; cho tới lúc đó "đóng băng bằng git tag" được thay bằng manifest SHA-256 của file câu hỏi và kho | Vẫn kiểm chứng được việc đóng băng | FR-3, OQ15 |
-| **Bộ câu hỏi đang làm dở (18/10/2026):** gộp bản nháp v2, cập nhật schema (có `question_date`), chia lại cụm, cập nhật manifest đang chạy dưới `work/`. Số câu cuối cùng: xem `work/questions/README_eval_v2.md` (chưa có, sẽ điền khi có; không ghi số ước) | Không ghi số bịa | FR-30, OQ16 |
+| **Repo git đã có (init 19/10/2026, 2 commit).** Bộ câu hỏi đóng băng bằng `FREEZE.sha256`; git tag dành cho ranh giới dev/test và target trước lần chạy test đầu tiên | Vẫn kiểm chứng được việc đóng băng | FR-3, OQ15 |
+| **Bộ câu hỏi eval v2 hoàn tất v3 (19/10/2026):** 1.566 câu (dev 527 / test 1.039 / smoke 24), 771 cụm Điều, `verify_split.py` sạch, đã có `FREEZE.sha256`. Số liệu cuối theo loại câu: `work/questions/README_eval_v2.md`. Còn 166 `pending` + 7 `needs_human` chưa có người duyệt | Không ghi số bịa | FR-30, OQ16 |
 | Upload chỉ PDF có lớp chữ, tối đa 50 MB ⚠️, bởi admin; metadata do admin nhập (đã bỏ tự trích) | Đơn giản, có người chịu trách nhiệm | FR-6–8 |
 | Kiến trúc: **Next.js (Vercel) chỉ làm UI**; **FastAPI (Cloud Run) giữ toàn bộ logic RAG**; **Supabase là nguồn sự thật** (Auth, Storage, văn bản, chunk, embedding, kết quả eval, log); **Qdrant Cloud free chỉ là chỉ mục tìm kiếm**, dựng lại được từ Supabase | Một ngôn ngữ cho logic RAG; eval gọi đúng endpoint của UI | addendum §A |
 | Hợp đồng dữ liệu: Pydantic → OpenAPI → kiểu TypeScript. Frontend không bao giờ sửa nội dung, nhãn, trích dẫn. Mỗi câu trả lời mang cấu hình Rung, commit và phiên bản kho, đều được log | Eval đo đúng cái người dùng thấy | FR-32 |
@@ -72,10 +72,10 @@
 | Thiết kế BM25 bằng SQL (addendum §A1) **bị thay thế**, giữ làm phương án ghi nhận | Không còn dùng Postgres làm chỉ mục | addendum §A1 |
 | Đối chứng: B0 closed-book, B1 thương mại (hỏi tay), B2 chatbot phổ thông, B-thr và B-prompt (từ chối rẻ); rerank local chỉ là nhánh thêm | Đo trung thực so với hệ thống khác | §4 |
 | ViLegalExpert chỉ dùng đánh giá tìm kiếm, sau khi kiểm license, độ trùng, gold | License NC-SA | FR-30 |
-| Chia dev/test **theo cụm Điều** (mọi câu cùng Điều gold, câu gần trùng, câu diễn đạt lại và lượt hội thoại cùng một bên), seed cố định, đóng băng bằng git tag (hoặc manifest SHA-256 khi chưa có repo git). Một định nghĩa duy nhất; smoke chỉ lấy từ dev | Tránh rò rỉ giữa dev và test | FR-30, addendum §E1 |
+| Chia dev/test **theo cụm Điều** (mọi câu cùng Điều gold, câu gần trùng, câu diễn đạt lại và lượt hội thoại cùng một bên), seed cố định 42, **đã chạy xong (v3)** và đóng băng bằng `FREEZE.sha256`; git tag trước lần chạy test đầu tiên. Một định nghĩa duy nhất (`cluster_lib.py`); smoke chỉ lấy từ dev | Tránh rò rỉ giữa dev và test | FR-30, addendum §E1 |
 | Chấm tự luận theo tầng: câu ngắn đếm từ trùng, câu dài dùng LLM judge thuộc họ model thứ ba | Đáp án ALQAC khoảng 98% là nguyên văn luật | FR-27 |
 | Tách vế lỗi thì coi cả câu là một vế | Có hành vi dự phòng | FR-11 |
-| **Bốn tầng eval có định nghĩa:** smoke (20–30 câu dev, phân tầng), Dev (toàn bộ phía dev), cổng retrieval (= toàn bộ phía dev, chỉ retrieval, chạy mỗi lần đổi), Test (chạy 1 lần, gồm retrieval). Bỏ con số "~780" vì không truy được nguồn. Số câu điền sau khi chia lại (xem `README_eval_v2.md`) | Mỗi tầng đo được và lặp lại được | FR-33 |
+| **Bốn tầng eval có định nghĩa:** smoke (24 câu dev, phân tầng), Dev (527 câu), cổng retrieval (= toàn bộ phía dev, chỉ retrieval, chạy mỗi lần đổi), Test (1.039 câu, chạy 1 lần, gồm retrieval). Bỏ con số "~780" vì không truy được nguồn | Mỗi tầng đo được và lặp lại được | FR-33 |
 | **Ba người chấm:** Vượng + một người chấm thứ hai (bắt buộc, chấm mù tối thiểu 20% số ý, báo Cohen's kappa) + judge AI họ model thứ ba (báo riêng đồng thuận người–AI, không tính là chấm tay) | Bằng chứng chấm khách quan | FR-28 |
 | Chấm retrieval theo `(law_id, article_id)`; chế độ file + trang chỉ để chẩn đoán phụ | Một trang chứa nhiều Điều làm Recall bị thổi phồng | FR-12, FR-27 |
 | Định dạng gold và phân loại câu: partial (gold theo từng vế), version, exception, paraphrase (chỉ từ câu tự soạn), unanswerable có 4 loại con. Mục tiêu: unanswerable ≈75–80, partial ≈30, version ≥30, compare/exception ≈30, paraphrase ≈60 (cắt đầu tiên khi trễ). Bản nháp ở `work/questions/v2_drafts/` cần người duyệt | Mọi chỉ số tin cậy tính được từ gold | FR-36 |
@@ -89,9 +89,9 @@
 - **Project 3:**
   - Một kho, chunk theo cấu trúc luật.
   - V0–V3, V5a/V5b, B0, B-thr, B-prompt, kèm eval đầy đủ (4 tầng) và một lần chạy test.
-  - Trả lời có căn cứ, nhãn tin cậy, từ chối, lọc theo lĩnh vực.
+  - Trả lời có căn cứ, nhãn tin cậy, từ chối, lọc theo lĩnh vực; **đăng nhập bắt buộc để hỏi** và lịch sử hội thoại phía máy chủ theo người dùng.
   - Chọn phiên bản theo tín hiệu rõ, câu hỏi tiếp theo ở mức tối thiểu.
-  - UI đầy đủ: đăng nhập admin, upload kèm metadata bắt buộc, xóa văn bản.
+  - UI đầy đủ: đăng nhập người dùng (email + mật khẩu; màn hình G1–G6) và admin, upload kèm metadata bắt buộc, xóa văn bản.
 - **Giai đoạn đồ án:**
   - V4.
   - Suy luận phiên bản theo ngày sự kiện.
@@ -103,10 +103,10 @@
   - Kiểm tra tính tổng quát trên quy chế đào tạo đại học.
 - **Ngoài phạm vi:**
   - Điểm %, rà soát hợp đồng, đa lĩnh vực.
-  - Người dùng thường upload (Notebook, kho riêng, quyền theo người): việc tương lai; đánh đổi là không hỏi được về tài liệu riêng.
+  - Người dùng thường upload (Notebook, kho riêng, quyền theo người cho kho văn bản): việc tương lai; đánh đổi là không hỏi được về tài liệu riêng.
   - File scan, các định dạng khác PDF.
   - Tự xác định hiệu lực.
-  - Bộ nhớ dài hạn, model tự host, kiếm tiền.
+  - Bộ nhớ dài hạn dùng khi trả lời (lịch sử hội thoại chỉ để hiển thị), model tự host, kiếm tiền.
 
 ## 6. Cắt khi trễ lịch (§7)
 **Trễ một mốc là cắt mục kế tiếp ngay, không đợi tới tuần 9.**
@@ -118,7 +118,7 @@
 | 2 | Phần phụ của admin: hỏi thay thế khi trùng số hiệu, giao diện xóa, trang Documents | Admin đăng nhập và upload PDF với metadata bắt buộc; nạp kho khởi tạo bằng script |
 | 3 | FR-18 chuyển phiên bản theo tín hiệu thời gian | Không trích luật đã hết hiệu lực, SM-6 vẫn đạt |
 | 4 | FR-13 lần theo dẫn chiếu | Chunk theo Điều; SM-7 báo cáo ở mức cơ sở |
-| 5 | FR-20 danh sách lịch sử hội thoại | Chỉ giữ hội thoại hiện tại |
+| 5 | FR-20 danh sách lịch sử hội thoại phía máy chủ | Chỉ giữ hội thoại hiện tại (vẫn lưu server-side, RLS theo người dùng; giữ quyền xóa) |
 | 6 | UI "đẹp" | UI chức năng dùng shadcn mặc định, chạy được trên điện thoại |
 | 7 | RAGAS và lượng chấm tay | Chấm tay tối thiểu 50 câu (khi đó SM-1 ≤ 5% chỉ báo cáo kèm khoảng tin cậy, không khẳng định) |
 | 8 | B-thr và B-prompt (FR-38): không cắt đầu tiên, xếp sau V5, chỉ cắt sau các mục 1–7 | V5b chỉ so với V3 và B0; báo cáo nêu rõ chưa chạy hai baseline rẻ |
@@ -160,29 +160,29 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 **Số liệu tham chiếu [R1–R5] chỉ để tham khảo**, không so sánh trực tiếp vì khác bài toán.
 
 ## 9. Dữ liệu cần nhớ
-- **Kho:** 47 văn bản, gồm 41 đã index và 6 file scan chưa index. Có `manifest.csv` (§3, FR-1).
+- **Kho:** 49 văn bản, manifest tại `work/corpus/manifest.csv` (§3, FR-1). 6 file scan cũ đã được thay bằng bản có lớp chữ (19/10/2026, `scripts/eval_v2/swap_textcopies.py`; bản scan gốc giữ ở `work/raw/pdfs/_scans_original/`).
 - **Số đo thật (15/10/2026):** 4.647 Điều; trung bình 239 âm tiết mỗi Điều. Vector khoảng 25–35 MB (ước tính ⚠️), còn dư nhiều so với Qdrant free (1 GB RAM, 4 GB disk) và Supabase 500 MB (NFR-4). **Phải đo lại ở mốc tuần 6.**
 - **Câu hỏi** nằm ở `work/questions/`:
-  - 1.091 câu tổng (§9.2).
-  - 248 câu ALQAC Đúng/Sai và trắc nghiệm (FR-25).
-  - Unanswerable Set khoảng 75–80 câu: 39 câu đã có (35 civil + 4 trong pdf_set), khoảng 40 câu cần soạn thêm; 4 loại con: out_of_corpus, near_miss, false_premise, not_legal. Câu bẫy phiên bản là nhóm riêng, nâng từ 15 lên ≥ 30 (FR-30, FR-36).
-  - Cần soạn thêm: partial ≈ 30 (gold theo vế), compare/exception ≈ 30 (có `exception_article`), paraphrase ≈ 60 (chỉ từ câu tự soạn). Bản nháp ở `work/questions/v2_drafts/`, **cần người duyệt** trước khi dùng.
+  - Bộ `eval_v2` hoàn tất v3 (19/10/2026): **1.566 câu** (dev 527 / test 1.039 / smoke 24), 771 cụm Điều, `verify_split.py` sạch, đóng băng `FREEZE.sha256`. Số liệu đầy đủ theo loại câu: `work/questions/README_eval_v2.md`.
+  - 4 loại con unanswerable: out_of_corpus, near_miss, false_premise, not_legal; câu bẫy phiên bản là nhóm riêng (FR-30, FR-36).
+  - Các nhóm partial, version, compare/exception, paraphrase đã soạn trong v3, đang ở trạng thái `pending` (166 câu) / `needs_human` (7 câu) — **cần người duyệt**.
   - `new_everyday_followup` dùng cho câu hỏi tiếp theo (FR-19).
-  - **Đang làm (18/10/2026):** gộp bản nháp v2, cập nhật schema (có `question_date`), chia lại cụm và cập nhật manifest đang chạy dưới `work/`. Các số ở trên là mục tiêu hoặc số của bộ file cũ; số cuối cùng xem `work/questions/README_eval_v2.md` (chưa có, sẽ điền khi có).
 - **Điểm yếu đã biết:**
-  - 6 file scan, trong đó có Nghị quyết 326/2016 về án phí. Các câu sup-008, sup-021… đang tạm hoãn (FR-1).
+  - 6 file scan (trong đó có Nghị quyết 326/2016 về án phí) đã được thay bằng bản có lớp chữ (19/10/2026). Các câu sup-008, sup-021… vẫn tạm hoãn trong `on_hold.json` (FR-1).
   - BLDS 2005 chỉ index được 775/777 điều.
-  - Khoảng 40 câu không có căn cứ **chưa được soạn và duyệt** (bản nháp đang viết).
-  - **Cách chia dev/test hiện tại đang rò rỉ** (130/630 Điều ở cả hai phía, 43 cặp câu gần trùng vắt qua ranh giới, hai cách chia mâu thuẫn nhau): phải chia lại theo cụm Điều trước khi báo bất kỳ con số nào.
+  - Unanswerable Set **đã soạn và xử lý trong v3** nhưng chưa có người duyệt (xem `README_eval_v2.md`).
+  - **Đã chia lại dev/test theo cụm Điều (v3, 19/10/2026):** `verify_split.py` sạch (0/845 gold Articles, 0/83 cặp gần trùng vắt ranh giới). Bộ `pdf_set.json` cũ vẫn rò rỉ — mọi con số từ nó không dùng được.
   - `civil_review.xlsx` chưa duyệt.
   - "Verified" nghĩa là Operator đã kiểm, **chưa có luật sư duyệt**.
   - Kho là văn bản gốc, **chưa hợp nhất**.
   - BLDS 2005 và HNGĐ 2000 được giữ làm bẫy phiên bản (§7).
-  - **Kho có luật lõi đã bị thay** (audit 16/10/2026, `work/reports/07_corpus_currency_audit.md`): Luật ANM 2018, Luật PCMT 2021 và Luật Viên chức 2010 hết hiệu lực từ 30/06/2026, bản thay đã có trong kho nhưng manifest ghi là distractor; NĐ 12/2022 và NĐ 115/2020 cũng bị thay mà văn bản thay thế chưa có trong kho. Manifest chưa có ngày hết hiệu lực và `replaced_by` (OQ5). Vì tình trạng tính theo `question_date`, các file này là bẫy phiên bản với câu hỏi ngày hôm nay và là gold với câu hỏi có ngày trước 01/07/2026.
+  - **Kho có luật lõi đã bị thay** (audit 16/10/2026, `work/reports/07_corpus_currency_audit.md`): Luật ANM 2018, Luật PCMT 2021 và Luật Viên chức 2010 hết hiệu lực từ 30/06/2026, bản thay đã có trong kho nhưng manifest ghi là distractor; NĐ 12/2022 và NĐ 115/2020 cũng bị thay mà văn bản thay thế chưa có trong kho. Manifest đã có cột `expiry_date` và `replaced_by`, đã điền ở 17 văn bản (19/10/2026). Vì tình trạng tính theo `question_date`, các file này là bẫy phiên bản với câu hỏi ngày hôm nay và là gold với câu hỏi có ngày trước 01/07/2026.
 
 ## 10. Thuật ngữ cốt lõi (§3)
 - **Corpus (kho):** một kho duy nhất do admin upload; eval dùng phiên bản kho đã đặt tên, đóng băng.
-- **Admin/Editor:** người đăng nhập có quyền upload/xóa (JWT claim, backend kiểm tra).
+- **Admin/Editor:** người đăng nhập có quyền upload/xóa (JWT claim, backend kiểm tra); `editor`/`admin` do admin cấp.
+- **User:** người tự đăng ký (email + mật khẩu); **bắt buộc đăng nhập để hỏi**; chỉ thấy lịch sử của mình (RLS theo `user_id`).
+- **Lịch sử hội thoại:** lưu phía máy chủ trong Supabase (`conversations`, `messages`) theo `user_id`; xem lại câu trả lời cũ không chạy lại; xóa được từng hội thoại, toàn bộ lịch sử hoặc tài khoản; admin không có màn hình đọc hội thoại.
 - **Domain (lĩnh vực):** nhãn do admin gán, người dùng lọc theo đó; mặc định "Tất cả".
 - **Searchable Documents:** văn bản trong kho, thu hẹp theo lĩnh vực nếu người dùng chọn.
 - **Claim:** một ý nhỏ trong câu trả lời, gắn với một vế câu hỏi.
@@ -204,7 +204,7 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 |---|---|---|
 | Trễ lịch khi làm một mình | V5 thô tuần 5, đóng băng tuần 8, cắt theo bảng | §7 |
 | Gold "hiện nay" sai vì luật trong kho đã bị thay (3 luật lõi hết hiệu lực 30/06/2026; vài nghị định chưa có bản thay) | Tính hiệu lực theo `question_date`; gán ngày cho câu hỏi cũ; theo audit 07 không viết gold "hiện nay" từ văn bản đã bị thay mà bản thay chưa có trong kho; điền ngày vào manifest | FR-37, OQ5 |
-| Chưa có repo git nên chưa đóng băng bằng git tag được | `git init` và commit trước lần đóng băng đầu tiên; tạm dùng manifest SHA-256 | FR-3, OQ15 |
+| Chưa tạo git tag cho ranh giới dev/test và target (repo đã có từ 19/10) | Tạo tag trước lần chạy test đầu tiên; bộ câu hỏi hiện đóng băng bằng `FREEZE.sha256` | FR-3, FR-29, OQ15 |
 | B-thr hoặc B-prompt từ chối tốt ngang V5b | Báo cáo trung thực; V5b còn phải thắng ở SM-1 và SM-12 (không thắng bằng cách xóa ý) | FR-38 |
 | BM25 client-side trên Qdrant không khớp `bm25s` | Kiểm chứng ở tuần 6; nếu lệch thì ghi nhận chênh lệch IDF trong báo cáo; lối thoát: pgvector qua giao diện `SearchIndex` | §7, addendum §A2, §A4 |
 | Qdrant free bị tạm ngưng (1 tuần không dùng) hoặc xóa (4 tuần) | Script dựng lại từ Supabase, script kiểm đồng bộ, đánh thức trước demo | NFR-7, NFR-8 |
@@ -220,10 +220,10 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 |---|---|
 | Kế hoạch chi tiết từng tuần, ước lượng ngày cho mỗi epic (±50%) | Bước chia epic (OQ1) |
 | Người chấm thứ hai (bắt buộc) | Vượng; tìm tuần 1–2, chốt tuần 5 (OQ2) |
-| Phạm vi chia lại dev/test: chỉ Dân sự–HNGĐ hay cả 12 luật lõi | Vượng, lúc chia lại (OQ13) |
+| ~~Phạm vi chia lại dev/test~~ ✅ đã chia lại trên toàn bộ `master.json` (1.566 câu) | — (OQ13) |
 | **Đã chốt 18/10/2026:** thêm hai baseline rẻ B-thr (từ chối theo ngưỡng điểm rerank) và B-prompt (prompt bảo nói không tìm thấy), so với V5b (FR-38). Còn lại: giá trị ngưỡng B-thr, chọn trên Dev khi V3 chạy | Vượng (OQ14) |
-| `git init` và commit trước lần đóng băng đầu tiên | Vượng, trước khi khóa chia dev/test (OQ15) |
-| Điền số câu cuối cùng từ `work/questions/README_eval_v2.md` khi có; điền ngày hết hiệu lực và `replaced_by` vào manifest theo audit 07 | Vượng (OQ16, OQ5) |
+| ~~`git init` và commit trước lần đóng băng đầu tiên~~ ✅ xong 19/10/2026 (2 commit) | — (OQ15) |
+| ~~Điền số câu cuối cùng; điền `expiry_date`/`replaced_by` vào manifest~~ ✅ xong 19/10/2026 (README có số; manifest đã điền ở 17 văn bản) | — (OQ16) |
 | **Thời điểm đóng băng kho và bộ văn bản eval: chưa chốt** | Vượng, trước lần chạy V5 đầu tiên (OQ11) |
 | Tài khoản billing cho Cloud Run | Vượng, trước khi deploy lần đầu (OQ12) |
 | Tính dung lượng với embedding đã chọn | Kiến trúc (OQ4, NFR-4) |
@@ -233,7 +233,7 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 | Latency ≤ 20 s p50 (giả định ban đầu), target p95 và cold start | Đo ở mốc tuần 4 (NFR-2) |
 | Cách mở trích dẫn, câu chữ phần nhắc nhở | UX (FR-14, FR-15) |
 | Ngưỡng câu ngắn/dài khi chấm | Sau V0 (FR-27) |
-| Các giả định khác: admin và editor cùng quyền; admin do Operator tạo; hạn 50 MB; ngưỡng 90% số trang có chữ; thay thế văn bản chỉ khi xử lý xong; văn bản quá ngày hết hiệu lực coi là repealed; lịch sử hội thoại lưu trong trình duyệt; bộ paraphrase ≈60 câu; tầng smoke 20–30 câu dev (số câu các tầng điền sau khi chia lại); lần chạy `V2_syl` dùng token âm tiết; ngưỡng Jaccard 0,85 khi gom câu gần trùng; thảo luận để chốt nhãn khi hai người chấm bất đồng; hạn bake-off hết tuần 2; dẫn chiếu 1 bước; retry 1 lần; cách trích văn bản chưa có hiệu lực; câu hỏi tiếp theo trước V4; tỷ lệ chi phí lỗi 2:1; chính sách lưu log; mục tiêu SM-2 ≥ 85%; SM-7 không đặt target; ngày hết hiệu lực là ngày cuối còn hiệu lực; khi có `question_date` thì không xét tín hiệu năm trong câu (FR-18); B-thr từ chối theo cả câu hỏi | **PRD đã liệt kê ở §13** |
+| Các giả định khác: admin và editor cùng quyền; admin/editor do admin cấp, người dùng tự đăng ký; hạn 50 MB; ngưỡng 90% số trang có chữ; thay thế văn bản chỉ khi xử lý xong; văn bản quá ngày hết hiệu lực coi là repealed; lịch sử hội thoại lưu phía máy chủ theo người dùng (RLS); bộ paraphrase ≈60 câu; tầng smoke 20–30 câu dev (số câu các tầng điền sau khi chia lại); lần chạy `V2_syl` dùng token âm tiết; ngưỡng Jaccard 0,85 khi gom câu gần trùng; thảo luận để chốt nhãn khi hai người chấm bất đồng; hạn bake-off hết tuần 2; dẫn chiếu 1 bước; retry 1 lần; cách trích văn bản chưa có hiệu lực; câu hỏi tiếp theo trước V4; tỷ lệ chi phí lỗi 2:1; chính sách lưu log; mục tiêu SM-2 ≥ 85%; SM-7 không đặt target; ngày hết hiệu lực là ngày cuối còn hiệu lực; khi có `question_date` thì không xét tín hiệu năm trong câu (FR-18); B-thr từ chối theo cả câu hỏi | **PRD đã liệt kê ở §13** |
 
 ## 13. Câu hỏi tự kiểm tra trước mỗi quyết định
 1. Việc này có giúp chứng minh luận điểm ở mục 2 không?
@@ -243,10 +243,14 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 5. Nếu hội đồng hỏi "tại sao", mình có số liệu hoặc mục PRD để trả lời không?
 
 ---
-*Ngày tạo: 2026-10-15 · Cập nhật: 2026-10-18 (hai baseline B-thr/B-prompt, chính sách `question_date`, chưa có repo git; trước đó 2026-10-16: đóng băng phạm vi, một kho, admin upload; stack Next.js + FastAPI + Supabase + Qdrant) · Nguồn: `prds/prd-RAG-2026-10-14/prd.md` (status: final, updated 2026-10-18) và `addendum.md`.*
+*Ngày tạo: 2026-10-15 · Cập nhật: 2026-10-19 (đồng bộ với trạng thái thực tế: repo git đã có, bộ câu hỏi hoàn tất v3, kho 49 văn bản, manifest đã có cột ngày hiệu lực; sau phiên UX 19/10: đăng nhập bắt buộc để hỏi, lịch sử hội thoại phía máy chủ, RLS theo người dùng; trước đó 2026-10-18: hai baseline B-thr/B-prompt, chính sách `question_date`; trước đó 2026-10-16: đóng băng phạm vi, một kho, admin upload; stack Next.js + FastAPI + Supabase + Qdrant) · Nguồn: `prds/prd-RAG-2026-10-14/prd.md` (status: final, updated 2026-10-19) và `addendum.md`.*
 **Khi PRD thay đổi, cập nhật Compass này.**
 
 ## Nhật ký thay đổi
+
+- **2026-10-19 (UX):** sau phiên UX, chủ đồ án chốt ba thay đổi phạm vi (đồng bộ với PRD revision 2026-10-19 và kiến trúc AD-12). (1) **Bắt buộc đăng nhập để hỏi:** Supabase Auth email + mật khẩu; `profiles.role` gồm `user` (tự đăng ký), `editor`, `admin` (do admin cấp); đăng nhập xong user về `/`, editor/admin về `/admin`; trang chủ khách vẫn hiện tên sản phẩm, "Dữ liệu pháp luật cập nhật đến…", câu hỏi mẫu, chú giải nhãn; bấm câu hỏi mẫu/ô hỏi thì đăng nhập rồi quay lại đúng câu hỏi đã điền sẵn, không tự gửi; có màn hình G1–G6; không OAuth/2FA. (2) **Lịch sử hội thoại phía máy chủ:** Supabase `conversations` + `messages` theo `user_id`; mỗi message lưu nhãn, trích dẫn, `corpus_as_of`; câu trả lời cũ hiện "Trả lời ngày … · dữ liệu đến …" và nút "Hỏi lại với dữ liệu mới"; mở hội thoại cũ không chạy lại; xóa từng hội thoại/toàn bộ/tài khoản, xóa cả log debug tương ứng; admin không có màn hình đọc chat. (3) **RLS theo người dùng cho bảng lịch sử** (đảo ngược câu chữ cũ "không per-user RLS"): RLS bật mọi bảng; `conversations`/`messages` có policy `auth.uid() = user_id` cho `authenticated`; các bảng khác deny-by-default; service-role của API vẫn là bên truy cập, web không giữ key; Storage private, signed URL. Đã cập nhật mục 4, mục 5, mục 6 (dòng cắt 5), mục 10, mục 12 và nhật ký này.
+
+- **2026-10-19:** đồng bộ với trạng thái thực tế sau v3 và git init. (1) Repo git đã init (2 commit) — bỏ các mục "chưa có repo git" và phương án SHA-256 tạm thời; cơ chế đóng băng hiện hành của bộ câu hỏi là `FREEZE.sha256`, git tag dành cho ranh giới dev/test và target trước lần chạy test đầu tiên. (2) Bộ câu hỏi `eval_v2` hoàn tất v3: 1.566 câu (dev 527 / test 1.039 / smoke 24), chia theo 771 cụm Điều, `verify_split.py` sạch (0/845 gold Articles, 0/83 cặp gần trùng), `README_eval_v2.md` là nguồn số liệu cuối; 166 `pending` + 7 `needs_human` chưa duyệt. (3) Kho 49 văn bản; 6 file scan thay bằng bản có lớp chữ (bản gốc ở `raw/pdfs/_scans_original/`). (4) Manifest đã có và đã điền `expiry_date`/`replaced_by` ở 17 văn bản. Đóng OQ13, OQ15, OQ16.
 
 - **2026-10-18:** đồng bộ với PRD (FR-37, FR-38), addendum và kiến trúc (AD-18, AD-19) sau quyết định của chủ đồ án. (1) Thêm hai baseline rẻ ngoài ladder: B-thr (từ chối theo ngưỡng điểm rerank, ngưỡng chọn chỉ trên Dev) và B-prompt (prompt bảo nói không tìm thấy), so sánh định trước V5b với từng cái trên SM-1, SM-2, SM-C1, SM-11, SM-12; xếp sau V5 trong bảng cắt lịch; ngân sách tăng nhỏ (≈23–29 / ≈51–64 USD). Đóng OQ14. (2) Chính sách `question_date`: tình trạng hiệu lực tính theo ngày hỏi từ ngày hiệu lực, ngày hết hiệu lực và `replaced_by`; `role` chỉ để tham khảo; admin không nhập trạng thái nữa; tham số `question_date` chỉ dùng ở chế độ eval và được ghi log; SM-6 viết lại (đã gộp hai dòng SM-6 bị trùng). (3) Thư mục dự án chưa có git: phải `git init` trước khi đóng băng, tạm dùng manifest SHA-256. (4) Bộ câu hỏi đang được gộp và chia lại dưới `work/`; số cuối cùng xem `README_eval_v2.md`. Không thêm rate limit hay trần chi phí.
 

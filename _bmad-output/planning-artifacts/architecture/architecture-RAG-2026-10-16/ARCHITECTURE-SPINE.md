@@ -39,7 +39,7 @@ flowchart LR
   SB[(Supabase: Auth, Storage, Postgres)]
   QD[(Qdrant Cloud free: search index)]
   LLM[Model APIs: generator, checker, embed, rerank]
-  WEB -- "SSE and REST, JWT only for admin" --> API
+  WEB -- "SSE and REST, JWT for ask; JWT+role for admin" --> API
   EVAL -- "same /v1/ask endpoint" --> API
   API --> SB
   API -- "read-only search" --> QD
@@ -126,10 +126,10 @@ flowchart TD
 - **Prevents:** background work frozen by Cloud Run CPU throttling; lost uploads; leftovers after failure
 - **Rule:** `POST /v1/documents` validates JWT, role and metadata, inserts `ingest_jobs(state=queued)`, (and creates the `documents` row, status `processing`, after the duplicate-hash check; no other component creates it), then calls the Cloud Run Jobs `run` API for the job `ingest` with no override. The job claims the oldest `queued` row, so the API's service account needs only `roles/run.invoker`. The job claims the row with `FOR UPDATE SKIP LOCKED`, runs the stages in the Ingest Pipeline, writes `stage` and `progress`, and ends in `done` or `failed`. If the trigger call fails the row stays `queued` and `scripts/run_pending_ingest.py` (or the next trigger) picks it up. Every stage is idempotent: `chunk_id = uuid5(doc_id, layout, ordinal)`, so identical content in two Documents never shares ids, and cleanup deletes by `doc_id` only. On any failure a `finally` cleanup removes the Document row, chunks, Qdrant points and Storage object, leaving only the failed job row (`ingest_jobs.doc_id` has no foreign key) with its reason. `DELETE /documents/{id}` returns 409 while a job for that document is `queued` or `running`. Rejected: FastAPI `BackgroundTasks` (CPU is throttled after the response unless instance-based billing is paid for the whole service), Cloud Tasks (a third service for one queue). The seed script runs the same worker code locally against the same stages.
 
-### AD-12 — Access model: public ask, admin write, privileged eval switches
-- **Binds:** FR-5, FR-6, FR-9, NFR-1, FR-24
-- **Prevents:** a client writing to Storage or tables directly; anonymous callers choosing Rungs or corpus versions
-- **Rule:** `/v1/ask`, `/v1/domains`, `/v1/articles/{chunk_id}` are public. Admin routes verify the Supabase JWT signature and the `role` claim (`admin` or `editor`, same rights `[ASSUMPTION]`) in one dependency `require_admin`. Postgres has RLS enabled on every table with no policy for `anon` or `authenticated`, and the Storage bucket is private; only the API's service-role key reads or writes. (This is deny-by-default for NFR-1, not per-user RLS.) The browser uploads the PDF directly to Storage with a signed upload URL issued by `require_admin`, then posts metadata (the 4.5 MB Vercel limit never applies). `rung` other than `prod`, `corpus_version`, `question_date`, `debug`, `eval_mode`, `stop_after` and `stage_cache` are honored only when the request carries `X-Eval-Key` (a secret held by `eval/`) or an admin JWT `[ASSUMPTION]`. A public request that carries `question_date` has it ignored and always gets today's date (AD-18).
+### AD-12 — Access model: signed-in ask, per-user history, admin write, privileged eval switches
+- **Binds:** FR-5, FR-6, FR-9, FR-10, FR-20, NFR-1, FR-24
+- **Prevents:** a client writing to Storage or tables directly; anonymous callers asking, or choosing Rungs or corpus versions; one user reading another user's conversations
+- **Rule:** `/v1/ask` and the conversation routes (`GET`/`POST /v1/conversations`, `GET /v1/conversations/{id}/messages`, `DELETE /v1/conversations/{id}` and `DELETE /v1/conversations`) require a valid Supabase JWT of any signed-in role (`user`, `editor`, `admin`). `/v1/domains` and `/v1/articles/{chunk_id}` remain public: the guest home needs domains, sample questions and the label legend, and Articles are public law text. Admin routes verify the Supabase JWT signature and the `role` claim (`admin` or `editor`, same rights `[ASSUMPTION]`) in one dependency `require_admin`. Postgres has RLS enabled on every table. `conversations` and `messages` carry per-user policies for the `authenticated` role (`auth.uid() = user_id`); all other tables keep no policy for `anon` or `authenticated` (deny-by-default for NFR-1). The API's service-role key still mediates all access, and the web app never holds the service-role key. The Storage bucket is private with signed URLs. The browser uploads the PDF directly to Storage with a signed upload URL issued by `require_admin`, then posts metadata (the 4.5 MB Vercel limit never applies). `rung` other than `prod`, `corpus_version`, `question_date`, `debug`, `eval_mode`, `stop_after` and `stage_cache` are honored only when the request carries `X-Eval-Key` (a secret held by `eval/`) or an admin JWT `[ASSUMPTION]`. A signed-in request without those privileges that carries `question_date` has it ignored and always gets today's date (AD-18). **Changed 2026-10-19:** auth mandatory to ask, history server-side, per-user RLS on history tables (owner-approved, from UX session; reverses the earlier "not per-user RLS" wording).
 
 ### AD-13 — Document lifecycle and replacement
 - **Binds:** FR-6, FR-8, FR-9, FR-4
@@ -223,7 +223,7 @@ Stages run in this order; a stage whose flag is off is skipped. `retrieve` runs 
 - Eval-only `stop_after` ends the run after the named stage (AD-16); the stage cache applies only to evaluation requests.
 - `rerank` failure sets `degraded=true` and continues with the fused order (FR-23). `split_parts` failure falls back to one part and is logged (FR-11). Empty retrieval refuses without calling the generator (FR-17). Invalid structured output is retried once, then `error{generation_failed}`.
 - `xref` adds same-Document Articles named by "Điều X" in retrieved Articles, one hop `[ASSUMPTION]`, logged. `version_select` is the question-date window of `build_filter` (AD-18): the Document is in force on `question_date`, which is today for a real user; an explicit year, old-law name or number admits the matching repealed Document and adds a Version Note, whether or not a `question_date` was supplied (AD-18).
-- FR-19 before V4: retrieval query = current question plus the previous user questions from the last 3 turns, which the client sends. The server holds no conversation state.
+- FR-19 before V4: retrieval query = current question plus the previous user questions from the last 3 turns, which the client sends (or the server reads from the stored conversation, FR-20). Conversation history is persisted server-side for display only and is never a source for the Grounding Check.
 - V5a emits every draft claim with its verdict (`observe_only=true` in the first event); V5b emits only grounded claims. V0 to V3, `B_thr` and `B_prompt` claims carry `verdict=unchecked`; they exist for eval only.
 
 ## Contract
@@ -232,9 +232,12 @@ REST (all JSON, snake_case, `/v1`):
 
 | Route | Auth | Purpose |
 | --- | --- | --- |
-| `POST /ask` (SSE) | public | body `AskRequest{question, history[≤3], domain?, rung="prod", corpus_version="live", question_date?, debug=false, eval_mode?, stop_after?, stage_cache=false}` (`rung` other than `prod`, `corpus_version`, `question_date` and the last four are eval-only, AD-12); `question_date` is an ISO date and absent means today (AD-18); `domain=null` means "Tất cả" |
+| `POST /ask` (SSE) | signed-in | body `AskRequest{question, history[≤3], domain?, rung="prod", corpus_version="live", question_date?, debug=false, eval_mode?, stop_after?, stage_cache=false}` (`rung` other than `prod`, `corpus_version`, `question_date` and the last four are eval-only, AD-12); any signed-in role; `question_date` is an ISO date and absent means today (AD-18); `domain=null` means "Tất cả"; the turn is appended to the user's conversation (FR-20) |
 | `GET /domains` | public | domains present in the Corpus |
 | `GET /articles/{chunk_id}` | public | Article text with the cited Clause span; 404 for a deleted Document |
+| `GET /conversations`, `POST /conversations` | signed-in | list the caller's conversations; create one |
+| `GET /conversations/{id}/messages` | signed-in | messages of one conversation, scoped by `user_id` |
+| `DELETE /conversations/{id}`, `DELETE /conversations` | signed-in | delete one conversation or all history; corresponding debug-log rows are removed or anonymized |
 | `POST /documents/upload-url` | admin | signed Storage upload URL and `doc_id` |
 | `POST /documents` | admin | metadata and `replaces_doc_id?`; returns 202 `{job_id}` |
 | `GET /documents`, `GET /documents/{id}`, `GET /jobs/{job_id}` | admin | list, status, progress |
@@ -256,7 +259,7 @@ Stream events (`event:` name equals `type`; each `data:` is JSON with `schema_ve
 | `debug` | `chunks[{chunk_id, file, law_id, article_ids, start_page, end_page, rank, score, stage}]` | only with `debug=true` |
 | `error` | `code`, `message_vi`, `retryable` | `grounding_unavailable`, `generation_failed`, `corpus_mismatch`, `internal` |
 
-`claim` events are ordered by part order, then `seq`. A client that sees `error` discards nothing it showed, because nothing was shown before `claim` events. The UI keeps conversation history in the browser (FR-20); a stored Citation whose `GET /articles` returns 404 is shown as "Tài liệu đã bị xóa".
+`claim` events are ordered by part order, then `seq`. A client that sees `error` discards nothing it showed, because nothing was shown before `claim` events. Conversation history is stored server-side and scoped to the signed-in user (FR-20); opening an old conversation never re-runs it, and an old answer shows "Trả lời ngày … · dữ liệu đến …" with a "Hỏi lại với dữ liệu mới" button. A stored Citation whose `GET /articles` returns 404 is shown as "Tài liệu đã bị xóa".
 
 ## Consistency Conventions
 
@@ -309,6 +312,7 @@ erDiagram
   pipeline_log ||--o| eval_results : recorded_as
   vocab ||--o{ chunk_terms : term_ids
   domains ||--o{ documents : classifies
+  conversations ||--o{ messages : has
   documents {
     uuid doc_id PK
     text law_id "unique among ready"
@@ -335,6 +339,23 @@ erDiagram
     int start_page
     int end_page
     halfvec dense "dimension set by bake-off"
+  }
+  conversations {
+    uuid conversation_id PK
+    uuid user_id "auth.users; RLS auth.uid() = user_id"
+    timestamp created_at
+    timestamp updated_at
+  }
+  messages {
+    uuid message_id PK
+    uuid conversation_id FK
+    uuid user_id "RLS auth.uid() = user_id"
+    text role "user or assistant"
+    text content
+    text answer_status "label: fully partial refused"
+    jsonb citations
+    date corpus_as_of
+    timestamp created_at
   }
 ```
 
@@ -451,6 +472,8 @@ Result: the owner merged the pair into one Rung. V2 is implementable on Qdrant w
 - Until a repository exists, `git_commit` is `nogit:` plus the SHA-256 of the `api/` source tree.
 
 ## Changelog
+
+- **2026-10-19 (c)** — owner-approved changes from the UX session (`ux-RAG-2026-10-19`). **AD-12 rewritten:** `/v1/ask` and the conversation routes require a signed-in Supabase JWT (any role); `/v1/domains` and `/v1/articles/{chunk_id}` stay public; RLS is enabled on every table, with per-user policies on `conversations`/`messages` (`auth.uid() = user_id`) and deny-by-default elsewhere. The Contract table gains the conversation routes, the data model gains `conversations`/`messages`, and the FR-19 note no longer says the server holds no conversation state. No other AD changed.
 
 - **2026-10-19 (b)** — owner decisions after the frontend/deployment discussion. Web layer stays **Next.js + Vercel** (Streamlit was evaluated for the whole UI, including Community Cloud as host, and rejected on UX grounds; it is not part of the stack). `web/` gains an `/eval` dashboard route: admin-only, read-only over the Supabase eval tables, a **parallel workstream** that does not block `api/` (target: before week 3–4). NFR-7: a Cloud Scheduler warm ping of `GET /healthz` every ~5 minutes is **always on** (near-zero cost); `min-instances=1` is **reserved for the defense-demo window** and switched on by the owner when the demo date approaches, off again afterwards. No AD behaviour changed.
 

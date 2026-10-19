@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock B3 — Không đủ căn cứ · Căn Cứ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+  /* ------------------------------------------------------------------
+     Căn Cứ — Surface B3 (❌ Không đủ căn cứ).
+     A refusal is neutral, never red and never an error. Tokens inlined
+     from DESIGN.md. Self-contained, no build step.
+     ------------------------------------------------------------------ */
+  :root{
+    --bg:#F4F5F2; --fg:#1B1F1D; --primary:#1F4E79; --primary-fg:#FFFFFF;
+    --ok:#1E6B50; --ok-tint:#E7F2EC; --warn:#8A5300; --warn-tint:#FBF1DC;
+    --refuse:#3D424A; --refuse-tint:#ECEDEF; --surface:#FFFFFF; --surface-muted:#F7F8F6;
+    --border:#E2E5E1; --border-strong:#767F7B; --divider:#C9CFCB;
+    --muted:#4A534F; --subtle:#59625E; --primary-tint:#EAF0F6; --primary-tint-strong:#DCE7F2;
+    --highlight:#FFF4CF; --highlight-rule:#8A6508; --gap-border:#7B8581;
+    --destructive:#B3261E; --destructive-tint:#FCEBEA;
+    --font-ui:"Be Vietnam Pro", system-ui, Roboto, "Segoe UI", sans-serif;
+    --font-law:"Noto Serif", Georgia, "Times New Roman", serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:#E5E8E3;color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.6}
+  button{font:inherit;color:inherit;cursor:pointer}
+  svg{display:block}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* Review chrome (not product UI) ---------------------------------- */
+  .review{max-width:760px;margin:0 auto;padding:28px 24px 72px}
+  .review-kicker{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#59625E}
+  .review-title{margin:0;font-size:22px;line-height:1.3;font-weight:700}
+  .review-note{margin:8px 0 0;font-size:13px;line-height:1.6;color:#4A534F;max-width:700px}
+  .frame-col{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+  .frame-label{margin:0;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#4A534F}
+  .frame{border:1px solid #D6DAD5;overflow:hidden;width:390px;min-height:844px;background:var(--bg);display:flex;flex-direction:column}
+  .frame-note{margin:0;font-size:12px;line-height:1.5;color:#59625E;max-width:390px}
+
+  /* Product shell --------------------------------------------------- */
+  .app{display:flex;flex-direction:column;flex:1;background:var(--bg);color:var(--fg)}
+  .app-header{
+    flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);
+  }
+  .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--fg)}
+  .brand-mark{width:26px;height:26px;color:var(--primary);flex:none}
+  .brand-name{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+  .data-freshness{display:flex;align-items:center;gap:5px;margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .data-freshness svg{flex:none}
+  .app-main{flex:1;padding:16px 16px 20px;display:flex;flex-direction:column;gap:12px}
+
+  .user-row{display:flex;justify-content:flex-end}
+  .bubble{
+    max-width:85%;margin:0;padding:12px 16px;border-radius:16px 16px 4px 16px;
+    background:var(--primary);color:var(--primary-fg);font-size:15px;line-height:1.5;
+  }
+  .status-line{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .status-line svg{flex:none;margin-top:1px}
+
+  /* Answer card ---------------------------------------------------- */
+  .answer-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .trust-label{
+    display:flex;align-items:flex-start;gap:10px;padding:14px 16px;
+    background:var(--refuse-tint);border-bottom:1px solid #D8DADE;
+  }
+  .trust-glyph{width:22px;height:22px;flex:none;margin-top:2px;color:var(--refuse)}
+  .trust-copy{flex:1;min-width:0}
+  .trust-copy h2{margin:0;font-size:16px;line-height:1.45;font-weight:600;color:var(--refuse)}
+  .trust-copy p{margin:2px 0 0;font-size:14px;line-height:1.55;color:var(--fg)}
+  .help-btn{
+    flex:none;width:44px;height:44px;border:0;border-radius:9999px;background:transparent;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .help-visual{
+    width:32px;height:32px;border-radius:9999px;border:1px solid var(--border-strong);
+    background:var(--surface);display:inline-flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:600;line-height:1;color:var(--refuse);
+  }
+
+  .answer-body{padding:16px;display:flex;flex-direction:column;gap:12px}
+
+  /* Refusal body lives in the neutral dashed gap block. No ❌ glyph,
+     no red, no solid error paragraph. */
+  .refusal-block{
+    border:1.5px dashed var(--gap-border);border-radius:12px;background:var(--surface-muted);
+    padding:14px;display:flex;align-items:flex-start;gap:10px;
+  }
+  .refusal-block > svg{flex:none;margin-top:2px;color:var(--refuse)}
+  .refusal-copy p{margin:0;font-size:15px;line-height:1.6;color:var(--fg)}
+  .refusal-copy p + p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--muted)}
+
+  /* Static destinations — never buttons, never follow-up questions */
+  .suggestions{
+    border-radius:12px;background:var(--surface-muted);padding:14px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .suggestions h3{margin:0;font-size:13px;line-height:1.45;font-weight:600;color:var(--fg)}
+  .suggestions ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .suggestions li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.55;color:var(--fg)}
+  .suggestions li svg{flex:none;margin-top:2px;color:var(--muted)}
+
+  /* Corpus disclosure: native details, collapsed by default, no card fill */
+  .corpus-disclosure{margin-top:2px;border-top:1px solid var(--border);padding-top:2px}
+  .corpus-disclosure summary{
+    min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    cursor:pointer;list-style:none;font-size:13px;line-height:1.45;font-weight:600;color:var(--muted);
+  }
+  .corpus-disclosure summary::-webkit-details-marker{display:none}
+  .corpus-chevron{flex:none;transition:transform .15s ease}
+  .corpus-disclosure[open] .corpus-chevron{transform:rotate(180deg)}
+  .corpus-list{
+    margin:0;padding:0 0 4px 18px;display:flex;flex-direction:column;gap:6px;
+    font-size:14px;line-height:1.55;color:var(--fg);
+  }
+  .corpus-list strong{font-weight:600}
+
+  .answer-foot{
+    border-top:1px solid var(--border);padding:12px 16px;
+    font-size:12px;line-height:1.5;color:var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .corpus-chevron{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="review">
+  <p class="review-kicker">BMad UX Finalize · Key screens</p>
+  <h1 class="review-title">Bề mặt B — Thẻ câu trả lời · Không đủ căn cứ</h1>
+  <p class="review-note">Đây là câu trả lời trung tính, không phải lỗi: không màu đỏ, không glyph ❌ trong thân thẻ. Câu từ chối nằm trong khối nền trung tính viền nét đứt. Gợi ý là văn bản tĩnh, không phải nút và không phải câu hỏi tiếp theo.</p>
+
+  <div class="frame-col">
+    <p class="frame-label">B3 · Mobile 390px — Không đủ căn cứ</p>
+    <div class="frame">
+      <div class="app">
+        <header class="app-header">
+          <a class="brand" href="#">
+            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M12 3v18"/><path d="M5 7h14"/><path d="M7 7l-3 6h6L7 7z"/><path d="M17 7l-3 6h6l-3-6z"/><path d="M8 21h8"/>
+            </svg>
+            <span class="brand-name">Căn Cứ</span>
+          </a>
+          <p class="data-freshness">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Dữ liệu đến 01/10/2026</span>
+          </p>
+        </header>
+
+        <main class="app-main">
+          <h1 class="sr-only">Hỏi đáp</h1>
+
+          <div class="user-row">
+            <p class="bubble">Tôi muốn kết hôn với người nước ngoài tại Sở Tư pháp thì cần thủ tục gì?</p>
+          </div>
+
+          <p class="status-line">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span>Đã tra 6 đoạn trong 3 văn bản · Không tìm thấy quy định trong các văn bản đã tra cứu</span>
+          </p>
+
+          <article class="answer-card" aria-labelledby="trust-heading-refused">
+            <header class="trust-label">
+              <svg class="trust-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>
+              </svg>
+              <div class="trust-copy">
+                <h2 id="trust-heading-refused">Không đủ căn cứ</h2>
+                <p>Không tìm thấy quy định trong các văn bản đã tra cứu về thủ tục kết hôn với người nước ngoài tại Sở Tư pháp.</p>
+              </div>
+              <button class="help-btn" type="button" aria-label="Nhãn này nghĩa là gì?">
+                <span class="help-visual" aria-hidden="true">?</span>
+              </button>
+            </header>
+
+            <div class="answer-body">
+              <section class="refusal-block" aria-label="Nội dung từ chối">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11h6"/></svg>
+                <div class="refusal-copy">
+                  <p>Không tìm thấy quy định trong các văn bản đã tra cứu về thủ tục kết hôn với người nước ngoài tại Sở Tư pháp.</p>
+                  <p>Hệ thống không đưa ra câu trả lời hay con số nào cho câu hỏi này.</p>
+                </div>
+              </section>
+
+              <section class="suggestions" aria-labelledby="suggestions-heading-refused">
+                <h3 id="suggestions-heading-refused">Bạn nên hỏi</h3>
+                <ul>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+                    <span>Sở Tư pháp nơi bạn dự định đăng ký kết hôn</span>
+                  </li>
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>
+                    <span>Luật sư hoặc chuyên viên tư pháp về hôn nhân có yếu tố nước ngoài</span>
+                  </li>
+                </ul>
+              </section>
+
+              <details class="corpus-disclosure">
+                <summary>
+                  <span>Hệ thống đã tra những văn bản nào?</span>
+                  <svg class="corpus-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <ul class="corpus-list">
+                  <li><strong>Bộ luật Dân sự 2015</strong> — quy định chung về quyền nhân thân, hôn nhân và gia đình</li>
+                  <li><strong>Luật Hôn nhân và gia đình 2014</strong> — điều kiện kết hôn</li>
+                  <li><strong>Luật Cư trú 2020</strong> — giấy tờ liên quan đến nơi cư trú</li>
+                </ul>
+              </details>
+            </div>
+
+            <footer class="answer-foot">
+              Thông tin pháp luật, không phải tư vấn pháp lý.
+            </footer>
+          </article>
+        </main>
+      </div>
+    </div>
+    <p class="frame-note">Danh sách văn bản đã tra nằm trong details gốc, mặc định đóng, summary có hit area 44px. Không có gợi ý hỏi tiếp.</p>
+  </div>
+</div>
+
+</body>
+</html>

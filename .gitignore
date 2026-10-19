@@ -17,10 +17,18 @@ out/
 .env
 .env.*
 !.env.example
+*.key
+*.pem
 
 # Large or derived data: re-downloadable (raw) or regenerable (data)
 work/raw/
 work/data/
+
+# Weekly progress reports (local record, not in repo)
+reports/
+
+# Personal learning notes (kept out of the repo)
+python-cho-ts-dev.html
 
 # OS / editor
 .DS_Store

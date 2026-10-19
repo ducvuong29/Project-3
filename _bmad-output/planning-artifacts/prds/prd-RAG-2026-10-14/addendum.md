@@ -13,9 +13,9 @@ This file holds depth for downstream work: architecture, solution design, and ev
   - The Grounding Check, with a model from a different family than the generator, and the labeling. It streams only Claims that passed the check.
   - No LangChain. All models are called via API and chosen by a bake-off in weeks 1–2 (§B).
 - **Supabase is the source of truth:**
-  - Auth: the admin/editor role is a JWT claim. FastAPI verifies the JWT and the role on the upload and delete endpoints.
+  - Auth: every User signs in with Supabase Auth email + password. `profiles.role` is `user` (self sign-up), `editor` or `admin` (granted by an Admin); the role is a JWT claim. `/v1/ask` and the conversation routes require any signed-in role, while FastAPI verifies the JWT and the admin/editor role on the upload and delete endpoints (PRD FR-5).
   - Storage: the original PDFs and the corpus-version snapshot files (§A3).
-  - Postgres: documents and metadata, Chunk text **and embeddings**, eval results and `eval_runs`, and a pipeline log table (Langfuse is optional).
+  - Postgres: documents and metadata, Chunk text **and embeddings**, eval results and `eval_runs`, a pipeline log table (Langfuse is optional), and the per-user conversation history `conversations` + `messages`. RLS is enabled on every table: the two history tables have per-user policies for `authenticated` (`auth.uid() = user_id`); all other tables are deny-by-default. The API's service-role key mediates all access and never reaches the web app; the Storage bucket stays private with signed URLs (PRD FR-20).
 - **Qdrant Cloud free tier is the search index only** (1 GB RAM, 4 GB disk; suspended after 1 week of inactivity, deleted after 4 weeks):
   - One collection with a dense vector and one BM25 sparse vector `sparse_bm25` (`modifier: idf`), plus payload for filters: domain, `effective_date`, `expiry_date` (the question-date window filter, PRD FR-37, architecture AD-18), `lifecycle`, `law_id`, `article_id`. There is no stored effective-status payload: status is computed from the dates for each question.
   - It can be rebuilt from Supabase at any time without re-embedding. A rebuild script and a sync-check script are required (§A3).
@@ -23,7 +23,7 @@ This file holds depth for downstream work: architecture, solution design, and ev
   - Hybrid search uses the Qdrant Query API: `prefetch` a dense query and a sparse query, then fuse with RRF.
 - **Deploy:** Next.js on Vercel. FastAPI on Cloud Run. Render free was rejected because of 30–60 s cold starts.
 - **Contract:** Pydantic models → FastAPI OpenAPI → generated TypeScript types for Next.js (§E).
-- **Authorization model:** anyone can call the question endpoint. Upload and delete require the JWT and the role (PRD FR-5). Document text is passed to the model as data, never as instructions.
+- **Authorization model:** the question endpoint and the conversation routes require a signed-in User (any role); `/domains` and `/articles/{chunk_id}` stay public so the guest home can show domains, samples and the label legend. Upload and delete require the JWT and the admin/editor role (PRD FR-5). Document text is passed to the model as data, never as instructions.
 - **Upload form validation** (PRD FR-6): effective date required; expiry date, if any, after the effective date; if the document number already exists, ask "Thay thế văn bản cũ?" and replace only after the new Document has been processed.
 - **pgvector as fallback:** HNSW on `halfvec` needs pgvector ≥ 0.7, and is capped at 4,000 dimensions for `halfvec` (2,000 for `vector`). Supabase Free has 500 MB of RAM, which limits HNSW index builds. Enable the extension first (Dashboard → Database → Extensions, or `create extension vector;`). `select extversion from pg_extension where extname='vector'` returned no row on 2026-10-15, which means not enabled yet.
 - **Corpus version traps:** BLDS 2005 and Luật HNGĐ 2000 stay in the Corpus on purpose, to measure wrong-old-law answers (SM-6).
@@ -367,7 +367,7 @@ Savings, largest first: stage cache (≈ 11.7 USD), DeepSeek off-peak (≈ 10.6)
 - **Rate limiting and a cost cap:** not required (owner decision). Only the runbook note in §H.
 - **Render free for the backend:** 30–60 s cold starts.
 - **LangChain:** not used. The pipeline is written directly.
-- **User-private stores and Notebooks** (per-user collections, RLS isolation, fusion across collections): removed from the scope on 2026-10-15/16 to keep one Corpus with an accountable uploader per Document.
+- **User-private document stores and Notebooks** (per-user collections, RLS isolation for Documents, fusion across collections): removed from the scope on 2026-10-15/16 to keep one Corpus with an accountable uploader per Document. Conversation history is the one per-user data set and does use RLS isolation (PRD FR-20).
 - **Licences to avoid copying from** if the app is deployed later:
   - RAG_Techniques: non-commercial.
   - MaxKB: GPL-3.0.
@@ -397,6 +397,8 @@ Savings, largest first: stage cache (≈ 11.7 USD), DeepSeek off-peak (≈ 10.6)
 - Set a spending alert on the provider dashboards. This is a runbook note only, not a product requirement and not a cost cap.
 
 ## Changelog
+
+- **2026-10-19 (b) — auth, server-side history and per-user RLS** (owner-approved, from UX session ux-RAG-2026-10-19). §A: asking requires a signed-in Supabase account; conversations/messages are stored in Postgres with per-user RLS, all other tables deny-by-default; the service-role key stays server-side. §F: the per-user exception for history is recorded. No ladder or evaluation decision changed.
 
 - **2026-10-19 — frozen question-set counts and recalculated cost table.** §E1 fills the tier counts and the Civil–Family strata from the frozen set (1,566 items: Dev 527 / Test 1,039 / smoke 24; Civil–Family 672: Dev 231 / Test 441). §E5 is recalculated from the same counts: LLM rows use the Civil–Family slice, retrieval rows the full Dev side; totals ≈ 60.2 USD unoptimized / ≈ 26.7 optimized, reserve ≈ 75.3 / ≈ 33.4 (estimates; token and price assumptions unchanged). No decision changed.
   - **Post-D2 review fixes:** §A3 states the eval Document set (all 49 manifest Documents) and the 2026-10-19 question-set freeze; §E2 replaces the 75–80/±9 statement with the frozen 106 (43 / 63; 40 in the Civil–Family slice = 16 / 24) and leaves the SM-2 scope (24 CF, CI ≈ ±14, or 63 Test, CI ≈ ±9) to the user; §E5 row D now states its two run-count bases and records the 40-run alternative (D = 5.6 / 1.8, total 51.8 / 24.0, reserve 64.8 / 30.0) as a user decision. No decision changed.
