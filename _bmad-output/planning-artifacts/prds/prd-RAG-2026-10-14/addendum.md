@@ -24,7 +24,7 @@ This file holds depth for downstream work: architecture, solution design, and ev
 - **Deploy:** Next.js on Vercel. FastAPI on Cloud Run. Render free was rejected because of 30–60 s cold starts.
 - **Contract:** Pydantic models → FastAPI OpenAPI → generated TypeScript types for Next.js (§E).
 - **Authorization model:** the question endpoint and the conversation routes require a signed-in User (any role); `/domains` and `/articles/{chunk_id}` stay public so the guest home can show domains, samples and the label legend. Upload and delete require the JWT and the admin/editor role (PRD FR-5). Document text is passed to the model as data, never as instructions.
-- **Upload form validation** (PRD FR-6): effective date required; expiry date, if any, after the effective date; if the document number already exists, ask "Thay thế văn bản cũ?" and replace only after the new Document has been processed.
+- **Upload form validation** (PRD FR-6): title, document number, effective date, domain, document type (loại văn bản) and issue date (ngày ban hành) required; expiry date, if any, after the effective date; if the document number already exists, ask "Thay thế văn bản cũ?" and replace only after the new Document has been processed.
 - **pgvector as fallback:** HNSW on `halfvec` needs pgvector ≥ 0.7, and is capped at 4,000 dimensions for `halfvec` (2,000 for `vector`). Supabase Free has 500 MB of RAM, which limits HNSW index builds. Enable the extension first (Dashboard → Database → Extensions, or `create extension vector;`). `select extversion from pg_extension where extname='vector'` returned no row on 2026-10-15, which means not enabled yet.
 - **Corpus version traps:** BLDS 2005 and Luật HNGĐ 2000 stay in the Corpus on purpose, to measure wrong-old-law answers (SM-6).
 - **Scale practices:**
@@ -100,7 +100,7 @@ with `k1`, `b` and `avgdl` kept **per collection**. Sending raw term counts woul
 
 ### A3. Corpus freeze, rebuild and sync check
 
-- **Git prerequisite (2026-10-18):** the project folder is not a git repository yet. Initialise one and commit before the first freeze (PRD OQ15). Until then every "git tag" below is replaced by a SHA-256 manifest of the corpus manifest and the question and split files (path, SHA-256, timestamp), and the manifest's own hash is stored in `corpus_versions` and in the run record.
+- **Git state (updated 2026-10-20):** the repository was initialised and committed on 2026-10-19 (PRD OQ15 resolved). Git tags are the freeze record; the SHA-256 manifest of the corpus manifest and the question and split files (path, SHA-256, timestamp, its own hash stored in `corpus_versions` and in the run record) remains the contingency.
 - **Freeze mechanism (designed):** a corpus version is a Qdrant snapshot, a git tag of the manifest (or that SHA-256 manifest), and a name. Afterwards Admins may keep uploading. Evaluation runs name the version, and the snapshot is restored into a separate collection for the run `[ASSUMPTION]`. The same endpoint and Rung config are used (PRD FR-24).
 - **Snapshot kept in Supabase Storage (decision 2026-10-16).** Most of the retrieval state lives in Qdrant, so the snapshot stays part of the freeze. The snapshot file is also uploaded to Supabase Storage, because deleting the free cluster would otherwise lose it. A freeze is complete only when the file is uploaded and its checksum recorded. **Fallback:** rebuild from Supabase into the named collection, accepted only if the fingerprint matches. A review had recommended dropping the snapshot; the owner kept it (§F). Supabase Free caps a file at 50 MB: if a snapshot is larger, compress or split it, and check this in week 2 with the restore round trip.
 - **Eval Document set: all 49 manifest Documents** (decided 2026-10-18; PRD OQ11/FR-39). The v3 question set was frozen on 2026-10-19 (1,566 items, `work/questions/eval_v2/FREEZE.sha256`); the corpus freeze date itself is still open (PRD OQ11).
@@ -232,16 +232,16 @@ The earlier Node/TS-vs-Python comparison is kept below as the evidence behind th
 2. Derived items inherit the cluster and side of their source: paraphrases (`paraphrase_of`), the turns of one follow-up conversation, version pairs.
 3. Clusters are assigned to sides by a seeded shuffle stratified by `answerability` and `type`. The scarce trust strata (unanswerable, partial, version, compare/exception) are split about half and half so the Test side can report them.
 4. Outputs: `split_manifest.json` (question id → side, cluster id), the seed, the script hash, and the file's SHA-256, all committed. The verification script fails on any shared gold Article, shared cluster, near-duplicate pair across the boundary, or smoke item outside Dev.
-5. Freezing: the split is tagged in git; the Test tier refuses to run without the `freeze-test-*` tag (architecture AD-15). The project is not a git repository yet: initialise one first, and until then record the freeze as a SHA-256 manifest of the split and question files, which the Test tier accepts in place of the tag (architecture AD-10).
+5. Freezing: the split is tagged in git; the Test tier refuses to run without the `freeze-test-*` tag (architecture AD-15), with the SHA-256 manifest of the split and question files accepted in place of the tag as the contingency (architecture AD-10).
 
 Bootstrap resampling for retrieval is by cluster, because the effective sample is about 40% smaller than the question count.
 
 | Tier | Questions | LLM calls | Runs | Count |
 |---|---|---|---|---|
 | Smoke | 20–30 from the Civil–Family slice of the Dev side, stratified (ALQAC, unanswerable, version, compare/exception, partial, everyday, follow-up), ids frozen | none in the retrieval-only form; yes in the end-to-end form | every change; end-to-end only when generation, grounding or prompts change | 24 (ids frozen) |
-| Dev | retrieval stages: all 527 Dev-side questions; LLM stages: the 231 Civil–Family Dev items (PRD FR-39) | yes (Civil–Family slice only) | Rung milestones (full ladder) | 527 retrieval / 231 LLM |
+| Dev | retrieval stages: all 527 Dev-side questions; LLM stages: the 231 Civil–Family Dev items plus the 27 Dev unanswerable items outside the slice (SM-2, OD-3) | yes | Rung milestones (full ladder) | 527 retrieval / 258 LLM |
 | Retrieval gate | the full Dev side (527 questions) | none (`stop_after=retrieve`, cached split) | every change, nightly | 527 |
-| Test | retrieval: all 1,039 Test-side questions; LLM stages: the 441 Civil–Family Test items | yes (Civil–Family slice only) | once, retrieval included (PRD FR-29) | 1,039 retrieval / 441 LLM |
+| Test | retrieval: all 1,039 Test-side questions; LLM stages: the 441 Civil–Family Test items plus the 39 Test unanswerable items outside the slice (SM-2, OD-3) | yes | once, retrieval included (PRD FR-29) | 1,039 retrieval / 480 LLM |
 
 **Legal reference date and scopes (decided 2026-10-18, PRD FR-39).** The set describes the law as of 2025-06-01; every frozen item carries an explicit `question_date`. Retrieval-only runs use every question (Dev 527, Test 1,039); runs that call an LLM use the Civil–Family slice (672 items: Dev 231, Test 441), whose Test trust strata are 24 unanswerable, 23 partial, 22 exception, 22 version and 18 compare items. Version items also carry a `retrieval_expectation` (Documents/Articles that must or must not appear as current law), scored with no LLM call at `stop_after=retrieve`.
 
@@ -287,7 +287,7 @@ Bootstrap resampling for retrieval is by cluster, because the effective sample i
 - A zero-event result is written "0/N, upper bound ≈ 3/N (rule of three)", never "= 0".
 - Per-stratum results (version, compare/exception, partial, follow-up, paraphrase) are descriptive. Comparing adjacent Rungs is supported only on the retrieval gate and on pooled trust metrics.
 - Claiming SM-1 ≤ 5% needs about 400 human-graded Claims (11 unsupported in 400 has a Wilson upper bound ≈ 4.9%; 7 in 250 stays above 5%). At about 4–6 Claims per answer that is roughly 70–100 answers. With fewer, SM-1 is reported with its CI and not claimed.
-- Unanswerable: the frozen set has 106 items (Dev 43 / Test 63), with 40 in the Civil–Family slice (Dev 16 / Test 24). The final SM-2 scope is a user decision: on the 24 Civil–Family Test items the Wilson 95% CI at p ≈ 0.85 is about ±14 points (descriptive only, not enough to separate close Rungs); on all 63 Test items it is about ±9 points, but that needs LLM evaluation beyond the Civil–Family slice (FR-39) and a recost. Neither scope is chosen here.
+- Unanswerable: the frozen set has 106 items (Dev 43 / Test 63), with 40 in the Civil–Family slice (Dev 16 / Test 24). **SM-2 scope (decided 2026-10-20):** all 63 Test items (Wilson 95% CI at p ≈ 0.85 about ±9 points) plus the 43 Dev items for tuning — a scoped exception to the FR-39 Civil–Family LLM scope, recosted in §E5.
 - The checker–human mismatch check (switch trigger in §B) needs at least 150 labelled Claims in week 2 for about ±7 points.
 
 ### E3. Latency measurement (PRD NFR-2)
@@ -338,6 +338,8 @@ Assumptions, measured at the week-4 checkpoint (all `[ASSUMPTION]` until then): 
 | R | Retries for JSON or empty output (about 8% of LLM spend) | 3.4 | 1.4 | |
 | | **Total** | **60.2** | **26.7** | |
 | | **With a 25% reserve** | **75.3** | **33.4** | PRD budget 20–30 USD: unoptimized is over; optimized is 26.7 before the reserve and 33.4 with it (was 51.1 / 23.2, reserve 63.9 / 29.0, on the 2026-10-18 counts) |
+
+**SM-2 scope (decided 2026-10-20):** SM-2 runs on all unanswerable items (Dev 43, Test 63), adding ≈ 39 Test + 27 Dev item-runs outside the Civil–Family slice across the compared arms (V3, V5a/V5b, B0, B_prompt; B_thr replays V3) — an estimated **≈ 5 USD** on top of the table (scoped FR-39 exception).
 
 **Open decision — row D basis (user decision, not chosen here).** The unoptimized value assumes 100 full LLM smoke runs (24 × 100 × 0.005833 = 14.0); the optimized value assumes the 60-run cached schedule (24 × 40 × 0.00469 = 4.5), so the two columns use different run counts. If the plan is 40 full runs (60 cached for both columns), row D becomes **5.6 / 1.8**, the total **51.8 / 24.0**, and the 25% reserve **64.8 / 30.0** (estimates). Choosing the 100-run or 40-run basis is left to the user.
 
@@ -397,6 +399,8 @@ Savings, largest first: stage cache (≈ 11.7 USD), DeepSeek off-peak (≈ 10.6)
 - Set a spending alert on the provider dashboards. This is a runbook note only, not a product requirement and not a cost cap.
 
 ## Changelog
+
+- **2026-10-20 — sync after the epic-review session.** §A3/§E1: the repository exists (init 2026-10-19); git tags primary, SHA-256 manifest contingency. PRD FR-6 metadata (PRD) gains document type, issue date and optional test questions (`doc_search_checks`); account deletion uses the Supabase Auth service-role flow; the FR-18 clarifying question is a terminal `clarify` event (PRD §14 has the full entry). SM-2 scope decided: all 63 Test unanswerable items (scoped FR-39 exception; §E1/§E2/§E5 updated).
 
 - **2026-10-19 (b) — auth, server-side history and per-user RLS** (owner-approved, from UX session ux-RAG-2026-10-19). §A: asking requires a signed-in Supabase account; conversations/messages are stored in Postgres with per-user RLS, all other tables deny-by-default; the service-role key stays server-side. §F: the per-user exception for history is recorded. No ladder or evaluation decision changed.
 

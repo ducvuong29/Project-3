@@ -12,7 +12,7 @@ Builds a RAG system for Vietnamese law that only shows grounded claims, with ✅
 - Keep planning docs consistent: when a decision changes, update the compass, PRD/addendum and ADs together. Never edit planning docs or `work/corpus/manifest.csv` without the owner's approval.
 - Never modify frozen eval artifacts — `questions/eval_v2/master.json`, `dev.json`, `test.json`, `smoke.json`, `split_manifest.json` — regenerate via `scripts/eval_v2/` and re-freeze instead.
 - Never republish or paraphrase ALQAC questions; only self-written questions, scripts and ID mappings may be published (FR-30).
-- Tune only on the dev split; the test split runs exactly once, in the final Project 3 run, including retrieval (FR-29).
+- Tune only on the dev split; the test split runs exactly once, in the final Project 3 run, including retrieval (FR-29) — once per confirmatory experiment/corpus version: the separate thesis-phase experiment on corpus v2 may retrieve over the full pool including the Test side (retrieval-only, no LLM; owner decision 2026-10-21).
 
 ## Where things are
 

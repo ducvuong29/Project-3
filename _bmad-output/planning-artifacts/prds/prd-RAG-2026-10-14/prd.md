@@ -2,7 +2,7 @@
 title: "PRD: Vietnamese Legal RAG with Trust Labels"
 status: final
 created: 2026-10-14
-updated: 2026-10-19
+updated: 2026-10-20
 ---
 
 # PRD: Vietnamese Legal RAG with Trust Labels
@@ -47,7 +47,7 @@ This PRD defines what the product must do for its users and how success is measu
 
 - **Functional:** when I face a civil or family-law situation, I want to know what the law says about *my* specific questions, with the exact Article, so that I can act, or know what to ask a lawyer or a court.
 - **Emotional:** I want to know which parts of an answer I can rely on, so that I am not misled into acting on something the law does not say.
-- **Admin/editor (accountable maintainer):** when the law changes, I want to add, replace or remove a Document with its document number, effective date, expiry date (if it has ended) and domain, so that answers follow the right text and every Document has a named person accountable for it.
+- **Admin/editor (accountable maintainer):** when the law changes, I want to add, replace or remove a Document with its mandatory metadata (title, document number, document type, issue date, effective date, expiry date (if it has ended) and domain — FR-6), so that answers follow the right text and every Document has a named person accountable for it.
 - **Builder/academic (Vượng):** I want to show, with pre-specified metrics and honest uncertainty, how much each RAG technique improves honesty and accuracy, and what each one costs.
 - **Organization (secondary):** when we build RAG on our own normative documents (regulations, internal rules), we want a method and tools that tell us how honest the system is before we deploy it.
 - **Researcher (secondary):** I want a Vietnamese evaluation set and scripts for honesty: grounding, refusal and citation.
@@ -74,7 +74,7 @@ This PRD defines what the product must do for its users and how success is measu
        - The court fee itself is now answerable: Nghị quyết 326/2016 was a scan until 2026-10-18 and has been replaced by a text-layer copy (FR-1), so the earlier fee example no longer shows a gap.
     4. "Does the house I bought before marriage have to be split?" → ✅ *Đủ căn cứ*. It is separate property. The answer cites the Article and states the exception explicitly.
   - **Climax:** at question 4, Lan sees the rule and also the exception that could change it. Across all four answers, she knows which parts to rely on and which question to take to the court.
-  - **Resolution:** her conversation history stays in her own browser (FR-20).
+  - **Resolution:** her conversation history is stored server-side under her account (FR-20).
   - **Edge case:** she narrows the filter to "Hôn nhân và gia đình" and asks about a labor-law matter. The answer says no provision was found in the Documents searched, and the Gap Statement names the filter, so she can widen it (FR-31).
   - Realizes FR-10 through FR-18, FR-20, FR-21 and FR-31.
   - **Revision 2026-10-19:** sign-in is now required to ask. Lan taps a sample question or the composer while signed out, signs in, and returns to the exact question prefilled (not auto-sent). Her conversation history is stored server-side under her account (FR-20) instead of in her browser. The guest home still shows the product name, the data date, sample questions and the label legend.
@@ -83,7 +83,7 @@ This PRD defines what the product must do for its users and how success is measu
   - **Persona + context:** a month later, a new decree affects child support. Vượng reads about it in the news. It is not in the Corpus.
   - **Path:**
     1. He signs in. The backend verifies his JWT and his admin role.
-    2. He uploads the decree's text PDF and fills the mandatory metadata: document number, effective date and domain. The Effective Status is not typed in; it is computed from the dates (FR-8).
+    2. He uploads the decree's text PDF and fills the mandatory metadata: title, document number, document type, issue date, effective date and domain (FR-6). The Effective Status is not typed in; it is computed from the dates (FR-8).
     3. He first enters an expiry date earlier than the effective date. The form refuses it. He corrects the date.
     4. The document number already exists, because the decree replaces an older one. The form asks "Thay thế văn bản cũ?" He confirms.
     5. When processing finishes, the new Document is searchable and the old one is gone from search.
@@ -104,9 +104,9 @@ This PRD defines what the product must do for its users and how success is measu
   - It starts from the 49 verified Vietnamese legal Documents in `manifest.csv` (all with a text layer since 2026-10-18; the 6 former scans were replaced by text-layer copies, FR-1) across 12 legal domains (including Civil, Family, Criminal, Labor and Cybersecurity), seeded with the metadata in `manifest.csv`.
   - Only Admins change it (FR-5, FR-6, FR-9). Evaluation uses a named, frozen **corpus version** (FR-3).
   - **Evaluation and demos focus on Civil and Family law.** Retrieval-only evaluation (no LLM call) runs on every question of all domains; evaluation that calls an LLM runs on the Civil–Family slice (FR-39).
-  - **Legal reference date:** the evaluation set and the eval corpus describe the law **as of 2025-06-01** (FR-39). Demos state this date.
+  - **Legal reference date:** the evaluation set and the eval corpus describe the law **as of 2025-06-01** (FR-39) — the evaluation reference date only. The UI/demo corpus data date is backend-supplied and separate (decided 2026-10-20: placeholder 01/10/2026, finalized ~2–3 weeks later).
   - "Verified" means the text and Article counts were checked by the Operator against the source PDFs, not reviewed by a legal professional.
-- **Corpus version** — a named snapshot of the Corpus (index snapshot, whose file is also kept in Supabase Storage, plus a git-tagged manifest, or a SHA-256 freeze manifest until the project is a git repository) that evaluation runs against (FR-3). If the snapshot is unusable, a rebuild from Supabase checked against the version's fingerprint is the fallback. Every answer records the corpus version it used (FR-32).
+- **Corpus version** — a named snapshot of the Corpus (index snapshot, whose file is also kept in Supabase Storage, plus a git-tagged manifest, with the SHA-256 freeze manifest as the contingency) that evaluation runs against (FR-3). If the snapshot is unusable, a rebuild from Supabase checked against the version's fingerprint is the fallback. Every answer records the corpus version it used (FR-32).
 - **Searchable Documents** — what a Question searches: the whole Corpus, or the Documents of the chosen domain (FR-31).
 - **Domain (lĩnh vực)** — the legal field an Admin assigns to a Document. Users can filter by it; the default is "Tất cả".
 - **User** — a person with an account (email + password, self sign-up, role `user`) who asks Questions. Sign-in is required to ask; the guest home is public.
@@ -131,7 +131,7 @@ This PRD defines what the product must do for its users and how success is measu
 - **Ablation Ladder / Rung** — the ordered, **cumulative** pipeline variants (§4). Each Rung adds one component to the previous Rung, and the secondary factors that change with it are recorded.
 - **Baseline Arm** — a comparison variant outside the ladder: B0 closed-book, B1 commercial system (manual case study), B2 general chatbot, B-thr retrieval-score threshold refusal, B-prompt prompt-only abstention (§4, FR-38).
 - **Dev Set / Test Set** — the question sets in `work/questions/`, split by Article cluster (FR-30). All tuning uses the Dev Set. The Test Set is locked. The split in the files today leaks and is redone before any reported number (FR-30). Tiers: FR-33.
-- **Unanswerable Set** — the stratified set of Questions with no supporting provision in the Corpus (subtypes in FR-36), used for SM-2. Target ≈ 75–80; frozen set **106** whole-set (Dev 43 / Test 63), **40** in the Civil–Family slice (Dev 16 / Test 24).
+- **Unanswerable Set** — the stratified set of Questions with no supporting provision in the Corpus (subtypes in FR-36), used for SM-2. Original target ≈ 75–80, superseded; frozen set **106** whole-set (Dev 43 / Test 63), **40** in the Civil–Family slice (Dev 16 / Test 24).
 - **Project 3 / Thesis phase** — the 10-week IT3943 build, and the 5–6 week follow-on (§7, §9).
 - **Known-exceptions list** — the recorded Corpus Documents that are not fully indexed, each with its reason (FR-1).
 - **Degraded** — a flag on an answer record when reranking was skipped (FR-23).
@@ -196,6 +196,7 @@ The ladder is **cumulative**. Each Rung adds one component to the previous Rung.
 - Every Document in `manifest.csv` is indexed after the seed ingest, except entries on a **known-exceptions list**. Each exception records its reason. Current list:
   - **Former scans (resolved 2026-10-18):** the 6 scanned files (including Nghị quyết 326/2016 on court fees) were replaced by text-layer copies, five from Công báo and one (NQ 326/2016) from an unofficial mirror checked against the official scan. The scans are kept in `raw/pdfs/_scans_original/`. No OCR is needed. Questions deferred because of them (e.g. sup-008, sup-021) are re-checked.
   - **BLDS 2005:** 775 of 777 Articles are indexed, because of a defect in the source PDF.
+  - **283/2026/NĐ-CP (added 2026-10-21):** 66 Articles are indexed; Điều 17 and Điều 67 are missing from the index, the official copy is image-only, and some provisions carry later effective dates.
 - The seed ingest uses the same processing path as an Admin upload (FR-6), with the metadata read from the manifest.
 - The Article count per indexed Document matches the Operator-verified count, or the difference is on the known-exceptions list.
 - Re-ingesting an unchanged file creates no new Chunks.
@@ -205,12 +206,13 @@ The system splits a Document along Part / Chapter / Section / Article / Clause. 
 **Consequences (testable):**
 - Every Chunk maps to at least one `(law_id, article_id)`.
 - Only intentionally merged tiny Articles may span more than one Article, and each merge is recorded.
+- The eval-only `fixed` layout (token windows that may span Articles) is exempt from the merged-Article rule; each `fixed` Chunk records every `(law_id, article_id)` its window covers. It is never a product layout — the product serves `article_bc` (owner-approved 2026-10-21).
 - Retrieval, generation and the Grounding Check use one code path for all Documents.
 
 #### FR-3: Corpus is changed only by Admins and frozen by version for evaluation
 **Consequences (testable):**
 - No User action can change Documents or Chunks. Only the Admin endpoints of FR-5 can.
-- **Git prerequisite (recorded 2026-10-18):** the project folder is **not a git repository yet**. A git repository must be initialised (and the current files committed) before the first freeze (OQ15). Until then, every "freeze by git tag" in this PRD and the addendum is recorded instead by a **SHA-256 manifest** of the question and corpus files (path, SHA-256, timestamp), whose own hash is stored in the run record.
+- **Git state (updated 2026-10-20):** the repository was initialised and committed on 2026-10-19 (OQ15 resolved). Git tags are the primary freeze record; the **SHA-256 manifest** of the question and corpus files (path, SHA-256, timestamp), whose own hash is stored in the run record, remains as the contingency.
 - **Freeze mechanism:** a corpus version is a Qdrant snapshot, a git tag of the manifest (or the SHA-256 manifest above), and a name. After a version is frozen, Admins may keep uploading, and evaluation runs against the named version only.
 - **The snapshot file is also stored in Supabase Storage**, so deleting the free Qdrant cluster does not lose it. **Fallback:** if the snapshot is missing or fails to restore, the index is rebuilt from Supabase and accepted only if its fingerprint matches the version's recorded fingerprint.
 - An evaluation run records the corpus version. It fails if the index it queries does not match the version's recorded fingerprint.
@@ -225,14 +227,14 @@ The system splits a Document along Part / Chapter / Section / Article / Clause. 
 ### 5.2 Admin Upload and Document Management
 
 **Description:** only logged-in Admins and Editors upload PDFs, so every Document has an accountable person.
-- Each upload carries mandatory metadata: document number (số hiệu), effective date and domain (lĩnh vực). An expiry date and the successor's document number (`replaced_by`) are entered when the Document has ended.
+- Each upload carries mandatory metadata: title (tên văn bản), document number (số hiệu), effective date, domain (lĩnh vực), document type (loại văn bản) and issue date (ngày ban hành). An expiry date and the successor's document number (`replaced_by`) are entered when the Document has ended.
 - Admins can also delete Documents.
 - Ordinary Users never upload. Users cannot ask about their own private documents (a recorded tradeoff, §9.3).
 
 Realizes UJ-2.
 
 #### FR-5: Sign-in, roles and route access
-Everyone signs in with Supabase Auth (email + password). `profiles.role` is `user` (self sign-up), `editor` or `admin` (granted by an Admin). The role is a claim in the JWT.
+Everyone signs in with Supabase Auth (email + password). `profiles.role` is `user` (self sign-up), `editor` or `admin` (granted by an Admin). The role travels in the JWT as `app_metadata.user_role` (Supabase reserves the top-level `role` claim for `authenticated`; owner-approved 2026-10-20).
 **Consequences (testable):**
 - **To ask:** `/v1/ask` and the conversation routes require a valid JWT of any signed-in role. An anonymous request is rejected with a sign-in prompt.
 - **To administer:** the backend verifies the JWT and the role on every upload and delete request. A request with no valid JWT is rejected, and so is one without the admin or editor role. An automated test covers anonymous, signed-in user, editor and admin callers.
@@ -243,7 +245,7 @@ Everyone signs in with Supabase Auth (email + password). `profiles.role` is `use
 #### FR-6: Upload a text PDF with mandatory metadata
 An Admin can upload a PDF with a text layer, up to **50 MB** `[ASSUMPTION: limit carried over]`, together with its metadata.
 **Consequences (testable):**
-- **Mandatory metadata:** document number, effective date and domain. Optional: expiry date (the last day the Document was in force) and `replaced_by` (the successor's document number). The Effective Status is not entered; it is computed from these dates (FR-8, FR-37). A `replaced_by` without an expiry date is refused `[ASSUMPTION]`. The form refuses a submission with a mandatory field missing.
+- **Mandatory metadata:** title (tên văn bản), document number, effective date, domain, document type (loại văn bản) and issue date (ngày ban hành). Optional: expiry date (the last day the Document was in force), `replaced_by` (the successor's document number), and two test questions (câu kiểm thử) run automatically after ingest to feed the per-document search-check badge on the Documents page (decided 2026-10-20; architecture `doc_search_checks`). Optional for legal succession: `succeeds_law_id` (the document number of the law this Document succeeds) together with that old law's expiry date — on success, one transaction sets `old.replaced_by = new.law_id`, `old.expiry_date` and marks the new Document ready (owner-approved 2026-10-21). The Effective Status is not entered; it is computed from these dates (FR-8, FR-37). A `replaced_by` without an expiry date is refused `[ASSUMPTION]`. The form refuses a submission with a mandatory field missing.
 - **Date validation:** the effective date is required. An expiry date, if given, must be after the effective date.
 - **Existing document number:** the form asks "Thay thế văn bản cũ?". If the Admin confirms, the new Document replaces the old one only after the new one has been processed successfully, and a failed replacement leaves the old Document untouched `[ASSUMPTION]`. If the Admin declines, nothing changes.
 - **Size:** a file over 50 MB is rejected before processing, with a message stating the limit.
@@ -272,7 +274,7 @@ An Admin can upload a PDF with a text layer, up to **50 MB** `[ASSUMPTION: limit
 #### FR-9: Manage Documents (list and delete)
 An Admin can list Documents and delete them.
 **Consequences (testable):**
-- After deletion, the Document's file, Chunks and index points are removed, and the Document never appears in new retrieval or new Citations.
+- After deletion, the Document's file, Chunks and index points are removed, and the Document never appears in new retrieval or new Citations. A Document that is a member of a frozen corpus version is tombstoned instead of physically deleted: `deleted_at` is set and its index points are retired, while rows, Chunks and file stay until no frozen version references it (FR-3; owner-approved 2026-10-21).
 - Past answers keep their text and Trust Summary in the User's server-side history (FR-20). A Citation to a deleted Document is shown as "Tài liệu đã bị xóa" and cannot be opened. `[ASSUMPTION: history keeps the answer text]`
 
 #### FR-10a: Protect against instructions inside uploaded Documents
@@ -383,7 +385,7 @@ Realizes UJ-1.
 #### FR-18: Choose the law version (explicit signals only in Project 3)
 **Consequences (testable):**
 - **No time signal:** the question date is today (in evaluation, the item's `question_date`, FR-37). Only Documents *in force* on that date may be cited, and the search index excludes the others from retrieval.
-- **Explicit signal** (a stated year, or the name of an old law): the matching repealed version is used. This is the only way a Document not in force on the question date reaches an answer, as historical context with a Version Note. The question date decides which version is *current*; it never switches text signals off, so an explicit signal is honored whether or not a `question_date` was supplied (changed 2026-10-18: the earlier rule made every dated eval item unable to test old-law questions). Signal detection is rule-based (law names, years and document numbers from the manifest), so it is scorable at `stop_after=retrieve` with no LLM call. A Version Note and a suggested follow-up about current law are shown.
+- **Explicit signal** (a stated year, or the name of an old law): the matching repealed version is used. This is the only way a Document not in force on the question date reaches an answer, as historical context with a Version Note. The question date decides which version is *current*; it never switches text signals off, so an explicit signal is honored whether or not a `question_date` was supplied (changed 2026-10-18: the earlier rule made every dated eval item unable to test old-law questions). Signal detection is rule-based (law names, years and document numbers from the manifest), so it is scorable at `stop_after=retrieve` with no LLM call. Project 3 detector rule `[ASSUMPTION, owner-approved 2026-10-22]`: a year is a version signal only next to a law name or a document number — a bare year or a year tied to a personal event ("tôi cưới năm 2000") is not a signal. A Version Note and a suggested follow-up about current law are shown.
 - **Clarifying question:** asked only when the versions differ on the point asked *and* the explicit signal is ambiguous.
 - **Not yet in force:** a *not yet in force* Document is never presented as current law. When cited, its Citation carries a note that it takes effect on its effective date, and the provision currently in force is preferred when one exists. `[ASSUMPTION: citation behavior]`
 - **Same law in two places:** *Removed 2026-10-16:* there are no user-uploaded copies. A new upload with an existing document number triggers the replace prompt (FR-6).
@@ -394,7 +396,7 @@ Realizes UJ-1.
 
 #### FR-19: Follow-up questions (minimal in Project 3)
 **Consequences (testable):**
-- The client sends the last 3 turns with each Question, or the server reads them from the stored conversation (FR-20). Conversation history is persisted server-side but is display-only: earlier answers are never a source for the Grounding Check.
+- The client sends the last 3 turns with each Question — client-sent is authoritative for Project 3 (owner-approved 2026-10-22; the stored conversation is display/persistence only). Conversation history is persisted server-side but is display-only: earlier answers are never a source for the Grounding Check.
 - **Until V4 lands:** `[ASSUMPTION]`
   - Retrieval uses the current Question concatenated with the previous User Questions from the last 3 turns.
   - Earlier answers are never a source for the Grounding Check.
@@ -406,7 +408,7 @@ A signed-in User can see and reopen their past conversations from any device. Hi
 **Consequences (testable):**
 - **Stored per message:** every user Question and every answer message stores the Answer Status (the ✅/⚠️/❌ label), the displayed Citations and `corpus_as_of` (the legal data date, FR-39).
 - **Old answers are not re-run:** opening an old conversation displays the stored answer and never re-runs retrieval or generation. An old answer shows "Trả lời ngày … · dữ liệu đến …" and a "Hỏi lại với dữ liệu mới" button; the button starts a new Question.
-- **Deletion:** a User can delete one conversation, all history, or their account. Deletion also removes or anonymizes the corresponding debug log rows (`pipeline_log`), so a deleted conversation cannot be read back from logs.
+- **Deletion:** a User can delete one conversation, all history, or their account. Account deletion uses the Supabase Auth service-role flow: an authenticated API call mediated with the service role deletes the auth user, the profile and the conversations/messages, and the client is then signed out and redirected to the guest home (decided 2026-10-20). Deletion also removes or anonymizes the corresponding debug log rows (`pipeline_log`), so a deleted conversation cannot be read back from logs.
 - **Access control:** RLS is enabled on every table. `conversations` and `messages` have per-user policies for the `authenticated` role (`auth.uid() = user_id`); all other tables keep no policy for `anon` or `authenticated` (deny-by-default). The API's service-role key mediates all access, and the web app never holds it. The Storage bucket stays private with signed URLs.
 - **Privacy:** there is no Admin screen for reading user conversations. Admin tooling reads Documents, jobs and evaluation data only.
 - **Isolation test:** an automated test shows that user A cannot read, list or delete user B's conversations or messages.
@@ -491,9 +493,9 @@ Three graders are used: **the author (Vượng), one other human grader (a class
 #### FR-29: Protect the Test Set
 **Consequences (testable):**
 - **Confirmatory run:** the Test Set is run once at the end of Project 3 on corpus v1, **retrieval included**: no Test retrieval run happens before it. This is the one confirmatory run for the Project 3 claims.
-- **Thesis-phase run:** a second run at the end of the thesis phase uses corpus v2 and the thesis-phase pipeline. It is reported **as a separate experiment**, not as a repeat.
+- **Thesis-phase run:** a second run at the end of the thesis phase uses corpus v2 and the thesis-phase pipeline. It is reported **as a separate experiment**, not as a repeat. Retrieval in this experiment covers the full question pool, including the Project 3 Test side (retrieval-only); LLM/answer generation runs only on the thesis Test sets. "The Test Set runs once" therefore means once per confirmatory experiment/corpus version (owner decision 2026-10-21).
 - **Tuning:** all tuning uses the Dev Set.
-- **Freezing:** the Dev/Test boundary (as re-split by Article cluster, FR-30) and the target set are frozen with a git tag and timestamp before the first Test run. The project is not a git repository yet: initialise one first, and until then record the freeze as a SHA-256 manifest (FR-3).
+- **Freezing:** the Dev/Test boundary (as re-split by Article cluster, FR-30) and the target set are frozen with a git tag and timestamp before the first Test run; the SHA-256 manifest remains the contingency (FR-3, OQ15 resolved).
 
 #### FR-30: Split and freeze the evaluation sets
 **Consequences (testable):**
@@ -505,7 +507,7 @@ Three graders are used: **the author (Vượng), one other human grader (a class
   - Subtypes: out_of_corpus, near_miss, false_premise, not_legal (FR-36), with items on both sides of the split.
   - The version Questions are kept as their own stratum.
 - **Draft sets need human review:** new Questions are drafted by an agent into `work/questions/v2_drafts/` with `review_status = draft`. A draft enters a tier only after a human has reviewed it.
-- **Frozen item lists:** the split is frozen by git tag (or the SHA-256 manifest until a repository exists, FR-3) before the first Test run (FR-29), and item lists by hash before the first V5 run. The hash covers each item's `question_date`. Every later removal is logged with its reason and timestamp.
+- **Frozen item lists:** the split is frozen by git tag before the first Test run (FR-29; the SHA-256 manifest stays as the contingency, FR-3), and item lists by hash before the first V5 run. The hash covers each item's `question_date`. Every later removal is logged with its reason and timestamp.
 - **Frozen counts (2026-10-19):** the v3 set has **1,566 items** — Dev **527**, Test **1,039**, smoke **24** (a Dev subset). The Civil–Family slice used for LLM evaluation is **672** (Dev **231**, Test **441**); per type Dev/Test: ALQAC 125/260, everyday 20/43, follow-up 14/29, unanswerable 16/24, partial 15/23, exception 16/22, version 16/22, compare 9/18. The split is recorded in `work/questions/eval_v2/split_manifest.json` and frozen by `FREEZE.sha256`; counts per type, source and domain are in `work/questions/README_eval_v2.md` (v3 update). The leak figures in this section describe the files before the re-split.
 - **ViLegalExpert (retrieval only):** a Civil–Family sample of ViLegalExpert (arXiv 2609.39189, CC BY-NC-SA 4.0) may be used **only for retrieval evaluation**. Three checks come first: license compatibility, overlap with the Dev/Test Sets, and gold quality.
 - **Release policy:**
@@ -557,7 +559,7 @@ Three graders are used: **the author (Vượng), one other human grader (a class
 | partial | `parts[{part_id, answerable, answer, key_facts, evidence}]`, with at least one answerable and one unanswerable part | ≈ 30 | 38 (15/23) |
 | version | `question_date` (required), `distractor_evidence` (the wrong-version Article) | ≥ 30 (most with no explicit time signal) | 38 (16/22) |
 | compare / exception | `exception_article` (and its text) for exception items | ≈ 30 together | compare 27 (9/18) + exception 38 (16/22) = 65 |
-| unanswerable | `unanswerable_subtype`: `out_of_corpus`, `near_miss`, `false_premise` or `not_legal` | ≈ 75–80 | 40 Civil–Family (16/24); 106 whole set (43/63) |
+| unanswerable | `unanswerable_subtype`: `out_of_corpus`, `near_miss`, `false_premise` or `not_legal` | ≈ 75–80 (superseded by the frozen 106) | 40 Civil–Family (16/24); 106 whole set (43/63) |
 | paraphrase | `paraphrase_of` (only a self-written source) | ≈ 60, cut first when late | 58 whole set (32 Civil–Family), counted by `paraphrase_of` |
 
 - **Per-part gold** is what lets SM-10 and SM-11 be computed (addendum §E2). Part text is stored with each part so system Parts can be aligned to gold parts.
@@ -590,10 +592,10 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 **Consequences (testable):**
 - **Reference date:** the evaluation set and the eval corpus describe the law **as of 2025-06-01**. On that date most corpus texts are the versions in force (before the wave of amendments from 2025-07-01). Every frozen item carries an explicit `question_date`; the default is 2025-06-01.
 - **Exceptions, each with a written `date_rationale`:** version-trap items (`past_date`, `not_yet_in_force`, `replaced`, and others whose answer depends on the date); items whose only gold Document is in force outside the reference date (for example NĐ 293/2025 and NĐ 238/2025); and the few items whose corpus text was amended before the reference date (for example three Luật Viên chức 2010 items amended by Luật 52/2019). Explicit old-law items keep 2025-06-01 and must state the Version Note facts (FR-18).
-- **Demo:** the UI states "Dữ liệu pháp luật tính đến 01/06/2025". When a cited Document has a later amendment or successor recorded in the manifest, the answer shows that fact as a notice. A live corpus updated to today's law is a separate demo task and never changes the frozen evaluation set.
+- **Demo:** the UI states the backend-supplied corpus data date ("Dữ liệu pháp luật cập nhật đến …"; placeholder 01/10/2026, finalized ~2–3 weeks after the UI is reviewable — decided 2026-10-20). 2025-06-01 remains the evaluation reference date only. When a cited Document has a later amendment or successor recorded in the manifest, the answer shows that fact as a notice. A live corpus updated to today's law is a separate demo task and never changes the frozen evaluation set.
 - **Two scopes:**
   - **Retrieval-only evaluation (no LLM call):** every question of every domain, on both sides of the split (retrieval gate on the Dev side; Test once). It covers Recall@k, MRR, the date filter, the version-retrieval expectations of version items and the near-miss Articles of unanswerable items.
-  - **LLM evaluation (generation, grounding, judges):** the Civil–Family slice (`dan_su`, `hon_nhan_gia_dinh`) of each side. That slice must hold enough items in every trust stratum to report a usable CI: about 20–30 Test items each for unanswerable, partial, exception and version, and enough answerable items for about 400 human-graded Claims (SM-1). If an LLM metric turns out uninformative on this slice (for example too easy), items from other domains are added later, with the change logged.
+  - **LLM evaluation (generation, grounding, judges):** the Civil–Family slice (`dan_su`, `hon_nhan_gia_dinh`) of each side. That slice must hold enough items in every trust stratum to report a usable CI: about 20–30 Test items each for unanswerable, partial, exception and version, and enough answerable items for about 400 human-graded Claims (SM-1). **Scoped exception (decided 2026-10-20):** SM-2 also runs on the unanswerable items outside the slice (Dev 27 / Test 39), so the refusal comparison uses all 63 Test items; the change is logged and recosted in addendum §E5. If an LLM metric turns out uninformative on this slice (for example too easy), items from other domains are added later, with the change logged.
 - **Verification:** every manifest date used by the date filter is checked against an official source (Công báo, vbpl.vn, quochoi.vn) or flagged `unofficial` in the manifest notes; the check scripts of FR-37 run on the frozen files.
 
 ## 6. Cross-Cutting NFRs
@@ -628,7 +630,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - **Legal information, not legal advice.** The product explains what the law says, with sources. It does not assess a User's own contracts or agreements, and the UI says so (FR-15, point 3).
 - **Asymmetric error cost** `[ASSUMPTION: design choice, not a measured figure]`: a confident wrong answer is treated as about twice as costly as a refusal. This is why false refusal is capped (SM-C1) rather than minimized at any price.
 - **Closed-world honesty:** every Gap Statement and the Trust Summary are scoped to the Searchable Documents. A retrieval miss can therefore produce a Gap Statement for a provision that exists. This is measured as SM-11 and disclosed in the report.
-- **Solo builder, fixed calendar.**
+- **Fixed calendar (updated 2026-10-21):** a second dev agent implements Epics 1–2 in parallel with the owner; the checkpoints below are unchanged. E3 execution decisions (owner 2026-10-22): the week-2 bake-off and week-4 V0 run on `work/` fixtures until the seed lands; the second dev works corpus-first (ingest/seed before admin UI, slips #2/#3/#4/#5/#6 pre-cut where noted); the week-4 100-request latency measurement is owned by the pipeline epic (E3).
   - Project 3 runs 10 weeks and covers about 70% of the work. The full UI ships here.
   - The thesis phase runs 5–6 weeks and covers about 30% of the work.
   - **Sequencing:** a crude V5 runs end to end before UI work. UI, sign-in and upload are built on top of a working pipeline.
@@ -696,7 +698,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Table handling via vision LLM at ingest. Project 3 only measures the baseline on `probe_table`.
 - *Removed 2026-10-18:* Operator OCR of the 6 scanned Documents. They were replaced by text-layer copies in Project 3 (FR-1), and UJ-1 question 3 was given a new gap example.
 - Human grading extended to 100+ answers, and the separate thesis-phase Test experiment (FR-29).
-- Retrieval over the full question pool, including its Test side. This belongs to the separate thesis-phase Test experiment on corpus v2 (FR-29), so the Project 3 rule that Test retrieval runs once is not broken.
+- Retrieval over the full question pool, including its Test side (retrieval-only — no second LLM run on the Test side; owner decision 2026-10-21). This belongs to the separate thesis-phase Test experiment on corpus v2 (FR-29), so the Project 3 rule that Test retrieval runs once is not broken.
 - A small user comprehension check of the Trust Summary, with about 5 citizens.
 - **Generality check on a university's academic regulations** (quy chế đào tạo, student handbook), with about 20 self-written Questions. It tests the claim that the method applies to any organization's normative documents. These are structured in Chương/Điều like law.
 - Optional:
@@ -729,7 +731,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 
 **Targets are pre-specified, not pre-registered.**
 - Dev Set targets guide development and may be revised once after V0. The revision is logged and labeled "revised after seeing V0".
-- Claims are made on the Test Set, under targets frozen by git tag and timestamp (or the SHA-256 manifest until a repository exists, FR-3) before the first Test run (FR-29).
+- Claims are made on the Test Set, under targets frozen by git tag and timestamp (the SHA-256 manifest remains the contingency, FR-3) before the first Test run (FR-29).
 - Every primary metric is reported as k/n with a Wilson or bootstrap 95% CI. Sample-size and zero-event rules are at the end of this section.
 
 **The published figures come from different tasks, corpora, languages, metric definitions (including different definitions of hallucination) and model generations.** They give context for the targets and are not direct comparisons [R1–R5]. All five were verified against their primary sources on 2026-10-14 (`reconcile-research.md`).
@@ -747,7 +749,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - **SM-2 Correct refusal on the Unanswerable Set (frozen whole-set 106: Dev 43 / Test 63; 40 in the Civil–Family slice, Dev 16 / Test 24; FR-30, FR-36):**
   - **Reported as** k/n with a 95% CI, as a **descriptive result compared with V3, B0, B-thr and B-prompt**, not as a pass/fail gate. V5b vs B-thr and V5b vs B-prompt are pre-registered paired comparisons (FR-38).
   - **Correct refusal** means the status is Refused. A ⚠️ on an unanswerable Question is counted separately as **leakage**. The full 3×3 confusion matrix (gold answerable / partial / unanswerable × system fully / partial / refused) is reported.
-  - **Development aim:** ≥ 85% `[ASSUMPTION: carried from the forge 16/18 and 30/35 targets]`. **Scope is pending a user decision:** on the 24 Civil–Family Test unanswerable items (the FR-39 LLM scope) the Wilson 95% CI at p ≈ 0.85 is about ±14 points, so the result is descriptive only and cannot separate close Rungs; on all 63 Test unanswerable items the CI is about ±9 points, but that requires LLM evaluation beyond the Civil–Family slice (FR-39) and a recost of addendum §E5. The final SM-2 scope (24 CF or 63 Test) is not chosen here.
+  - **Development aim:** ≥ 85% `[ASSUMPTION: carried from the forge 16/18 and 30/35 targets]`. **Scope (decided 2026-10-20):** SM-2 is computed on **all 63 Test unanswerable items** (Wilson 95% CI at p ≈ 0.85 about ±9 points), as a scoped exception to the FR-39 Civil–Family LLM scope, recosted in addendum §E5 (≈ 5 USD estimate). The 24 Civil–Family Test items remain the within-slice stratum.
   - **Context:** RGB's best rejection rate is 45% [R3]. Conditions:
     - English questions, where every retrieved document is noise.
     - The models refuse by themselves, with no separate check. They are 2023-era models: gpt-3.5-turbo and 6–7B open models.
@@ -810,7 +812,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 12. **Cloud Run needs a billing account** even on the free tier. Owner: Vượng, before the first deploy.
 13. **Scope of the Dev/Test re-split: resolved 2026-10-18.** All domains are split and evaluated for retrieval; LLM evaluation uses the Civil–Family slice (FR-30, FR-39).
 14. **Resolved 2026-10-18 (owner decision):** two cheap baselines are added outside the ladder, B-thr (refusal by a retrieval-score threshold with no LLM call) and B-prompt (a prompt that tells the model to say it found nothing). V5b is compared with each on SM-1, SM-2, SM-C1, SM-11 and SM-12 (§4, FR-38). They are not cut first in the slip order (§7, item 8).
-15. **Git repository and freeze record:** the project folder is not a git repository. Initialise one (and commit the current files) before the first freeze; until then freezes are recorded by a SHA-256 manifest (FR-3). Owner: Vượng, before the Dev/Test re-split is frozen.
+15. **Git repository and freeze record: resolved 2026-10-20.** The repository was initialised and committed on 2026-10-19; git tags are the freeze record and the SHA-256 manifest stays as the contingency (FR-3).
 16. **Final question-set counts: resolved 2026-10-18; counts filled 2026-10-19.** The v3 evaluation set is frozen (`split_manifest.json`, schema validation and `FREEZE.sha256` under `work/questions/eval_v2/`). **1,566 items: Dev 527, Test 1,039, smoke 24.** The Civil–Family slice used for LLM evaluation is **672 (Dev 231, Test 441)**; per type Dev/Test: ALQAC 125/260, everyday 20/43, follow-up 14/29, unanswerable 16/24, partial 15/23, exception 16/22, version 16/22, compare 9/18. 214 ALQAC free-text Civil–Family items carry `key_facts` (70 Dev / 144 Test in the frozen split). Per-type, per-source and per-domain counts are in `work/questions/README_eval_v2.md` (v3 update).
 
 ## 13. Assumptions Index
@@ -821,7 +823,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - FR-6 — a failed replacement leaves the old Document untouched.
 - FR-8 — a Document past its expiry date is treated as *repealed/replaced*; the expiry date is the last day in force, inclusive.
 - FR-6 — a `replaced_by` without an expiry date is refused.
-- FR-18 — a supplied `question_date` fixes the version window, so text signals are not consulted.
+- FR-18 (changed 2026-10-18; §13 synced 2026-10-20) — a supplied `question_date` fixes which version is *current* but never switches text signals off: an explicit old-law signal is honored whether or not a `question_date` was supplied.
 - FR-37 — "today" is the date in Vietnam (Asia/Ho_Chi_Minh); a public request carrying `question_date` has it ignored.
 - FR-38 — B-thr gates at the Question level on the top reranked score, and partial-gold questions are left out of the threshold tuning.
 - FR-9 — server-side history keeps the answer text after a Document is deleted.
@@ -850,6 +852,8 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Removal of Basic Mode (non-legal upload handling) — it existed only for end-user uploads, and Admin uploads require a document number.
 
 ## 14. Changelog
+
+- **2026-10-20 — owner decisions from the epic-review session.** FR-6 metadata gains document type (loại văn bản) and issue date (ngày ban hành) as mandatory fields plus two optional test questions feeding the per-document search-check badge (`doc_search_checks`); account deletion uses the Supabase Auth service-role flow (FR-20); the FR-18 clarifying question is designed as a terminal `clarify` event (architecture AD-3/Contract); §13 FR-18 assumption corrected to the 2026-10-18 rule (a supplied `question_date` never switches off explicit old-law signals); UJ-1 resolution line updated to server-side history; git-repository references updated (repo exists since 2026-10-19, OQ15 resolved); the UI demo data date is deferred ~2–3 weeks (backend-supplied corpus build date; placeholder 01/10/2026); SM-2 scope decided: all 63 Test unanswerable items (scoped exception to the FR-39 Civil–Family LLM scope, recost ≈ 5 USD in addendum §E5).
 
 - **2026-10-19 (b) — auth mandatory, server-side history, per-user RLS** (owner-approved, from UX session `ux-RAG-2026-10-19`).
   - **Auth mandatory to ask:** Supabase Auth email + password; `profiles.role` is `user` (self sign-up), `editor` or `admin` (granted by an Admin); after sign-in a user lands on `/`, an editor/admin on `/admin`. The guest home keeps the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the label legend; a guest who taps a sample question or the composer signs in and returns to the exact question prefilled, not auto-sent. Auth screens G1–G6. No OAuth/2FA. Updated FR-5, FR-10, UJ-1 (revision note), glossary, NFR-1, §9.1.
