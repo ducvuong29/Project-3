@@ -28,7 +28,7 @@ Epic 1 turns the existing repository (corpus tooling, eval and planning docs) in
 
 ## Technical Decisions
 
-- Stack is fixed: Next.js 16.4.1 + TypeScript + Tailwind 4.3.3 + shadcn/ui; Python 3.12 for `api/`, `eval/`, `scripts/` (`work/` stays 3.14). Backend pins include FastAPI 0.143.2 and Pydantic 2.14.1; types use openapi-typescript 7.13.0.
+- Stack is fixed: Next.js 16.4.2 + TypeScript + Tailwind 4.3.3 + shadcn/ui; Python 3.12 for `api/`, `eval/`, `scripts/` (`work/` stays 3.14). Backend pins include FastAPI 0.159.1 and Pydantic 2.14.1; types use openapi-typescript 7.13.0.
 - Environments: separate Supabase `dev`/`prod` projects with Supabase built-in email on both (owner decision 2026-10-22, replacing the Mailtrap/Brevo/Resend plan); one Qdrant cluster with `dev__`/`test__` prefixes (a config-load test forbids dev code touching `live__`); one Vercel project; Cloud Run service `api` + job `ingest` in `asia-southeast1`; Artifact Registry; per-environment Secret Manager; private Storage bucket; scheduler health ping.
 - Migrations are ordered SQL files applied by a ledger-based idempotent runner before deploy — not at container startup; a broken file aborts the deploy without shifting traffic.
 - CI has five required jobs: unit, contract (placeholder until Story 1.3), data-gates (strip CR from `FREEZE.sha256`, then split and date verification), index-sync (skip until Epic 2), retrieval-gate (skip until Epic 3). Main deploys build one image tagged with the commit, deploy `--no-traffic`, and promote only after `/healthz` returns 200.

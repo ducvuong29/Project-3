@@ -1,0 +1,25 @@
+# Keep the repo-root Docker build context small; only pyproject.toml, uv.lock and api/ are copied.
+# Secrets must never enter the build context.
+.env*
+**/.env*
+*.key
+*.pem
+
+# Non-runtime paths.
+web
+eval
+tests
+work
+api/tests
+
+.git
+.gitignore
+.venv
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+reports
+_bmad-output
+.serena
+graphify-out
+mockUI

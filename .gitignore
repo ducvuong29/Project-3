@@ -12,6 +12,9 @@ build/
 node_modules/
 .next/
 out/
+# Next.js generated type declarations
+*.tsbuildinfo
+next-env.d.ts
 
 # Env & secrets (secrets live in Cloud Run / Vercel / Supabase env only)
 .env

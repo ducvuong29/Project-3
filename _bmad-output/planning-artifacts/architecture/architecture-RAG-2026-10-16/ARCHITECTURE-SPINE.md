@@ -278,22 +278,27 @@ Stream events (`event:` name equals `type`; each `data:` is JSON with `schema_ve
 
 ## Stack
 
-Seed, verified against PyPI and npm on 2026-10-16. The code owns this once it exists.
+Seed, verified against PyPI and npm on 2026-10-16; pins updated and re-verified on 2026-10-22 (owner decision: latest versions). The code owns this once it exists.
 
 | Name | Version |
 | --- | --- |
 | Python (api, eval, scripts) | 3.12 `[ASSUMPTION: pinned for image and CI parity; underthesea 9.5.0 supports 3.10 to 3.14]` |
-| FastAPI / uvicorn | 0.143.2 / 0.54.0 |
+| FastAPI / uvicorn | 0.159.1 / 0.54.0 |
 | Pydantic | 2.14.1 |
-| qdrant-client | 1.19.1 |
-| supabase-py | 2.32.0 |
+| qdrant-client | 1.20.0 |
+| supabase-py | 2.33.0 |
 | PyMuPDF (dual: AGPL-3.0 or Artifex commercial; AGPL has no non-commercial exemption, see OQ-7) | 1.28.2 |
 | underthesea | 9.5.0 |
 | bm25s (validation only) | 0.3.13 |
-| Next.js | 16.4.1 |
+| Next.js | 16.4.2 |
 | Tailwind CSS | 4.3.3 |
 | shadcn/ui CLI | 4.21.5 |
 | openapi-typescript | 7.13.0 |
+| React / React DOM | 19.3.1 |
+| vitest | 5.0.5 |
+| TypeScript | 5.9.3 |
+| vite (vitest peer) | 8.3.5 |
+| @types/react / react-dom / node | 19.3.0 / 19.3.0 / 24.19.2 |
 | uv (Python env, workspace of `api/` and `eval/`) | current |
 | Model candidates (bake-off, weeks 1 to 2) | per addendum §B, behind adapters |
 | Hosting | Vercel Hobby; Cloud Run service plus Cloud Run Job (one image); Supabase Free; Qdrant Cloud Free |

@@ -1,0 +1,282 @@
+"""Scaffold guard: required paths and exact pins.
+
+Stdlib-only by design so it runs under ``uv run --with pytest`` without the API
+environment. Every check names the offending path or pin when it fails.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+REQUIRED_DIRS = (
+    "web/app",
+    "web/lib",
+    "web/components",
+    "web/tests",
+    "web/e2e",
+    "api/app",
+    "api/app/routes",
+    "api/app/deps",
+    "api/rag",
+    "api/rag/stages",
+    "api/rag/ingest",
+    "api/adapters",
+    "api/config",
+    "api/prompts",
+    "api/db/migrations",
+    "api/tests",
+    "api/tests/fixtures",
+    "eval",
+    "eval/runner",
+    "eval/tools",
+    "eval/grading",
+    "eval/runs",
+    "eval/questions",
+    "scripts",
+    "corpus",
+    "work",
+    # work/ is not repackaged; its key inputs must still be there.
+    "work/tools",
+    "work/tools/tests",
+    "work/scripts/eval_v2",
+    "work/questions/eval_v2",
+)
+
+REQUIRED_FILES = (
+    "pyproject.toml",
+    "uv.lock",
+    ".env.example",
+    "tests/test_repo_layout.py",
+    # api
+    "api/pyproject.toml",
+    "api/Dockerfile",
+    "api/app/__init__.py",
+    "api/app/main.py",
+    "api/app/routes/__init__.py",
+    "api/app/routes/healthz.py",
+    "api/app/deps/__init__.py",
+    "api/app/deps/auth.py",
+    "api/config/__init__.py",
+    "api/config/settings.py",
+    "api/db/migrations/0001_bootstrap.sql",
+    "api/db/migrations/0002_alter_bootstrap.sql",
+    "api/tests/test_api.py",
+    "api/tests/test_config.py",
+    "api/tests/test_migrate_unit.py",
+    "api/tests/test_migrations.py",
+    "api/tests/fixtures/9999_bad.sql",
+    "scripts/migrate.py",
+    # web
+    "web/package.json",
+    "web/package-lock.json",
+    "web/tsconfig.json",
+    "web/next.config.ts",
+    "web/postcss.config.mjs",
+    "web/app/layout.tsx",
+    "web/app/page.tsx",
+    "web/app/globals.css",
+    "web/lib/app.ts",
+    "web/vitest.config.mts",
+    "web/tests/app.test.ts",
+    "web/tests/page.test.tsx",
+    "web/components/.gitkeep",
+    "web/e2e/.gitkeep",
+    # eval + corpus placeholders
+    "eval/README.md",
+    "eval/runner/.gitkeep",
+    "eval/tools/.gitkeep",
+    "eval/grading/.gitkeep",
+    "eval/runs/.gitkeep",
+    "eval/questions/.gitkeep",
+    "corpus/.gitkeep",
+    # work inputs (left in place; not repackaged)
+    "work/.python-version",
+    "work/pyproject.toml",
+    "work/corpus/manifest.csv",
+    "work/questions/eval_v2/master.json",
+    "work/scripts/eval_v2/verify_split.py",
+)
+
+API_PINS = {
+    "fastapi": "0.159.1",
+    "uvicorn": "0.54.0",
+    "pydantic": "2.14.1",
+    "qdrant-client": "1.20.0",
+    "supabase": "2.33.0",
+    "psycopg": "3.3.6",
+}
+
+WEB_PINS = {
+    "next": "16.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3",
+    "openapi-typescript": "7.13.0",
+    "vitest": "5.0.5",
+}
+
+_EXACT_DEP = re.compile(
+    r"^(?P<name>[A-Za-z0-9_.-]+)(?:\[[^\]]+\])?==(?P<version>[0-9][0-9A-Za-z.*+!-]*)$"
+)
+OS_JUNK_NAMES = frozenset({".DS_Store", "Thumbs.db", "desktop.ini"})
+
+
+def _read_toml(relative: str) -> dict:
+    with (ROOT / relative).open("rb") as handle:
+        return tomllib.load(handle)
+
+
+def _read_text(relative: str) -> str:
+    return (ROOT / relative).read_text(encoding="utf-8")
+
+
+def _read_json(relative: str) -> dict:
+    return json.loads(_read_text(relative))
+
+
+def _exact_dependencies(entries: list[str], source: str) -> dict[str, str]:
+    pins: dict[str, str] = {}
+    for entry in entries:
+        match = _EXACT_DEP.fullmatch(entry)
+        assert match, f"{source}: dependency is not an exact 'name==version' pin: {entry!r}"
+        pins[match.group("name").lower()] = match.group("version")
+    return pins
+
+
+def test_required_paths_exist() -> None:
+    missing = [
+        f"{relative}/" for relative in REQUIRED_DIRS if not (ROOT / relative).is_dir()
+    ]
+    missing += [
+        relative for relative in REQUIRED_FILES if not (ROOT / relative).is_file()
+    ]
+    assert not missing, "missing required scaffold paths: " + ", ".join(missing)
+
+
+def test_root_workspace_is_python_312() -> None:
+    project = _read_toml("pyproject.toml")
+    requires_python = project["project"]["requires-python"]
+    assert requires_python.startswith("==3.12"), requires_python
+    assert project["tool"]["uv"]["workspace"]["members"] == ["api"]
+    assert project["tool"]["uv"]["package"] is False
+
+
+def test_api_manifests_have_exact_pins() -> None:
+    project = _read_toml("api/pyproject.toml")
+    assert project["project"]["requires-python"].startswith("==3.12")
+    dependencies = _exact_dependencies(
+        project["project"]["dependencies"], "api/pyproject.toml"
+    )
+    for name, version in API_PINS.items():
+        assert dependencies.get(name) == version, (
+            f"api/pyproject.toml: expected {name}=={version}, "
+            f"found {dependencies.get(name)!r}"
+        )
+    dev = _exact_dependencies(
+        project["dependency-groups"]["dev"], "api/pyproject.toml [dev]"
+    )
+    assert dev.get("pytest"), "api/pyproject.toml: pytest dev dependency missing"
+    assert dev.get("httpx"), "api/pyproject.toml: httpx dev dependency missing"
+
+
+def test_lockfile_holds_the_api_pins() -> None:
+    lock = _read_toml("uv.lock")
+    versions = {package["name"]: package["version"] for package in lock["package"]}
+    for name, version in API_PINS.items():
+        assert versions.get(name) == version, (
+            f"uv.lock: expected {name} {version}, found {versions.get(name)!r}"
+        )
+    assert versions.get("psycopg-binary") == "3.3.6"
+
+
+def test_web_manifest_and_lockfile_hold_exact_pins() -> None:
+    package = _read_json("web/package.json")
+    declared = {**package["dependencies"], **package["devDependencies"]}
+    for name, version in WEB_PINS.items():
+        assert declared.get(name) == version, (
+            f"web/package.json: expected {name} {version}, "
+            f"found {declared.get(name)!r}"
+        )
+    for name, version in declared.items():
+        assert version[0].isdigit(), f"web/package.json: {name} is not an exact pin"
+
+    vite = declared.get("vite")
+    assert vite is not None, "web/package.json: vite devDependency missing"
+    vite_major, vite_minor = (int(part) for part in vite.split(".")[:2])
+    assert (vite_major, vite_minor) >= (6, 4), vite
+
+    lock = _read_json("web/package-lock.json")
+    locked = lock["packages"]
+    for name, version in declared.items():
+        entry = locked.get(f"node_modules/{name}")
+        assert entry is not None, f"web/package-lock.json: {name} is not locked"
+        assert entry["version"] == version, (
+            f"web/package-lock.json: expected {name} {version}, "
+            f"found {entry['version']!r}"
+        )
+
+
+def test_dockerfile_builds_the_frozen_api_environment() -> None:
+    dockerfile = _read_text("api/Dockerfile")
+    assert "python:3.12" in dockerfile, "api/Dockerfile must use a Python 3.12 base"
+    assert "ghcr.io/astral-sh/uv:0.11.0" in dockerfile, (
+        "api/Dockerfile must pin the uv image"
+    )
+    assert "COPY pyproject.toml uv.lock ./" in dockerfile, (
+        "api/Dockerfile must copy the root workspace manifest and uv.lock"
+    )
+    assert "COPY api/ ./api/" in dockerfile, "api/Dockerfile must copy api/"
+    assert "uv sync --frozen --no-dev --project api" in dockerfile, (
+        "api/Dockerfile must sync the frozen lock without dev dependencies"
+    )
+    assert "uvicorn app.main:app" in dockerfile
+    assert "PORT" in dockerfile and "8080" in dockerfile
+
+
+def test_web_shell_serves_the_root_route() -> None:
+    page = _read_text("web/app/page.tsx")
+    layout = _read_text("web/app/layout.tsx")
+    assert "export default function" in page
+    assert "APP_NAME" in page
+    assert "<html lang=\"vi\">" in layout
+    assert '@import "tailwindcss";' in _read_text("web/app/globals.css")
+
+
+def test_healthz_route_file_is_wired() -> None:
+    source = _read_text("api/app/routes/healthz.py")
+    assert '@router.get("/healthz")' in source
+
+
+def test_real_migrations_directory_is_well_formed() -> None:
+    migrations = ROOT / "api/db/migrations"
+    for required in ("0001_bootstrap.sql", "0002_alter_bootstrap.sql"):
+        assert (migrations / required).is_file(), f"missing migration {required}"
+    assert not (migrations / "9999_bad.sql").exists()
+    for path in migrations.glob("*.sql"):
+        assert re.fullmatch(r"\d{4}_.+\.sql", path.name), (
+            f"api/db/migrations: bad migration filename {path.name!r}"
+        )
+
+
+def test_eval_and_corpus_placeholders_exist() -> None:
+    # These dirs may gain real content in Story 1.3 / Epic 2/4; only the marker
+    # is required. OS junk files are ignored so desktop artifacts cannot fail it.
+    relative_dirs = (
+        "corpus",
+        "eval/runner",
+        "eval/tools",
+        "eval/grading",
+        "eval/runs",
+        "eval/questions",
+    )
+    for relative in relative_dirs:
+        directory = ROOT / relative
+        assert directory.is_dir(), f"missing {relative}/"
+        names = {path.name for path in directory.iterdir()} - OS_JUNK_NAMES
+        assert ".gitkeep" in names, f"{relative}/.gitkeep missing"

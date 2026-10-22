@@ -1,0 +1,9 @@
+# Keep work/ on its own Python 3.14 environment, separate from the 3.12 uv workspace.
+[project]
+name = "rag-work"
+version = "0.0.0"
+requires-python = "==3.14.*"
+dependencies = []
+
+[tool.uv]
+package = false

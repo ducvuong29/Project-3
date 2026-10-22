@@ -12,3 +12,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-platform-provisioning-environments.md`
   summary: Clean up sprint-status.yaml format issues (MM-DD-YYYY timestamps vs ISO 8601 convention, absolute machine-specific story_location, truncated story keys).
   evidence: Pre-existing generated file (bmad-sprint-planning output); not caused by this story. Cosmetic; fix when the sprint-status file is next regenerated or edited.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-2-repository-scaffold-migrations-runner-ci.md`
+  summary: Story 1.2 phần B — CI 5 job (unit/contract/data-gates/index-sync/retrieval-gate) + deploy pipeline Cloud Run/Vercel (AC3–AC4 + phần còn lại của AC5, gồm scripts/check_contract.py, scripts/wake_services.py, branch protection trên main).
+  evidence: Tách khỏi spec 1.2 vì vượt 1.600 tokens (SCOPE STANDARD) — owner chọn Split A/B 2026-10-22. Owner decisions đã chốt cho phần B: (OQ-1) deploy jobs viết thật đầy đủ, mỗi job check GitHub Secrets trước — thiếu thì in lý do skip và exit 0 (demo phase chỉ thêm secrets); (OQ-2) unit job dùng 2 interpreter — api + eval trên Python 3.12, work/tools/tests trên 3.14, web trên Node. Scheduler first-200 và image-fail test vẫn defer theo runbook §7 (GCP).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-2-repository-scaffold-migrations-runner-ci.md`
+  summary: Part B CI/deploy verification scope — unit job must provision a Postgres service + DATABASE_URL for the migrate.py tests (fail, not skip, when CI is set and DATABASE_URL is missing), add an executing Docker check (build image + container /healthz smoke), decide web typecheck/lint/engines pins, pin pytest explicitly, and tag images with GIT_COMMIT.
+  evidence: Review pass 1 of 1.2A (2026-10-22): migrate.py's only behavioral tests skip without DATABASE_URL (VG-1/BH-20); the Dockerfile is verified structurally only — no daemon in this environment (VG-2); web toolchain/lint belongs to the unit-job design (BH-27/BH-32); root suite currently uses unpinned pytest (BH-26); GIT_COMMIT image label is deploy wiring (BH-13).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-2-repository-scaffold-migrations-runner-ci.md`
+  summary: Decide whether /healthz promotion needs a readiness endpoint checking Supabase/Qdrant connectivity, or stays liveness-only.
+  evidence: /healthz is liveness-only by frozen design (ARCH:246; epics:451 gates promotion on its 200). A rollout with dead dependencies could still promote — an owner/planning decision needed before the first demo deploy (BH-11).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-2-repository-scaffold-migrations-runner-ci.md`
+  summary: Write a root README quickstart (api/web/migrate commands and env vars).
+  evidence: README.md is still the 11-byte stub; the scaffold adds three runnable surfaces documented only in the story spec (BH-31).
