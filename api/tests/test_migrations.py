@@ -14,10 +14,19 @@ import pytest
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
-pytestmark = pytest.mark.skipif(
-    not DATABASE_URL,
-    reason="DATABASE_URL is not set; skipping migrations integration tests",
-)
+
+def _ci_is_true() -> bool:
+    return os.environ.get("CI", "").strip().lower() not in ("", "0", "false")
+
+
+@pytest.fixture(autouse=True)
+def _require_database() -> None:
+    """In CI a missing DATABASE_URL fails the job instead of silently skipping it."""
+    if DATABASE_URL:
+        return
+    if _ci_is_true():
+        pytest.fail("DATABASE_URL is not set in CI; the migrations integration tests must not skip")
+    pytest.skip("DATABASE_URL is not set; skipping migrations integration tests")
 
 ROOT = Path(__file__).resolve().parents[2]
 MIGRATE = ROOT / "scripts" / "migrate.py"

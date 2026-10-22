@@ -51,7 +51,11 @@ REQUIRED_FILES = (
     "pyproject.toml",
     "uv.lock",
     ".env.example",
+    ".github/workflows/ci.yml",
     "tests/test_repo_layout.py",
+    "tests/test_check_contract.py",
+    "tests/test_wake_services.py",
+    "tests/test_ci_workflow.py",
     # api
     "api/pyproject.toml",
     "api/Dockerfile",
@@ -71,6 +75,8 @@ REQUIRED_FILES = (
     "api/tests/test_migrations.py",
     "api/tests/fixtures/9999_bad.sql",
     "scripts/migrate.py",
+    "scripts/check_contract.py",
+    "scripts/wake_services.py",
     # web
     "web/package.json",
     "web/package-lock.json",
@@ -234,6 +240,15 @@ def test_dockerfile_builds_the_frozen_api_environment() -> None:
     assert "COPY api/ ./api/" in dockerfile, "api/Dockerfile must copy api/"
     assert "uv sync --frozen --no-dev --project api" in dockerfile, (
         "api/Dockerfile must sync the frozen lock without dev dependencies"
+    )
+    assert "ARG GIT_COMMIT" in dockerfile, (
+        "api/Dockerfile must accept the trigger commit as a build argument"
+    )
+    assert 'LABEL org.opencontainers.image.revision="${GIT_COMMIT}"' in dockerfile, (
+        "api/Dockerfile must record the commit in the OCI revision label"
+    )
+    assert 'GIT_COMMIT="${GIT_COMMIT}"' in dockerfile, (
+        "api/Dockerfile must expose the commit in the runtime environment"
     )
     assert "uvicorn app.main:app" in dockerfile
     assert "PORT" in dockerfile and "8080" in dockerfile

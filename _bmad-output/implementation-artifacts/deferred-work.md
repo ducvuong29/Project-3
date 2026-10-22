@@ -16,7 +16,7 @@
   summary: Story 1.2 phần B — CI 5 job (unit/contract/data-gates/index-sync/retrieval-gate) + deploy pipeline Cloud Run/Vercel (AC3–AC4 + phần còn lại của AC5, gồm scripts/check_contract.py, scripts/wake_services.py, branch protection trên main).
   evidence: Tách khỏi spec 1.2 vì vượt 1.600 tokens (SCOPE STANDARD) — owner chọn Split A/B 2026-10-22. Owner decisions đã chốt cho phần B: (OQ-1) deploy jobs viết thật đầy đủ, mỗi job check GitHub Secrets trước — thiếu thì in lý do skip và exit 0 (demo phase chỉ thêm secrets); (OQ-2) unit job dùng 2 interpreter — api + eval trên Python 3.12, work/tools/tests trên 3.14, web trên Node. Scheduler first-200 và image-fail test vẫn defer theo runbook §7 (GCP).
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2-repository-scaffold-migrations-runner-ci.md`
-  summary: Part B CI/deploy verification scope — unit job must provision a Postgres service + DATABASE_URL for the migrate.py tests (fail, not skip, when CI is set and DATABASE_URL is missing), add an executing Docker check (build image + container /healthz smoke), decide web typecheck/lint/engines pins, pin pytest explicitly, and tag images with GIT_COMMIT.
+  summary: Part B CI/deploy verification scope — unit job must provision a Postgres service + DATABASE_URL for the migrate.py tests (fail, not skip, when CI is set and DATABASE_URL is missing), add an executing Docker check (image build + label inspect now runs in the unit job via tests/test_docker_image.py; a container /healthz smoke still needs an image run at demo phase), decide web typecheck/lint/engines pins, pin pytest explicitly, and tag images with GIT_COMMIT.
   evidence: Review pass 1 of 1.2A (2026-10-22): migrate.py's only behavioral tests skip without DATABASE_URL (VG-1/BH-20); the Dockerfile is verified structurally only — no daemon in this environment (VG-2); web toolchain/lint belongs to the unit-job design (BH-27/BH-32); root suite currently uses unpinned pytest (BH-26); GIT_COMMIT image label is deploy wiring (BH-13).
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2-repository-scaffold-migrations-runner-ci.md`
   summary: Decide whether /healthz promotion needs a readiness endpoint checking Supabase/Qdrant connectivity, or stays liveness-only.
@@ -24,3 +24,6 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2-repository-scaffold-migrations-runner-ci.md`
   summary: Write a root README quickstart (api/web/migrate commands and env vars).
   evidence: README.md is still the 11-byte stub; the scaffold adds three runnable surfaces documented only in the story spec (BH-31).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-2b-ci-deploy-pipeline.md`
+  summary: Re-evaluate GitHub Pro for branch protection (required checks on main) before the demo phase.
+  evidence: Owner decision 2026-10-22 (OQ-1): a free private repo blocks branch protection (HTTP 403, verified); enforcement is process-based — PRs into develop, merge only when CI is green. Revisit if hard enforcement matters for demo-phase quality gates.

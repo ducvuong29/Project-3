@@ -8,7 +8,7 @@ Builds a RAG system for Vietnamese law that only shows grounded claims, with ✅
 ## Policy
 
 - Never commit secrets; `.env*` is gitignored, but `*.key`/`*.pem` are not — add a gitignore entry before adding any such file.
-- Push straight to `main` is fine (solo project, dev phase).
+- Development lands on `develop` (direct pushes fine); `main` is production-only and receives merges from `develop` only when CI is green.
 - Keep planning docs consistent: when a decision changes, update the compass, PRD/addendum and ADs together. Never edit planning docs or `work/corpus/manifest.csv` without the owner's approval.
 - Never modify frozen eval artifacts — `questions/eval_v2/master.json`, `dev.json`, `test.json`, `smoke.json`, `split_manifest.json` — regenerate via `scripts/eval_v2/` and re-freeze instead.
 - Never republish or paraphrase ALQAC questions; only self-written questions, scripts and ID mappings may be published (FR-30).
@@ -16,6 +16,7 @@ Builds a RAG system for Vietnamese law that only shows grounded claims, with ✅
 
 ## Where things are
 
+- App + CI: `api/` (FastAPI), `web/` (Next.js), `scripts/` (migrate.py, check_contract.py, wake_services.py), `tests/` (root: layout + script + workflow guards), `.github/workflows/ci.yml` (five CI jobs + two secret-gated deploy jobs on main)
 - Corpus tooling: `work/tools/` (CLI tools + pytest tests, README in the folder); pipeline scripts: `work/scripts/eval_v2/`
 - Eval question set (frozen): `work/questions/eval_v2/`; working on questions? Read `work/questions/v3_work/RULES.md` first; final numbers live in `work/questions/README_eval_v2.md`
 - Data: `work/corpus/manifest.csv`, `work/data/` (caches, gitignored), `work/raw/pdfs/` (gitignored)
@@ -24,7 +25,8 @@ Builds a RAG system for Vietnamese law that only shows grounded claims, with ✅
 ## Running and verifying
 
 - Python 3.14; deps: pymupdf, openpyxl, pytest. On Windows, set `PYTHONUTF8=1` before running Python (Vietnamese output).
-- Tests: `python -m pytest -q tools/tests` from `work/` (161 tests, ~2 s).
+- Tests: `python -m pytest -q tools/tests` from `work/` (161 tests, ~2 s); root suite: `python -m pytest -q tests` from the repo root.
+- Frozen-data gate: `python scripts/eval_v2/verify_freeze.py` from `work/` (canonical LF git-blob hashes).
 - Validate data: `python tools/schema.py questions/eval_v2/master.json` (`--no-refs` for smoke) and `python tools/manifest.py validate corpus/manifest.csv --pdf-dir raw/pdfs`.
 - After any data change: `python scripts/eval_v2/verify_split.py` (exits 1 on leakage), then `python scripts/eval_v2/check_v3.py` (verbatim quotes + gold currency), then `python scripts/eval_v2/freeze.py`.
 
@@ -38,7 +40,7 @@ Builds a RAG system for Vietnamese law that only shows grounded claims, with ✅
 
 ## Known pitfalls
 
-- `FREEZE.sha256` checks out with CRLF on Windows: `sha256sum -c` fails on all entries until `\r` is stripped.
+- `FREEZE.sha256` hashes are canonical LF (git-blob) content — verify with `python scripts/eval_v2/verify_freeze.py` from `work/`, never `sha256sum -c` on a CRLF checkout.
 - Evidence pages are the article span from `work/data/article_index/<file>.json`, not the quote's page; quotes must be verbatim from the fulltext cache (NFC), with no page markers (`=====PAGE n=====`) inside.
 - A blank `question_date` or gold not in force at that date silently invalidates the item.
 - Duplicate/ALQAC checks that scan only one `question_type` miss near-duplicates in the others.

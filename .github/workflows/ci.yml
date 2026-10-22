@@ -1,0 +1,370 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests (api / work / web)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: p
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d app"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: "Install uv (api: Python 3.12)"
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.12"
+      - name: Install api dependencies
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: uv sync --locked --project api
+      - name: API tests (Python 3.12 + Postgres)
+        env:
+          DATABASE_URL: postgresql://app:p@localhost:5432/app
+        run: uv run --locked --project api pytest -q api/tests
+      - name: Install Python 3.14 (work tooling)
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: uv python install 3.14
+      - name: Work tooling tests (Python 3.14)
+        working-directory: work
+        run: |
+          unset UV_PYTHON
+          uv run --locked --with pytest==9.1.1 --with pymupdf -- python -m pytest -q tools/tests
+      - name: Scaffold, script and workflow tests (Python 3.12)
+        run: uv run --locked --with pytest==9.1.1 python -m pytest -q tests
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22.12.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 10
+          command: cd web && npm ci
+      - name: Web typecheck
+        working-directory: web
+        run: npm run typecheck
+      - name: Web build
+        working-directory: web
+        run: npm run build
+      - name: Web tests
+        working-directory: web
+        run: npm test -- --run
+
+  contract:
+    name: Contract diff placeholder
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install uv (Python 3.12)
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.12"
+      - name: Install Python 3.12
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: uv python install 3.12
+      - name: Contract placeholder check
+        run: uv run --locked --no-project python scripts/check_contract.py
+
+  data-gates:
+    name: Data gates (freeze / split / dates)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install uv (Python 3.14)
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.14"
+      - name: Install Python 3.14
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: uv python install 3.14
+      - name: Verify frozen file hashes against HEAD
+        working-directory: work
+        run: uv run --locked python scripts/eval_v2/verify_freeze.py
+      - name: Split leakage checks
+        working-directory: work
+        run: uv run --locked python scripts/eval_v2/verify_split.py
+      - name: Question-date checks
+        working-directory: work
+        run: uv run --locked python tools/verify_dates.py
+
+  index-sync:
+    name: Index sync (placeholder)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install uv (Python 3.14)
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.14"
+      - name: Neutral skip until Epic 2
+        run: |
+          echo "SKIP — index-sync: the sync script and test__ collection checks arrive with Epic 2; nothing to verify yet."
+
+  retrieval-gate:
+    name: Retrieval gate (placeholder)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install uv (Python 3.14)
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.14"
+      - name: Neutral skip until Epic 3
+        run: |
+          echo "SKIP — retrieval-gate: the retrieval scorer arrives with Epic 3; nothing to verify yet."
+
+  deploy-api:
+    name: Deploy API (Cloud Run)
+    needs: [unit, contract, data-gates, index-sync, retrieval-gate]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: deploy-api
+      cancel-in-progress: false
+    env:
+      IMAGE: asia-southeast1-docker.pkg.dev/${{ vars.GCP_PROJECT || 'rag-project3' }}/${{ vars.ARTIFACT_REPO || 'rag-images' }}/api:${{ github.sha }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install uv (Python 3.12)
+        uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.12"
+      - name: Check deploy secrets
+        id: secrets
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+        run: |
+          if [ -z "$GCP_SA_KEY" ] || [ -z "$PROD_DATABASE_URL" ] || [ -z "$PROD_CORS_ORIGINS" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "SKIP — GCP_SA_KEY/PROD_DATABASE_URL/PROD_CORS_ORIGINS absent (production deferred to demo phase)"
+            exit 0
+          fi
+          echo "present=true" >> "$GITHUB_OUTPUT"
+          echo "Deploy secrets present"
+      - name: Authenticate to Google Cloud
+        if: steps.secrets.outputs.present == 'true'
+        uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          project_id: ${{ vars.GCP_PROJECT || 'rag-project3' }}
+      - name: Install api dependencies
+        uses: nick-fields/retry@v4
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: |
+            [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+            uv sync --locked --project api
+      - name: Run migrations before deploy
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+          DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          uv run --locked --project api python scripts/migrate.py --dir api/db/migrations
+      - name: Build image with GIT_COMMIT
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          docker build --build-arg GIT_COMMIT="$GITHUB_SHA" -f api/Dockerfile -t "$IMAGE" .
+      - name: Push image
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          gcloud auth configure-docker asia-southeast1-docker.pkg.dev --quiet
+          docker push "$IMAGE"
+      - name: Deploy service without traffic
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+          PROD_CORS_PREVIEW_REGEX: ${{ secrets.PROD_CORS_PREVIEW_REGEX }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          case "${PROD_DATABASE_URL}${PROD_CORS_ORIGINS}${PROD_CORS_PREVIEW_REGEX}" in
+            *"~"*) echo "FAIL — production env values must not contain '~' (the --set-env-vars delimiter)"; exit 1 ;;
+          esac
+          # '~' delimiter: values may contain commas (CORS list) and '@' (DB URL).
+          ENV_VARS="APP_ENV=prod~DATABASE_URL=${PROD_DATABASE_URL}"
+          if [ -n "$PROD_CORS_ORIGINS" ]; then ENV_VARS="${ENV_VARS}~CORS_ORIGINS=${PROD_CORS_ORIGINS}"; fi
+          if [ -n "$PROD_CORS_PREVIEW_REGEX" ]; then ENV_VARS="${ENV_VARS}~CORS_PREVIEW_REGEX=${PROD_CORS_PREVIEW_REGEX}"; fi
+          gcloud run deploy api \
+            --image "$IMAGE" \
+            --region asia-southeast1 \
+            --no-traffic \
+            --tag smoke \
+            --allow-unauthenticated \
+            --set-env-vars "^~^${ENV_VARS}" \
+            --set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest,MODEL_API_KEYS=prod-model-api-keys:latest,EVAL_KEY=prod-eval-key:latest" \
+            --quiet
+      - name: Resolve smoke revision and URL
+        id: smoke
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          service=$(gcloud run services describe api --region asia-southeast1 --format=json)
+          revision=$(printf '%s' "$service" | jq -r '.status.latestCreatedRevisionName')
+          smoke_url=$(printf '%s' "$service" | jq -r '.status.traffic[] | select(.tag == "smoke") | .url' | head -n 1)
+          if [ -z "$revision" ] || [ -z "$smoke_url" ] || [ "$smoke_url" = "null" ]; then
+            echo "FAIL — could not resolve the smoke revision URL"
+            exit 1
+          fi
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "smoke_url=$smoke_url" >> "$GITHUB_OUTPUT"
+          echo "Smoke revision $revision at $smoke_url"
+      - name: Smoke /healthz on the tagged revision
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 60 "${{ steps.smoke.outputs.smoke_url }}/healthz")
+          if [ "$code" != "200" ]; then
+            echo "FAIL — smoke /healthz returned $code; traffic not promoted"
+            exit 1
+          fi
+          echo "OK — smoke /healthz returned 200"
+      - name: Promote the smoke revision
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          gcloud run services update-traffic api --to-revisions="${{ steps.smoke.outputs.revision }}=100" --region asia-southeast1 --quiet
+      - name: Deploy ingest job
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          gcloud run jobs deploy ingest --image "$IMAGE" --region asia-southeast1 --quiet
+
+  deploy-web:
+    name: Deploy web (Vercel)
+    needs: [unit, contract, data-gates, index-sync, retrieval-gate]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-web
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22.12.0"
+      - name: Install Vercel CLI
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: npm install --global vercel@65.0.0
+      - name: Pull production environment
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ] || { echo "SKIP — VERCEL_TOKEN/VERCEL_ORG_ID/VERCEL_PROJECT_ID absent (production deferred to demo phase)"; exit 0; }
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Build prebuilt output
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ] || { echo "SKIP — VERCEL_TOKEN/VERCEL_ORG_ID/VERCEL_PROJECT_ID absent (production deferred to demo phase)"; exit 0; }
+          vercel build --prod --token="$VERCEL_TOKEN"
+      - name: Deploy prebuilt to production
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ] || { echo "SKIP — VERCEL_TOKEN/VERCEL_ORG_ID/VERCEL_PROJECT_ID absent (production deferred to demo phase)"; exit 0; }
+          url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN" --meta githubCommitSha="$GITHUB_SHA" --meta githubDeployment=1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed $url"
+      - name: Assert production deployment SHA
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ] || { echo "SKIP — VERCEL_TOKEN/VERCEL_ORG_ID/VERCEL_PROJECT_ID absent (production deferred to demo phase)"; exit 0; }
+          encoded=$(jq -rn --arg u "${{ steps.deploy.outputs.url }}" '$u|@uri')
+          sha=$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v13/deployments/$encoded?teamId=$VERCEL_ORG_ID" | jq -r '.meta.githubCommitSha // empty')
+          if [ "$sha" != "$GITHUB_SHA" ]; then
+            echo "FAIL — production deployment reports $sha, expected trigger commit $GITHUB_SHA"
+            exit 1
+          fi
+          echo "OK — production deployment is at $sha"

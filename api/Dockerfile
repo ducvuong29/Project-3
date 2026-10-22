@@ -5,11 +5,15 @@ FROM ghcr.io/astral-sh/uv:0.11.0 AS uv
 
 FROM python:3.12-slim
 
+ARG GIT_COMMIT=unknown
+LABEL org.opencontainers.image.revision="${GIT_COMMIT}"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PYTHON=3.12 \
+    GIT_COMMIT="${GIT_COMMIT}" \
     PATH="/app/.venv/bin:$PATH"
 
 COPY --from=uv /uv /uvx /bin/
