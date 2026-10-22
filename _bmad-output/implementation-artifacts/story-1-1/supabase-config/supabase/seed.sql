@@ -1,0 +1,1 @@
+-- Story 1.1: no seed data yet. The config references this file via [db.seed] sql_paths.

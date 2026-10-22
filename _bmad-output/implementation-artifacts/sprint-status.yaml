@@ -1,0 +1,113 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 10-21-2026 23:21
+last_updated: 10-22-2026 15:59
+project: RAG
+project_key: NOKEY
+tracking_system: file-system
+story_location: F:/RAG/_bmad-output/implementation-artifacts
+development_status:
+  epic-1: in-progress
+  1-1-platform-provisioning-environments: review
+  1-2-repository-scaffold-migrations-runner-ci: backlog
+  1-3-one-data-contract: backlog
+  1-4-design-token-layer-contrast-baseline: backlog
+  1-5-sign-up-email-verification-g1-g2: backlog
+  1-6-login-password-reset-lossless-return-g3-g5: backlog
+  1-7-roles-guards-rls: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1a-text-utilities-article-index-text-layer-gate: backlog
+  2-1b-legal-structure-chunker: backlog
+  2-2a-searchindex-port-qdrant-adapter-schema-embedder-foundation: backlog
+  2-2b-sync-check-rebuild: backlog
+  2-3a-ingest-worker-stages: backlog
+  2-3b-ingest-verify-ready-replacement-cleanup: backlog
+  2-4-seed-the-49-document-corpus: backlog
+  2-5-effective-status-from-dates: backlog
+  2-6a-documents-admin-api-upload-path: backlog
+  2-6b-documents-admin-api-list-detail-jobs-domains-delete: backlog
+  2-7-admin-shell-upload-surface-d: backlog
+  2-8-documents-table-e-ingest-status-delete: backlog
+  2-9a-corpus-version-freeze-fingerprint-members: backlog
+  2-9b-corpus-version-freeze-snapshot-restore-tombstones: backlog
+  2-10-week-6-capacity-measurement-epic-4-move-week-6-checkpoint: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-model-ports-adapters-week-2-model-selection: backlog
+  3-2-rungconfig-presets-prompt-files-config-hash: backlog
+  3-3-v0-pipeline-end-to-end-article-mode-scoring-week-4-checkpoin: backlog
+  3-4-v1a-v1b-layouts-question-date-window-domain-filter: backlog
+  3-5-v2-hybrid-retrieval-bm25-validation: backlog
+  3-6-v3-rerank-degraded-mode-refusal-gate-status-compute: backlog
+  3-7-grounding-check-v5a-observe: backlog
+  3-8-v5b-compose-answer-status-citations-trust-summary-refusal: backlog
+  3-9-ask-endpoint-full-sse-contract-eval-switches-question-date-p: backlog
+  3-10-citizen-shell-guest-home-header-composer-step-progress-domai: backlog
+  3-11-answer-card-trust-states-gap-exception-neutral-turns: backlog
+  3-12-citation-chips-source-viewer-article-route: backlog
+  3-13-conversations-history-persistence-deletion-account-g6: backlog
+  3-14-responsive-accessibility-copy-lint-pass: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-eval-runner-four-tiers-run-records-freeze-gate: backlog
+  4-2-metrics-suite-paired-comparisons-evidence-report: backlog
+  4-3-stage-cache-cost-control-per-arm-latency: backlog
+  4-4-eval-mode-refusal-baselines-b_thr-b_prompt: backlog
+  4-5-blind-grading-tool-agreement: backlog
+  4-6-confirmatory-test-run: backlog
+  4-7-week-6-capacity-demo-readiness-optional-eval-dashboard: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-v4-rewrite-stage-rewrite-prompt-preset-activation: backlog
+  5-2-server-authoritative-history-conversation-hardening-the-prod: backlog
+  5-3-new_everyday_followup-authoring-review-split-freeze: backlog
+  5-4-v4-follow-up-evaluation-report-on-new_everyday_followup: backlog
+  5-5-explicit-signal-version-switching-version-note-clarify-turn: backlog
+  5-6-event-date-version-inference-fr-18-thesis-extension: backlog
+  5-7-cross-law-cross-references-optional: backlog
+  5-8-contextual-retrieval-for-cross-referencing-chunks-optional-g: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-corpus-v2-vision-llm-table-handling-at-ingest: backlog
+  6-2-university-generality-set-authoring-review-freeze: backlog
+  6-3-thesis-test-experiment-on-corpus-v2: backlog
+  6-4-human-grading-extended-to-100-answers: backlog
+  6-5-trust-summary-comprehension-check-5-citizens: backlog
+  6-6-outsider-challenge-set-optional: backlog
+  6-7-offline-vietnamese-reranker-arm-optional: backlog
+  6-8-graphrag-agentic-rag-spike-optional: backlog
+  epic-6-retrospective: optional

@@ -19,6 +19,8 @@ out/
 !.env.example
 *.key
 *.pem
+# Supabase JWT signing keys referenced by config.toml
+*signing_keys*
 
 # Large or derived data: re-downloadable (raw) or regenerable (data)
 work/raw/
