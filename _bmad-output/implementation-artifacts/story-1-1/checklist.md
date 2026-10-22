@@ -3,7 +3,7 @@
 - Spec: `_bmad-output/implementation-artifacts/spec-1-1-platform-provisioning-environments.md`
 - Provisioning/verification window: 2026-10-22T13:44–16:00+07:00 (UTC 2026-10-22T06:44–09:00Z); Qdrant verified 15:43–15:47, behavioural resend re-test 16:00 ICT
 - Baseline commit: `c791b03f96ccadaefe835b6a827d2bfc96d3c652`
-- Result: **DEV-SCOPE DONE** — 24 PASS (SB-10, ST-03, QD-01 and SB-12 carry stated partial gaps), 21 FAIL (deferred). The 21 deferred rows are all production-scope items deferred by owner decision 2026-10-22 (production = demo phase): Supabase prod, Vercel, GCP/Secret Manager, prod domain.
+- Result: **DEV-SCOPE DONE** — 25 PASS (SB-10, ST-03, QD-01 and SB-12 carry stated partial gaps), 21 FAIL (deferred). The 21 deferred rows are all production-scope items deferred by owner decision 2026-10-22 (production = demo phase): Supabase prod, Vercel, GCP/Secret Manager, prod domain.
 - Owner decision 2026-10-22: **production = demo phase.** Supabase `prod`, Vercel, GCP/Secret Manager and prod-domain rows are deferred by owner decision; the dev-phase scope is dev Supabase + the Qdrant cluster. Reminders and re-run steps: `runbook.md` §7.
 - Evidence rule: an output-verified PASS has real console output below; a documented/decided PASS (QD-02..QD-04) cites the runbook text it delivers; a blocked item is FAIL (deferred) with reason and re-run command. Full outputs are in `t0-evidence.md`.
 
@@ -85,6 +85,7 @@
 | ID | AC clause | Status | Evidence (real output) | Verified (ICT) |
 | --- | --- | --- | --- | --- |
 | NP-01 | Warm-ping scheduler exists as the free-tier pause mitigation | FAIL (deferred) | Depends on GC-06; scheduler not created. Runbook §5 documents cron and OIDC settings | 2026-10-22T15:04+07:00 |
+| NP-02 | Dev warm ping keeps free-tier resources alive until the GCP scheduler exists | PASS | `story-1-1/wake/warm_ping.py` + Windows Task Scheduler `RAG-Warm-Ping` every 5 min; first run log: `2026-10-22T16:16:00+0700 OK supabase_dev_url=200 qdrant_url=200` (log gitignored) | 2026-10-22T16:16+07:00 |
 
 ## Secrets policy and evidence
 
@@ -121,8 +122,8 @@
 
 | Status | Count |
 | --- | --- |
-| PASS | 24 |
+| PASS | 25 |
 | FAIL (deferred) | 21 |
-| Total | 45 |
+| Total | 46 |
 
 **Dev-phase scope is complete** (dev Supabase + Qdrant cluster + evidence). The 21 FAIL rows are production-scope items deferred by owner decision 2026-10-22 (production = demo phase); each is tracked in `runbook.md` §7 with its "remind at" trigger (Story 1.2 first prod deploy / pre-demo). Do not mark the story fully done until those rows are re-run in the demo phase; the register is the reminder.

@@ -20,7 +20,7 @@
 | Vercel project | DEFERRED (owner): production = demo phase (CLI installed, cached token expired) |
 | GCP `asia-southeast1` resources | DEFERRED (owner): production = demo phase (`gcloud` absent, no billing) |
 | Secret Manager | DEFERRED (owner): with GCP |
-| Checklist / T-0 report | Checklist has 45 rows: **24 PASS / 21 FAIL (deferred)**; this timestamped report is the T-0 record |
+| Checklist / T-0 report | Checklist has 46 rows: **25 PASS / 21 FAIL (deferred)**; this timestamped report is the T-0 record |
 
 **Story status: DEV-SCOPE DONE; production items deferred by owner decision 2026-10-22.** Supabase `dev` and the Qdrant cluster are provisioned and verified. `prod`, Vercel, GCP and prod-domain items are deferred to the demo phase and tracked in `runbook.md` §7. No PASS is fabricated; every deferred item lists its reminder trigger and unblock action.
 
@@ -30,6 +30,7 @@
 - Auth settings on `dev`: signup enabled, email provider enabled, email confirmation required, minimum password length 8, resend interval 60 s, redirects allowed for `http://localhost:3000/**`, built-in email (no custom SMTP).
 - Private Supabase Storage bucket `rag-corpus-store` on `dev` (`public: false`).
 - Qdrant Cloud free cluster (region `australia-southeast1`, Sydney), reachable with its API key; collection naming convention documented in runbook §3.
+- Local dev warm ping: Windows Task Scheduler task `RAG-Warm-Ping` runs `story-1-1/wake/warm_ping.py` every 5 minutes against Supabase dev `/auth/v1/health` and Qdrant `/collections` (evidence in §3.10).
 - Dev API keys, DB password and Qdrant URL/API key in the gitignored local file `_bmad-output/implementation-artifacts/story-1-1/.env.story-1-1.local` (never committed).
 
 ### What does not exist (deferred to demo phase)
@@ -310,6 +311,24 @@ Error: The specified token is not valid. Use `vercel login` to generate a new to
 ```
 
 The CLI is installed, but the cached token is expired and `vercel login` is interactive; no `VERCEL_TOKEN` is present. No project was created; no PASS is claimed.
+
+### 3.10 Local dev warm ping (free-tier pause mitigation)
+
+The GCP Cloud Scheduler job is deferred to the demo phase (NP-01), so the dev-phase mitigation is a local scheduled task created on owner request:
+
+```text
+$ schtasks /create /tn "RAG-Warm-Ping" /sc minute /mo 5 \
+    /tr "\"C:\Users\PC\AppData\Local\Python\pythoncore-3.14-64\python.exe\" \"F:\RAG\_bmad-output\implementation-artifacts\story-1-1\wake\warm_ping.py\"" /f
+SUCCESS: The scheduled task "RAG-Warm-Ping" has successfully been created.
+
+$ schtasks /run /tn "RAG-Warm-Ping"
+SUCCESS: Attempted to run the scheduled task "RAG-Warm-Ping".
+
+$ cat story-1-1/wake/warm_ping.log
+2026-10-22T16:16:00+0700 OK supabase_dev_url=200 qdrant_url=200
+```
+
+The script exits 0 only when both pings return 200; the log is gitignored. This covers the dev phase; the production `warm-ping` scheduler (NP-01) is re-run with GCP in the demo phase.
 
 ### 3.9 GCP — could not run
 

@@ -87,6 +87,7 @@ context:
 - Secrets: dev URL/anon/service-role/DB password in gitignored `.env.story-1-1.local`; move to operator password manager + Secret Manager when GCP exists.
 - 2026-10-22, Qdrant walk (session 2): operator created the free cluster in Qdrant Cloud (region `australia-southeast1`, Sydney; the runbook's Singapore preference was overridden by the operator). Verified with REST: no api-key -> HTTP 403; with api-key -> `/collections` HTTP 200, `/cluster` `status: enabled`, consensus working. URL + API key in the gitignored secrets file (check-ignore verified). QD-01/QD-05 -> PASS (checklist now 24 PASS / 21 FAIL). Observed: Qdrant Cloud sample collection `star_charts` present on the cluster — flagged for owner deletion before Epic 2.
 - 2026-10-22, owner decision (recorded in frozen Decisions): production = demo phase. Supabase `prod`, Vercel, GCP/Secret Manager and prod-domain rows stay FAIL (deferred) with reminder triggers in `runbook.md` §7 (Story 1.2 first prod deploy / pre-demo). Dev-phase scope is complete.
+- 2026-10-22, warm ping (session 3): the GCP scheduler being deferred, the dev-phase pause mitigation is a local Windows Task Scheduler task `RAG-Warm-Ping` running `story-1-1/wake/warm_ping.py` every 5 min (Supabase `/auth/v1/health` + Qdrant `/collections`, log gitignored). First run 16:16 ICT: `OK supabase_dev_url=200 qdrant_url=200`. Checklist NP-02 PASS → 25 PASS / 21 FAIL.
 
 ## Spec Change Log
 

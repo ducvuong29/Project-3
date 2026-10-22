@@ -37,3 +37,6 @@ python-cho-ts-dev.html
 Thumbs.db
 .idea/
 .vscode/
+
+# Story 1.1 local warm-ping log (generated every 5 min by Windows Task Scheduler)
+_bmad-output/implementation-artifacts/story-1-1/wake/warm_ping.log
