@@ -2,7 +2,7 @@
 
 Free tiers pause after ~1 week without activity. This script pings both services
 and logs one line per run; Windows Task Scheduler (task `RAG-Warm-Ping`) runs it
-every 5 minutes. The GCP Cloud Scheduler equivalent for production is deferred to
+every 2 days. The GCP Cloud Scheduler equivalent for production is deferred to
 the demo phase (runbook section 7).
 
 Reads credentials from `story-1-1/.env.story-1-1.local` (gitignored). Exits 0 only
