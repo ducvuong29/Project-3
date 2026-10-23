@@ -57,7 +57,7 @@ jobs:
           unset UV_PYTHON
           uv run --locked --with pytest==9.1.1 --with pymupdf -- python -m pytest -q tools/tests
       - name: Scaffold, script and workflow tests (Python 3.12)
-        run: uv run --locked --with pytest==9.1.1 python -m pytest -q tests
+        run: uv run --locked --with pytest==9.1.1 --with fonttools==4.63.0 python -m pytest -q tests
       - name: Install Node
         uses: actions/setup-node@v7
         with:
@@ -73,9 +73,14 @@ jobs:
       - name: Web typecheck
         working-directory: web
         run: npm run typecheck
+      - name: Web token lint
+        working-directory: web
+        run: npm run lint:tokens
       - name: Web build
         working-directory: web
         run: npm run build
+      - name: Font check
+        run: uv run --locked --python 3.12 --with fonttools==4.63.0 --with brotli==1.2.1 python web/scripts/check_fonts.py
       - name: Web tests
         working-directory: web
         run: npm test -- --run

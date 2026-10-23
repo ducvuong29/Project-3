@@ -236,11 +236,20 @@ def test_unit_job_runs_three_interpreters_against_postgres():
     assert "uv run --locked --project api pytest -q api/tests" in unit
     assert "uv python install 3.14" in unit
     assert "uv run --locked --with pytest==9.1.1 --with pymupdf -- python -m pytest -q tools/tests" in unit
-    assert "uv run --locked --with pytest==9.1.1 python -m pytest -q tests" in unit
+    assert "uv run --locked --with pytest==9.1.1 --with fonttools==4.63.0 python -m pytest -q tests" in unit
     assert 'node-version: "22.12.0"' in unit
     assert "npm run typecheck" in unit
     assert "npm run build" in unit
     assert "npm test -- --run" in unit
+
+
+def test_unit_job_gates_tokens_and_fonts_around_the_web_build():
+    unit = "\n".join(job_sections(workflow_text())["unit"])
+    lint = unit.index("npm run lint:tokens")
+    build = unit.index("npm run build")
+    fonts = unit.index("web/scripts/check_fonts.py")
+    assert lint < build < fonts, "token lint must precede the build; font check must follow it"
+    assert "--with fonttools==4.63.0 --with brotli==1.2.1" in unit
 
 
 def test_every_uv_sync_and_run_is_locked():

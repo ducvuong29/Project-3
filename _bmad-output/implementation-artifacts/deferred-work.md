@@ -27,3 +27,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2b-ci-deploy-pipeline.md`
   summary: Re-evaluate GitHub Pro for branch protection (required checks on main) before the demo phase.
   evidence: Owner decision 2026-10-22 (OQ-1): a free private repo blocks branch protection (HTTP 403, verified); enforcement is process-based — PRs into develop, merge only when CI is green. Revisit if hard enforcement matters for demo-phase quality gates.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-design-token-layer-contrast-baseline.md`
+  summary: Story 1.4b — UX-DR17 platform constraints: Playwright e2e on next start (zero fonts.googleapis.com/fonts.gstatic.com requests, all requests and @font-face same-origin, no service-worker/manifest, body 15px at 360px), dependency allowlist (no PWA/push/analytics/session-replay/ad pixels), / First Load JS <=170 KB gzipped asserted in the CI unit job, and the browser floor documented in web/README.md as the pinned stack's real floor (Chrome/Edge/WebView 111, Safari 16.4, Firefox 128 — owner decision 2026-10-23).
+  evidence: Split from Story 1.4 at planning (owner decision 2026-10-23): the full spec was ~2,700 tokens; 1.4a (tokens, fonts, contrast, token lint) unblocks Story 1.5 on its own, while 1.4b adds Playwright tooling and the budget measurement as an independently shippable gate.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-design-token-layer-contrast-baseline.md`
+  summary: Owner sync of DESIGN.md:464 browser floor — replace "minimum Chrome 109 / WebView 109 [ASSUMPTION]" with the pinned stack floor (Chrome/Edge/WebView 111, Safari 16.4, Firefox 128).
+  evidence: Tailwind 4.3.3 and Next 16.4.2 both require Chrome 111+/Safari 16.4+ (Tailwind also Firefox 128+); owner chose to document the real floor (2026-10-23); planning docs need owner approval to edit (AGENTS.md policy).
