@@ -27,3 +27,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2b-ci-deploy-pipeline.md`
   summary: Re-evaluate GitHub Pro for branch protection (required checks on main) before the demo phase.
   evidence: Owner decision 2026-10-22 (OQ-1): a free private repo blocks branch protection (HTTP 403, verified); enforcement is process-based — PRs into develop, merge only when CI is green. Revisit if hard enforcement matters for demo-phase quality gates.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-3-one-data-contract.md`
+  summary: Widen the web contract-name ESLint rule before Epic 3 UI work — derive the guarded names from web/lib/api-types.ts (all ~35 schemas, not the AC's five), and cover local aliased exports (`export { X as Part }`), variable/function declarations and .js/.cjs/.mjs files, with an exact allowed-source match.
+  evidence: Code review pass 1 of 1.3 (VG-3, BH-10, EC-13, EC-14): `type Verdict = ...` in web/components passes lint today; the config's own header states the single-source rule. No web consumer exists yet, so nothing is violated now.
