@@ -1,0 +1,30 @@
+import { REGISTER_ERRORS } from "@/lib/auth/strings";
+
+export type SignUpField = "email" | "password" | "confirm";
+export type SignUpIssue = { field: SignUpField; message: string };
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD_LENGTH = 8;
+
+export function normalizeEmail(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+// Returns every issue in field order; the caller focuses the first one.
+export function validateSignUp(input: {
+  email: string;
+  password: string;
+  confirm: string;
+}): SignUpIssue[] {
+  const issues: SignUpIssue[] = [];
+  if (!EMAIL_PATTERN.test(normalizeEmail(input.email))) {
+    issues.push({ field: "email", message: REGISTER_ERRORS.email });
+  }
+  const passwordValid = [...input.password].length >= MIN_PASSWORD_LENGTH;
+  if (!passwordValid) {
+    issues.push({ field: "password", message: REGISTER_ERRORS.password });
+  } else if (input.confirm !== input.password) {
+    issues.push({ field: "confirm", message: REGISTER_ERRORS.confirm });
+  }
+  return issues;
+}

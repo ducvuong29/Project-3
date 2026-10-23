@@ -4,10 +4,12 @@ import { crossOriginRequests, googleFontRequests } from "./requests";
 
 // UX-DR17 platform constraints, proven at runtime against `next start`.
 
-async function collectRequests(page: Page): Promise<string[]> {
+const ROUTES = ["/", "/auth/register", "/auth/verify-email"];
+
+async function collectRequests(page: Page, route = "/"): Promise<string[]> {
   const urls: string[] = [];
   page.on("request", (request) => urls.push(request.url()));
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto(route, { waitUntil: "networkidle" });
   return urls;
 }
 
@@ -17,12 +19,14 @@ test("no request reaches Google Fonts", async ({ page }) => {
   expect(offenders, `Google Fonts requests: ${offenders.join(", ")}`).toEqual([]);
 });
 
-test("every request is same-origin", async ({ page, baseURL }) => {
-  const urls = await collectRequests(page);
-  const origin = new URL(baseURL!).origin;
-  const offenders = crossOriginRequests(urls, origin);
-  expect(offenders, `cross-origin requests: ${offenders.join(", ")}`).toEqual([]);
-});
+for (const route of ROUTES) {
+  test(`every request is same-origin on ${route}`, async ({ page, baseURL }) => {
+    const urls = await collectRequests(page, route);
+    const origin = new URL(baseURL!).origin;
+    const offenders = crossOriginRequests(urls, origin);
+    expect(offenders, `cross-origin requests: ${offenders.join(", ")}`).toEqual([]);
+  });
+}
 
 test("every loaded font source is same-origin", async ({ page }) => {
   await collectRequests(page);
@@ -60,11 +64,13 @@ test("no service worker and no web manifest", async ({ page }) => {
   await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
 });
 
-test("body font-size is 15px at 360x800", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  const size = await page.evaluate(
-    () => getComputedStyle(document.body).fontSize,
-  );
-  expect(size).toBe("15px");
-});
+for (const route of ROUTES) {
+  test(`body font-size is 15px at 360x800 on ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(route, { waitUntil: "networkidle" });
+    const size = await page.evaluate(
+      () => getComputedStyle(document.body).fontSize,
+    );
+    expect(size).toBe("15px");
+  });
+}

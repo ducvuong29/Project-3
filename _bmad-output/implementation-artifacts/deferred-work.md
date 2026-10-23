@@ -43,3 +43,6 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-4b-platform-constraints-gate.md`
   summary: Extend the UX-DR17 e2e beyond `/`'s initial state — request `/manifest.webmanifest` and `/sw.js` expecting 404, and repeat the service-worker/manifest check on every public route once Epic 3 adds them.
   evidence: Review pass 1 of 1.4b (VG-1, EC-4/5): `platform.spec.ts` checks `getRegistrations()` and `<link rel="manifest">` only after `/` loads, so a manifest route without a link tag, or a worker registered on another route or on user action, would pass.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-5b-sign-up-verify-email-screens.md`
+  summary: Story 1.6 — clear `sessionStorage` `auth.pendingEmail` (`clearPendingEmail()` in `web/lib/auth/pending-email.ts`) after a successful login and on the confirmation landing, so a stale sign-up address does not linger or reappear on G2.
+  evidence: Review pass 1 of 1.5b (BH-5, EC-7): only G2's "Đổi email" clears it today; it otherwise persists for the tab session.

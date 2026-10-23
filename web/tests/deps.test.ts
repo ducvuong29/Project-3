@@ -12,10 +12,12 @@ const pkg = JSON.parse(
 
 // Adding a runtime dependency is a deliberate decision: edit this list too.
 const ALLOWED_DEPENDENCIES = [
+  "@supabase/supabase-js",
   "class-variance-authority",
   "clsx",
   "lucide-react",
   "next",
+  "radix-ui",
   "react",
   "react-dom",
   "tailwind-merge",
