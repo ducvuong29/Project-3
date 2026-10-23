@@ -32,7 +32,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: "Install uv (api: Python 3.12)"
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.12"
       - name: Install api dependencies
@@ -93,7 +93,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install uv (Python 3.12)
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.12"
       - name: Install Python 3.12
@@ -113,7 +113,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install uv (Python 3.14)
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.14"
       - name: Install Python 3.14
@@ -140,7 +140,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install uv (Python 3.14)
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.14"
       - name: Neutral skip until Epic 2
@@ -155,7 +155,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install uv (Python 3.14)
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.14"
       - name: Neutral skip until Epic 3
@@ -177,7 +177,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install uv (Python 3.12)
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.12"
       - name: Check deploy secrets
