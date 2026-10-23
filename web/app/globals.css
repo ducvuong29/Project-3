@@ -1,1 +1,267 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Căn Cứ design tokens. Source: DESIGN.md front matter (Colors, Typography,
+ * Spacing, Rounded, Elevation). Literal values live only in :root as --cc-*;
+ * everything else references them. Light mode only (no dark tokens).
+ * Components must use token classes, never color literals (npm run lint:tokens).
+ */
+
+:root {
+  /* Colors */
+  --cc-color-background: #F4F5F2;
+  --cc-color-foreground: #1B1F1D;
+  --cc-color-primary: #1F4E79;
+  --cc-color-primary-foreground: #FFFFFF;
+  --cc-color-ok: #1E6B50;
+  --cc-color-ok-tint: #E7F2EC;
+  --cc-color-warn: #8A5300;
+  --cc-color-warn-tint: #FBF1DC;
+  --cc-color-refuse: #3D424A;
+  --cc-color-refuse-tint: #ECEDEF;
+  --cc-color-surface: #FFFFFF;
+  --cc-color-surface-muted: #F7F8F6;
+  --cc-color-border: #E2E5E1;
+  --cc-color-border-strong: #767F7B;
+  --cc-color-divider: #C9CFCB;
+  --cc-color-muted-foreground: #4A534F;
+  --cc-color-subtle-foreground: #59625E;
+  --cc-color-primary-tint: #EAF0F6;
+  --cc-color-primary-tint-strong: #DCE7F2;
+  --cc-color-highlight: #FFF4CF;
+  --cc-color-highlight-rule: #8A6508;
+  --cc-color-gap-border: #7B8581;
+  --cc-color-destructive: #B3261E;
+  --cc-color-destructive-tint: #FCEBEA;
+
+  /* Elevation: overlay scrim and level-2 shadow */
+  --cc-color-scrim: rgba(20, 24, 22, 0.45);
+  --cc-shadow-overlay: 0 -8px 32px rgba(20, 24, 22, 0.16);
+
+  /* Spacing (4px unit) and layout */
+  --cc-space-unit: 4px;
+  --cc-space-1: 4px;
+  --cc-space-2: 8px;
+  --cc-space-3: 12px;
+  --cc-space-4: 16px;
+  --cc-space-5: 20px;
+  --cc-space-6: 24px;
+  --cc-space-8: 32px;
+  --cc-space-10: 40px;
+  --cc-space-12: 48px;
+  --cc-space-16: 64px;
+  --cc-space-gutter-mobile: 16px;
+  --cc-space-gutter-tablet: 20px;
+  --cc-space-gutter-desktop: 24px;
+  --cc-space-min-viewport: 320px;
+  --cc-space-design-target: 360px;
+  --cc-space-content-max: 1360px;
+  --cc-space-reading-max: 720px;
+  --cc-space-history-rail: 280px;
+  --cc-space-qa-min: 512px;
+  --cc-space-source-panel-min: 380px;
+  --cc-space-source-panel-max: 520px;
+  --cc-space-touch-target: 44px;
+  --cc-space-composer-min: 52px;
+
+  /* Rounded */
+  --cc-radius-xs: 4px;
+  --cc-radius-sm: 8px;
+  --cc-radius-md: 10px;
+  --cc-radius-lg: 12px;
+  --cc-radius-xl: 14px;
+  --cc-radius-2xl: 16px;
+  --cc-radius-sheet: 20px;
+  --cc-radius-full: 9999px;
+
+  /* shadcn/ui variables mapped onto the brand tokens */
+  --radius: 10px;
+  --background: var(--cc-color-background);
+  --foreground: var(--cc-color-foreground);
+  --card: var(--cc-color-surface);
+  --card-foreground: var(--cc-color-foreground);
+  --popover: var(--cc-color-surface);
+  --popover-foreground: var(--cc-color-foreground);
+  --primary: var(--cc-color-primary);
+  --primary-foreground: var(--cc-color-primary-foreground);
+  --secondary: var(--cc-color-surface-muted);
+  --secondary-foreground: var(--cc-color-foreground);
+  --muted: var(--cc-color-surface-muted);
+  --muted-foreground: var(--cc-color-muted-foreground);
+  --accent: var(--cc-color-primary-tint);
+  --accent-foreground: var(--cc-color-primary);
+  --destructive: var(--cc-color-destructive);
+  --destructive-foreground: var(--cc-color-primary-foreground);
+  --border: var(--cc-color-border);
+  --input: var(--cc-color-border-strong);
+  --ring: var(--cc-color-primary);
+}
+
+/* Drop Tailwind's default palette; only brand tokens exist as color utilities. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --text-display: 24px;
+  --text-display--line-height: 1.35;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.01em;
+  --text-title-lg: 19px;
+  --text-title-lg--line-height: 1.4;
+  --text-title-lg--font-weight: 700;
+  --text-title-md: 18px;
+  --text-title-md--line-height: 1.4;
+  --text-title-md--font-weight: 700;
+  --text-title: 17px;
+  --text-title--line-height: 1.4;
+  --text-title--font-weight: 700;
+  --text-title-sm: 16px;
+  --text-title-sm--line-height: 1.45;
+  --text-title-sm--font-weight: 600;
+  --text-title-xs: 14px;
+  --text-title-xs--line-height: 1.45;
+  --text-title-xs--font-weight: 600;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+  --text-body: 15px;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.55;
+  --text-body-sm--font-weight: 400;
+  --text-label: 13px;
+  --text-label--line-height: 1.45;
+  --text-label--font-weight: 600;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+  --text-caption-strong: 12px;
+  --text-caption-strong--line-height: 1.5;
+  --text-caption-strong--font-weight: 600;
+  --text-overline: 12px;
+  --text-overline--line-height: 1.4;
+  --text-overline--font-weight: 600;
+  --text-overline--letter-spacing: 0.04em;
+}
+
+@theme inline {
+  /* Brand colors */
+  --color-background: var(--cc-color-background);
+  --color-foreground: var(--cc-color-foreground);
+  --color-primary: var(--cc-color-primary);
+  --color-primary-foreground: var(--cc-color-primary-foreground);
+  --color-ok: var(--cc-color-ok);
+  --color-ok-tint: var(--cc-color-ok-tint);
+  --color-warn: var(--cc-color-warn);
+  --color-warn-tint: var(--cc-color-warn-tint);
+  --color-refuse: var(--cc-color-refuse);
+  --color-refuse-tint: var(--cc-color-refuse-tint);
+  --color-surface: var(--cc-color-surface);
+  --color-surface-muted: var(--cc-color-surface-muted);
+  --color-border: var(--cc-color-border);
+  --color-border-strong: var(--cc-color-border-strong);
+  --color-divider: var(--cc-color-divider);
+  --color-muted-foreground: var(--cc-color-muted-foreground);
+  --color-subtle-foreground: var(--cc-color-subtle-foreground);
+  --color-primary-tint: var(--cc-color-primary-tint);
+  --color-primary-tint-strong: var(--cc-color-primary-tint-strong);
+  --color-highlight: var(--cc-color-highlight);
+  --color-highlight-rule: var(--cc-color-highlight-rule);
+  --color-gap-border: var(--cc-color-gap-border);
+  --color-destructive: var(--cc-color-destructive);
+  --color-destructive-tint: var(--cc-color-destructive-tint);
+  --color-scrim: var(--cc-color-scrim);
+
+  /* shadcn color keys without a brand-token twin */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Fonts: the variables are set by the next/font classes on <body> */
+  --font-sans: var(--font-be-vietnam-pro), system-ui, Roboto, "Segoe UI", sans-serif;
+  --font-law: var(--font-noto-serif), Georgia, "Times New Roman", serif;
+
+  /* Spacing scale and layout */
+  --spacing-unit: var(--cc-space-unit);
+  --spacing-1: var(--cc-space-1);
+  --spacing-2: var(--cc-space-2);
+  --spacing-3: var(--cc-space-3);
+  --spacing-4: var(--cc-space-4);
+  --spacing-5: var(--cc-space-5);
+  --spacing-6: var(--cc-space-6);
+  --spacing-8: var(--cc-space-8);
+  --spacing-10: var(--cc-space-10);
+  --spacing-12: var(--cc-space-12);
+  --spacing-16: var(--cc-space-16);
+  --spacing-gutter-mobile: var(--cc-space-gutter-mobile);
+  --spacing-gutter-tablet: var(--cc-space-gutter-tablet);
+  --spacing-gutter-desktop: var(--cc-space-gutter-desktop);
+  --spacing-min-viewport: var(--cc-space-min-viewport);
+  --spacing-design-target: var(--cc-space-design-target);
+  --spacing-content-max: var(--cc-space-content-max);
+  --spacing-reading-max: var(--cc-space-reading-max);
+  --spacing-history-rail: var(--cc-space-history-rail);
+  --spacing-qa-min: var(--cc-space-qa-min);
+  --spacing-source-panel-min: var(--cc-space-source-panel-min);
+  --spacing-source-panel-max: var(--cc-space-source-panel-max);
+  --spacing-touch-target: var(--cc-space-touch-target);
+  --spacing-composer-min: var(--cc-space-composer-min);
+
+  /* Containers */
+  --container-content: var(--cc-space-content-max);
+  --container-reading: var(--cc-space-reading-max);
+
+  /* Rounded */
+  --radius-xs: var(--cc-radius-xs);
+  --radius-sm: var(--cc-radius-sm);
+  --radius-md: var(--cc-radius-md);
+  --radius-lg: var(--cc-radius-lg);
+  --radius-xl: var(--cc-radius-xl);
+  --radius-2xl: var(--cc-radius-2xl);
+  --radius-sheet: var(--cc-radius-sheet);
+  --radius-full: var(--cc-radius-full);
+
+  /* Elevation */
+  --shadow-overlay: var(--cc-shadow-overlay);
+}
+
+/*
+ * Law text: Noto Serif, never UI chrome. Uses @apply font-law instead of a raw
+ * var(--font-law): the next/font variable is defined on <body>, so a custom
+ * property declared at :root could not resolve it.
+ */
+@utility legal-title {
+  @apply font-law;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+@utility legal-body {
+  @apply font-law;
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans text-body;
+  }
+}

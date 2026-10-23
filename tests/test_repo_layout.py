@@ -57,6 +57,7 @@ REQUIRED_FILES = (
     ".gitattributes",
     "tests/test_wake_services.py",
     "tests/test_ci_workflow.py",
+    "tests/test_check_fonts.py",
     # api
     "api/pyproject.toml",
     "api/Dockerfile",
@@ -101,6 +102,14 @@ REQUIRED_FILES = (
     "web/tests/page.test.tsx",
     "web/components/.gitkeep",
     "web/e2e/.gitkeep",
+    "web/components.json",
+    "web/lib/utils.ts",
+    "web/scripts/lint-tokens.mjs",
+    "web/scripts/check_fonts.py",
+    "web/tests/tokens.test.ts",
+    "web/tests/contrast.test.ts",
+    "web/tests/lint-tokens.test.ts",
+    "web/tests/layout.test.ts",
     # eval + corpus placeholders
     "eval/README.md",
     "eval/pytest.ini",
@@ -143,6 +152,11 @@ WEB_PINS = {
     "eslint": "10.13.0",
     "typescript-eslint": "8.72.0",
     "vitest": "5.0.5",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "3.7.0",
+    "lucide-react": "1.61.0",
+    "tw-animate-css": "1.4.0",
 }
 
 _EXACT_DEP = re.compile(
