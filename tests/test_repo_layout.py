@@ -75,10 +75,14 @@ REQUIRED_FILES = (
     "api/config/settings.py",
     "api/db/migrations/0001_bootstrap.sql",
     "api/db/migrations/0002_alter_bootstrap.sql",
+    "api/db/migrations/0003_profiles.sql",
+    "api/integration_tests/conftest.py",
+    "api/integration_tests/test_auth_dev.py",
     "api/tests/test_api.py",
     "api/tests/test_config.py",
     "api/tests/test_migrate_unit.py",
     "api/tests/test_migrations.py",
+    "api/tests/test_integration_env_guard.py",
     "api/tests/fixtures/9999_bad.sql",
     "scripts/migrate.py",
     "scripts/check_contract.py",
@@ -308,7 +312,7 @@ def test_healthz_route_file_is_wired() -> None:
 
 def test_real_migrations_directory_is_well_formed() -> None:
     migrations = ROOT / "api/db/migrations"
-    for required in ("0001_bootstrap.sql", "0002_alter_bootstrap.sql"):
+    for required in ("0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profiles.sql"):
         assert (migrations / required).is_file(), f"missing migration {required}"
     assert not (migrations / "9999_bad.sql").exists()
     for path in migrations.glob("*.sql"):

@@ -230,9 +230,41 @@ jobs:
         run: |
           echo "SKIP — retrieval-gate: the retrieval scorer arrives with Epic 3; nothing to verify yet."
 
+  integration:
+    name: Integration (migrate dev + auth assertions)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: integration-dev
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: "Install uv (api: Python 3.12)"
+        uses: astral-sh/setup-uv@v10.3.2
+        with:
+          python-version: "3.12"
+      - name: Install api dependencies
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: uv sync --locked --project api
+      - name: Migrate dev database
+        env:
+          DATABASE_URL: ${{ secrets.DEV_DATABASE_URL }}
+        run: uv run --locked --project api python scripts/migrate.py --dir api/db/migrations
+      - name: Dev integration tests
+        env:
+          DEV_DATABASE_URL: ${{ secrets.DEV_DATABASE_URL }}
+          SUPABASE_DEV_URL: ${{ secrets.SUPABASE_DEV_URL }}
+          SUPABASE_DEV_ANON_KEY: ${{ secrets.SUPABASE_DEV_ANON_KEY }}
+          SUPABASE_DEV_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_DEV_SERVICE_ROLE_KEY }}
+        run: uv run --locked --project api pytest -q api/integration_tests
+
   deploy-api:
     name: Deploy API (Cloud Run)
-    needs: [unit, contract, data-gates, index-sync, retrieval-gate]
+    needs: [unit, contract, data-gates, index-sync, retrieval-gate, integration]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -380,7 +412,7 @@ jobs:
 
   deploy-web:
     name: Deploy web (Vercel)
-    needs: [unit, contract, data-gates, index-sync, retrieval-gate]
+    needs: [unit, contract, data-gates, index-sync, retrieval-gate, integration]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20

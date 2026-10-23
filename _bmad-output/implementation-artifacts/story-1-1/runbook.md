@@ -114,7 +114,8 @@ minimum_password_length = 8
 [auth.email]
 enable_confirmations = true
 max_frequency = "60s"
-# [auth.email.smtp] stays commented out: Supabase built-in email is used.
+# [auth.email.smtp] stays commented out in the template: the owner configures Supabase SMTP (own email) in the dashboard, and `config push` is never used for it.
+# [auth.hook.custom_access_token] is a record only (Story 1.5a): the hook is enabled from the dashboard.
 # [storage.vector] enabled = false: free tier; otherwise config push fails with 402.
 ```
 
@@ -176,7 +177,7 @@ curl -s -D - -o /dev/null \
 Resend throttle (60 s):
 
 - The remote auth config read back `max_frequency = "1m0s"` in the config-push diff (remote and local identical, so no change was pushed); that is the server-side resend interval.
-- A behavioural resend test is **DEFERRED**: the built-in email hourly quota was exhausted during the walk, and a re-test at the end of the walk (2026-10-22T16:00+07:00) still returned `HTTP 429 over_email_send_rate_limit` on the very first signup. Tracked in §7 (before Story 1.5). Re-run when the quota resets:
+- A behavioural resend test is a **manual check** (Story 1.5a; CI never calls `signUp`/`resend`). With Supabase SMTP on the owner's email, run it once: the first resend within 60 s must return 429 with the "only request this after N seconds" text (the throttle), not `over_email_send_rate_limit` (that is the quota); a resend after 60 s is accepted. Delete the test user afterwards. Method:
 
 ```bash
 # first signup
@@ -191,11 +192,11 @@ curl -s -X POST .../auth/v1/signup -H "apikey: $SUPABASE_DEV_ANON_KEY" -H "Conte
 
 For `prod` (deferred with the project): set `site_url = "https://<prod-domain>"` and `additional_redirect_urls = ["http://localhost:3000/**", "https://<prod-domain>/**"]`, keep confirmation on, minimum length 8 and `max_frequency = "60s"`, then push with the prod ref.
 
-### 2.4 SMTP decision and owner-sync flag
+### 2.4 SMTP and the access-token hook (updated 2026-10-23, Story 1.5a)
 
-- Owner decision 2026-10-22: **Supabase built-in email on both projects**. No Mailtrap/Brevo/Resend account, no `[auth.email.smtp]` block.
-- Consequence: there is no API-observable inbox in dev. Story 1.5's integration assertion "exactly one confirmation email to the address, correct host/path link" cannot be asserted through the built-in email service; it needs rework (for example, a test inbox added before 1.5) or an explicit scope change.
-- `_bmad-output/planning-artifacts/epics.md` (Epic 2 note) still names Mailtrap/Brevo/Resend. This runbook follows the story decision; **flag for owner sync** — do not edit planning docs without owner approval.
+- Owner decision 2026-10-23: the owner configures **Supabase SMTP with their own email**; Mailtrap/Brevo/Resend are dropped (epics.md synced the same day). Supersedes the 2026-10-22 built-in-email decision.
+- CI never asserts on email delivery or the inbox and uses no SMTP secret. Integration tests create users only through the admin API (`email_confirm: true`). Email delivery and the resend throttle are manual checks (see Resend throttle in §2.3).
+- Custom access-token hook: after `0003_profiles.sql` is applied, enable it in the dashboard (Authentication -> Hooks -> Customize Access Token -> `public.custom_access_token_hook`). Do not use `supabase config push`: the template also carries the commented SMTP block and could wipe the SMTP settings. Never drop that function in a later migration while the hook is enabled.
 
 ### 2.5 Private Storage bucket (dev done; prod deferred)
 
@@ -420,7 +421,7 @@ Owner decision 2026-10-22: **production deployment belongs to the demo phase, no
 | Secret Manager | Blocked by GCP | With GCP row | §5 after GCP access | Vượng | 2026-10-22 |
 | Prod Storage bucket | Prod project deferred | With Supabase prod row | §2.5 with the prod ref | Vượng | 2026-10-22 |
 | Qdrant API key → Secret Manager | Cluster key is only in the local dev secrets file; the 1.1 AC lists only eval/model/Supabase secrets | Story 1.2 | Store as `dev-qdrant-api-key` (prod later); rotate if the local file is exposed | Vượng | 2026-10-22 |
-| SMTP / Story 1.5 assertion | Built-in email has no API-observable inbox; epics still say Mailtrap/Brevo/Resend | Before Story 1.5 | Owner sync; add a test inbox or change 1.5's assertion | Vượng | 2026-10-22 |
-| Behavioural resend test | 60 s throttle verified by config readback only; built-in email quota still returns `HTTP 429 over_email_send_rate_limit` (re-tested 2026-10-22T16:00+07:00) | Before Story 1.5 | Run the two-signup test in §2.3; expect 429 "For security purposes..."; delete the test user afterwards | Vượng | 2026-10-22 |
+| SMTP / Story 1.5 assertion | RESOLVED 2026-10-23: owner SMTP; CI asserts profile + RLS + JWT role on admin-created users only | Story 1.5a | Done (epics.md synced) | Vượng | 2026-10-23 |
+| Behavioural resend test | Manual check after SMTP is configured (spec 1.5a): resend within 60 s -> 429 "only request this after N seconds"; after 60 s accepted; delete user | Before Story 1.5b | Run once on dev | Vượng | 2026-10-23 |
 | Local dev warm ping — ACTIVE | Supabase/Qdrant Free pause after ~1 week idle; the GCP scheduler is deferred to the demo phase | Runs automatically (Task Scheduler); check the log if a resource pauses | Windows Task Scheduler task `RAG-Warm-Ping` runs `story-1-1/wake/warm_ping.py` every 2 days; log at `story-1-1/wake/warm_ping.log` (gitignored); restore in the dashboard if a resource still pauses | Vượng | 2026-10-22 |
 | `live__` guard | Implemented by the Story 1.2 config-load test | Story 1.2 | Story 1.2 | Vượng | 2026-10-22 |

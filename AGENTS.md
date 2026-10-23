@@ -16,7 +16,7 @@ Builds a RAG system for Vietnamese law that only shows grounded claims, with ✅
 
 ## Where things are
 
-- App + CI: `api/` (FastAPI), `web/` (Next.js), `scripts/` (migrate.py, check_contract.py, wake_services.py), `tests/` (root: layout + script + workflow guards), `.github/workflows/ci.yml` (five CI jobs + two secret-gated deploy jobs on main)
+- App + CI: `api/` (FastAPI), `web/` (Next.js), `scripts/` (migrate.py, check_contract.py, wake_services.py), `tests/` (root: layout + script + workflow guards), `.github/workflows/ci.yml` (six CI jobs incl. `integration`, which migrates dev and runs `api/integration_tests/`, + two secret-gated deploy jobs on main)
 - Corpus tooling: `work/tools/` (CLI tools + pytest tests, README in the folder); pipeline scripts: `work/scripts/eval_v2/`
 - Eval question set (frozen): `work/questions/eval_v2/`; working on questions? Read `work/questions/v3_work/RULES.md` first; final numbers live in `work/questions/README_eval_v2.md`
 - Data: `work/corpus/manifest.csv`, `work/data/` (caches, gitignored), `work/raw/pdfs/` (gitignored)

@@ -1,7 +1,7 @@
 """Workflow semantics verification for ``.github/workflows/ci.yml``.
 
 Parses the YAML by indentation (stdlib only, no PyYAML) and asserts the frozen
-contract: five CI jobs, both deploy jobs gated on all five and on refs/heads/main
+contract: six CI jobs, both deploy jobs gated on all six and on refs/heads/main
 (independently of each other), and retries confined to network install steps.
 """
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
-REQUIRED_JOBS = {"unit", "contract", "data-gates", "index-sync", "retrieval-gate"}
+REQUIRED_JOBS = {"unit", "contract", "data-gates", "index-sync", "retrieval-gate", "integration"}
 DEPLOY_JOBS = {"deploy-api", "deploy-web"}
 NETWORK_TOKENS = ("uv sync", "uv python install", "npm ci", "npm install", "playwright install")
 NEVER_RETRIED = (
@@ -122,15 +122,15 @@ def test_triggers_push_and_pull_requests_into_develop_and_main():
     )
 
 
-def test_exactly_the_five_ci_jobs_and_two_deploy_jobs():
+def test_exactly_the_six_ci_jobs_and_two_deploy_jobs():
     sections = job_sections(workflow_text())
     assert set(sections) == REQUIRED_JOBS | DEPLOY_JOBS
 
 
-def test_deploy_jobs_need_all_five_and_run_only_on_main():
+def test_deploy_jobs_need_all_six_and_run_only_on_main():
     sections = job_sections(workflow_text())
     for job in DEPLOY_JOBS:
-        assert job_needs(sections[job]) == REQUIRED_JOBS, f"{job} must need all five jobs"
+        assert job_needs(sections[job]) == REQUIRED_JOBS, f"{job} must need all six jobs"
         assert job_if(sections[job]) == "github.ref == 'refs/heads/main'", job
 
 
@@ -155,6 +155,7 @@ EXPECTED_TIMEOUTS = {
     "data-gates": 15,
     "index-sync": 5,
     "retrieval-gate": 5,
+    "integration": 15,
     "deploy-api": 30,
     "deploy-web": 20,
 }
@@ -376,3 +377,34 @@ def test_deploy_api_project_and_repository_are_configurable():
 def test_deploy_web_asserts_the_sha_with_the_team_scope():
     deploy_web = "\n".join(job_sections(workflow_text())["deploy-web"])
     assert "?teamId=$VERCEL_ORG_ID" in deploy_web
+
+
+def test_integration_job_migrates_dev_before_testing_with_step_scoped_secrets():
+    lines = job_sections(workflow_text())["integration"]
+    steps = job_steps(lines)
+    names = [step_name(step) for step in steps]
+    migrate = names.index("Migrate dev database")
+    tests = names.index("Dev integration tests")
+    assert migrate < tests
+    assert "secrets." not in job_header(lines), "integration: job-wide secret"
+    header = job_header(lines)
+    assert "group: integration-dev" in header and "cancel-in-progress: false" in header
+    assert "scripts/migrate.py --dir api/db/migrations" in steps[migrate]
+    assert "DATABASE_URL: ${{ secrets.DEV_DATABASE_URL }}" in steps[migrate]
+    assert "pytest -q api/integration_tests" in steps[tests]
+    for secret in (
+        "DEV_DATABASE_URL",
+        "SUPABASE_DEV_URL",
+        "SUPABASE_DEV_ANON_KEY",
+        "SUPABASE_DEV_SERVICE_ROLE_KEY",
+    ):
+        assert f"{secret}: ${{{{ secrets.{secret} }}}}" in steps[tests], secret
+    install = steps[names.index("Install api dependencies")]
+    assert "nick-fields/retry@v4" in install and "uv sync --locked --project api" in install
+
+
+def test_integration_job_never_skips_or_continues_on_error():
+    text = "\n".join(job_sections(workflow_text())["integration"])
+    assert "continue-on-error" not in text
+    assert "if: secrets" not in text and "SKIP" not in text
+    assert not re.search(r"^\s+if:", text, re.MULTILINE)

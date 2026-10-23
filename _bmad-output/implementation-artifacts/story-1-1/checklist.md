@@ -25,9 +25,9 @@
 | SB-07 | Email confirmation on, `prod` | FAIL (deferred) | No prod project (SB-02) | 2026-10-22T15:04+07:00 |
 | SB-08 | Min password 8, `dev` | PASS | Signup with `short7!` -> HTTP 422 `{"error_code":"weak_password","msg":"Password should be at least 8 characters.","weak_password":{"reasons":["length"]}}`; config push remote `minimum_password_length = 8` | 2026-10-22T15:02+07:00 |
 | SB-09 | Min password 8, `prod` | FAIL (deferred) | No prod project (SB-02) | 2026-10-22T15:04+07:00 |
-| SB-10 | Resend throttle 60 s, `dev` | PASS | Config push diff read remote `max_frequency = "1m0s"` (60 s); final push `Remote Auth config is up to date`. Behavioural re-test 2026-10-22T16:00+07:00: first signup -> HTTP 429 `{"error_code":"over_email_send_rate_limit","msg":"email rate limit exceeded"}` (quota still exhausted); `/auth/v1/admin/users` -> `{"users":[]}` (no user created). Tracked in runbook §7 before Story 1.5 | 2026-10-22T16:00+07:00 |
+| SB-10 | Resend throttle 60 s, `dev` | PASS | Config push diff read remote `max_frequency = "1m0s"` (60 s); final push `Remote Auth config is up to date`. Behavioural re-test 2026-10-22T16:00+07:00: first signup -> HTTP 429 `{"error_code":"over_email_send_rate_limit","msg":"email rate limit exceeded"}` (quota still exhausted); `/auth/v1/admin/users` -> `{"users":[]}` (no user created). Tracked in runbook §7 before Story 1.5<br>Update 2026-10-23 (1.5a): behavioural resend is now a manual check with the owner's Supabase SMTP. | 2026-10-22T16:00+07:00 |
 | SB-11 | Resend throttle 60 s, `prod` | FAIL (deferred) | No prod project (SB-02) | 2026-10-22T15:04+07:00 |
-| SB-12 | SMTP = Supabase built-in email, `dev` | PASS | `[auth.email.smtp]` stays commented out; no custom SMTP block in pushed config; `config push` -> auth `up_to_date` | 2026-10-22T15:05+07:00 |
+| SB-12 | SMTP = Supabase built-in email, `dev` | PASS | `[auth.email.smtp]` stays commented out; no custom SMTP block in pushed config; `config push` -> auth `up_to_date`<br>Update 2026-10-23 (1.5a): SMTP is now Supabase SMTP with the owner's email; configured in the dashboard, never via config push. | 2026-10-22T15:05+07:00 |
 | SB-13 | SMTP = Supabase built-in email, `prod` | FAIL (deferred) | No prod project (SB-02) | 2026-10-22T15:04+07:00 |
 
 ## Supabase — redirect URLs
@@ -113,10 +113,10 @@
 
 | ID | PASS basis | Missing test / gap | Reminder |
 | --- | --- | --- | --- |
-| SB-10 | Remote config `max_frequency = "1m0s"`; final push `up_to_date` | Behavioural 60 s resend test: first signup still returns HTTP 429 `over_email_send_rate_limit` (built-in email quota); no "For security purposes..." 429 observed | Runbook §7, before Story 1.5 |
+| SB-10 | Remote config `max_frequency = "1m0s"`; final push `up_to_date` | Behavioural 60 s resend test: first signup still returns HTTP 429 `over_email_send_rate_limit` (built-in email quota); no "For security purposes..." 429 observed<br>Update 2026-10-23 (1.5a): behavioural resend is now a manual check with the owner's Supabase SMTP. | Runbook §7, before Story 1.5 |
 | ST-03 | Bucket metadata `"public":false`; no public policy added | No anonymous-access negative test (anonymous GET/list against an object) | Before Story 1.2 upload path |
 | QD-01 | `GET /cluster` -> `status: enabled`, Leader; `GET /collections` -> empty list | Cluster display name `rag-dev-cluster` is dashboard prose, not exposed by the API | Record a dashboard screenshot/URL at demo |
-| SB-12 | `[auth.email.smtp]` commented out; no custom SMTP block; config push `up_to_date` | Built-in email inferred from absence of an SMTP block; no direct API field confirms the provider | Owner sync / before Story 1.5 |
+| SB-12 | `[auth.email.smtp]` commented out; no custom SMTP block; config push `up_to_date` | Built-in email inferred from absence of an SMTP block; no direct API field confirms the provider<br>Update 2026-10-23 (1.5a): SMTP is now Supabase SMTP with the owner's email; configured in the dashboard, never via config push. | Owner sync / before Story 1.5 |
 
 ## Summary
 

@@ -401,7 +401,7 @@ So that every later story has somewhere to deploy, test and index.
 
 **Given** tài khoản Supabase đã có
 **When** tôi tạo project
-**Then** tồn tại hai project riêng biệt `dev` và `prod` — `dev` dùng ngay, `prod` đứng chờ demo; trên cả hai: Auth bật, email confirmation bật, mật khẩu tối thiểu 8 ký tự, resend throttling 60 giây; custom SMTP được cấu hình — `dev` trỏ sandbox có API (Mailtrap), `prod` trỏ provider thật trước demo (Brevo/Resend), sender đã verify (E2, owner-approved 2026-10-20); redirect URLs dạng wildcard theo path `http://localhost:3000/**` + `https://<prod-domain>/**` (Supabase khớp cả path — links `/auth/login**` và `/auth/reset-password**` phải được honor)
+**Then** tồn tại hai project riêng biệt `dev` và `prod` — `dev` dùng ngay, `prod` đứng chờ demo; trên cả hai: Auth bật, email confirmation bật, mật khẩu tối thiểu 8 ký tự, resend throttling 60 giây; SMTP của Supabase được cấu hình bằng email của owner, dùng cho cả `dev` và `prod` (không dùng Mailtrap/Brevo/Resend; owner-approved 2026-10-23); redirect URLs dạng wildcard theo path `http://localhost:3000/**` + `https://<prod-domain>/**` (Supabase khớp cả path — links `/auth/login**` và `/auth/reset-password**` phải được honor)
 
 **Given** tài khoản Qdrant Cloud đã có
 **When** tôi tạo cluster free
@@ -532,7 +532,7 @@ So that I can create the account that lets me ask questions.
 
 **Given** email hợp lệ (trim + lowercase trước validate) + mật khẩu 8 ký tự đúng biên
 **When** tôi submit
-**Then** Supabase Auth tạo user; migration `0003_profiles.sql` tạo profiles với `role='user'` qua trigger **SECURITY DEFINER** (search_path pinned) và **bật RLS deny-by-default ngay trong migration này**; custom-access-token hook đưa role vào JWT tại `app_metadata.user_role` (E1); email confirmation gửi — observable qua sandbox SMTP API; UI → G2
+**Then** Supabase Auth tạo user; migration `0003_profiles.sql` tạo profiles với `role='user'` qua trigger **SECURITY DEFINER** (search_path pinned) và **bật RLS deny-by-default ngay trong migration này**; custom-access-token hook đưa role vào JWT tại `app_metadata.user_role` (E1); email confirmation gửi qua Supabase SMTP (kiểm tra thủ công, CI không assert gửi mail); UI → G2
 
 **Given** mật khẩu < 8 ký tự
 **When** tôi submit
@@ -558,9 +558,9 @@ So that I can create the account that lets me ask questions.
 **When** xảy ra
 **Then** spinner, `aria-disabled`, focus giữ, fields hiển thị, không layout shift; lỗi mạng → error-alert "Không kết nối được. Kiểm tra mạng và thử lại." (registry)
 
-**Given** CI job `integration` (định nghĩa tại story này — required, chạy trên project dev với secrets Supabase dev + SMTP sandbox)
+**Given** CI job `integration` (định nghĩa tại story này — required, chạy trên project dev với secrets Supabase dev)
 **When** chạy trên mọi push/PR
-**Then** fail (không skip) khi thiếu secret hoặc thiếu test file; assert: signup → hàng profiles tồn tại (RLS đã bật), đúng 1 email confirmation tới địa chỉ đã nhập với host/path link đúng, resend sau 60s hoạt động; không `continue-on-error`, không guard `if: secrets`
+**Then** fail (không skip) khi thiếu secret hoặc thiếu test file; assert trên user tạo qua admin API: hàng profiles tồn tại (RLS đã bật), REST 401/403, JWT có `app_metadata.user_role` đúng; gửi email và resend là kiểm tra thủ công; không `continue-on-error`, không guard `if: secrets`
 
 **Given** dependency web
 **When** cài đặt
