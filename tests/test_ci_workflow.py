@@ -182,6 +182,7 @@ DEPLOY_ACTION_STEPS = {
     "deploy-web": (
         "Pull production environment",
         "Build prebuilt output",
+        "Service-role isolation check",
         "Deploy prebuilt to production",
         "Assert production deployment SHA",
     ),
@@ -408,3 +409,22 @@ def test_integration_job_never_skips_or_continues_on_error():
     assert "continue-on-error" not in text
     assert "if: secrets" not in text and "SKIP" not in text
     assert not re.search(r"^\s+if:", text, re.MULTILINE)
+
+
+def test_service_role_scan_runs_after_the_web_build_and_the_prebuilt_output():
+    sections = job_sections(workflow_text())
+    unit = job_steps(sections["unit"])
+    names = [step_name(step) for step in unit]
+    assert names.index("Web build") < names.index("Service-role isolation check")
+    scan = unit[names.index("Service-role isolation check")]
+    assert "python scripts/check_service_role.py --build web/.next --source web" in scan
+
+    deploy = job_steps(sections["deploy-web"])
+    names = [step_name(step) for step in deploy]
+    assert names.index("Build prebuilt output") < names.index("Service-role isolation check")
+    assert names.index("Service-role isolation check") < names.index("Deploy prebuilt to production")
+    step = deploy[names.index("Service-role isolation check")]
+    assert (
+        "scripts/check_service_role.py --build .vercel/output --env-file .vercel/.env.production.local"
+        in step
+    )

@@ -14,6 +14,8 @@ import psycopg
 import pytest
 from psycopg import errors
 
+from testing import rls_matrix
+
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 
@@ -34,7 +36,9 @@ ROOT = Path(__file__).resolve().parents[2]
 MIGRATE = ROOT / "scripts" / "migrate.py"
 MIGRATIONS_DIR = ROOT / "api" / "db" / "migrations"
 BAD_FIXTURES_DIR = ROOT / "api" / "tests" / "fixtures"
-ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profiles.sql"]
+ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profiles.sql",
+    "0004_hook_fail_closed_ledger_rls.sql",
+]
 
 
 _STUB_SQL = """
@@ -104,7 +108,8 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0001_bootstrap.sql" in first.stdout
     assert "applied 0002_alter_bootstrap.sql" in first.stdout
     assert "applied 0003_profiles.sql" in first.stdout
-    assert "applied 3 migration(s)" in first.stdout
+    assert "applied 0004_hook_fail_closed_ledger_rls.sql" in first.stdout
+    assert "applied 4 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)
@@ -278,3 +283,135 @@ def test_client_roles_cannot_read_profiles_or_run_the_functions(
                 conn.execute(dml)
     finally:
         conn.execute("RESET ROLE")
+
+
+# --- 0004: hook fails closed, ledger locked -------------------------------------------------
+
+
+def _call_hook_collecting_notices(conn: psycopg.Connection, event: dict) -> tuple[dict, list[str]]:
+    notices: list[str] = []
+
+    def handler(diag: psycopg.errors.Diagnostic) -> None:
+        if diag.severity_nonlocalized == "WARNING":
+            notices.append(diag.message_primary or "")
+
+    conn.add_notice_handler(handler)
+    try:
+        return _call_hook(conn, event), notices
+    finally:
+        conn.remove_notice_handler(handler)
+
+
+def test_hook_falls_back_to_user_with_one_warning_when_lookup_errors(
+    migrated: str, conn: psycopg.Connection, user_ids: list[uuid.UUID]
+) -> None:
+    uid = _new_user(conn, user_ids)
+    conn.execute("UPDATE public.profiles SET role = 'admin' WHERE id = %s", (uid,))
+    event = {"user_id": str(uid), "claims": {"sub": str(uid), "app_metadata": {"provider": "email"}}}
+    conn.execute("BEGIN")
+    try:
+        conn.execute("REVOKE SELECT ON public.profiles FROM supabase_auth_admin")
+        out, notices = _call_hook_collecting_notices(conn, event)
+    finally:
+        conn.execute("ROLLBACK")
+    assert out["claims"]["app_metadata"] == {"provider": "email", "user_role": "user"}
+    assert out["claims"]["sub"] == str(uid)
+    assert len(notices) == 1
+    assert "42501" in notices[0] and str(uid) in notices[0]
+    # The rollback restored the grant, so the stored role flows again.
+    assert _call_hook(conn, event)["claims"]["app_metadata"]["user_role"] == "admin"
+
+
+def test_hook_with_malformed_user_id_returns_user_and_warns(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    out, notices = _call_hook_collecting_notices(
+        conn, {"user_id": "not-a-uuid", "claims": {"app_metadata": {}}}
+    )
+    assert out["claims"]["app_metadata"]["user_role"] == "user"
+    assert len(notices) == 1
+    assert "22P02" in notices[0] and "not-a-uuid" in notices[0]
+
+
+def test_hook_without_claims_yields_a_user_claim_set(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    out = _call_hook(conn, {"user_id": str(uuid.uuid4())})
+    assert out["claims"] == {"app_metadata": {"user_role": "user"}}
+
+
+@pytest.mark.parametrize("claims", [None, "text", [1]])
+def test_hook_with_non_object_claims_still_returns_user(
+    migrated: str, conn: psycopg.Connection, claims: object
+) -> None:
+    out = _call_hook(conn, {"user_id": str(uuid.uuid4()), "claims": claims})
+    assert out["claims"] == {"app_metadata": {"user_role": "user"}}
+
+
+def test_hook_keeps_its_grants_after_0004(migrated: str, conn: psycopg.Connection) -> None:
+    sig = "public.custom_access_token_hook(jsonb)"
+    rows = {
+        role: conn.execute("SELECT has_function_privilege(%s, %s, 'EXECUTE')", (role, sig)).fetchone()
+        for role in ("supabase_auth_admin", "anon", "authenticated")
+    }
+    assert rows["supabase_auth_admin"] == (True,)
+    assert rows["anon"] == (False,) and rows["authenticated"] == (False,)
+
+
+def test_ledger_has_rls_and_clients_cannot_read_it(migrated: str, conn: psycopg.Connection) -> None:
+    row = conn.execute(
+        "SELECT c.relrowsecurity FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
+        "WHERE n.nspname = %s AND c.relname = 'schema_migrations'",
+        (migrated,),
+    ).fetchone()
+    assert row == (True,)
+    for role in ("anon", "authenticated"):
+        conn.execute(f'GRANT USAGE ON SCHEMA "{migrated}" TO {role}')
+        conn.execute(f"SET ROLE {role}")
+        try:
+            with pytest.raises(errors.InsufficientPrivilege):
+                conn.execute(f'SELECT * FROM "{migrated}".schema_migrations')
+        finally:
+            conn.execute("RESET ROLE")
+
+
+def test_signup_trigger_still_creates_a_user_profile_after_0004(
+    migrated: str, conn: psycopg.Connection, user_ids: list[uuid.UUID]
+) -> None:
+    uid = _new_user(conn, user_ids, {"role": "admin", "user_role": "admin"})
+    assert _profile_roles(conn, uid) == ["user"]
+
+
+# --- RLS matrix predicates (api/testing/rls_matrix.py) ----------------------------------------
+
+
+def test_rls_matrix_predicates_are_clean_on_a_migrated_schema(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    assert rls_matrix.tables_without_rls(conn, migrated) == []
+    assert rls_matrix.client_policies_outside(conn, migrated) == []
+    assert rls_matrix.views(conn, migrated) == []
+    assert rls_matrix.client_executable_definer_functions(conn, migrated) == []
+
+
+def test_rls_matrix_predicates_name_planted_offenders(migrated: str, conn: psycopg.Connection) -> None:
+    s = f'"{migrated}"'
+    conn.execute("BEGIN")
+    try:
+        conn.execute(f"CREATE TABLE {s}.no_rls (id int)")
+        conn.execute(f"CREATE TABLE {s}.with_rls (id int)")
+        conn.execute(f"ALTER TABLE {s}.with_rls ENABLE ROW LEVEL SECURITY")
+        conn.execute(f"CREATE POLICY open_read ON {s}.with_rls FOR SELECT TO authenticated USING (true)")
+        conn.execute(f"CREATE VIEW {s}.plain_view AS SELECT 1 AS x")
+        conn.execute(f"CREATE MATERIALIZED VIEW {s}.mat_view AS SELECT 1 AS x")
+        conn.execute(
+            f"CREATE FUNCTION {s}.leaky() RETURNS int LANGUAGE sql SECURITY DEFINER AS 'SELECT 1'"
+        )
+        assert rls_matrix.tables_without_rls(conn, migrated) == ["no_rls"]
+        assert rls_matrix.client_policies_outside(conn, migrated) == ["with_rls.open_read"]
+        assert rls_matrix.client_policies_outside(conn, migrated, frozenset({"with_rls"})) == []
+        assert rls_matrix.views(conn, migrated) == ["mat_view", "plain_view"]
+        leaks = rls_matrix.client_executable_definer_functions(conn, migrated)
+        assert len(leaks) == 2 and all("leaky" in leak for leak in leaks)
+    finally:
+        conn.execute("ROLLBACK")
