@@ -94,7 +94,7 @@ jobs:
         with:
           max_attempts: 2
           timeout_minutes: 10
-          command: cd web && npx playwright install --with-deps chromium
+          command: cd web && npx playwright install chromium
       - name: Web e2e
         working-directory: web
         run: npm run e2e
