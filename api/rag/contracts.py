@@ -1,0 +1,483 @@
+"""The ``/v1/ask`` contract, defined once (AD-3).
+
+Every request, shared and stream-event model lives here. ``scripts/export_openapi.py``
+turns it into ``api/openapi.json`` and ``openapi-typescript`` turns that into
+``web/lib/api-types.ts``; nothing else may declare these shapes. ``eval/`` imports
+this module to validate streams (``validate_stream``).
+
+Schema version
+--------------
+``SCHEMA_VERSION`` is an integer owned by this module. It is the only place the
+number is written: every event carries ``schema_version: Literal[SCHEMA_VERSION]``
+and the exported OpenAPI ``info.version`` is ``str(SCHEMA_VERSION)``. Any breaking
+change (field or event removed, type changed, enum value removed, required field
+added) must bump it; CI (``scripts/check_contract.py``) fails otherwise.
+
+Bump procedure: change ``SCHEMA_VERSION`` (the ``Literal`` follows), run
+``python scripts/export_openapi.py`` and ``npm run gen:types`` in ``web/``,
+rebuild the ``eval/tests/fixtures/*.sse`` files with ``eval/scripts/make_fixture.py``,
+and commit all of it together.
+
+SSE parser rule (implemented in Epic 3): a client that receives an event whose
+``schema_version`` differs from the version it was generated against must reject
+the stream instead of guessing; it shows the generic failure state.
+
+History: ``AskRequest.history`` is client-sent and authoritative (FR-19). A turn's
+``answer`` is display/rewrite context only and is never a grounding source.
+
+Stream grammar (AD-3, AD-4): ``meta``; then ``status``/``parts``; then
+``retrieved``; then ``claim``/``gap``; then exactly one terminal event
+(``final`` | ``clarify`` | ``error``), preceded immediately by ``debug`` if any.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections.abc import Iterable
+from datetime import date, datetime
+from enum import StrEnum
+from typing import Annotated, Any, Final, Literal, Union
+from uuid import UUID
+
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    RootModel,
+    StrictInt,
+    TypeAdapter,
+    ValidationError,
+    field_validator,
+)
+
+SCHEMA_VERSION: Final = 1
+
+MAX_HISTORY_TURNS: Final = 3
+MAX_QUESTION_CHARS: Final = 2000
+MAX_ANSWER_CHARS: Final = 8000
+
+_ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+
+
+def _nfc(value: Any) -> Any:
+    return unicodedata.normalize("NFC", value) if isinstance(value, str) else value
+
+
+def _nfc_strip(value: Any) -> Any:
+    return _nfc(value).strip() if isinstance(value, str) else value
+
+
+# NFC at every text boundary. ``NonBlankStr`` also strips and rejects blank text.
+NfcStr = Annotated[str, BeforeValidator(_nfc)]
+NonBlankStr = Annotated[str, BeforeValidator(_nfc_strip), Field(min_length=1)]
+
+
+class _Model(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+# --------------------------------------------------------------------------- enums
+
+
+class Rung(StrEnum):
+    B0 = "B0"
+    B2 = "B2"
+    V0 = "V0"
+    V1a = "V1a"
+    V1a_nofeat = "V1a_nofeat"
+    V1b = "V1b"
+    V2 = "V2"
+    V2_syl = "V2_syl"
+    V3 = "V3"
+    V4 = "V4"
+    V5a = "V5a"
+    V5b = "V5b"
+    V5a_v4 = "V5a_v4"
+    V5b_v4 = "V5b_v4"
+    B_thr = "B_thr"
+    B_prompt = "B_prompt"
+    prod = "prod"
+
+
+class StopAfter(StrEnum):
+    retrieve = "retrieve"
+    rerank = "rerank"
+    context = "context"
+
+
+class Verdict(StrEnum):
+    grounded = "grounded"
+    unsupported = "unsupported"
+    unchecked = "unchecked"
+
+
+class QuestionDateSource(StrEnum):
+    request = "request"
+    today = "today"
+
+
+class Step(StrEnum):
+    split = "split"
+    retrieve = "retrieve"
+    rerank = "rerank"
+    generate = "generate"
+    check = "check"
+
+
+class AnswerStatus(StrEnum):
+    fully = "fully"
+    partial = "partial"
+    refused = "refused"
+
+
+class ClaimKind(StrEnum):
+    answer = "answer"
+    exception = "exception"
+
+
+class GapKind(StrEnum):
+    part_not_found = "part_not_found"
+    claim_dropped = "claim_dropped"
+    domain_limited = "domain_limited"
+    pages_unindexed = "pages_unindexed"
+
+
+class ErrorCode(StrEnum):
+    grounding_unavailable = "grounding_unavailable"
+    generation_failed = "generation_failed"
+    corpus_mismatch = "corpus_mismatch"
+    layout_unavailable = "layout_unavailable"
+    internal = "internal"
+
+
+class CitationSource(StrEnum):
+    checker = "checker"
+    generator = "generator"
+
+
+# ------------------------------------------------------------------------- request
+
+
+class Turn(_Model):
+    """One earlier exchange, sent by the client."""
+
+    question: Annotated[NonBlankStr, Field(max_length=MAX_QUESTION_CHARS)]
+    answer: Annotated[NfcStr, Field(max_length=MAX_ANSWER_CHARS)] | None = None
+    """Display/rewrite context only; never a grounding source."""
+
+
+class EvalMode(_Model):
+    options: list[NfcStr]
+
+
+class AskRequest(_Model):
+    question: Annotated[NonBlankStr, Field(max_length=MAX_QUESTION_CHARS)]
+    history: list[Turn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
+    domain: NfcStr | None = None
+    rung: Rung = Rung.prod
+    corpus_version: NfcStr = "live"
+    question_date: date | None = None
+    debug: bool = False
+    eval_mode: EvalMode | None = None
+    stop_after: StopAfter | None = None
+    stage_cache: bool = False
+
+    @field_validator("question_date", mode="before")
+    @classmethod
+    def _strict_iso_date(cls, value: Any) -> Any:
+        if value is None:
+            return None
+        if isinstance(value, date) and not isinstance(value, datetime):
+            return value
+        if not isinstance(value, str) or not _ISO_DATE.fullmatch(value):
+            raise ValueError("question_date must be an ISO date string YYYY-MM-DD")
+        return date.fromisoformat(value)
+
+
+# ------------------------------------------------------------------ shared models
+
+
+class Part(_Model):
+    part_id: NfcStr
+    text: NfcStr
+
+
+class RetrievedArticle(_Model):
+    chunk_id: UUID
+    law_id: NfcStr
+    article_id: NfcStr
+    title: NfcStr
+    doc_number: NfcStr
+
+
+class Citation(_Model):
+    chunk_id: UUID
+    doc_id: UUID
+    law_id: NfcStr
+    article_id: NfcStr
+    clause: NfcStr | None = None
+    doc_number: NfcStr
+    effective_date: date
+    display: NfcStr
+    version_note: NfcStr | None = None
+    source: CitationSource = CitationSource.checker
+
+
+class TrustSummary(_Model):
+    emoji: NfcStr
+    label: NfcStr
+    text: NfcStr
+
+
+class StatusCounts(_Model):
+    articles_checked: int
+    claims_checked: int
+    segments_retrieved: int
+    docs_retrieved: int
+
+
+class Interpretation(_Model):
+    intro: NfcStr
+    items: list[NfcStr]
+
+
+class Timings(_Model):
+    """AD-17 stage timings in milliseconds; ``None`` for stages that did not run."""
+
+    lang_check: int | None = None
+    split: int | None = None
+    tokenize: int | None = None
+    embed: int | None = None
+    qdrant: int | None = None
+    hydrate: int | None = None
+    xref: int | None = None
+    rerank: int | None = None
+    gate: int | None = None
+    context: int | None = None
+    generate_ttft: int | None = None
+    generate: int | None = None
+    ground: int | None = None
+    compose: int | None = None
+    total: int | None = None
+    time_to_first_status_ms: int | None = None
+
+
+class Usage(_Model):
+    timings_ms: Timings
+    tokens: dict[str, int] = Field(default_factory=dict)
+    parse_failures: dict[str, int] = Field(default_factory=dict)
+    cache_hits: dict[str, int] = Field(default_factory=dict)
+
+
+class EvalResult(_Model):
+    choice: NfcStr
+
+
+class DebugChunk(_Model):
+    chunk_id: UUID
+    file: NfcStr
+    law_id: NfcStr
+    article_ids: list[NfcStr]
+    start_page: int
+    end_page: int
+    rank: int
+    score: float
+    stage: NfcStr
+
+
+# ----------------------------------------------------------------- stream events
+
+
+class _Event(_Model):
+    schema_version: Literal[SCHEMA_VERSION]
+    request_id: UUID
+    seq: Annotated[StrictInt, Field(ge=1)]
+
+
+class AskEventMeta(_Event):
+    type: Literal["meta"] = "meta"
+    rung: Rung
+    config_hash: NfcStr
+    git_commit: NfcStr
+    corpus_version: NfcStr
+    question_date: date
+    question_date_source: QuestionDateSource
+    observe_only: bool
+
+
+class AskEventStatus(_Event):
+    type: Literal["status"] = "status"
+    step: Step
+
+
+class AskEventParts(_Event):
+    type: Literal["parts"] = "parts"
+    parts: list[Part]
+
+
+class AskEventRetrieved(_Event):
+    type: Literal["retrieved"] = "retrieved"
+    articles: list[RetrievedArticle]
+
+
+class AskEventClaim(_Event):
+    type: Literal["claim"] = "claim"
+    claim_id: NfcStr
+    part_id: NfcStr
+    text: NfcStr
+    verdict: Verdict
+    kind: ClaimKind = ClaimKind.answer
+    citations: list[Citation]
+
+
+class AskEventGap(_Event):
+    type: Literal["gap"] = "gap"
+    part_id: NfcStr | None = None
+    kind: GapKind
+    text: NfcStr
+
+
+class AskEventClarify(_Event):
+    """Terminal: a clarification question; no claim, no answer status (FR-18)."""
+
+    type: Literal["clarify"] = "clarify"
+    question_vi: NfcStr
+
+
+class AskEventFinal(_Event):
+    type: Literal["final"] = "final"
+    answer_status: AnswerStatus | None
+    trust_summary: TrustSummary
+    suggestions: list[NfcStr]
+    message_vi: NfcStr | None = None
+    status_counts: StatusCounts | None = None
+    interpretation: Interpretation | None = None
+    documents_searched: list[NfcStr] | None = None
+    corpus_as_of: AwareDatetime
+    degraded: bool
+    usage: Usage
+    stopped_after: StopAfter | None = None
+    eval: EvalResult | None = None
+
+
+class AskEventDebug(_Event):
+    type: Literal["debug"] = "debug"
+    chunks: list[DebugChunk]
+
+
+class AskEventError(_Event):
+    type: Literal["error"] = "error"
+    code: ErrorCode
+    message_vi: NfcStr
+    retryable: bool
+
+
+_EventUnion = Union[
+    AskEventMeta,
+    AskEventStatus,
+    AskEventParts,
+    AskEventRetrieved,
+    AskEventClaim,
+    AskEventGap,
+    AskEventClarify,
+    AskEventFinal,
+    AskEventDebug,
+    AskEventError,
+]
+
+
+class AskEvent(RootModel[Annotated[_EventUnion, Field(discriminator="type")]]):
+    """Any stream event, discriminated on ``type``."""
+
+
+# ------------------------------------------------------------- stream validation
+
+
+class StreamError(ValueError):
+    """A stream that breaks the grammar; the message names the broken rule."""
+
+
+_EVENT_ADAPTER: TypeAdapter[AskEvent] = TypeAdapter(AskEvent)
+_TERMINALS = frozenset({"final", "clarify", "error"})
+_PRE_CLAIM = frozenset({"status", "parts", "retrieved"})
+_ANSWER_BODY = frozenset({"claim", "gap"})
+
+
+def _coerce(index: int, item: Any) -> _Event:
+    if isinstance(item, AskEvent):
+        return item.root
+    if isinstance(item, _Event):
+        return item
+    try:
+        return _EVENT_ADAPTER.validate_python(item).root
+    except ValidationError as exc:
+        first = exc.errors()[0]
+        where = ".".join(str(part) for part in first["loc"])
+        raise StreamError(
+            f"invalid event at position {index} ({first['type']}: {where}: {first['msg']})"
+        ) from exc
+
+
+def validate_stream(events: Iterable[Any]) -> list[_Event]:
+    """Validate a whole ``/v1/ask`` stream; return its events as models.
+
+    Accepts dicts or event models. Raises ``StreamError`` naming the broken rule.
+    """
+    stream = [_coerce(index, item) for index, item in enumerate(events, start=1)]
+    if not stream:
+        raise StreamError("empty stream: a stream has at least a meta and a terminal event")
+
+    for index, event in enumerate(stream, start=1):
+        if event.seq != index:
+            raise StreamError(
+                f"seq must run 1..n without gaps: event {index} has seq {event.seq}"
+            )
+    if len({event.request_id for event in stream}) != 1:
+        raise StreamError("request_id must be identical across the stream")
+
+    types = [event.type for event in stream]
+    if types[0] != "meta":
+        raise StreamError("meta must be the first event")
+    if types.count("meta") != 1:
+        raise StreamError("meta must appear exactly once")
+
+    terminal_positions = [i for i, kind in enumerate(types) if kind in _TERMINALS]
+    if len(terminal_positions) != 1:
+        raise StreamError(
+            f"exactly one terminal event (final|clarify|error) is required, found {len(terminal_positions)}"
+        )
+    if terminal_positions[0] != len(stream) - 1:
+        raise StreamError("the terminal event must be last")
+    terminal = types[-1]
+
+    first_body = next((i for i, kind in enumerate(types) if kind in _ANSWER_BODY), None)
+    if first_body is not None:
+        late = [kind for kind in types[first_body:] if kind in _PRE_CLAIM]
+        if late:
+            raise StreamError(
+                f"{late[0]} is only allowed before the first claim/gap"
+            )
+
+    if "retrieved" in types and "parts" in types[types.index("retrieved") :]:
+        raise StreamError("parts must come before retrieved")
+    if types.count("retrieved") > 1:
+        raise StreamError("at most one retrieved event is allowed")
+    if types.count("debug") > 1:
+        raise StreamError("at most one debug event is allowed")
+    if "debug" in types and types.index("debug") != len(types) - 2:
+        raise StreamError("debug must come immediately before the terminal event")
+
+    if terminal == "error" and "claim" in types:
+        raise StreamError("error must not follow a claim (AD-4)")
+    if terminal == "clarify" and (_ANSWER_BODY & set(types)):
+        raise StreamError("a clarify stream must contain no claim or gap")
+    last = stream[-1]
+    if terminal == "final" and getattr(last, "stopped_after", None) is not None:
+        if last.answer_status is not None:
+            raise StreamError("a final with stopped_after must have answer_status=null")
+        if _ANSWER_BODY & set(types):
+            raise StreamError("a final with stopped_after must have no claim or gap")
+    return stream

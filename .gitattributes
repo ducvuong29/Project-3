@@ -1,0 +1,3 @@
+api/openapi.json text eol=lf
+web/lib/api-types.ts text eol=lf
+eval/tests/fixtures/*.sse text eol=lf

@@ -150,7 +150,7 @@ def test_deploy_jobs_serialize_concurrent_deploys():
 
 EXPECTED_TIMEOUTS = {
     "unit": 30,
-    "contract": 10,
+    "contract": 15,
     "data-gates": 15,
     "index-sync": 5,
     "retrieval-gate": 5,
@@ -238,7 +238,9 @@ def test_unit_job_runs_three_interpreters_against_postgres():
     assert "uv run --locked --with pytest==9.1.1 --with pymupdf -- python -m pytest -q tools/tests" in unit
     assert "uv run --locked --with pytest==9.1.1 --with fonttools==4.63.0 python -m pytest -q tests" in unit
     assert 'node-version: "22.12.0"' in unit
+    assert "uv run --locked --project api pytest -q eval/tests" in unit
     assert "npm run typecheck" in unit
+    assert "npm run lint" in unit
     assert "npm run build" in unit
     assert "npm test -- --run" in unit
 
@@ -263,6 +265,57 @@ def test_data_gates_verify_frozen_hashes_at_head():
     assert "uv run --locked python scripts/eval_v2/verify_freeze.py" in data_gates
     assert "scripts/eval_v2/verify_split.py" in data_gates
     assert "tools/verify_dates.py" in data_gates
+
+
+def _contract_steps() -> dict[str, str]:
+    return {step_name(step): step for step in job_steps(job_sections(workflow_text())["contract"])}
+
+
+def test_contract_job_fetches_full_history():
+    checkout = _contract_steps()["Checkout"]
+    assert "fetch-depth: 0" in checkout
+
+
+def test_contract_job_regenerates_then_gates_in_order():
+    names = list(_contract_steps())
+    export = names.index("Export OpenAPI")
+    types = names.index("Generate TypeScript types")
+    committed = names.index("Generated files are committed")
+    base = names.index("Resolve contract base")
+    gate = names.index("Breaking-change and version gate")
+    assert export < types < committed < base < gate
+
+
+def test_contract_job_exports_and_generates_with_locked_tools():
+    steps = _contract_steps()
+    assert "scripts/export_openapi.py" in steps["Export OpenAPI"]
+    assert "uv run --locked --project api" in steps["Export OpenAPI"]
+    assert "uv sync --locked --project api" in steps["Install api dependencies"]
+    assert "npm ci" in steps["Install web dependencies"]
+    assert "npm run gen:types" in steps["Generate TypeScript types"]
+
+
+def test_contract_job_fails_on_any_porcelain_output_for_both_generated_files():
+    step = _contract_steps()["Generated files are committed"]
+    assert "git status --porcelain -- api/openapi.json web/lib/api-types.ts" in step
+    assert 'if [ -n "$changed" ]' in step and "exit 1" in step
+
+
+def test_contract_job_installs_a_checksummed_oasdiff():
+    step = _contract_steps()["Install oasdiff 1.34.1"]
+    assert "v1.34.1/oasdiff_1.34.1_linux_amd64.tar.gz" in step
+    assert re.search(r"[0-9a-f]{64}  .*oasdiff\.tar\.gz", step) and "sha256sum -c" in step
+
+
+def test_contract_base_is_pr_base_push_before_or_merge_base():
+    step = _contract_steps()["Resolve contract base"]
+    assert "github.event.pull_request.base.sha" in step
+    assert 'git merge-base "$PR_BASE_SHA" HEAD' in step
+    assert "github.event.before" in step
+    assert "0000000000000000000000000000000000000000" in step
+    assert "git merge-base HEAD origin/main" in step
+    gate = _contract_steps()["Breaking-change and version gate"]
+    assert "scripts/check_contract.py --base" in gate and "steps.base.outputs.sha" in gate
 
 
 def _deploy_api_steps() -> list[str]:

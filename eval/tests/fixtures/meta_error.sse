@@ -1,0 +1,6 @@
+event: meta
+data: {"schema_version": 1, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "prod", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false}
+
+event: error
+data: {"schema_version": 1, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "error", "code": "corpus_mismatch", "message_vi": "Phiên bản dữ liệu không khớp.", "retryable": false}
+

@@ -54,6 +54,7 @@ REQUIRED_FILES = (
     ".github/workflows/ci.yml",
     "tests/test_repo_layout.py",
     "tests/test_check_contract.py",
+    ".gitattributes",
     "tests/test_wake_services.py",
     "tests/test_ci_workflow.py",
     "tests/test_check_fonts.py",
@@ -64,6 +65,10 @@ REQUIRED_FILES = (
     "api/app/main.py",
     "api/app/routes/__init__.py",
     "api/app/routes/healthz.py",
+    "api/app/routes/contract_docs.py",
+    "api/rag/contracts.py",
+    "api/openapi.json",
+    "api/tests/test_stream_contract.py",
     "api/app/deps/__init__.py",
     "api/app/deps/auth.py",
     "api/config/__init__.py",
@@ -77,6 +82,7 @@ REQUIRED_FILES = (
     "api/tests/fixtures/9999_bad.sql",
     "scripts/migrate.py",
     "scripts/check_contract.py",
+    "scripts/export_openapi.py",
     "scripts/wake_services.py",
     # web
     "web/package.json",
@@ -88,6 +94,9 @@ REQUIRED_FILES = (
     "web/app/page.tsx",
     "web/app/globals.css",
     "web/lib/app.ts",
+    "web/lib/api-types.ts",
+    "web/eslint.config.mjs",
+    "web/tests/contract-lint.test.ts",
     "web/vitest.config.mts",
     "web/tests/app.test.ts",
     "web/tests/page.test.tsx",
@@ -103,6 +112,13 @@ REQUIRED_FILES = (
     "web/tests/layout.test.ts",
     # eval + corpus placeholders
     "eval/README.md",
+    "eval/pytest.ini",
+    "eval/scripts/make_fixture.py",
+    "eval/tests/test_contract.py",
+    "eval/tests/fixtures/full_answer.sse",
+    "eval/tests/fixtures/stop_after_retrieve.sse",
+    "eval/tests/fixtures/clarify.sse",
+    "eval/tests/fixtures/meta_error.sse",
     "eval/runner/.gitkeep",
     "eval/tools/.gitkeep",
     "eval/grading/.gitkeep",
@@ -133,6 +149,8 @@ WEB_PINS = {
     "tailwindcss": "4.3.3",
     "@tailwindcss/postcss": "4.3.3",
     "openapi-typescript": "7.13.0",
+    "eslint": "10.13.0",
+    "typescript-eslint": "8.72.0",
     "vitest": "5.0.5",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
@@ -291,6 +309,23 @@ def test_real_migrations_directory_is_well_formed() -> None:
         assert re.fullmatch(r"\d{4}_.+\.sql", path.name), (
             f"api/db/migrations: bad migration filename {path.name!r}"
         )
+
+
+def test_gen_types_script_and_generated_files_are_pinned() -> None:
+    scripts = _read_json("web/package.json")["scripts"]
+    assert scripts["gen:types"] == (
+        "openapi-typescript ../api/openapi.json -o lib/api-types.ts "
+        "--root-types --root-types-no-schema-prefix"
+    )
+    assert scripts["lint"] == "eslint ."
+    attributes = _read_text(".gitattributes").splitlines()
+    assert "api/openapi.json text eol=lf" in attributes
+    assert "web/lib/api-types.ts text eol=lf" in attributes
+
+
+def test_generated_contract_files_use_lf_endings() -> None:
+    for relative in ("api/openapi.json", "web/lib/api-types.ts"):
+        assert b"\r" not in (ROOT / relative).read_bytes(), f"{relative} has CR"
 
 
 def test_eval_and_corpus_placeholders_exist() -> None:

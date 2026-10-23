@@ -45,6 +45,8 @@ jobs:
         env:
           DATABASE_URL: postgresql://app:p@localhost:5432/app
         run: uv run --locked --project api pytest -q api/tests
+      - name: Eval tests (contract fixtures and stream grammar)
+        run: uv run --locked --project api pytest -q eval/tests
       - name: Install Python 3.14 (work tooling)
         uses: nick-fields/retry@v4
         with:
@@ -76,6 +78,9 @@ jobs:
       - name: Web token lint
         working-directory: web
         run: npm run lint:tokens
+      - name: Web lint
+        working-directory: web
+        run: npm run lint
       - name: Web build
         working-directory: web
         run: npm run build
@@ -86,24 +91,76 @@ jobs:
         run: npm test -- --run
 
   contract:
-    name: Contract diff placeholder
+    name: Contract regen and breaking-change gate
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Install uv (Python 3.12)
         uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.12"
-      - name: Install Python 3.12
+      - name: Install api dependencies
         uses: nick-fields/retry@v4
         with:
           max_attempts: 2
           timeout_minutes: 5
-          command: uv python install 3.12
-      - name: Contract placeholder check
-        run: uv run --locked --no-project python scripts/check_contract.py
+          command: uv sync --locked --project api
+      - name: Export OpenAPI
+        run: PYTHONPATH=api uv run --locked --project api python scripts/export_openapi.py
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22.12.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 10
+          command: cd web && npm ci
+      - name: Generate TypeScript types
+        working-directory: web
+        run: npm run gen:types
+      - name: Generated files are committed
+        run: |
+          changed=$(git status --porcelain -- api/openapi.json web/lib/api-types.ts)
+          if [ -n "$changed" ]; then
+            echo "FAIL — regenerate and commit the contract files:"
+            echo "$changed"
+            exit 1
+          fi
+          echo "OK — api/openapi.json and web/lib/api-types.ts match contracts.py"
+      - name: Install oasdiff 1.34.1
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/oasdiff.tar.gz" https://github.com/oasdiff/oasdiff/releases/download/v1.34.1/oasdiff_1.34.1_linux_amd64.tar.gz
+          echo "75775f65b0adebd26a8e013af51a799342dfdc6262d89efa9e3b7bdf89657d90  $RUNNER_TEMP/oasdiff.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/oasdiff.tar.gz" -C "$RUNNER_TEMP" oasdiff
+          echo "OASDIFF=$RUNNER_TEMP/oasdiff" >> "$GITHUB_ENV"
+      - name: Resolve contract base
+        id: base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            base=$(git merge-base "$PR_BASE_SHA" HEAD) || { echo "FAIL — no merge-base between the PR base and HEAD for the contract base"; exit 1; }
+          else
+            base="$PUSH_BEFORE"
+            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+              base=$(git merge-base HEAD origin/main) || { echo "FAIL — no merge-base with origin/main for the contract base"; exit 1; }
+            fi
+          fi
+          echo "Contract base: $base"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+      - name: Breaking-change and version gate
+        run: python3 scripts/check_contract.py --base "${{ steps.base.outputs.sha }}"
 
   data-gates:
     name: Data gates (freeze / split / dates)

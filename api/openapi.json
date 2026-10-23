@@ -1,0 +1,1505 @@
+{
+  "components": {
+    "schemas": {
+      "AnswerStatus": {
+        "enum": [
+          "fully",
+          "partial",
+          "refused"
+        ],
+        "title": "AnswerStatus",
+        "type": "string"
+      },
+      "AskEvent": {
+        "description": "Any stream event, discriminated on ``type``.",
+        "discriminator": {
+          "mapping": {
+            "claim": "#/components/schemas/AskEventClaim",
+            "clarify": "#/components/schemas/AskEventClarify",
+            "debug": "#/components/schemas/AskEventDebug",
+            "error": "#/components/schemas/AskEventError",
+            "final": "#/components/schemas/AskEventFinal",
+            "gap": "#/components/schemas/AskEventGap",
+            "meta": "#/components/schemas/AskEventMeta",
+            "parts": "#/components/schemas/AskEventParts",
+            "retrieved": "#/components/schemas/AskEventRetrieved",
+            "status": "#/components/schemas/AskEventStatus"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AskEventMeta"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventStatus"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventParts"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventRetrieved"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventClaim"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventGap"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventClarify"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventFinal"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventDebug"
+          },
+          {
+            "$ref": "#/components/schemas/AskEventError"
+          }
+        ],
+        "title": "AskEvent"
+      },
+      "AskEventClaim": {
+        "additionalProperties": false,
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ClaimKind",
+            "default": "answer"
+          },
+          "part_id": {
+            "title": "Part Id",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "claim",
+            "default": "claim",
+            "title": "Type",
+            "type": "string"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "claim_id",
+          "part_id",
+          "text",
+          "verdict",
+          "citations"
+        ],
+        "title": "AskEventClaim",
+        "type": "object"
+      },
+      "AskEventClarify": {
+        "additionalProperties": false,
+        "description": "Terminal: a clarification question; no claim, no answer status (FR-18).",
+        "properties": {
+          "question_vi": {
+            "title": "Question Vi",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "type": {
+            "const": "clarify",
+            "default": "clarify",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "question_vi"
+        ],
+        "title": "AskEventClarify",
+        "type": "object"
+      },
+      "AskEventDebug": {
+        "additionalProperties": false,
+        "properties": {
+          "chunks": {
+            "items": {
+              "$ref": "#/components/schemas/DebugChunk"
+            },
+            "title": "Chunks",
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "type": {
+            "const": "debug",
+            "default": "debug",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "chunks"
+        ],
+        "title": "AskEventDebug",
+        "type": "object"
+      },
+      "AskEventError": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "message_vi": {
+            "title": "Message Vi",
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "type": {
+            "const": "error",
+            "default": "error",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "code",
+          "message_vi",
+          "retryable"
+        ],
+        "title": "AskEventError",
+        "type": "object"
+      },
+      "AskEventFinal": {
+        "additionalProperties": false,
+        "properties": {
+          "answer_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "corpus_as_of": {
+            "format": "date-time",
+            "title": "Corpus As Of",
+            "type": "string"
+          },
+          "degraded": {
+            "title": "Degraded",
+            "type": "boolean"
+          },
+          "documents_searched": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Documents Searched"
+          },
+          "eval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalResult"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "interpretation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Interpretation"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "message_vi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Message Vi"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "status_counts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StatusCounts"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "stopped_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StopAfter"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "suggestions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          },
+          "trust_summary": {
+            "$ref": "#/components/schemas/TrustSummary"
+          },
+          "type": {
+            "const": "final",
+            "default": "final",
+            "title": "Type",
+            "type": "string"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "answer_status",
+          "trust_summary",
+          "suggestions",
+          "corpus_as_of",
+          "degraded",
+          "usage"
+        ],
+        "title": "AskEventFinal",
+        "type": "object"
+      },
+      "AskEventGap": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/GapKind"
+          },
+          "part_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Part Id"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "gap",
+            "default": "gap",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "kind",
+          "text"
+        ],
+        "title": "AskEventGap",
+        "type": "object"
+      },
+      "AskEventMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "config_hash": {
+            "title": "Config Hash",
+            "type": "string"
+          },
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          },
+          "git_commit": {
+            "title": "Git Commit",
+            "type": "string"
+          },
+          "observe_only": {
+            "title": "Observe Only",
+            "type": "boolean"
+          },
+          "question_date": {
+            "format": "date",
+            "title": "Question Date",
+            "type": "string"
+          },
+          "question_date_source": {
+            "$ref": "#/components/schemas/QuestionDateSource"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "rung": {
+            "$ref": "#/components/schemas/Rung"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "type": {
+            "const": "meta",
+            "default": "meta",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "rung",
+          "config_hash",
+          "git_commit",
+          "corpus_version",
+          "question_date",
+          "question_date_source",
+          "observe_only"
+        ],
+        "title": "AskEventMeta",
+        "type": "object"
+      },
+      "AskEventParts": {
+        "additionalProperties": false,
+        "properties": {
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "title": "Parts",
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "type": {
+            "const": "parts",
+            "default": "parts",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "parts"
+        ],
+        "title": "AskEventParts",
+        "type": "object"
+      },
+      "AskEventRetrieved": {
+        "additionalProperties": false,
+        "properties": {
+          "articles": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievedArticle"
+            },
+            "title": "Articles",
+            "type": "array"
+          },
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "type": {
+            "const": "retrieved",
+            "default": "retrieved",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "articles"
+        ],
+        "title": "AskEventRetrieved",
+        "type": "object"
+      },
+      "AskEventStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "const": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "seq": {
+            "minimum": 1,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "step": {
+            "$ref": "#/components/schemas/Step"
+          },
+          "type": {
+            "const": "status",
+            "default": "status",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "request_id",
+          "seq",
+          "step"
+        ],
+        "title": "AskEventStatus",
+        "type": "object"
+      },
+      "AskRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "corpus_version": {
+            "default": "live",
+            "title": "Corpus Version",
+            "type": "string"
+          },
+          "debug": {
+            "default": false,
+            "title": "Debug",
+            "type": "boolean"
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain"
+          },
+          "eval_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvalMode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Turn"
+            },
+            "maxItems": 3,
+            "title": "History",
+            "type": "array"
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "question_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question Date"
+          },
+          "rung": {
+            "$ref": "#/components/schemas/Rung",
+            "default": "prod"
+          },
+          "stage_cache": {
+            "default": false,
+            "title": "Stage Cache",
+            "type": "boolean"
+          },
+          "stop_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StopAfter"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "AskRequest",
+        "type": "object"
+      },
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "article_id": {
+            "title": "Article Id",
+            "type": "string"
+          },
+          "chunk_id": {
+            "format": "uuid",
+            "title": "Chunk Id",
+            "type": "string"
+          },
+          "clause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Clause"
+          },
+          "display": {
+            "title": "Display",
+            "type": "string"
+          },
+          "doc_id": {
+            "format": "uuid",
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "doc_number": {
+            "title": "Doc Number",
+            "type": "string"
+          },
+          "effective_date": {
+            "format": "date",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "law_id": {
+            "title": "Law Id",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/CitationSource",
+            "default": "checker"
+          },
+          "version_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Version Note"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "doc_id",
+          "law_id",
+          "article_id",
+          "doc_number",
+          "effective_date",
+          "display"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "CitationSource": {
+        "enum": [
+          "checker",
+          "generator"
+        ],
+        "title": "CitationSource",
+        "type": "string"
+      },
+      "ClaimKind": {
+        "enum": [
+          "answer",
+          "exception"
+        ],
+        "title": "ClaimKind",
+        "type": "string"
+      },
+      "DebugChunk": {
+        "additionalProperties": false,
+        "properties": {
+          "article_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Article Ids",
+            "type": "array"
+          },
+          "chunk_id": {
+            "format": "uuid",
+            "title": "Chunk Id",
+            "type": "string"
+          },
+          "end_page": {
+            "title": "End Page",
+            "type": "integer"
+          },
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "law_id": {
+            "title": "Law Id",
+            "type": "string"
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "start_page": {
+            "title": "Start Page",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "file",
+          "law_id",
+          "article_ids",
+          "start_page",
+          "end_page",
+          "rank",
+          "score",
+          "stage"
+        ],
+        "title": "DebugChunk",
+        "type": "object"
+      },
+      "ErrorCode": {
+        "enum": [
+          "grounding_unavailable",
+          "generation_failed",
+          "corpus_mismatch",
+          "layout_unavailable",
+          "internal"
+        ],
+        "title": "ErrorCode",
+        "type": "string"
+      },
+      "EvalMode": {
+        "additionalProperties": false,
+        "properties": {
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "options"
+        ],
+        "title": "EvalMode",
+        "type": "object"
+      },
+      "EvalResult": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "title": "Choice",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice"
+        ],
+        "title": "EvalResult",
+        "type": "object"
+      },
+      "GapKind": {
+        "enum": [
+          "part_not_found",
+          "claim_dropped",
+          "domain_limited",
+          "pages_unindexed"
+        ],
+        "title": "GapKind",
+        "type": "string"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Interpretation": {
+        "additionalProperties": false,
+        "properties": {
+          "intro": {
+            "title": "Intro",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "intro",
+          "items"
+        ],
+        "title": "Interpretation",
+        "type": "object"
+      },
+      "Part": {
+        "additionalProperties": false,
+        "properties": {
+          "part_id": {
+            "title": "Part Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "part_id",
+          "text"
+        ],
+        "title": "Part",
+        "type": "object"
+      },
+      "QuestionDateSource": {
+        "enum": [
+          "request",
+          "today"
+        ],
+        "title": "QuestionDateSource",
+        "type": "string"
+      },
+      "RetrievedArticle": {
+        "additionalProperties": false,
+        "properties": {
+          "article_id": {
+            "title": "Article Id",
+            "type": "string"
+          },
+          "chunk_id": {
+            "format": "uuid",
+            "title": "Chunk Id",
+            "type": "string"
+          },
+          "doc_number": {
+            "title": "Doc Number",
+            "type": "string"
+          },
+          "law_id": {
+            "title": "Law Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "law_id",
+          "article_id",
+          "title",
+          "doc_number"
+        ],
+        "title": "RetrievedArticle",
+        "type": "object"
+      },
+      "Rung": {
+        "enum": [
+          "B0",
+          "B2",
+          "V0",
+          "V1a",
+          "V1a_nofeat",
+          "V1b",
+          "V2",
+          "V2_syl",
+          "V3",
+          "V4",
+          "V5a",
+          "V5b",
+          "V5a_v4",
+          "V5b_v4",
+          "B_thr",
+          "B_prompt",
+          "prod"
+        ],
+        "title": "Rung",
+        "type": "string"
+      },
+      "StatusCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "articles_checked": {
+            "title": "Articles Checked",
+            "type": "integer"
+          },
+          "claims_checked": {
+            "title": "Claims Checked",
+            "type": "integer"
+          },
+          "docs_retrieved": {
+            "title": "Docs Retrieved",
+            "type": "integer"
+          },
+          "segments_retrieved": {
+            "title": "Segments Retrieved",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "articles_checked",
+          "claims_checked",
+          "segments_retrieved",
+          "docs_retrieved"
+        ],
+        "title": "StatusCounts",
+        "type": "object"
+      },
+      "Step": {
+        "enum": [
+          "split",
+          "retrieve",
+          "rerank",
+          "generate",
+          "check"
+        ],
+        "title": "Step",
+        "type": "string"
+      },
+      "StopAfter": {
+        "enum": [
+          "retrieve",
+          "rerank",
+          "context"
+        ],
+        "title": "StopAfter",
+        "type": "string"
+      },
+      "Timings": {
+        "additionalProperties": false,
+        "description": "AD-17 stage timings in milliseconds; ``None`` for stages that did not run.",
+        "properties": {
+          "compose": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Compose"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Context"
+          },
+          "embed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Embed"
+          },
+          "gate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Gate"
+          },
+          "generate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Generate"
+          },
+          "generate_ttft": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Generate Ttft"
+          },
+          "ground": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ground"
+          },
+          "hydrate": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hydrate"
+          },
+          "lang_check": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lang Check"
+          },
+          "qdrant": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Qdrant"
+          },
+          "rerank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rerank"
+          },
+          "split": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Split"
+          },
+          "time_to_first_status_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Time To First Status Ms"
+          },
+          "tokenize": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tokenize"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Total"
+          },
+          "xref": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Xref"
+          }
+        },
+        "title": "Timings",
+        "type": "object"
+      },
+      "TrustSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "emoji": {
+            "title": "Emoji",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "emoji",
+          "label",
+          "text"
+        ],
+        "title": "TrustSummary",
+        "type": "object"
+      },
+      "Turn": {
+        "additionalProperties": false,
+        "description": "One earlier exchange, sent by the client.",
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "maxLength": 8000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "question": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "Turn",
+        "type": "object"
+      },
+      "Usage": {
+        "additionalProperties": false,
+        "properties": {
+          "cache_hits": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Cache Hits",
+            "type": "object"
+          },
+          "parse_failures": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Parse Failures",
+            "type": "object"
+          },
+          "timings_ms": {
+            "$ref": "#/components/schemas/Timings"
+          },
+          "tokens": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Tokens",
+            "type": "object"
+          }
+        },
+        "required": [
+          "timings_ms"
+        ],
+        "title": "Usage",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "Verdict": {
+        "enum": [
+          "grounded",
+          "unsupported",
+          "unchecked"
+        ],
+        "title": "Verdict",
+        "type": "string"
+      }
+    }
+  },
+  "info": {
+    "title": "Vietnamese Legal RAG API",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/healthz": {
+      "get": {
+        "description": "Public liveness probe; Cloud Scheduler pings this route.",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Healthz Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Healthz",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/v1/ask": {
+      "post": {
+        "operationId": "ask_docs_v1_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskEvent"
+                }
+              }
+            },
+            "description": "Server-sent events; each `data:` is one AskEvent."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ask a question (server-sent events)",
+        "tags": [
+          "ask"
+        ]
+      }
+    }
+  }
+}
