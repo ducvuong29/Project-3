@@ -143,6 +143,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.14"
+          ignore-nothing-to-cache: true
       - name: Neutral skip until Epic 2
         run: |
           echo "SKIP — index-sync: the sync script and test__ collection checks arrive with Epic 2; nothing to verify yet."
@@ -158,6 +159,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.3.2
         with:
           python-version: "3.14"
+          ignore-nothing-to-cache: true
       - name: Neutral skip until Epic 3
         run: |
           echo "SKIP — retrieval-gate: the retrieval scorer arrives with Epic 3; nothing to verify yet."
