@@ -162,6 +162,12 @@ REQUIRED_FILES = (
     "web/tests/auth/sign-out.test.tsx",
     "web/tests/supabase-client.test.ts",
     "web/tests/auth/admin-page.test.tsx",
+    "web/app/auth/forgot-password/page.tsx",
+    "web/app/auth/forgot-password/forgot-password-form.tsx",
+    "web/app/auth/reset-password/page.tsx",
+    "web/app/auth/reset-password/reset-password-form.tsx",
+    "web/tests/auth/forgot-password.test.tsx",
+    "web/tests/auth/reset-password.test.tsx",
     # eval + corpus placeholders
     "eval/README.md",
     "eval/pytest.ini",

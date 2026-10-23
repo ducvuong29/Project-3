@@ -16,7 +16,7 @@ import { readDraft } from "@/lib/auth/draft";
 import { landingFor, roleFromClaims } from "@/lib/auth/landing";
 import { clearPendingEmail } from "@/lib/auth/pending-email";
 import { emailRedirectTo } from "@/lib/auth/redirect";
-import { LOGIN, LOGIN_ALERTS, REGISTER_ERRORS, ROUTES, VERIFY } from "@/lib/auth/strings";
+import { LOGIN, LOGIN_ALERTS, REGISTER_ERRORS, RESET_LINK, ROUTES, VERIFY } from "@/lib/auth/strings";
 import { useResendCountdown } from "@/lib/auth/use-resend-countdown";
 import { isValidEmail, normalizeEmail, validateLogin, type LoginField } from "@/lib/auth/validate";
 import { getSupabase } from "@/lib/supabase/client";
@@ -31,7 +31,7 @@ export function LoginForm() {
   const params = useSearchParams();
   // Read once: the arrival effect must not re-run when the URL changes.
   const arrivalRef = useRef({
-    notice: params.get("notice"),
+    notices: params.getAll("notice"),
     error: params.get("error"),
     reason: params.get("reason"),
   });
@@ -55,6 +55,7 @@ export function LoginForm() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   const resendRef = useRef<HTMLButtonElement>(null);
+  const resetLinkRef = useRef<HTMLAnchorElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const fieldRefs = { email: emailRef, password: passwordRef };
@@ -69,7 +70,7 @@ export function LoginForm() {
 
   useEffect(() => {
     let cancelled = false;
-    const { notice, error, reason } = arrivalRef.current;
+    const { notices, error, reason } = arrivalRef.current;
     async function arrive() {
       let claims: unknown = null;
       try {
@@ -83,7 +84,7 @@ export function LoginForm() {
       if (claims) {
         setSession("present");
         const landing = landingFor(roleFromClaims(claims), draft);
-        if (notice === "confirmed") {
+        if (notices.includes("confirmed")) {
           timerRef.current = setTimeout(() => go(landing), CONFIRMED_REDIRECT_MS);
         } else {
           go(landing);
@@ -94,6 +95,7 @@ export function LoginForm() {
       setHasDraft(draft !== null);
       if (reason === "expired") setAlert("expired");
       else if (error === "confirm_link") setAlert("confirmLink");
+      else if (error === "reset_link") setAlert("resetLink");
     }
     void arrive();
     return () => {
@@ -109,6 +111,7 @@ export function LoginForm() {
 
   useEffect(() => {
     if (alert === "unconfirmed" || alert === "confirmLink") resendRef.current?.focus();
+    else if (alert === "resetLink") resetLinkRef.current?.focus();
     else if (alert === "credentials") emailRef.current?.focus();
     else if (alert) alertRef.current?.focus();
   }, [alert]);
@@ -190,10 +193,15 @@ export function LoginForm() {
     );
   }
 
-  const { notice, error: linkError, reason } = arrivalRef.current;
+  const { notices, error: linkError, reason } = arrivalRef.current;
+  // Any arrival alert suppresses both notices; password_reset beats confirmed.
+  const arrivalAlert =
+    reason === "expired" || linkError === "confirm_link" || linkError === "reset_link";
+  const resetNotice = notices.includes("password_reset");
+  const showPasswordReset = session === "none" && resetNotice && !arrivalAlert;
   const showConfirmed =
-    notice === "confirmed" &&
-    (session === "present" || (reason !== "expired" && linkError !== "confirm_link"));
+    notices.includes("confirmed") &&
+    (session === "present" || (!arrivalAlert && !resetNotice));
   const showReturnTo = session === "none" && hasDraft;
   const canResend = alert === "unconfirmed" || alert === "confirmLink";
 
@@ -203,12 +211,29 @@ export function LoginForm() {
         {LOGIN.title}
       </h1>
       <div role="status" className="flex flex-col gap-1 text-body text-muted-foreground">
+        {showPasswordReset ? <p>{LOGIN.passwordReset}</p> : null}
         {showConfirmed ? <p>{LOGIN.confirmed}</p> : null}
         {showReturnTo ? <p>{LOGIN.returnTo}</p> : null}
         {canResend ? <p className="sr-only">{countdown.status}</p> : null}
       </div>
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
-        {alert ? <AlertMessage ref={alertRef} message={LOGIN_ALERTS[alert]} /> : null}
+        {alert === "resetLink" ? (
+          <AlertMessage
+            ref={alertRef}
+            message={LOGIN_ALERTS.resetLink}
+            action={
+              <Link
+                ref={resetLinkRef}
+                href={ROUTES.forgotPassword}
+                className="text-body-sm underline underline-offset-4"
+              >
+                {RESET_LINK.action}
+              </Link>
+            }
+          />
+        ) : alert ? (
+          <AlertMessage ref={alertRef} message={LOGIN_ALERTS[alert]} />
+        ) : null}
         {canResend ? (
           <>
             <ResendButton
@@ -257,7 +282,6 @@ export function LoginForm() {
       <div className="flex flex-col gap-3">
         <Link
           href={ROUTES.forgotPassword}
-          prefetch={false} // 404 until story 1.6b
           className="text-body-sm text-primary underline-offset-4 hover:underline"
         >
           {LOGIN.forgotPassword}

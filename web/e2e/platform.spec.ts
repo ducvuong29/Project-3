@@ -4,7 +4,14 @@ import { crossOriginRequests, googleFontRequests } from "./requests";
 
 // UX-DR17 platform constraints, proven at runtime against `next start`.
 
-const ROUTES = ["/", "/auth/register", "/auth/verify-email", "/auth/login"];
+const ROUTES = [
+  "/",
+  "/auth/register",
+  "/auth/verify-email",
+  "/auth/login",
+  "/auth/forgot-password",
+  "/auth/reset-password",
+];
 
 async function collectRequests(page: Page, route = "/"): Promise<string[]> {
   const urls: string[] = [];

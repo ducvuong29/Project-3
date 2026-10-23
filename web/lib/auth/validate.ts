@@ -1,4 +1,4 @@
-import { LOGIN, REGISTER_ERRORS } from "@/lib/auth/strings";
+import { FORGOT, LOGIN, REGISTER_ERRORS, RESET_ERRORS } from "@/lib/auth/strings";
 
 export type SignUpField = "email" | "password" | "confirm";
 export type SignUpIssue = { field: SignUpField; message: string };
@@ -26,6 +26,17 @@ export function validateLogin(input: { email: string; password: string }): Login
     issues.push({ field: "password", message: LOGIN.passwordRequired });
   }
   return issues;
+}
+
+// G4: the only field is the email. Empty gets its own message.
+export function validateForgot(input: { email: string }): string | null {
+  if (normalizeEmail(input.email) === "") return FORGOT.emailRequired;
+  return isValidEmail(input.email) ? null : REGISTER_ERRORS.email;
+}
+
+// G5: the only field is the new password.
+export function validateReset(input: { password: string }): string | null {
+  return [...input.password].length >= MIN_PASSWORD_LENGTH ? null : RESET_ERRORS.short;
 }
 
 // Returns every issue in field order; the caller focuses the first one.

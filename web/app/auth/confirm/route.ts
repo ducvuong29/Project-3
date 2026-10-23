@@ -3,20 +3,31 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { ROUTES } from "@/lib/auth/strings";
 
-// Verifies the token_hash from the email link, then lands on G3.
+// Verifies the token_hash from the email link. type=email lands on G3,
+// type=recovery on G5; each type has its own failure code on G3.
 export async function GET(request: NextRequest) {
-  const redirectTo = (query: string) =>
-    NextResponse.redirect(new URL(`${ROUTES.login}?${query}`, request.url));
-  const failure = () => redirectTo("error=confirm_link");
+  const redirectTo = (path: string) => NextResponse.redirect(new URL(path, request.url));
 
   const tokenHash = request.nextUrl.searchParams.get("token_hash");
   const type = request.nextUrl.searchParams.get("type");
+  const flow =
+    type === "recovery"
+      ? ({ type, ok: ROUTES.resetPassword, failed: `${ROUTES.login}?error=reset_link` } as const)
+      : ({
+          type: "email",
+          ok: `${ROUTES.login}?notice=confirmed`,
+          failed: `${ROUTES.login}?error=confirm_link`,
+        } as const);
+  const failure = () => redirectTo(flow.failed);
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (type !== "email" || !tokenHash || !url || !anonKey) return failure();
+  if ((type !== "email" && type !== "recovery") || !tokenHash || !url || !anonKey) {
+    return failure();
+  }
 
   // The session cookies verifyOtp sets must ride on the redirect we return.
-  const response = redirectTo("notice=confirmed");
+  const response = redirectTo(flow.ok);
   const supabase = createServerClient(url, anonKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),
@@ -27,7 +38,7 @@ export async function GET(request: NextRequest) {
     },
   });
   try {
-    const { error } = await supabase.auth.verifyOtp({ type: "email", token_hash: tokenHash });
+    const { error } = await supabase.auth.verifyOtp({ type: flow.type, token_hash: tokenHash });
     return error ? failure() : response;
   } catch {
     return failure();

@@ -536,13 +536,11 @@ Route `/auth/reset-password`; public with a valid link. Centred card, max 420px.
 
 **Layout**
 - H1 **"Đặt mật khẩu mới"**
-- fields:
-  - **"Mật khẩu mới"** — `autocomplete="new-password"`, helper **"Ít nhất 8 ký tự."**
-  - **"Nhập lại mật khẩu mới"** — `autocomplete="new-password"`
+- field: **"Mật khẩu mới"** — `autocomplete="new-password"`, helper **"Ít nhất 8 ký tự."**; no confirm field (the epics allow none on G5; owner-approved 2026-10-23)
 - primary button **"Đặt mật khẩu mới"**
 - success → G3 with **"Đã đặt mật khẩu mới. Đăng nhập để tiếp tục."** `[ASSUMPTION]`, announced in the persistent polite region
 - expired/invalid link: **"Link đã hết hạn, yêu cầu link mới"** as a `role="alert"` with a **"Gửi link mới"** button/link to G4; focus moves to the action
-- password mismatch: **"Mật khẩu nhập lại không khớp."** `[ASSUMPTION]` attached to the field with `aria-describedby`; focus moves to the first invalid field
+- password under 8 characters: **"Mật khẩu cần ít nhất 8 ký tự"** attached to the field with `aria-describedby`; focus moves to the field
 - no email field; the token identifies the account
 
 ---

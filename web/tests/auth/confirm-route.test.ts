@@ -66,7 +66,7 @@ describe("GET /auth/confirm", () => {
   });
 
   it("another type never verifies", async () => {
-    expect(location(await get("?token_hash=abc&type=recovery"))).toBe(FAILED);
+    expect(location(await get("?token_hash=abc&type=magiclink"))).toBe(FAILED);
     expect(verifyOtp).not.toHaveBeenCalled();
   });
 
@@ -79,5 +79,45 @@ describe("GET /auth/confirm", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "");
     expect(location(await get("?token_hash=abc&type=email"))).toBe(FAILED);
     expect(verifyOtp).not.toHaveBeenCalled();
+  });
+});
+
+describe("GET /auth/confirm type=recovery", () => {
+  const RESET_FAILED = "http://localhost:3000/auth/login?error=reset_link";
+
+  it("a good token redirects to /auth/reset-password with the cookies and headers", async () => {
+    verifyOtp.mockImplementation(async () => {
+      const options = createServerClient.mock.calls[0][2] as Options;
+      options.cookies.setAll([{ name: "sb-x-auth-token", value: "session" }], {
+        "Cache-Control": "private, no-store",
+      });
+      return { data: {}, error: null };
+    });
+    const res = await get("?token_hash=abc&type=recovery");
+    expect(verifyOtp).toHaveBeenCalledWith({ type: "recovery", token_hash: "abc" });
+    expect(location(res)).toBe("http://localhost:3000/auth/reset-password");
+    expect(res.cookies.get("sb-x-auth-token")?.value).toBe("session");
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+  });
+
+  it("a bad token redirects to ?error=reset_link", async () => {
+    verifyOtp.mockResolvedValue({ data: {}, error: { name: "AuthApiError", status: 403 } });
+    expect(location(await get("?token_hash=bad&type=recovery"))).toBe(RESET_FAILED);
+  });
+
+  it("no token_hash never verifies", async () => {
+    expect(location(await get("?type=recovery"))).toBe(RESET_FAILED);
+    expect(verifyOtp).not.toHaveBeenCalled();
+  });
+
+  it("missing env fails closed", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
+    expect(location(await get("?token_hash=abc&type=recovery"))).toBe(RESET_FAILED);
+    expect(verifyOtp).not.toHaveBeenCalled();
+  });
+
+  it("a thrown verifyOtp redirects to ?error=reset_link", async () => {
+    verifyOtp.mockRejectedValue(new Error("offline"));
+    expect(location(await get("?token_hash=abc&type=recovery"))).toBe(RESET_FAILED);
   });
 });

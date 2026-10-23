@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { REGISTER_ERRORS } from "@/lib/auth/strings";
-import { normalizeEmail, validateSignUp } from "@/lib/auth/validate";
+import { normalizeEmail, validateForgot, validateReset, validateSignUp } from "@/lib/auth/validate";
 
 const ok = { email: "lan@mail.vn", password: "12345678", confirm: "12345678" };
 
@@ -59,5 +59,28 @@ describe("validateSignUp", () => {
   it("returns all issues in field order", () => {
     const issues = validateSignUp({ email: "x", password: "1", confirm: "2" });
     expect(issues.map((issue) => issue.field)).toEqual(["email", "password"]);
+  });
+});
+
+describe("validateForgot", () => {
+  it("accepts a valid email", () => {
+    expect(validateForgot({ email: " Lan@Mail.VN " })).toBeNull();
+  });
+
+  it("asks for an email when empty or blank", () => {
+    expect(validateForgot({ email: "" })).toBe("Nhập email.");
+    expect(validateForgot({ email: "  " })).toBe("Nhập email.");
+  });
+
+  it("rejects a bad format", () => {
+    expect(validateForgot({ email: "lan@" })).toBe(REGISTER_ERRORS.email);
+  });
+});
+
+describe("validateReset", () => {
+  it("rejects 7 code points and accepts 8", () => {
+    expect(validateReset({ password: "1234567" })).toBe(REGISTER_ERRORS.password);
+    expect(validateReset({ password: "12345678" })).toBeNull();
+    expect(validateReset({ password: "😀".repeat(8) })).toBeNull();
   });
 });

@@ -395,3 +395,56 @@ describe("G3 arrival", () => {
     expect(status()).toHaveTextContent("Đăng nhập để tiếp tục câu hỏi của bạn.");
   });
 });
+
+describe("G3 password reset (1.6b)", () => {
+  const RESET_ALERT = "Link đã hết hạn, yêu cầu link mới";
+
+  it("bad reset link: alert with the 'Gửi link mới' link to G4, link focused", async () => {
+    await setup("error=reset_link");
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(RESET_ALERT);
+    const link = screen.getByRole("link", { name: "Gửi link mới" });
+    expect(alert).toContainElement(link);
+    expect(link).toHaveAttribute("href", "/auth/forgot-password");
+    expect(link).toHaveFocus();
+  });
+
+  it("after reset, no session: the status and the normal form", async () => {
+    await setup("notice=password_reset");
+    expect(status()).toHaveTextContent("Đã đặt mật khẩu mới. Đăng nhập để tiếp tục.");
+    expect(status()).not.toHaveTextContent("Email đã được xác nhận.");
+    expect(email()).toBeInTheDocument();
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("password_reset with reason=expired: the expired banner only", async () => {
+    await setup("notice=password_reset&reason=expired");
+    expect(screen.getByRole("alert")).toHaveTextContent("Phiên đăng nhập đã hết hạn");
+    expect(status()).not.toHaveTextContent("Đã đặt mật khẩu mới");
+  });
+
+  it("password_reset with error=reset_link: the reset-link alert only", async () => {
+    await setup("notice=password_reset&error=reset_link");
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(screen.getByRole("alert")).toHaveTextContent(RESET_ALERT);
+    expect(status()).not.toHaveTextContent("Đã đặt mật khẩu mới");
+  });
+
+  it("reason=expired beats error=reset_link", async () => {
+    await setup("reason=expired&error=reset_link");
+    expect(screen.getByRole("alert")).toHaveTextContent("Phiên đăng nhập đã hết hạn");
+  });
+
+  it("password_reset with confirmed: the password-reset status only", async () => {
+    await setup("notice=confirmed&notice=password_reset");
+    expect(status()).toHaveTextContent("Đã đặt mật khẩu mới. Đăng nhập để tiếp tục.");
+    expect(status()).not.toHaveTextContent("Email đã được xác nhận.");
+  });
+
+  it("a session keeps the 1.6a behaviour: replace at once, notice dropped", async () => {
+    await setup("notice=password_reset", { signedIn: "user" });
+    expect(replace).toHaveBeenCalledTimes(1);
+    expect(replace).toHaveBeenCalledWith("/");
+    expect(status()).not.toHaveTextContent("Đã đặt mật khẩu mới");
+  });
+});

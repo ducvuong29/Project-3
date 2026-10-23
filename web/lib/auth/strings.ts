@@ -48,6 +48,13 @@ export const LOGIN = {
   passwordRequired: "Nhập mật khẩu.",
   confirmed: "Email đã được xác nhận.",
   returnTo: "Đăng nhập để tiếp tục câu hỏi của bạn.",
+  passwordReset: "Đã đặt mật khẩu mới. Đăng nhập để tiếp tục.",
+} as const;
+
+// Expired or used reset link (G3 and G5): the alert text and its action to G4.
+export const RESET_LINK = {
+  message: "Link đã hết hạn, yêu cầu link mới",
+  action: "Gửi link mới",
 } as const;
 
 export const LOGIN_ALERTS = {
@@ -55,7 +62,36 @@ export const LOGIN_ALERTS = {
   unconfirmed: "Email chưa được xác nhận, gửi lại link?",
   confirmLink: "Link xác nhận đã hết hạn hoặc đã được dùng. Gửi lại link?",
   expired: "Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục.",
+  resetLink: RESET_LINK.message,
   network: REGISTER_ERRORS.network,
+} as const;
+
+// Forgot password (G4).
+export const FORGOT = {
+  title: "Quên mật khẩu",
+  subline: "Nhập email đã đăng ký. Chúng tôi sẽ gửi link đặt lại mật khẩu.",
+  email: "Email",
+  submit: "Gửi link đặt lại",
+  toLogin: "Về trang đăng nhập",
+  sent: "Nếu email tồn tại, chúng tôi đã gửi link đặt lại mật khẩu.",
+  emailRequired: "Nhập email.",
+  network: "Chưa gửi được link. Thử lại.",
+} as const;
+
+// Reset password (G5).
+export const RESET = {
+  title: "Đặt mật khẩu mới",
+  password: "Mật khẩu mới",
+  passwordHint: "Ít nhất 8 ký tự.",
+  submit: "Đặt mật khẩu mới",
+} as const;
+
+export const RESET_ERRORS = {
+  short: REGISTER_ERRORS.password,
+  samePassword: "Mật khẩu mới phải khác mật khẩu cũ.",
+  weakPassword: "Mật khẩu chưa đủ mạnh. Thử mật khẩu khác.",
+  network: REGISTER_ERRORS.network,
+  generic: "Chưa đặt được mật khẩu mới. Thử lại.",
 } as const;
 
 export const ADMIN = {
@@ -71,4 +107,5 @@ export const ROUTES = {
   verifyEmail: "/auth/verify-email",
   login: "/auth/login",
   forgotPassword: "/auth/forgot-password",
+  resetPassword: "/auth/reset-password",
 } as const;
