@@ -14,6 +14,20 @@ Builds a RAG system for Vietnamese law that only shows grounded claims, with ✅
 - Never republish or paraphrase ALQAC questions; only self-written questions, scripts and ID mappings may be published (FR-30).
 - Tune only on the dev split; the test split runs exactly once, in the final Project 3 run, including retrieval (FR-29) — once per confirmatory experiment/corpus version: the separate thesis-phase experiment on corpus v2 may retrieve over the full pool including the Test side (retrieval-only, no LLM; owner decision 2026-10-21).
 
+## Skills first
+
+Before writing or changing code in these areas, invoke the matching skill via the Skill tool — do not rely on memory:
+
+| Work | Skill |
+|---|---|
+| SQL migrations, RLS, indexes, Supabase/Postgres (`api/db/migrations/`) | `supabase-postgres-best-practices` |
+| Qdrant collections, hybrid search, retrieval quality | `qdrant-search-quality` |
+| Python tests (`tests/`, `work/tools/tests/`) | `python-testing-patterns` |
+| `web/` UI, layout, styling | `frontend-design` |
+| Claude/Anthropic API usage | `claude-api` |
+
+If a skill exists for the task and you skipped it, say why.
+
 ## Where things are
 
 - App + CI: `api/` (FastAPI), `web/` (Next.js), `scripts/` (migrate.py, check_contract.py, wake_services.py), `tests/` (root: layout + script + workflow guards), `.github/workflows/ci.yml` (six CI jobs incl. `integration`, which migrates dev and runs `api/integration_tests/`, + two secret-gated deploy jobs on main)
