@@ -12,6 +12,7 @@ DEFAULT_APP_ENV = "dev"
 DEFAULT_CORS_ORIGINS = ("http://localhost:3000",)
 VALID_APP_ENVS = frozenset({"dev", "test", "prod"})
 LIVE_COLLECTION_PREFIX = "live__"
+LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1"})
 
 
 @dataclass(frozen=True)
@@ -21,6 +22,7 @@ class Settings:
     app_env: str
     cors_origins: tuple[str, ...]
     cors_preview_regex: str | None
+    supabase_url: str | None = None
 
     def validate_collection(self, collection: str) -> str:
         """Return the Qdrant collection name, rejecting ``live__`` outside prod."""
@@ -75,6 +77,27 @@ def _parse_preview_regex(raw: str | None) -> str | None:
     return pattern
 
 
+def _parse_supabase_url(raw: str | None) -> str | None:
+    if raw is None or not raw.strip():
+        return None
+    entry = raw.strip()
+    try:
+        parsed = urlsplit(entry)
+        hostname = parsed.hostname
+        parsed.port  # noqa: B018 - raises ValueError on an invalid port
+    except ValueError as exc:
+        raise ValueError(f"SUPABASE_URL is not a valid URL: {exc}") from exc
+    if parsed.scheme not in {"http", "https"} or not hostname:
+        raise ValueError("SUPABASE_URL must be an absolute http(s) URL")
+    if parsed.scheme == "http" and hostname not in LOCAL_HOSTS:
+        raise ValueError("SUPABASE_URL must use https (http is allowed only for localhost)")
+    if parsed.path not in ("", "/"):
+        raise ValueError("SUPABASE_URL must not include a path")
+    if parsed.query or parsed.fragment or parsed.username is not None:
+        raise ValueError("SUPABASE_URL must not include a query, fragment, or credentials")
+    return entry.rstrip("/")
+
+
 def load_settings(environ: Mapping[str, str] | None = None) -> Settings:
     """Build settings from the process environment (or an explicit mapping)."""
     source = os.environ if environ is None else environ
@@ -83,8 +106,12 @@ def load_settings(environ: Mapping[str, str] | None = None) -> Settings:
         raise ValueError(
             f"APP_ENV must be one of {sorted(VALID_APP_ENVS)}, got {app_env!r}"
         )
+    supabase_url = _parse_supabase_url(source.get("SUPABASE_URL"))
+    if app_env == "prod" and supabase_url is None:
+        raise ValueError("SUPABASE_URL is required when APP_ENV=prod")
     return Settings(
         app_env=app_env,
         cors_origins=_parse_origins(source.get("CORS_ORIGINS")),
         cors_preview_regex=_parse_preview_regex(source.get("CORS_PREVIEW_REGEX")),
+        supabase_url=supabase_url,
     )

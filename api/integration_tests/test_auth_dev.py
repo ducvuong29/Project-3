@@ -2,30 +2,10 @@
 
 from __future__ import annotations
 
-import base64
-import json
-
 import httpx
 import psycopg
 
-from conftest import DevEnv
-
-
-def _jwt_payload(token: str) -> dict:
-    segment = token.split(".")[1]
-    return json.loads(base64.urlsafe_b64decode(segment + "=" * (-len(segment) % 4)))
-
-
-def _login(dev_env: DevEnv, user: dict[str, str]) -> str:
-    response = httpx.post(
-        f"{dev_env.url}/auth/v1/token",
-        params={"grant_type": "password"},
-        headers={"apikey": dev_env.anon_key},
-        json={"email": user["email"], "password": user["password"]},
-        timeout=30,
-    )
-    assert response.status_code == 200, response.text
-    return response.json()["access_token"]
+from conftest import DevEnv, jwt_payload, login
 
 
 def _user_role(claims: dict) -> str:
@@ -51,7 +31,7 @@ def test_signup_creates_profile_denies_clients_and_puts_role_in_jwt(
     anon = httpx.get(rest, headers={"apikey": dev_env.anon_key}, timeout=30)
     assert anon.status_code == 401, anon.text
 
-    token = _login(dev_env, test_user)
+    token = login(dev_env, test_user)
 
     authed = httpx.get(
         rest,
@@ -60,11 +40,11 @@ def test_signup_creates_profile_denies_clients_and_puts_role_in_jwt(
     )
     assert authed.status_code == 403, authed.text
 
-    claims = _jwt_payload(token)
+    claims = jwt_payload(token)
     assert _user_role(claims) == "user"
     assert claims["role"] == "authenticated"
 
     # The stored role, not the default, must reach the JWT.
     with psycopg.connect(dev_env.database_url, autocommit=True) as conn:
         conn.execute("UPDATE public.profiles SET role = 'editor' WHERE id = %s", (test_user["id"],))
-    assert _user_role(_jwt_payload(_login(dev_env, test_user))) == "editor"
+    assert _user_role(jwt_payload(login(dev_env, test_user))) == "editor"

@@ -6,6 +6,8 @@ import pytest
 
 from config.settings import load_settings
 
+PROD_URL = "https://abc.supabase.co"
+
 
 def test_defaults() -> None:
     settings = load_settings({})
@@ -33,7 +35,7 @@ def test_live_collection_is_rejected_outside_prod(app_env: str) -> None:
 
 
 def test_live_collection_is_allowed_in_prod() -> None:
-    settings = load_settings({"APP_ENV": "prod"})
+    settings = load_settings({"APP_ENV": "prod", "SUPABASE_URL": PROD_URL})
     assert settings.validate_collection("live__article_bc__word") == (
         "live__article_bc__word"
     )
@@ -105,3 +107,39 @@ def test_blank_preview_regex_is_none() -> None:
 def test_invalid_preview_regex_is_rejected() -> None:
     with pytest.raises(ValueError, match="CORS_PREVIEW_REGEX"):
         load_settings({"CORS_PREVIEW_REGEX": "("})
+
+
+def test_supabase_url_defaults_to_none() -> None:
+    assert load_settings({}).supabase_url is None
+    assert load_settings({"SUPABASE_URL": "  "}).supabase_url is None
+
+
+@pytest.mark.parametrize(
+    "raw",
+    ["https://abc.supabase.co", "http://localhost:54321", "http://127.0.0.1:54321"],
+)
+def test_supabase_url_accepts_https_and_local_http(raw: str) -> None:
+    assert load_settings({"SUPABASE_URL": raw}).supabase_url == raw
+
+
+def test_supabase_url_trailing_slash_is_stripped() -> None:
+    assert load_settings({"SUPABASE_URL": "https://abc.supabase.co/"}).supabase_url == (
+        "https://abc.supabase.co"
+    )
+
+
+@pytest.mark.parametrize(
+    "raw", ["http://abc.supabase.co", "abc.supabase.co", "ftp://abc.supabase.co", "https://",
+        "https://abc.supabase.co/foo", "https://abc.supabase.co?x=1",
+        "https://abc.supabase.co#f", "https://u:p@abc.supabase.co",
+        "https://abc.supabase.co:badport",
+    ]
+)
+def test_supabase_url_rejects_insecure_or_relative(raw: str) -> None:
+    with pytest.raises(ValueError, match="SUPABASE_URL"):
+        load_settings({"SUPABASE_URL": raw})
+
+
+def test_prod_requires_supabase_url() -> None:
+    with pytest.raises(ValueError, match="SUPABASE_URL is required"):
+        load_settings({"APP_ENV": "prod"})

@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.deps.auth import JwtVerifier
+from app.errors import install_error_handlers
 from app.routes import healthz
 from config.settings import Settings, load_settings
+
+
+logger = logging.getLogger(__name__)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -21,6 +28,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["*"],
     )
     app.state.settings = settings
+    if settings.supabase_url is None:
+        logger.warning("SUPABASE_URL is not set; guarded routes will answer 500")
+        app.state.verifier = None
+    else:
+        app.state.verifier = JwtVerifier.from_supabase_url(settings.supabase_url)
+    install_error_handlers(app)
     app.include_router(healthz.router)
     return app
 

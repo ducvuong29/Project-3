@@ -153,6 +153,22 @@ class ErrorCode(StrEnum):
     internal = "internal"
 
 
+class ApiErrorCode(StrEnum):
+    """HTTP error codes (guards, non-SSE routes); separate from the SSE ``ErrorCode``."""
+
+    unauthorized = "unauthorized"
+    forbidden = "forbidden"
+    internal = "internal"
+
+
+class ApiError(_Model):
+    """Body of guard errors raised via ``ApiErrorResponse``: ``{code, message_vi, retryable}``."""
+
+    code: ApiErrorCode
+    message_vi: str
+    retryable: bool
+
+
 class CitationSource(StrEnum):
     checker = "checker"
     generator = "generator"
