@@ -101,7 +101,7 @@ describe("G2", () => {
     expect(resend).toHaveBeenCalledWith({
       type: "signup",
       email: "lan@mail.vn",
-      options: { emailRedirectTo: `${window.location.origin}/auth/login` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/confirm` },
     });
     expect(resendButton()).toHaveAttribute("aria-disabled", "true");
     expect(resendButton().querySelector("svg.animate-spin")).not.toBeNull();

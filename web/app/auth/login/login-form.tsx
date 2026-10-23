@@ -1,0 +1,274 @@
+"use client";
+
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
+import { Loader2 } from "lucide-react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
+import { AlertMessage } from "@/components/auth/alert-message";
+import { AuthCard } from "@/components/auth/auth-card";
+import { FormField } from "@/components/auth/form-field";
+import { PasswordToggle } from "@/components/auth/password-toggle";
+import { ResendButton } from "@/components/auth/resend-button";
+import { Button } from "@/components/ui/button";
+import { readDraft } from "@/lib/auth/draft";
+import { landingFor, roleFromClaims } from "@/lib/auth/landing";
+import { clearPendingEmail } from "@/lib/auth/pending-email";
+import { emailRedirectTo } from "@/lib/auth/redirect";
+import { LOGIN, LOGIN_ALERTS, REGISTER_ERRORS, ROUTES, VERIFY } from "@/lib/auth/strings";
+import { useResendCountdown } from "@/lib/auth/use-resend-countdown";
+import { isValidEmail, normalizeEmail, validateLogin, type LoginField } from "@/lib/auth/validate";
+import { getSupabase } from "@/lib/supabase/client";
+
+type Alert = keyof typeof LOGIN_ALERTS;
+type Session = "unknown" | "none" | "present";
+
+const CONFIRMED_REDIRECT_MS = 2000;
+
+export function LoginForm() {
+  const router = useRouter();
+  const params = useSearchParams();
+  // Read once: the arrival effect must not re-run when the URL changes.
+  const arrivalRef = useRef({
+    notice: params.get("notice"),
+    error: params.get("error"),
+    reason: params.get("reason"),
+  });
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [visible, setVisible] = useState(false);
+  const [errors, setErrors] = useState<Partial<Record<LoginField, string>>>({});
+  const [alert, setAlert] = useState<Alert | null>(null);
+  const [session, setSession] = useState<Session>("unknown");
+  const [hasDraft, setHasDraft] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [resendPending, setResendPending] = useState(false);
+  const [resendFailed, setResendFailed] = useState(false);
+  const countdown = useResendCountdown();
+
+  const pendingRef = useRef(false);
+  const resendPendingRef = useRef(false);
+  const navigatedRef = useRef(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const alertRef = useRef<HTMLDivElement>(null);
+  const resendRef = useRef<HTMLButtonElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const fieldRefs = { email: emailRef, password: passwordRef };
+
+  // At most one replace(), whether from the timer, the arrival or a login.
+  function go(href: string) {
+    if (navigatedRef.current) return;
+    navigatedRef.current = true;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    router.replace(href);
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+    const { notice, error, reason } = arrivalRef.current;
+    async function arrive() {
+      let claims: unknown = null;
+      try {
+        const { data } = await getSupabase().auth.getClaims();
+        claims = data?.claims ?? null;
+      } catch {
+        // Missing env or a network failure: treat as signed out.
+      }
+      if (cancelled) return;
+      const draft = readDraft();
+      if (claims) {
+        setSession("present");
+        const landing = landingFor(roleFromClaims(claims), draft);
+        if (notice === "confirmed") {
+          timerRef.current = setTimeout(() => go(landing), CONFIRMED_REDIRECT_MS);
+        } else {
+          go(landing);
+        }
+        return;
+      }
+      setSession("none");
+      setHasDraft(draft !== null);
+      if (reason === "expired") setAlert("expired");
+      else if (error === "confirm_link") setAlert("confirmLink");
+    }
+    void arrive();
+    return () => {
+      cancelled = true;
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+    // Once after mount: `go` only touches refs and the router.
+  }, []);
+
+  useEffect(() => {
+    if (session === "none" && !alert) headingRef.current?.focus();
+  }, [session, alert]);
+
+  useEffect(() => {
+    if (alert === "unconfirmed" || alert === "confirmLink") resendRef.current?.focus();
+    else if (alert === "credentials") emailRef.current?.focus();
+    else if (alert) alertRef.current?.focus();
+  }, [alert]);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pendingRef.current) return;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setAlert(null);
+    setResendFailed(false);
+
+    const issues = validateLogin({ email, password });
+    setErrors(Object.fromEntries(issues.map((issue) => [issue.field, issue.message])));
+    if (issues.length > 0) {
+      fieldRefs[issues[0].field].current?.focus();
+      return;
+    }
+
+    pendingRef.current = true;
+    setPending(true);
+    try {
+      const supabase = getSupabase();
+      const { error } = await supabase.auth.signInWithPassword({
+        email: normalizeEmail(email),
+        password,
+      });
+      if (!error) {
+        clearPendingEmail();
+        let claims: unknown = null;
+        try {
+          claims = (await supabase.auth.getClaims()).data?.claims ?? null;
+        } catch {
+          // No readable claims: the role defaults to user.
+        }
+        go(landingFor(roleFromClaims(claims), readDraft()));
+        return; // stay pending while navigating
+      }
+      if (error.code === "email_not_confirmed") setAlert("unconfirmed");
+      else if (isAuthRetryableFetchError(error) || error.status === 429) setAlert("network");
+      else setAlert("credentials");
+    } catch {
+      setAlert("network");
+    }
+    pendingRef.current = false;
+    setPending(false);
+  }
+
+  async function resend() {
+    if (resendPendingRef.current || countdown.counting) return;
+    if (!isValidEmail(email)) {
+      setErrors({ email: REGISTER_ERRORS.email });
+      emailRef.current?.focus();
+      return;
+    }
+    setErrors({});
+    resendPendingRef.current = true;
+    setResendPending(true);
+    setResendFailed(false);
+    try {
+      const { error } = await getSupabase().auth.resend({
+        type: "signup",
+        email: normalizeEmail(email),
+        options: { emailRedirectTo: emailRedirectTo() },
+      });
+      if (error) setResendFailed(true);
+    } catch {
+      setResendFailed(true);
+    }
+    resendPendingRef.current = false;
+    setResendPending(false);
+    countdown.start();
+  }
+
+  if (session === "unknown") {
+    return (
+      <AuthCard>
+        <h1 className="text-display">{LOGIN.title}</h1>
+      </AuthCard>
+    );
+  }
+
+  const { notice, error: linkError, reason } = arrivalRef.current;
+  const showConfirmed =
+    notice === "confirmed" &&
+    (session === "present" || (reason !== "expired" && linkError !== "confirm_link"));
+  const showReturnTo = session === "none" && hasDraft;
+  const canResend = alert === "unconfirmed" || alert === "confirmLink";
+
+  return (
+    <AuthCard>
+      <h1 ref={headingRef} tabIndex={-1} className="text-display outline-none">
+        {LOGIN.title}
+      </h1>
+      <div role="status" className="flex flex-col gap-1 text-body text-muted-foreground">
+        {showConfirmed ? <p>{LOGIN.confirmed}</p> : null}
+        {showReturnTo ? <p>{LOGIN.returnTo}</p> : null}
+        {canResend ? <p className="sr-only">{countdown.status}</p> : null}
+      </div>
+      <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
+        {alert ? <AlertMessage ref={alertRef} message={LOGIN_ALERTS[alert]} /> : null}
+        {canResend ? (
+          <>
+            <ResendButton
+              ref={resendRef}
+              label={countdown.counting ? VERIFY.resendIn(countdown.remaining) : VERIFY.resend}
+              inactive={countdown.counting}
+              pending={resendPending}
+              onClick={resend}
+            />
+            {resendFailed ? <AlertMessage message={VERIFY.resendError} /> : null}
+          </>
+        ) : null}
+        <FormField
+          id="email"
+          label={LOGIN.email}
+          ref={emailRef}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          error={errors.email}
+        />
+        <FormField
+          id="password"
+          label={LOGIN.password}
+          ref={passwordRef}
+          type={visible ? "text" : "password"}
+          autoComplete="current-password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          error={errors.password}
+        />
+        <PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />
+        <Button
+          type="submit"
+          className="w-full min-h-12"
+          aria-disabled={pending ? "true" : undefined}
+        >
+          {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+          {LOGIN.submit}
+        </Button>
+      </form>
+      <div className="flex flex-col gap-3">
+        <Link
+          href={ROUTES.forgotPassword}
+          prefetch={false} // 404 until story 1.6b
+          className="text-body-sm text-primary underline-offset-4 hover:underline"
+        >
+          {LOGIN.forgotPassword}
+        </Link>
+        <Link
+          href={ROUTES.register}
+          className="text-body-sm text-primary underline-offset-4 hover:underline"
+        >
+          {LOGIN.registerLink}
+        </Link>
+      </div>
+    </AuthCard>
+  );
+}

@@ -132,7 +132,6 @@ export function RegisterForm() {
       <div className="flex flex-col gap-3">
         <Link
           href={ROUTES.login}
-          prefetch={false} // 404 until story 1.6
           className="text-body-sm text-primary underline-offset-4 hover:underline"
         >
           {REGISTER.loginLink}

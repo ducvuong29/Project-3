@@ -1,4 +1,4 @@
-// Where the confirmation link lands. The route is a 404 until story 1.6.
+// Where the email link lands: /auth/confirm verifies the token_hash.
 export function emailRedirectTo(): string {
-  return `${window.location.origin}/auth/login`;
+  return `${window.location.origin}/auth/confirm`;
 }

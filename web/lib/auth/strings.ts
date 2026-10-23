@@ -37,8 +37,38 @@ export const VERIFY = {
   toLogin: "Về trang đăng nhập",
 } as const;
 
+// Login (G3) and the signed-in placeholders.
+export const LOGIN = {
+  title: "Đăng nhập",
+  email: "Email",
+  password: "Mật khẩu",
+  submit: "Đăng nhập",
+  forgotPassword: "Quên mật khẩu?",
+  registerLink: "Chưa có tài khoản? Đăng ký",
+  passwordRequired: "Nhập mật khẩu.",
+  confirmed: "Email đã được xác nhận.",
+  returnTo: "Đăng nhập để tiếp tục câu hỏi của bạn.",
+} as const;
+
+export const LOGIN_ALERTS = {
+  credentials: "Email hoặc mật khẩu không đúng",
+  unconfirmed: "Email chưa được xác nhận, gửi lại link?",
+  confirmLink: "Link xác nhận đã hết hạn hoặc đã được dùng. Gửi lại link?",
+  expired: "Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục.",
+  network: REGISTER_ERRORS.network,
+} as const;
+
+export const ADMIN = {
+  title: "Quản trị",
+  role: (role: string) => `Vai trò: ${role}`,
+  signOut: "Đăng xuất",
+} as const;
+
 export const ROUTES = {
+  home: "/",
+  admin: "/admin",
   register: "/auth/register",
   verifyEmail: "/auth/verify-email",
   login: "/auth/login",
+  forgotPassword: "/auth/forgot-password",
 } as const;

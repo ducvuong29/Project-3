@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { AlertMessage } from "@/components/auth/alert-message";
 import { AuthCard } from "@/components/auth/auth-card";
@@ -9,56 +9,31 @@ import { ResendButton } from "@/components/auth/resend-button";
 import { clearPendingEmail, readPendingEmail } from "@/lib/auth/pending-email";
 import { emailRedirectTo } from "@/lib/auth/redirect";
 import { ROUTES, VERIFY } from "@/lib/auth/strings";
+import { useResendCountdown } from "@/lib/auth/use-resend-countdown";
 import { getSupabase } from "@/lib/supabase/client";
-
-const COUNTDOWN_MS = 60_000;
 
 const subscribeNothing = () => () => {};
 const serverEmail = () => null;
-
-function statusFor(remaining: number): string {
-  if (remaining <= 0) return VERIFY.statusReady;
-  if (remaining <= 10) return VERIFY.status10;
-  if (remaining <= 30) return VERIFY.status30;
-  return VERIFY.statusStart;
-}
 
 export function VerifyEmailPanel() {
   // Server snapshot is null: until mounted only the H1 and the links render.
   const email = useSyncExternalStore(subscribeNothing, readPendingEmail, serverEmail);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const pendingRef = useRef(false);
-  const [deadline, setDeadline] = useState<number | null>(null);
-  const [now, setNow] = useState(0);
+  const { start, started, remaining, counting, status } = useResendCountdown();
   const [pending, setPending] = useState(false);
   const [resendFailed, setResendFailed] = useState(false);
-
-  // Deadline-based so throttled background tabs do not drift.
-  const startCountdown = useCallback(() => {
-    const start = Date.now();
-    setNow(start);
-    setDeadline(start + COUNTDOWN_MS);
-  }, []);
 
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
 
   useEffect(() => {
-    if (email) startCountdown();
-  }, [email, startCountdown]);
-
-  const remaining = deadline === null ? 0 : Math.max(0, Math.ceil((deadline - now) / 1000));
-  const counting = deadline !== null && remaining > 0;
-
-  useEffect(() => {
-    if (!counting) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [counting, deadline]);
+    if (email) start();
+  }, [email, start]);
 
   async function resend() {
-    if (!email || deadline === null || remaining > 0 || pendingRef.current) return;
+    if (!email || !started || remaining > 0 || pendingRef.current) return;
     pendingRef.current = true;
     setPending(true);
     setResendFailed(false);
@@ -74,7 +49,7 @@ export function VerifyEmailPanel() {
     }
     pendingRef.current = false;
     setPending(false);
-    startCountdown();
+    start();
   }
 
   return (
@@ -95,14 +70,14 @@ export function VerifyEmailPanel() {
           {resendFailed ? <AlertMessage message={VERIFY.resendError} /> : null}
           <ResendButton
             label={counting ? VERIFY.resendIn(remaining) : VERIFY.resend}
-            inactive={deadline === null || counting}
+            inactive={!started || counting}
             pending={pending}
             onClick={resend}
           />
         </div>
       ) : null}
       <p role="status" className="sr-only">
-        {email && deadline !== null ? statusFor(remaining) : ""}
+        {email ? status : ""}
       </p>
       <div className="flex flex-col gap-3">
         <Link
@@ -114,7 +89,6 @@ export function VerifyEmailPanel() {
         </Link>
         <Link
           href={ROUTES.login}
-          prefetch={false} // 404 until story 1.6
           className="text-body-sm text-primary underline-offset-4 hover:underline"
         >
           {VERIFY.toLogin}

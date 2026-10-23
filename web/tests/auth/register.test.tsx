@@ -104,7 +104,7 @@ describe("G1 behaviour", () => {
     expect(signUp).toHaveBeenCalledWith({
       email: "lan@mail.vn",
       password: "12345678",
-      options: { emailRedirectTo: `${window.location.origin}/auth/login` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/confirm` },
     });
     expect(window.sessionStorage.getItem("auth.pendingEmail")).toBe("lan@mail.vn");
     expect(push).toHaveBeenCalledWith("/auth/verify-email");

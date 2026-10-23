@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-21-2026 23:21
-last_updated: 10-23-2026 21:30
+last_updated: 10-23-2026 23:00
 project: RAG
 project_key: NOKEY
 tracking_system: file-system
@@ -41,7 +41,7 @@ development_status:
   1-3-one-data-contract: review
   1-4-design-token-layer-contrast-baseline: review
   1-5-sign-up-email-verification-g1-g2: review
-  1-6-login-password-reset-lossless-return-g3-g5: backlog
+  1-6-login-password-reset-lossless-return-g3-g5: review
   1-7-roles-guards-rls: backlog
   epic-1-retrospective: optional
 

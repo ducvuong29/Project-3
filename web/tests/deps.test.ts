@@ -12,6 +12,7 @@ const pkg = JSON.parse(
 
 // Adding a runtime dependency is a deliberate decision: edit this list too.
 const ALLOWED_DEPENDENCIES = [
+  "@supabase/ssr",
   "@supabase/supabase-js",
   "class-variance-authority",
   "clsx",

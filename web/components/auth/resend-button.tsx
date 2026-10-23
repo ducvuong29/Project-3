@@ -1,4 +1,5 @@
 import { Loader2 } from "lucide-react";
+import type { Ref } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -8,14 +9,17 @@ export function ResendButton({
   inactive,
   pending,
   onClick,
+  ref,
 }: {
   label: string;
   inactive: boolean;
   pending: boolean;
   onClick: () => void;
+  ref?: Ref<HTMLButtonElement>;
 }) {
   return (
     <Button
+      ref={ref}
       type="button"
       variant="outline"
       className="w-full min-h-12"
