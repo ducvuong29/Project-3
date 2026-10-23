@@ -14,11 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
 REQUIRED_JOBS = {"unit", "contract", "data-gates", "index-sync", "retrieval-gate"}
 DEPLOY_JOBS = {"deploy-api", "deploy-web"}
-NETWORK_TOKENS = ("uv sync", "uv python install", "npm ci", "npm install")
+NETWORK_TOKENS = ("uv sync", "uv python install", "npm ci", "npm install", "playwright install")
 NEVER_RETRIED = (
     "pytest",
     "npm test",
     "npm run typecheck",
+    "npm run e2e",
     "gcloud ",
     "vercel pull",
     "vercel build",
@@ -243,6 +244,19 @@ def test_unit_job_runs_three_interpreters_against_postgres():
     assert "npm run lint" in unit
     assert "npm run build" in unit
     assert "npm test -- --run" in unit
+
+
+def test_unit_job_runs_e2e_after_the_build_with_a_retried_browser_install():
+    unit = "\n".join(job_sections(workflow_text())["unit"])
+    build = unit.index("npm run build")
+    install = unit.index("playwright install")
+    e2e = unit.index("npm run e2e")
+    assert build < install < e2e, "e2e needs the build, and the browser before it"
+    install_step = next(
+        step for step in job_steps(job_sections(workflow_text())["unit"])
+        if "playwright install" in step
+    )
+    assert "nick-fields/retry@v4" in install_step
 
 
 def test_unit_job_gates_tokens_and_fonts_around_the_web_build():

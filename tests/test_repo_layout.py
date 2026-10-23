@@ -100,8 +100,13 @@ REQUIRED_FILES = (
     "web/vitest.config.mts",
     "web/tests/app.test.ts",
     "web/tests/page.test.tsx",
+    "web/tests/deps.test.ts",
+    "web/playwright.config.ts",
+    "web/e2e/platform.spec.ts",
+    "web/e2e/requests.ts",
+    "web/tests/e2e-requests.test.ts",
+    "web/README.md",
     "web/components/.gitkeep",
-    "web/e2e/.gitkeep",
     "web/components.json",
     "web/lib/utils.ts",
     "web/scripts/lint-tokens.mjs",
@@ -157,6 +162,7 @@ WEB_PINS = {
     "tailwind-merge": "3.7.0",
     "lucide-react": "1.61.0",
     "tw-animate-css": "1.4.0",
+    "@playwright/test": "1.64.1",
 }
 
 _EXACT_DEP = re.compile(

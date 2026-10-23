@@ -1,0 +1,70 @@
+import { expect, test, type Page } from "@playwright/test";
+
+import { crossOriginRequests, googleFontRequests } from "./requests";
+
+// UX-DR17 platform constraints, proven at runtime against `next start`.
+
+async function collectRequests(page: Page): Promise<string[]> {
+  const urls: string[] = [];
+  page.on("request", (request) => urls.push(request.url()));
+  await page.goto("/", { waitUntil: "networkidle" });
+  return urls;
+}
+
+test("no request reaches Google Fonts", async ({ page }) => {
+  const urls = await collectRequests(page);
+  const offenders = googleFontRequests(urls);
+  expect(offenders, `Google Fonts requests: ${offenders.join(", ")}`).toEqual([]);
+});
+
+test("every request is same-origin", async ({ page, baseURL }) => {
+  const urls = await collectRequests(page);
+  const origin = new URL(baseURL!).origin;
+  const offenders = crossOriginRequests(urls, origin);
+  expect(offenders, `cross-origin requests: ${offenders.join(", ")}`).toEqual([]);
+});
+
+test("every loaded font source is same-origin", async ({ page }) => {
+  await collectRequests(page);
+  const sources = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const found: string[] = [];
+    const walk = (rules: CSSRuleList) => {
+      for (const rule of Array.from(rules)) {
+        if (rule instanceof CSSFontFaceRule) {
+          const src = rule.style.getPropertyValue("src");
+          for (const match of src.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
+            found.push(new URL(match[1], document.baseURI).href);
+          }
+        } else if ("cssRules" in rule) {
+          walk((rule as CSSGroupingRule).cssRules);
+        }
+      }
+    };
+    for (const sheet of Array.from(document.styleSheets)) walk(sheet.cssRules);
+    return { found, faces: document.fonts.size };
+  });
+  expect(sources.faces, "no FontFace registered").toBeGreaterThan(0);
+  expect(sources.found.length, "no @font-face source found").toBeGreaterThan(0);
+  const origin = new URL(page.url()).origin;
+  const offenders = crossOriginRequests(sources.found, origin);
+  expect(offenders, `cross-origin font sources: ${offenders.join(", ")}`).toEqual([]);
+});
+
+test("no service worker and no web manifest", async ({ page }) => {
+  await collectRequests(page);
+  const registrations = await page.evaluate(async () =>
+    (await navigator.serviceWorker.getRegistrations()).length,
+  );
+  expect(registrations).toBe(0);
+  await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
+});
+
+test("body font-size is 15px at 360x800", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const size = await page.evaluate(
+    () => getComputedStyle(document.body).fontSize,
+  );
+  expect(size).toBe("15px");
+});

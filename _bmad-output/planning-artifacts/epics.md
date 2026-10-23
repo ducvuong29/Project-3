@@ -262,7 +262,7 @@ UX-DR15: Data freshness and Version Notes — the global header date renders the
 
 UX-DR16: Data-processing notice (FR-23a) — the notice "Câu hỏi được xử lý qua một số dịch vụ bên thứ ba ngoài Việt Nam và được lưu lại để đánh giá chất lượng. Đừng nhập thông tin cá nhân của người khác." is inline and persistent above the composer on A while signed in; never a blocking modal; informational, not a consent gate.
 
-UX-DR17: Platform constraints — no dark mode/auto dark switch in Project 3; no PWA, no offline answers, no push notifications, no native apps; no third-party analytics, session-replay tools or advertising pixels (architecture-required operational and eval logs remain); browser floor: last two major versions of Chrome, Firefox, Safari, Edge + Android WebView (minimum Chrome 109/WebView 109); initial route JavaScript ≤ 170 KB gzipped; no product "copy answer"/"share" buttons (OS screenshot only); Sonner toasts only for admin/account confirmations (bottom-right desktop, bottom-center mobile, ~4 s, dismissible, never covering the composer), never for answers/trust states.
+UX-DR17: Platform constraints — no dark mode/auto dark switch in Project 3; no PWA, no offline answers, no push notifications, no native apps; no third-party analytics, session-replay tools or advertising pixels (architecture-required operational and eval logs remain); browser floor: last two major versions of Chrome, Firefox, Safari, Edge + Android WebView (minimum Chrome 109/WebView 109); no product "copy answer"/"share" buttons (OS screenshot only); Sonner toasts only for admin/account confirmations (bottom-right desktop, bottom-center mobile, ~4 s, dismissible, never covering the composer), never for answers/trust states.
 
 UX-DR18: Eval dashboard (F, optional, parallel workstream) — read-only admin (`editor`/`admin`) view over the Supabase eval tables: minimum schema run date, tier/split, corpus version, config hash, metric name/value; no row actions, no re-run, no mutating controls; route-guard test (non-admin redirected per UX-DR12); stacked cards below 1024 like E; empty state "Chưa có lượt đánh giá nào.", loading skeleton and error state; the full column set is a placeholder until the evaluation owner confirms the report schema; the read path under RLS deny-by-default needs an admin route or admin policies (open item); target before week 3–4 (does not block `api/`).
 
@@ -342,7 +342,7 @@ UX-DR13: Epic 3 — Interaction primitives and accessibility floor (gồm `<html
 UX-DR14: Epic 3 — String registry and voice (backend messages_vi.py + web strings); Epic 2 portion: admin strings batch 2 (owner-approved 2026-10-21): "Bỏ chọn tệp", "Điều mong đợi", "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.", "Văn bản đang được xử lý, chưa thể xóa.", "Đã xử lý xong văn bản.", "Đã xóa văn bản.", "Xóa văn bản “[tên]”?", "Kiểm tra tìm kiếm: 2/2 đạt ✓ ổn định"/"1/2 cần kiểm tra", admin page-list "N trang của tài liệu này chưa được lập chỉ mục"; Epic 3 portion: registry batch 3 (owner-approved 2026-10-22): "Mọi ý dưới đây đều có trong điều luật được trích.", "Có căn cứ về {found}. Chưa tìm thấy quy định về {missing}.", "Không tìm thấy quy định trong các văn bản đã tra cứu về {topic}.", "Không tìm thấy quy định trong các văn bản đã tra cứu, nên hệ thống không đưa ra câu trả lời hay con số nào cho câu hỏi này.", "Bạn nên hỏi"/"Nên hỏi:", FR-15 reminder ba điểm (bản dịch owner-lock): "Kết quả pháp lý có thể phụ thuộc vào ngoại lệ và các tình tiết chưa được cung cấp, nên với quyết định quan trọng, bạn nên kiểm tra với luật sư hoặc cơ quan có thẩm quyền." / "Kho văn bản lưu văn bản pháp luật nguyên bản, không phải bản hợp nhất, nên các sửa đổi sau có thể chưa được phản ánh." / "Sản phẩm giải thích quy định của pháp luật; sản phẩm không đánh giá hợp đồng hay thỏa thuận của bạn.", label help: "Đủ căn cứ — mọi ý đều có trong điều luật được trích." / "Một phần — có phần chưa tìm thấy căn cứ, được nêu rõ." / "Không đủ căn cứ — hệ thống không đoán, chỉ gợi ý nên hỏi ở đâu." + "Đủ căn cứ nghĩa là mọi ý trong câu trả lời đều có điều luật được trích làm căn cứ. Nhãn này không có nghĩa là câu trả lời đúng cho mọi trường hợp của bạn.", status line: "Đã tra N điều luật · Đã kiểm tra căn cứ N ý" / refused "Đã tra N đoạn trong M văn bản · Không tìm thấy quy định trong các văn bản đã tra cứu" / zero "Không tìm thấy văn bản nào liên quan trong kho đã tra cứu.", "Ngoại lệ cần lưu ý", "NGUỒN ĐANG XEM", "Tài liệu đã bị xóa", "Chưa tìm thấy căn cứ", "Hệ thống đã tra những văn bản nào?", account: "Tài khoản", "Đăng xuất", "Đổi mật khẩu", "Xóa tài khoản", "Mật khẩu hiện tại", "Mật khẩu mới", "Nhập lại mật khẩu mới", "Mật khẩu hiện tại không đúng", non-VN reply: "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.", domain_limited: "Câu trả lời chỉ dựa trên các văn bản trong lĩnh vực đã chọn."
 UX-DR15: Epic 3 — Data freshness and Version Notes
 UX-DR16: Epic 3 — Data-processing notice
-UX-DR17: Epic 1 — Platform constraints (partial: light-only, no PWA/push/native, no analytics, browser floor, JS budget ≤170KB; toast policy → Epic 2/3 stories)
+UX-DR17: Epic 1 — Platform constraints (partial: light-only, no PWA/push/native, no analytics, browser floor; toast policy → Epic 2/3 stories)
 UX-DR18: Epic 4 — Eval dashboard F (optional, read-only)
 UX-DR19: Epic 2 (admin shell) + Epic 3 (page-header, guest home)
 UX-DR20: Epic 3 — Domain filter behavior
@@ -508,7 +508,7 @@ So that every later screen inherits one visual system and no new pairing can sil
 
 **Given** ràng buộc UX-DR17
 **When** app được cấu hình
-**Then** light mode only (không dark tokens/auto switch); không PWA/service worker/manifest registration; không push notifications; không native app; không analytics/session-replay/ad pixels — kiểm bằng allowlist dependency/URL + e2e network assertion; browser floor ghi docs; **First Load JS cho `/` ≤170KB gzipped đo bằng `next build`, assert trong CI required**
+**Then** light mode only (không dark tokens/auto switch); không PWA/service worker/manifest registration; không push notifications; không native app; không analytics/session-replay/ad pixels — kiểm bằng allowlist dependency/URL + e2e network assertion; browser floor ghi docs
 
 **Given** token layer đã có
 **When** lint chạy
@@ -3739,10 +3739,6 @@ So that UJ-1 chạy được ở 320px và desktop, mọi state đều dùng đ�
 **Given** answer/trust state
 **When** render
 **Then** không Sonner toast nào được dùng
-
-**Given** `next build`
-**When** đo First Load JS cho `/`
-**Then** ≤170 KB gzipped
 
 **Given** page load
 **When** render

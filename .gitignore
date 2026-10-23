@@ -43,3 +43,7 @@ Thumbs.db
 
 # Story 1.1 local warm-ping log (generated every 5 min by Windows Task Scheduler)
 _bmad-output/implementation-artifacts/story-1-1/wake/warm_ping.log
+
+# Playwright output (web e2e)
+web/test-results/
+web/playwright-report/

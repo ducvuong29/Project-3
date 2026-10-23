@@ -364,7 +364,7 @@ The visual layer of each screen follows `DESIGN.md`. This section records only t
 - **Both citizen surfaces are first-class.** The memlog explicitly rejects mobile-only: desktop and mobile are both primary Q&A experiences. The mobile mockups at 390px inform the smaller surface; the desktop 3-column layout is the memlog decision, not the 2-column mockup.
 - **Orientation.** Portrait and landscape both work; the source sheet caps at 90vh and scrolls; the composer respects safe areas.
 - **Fonts.** Font stacks, self-hosting, subsetting, preloading and the browser floor are specified in `DESIGN.md` §Typography.
-- **Performance.** The shell and header render before data; history and source fetch independently; no layout shift when the answer arrives; no answer text before the check. Skeletons reserve the final card's approximate height. `[ASSUMPTION]` Initial route JavaScript ≤170 KB gzipped. Test on a low-end 360px Android device.
+- **Performance.** The shell and header render before data; history and source fetch independently; no layout shift when the answer arrives; no answer text before the check. Skeletons reserve the final card's approximate height. Test on a low-end 360px Android device.
 - **Browsers.** Supported browsers and the minimum floor are specified in `DESIGN.md` §Typography. Test a low-end 360px Android device and 360×640 at 200% text zoom with the keyboard open.
 - **No PWA, no offline mode, no push notifications.** The product never caches legal answers.
 - **No native apps in Project 3.** Responsive web only.

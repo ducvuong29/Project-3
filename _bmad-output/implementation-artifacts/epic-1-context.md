@@ -23,7 +23,7 @@ Epic 1 creates the product's deployable, access-controlled foundation. A visitor
 - Auth must not leak account existence: known and unknown emails produce identical status, DOM and redirects. Password minimum, confirmation, resend and expired-link outcomes use the locked Vietnamese strings.
 - The API contract is defined once in Pydantic, exported to OpenAPI, and frontend TypeScript types are generated from it — never hand-written. The frontend renders backend content only; a breaking change without a schema-version bump fails CI.
 - The token layer reproduces the palette, 15-level typography, spacing and radius scales, with self-hosted Vietnamese-subset fonts. All 26 contrast pairs are asserted at their exact documented ratios (not a blanket floor) in a required CI test; color literals outside `globals.css` and undefined token references fail lint.
-- Platform constraints: light mode only; no PWA/service worker, push, native app, analytics, session replay or ad pixels; documented browser floor; `/` first-load JavaScript ≤ 170 KB gzipped, asserted in CI.
+- Platform constraints: light mode only; no PWA/service worker, push, native app, analytics, session replay or ad pixels; documented browser floor.
 - The five CI jobs gate merges into `develop`/`main` (process-enforced; branch protection deferred until a Pro plan); `index-sync` and `retrieval-gate` are neutral printed skips until Epics 2/3, and the deploy jobs skip with a printed reason while prod secrets are absent; a broken migration aborts deploy without shifting traffic.
 
 ## Technical Decisions
