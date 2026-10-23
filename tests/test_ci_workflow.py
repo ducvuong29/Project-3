@@ -239,7 +239,7 @@ def test_unit_job_runs_three_interpreters_against_postgres():
     assert "uv python install 3.14" in unit
     assert "uv run --locked --with pytest==9.1.1 --with pymupdf -- python -m pytest -q tools/tests" in unit
     assert "uv run --locked --with pytest==9.1.1 --with fonttools==4.63.0 python -m pytest -q tests" in unit
-    assert 'node-version: "22.12.0"' in unit
+    assert 'node-version: "22.23.4"' in unit
     assert "uv run --locked --project api pytest -q eval/tests" in unit
     assert "npm run typecheck" in unit
     assert "npm run lint" in unit
