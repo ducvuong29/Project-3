@@ -16,6 +16,7 @@ from pydantic import ValidationError
 from app.main import create_app
 from rag.contracts import (
     SCHEMA_VERSION,
+    ApiError,
     AskEvent,
     AskEventClarify,
     AskEventError,
@@ -115,6 +116,19 @@ def test_text_is_stored_nfc():
     assert request.domain == "Thời hiệu"
     assert request.history[0].question == request.history[0].answer == "Thời hiệu"
     assert request.eval_mode.options == ["Thời hiệu"]
+
+
+def test_nfcstr_repairs_pdf_artifacts_on_multiple_fields():
+    nbsp = chr(0x00A0)
+    request = AskRequest.model_validate({"question": "x", "domain": "Ðiều 5"})
+    assert request.domain == "Điều 5"  # U+00D0 look-alike
+    request = AskRequest.model_validate(
+        {"question": "x", "history": [{"question": "q", "answer": f"Hợp{nbsp}đồng"}]}
+    )
+    assert request.history[0].answer == "Hợp đồng"  # NBSP -> normal space
+    # Plain ``str`` fields are deliberately not normalized (narrowed contract comment).
+    error = ApiError(code="internal", message_vi=f"Ðiều{nbsp}5", retryable=False)
+    assert error.message_vi == f"Ðiều{nbsp}5"
 
 
 def test_question_is_stripped():

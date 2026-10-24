@@ -58,3 +58,57 @@
 - source_spec: none
   summary: Story 1.7b — database and web isolation half of 1.7: token-hook fail-closed (an error inside `custom_access_token_hook` yields `user_role='user'` plus a log line; needs a forward migration `0004+`) with the negative test that no client path can set editor/admin, executable per-table RLS matrix over `pg_tables`/`pg_policies` on dev (RLS on every table, deny-by-default, no select-own on `profiles`, no anon/authenticated policy outside conversations/messages), two-JWT A/B test, self-escalation test (no INSERT/UPDATE of `profiles.role`, re-decoded JWT still `user`), signup-trigger regression, and the service-role isolation check (scan the web build output and decode every `NEXT_PUBLIC_*`, source grep secondary, no `SUPABASE_SERVICE_ROLE_KEY` import under `web/`), all wired into CI `integration`/unit fail-not-skip.
   evidence: Split from Story 1.7 at planning (owner decision 2026-10-23): three independently shippable parts would exceed the 1,600-token scope standard; 1.7a (API guards, caller matrix, fixtures, role refresh) ships first and its seeded A/B/editor/admin fixtures are reused by 1.7b. Story key `1-7` stays open until 1.7b ships.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Harden the article-heading continuation heuristic (_is_continuation rejects legit headings after a numbering gap when the previous line ends in lowercase/comma)
+  evidence: Frozen work/ heuristic promoted for parity; changing it breaks index parity with the eval corpus artifacts. Revisit with corpus accuracy work in Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Guard remove_headers_footers against deleting repeated body lines in the edge zone of short (2-page) documents
+  evidence: Frozen work/ behavior (edge=2, min_ratio=0.5); a 2-page doc with a repeated body line in the first/last two lines loses it. Parity-bound; revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Broaden article-heading regexes to accept uppercase letter suffixes (Điều 15A)
+  evidence: Frozen work/ regex `\d+[a-zđ]?` produces no candidate for "Điều 15A."; changing it diverges from indexes built by work/ tools. Revisit with Story 2.4 corpus accuracy.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Strip BOM (U+FEFF) and soft hyphen (U+00AD) in the canonical nfc()
+  evidence: Common PDF-extraction artifacts not handled by the frozen work/ textutil.nfc; changing normalization diverges from frozen corpus artifacts. Owner decision needed for a follow-up.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Make promoted check_folder resilient to one unreadable/encrypted PDF so diagnostics reports survive
+  evidence: Pre-existing frozen work/ behavior; check_folder aborts and loses reports for remaining PDFs. Parity-bound diagnostics, not the ingest gate.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Refine bare-page-number removal so edge-zone content lines (e.g. split-heading numbers) are not dropped
+  evidence: Frozen work/ remove_headers_footers drops any RE_PAGE_NUMBER-shaped edge line; a bare number that continues a split "Điều" heading at a page edge would be lost. Parity-bound; revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Exempt structural headings (Chương/Mục/Điều) from remove_headers_footers so a real heading repeated as a running header is not deleted
+  evidence: Reproduced: a 4-page doc with the real "Chương I" heading on page 1 and the same text as a running header on later pages loses the heading everywhere; frozen work/ heuristic, parity-bound. Revisit with Story 2.4 corpus accuracy.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Extend RE_END to standalone signature titles (CHỦ TỊCH QUỐC HỘI, KT. BỘ TRƯỞNG, TM. ...) without a promulgation sentence
+  evidence: Reproduced: without the "Luật này ... Quốc hội" sentence, "CHỦ TỊCH QUỐC HỘI" enters Article.text; frozen work/ RE_END, parity-bound. Revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Record Section (and Part) structure on ArticleIndex/Article for the Story 2.1b chunker instead of re-scanning the line stream
+  evidence: RE_SECTION candidates truncate spans but no sections collection exists and "Phần" is undetected; epic requires Part/Chapter/Section/Article/Clause chunking. Handoff note for 2.1b planning.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Track single-quote and angle quote marks (‘ ’ ‹ ›) in quoted-amendment detection
+  evidence: OPEN_QUOTES/CLOSE_QUOTES only cover “”«»; frozen work/ behavior, parity-bound. Revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Make the header-repeat ratio count only non-blank pages so blank pages do not dilute it
+  evidence: remove_headers_footers divides by len(pages) including blank pages; docs with many blanks keep their repeated headers in Article.text. Frozen work/ behavior, parity-bound. Revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Extend norm_article_id to clause-plus-point and reversed forms, and align heading-detection grammar with ArticleIndex.get() so diacritic-free "Dieu 5" lookups resolve
+  evidence: norm_article_id("Điều 5 khoản 2 điểm a") == "5 khoản 2 điểm a" and get("Dieu 5") is None for an index whose id is "5"; beyond the story AC and frozen work/ parity. Revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Reject structural-heading and page-number lines in _title_from_next so a bare "Điều 6" or "12" is never borrowed as an article title
+  evidence: index_lines([["Điều 5", "Điều 6", ...]]) gives article 5 the title "Điều 6"; frozen work/ behavior, parity-bound. Revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Extend tests/test_repo_layout.py with the new product modules (api/rag/text.py, api/rag/ingest/{article_index,parse,check_pdf}.py) and the pymupdf/underthesea lockfile pins
+  evidence: The layout guard still passes if any 2.1a module is deleted; the frozen spec Never clause forbids touching root tests/ in this story, so it needs an owner-approved follow-up.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Normalize _shape() so gazette headers with page numbers on alternating edges reach the repeat threshold (1,607/4,885 articles in 41/49 corpus PDFs carry CÔNG BÁO/Số)
+  evidence: Corpus-verified in review pass 4: BLDS 2015 (172 pp) edge shapes split 78/78 (0.453 < 0.5); frozen work/ heuristic, parity-bound. Revisit with Story 2.4 corpus accuracy.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Treat "Phần thứ" headings as span boundaries so Part headings do not leak into Article.text (15 corpus articles affected)
+  evidence: Corpus-verified in review pass 4 (BLHS VBHN, BLDS 2015, BLHS 2015); frozen work/ behavior, parity-bound; related to the Section/Part metadata handoff for 2.1b. Revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Add corpus-shaped synthetic fixtures (gazette header with page numbers, Phần heading, Bộ luật promulgation, VBHN verification block, unaccented Noi nhan, glued footnote digits) once the corresponding heuristics land in Story 2.4
+  evidence: Review pass 4: current fixtures pass while the corpus forms fail in 41/49 (headers), 15 articles (Phần) and 9/49 (signature) PDFs; fixtures for deferred heuristics would fail until 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
+  summary: Match PDFs case-insensitively in check_folder so uppercase .PDF files are not silently omitted on POSIX
+  evidence: Frozen work/ check_pdf globs "*.pdf" case-sensitively; diagnostics-only, parity-bound. Revisit with Story 2.4.

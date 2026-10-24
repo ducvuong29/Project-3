@@ -33,7 +33,6 @@ Stream grammar (AD-3, AD-4): ``meta``; then ``status``/``parts``; then
 from __future__ import annotations
 
 import re
-import unicodedata
 from collections.abc import Iterable
 from datetime import date, datetime
 from enum import StrEnum
@@ -53,6 +52,8 @@ from pydantic import (
     field_validator,
 )
 
+from .text import nfc
+
 SCHEMA_VERSION: Final = 1
 
 MAX_HISTORY_TURNS: Final = 3
@@ -63,14 +64,19 @@ _ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
 def _nfc(value: Any) -> Any:
-    return unicodedata.normalize("NFC", value) if isinstance(value, str) else value
+    # Canonical normalization (AD-7): NFC + Ð/ð look-alikes + NBSP/ZWSP repair.
+    # Delegated so ``api/rag/text.py`` remains the only module importing
+    # ``unicodedata``; non-string values pass through unchanged.
+    return nfc(value) if isinstance(value, str) else value
 
 
 def _nfc_strip(value: Any) -> Any:
     return _nfc(value).strip() if isinstance(value, str) else value
 
 
-# NFC at every text boundary. ``NonBlankStr`` also strips and rejects blank text.
+# NFC on the fields aliased with ``NfcStr``/``NonBlankStr``; fields typed as a
+# plain ``str`` (e.g. ``ApiError.message_vi``) are not normalized. ``NonBlankStr``
+# also strips and rejects blank text.
 NfcStr = Annotated[str, BeforeValidator(_nfc)]
 NonBlankStr = Annotated[str, BeforeValidator(_nfc_strip), Field(min_length=1)]
 

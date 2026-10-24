@@ -1,0 +1,164 @@
+"""AD-7 import-boundary scan over the ``api/`` package.
+
+Within ``api/``, only ``api/rag/text.py`` may import ``underthesea`` or
+``unicodedata``, and no ``api/`` product module may import the frozen ``work``
+tooling. The scan covers ``api/**/*.py`` (skipping dot-directories and the
+``tests/``/``integration_tests/`` roots), not other trees. It is AST-based, so
+comments and docstrings that mention these names are ignored, and it follows
+literal-string ``importlib.import_module(...)`` / ``__import__(...)`` calls,
+including aliased imports; dynamically computed module names cannot be resolved
+statically.
+"""
+
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+
+API_ROOT = Path(__file__).resolve().parents[1]
+TEXT_MODULE = API_ROOT / "rag" / "text.py"
+
+# Shared by the scanner and the tests; never duplicate this set elsewhere.
+FORBIDDEN_ROOTS = ("underthesea", "unicodedata")
+WORK_ROOT = "work"
+# Only these top-level test roots are exempt, not every directory named "tests".
+EXCLUDED_TOP_LEVEL = frozenset({"tests", "integration_tests"})
+IMPORT_CALLS = frozenset({"import_module", "__import__"})
+
+
+def _root(module: str) -> str:
+    return module.split(".", 1)[0]
+
+
+def _iter_sources(root: Path = API_ROOT):
+    for path in sorted(root.rglob("*.py")):
+        relative = path.relative_to(root)
+        if any(part.startswith(".") for part in relative.parts):
+            continue
+        if relative.parts[0] in EXCLUDED_TOP_LEVEL:
+            continue
+        yield path, relative
+
+
+def _call_aliases(tree: ast.AST) -> set[str]:
+    """Names under which ``import_module``/``__import__`` can be called."""
+    aliases: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name in {"importlib", "builtins"}:
+                    bound = alias.asname or alias.name
+                    target = "import_module" if alias.name == "importlib" else "__import__"
+                    aliases.add(f"{bound}.{target}")
+        elif isinstance(node, ast.ImportFrom) and node.level == 0:
+            for alias in node.names:
+                if (node.module == "importlib" and alias.name == "import_module") or (
+                    node.module == "builtins" and alias.name == "__import__"
+                ):
+                    aliases.add(alias.asname or alias.name)
+    return aliases
+
+
+def _callee_name(function: ast.expr) -> str | None:
+    if isinstance(function, ast.Attribute) and isinstance(function.value, ast.Name):
+        return f"{function.value.id}.{function.attr}"
+    if isinstance(function, ast.Attribute):
+        return function.attr
+    if isinstance(function, ast.Name):
+        return function.id
+    return None
+
+
+def _imported_modules(path: Path) -> list[str]:
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    call_names = set(IMPORT_CALLS) | _call_aliases(tree)
+    modules: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            modules.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            if node.level == 0 and node.module:
+                modules.append(node.module)
+        elif isinstance(node, ast.Call) and node.args:
+            if _callee_name(node.func) in call_names:
+                first = node.args[0]
+                if isinstance(first, ast.Constant) and isinstance(first.value, str):
+                    modules.append(first.value)
+    return modules
+
+
+def _violations(root: Path = API_ROOT) -> list[tuple[str, str]]:
+    text_module = root / "rag" / "text.py"
+    violations: list[tuple[str, str]] = []
+    for path, relative in _iter_sources(root):
+        for module in _imported_modules(path):
+            root_name = _root(module)
+            forbidden_text_import = root_name in FORBIDDEN_ROOTS and path != text_module
+            if forbidden_text_import or root_name == WORK_ROOT:
+                violations.append((relative.as_posix(), module))
+    return violations
+
+
+def test_api_import_graph_obeys_ad7():
+    assert _violations() == []
+
+
+def test_text_module_really_imports_the_two_dependencies():
+    # Guards the scan itself: text.py is expected to be the one allowed importer.
+    modules = {_root(module) for module in _imported_modules(TEXT_MODULE)}
+    assert set(FORBIDDEN_ROOTS) <= modules
+
+
+def test_scan_flags_importlib_and_dunder_import_strings(tmp_path):
+    (tmp_path / "bad.py").write_text(
+        'import importlib\n'
+        'importlib.import_module("underthesea.word_tokenize")\n'
+        '__import__("work.tools.article_pages")\n',
+        encoding="utf-8",
+    )
+    assert _violations(tmp_path) == [
+        ("bad.py", "underthesea.word_tokenize"),
+        ("bad.py", "work.tools.article_pages"),
+    ]
+
+
+def test_scan_flags_aliased_import_calls(tmp_path):
+    (tmp_path / "bad.py").write_text(
+        'from importlib import import_module as load\n'
+        'import importlib as il\n'
+        'import builtins as b\n'
+        'from builtins import __import__ as imp\n'
+        'load("underthesea.word_tokenize")\n'
+        'il.import_module("work.tools.article_pages")\n'
+        'b.__import__("unicodedata")\n'
+        'imp("work")\n',
+        encoding="utf-8",
+    )
+    assert _violations(tmp_path) == [
+        ("bad.py", "underthesea.word_tokenize"),
+        ("bad.py", "work.tools.article_pages"),
+        ("bad.py", "unicodedata"),
+        ("bad.py", "work"),
+    ]
+
+
+def test_scan_only_allows_the_text_module_to_import_the_dependencies(tmp_path):
+    (tmp_path / "rag").mkdir()
+    (tmp_path / "rag" / "text.py").write_text(
+        "import unicodedata\nfrom underthesea import word_tokenize\n", encoding="utf-8")
+    assert _violations(tmp_path) == []
+    (tmp_path / "rag" / "other.py").write_text("import underthesea\n", encoding="utf-8")
+    assert _violations(tmp_path) == [("rag/other.py", "underthesea")]
+
+
+def test_scan_skips_dot_directories_and_the_two_test_roots(tmp_path):
+    for directory, source in [
+        (".venv", "import underthesea\n"),
+        ("tests", "import underthesea\n"),
+        ("integration_tests", "import work.tools.textutil\n"),
+        ("pkg/.hidden", "import unicodedata\n"),
+    ]:
+        target = tmp_path / directory
+        target.mkdir(parents=True)
+        (target / "bad.py").write_text(source, encoding="utf-8")
+    assert _violations(tmp_path) == []
