@@ -1,0 +1,19 @@
+{
+  "chunk_terms": ["chunk_id", "counts", "dl", "tokenizer"],
+  "chunks": [
+    "article_ids", "article_title", "breadcrumb", "chunk_id", "dense", "doc_id", "end_page",
+    "layout", "merge_record", "ordinal", "start_page", "text"
+  ],
+  "corpus_version_docs": ["doc_id", "name"],
+  "corpus_versions": [
+    "avgdl", "b", "built_at", "fingerprint", "freeze_manifest_sha256", "frozen_at", "git_tag", "k1",
+    "layout", "name", "snapshot_names", "snapshot_paths", "snapshot_sha256", "snapshot_status",
+    "tokenizer"
+  ],
+  "documents": [
+    "content_hash", "deleted_at", "doc_id", "doc_type", "domain", "effective_date", "expiry_date",
+    "issued_date", "law_id", "pages_unindexed", "pages_unindexed_pages", "replaced_by",
+    "source_file", "status", "succeeds_law_id", "title_vi", "uploaded_at", "uploaded_by"
+  ],
+  "vocab": ["term", "term_id", "tokenizer"]
+}

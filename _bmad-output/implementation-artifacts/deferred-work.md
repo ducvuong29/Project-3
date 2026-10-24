@@ -121,3 +121,9 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1b-legal-structure-chunker.md`
   summary: Budget the article_bc embedded input (breadcrumb + Khoản lead-in + body) against the chosen embedder's max input length; the 2.1b cap applies to body text only, in whitespace tokens.
   evidence: Review pass 1 B18/E5 (verified): a long lead-in or deep breadcrumb can push embedded_text past a 512-subword model limit. Settle once Story 3.1 picks the embedder.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2a-searchindex-port-qdrant-adapter-schema-embedder-foundation.md`
+  summary: Epic 3 `build_filter(ctx)` must treat a null `expiry_date` as open-ended (`IsNull OR range`) when applying the date window; the payload always carries `expiry_date` as `null` or an ISO date.
+  evidence: Story 2.2a payload design (all seven keys always present, `expiry_date` may be `null`); a plain range condition would silently drop documents with no expiry.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2a-searchindex-port-qdrant-adapter-schema-embedder-foundation.md`
+  summary: Story 2.9a must reuse `rag.ports.parse_collection_name`'s version regex (`VERSION_RE`) for frozen version names instead of defining its own.
+  evidence: Owner naming decision 2026-10-24 (collection names are `{version}__{layout}__{tokenizer}`; frozen-version names must also be valid collection versions and never contain `__`).

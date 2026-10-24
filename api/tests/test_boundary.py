@@ -1,8 +1,8 @@
 """AD-7 import-boundary scan over the ``api/`` package.
 
 Within ``api/``, only ``api/rag/text.py`` may import ``underthesea`` or
-``unicodedata``, and no ``api/`` product module may import the frozen ``work``
-tooling. The scan covers ``api/**/*.py`` (skipping dot-directories and the
+``unicodedata``, only files under ``api/adapters/`` may import ``qdrant_client``, and
+no ``api/`` product module may import the frozen ``work`` tooling. The scan covers ``api/**/*.py`` (skipping dot-directories and the
 ``tests/``/``integration_tests/`` roots), not other trees. It is AST-based, so
 comments and docstrings that mention these names are ignored, and it follows
 literal-string ``importlib.import_module(...)`` / ``__import__(...)`` calls,
@@ -18,8 +18,15 @@ from pathlib import Path
 API_ROOT = Path(__file__).resolve().parents[1]
 TEXT_MODULE = API_ROOT / "rag" / "text.py"
 
-# Shared by the scanner and the tests; never duplicate this set elsewhere.
-FORBIDDEN_ROOTS = ("underthesea", "unicodedata")
+# Shared by the scanner and the tests; never duplicate this map elsewhere.
+# Import root -> relative-path prefixes (posix) that may import it; a prefix ending in "/"
+# allows a directory tree, otherwise it names exactly one file.
+ALLOWED_IMPORTERS = {
+    "underthesea": ("rag/text.py",),
+    "unicodedata": ("rag/text.py",),
+    "qdrant_client": ("adapters/",),
+}
+FORBIDDEN_ROOTS = tuple(ALLOWED_IMPORTERS)
 WORK_ROOT = "work"
 # Only these top-level test roots are exempt, not every directory named "tests".
 EXCLUDED_TOP_LEVEL = frozenset({"tests", "integration_tests"})
@@ -88,13 +95,16 @@ def _imported_modules(path: Path) -> list[str]:
 
 
 def _violations(root: Path = API_ROOT) -> list[tuple[str, str]]:
-    text_module = root / "rag" / "text.py"
     violations: list[tuple[str, str]] = []
     for path, relative in _iter_sources(root):
         for module in _imported_modules(path):
             root_name = _root(module)
-            forbidden_text_import = root_name in FORBIDDEN_ROOTS and path != text_module
-            if forbidden_text_import or root_name == WORK_ROOT:
+            allowed = ALLOWED_IMPORTERS.get(root_name)
+            outside = allowed is not None and not any(
+                relative.as_posix().startswith(prefix) if prefix.endswith("/") else relative.as_posix() == prefix
+                for prefix in allowed
+            )
+            if outside or root_name == WORK_ROOT:
                 violations.append((relative.as_posix(), module))
     return violations
 
@@ -106,7 +116,13 @@ def test_api_import_graph_obeys_ad7():
 def test_text_module_really_imports_the_two_dependencies():
     # Guards the scan itself: text.py is expected to be the one allowed importer.
     modules = {_root(module) for module in _imported_modules(TEXT_MODULE)}
-    assert set(FORBIDDEN_ROOTS) <= modules
+    assert {"underthesea", "unicodedata"} <= modules
+
+
+def test_qdrant_adapter_really_imports_qdrant_client():
+    # Guards the scan itself: the adapter is expected to be an allowed importer.
+    adapter = API_ROOT / "adapters" / "search_index" / "qdrant.py"
+    assert "qdrant_client" in {_root(module) for module in _imported_modules(adapter)}
 
 
 def test_scan_flags_importlib_and_dunder_import_strings(tmp_path):
@@ -162,3 +178,22 @@ def test_scan_skips_dot_directories_and_the_two_test_roots(tmp_path):
         target.mkdir(parents=True)
         (target / "bad.py").write_text(source, encoding="utf-8")
     assert _violations(tmp_path) == []
+
+
+def test_scan_allows_qdrant_client_only_under_adapters(tmp_path):
+    (tmp_path / "adapters" / "search_index").mkdir(parents=True)
+    (tmp_path / "adapters" / "search_index" / "qdrant.py").write_text(
+        "from qdrant_client import QdrantClient\n", encoding="utf-8")
+    assert _violations(tmp_path) == []
+    (tmp_path / "rag").mkdir()
+    (tmp_path / "rag" / "search.py").write_text("import qdrant_client.http\n", encoding="utf-8")
+    (tmp_path / "app.py").write_text(
+        'import importlib\nimportlib.import_module("qdrant_client")\n', encoding="utf-8")
+    assert _violations(tmp_path) == [("app.py", "qdrant_client"), ("rag/search.py", "qdrant_client.http")]
+
+
+def test_scan_text_module_allowance_is_one_file_not_a_prefix(tmp_path):
+    (tmp_path / "rag").mkdir()
+    (tmp_path / "rag" / "text.py").write_text("import unicodedata\n", encoding="utf-8")
+    (tmp_path / "rag" / "text.py.bak.py").write_text("import unicodedata\n", encoding="utf-8")
+    assert _violations(tmp_path) == [("rag/text.py.bak.py", "unicodedata")]

@@ -8,10 +8,11 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
+from rag.ports import parse_collection_name
+
 DEFAULT_APP_ENV = "dev"
 DEFAULT_CORS_ORIGINS = ("http://localhost:3000",)
 VALID_APP_ENVS = frozenset({"dev", "test", "prod"})
-LIVE_COLLECTION_PREFIX = "live__"
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1"})
 
 
@@ -25,12 +26,11 @@ class Settings:
     supabase_url: str | None = None
 
     def validate_collection(self, collection: str) -> str:
-        """Return the Qdrant collection name, rejecting ``live__`` outside prod."""
-        if self.app_env != "prod" and collection.startswith(LIVE_COLLECTION_PREFIX):
-            raise ValueError(
-                f"collection {collection!r} uses the reserved "
-                f"{LIVE_COLLECTION_PREFIX!r} prefix but APP_ENV is {self.app_env!r}"
-            )
+        """Return the Qdrant collection name after the one naming guard.
+
+        Outside prod only the versions ``dev``/``test`` pass (``live__`` is reserved);
+        prod accepts any valid ``{version}__{layout}__{tokenizer}`` name."""
+        parse_collection_name(collection, self.app_env)
         return collection
 
 

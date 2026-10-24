@@ -143,3 +143,32 @@ def test_supabase_url_rejects_insecure_or_relative(raw: str) -> None:
 def test_prod_requires_supabase_url() -> None:
     with pytest.raises(ValueError, match="SUPABASE_URL is required"):
         load_settings({"APP_ENV": "prod"})
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "article_bc__word",  # two segments
+        "dev__article_bc__word__x",  # four segments
+        "dev__unknown__word",
+        "dev__article_bc__chars",
+        "ab__article_bc__word",  # version too short
+        "Dev__article_bc__word",
+    ],
+)
+def test_malformed_collection_names_are_rejected(name: str) -> None:
+    with pytest.raises(ValueError):
+        load_settings({"APP_ENV": "dev"}).validate_collection(name)
+
+
+@pytest.mark.parametrize("app_env", ["dev", "test"])
+def test_frozen_version_collection_is_rejected_outside_prod(app_env: str) -> None:
+    with pytest.raises(ValueError, match="only versions dev, test"):
+        load_settings({"APP_ENV": app_env}).validate_collection("v2026-10__article_bc__word")
+
+
+def test_frozen_version_collection_is_allowed_in_prod() -> None:
+    settings = load_settings({"APP_ENV": "prod", "SUPABASE_URL": PROD_URL})
+    assert settings.validate_collection("v2026-10__fixed__syllable") == "v2026-10__fixed__syllable"
+    with pytest.raises(ValueError):
+        settings.validate_collection("bad__version__article_bc__word")

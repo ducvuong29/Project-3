@@ -28,9 +28,9 @@ from typing import NamedTuple
 
 import yaml
 
+from ..ports import LAYOUTS  # noqa: F401 - re-exported; defined once in rag.ports
 from .article_index import OPEN_QUOTES, RE_DIEU_ALONE, Article, ArticleIndex, hierarchy_at, _quote_delta
 
-LAYOUTS = ("fixed", "article", "article_bc")
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "chunking.yaml"
 
 _CONFIG_KEYS = (

@@ -233,7 +233,9 @@ def test_retry_only_wraps_network_install_steps():
 
 def test_unit_job_runs_three_interpreters_against_postgres():
     unit = "\n".join(job_sections(workflow_text())["unit"])
-    assert "postgres:16-alpine" in unit
+    assert "pgvector/pgvector:0.8.7-pg16" in unit
+    assert "qdrant/qdrant:v1.19.2" in unit
+    assert "QDRANT_URL: http://localhost:6333" in unit
     assert "DATABASE_URL: postgresql://app:p@localhost:5432/app" in unit
     assert 'python-version: "3.12"' in unit
     assert "uv run --locked --project api pytest -q api/tests" in unit
