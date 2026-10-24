@@ -1,0 +1,9 @@
+# Chunking thresholds (whitespace tokens) for rag.ingest.chunk.
+# Placeholders, tuning deferred (week 3, dev split only). All keys are required.
+chunk:
+  long_article_split_tokens: 1200   # no article/article_bc chunk body exceeds this
+  tiny_clause_merge_tokens: 80      # split pieces below this join a neighbour
+  tiny_article_merge_tokens: 50     # unsplit Articles below this merge within one group
+  fixed_window_tokens: 512          # eval-only `fixed` layout window
+  fixed_overlap_tokens: 64
+  split_overlap_tokens: 64          # overlap of windows cut from an oversized Khoản/Điểm

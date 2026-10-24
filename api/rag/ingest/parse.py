@@ -37,7 +37,9 @@ from .article_index import (
     RE_ARTICLE_BARE,
     RE_CHAPTER,
     RE_DIEU_ALONE,
+    RE_PART,
     RE_SECTION,
+    RE_SUBSECTION,
     ArticleIndex,
     index_lines,
     remove_headers_footers,
@@ -67,7 +69,10 @@ _PAGE_MARKER = re.compile(r"^=====PAGE \d+=====$")
 _FOOTNOTE_SEPARATOR = re.compile(r"^\s*(?:[_-]\s*){3,}$")
 # A footnote-shaped line starts with a footnote marker: "1." / "2)" / "*" / "†".
 _FOOTNOTE_MARKER = re.compile(r"^\s*(?:\d+\s*[.)]|[*†])")
-_STRUCTURAL_HEADINGS = (RE_ARTICLE, RE_ARTICLE_BARE, RE_DIEU_ALONE, RE_CHAPTER, RE_SECTION, RE_APPENDIX)
+_STRUCTURAL_HEADINGS = (
+    RE_ARTICLE, RE_ARTICLE_BARE, RE_DIEU_ALONE, RE_CHAPTER, RE_SECTION, RE_APPENDIX,
+    RE_PART, RE_SUBSECTION,
+)
 
 
 class IngestFailure(Exception):

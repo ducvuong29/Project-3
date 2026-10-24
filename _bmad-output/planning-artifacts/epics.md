@@ -808,13 +808,13 @@ So that mọi Chunk neo được vào `(law_id, article_id)`, mọi merge kiểm
 
 **Given** config chunking
 **When** config load
-**Then** tồn tại các key có tên `chunk.long_article_split_tokens`, `chunk.tiny_clause_merge_tokens`, `chunk.tiny_article_merge_tokens`, `chunk.fixed_window_tokens`, `chunk.fixed_overlap_tokens`; thiếu một key là fail load; giá trị là placeholder (tuning tuần 3 deferred)
+**Then** tồn tại các key có tên `chunk.long_article_split_tokens`, `chunk.tiny_clause_merge_tokens`, `chunk.tiny_article_merge_tokens`, `chunk.fixed_window_tokens`, `chunk.fixed_overlap_tokens`, `chunk.split_overlap_tokens`; thiếu một key là fail load; giá trị là placeholder (tuning tuần 3 deferred)
 
 **Given** ba layout
 **When** gọi chunker
 **Then** cả ba đi qua cùng một hàm `chunk(document, layout, config)` và không có implementation thứ hai
 
-**Story notes:** Placeholder values: 1200 / 80 / 200 / 512 / 64. `merge_record = {reason, threshold, article_ids, chapter_ids}`; Story 2.3a ghi nó thành `doc_events(event_type='chunk_merge')`. `fixed` là layout eval-only, không bao giờ là layout sản phẩm; sản phẩm phục vụ `article_bc`. Config chunking vào chunking config hash của fingerprint ở Story 2.9a.
+**Story notes:** Placeholder values: 1200 / 80 / 50 / 512 / 64 / 64 (`split_overlap_tokens`); `tiny_article_merge_tokens` lowered from 200 to 50 (owner decision 2026-10-24: 200 would merge ~63% of corpus Articles, median 147 tokens). Long Articles split hierarchically Khoản → Điểm → overlapping token windows so no `article`/`article_bc` chunk exceeds `long_article_split_tokens`; hierarchy includes Phần and Tiểu mục (Luật 64/2025/QH15 Điều 7). Rationale and sources: `implementation-artifacts/story-2-1b/decision-record.md`. `merge_record = {reason, threshold, article_ids, chapter_ids}`; Story 2.3a ghi nó thành `doc_events(event_type='chunk_merge')`. `fixed` là layout eval-only, không bao giờ là layout sản phẩm; sản phẩm phục vụ `article_bc`. Config chunking vào chunking config hash của fingerprint ở Story 2.9a.
 
 ### Story 2.2a: SearchIndex Port, Qdrant Adapter, Schema & Embedder Foundation
 

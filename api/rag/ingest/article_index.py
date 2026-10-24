@@ -16,10 +16,18 @@ Pipeline:
   5. Keep the longest strictly increasing sequence of article numbers (removes
      stray quoted/cross-referenced headings that slipped through).
   6. Each article runs from its heading line to the nearest boundary line: the
-     next article, a new chapter ("Chương"), section ("Mục") or appendix
-     ("Phụ lục"), the first signature-block line (``Candidate.kind == "end"``),
-     or the end of the stream. The span is recorded as ``start_line``/``end_line``
-     into the cleaned line stream and ``text`` is the joined span.
+     next article, a new part ("Phần"), chapter ("Chương"), section ("Mục"),
+     subsection ("Tiểu mục") or appendix ("Phụ lục"), the first signature-block
+     line (``Candidate.kind == "end"``: "Nơi nhận:", "TM."/"KT.", "Luật này" /
+     "Bộ luật này (đã) được Quốc hội ...", "CHỦ TỊCH QUỐC HỘI"), or the end of the
+     stream. The span is recorded as ``start_line``/``end_line`` into the cleaned
+     line stream and ``text`` is the joined span.
+  7. The full hierarchy of Luật 64/2025/QH15 Điều 7 (Phần > Chương > Mục > Tiểu
+     mục > Điều) is recorded in ``ArticleIndex.headings`` and on every Article
+     (``part``/``chapter``/``section``/``subsection``): a new Part resets chapter,
+     section and subsection, a new Chapter resets section and subsection, a new
+     Section resets subsection. A Part heading equal to the current Part is page
+     furniture (BLHS repeats it after page breaks) and is rejected.
 """
 from __future__ import annotations
 
@@ -47,9 +55,20 @@ RE_NUM_CONT = re.compile(r"^\s*(\d+[a-zđ]?)\s*(?:[.:]\s*(.*))?$")
 # "."/":" so that body text such as "Chương II của Luật này ..." is not matched.
 RE_CHAPTER = re.compile(r"^\s*(?:CHƯƠNG|Chương)\s+([IVXLCDM]+|\d+)\s*(?:[.:\-–]\s*(.*))?$")
 RE_SECTION = re.compile(r"^\s*(?:MỤC|Mục)\s+(\d+)\s*(?:[.:\-–]\s*(.*))?$")
+RE_SUBSECTION = re.compile(r"^\s*(?:TIỂU MỤC|Tiểu mục)\s+(\d+)\s*(?:[.:\-–]\s*(.*))?$")
+# Part: "Phần thứ nhất" / "PHẦN THỨ HAI" (alone on the line or with ". title"), or a roman
+# numeral ALONE on the line ("PHẦN II"). A roman form followed by any text ("Phần I: Kiến thức
+# chung", form/exam lines) is never a heading.
+_ORD_WORD = r"(?:nhất|hai|ba|tư|bốn|năm|sáu|bảy|tám|chín|mười|một|mươi|lăm)"
+RE_PART = re.compile(
+    rf"^\s*(?:Phần|PHẦN)\s+(?:thứ|THỨ)\s+((?i:{_ORD_WORD}(?:\s+{_ORD_WORD}){{0,2}}))\s*(?:[.:\-–]\s*(.*))?$"
+    r"|^\s*(?:Phần|PHẦN)\s+((?=[XVI])X{0,3}(?:IX|IV|V?I{0,3}))\s*$"
+)
 RE_APPENDIX = re.compile(r"^\s*(?:PHỤ LỤC|Phụ lục)\s*([IVXLCDM]+|\d+|[A-Z])?\s*(?:[.:\-–]\s*(.*))?$")
 # Start of the signature / distribution block that follows the last article.
-RE_END = re.compile(r"^\s*(?:Nơi nhận\s*:|TM\.\s|KT\.\s|Luật này (?:đã )?được Quốc hội)")
+RE_END = re.compile(
+    r"^\s*(?:Nơi nhận\s*:|TM\.\s|KT\.\s|(?:Bộ l|L)uật này (?:đã )?được Quốc hội|CHỦ TỊCH QUỐC HỘI\s*$)"
+)
 
 # Bare page numbers: "12", "- 12 -", "Trang 12", "12/40"
 RE_PAGE_NUMBER = re.compile(r"^\s*(?:trang\s*)?[-–]?\s*\d{1,4}\s*(?:/\s*\d{1,4})?\s*[-–]?\s*$", re.IGNORECASE)
@@ -69,7 +88,7 @@ class Line:
 class Candidate:
     line_idx: int
     page: int
-    kind: str          # article | chapter | section | appendix | end
+    kind: str          # article | part | chapter | section | subsection | appendix | end
     number: str
     title: str
     accepted: bool = True
@@ -86,6 +105,18 @@ class Article:
     start_line: int = 0   # first line of the heading in ArticleIndex.lines
     end_line: int = 0     # exclusive: the nearest boundary line, or len(lines)
     text: str = ""        # " ".join(lines[start_line:end_line])
+    part: str = ""        # number of the governing Part / Section / Subsection ("" if none)
+    section: str = ""
+    subsection: str = ""
+
+
+@dataclass
+class Heading:
+    """An accepted Part / Chapter / Section / Subsection heading (for breadcrumbs)."""
+    kind: str          # part | chapter | section | subsection
+    number: str        # "thứ nhất" / "II" / "3" ...
+    title: str
+    line_idx: int
 
 
 @dataclass
@@ -102,6 +133,8 @@ class ArticleIndex:
     articles: list[Article] = field(default_factory=list)
     chapters: list[Chapter] = field(default_factory=list)
     appendices: list[dict] = field(default_factory=list)
+    # Ordered accepted part/chapter/section/subsection headings; omitted by ``to_dict()``.
+    headings: list[Heading] = field(default_factory=list)
     # Debugging fields for --dump; ``to_dict()`` intentionally omits them.
     candidates: list[Candidate] = field(default_factory=list)
     lines: list[Line] = field(default_factory=list)
@@ -206,7 +239,8 @@ def find_candidates(stream: list[Line], max_quote_lines: int = 400) -> list[Cand
     cands: list[Candidate] = []
     state = {"depth": 0, "straight": False, "open_since": None}
     prev_text: str | None = None
-    last_struct_idx = -10  # index of the last chapter/section heading line
+    last_struct_idx = -10  # index of the last part/chapter/section/subsection heading line
+    current_part = ""
 
     i = 0
     while i < len(stream):
@@ -239,11 +273,24 @@ def find_candidates(stream: list[Line], max_quote_lines: int = 400) -> list[Cand
                 consumed = 1
         elif RE_CHAPTER.match(text):
             m = RE_CHAPTER.match(text)
-            title = (m.group(2) or "").strip() or (_title_from_next(stream[i + 1].text) if i + 1 < len(stream) else "")
+            title = (m.group(2) or "").strip() or _next_heading_title(stream, i)
             cand = Candidate(i, ln.page, "chapter", m.group(1).upper(), title)
         elif RE_SECTION.match(text):
             m = RE_SECTION.match(text)
-            cand = Candidate(i, ln.page, "section", m.group(1), (m.group(2) or "").strip())
+            title = (m.group(2) or "").strip() or _next_heading_title(stream, i)
+            cand = Candidate(i, ln.page, "section", m.group(1), title)
+        elif RE_SUBSECTION.match(text):
+            m = RE_SUBSECTION.match(text)
+            title = (m.group(2) or "").strip() or _next_heading_title(stream, i)
+            cand = Candidate(i, ln.page, "subsection", m.group(1), title)
+        elif RE_PART.match(text):
+            m = RE_PART.match(text)
+            if m.group(3):
+                number = m.group(3).upper()
+            else:
+                number = "thứ " + " ".join(m.group(1).lower().split())
+            title = (m.group(2) or "").strip() or _next_heading_title(stream, i)
+            cand = Candidate(i, ln.page, "part", number, title)
         elif RE_APPENDIX.match(text):
             m = RE_APPENDIX.match(text)
             title = (m.group(2) or "").strip() or (_title_from_next(stream[i + 1].text) if i + 1 < len(stream) else "")
@@ -258,7 +305,12 @@ def find_candidates(stream: list[Line], max_quote_lines: int = 400) -> list[Cand
                 # Could be a wrapped cross-reference ("... quy định tại / Điều 15"). Keep it only
                 # if it is exactly the next expected article (checked in select_increasing).
                 cand.reason = "weak"
-            if cand.accepted and cand.kind in ("chapter", "section"):
+            if cand.accepted and cand.kind == "part":
+                if cand.number == current_part:
+                    cand.accepted, cand.reason = False, "repeated part heading"
+                else:
+                    current_part = cand.number
+            if cand.accepted and cand.kind in ("part", "chapter", "section", "subsection"):
                 last_struct_idx = i
             cands.append(cand)
 
@@ -277,11 +329,28 @@ def find_candidates(stream: list[Line], max_quote_lines: int = 400) -> list[Cand
     return cands
 
 
+def _heading_title(next_text: str) -> str:
+    """Title taken from the line after a heading: never body text and never another heading."""
+    if any(p.match(next_text) for p in _HEADING_PATTERNS):
+        return ""
+    return _title_from_next(next_text)
+
+
+def _next_heading_title(stream: list[Line], i: int) -> str:
+    return _heading_title(stream[i + 1].text) if i + 1 < len(stream) else ""
+
+
 def _title_from_next(next_text: str) -> str:
     """Use the next line as title unless it looks like body text (a clause '1.' or point 'a)')."""
     if re.match(r"^\s*(\d+\.|[a-zđ]\)|[-–•])", next_text) or RE_ARTICLE.match(next_text):
         return ""
     return next_text.strip()
+
+
+_HEADING_PATTERNS = (
+    RE_ARTICLE, RE_ARTICLE_BARE, RE_DIEU_ALONE, RE_CHAPTER, RE_SECTION,
+    RE_SUBSECTION, RE_PART, RE_APPENDIX, RE_END,
+)
 
 
 # --------------------------------------------------------------------------- #
@@ -334,11 +403,33 @@ def select_increasing(cands: list[Candidate]) -> None:
 # --------------------------------------------------------------------------- #
 # Step 6: page and line spans
 # --------------------------------------------------------------------------- #
+# A heading resets every lower level of the hierarchy.
+_RESET = {
+    "part": ("chapter", "section", "subsection"),
+    "chapter": ("section", "subsection"),
+    "section": ("subsection",),
+    "subsection": (),
+}
+
+
+def hierarchy_at(headings: list[Heading], line_idx: int) -> dict[str, Heading]:
+    """The governing heading of each kind for a line: the last preceding one, unless a
+    higher-level heading came after it (a new Part resets chapter/section/subsection, ...)."""
+    current: dict[str, Heading] = {}
+    for h in headings:
+        if h.line_idx >= line_idx:
+            break
+        current[h.kind] = h
+        for lower in _RESET[h.kind]:
+            current.pop(lower, None)
+    return current
+
+
 def build_index(stream: list[Line], cands: list[Candidate], file: str, n_pages: int) -> ArticleIndex:
     """Build the index, anchoring every article to a line span in ``stream``.
 
     An article's span ends at the nearest boundary line: the next accepted
-    article, chapter, section or appendix heading, the first signature-block
+    article, part, chapter, section, subsection or appendix heading, the first signature-block
     candidate (``kind == "end"``) after the last article, or the end of the
     stream. Its page range ends on the page of the last line before that boundary.
     """
@@ -361,19 +452,30 @@ def build_index(stream: list[Line], cands: list[Candidate], file: str, n_pages: 
 
     chapters = [c for c in accepted if c.kind == "chapter"]
     idx.chapters = [Chapter(c.number, c.title, c.page) for c in chapters]
+    idx.headings = [
+        Heading(c.kind, c.number, c.title, c.line_idx)
+        for c in accepted if c.kind in _RESET
+    ]
     for a in arts:
         start_line = a.line_idx
         end_line = boundary_after(start_line)
-        current = [c.number for c in chapters if c.line_idx < a.line_idx]
+        current = hierarchy_at(idx.headings, start_line)
+
+        def number(kind: str) -> str:
+            return current[kind].number if kind in current else ""
+
         idx.articles.append(Article(
             article_id=a.number,
             title=a.title,
             start_page=a.page,
             end_page=stream[end_line - 1].page,
-            chapter=current[-1] if current else "",
+            chapter=number("chapter"),
             start_line=start_line,
             end_line=end_line,
             text=" ".join(line.text for line in stream[start_line:end_line]),
+            part=number("part"),
+            section=number("section"),
+            subsection=number("subsection"),
         ))
 
     apps = [c for c in accepted if c.kind == "appendix"]

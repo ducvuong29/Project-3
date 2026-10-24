@@ -418,7 +418,7 @@ def test_footnote_cut_requires_a_footnote_shaped_line():
 
 @pytest.mark.parametrize(
     "heading",
-    ["Điều 9. Phạm vi", "Điều 9", "Điều", "Chương III", "Mục 2", "Phụ lục II"],
+    ["Điều 9. Phạm vi", "Điều 9", "Điều", "Chương III", "Mục 2", "Phụ lục II", "Phần thứ hai", "Tiểu mục 1"],
 )
 def test_footnote_cut_refused_when_a_structural_heading_follows(heading):
     page = ["a", "b", "c", "_____", "1. chú thích", heading]

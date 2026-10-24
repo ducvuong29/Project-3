@@ -333,5 +333,123 @@ def test_to_dict_omits_debug_fields():
     assert payload["file"] == "f.pdf" and payload["n_pages"] == 1
     assert set(payload["articles"][0]) == {
         "article_id", "title", "start_page", "end_page",
-        "chapter", "start_line", "end_line", "text"}
-    assert "candidates" not in payload and "lines" not in payload
+        "chapter", "start_line", "end_line", "text", "part", "section", "subsection"}
+    assert "candidates" not in payload and "lines" not in payload and "headings" not in payload
+
+
+# ------------------------------------------------- Part / Subsection / hierarchy
+
+
+def _kinds(idx, accepted=True):
+    return [(c.kind, c.number, c.title) for c in idx.candidates
+            if c.kind in ("part", "chapter", "section", "subsection") and c.accepted == accepted]
+
+
+def test_part_ordinal_forms_and_next_line_title():
+    idx = index_lines([[
+        "Phần thứ nhất", "NHỮNG QUY ĐỊNH CHUNG", "Điều 1. A", "x",
+        "PHẦN THỨ HAI. Tiêu đề cùng dòng", "Điều 2. B", "y",
+        "Phần thứ mười một", "Điều 3. C", "z",
+    ]])
+    assert [(h.kind, h.number, h.title) for h in idx.headings] == [
+        ("part", "thứ nhất", "NHỮNG QUY ĐỊNH CHUNG"),
+        ("part", "thứ hai", "Tiêu đề cùng dòng"),
+        ("part", "thứ mười một", ""),
+    ]
+    assert [a.part for a in idx.articles] == ["thứ nhất", "thứ hai", "thứ mười một"]
+    # Part headings are span boundaries: the title line is not article text.
+    assert idx.get("1").text == "Điều 1. A x"
+
+
+def test_part_roman_alone_is_a_heading_with_next_line_title():
+    idx = index_lines([["PHẦN II", "QUY ĐỊNH RIÊNG", "Điều 1. A", "x"]])
+    assert [(h.kind, h.number, h.title) for h in idx.headings] == [("part", "II", "QUY ĐỊNH RIÊNG")]
+
+
+@pytest.mark.parametrize("line", [
+    "Phần I: Kiến thức chung, 60 câu hỏi",
+    "Phần II. Tóm tắt",
+    "Phần thứ hai của hợp đồng",
+    "Phần này quy định",
+    "Chương IX Phần này.",
+])
+def test_part_lookalike_body_lines_are_not_headings(line):
+    idx = index_lines([["Điều 1. A", "x", line, "y"]])
+    assert idx.headings == []
+    assert idx.get("1").text == f"Điều 1. A x {line} y"
+
+
+def test_quoted_part_is_rejected():
+    idx = index_lines([["Điều 1. A", "Sửa đổi như sau:", "“Phần thứ nhất", "nội dung", "Điều 2. B”"]])
+    assert idx.headings == []
+
+
+def test_repeated_part_is_rejected_and_not_a_boundary():
+    idx = index_lines([
+        ["Phần thứ nhất", "TIÊU ĐỀ", "Điều 1. A", "x"],
+        ["Phần thứ nhất", "tiếp theo", "Điều 2. B", "y"],
+    ])
+    assert [h.number for h in idx.headings] == ["thứ nhất"]
+    rejected = [c for c in idx.candidates if c.kind == "part" and not c.accepted]
+    assert [c.reason for c in rejected] == ["repeated part heading"]
+    assert "Phần thứ nhất" in idx.get("1").text   # still inside Điều 1's span
+
+
+def test_subsection_and_section_next_line_title():
+    idx = index_lines([[
+        "Chương I", "CHUNG", "Mục 1", "QUY ĐỊNH MỤC", "Tiểu mục 1", "Tiêu đề tiểu mục", "Điều 1. A", "x",
+        "Tiểu mục 2. Cùng dòng", "Điều 2. B", "y",
+    ]])
+    assert [(h.kind, h.number, h.title) for h in idx.headings] == [
+        ("chapter", "I", "CHUNG"), ("section", "1", "QUY ĐỊNH MỤC"),
+        ("subsection", "1", "Tiêu đề tiểu mục"), ("subsection", "2", "Cùng dòng"),
+    ]
+    assert (idx.get("1").subsection, idx.get("2").subsection) == ("1", "2")
+    assert idx.get("1").text == "Điều 1. A x"  # subsection is a span boundary
+
+
+def test_chapter_without_title_followed_by_section_gets_empty_title():
+    idx = index_lines([["Chương I", "Mục 1", "TIÊU ĐỀ MỤC", "Điều 1. A", "x"]])
+    assert [(h.kind, h.title) for h in idx.headings] == [("chapter", ""), ("section", "TIÊU ĐỀ MỤC")]
+    assert idx.chapters[0].title == ""
+
+
+def test_hierarchy_assignment_and_resets():
+    idx = index_lines([[
+        "Phần thứ nhất", "P1", "Chương I", "C1", "Mục 1", "S1", "Tiểu mục 1", "T1", "Điều 1. A", "x",
+        "Tiểu mục 2", "T2", "Điều 2. B", "x",
+        "Mục 2", "S2", "Điều 3. C", "x",                  # new Section resets subsection
+        "Chương II", "C2", "Điều 4. D", "x",              # new Chapter resets section/subsection
+        "Phần thứ hai", "P2", "Điều 5. E", "x",           # new Part resets chapter
+    ]])
+    got = {a.article_id: (a.part, a.chapter, a.section, a.subsection) for a in idx.articles}
+    assert got == {
+        "1": ("thứ nhất", "I", "1", "1"),
+        "2": ("thứ nhất", "I", "1", "2"),
+        "3": ("thứ nhất", "I", "2", ""),
+        "4": ("thứ nhất", "II", "", ""),
+        "5": ("thứ hai", "", "", ""),
+    }
+    assert [h.kind for h in idx.headings] == [
+        "part", "chapter", "section", "subsection", "subsection", "section", "chapter", "part"]
+
+
+def test_signature_end_variants_exclude_the_last_article_tail():
+    for end in ("Bộ luật này đã được Quốc hội nước CHXHCN Việt Nam thông qua", "Bộ luật này được Quốc hội khóa XIII",
+                "CHỦ TỊCH QUỐC HỘI"):
+        idx = index_lines([["Điều 1. A", "x", "Điều 2. B", "y", end, "Nguyễn Văn A"]])
+        assert idx.get("2").text == "Điều 2. B y"
+    # A sentence that merely begins with the name is not the signature.
+    idx = index_lines([["Điều 1. A", "CHỦ TỊCH QUỐC HỘI quy định", "x"]])
+    assert "x" in idx.get("1").text
+
+
+@pytest.mark.parametrize("line", ["PHẦN C", "Phần D", "Phần M", "PHẦN L"])
+def test_lettered_form_sections_are_not_roman_parts(line):
+    assert index_lines([["Điều 1. A", "x", line, "y"]]).headings == []
+
+
+@pytest.mark.parametrize("line, number", [("PHẦN IV", "IV"), ("Phần XII", "XII"), ("PHẦN I", "I")])
+def test_canonical_roman_part_alone_is_a_heading(line, number):
+    idx = index_lines([[line, "TIÊU ĐỀ", "Điều 1. A", "x"]])
+    assert [(h.kind, h.number) for h in idx.headings] == [("part", number)]

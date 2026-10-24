@@ -112,3 +112,12 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1a-text-utilities-article-index-text-layer-gate.md`
   summary: Match PDFs case-insensitively in check_folder so uppercase .PDF files are not silently omitted on POSIX
   evidence: Frozen work/ check_pdf globs "*.pdf" case-sensitively; diagnostics-only, parity-bound. Revisit with Story 2.4.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1b-legal-structure-chunker.md`
+  summary: VBHN footnote notes (494 lines) and footnote digits glued to titles/clause starts, plus the two absorbed Articles (BLDS 2005 Điều 710, NĐ 63/2011 Điều 6), need cleaning heuristics.
+  evidence: Owner decision D9 (2026-10-24); corpus survey in story-2-1b/decision-record.md. Revisit with Story 2.4 corpus accuracy.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1b-legal-structure-chunker.md`
+  summary: Verify `article_title` is not injected into any Qdrant payload (it lives only in `chunks.article_title`; the heading stays verbatim in the text).
+  evidence: Owner decision D1 (2026-10-24). Check in the Story 2.2a payload builder.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-1b-legal-structure-chunker.md`
+  summary: Budget the article_bc embedded input (breadcrumb + Khoản lead-in + body) against the chosen embedder's max input length; the 2.1b cap applies to body text only, in whitespace tokens.
+  evidence: Review pass 1 B18/E5 (verified): a long lead-in or deep breadcrumb can push embedded_text past a 512-subword model limit. Settle once Story 3.1 picks the embedder.
