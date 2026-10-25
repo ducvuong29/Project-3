@@ -370,6 +370,7 @@ def test_deploy_ingest_job_runs_the_worker_with_env_secrets_and_no_retries():
     assert '--set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest"' in step
     assert "--max-retries=0" in step
     assert "--task-timeout=900s" in step
+    assert "--memory=1Gi" in step
     assert 'case "${PROD_DATABASE_URL}${PROD_SUPABASE_URL}" in' in step
     assert "exit 1" in step
     assert "PROD_SUPABASE_URL" in step

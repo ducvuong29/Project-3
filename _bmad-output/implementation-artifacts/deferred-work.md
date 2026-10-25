@@ -149,7 +149,7 @@
   summary: Run the deployed-job smoke for the Cloud Run Job `ingest` — insert a queued row and `gcloud run jobs execute ingest` against the real deployed image — once Story 3.1 lands the real embedder.
   evidence: Story 2.3a smoke AC requires the deployed job to run all stages including embed; only FakeEmbedder exists until 3.1, so the CI smoke runs the entrypoint locally and the demo-phase deployed smoke is deferred (owner decision 2026-10-25, option A).
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
-  summary: Sync the planning docs with the owner-approved smoke renegotiation — epics.md 2.3a AC "Cloud Run Job ingest đã deploy image thật" and the spine still carry the deployed-image smoke, which now runs at demo phase after Story 3.1 (owner decision 2026-10-25, option A).
+  summary: Sync the planning docs with the owner-approved smoke renegotiation — epics.md 2.3a AC "Cloud Run Job ingest đã deploy image thật" still carries the deployed-image smoke, which now runs at demo phase after Story 3.1 (owner decision 2026-10-25, option A).
   evidence: The decision is recorded in spec 2.3a's frozen block and deferred-work.md, but AGENTS.md requires compass/PRD/ADs/epics to be updated together when a decision changes; editing planning docs is an owner action.
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
   summary: Decide retention for terminal `ingest_jobs` rows (`done`/`failed`) — no epic story owns a purge, and the table accumulates forever.
@@ -160,3 +160,6 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
   summary: Add `api/db/migrations/0005_corpus_schema.sql` to `tests/test_repo_layout.py` REQUIRED_FILES — the corpus-schema migration itself is unguarded (0001–0004 and 0006 are pinned, 0005 is not).
   evidence: Review pass 1 finding BH-20: pre-existing hole from 2.2a; the layout guard passes even if 0005 is deleted.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
+  summary: Reconsider the deploy step ordering — the ingest job deploys AFTER traffic promotion, so a broken job definition is discovered only after prod has switched.
+  evidence: Review pass 2 finding BH2-18: the `migrations < build < smoke < promote < ingest` order is pinned by the pre-existing Story 1.2 workflow guard; moving the job deploy before promotion is a deploy-design decision beyond story 2.3a.

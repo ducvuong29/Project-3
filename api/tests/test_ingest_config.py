@@ -54,6 +54,16 @@ def test_a_missing_key_is_named(tmp_path: Path, key: str) -> None:
     assert repr(str(path)) in str(info.value)
 
 
+def test_an_unknown_top_level_key_is_named(tmp_path: Path) -> None:
+    path = write(
+        tmp_path / "ingest.yaml",
+        {"worker": {"heartbeat_seconds": 30, "lease_seconds": 300}, "retry": 3},
+    )
+    with pytest.raises(ValueError, match="unknown top-level key\\(s\\): retry") as info:
+        load_ingest_config(path)
+    assert repr(str(path)) in str(info.value)
+
+
 def test_an_unknown_key_is_named(tmp_path: Path) -> None:
     path = worker_file(tmp_path, retry_seconds=5)
     with pytest.raises(ValueError, match="unknown key\\(s\\): retry_seconds") as info:

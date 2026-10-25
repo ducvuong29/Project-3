@@ -9,7 +9,9 @@ from datetime import datetime, timedelta, timezone
 import psycopg
 import pytest
 
+from adapters.object_store.fake import FakeObjectStore
 from adapters.search_index.fake import FakeSearchIndex
+from config.ingest import IngestConfig
 from rag.ingest import worker
 
 from test_worker_smoke import (  # noqa: F401 - fixtures
@@ -216,6 +218,62 @@ def test_a_zombie_heartbeat_and_mark_with_the_old_attempts_value_are_rejected(co
     with psycopg.connect(DATABASE_URL, autocommit=True) as db:
         assert worker._mark(db, job_id, {"progress": 50}, 2) is True
     assert job_row(job_id)["progress"] == 50
+
+
+class SlowStore(FakeObjectStore):
+    def __init__(self, delay: float, **kwargs) -> None:
+        super().__init__(**kwargs)
+        self.delay = delay
+
+    def download(self, path: str) -> bytes:
+        time.sleep(self.delay)
+        return super().download(path)
+
+
+def test_run_job_beats_and_publishes_intermediate_progress(index, world) -> None:
+    pdf = make_pdf_bytes("heartbeat-run")
+    doc_id = world.document(pdf=pdf)
+    job_id = world.job(doc_id)
+    deps = make_deps(
+        doc_id,
+        pdf,
+        index=index,
+        store=SlowStore(3.0, contents={f"documents/{doc_id}.pdf": pdf}),
+        # IngestConfig requires integer timings (the strict YAML contract); the store is
+        # slowed past one beat period so the heartbeat thread must fire mid-job.
+        ingest_config=IngestConfig(heartbeat_seconds=1, lease_seconds=2),
+    )
+    results: list[int] = []
+    errors: list[BaseException] = []
+
+    def run() -> None:
+        try:
+            results.append(
+                worker.main([], environ={"APP_ENV": APP_ENV, "DATABASE_URL": DATABASE_URL}, deps=deps)
+            )
+        except BaseException as exc:  # noqa: BLE001 - surfaced in the main thread
+            errors.append(exc)
+
+    thread = threading.Thread(target=run)
+    thread.start()
+    try:
+        wait_until(lambda: job_row(job_id)["state"] == "running")
+        claimed_heartbeat = job_row(job_id)["heartbeat_at"]
+        wait_until(lambda: job_row(job_id)["progress"] == 0)
+        wait_until(lambda: job_row(job_id)["heartbeat_at"] > claimed_heartbeat)
+        row = job_row(job_id)
+    finally:
+        thread.join(timeout=60)
+
+    assert not thread.is_alive(), "the worker did not return"
+    assert not errors, errors
+    assert results == [0]
+    # The fetch stage is blocked in the store: the heartbeat renewed the lease and the
+    # intermediate fetch/progress-0 mark was visible while the job was still running.
+    assert (row["state"], row["stage"], row["progress"]) == ("running", "fetch", 0)
+    assert row["heartbeat_at"] > claimed_heartbeat
+    assert row["lease_expires_at"] > row["heartbeat_at"]
+    assert job_row(job_id)["state"] == "done"
 
 
 def test_a_killed_workers_row_is_reclaimed_and_run_to_done(index, world) -> None:

@@ -83,7 +83,7 @@ UPDATE public.ingest_jobs SET
 WHERE job_id = (
     SELECT job_id FROM public.ingest_jobs
     WHERE state = 'queued' OR (state = 'running' AND lease_expires_at < now())
-    ORDER BY created_at
+    ORDER BY created_at, job_id
     LIMIT 1
     FOR UPDATE SKIP LOCKED
 )
@@ -343,7 +343,7 @@ def run_job(
                     "state": "failed",
                     "stage": _failure_stage(failure.failure_code),
                     "failure_code": failure.failure_code,
-                    "detail": Jsonb(failure.detail),
+                    "detail": Jsonb({"reason": failure.reason, **failure.detail}),
                 },
                 job.attempts,
             )
@@ -361,6 +361,7 @@ def _production_collection(app_env: str) -> str:
 
 
 def _validate_layouts(layouts: Sequence[LayoutSpec], entry: CollectionName) -> None:
+    seen: set[LayoutSpec] = set()
     for layout, tokenizer in layouts:
         if layout not in LAYOUTS:
             raise ValueError(
@@ -370,6 +371,11 @@ def _validate_layouts(layouts: Sequence[LayoutSpec], entry: CollectionName) -> N
             raise ValueError(
                 f"unknown tokenizer {tokenizer!r}; expected one of {', '.join(TOKENIZERS)}"
             )
+        if (layout, tokenizer) in seen:
+            raise ValueError(
+                f"duplicate layout/tokenizer pair ({layout!r}, {tokenizer!r}) in the layout list"
+            )
+        seen.add((layout, tokenizer))
     if entry.layout not in distinct_layouts(layouts):
         raise ValueError(
             f"index target layout {entry.layout!r} is not in the layout list"

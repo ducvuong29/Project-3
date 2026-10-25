@@ -103,6 +103,18 @@ class ChunkPresenceSpy:
         self.inner.upsert(collection, points)
 
 
+def test_a_missing_dense_vector_is_persist_failed(conn) -> None:
+    piece = make_chunk(uuid.uuid4())
+
+    with psycopg.connect(DATABASE_URL) as db:
+        with pytest.raises(IngestFailure) as info:
+            run_persist(db, [piece], [], {})
+
+    assert info.value.failure_code == PERSIST_FAILED
+    assert info.value.detail["chunks"] == 1
+    assert stored_chunk_count(piece.chunk_id) == (0, 0)
+
+
 def test_a_deterministic_persist_error_rolls_both_tables_back(conn, world) -> None:
     doc_id = world.document()
     piece = make_chunk(doc_id)
@@ -171,6 +183,6 @@ def test_a_worker_level_persist_failure_records_the_persist_stage(index, world, 
 
     row = job_row(job_id)
     assert (row["state"], row["stage"], row["failure_code"]) == ("failed", "persist", PERSIST_FAILED)
-    assert row["detail"] == {"injected": True}
+    assert row["detail"] == {"reason": "persist injected", "injected": True}
     assert chunks(doc_id) == []
     assert point_count(index) == 0

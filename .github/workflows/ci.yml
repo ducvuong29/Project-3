@@ -485,6 +485,7 @@ jobs:
             --set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest" \
             --max-retries=0 \
             --task-timeout=900s \
+            --memory=1Gi \
             --quiet
 
   deploy-web:

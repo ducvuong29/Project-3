@@ -7,9 +7,10 @@ from collections import Counter
 
 import psycopg
 
-from rag.ingest import stages
+from rag.ingest import stages, worker
 from rag.ingest.chunk import Chunk
-from rag.ingest.stages import run_tokenize
+from rag.ingest.parse import IngestFailure
+from rag.ingest.stages import TOKENIZE_FAILED, run_tokenize
 from rag.text import tokenize as real_tokenize
 
 from test_worker_smoke import (  # noqa: F401 - fixtures
@@ -18,6 +19,7 @@ from test_worker_smoke import (  # noqa: F401 - fixtures
     chunks,
     conn,
     index,
+    job_row,
     make_pdf_bytes,
     public_schema,
     run_worker,
@@ -87,6 +89,26 @@ def test_chunk_terms_rows_carry_tokenizer_dl_and_term_counts(index, world) -> No
         assert term_row["dl"] == len(tokens)
         expected = Counter(str(terms[token]) for token in tokens)
         assert term_row["counts"] == dict(expected)
+
+
+def test_a_worker_level_tokenize_failure_records_the_tokenize_stage(index, world, monkeypatch) -> None:
+    def boom(*args, **kwargs):
+        raise IngestFailure(TOKENIZE_FAILED, "tokenize injected", {"injected": True})
+
+    monkeypatch.setattr(worker, "run_tokenize", boom)
+    pdf = make_pdf_bytes("tokenize-fail")
+    doc_id = world.document(pdf=pdf)
+    job_id = world.job(doc_id)
+
+    assert run_worker(doc_id, pdf, index=index) == 0
+
+    row = job_row(job_id)
+    assert (row["state"], row["stage"], row["failure_code"]) == (
+        "failed", "tokenize", TOKENIZE_FAILED,
+    )
+    assert row["detail"] == {"reason": "tokenize injected", "injected": True}
+    assert chunks(doc_id) == []
+    assert chunk_terms(doc_id) == []
 
 
 def test_the_syllable_tokenizer_builds_its_own_vocab(conn) -> None:

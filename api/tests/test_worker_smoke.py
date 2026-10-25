@@ -65,25 +65,31 @@ _MIGRATED = False
 
 
 @pytest.fixture(scope="session", autouse=True)
-def public_schema() -> None:
+def public_schema() -> Iterator[None]:
     """Apply the migrations once so ``public.ingest_jobs``/``doc_events`` exist.
 
     The migration ledger lives in a throwaway schema; the corpus and ingest tables are
-    ``public.``-qualified and shared with the other DB suites (which roll back).
+    ``public.``-qualified and shared with the other DB suites (which roll back). The
+    schema this fixture created is dropped when the session ends.
     """
     global _MIGRATED
-    if _MIGRATED:
-        return
-    if not DATABASE_URL:
-        if _ci_is_true():
-            pytest.fail("DATABASE_URL is not set in CI; the ingest worker tests must not skip")
-        pytest.skip("DATABASE_URL is not set; skipping the ingest worker tests")
-    with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
-        conn.execute(_STUB_SQL)
-        conn.execute(f'CREATE SCHEMA IF NOT EXISTS "{_LEDGER_SCHEMA}"')
-    result = _run_migrate(MIGRATIONS_DIR, _LEDGER_SCHEMA)
-    assert result.returncode == 0, result.stderr
-    _MIGRATED = True
+    created = False
+    if not _MIGRATED:
+        if not DATABASE_URL:
+            if _ci_is_true():
+                pytest.fail("DATABASE_URL is not set in CI; the ingest worker tests must not skip")
+            pytest.skip("DATABASE_URL is not set; skipping the ingest worker tests")
+        with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
+            conn.execute(_STUB_SQL)
+            conn.execute(f'CREATE SCHEMA IF NOT EXISTS "{_LEDGER_SCHEMA}"')
+        result = _run_migrate(MIGRATIONS_DIR, _LEDGER_SCHEMA)
+        assert result.returncode == 0, result.stderr
+        _MIGRATED = True
+        created = True
+    yield
+    if created:
+        with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
+            conn.execute(f'DROP SCHEMA IF EXISTS "{_LEDGER_SCHEMA}" CASCADE')
 
 
 @pytest.fixture()

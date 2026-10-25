@@ -32,6 +32,12 @@ def load_ingest_config(path: str | Path = DEFAULT_INGEST_PATH) -> IngestConfig:
             data = yaml.safe_load(handle)
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
         raise ValueError(f"cannot read ingest config {str(path)!r}: {exc}") from exc
+    if isinstance(data, dict):
+        unknown_top = sorted(str(key) for key in data if key != "worker")
+        if unknown_top:
+            raise ValueError(
+                f"ingest config {str(path)!r} has unknown top-level key(s): {', '.join(unknown_top)}"
+            )
     section = data.get("worker") if isinstance(data, dict) else None
     if not isinstance(section, dict):
         raise ValueError(f"ingest config {str(path)!r} needs a 'worker:' mapping")

@@ -23,6 +23,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from rag.ports import (
+    CollectionConfigMismatch,
     CollectionSpec,
     Embedder,
     IndexPoint,
@@ -388,27 +389,27 @@ def run_persist(
     The commit happens before the first point upsert (deferred-work #143), so a reader of
     Supabase never sees a point whose chunk row is not committed yet.
     """
-    chunk_rows = [
-        (
-            piece.chunk_id,
-            piece.doc_id,
-            piece.layout,
-            piece.ordinal,
-            list(piece.article_ids),
-            piece.breadcrumb,
-            piece.article_title,
-            piece.text,
-            piece.start_page,
-            piece.end_page,
-            Jsonb(piece.merge_record) if piece.merge_record is not None else None,
-            _dense_literal(dense[piece.chunk_id]),
-        )
-        for piece in chunks
-    ]
-    term_rows = [
-        (row.chunk_id, row.tokenizer, row.dl, Jsonb(row.counts)) for row in terms
-    ]
     try:
+        chunk_rows = [
+            (
+                piece.chunk_id,
+                piece.doc_id,
+                piece.layout,
+                piece.ordinal,
+                list(piece.article_ids),
+                piece.breadcrumb,
+                piece.article_title,
+                piece.text,
+                piece.start_page,
+                piece.end_page,
+                Jsonb(piece.merge_record) if piece.merge_record is not None else None,
+                _dense_literal(dense[piece.chunk_id]),
+            )
+            for piece in chunks
+        ]
+        term_rows = [
+            (row.chunk_id, row.tokenizer, row.dl, Jsonb(row.counts)) for row in terms
+        ]
         cur = conn.cursor()
         cur.executemany(_CHUNK_INSERT, chunk_rows)
         cur.executemany(_TERMS_INSERT, term_rows)
@@ -418,7 +419,7 @@ def run_persist(
         raise IngestFailure(
             PERSIST_FAILED,
             PERSIST_FAILED_REASON,
-            {"chunks": len(chunk_rows), "terms": len(term_rows), "error": _describe(exc)},
+            {"chunks": len(chunks), "terms": len(terms), "error": _describe(exc)},
         ) from exc
     except Exception:
         conn.rollback()
@@ -509,7 +510,7 @@ def run_index(
         index.ensure_collection(CollectionSpec(name=target, dimension=dimension))
         index.upsert(target, points)
         return len(points)
-    except _STAGE_ERRORS as exc:
+    except (CollectionConfigMismatch, *_STAGE_ERRORS) as exc:
         conn.rollback()
         raise IngestFailure(
             INDEX_FAILED,

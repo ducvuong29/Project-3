@@ -7,7 +7,9 @@ from collections import Counter
 
 import psycopg
 
-from rag.ingest.stages import DEFAULT_LAYOUTS, SEED_LAYOUTS, distinct_layouts
+from rag.ingest import worker
+from rag.ingest.parse import IngestFailure
+from rag.ingest.stages import CHUNK_FAILED, DEFAULT_LAYOUTS, SEED_LAYOUTS, distinct_layouts
 
 from test_worker_smoke import (  # noqa: F401 - fixtures
     DATABASE_URL,
@@ -96,6 +98,23 @@ def test_every_layout_chunk_id_is_the_deterministic_uuid5(index, world) -> None:
     assert len(rows) == 5
     for row in rows:
         assert row["chunk_id"] == uuid.uuid5(doc_id, f"{row['layout']}:{row['ordinal']}")
+
+
+def test_a_worker_level_chunk_failure_records_the_chunk_stage(index, world, monkeypatch) -> None:
+    def boom(*args, **kwargs):
+        raise IngestFailure(CHUNK_FAILED, "chunk injected", {"injected": True})
+
+    monkeypatch.setattr(worker, "run_chunk", boom)
+    pdf = make_pdf_bytes("chunk-fail")
+    doc_id = world.document(pdf=pdf)
+    job_id = world.job(doc_id)
+
+    assert run_worker(doc_id, pdf, index=index) == 0
+
+    row = job_row(job_id)
+    assert (row["state"], row["stage"], row["failure_code"]) == ("failed", "chunk", CHUNK_FAILED)
+    assert row["detail"] == {"reason": "chunk injected", "injected": True}
+    assert chunks(doc_id) == []
 
 
 def test_each_chunk_has_the_term_rows_its_layout_asks_for(index, world) -> None:

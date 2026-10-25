@@ -13,7 +13,7 @@ from adapters.search_index.fake import FakeSearchIndex
 from config.models import load_models_config
 from rag.ingest.parse import IngestFailure
 from rag.ingest.stages import INDEX_FAILED, SEED_LAYOUTS, IngestDocument, run_index
-from rag.ports import collection_name
+from rag.ports import CollectionConfigMismatch, collection_name
 
 from test_worker_smoke import (  # noqa: F401 - fixtures
     APP_ENV,
@@ -70,6 +70,31 @@ class BrokenUpsert:
 
     def upsert(self, collection, points) -> None:
         raise ValueError("deterministic upsert failure")
+
+
+class MismatchedConfig:
+    def __init__(self, inner) -> None:
+        self.inner = inner
+
+    def ensure_collection(self, spec):
+        raise CollectionConfigMismatch("existing collection has a mismatched vector config")
+
+    def upsert(self, collection, points) -> None:
+        raise AssertionError("upsert must not run after a config mismatch")
+
+
+def test_a_collection_config_mismatch_is_index_failed(index, world) -> None:
+    proxy = MismatchedConfig(index)
+    pdf = make_pdf_bytes("index-mismatch")
+    doc_id = world.document(pdf=pdf)
+    job_id = world.job(doc_id)
+
+    assert run_worker(doc_id, pdf, index=proxy) == 0
+
+    row = job_row(job_id)
+    assert (row["state"], row["stage"], row["failure_code"]) == ("failed", "index", INDEX_FAILED)
+    assert "mismatched vector config" in row["detail"]["error"]
+    assert point_count(index) == 0
 
 
 def test_the_corpus_row_is_committed_with_an_avgdl_before_the_first_point(index, world) -> None:
