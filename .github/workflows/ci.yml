@@ -207,20 +207,70 @@ jobs:
         run: uv run --locked python tools/verify_dates.py
 
   index-sync:
-    name: Index sync (placeholder)
+    name: Index sync (rebuild + sync check)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: p
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d app"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      # The image has no curl/wget, so no health-cmd: a step polls /readyz.
+      qdrant:
+        image: qdrant/qdrant:v1.19.2
+        ports:
+          - 6333:6333
+    env:
+      DATABASE_URL: postgresql://app:p@localhost:5432/app
+      QDRANT_URL: http://localhost:6333
+      APP_ENV: test
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install uv (Python 3.14)
+      - name: "Install uv (api: Python 3.12)"
         uses: astral-sh/setup-uv@v10.3.2
         with:
-          python-version: "3.14"
-          ignore-nothing-to-cache: true
-      - name: Neutral skip until Epic 2
+          python-version: "3.12"
+      - name: Install api dependencies
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: uv sync --locked --project api
+      - name: Wait for Qdrant /readyz
         run: |
-          echo "SKIP — index-sync: the sync script and test__ collection checks arrive with Epic 2; nothing to verify yet."
+          for _ in $(seq 1 60); do
+            if curl -fsS "$QDRANT_URL/readyz" > /dev/null; then echo "Qdrant ready"; exit 0; fi
+            sleep 1
+          done
+          echo "FAIL — Qdrant not ready after 60 s"
+          exit 1
+      - name: Create Supabase stand-ins (plain Postgres has no auth schema or roles)
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE SCHEMA IF NOT EXISTS auth;
+          CREATE TABLE IF NOT EXISTS auth.users (id uuid PRIMARY KEY, raw_user_meta_data jsonb, raw_app_meta_data jsonb);
+          DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          DO $$ BEGIN CREATE ROLE supabase_auth_admin NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+          SQL
+      - name: Migrate
+        run: uv run --locked --project api python scripts/migrate.py --dir api/db/migrations
+      - name: Seed the fixture corpus
+        run: PYTHONPATH=api uv run --locked --project api python -m testing.index_fixture seed --version test --prefix ci
+      - name: Rebuild test__article_bc__word from Supabase
+        run: uv run --locked --project api python scripts/rebuild_index.py --version test --layout article_bc --tokenizer word
+      - name: Sync check test__article_bc__word (must be exit 0)
+        run: uv run --locked --project api python scripts/sync_check.py --version test --layout article_bc --tokenizer word
 
   retrieval-gate:
     name: Retrieval gate (placeholder)
@@ -268,6 +318,8 @@ jobs:
           SUPABASE_DEV_URL: ${{ secrets.SUPABASE_DEV_URL }}
           SUPABASE_DEV_ANON_KEY: ${{ secrets.SUPABASE_DEV_ANON_KEY }}
           SUPABASE_DEV_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_DEV_SERVICE_ROLE_KEY }}
+          DEV_QDRANT_URL: ${{ secrets.DEV_QDRANT_URL }}
+          DEV_QDRANT_API_KEY: ${{ secrets.DEV_QDRANT_API_KEY }}
         run: uv run --locked --project api pytest -q api/integration_tests
 
   deploy-api:

@@ -1,0 +1,74 @@
+"""Supabase Storage adapter for the ``ObjectStore`` port. The only module that imports
+``supabase`` / ``storage3`` (guarded by ``tests/test_boundary.py``).
+
+``storage3`` lists one folder level per call, paged by ``limit``/``offset``; folders come back
+with ``id: None``. The port returns full paths so callers can hand them straight to ``remove``.
+"""
+from __future__ import annotations
+
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from typing import Any
+
+import httpx
+from storage3.exceptions import StorageException
+
+from rag.ports import ObjectStoreUnavailable, StoredObject
+
+PAGE_SIZE = 100
+REMOVE_BATCH = 100
+
+
+def connect(url: str, service_role_key: str, bucket: str) -> "SupabaseObjectStore":
+    from supabase import create_client
+
+    return SupabaseObjectStore(create_client(url, service_role_key).storage.from_(bucket))
+
+
+@contextmanager
+def _mapped_errors() -> Iterator[None]:
+    try:
+        yield
+    except (StorageException, httpx.HTTPError) as exc:
+        raise ObjectStoreUnavailable(f"{type(exc).__name__}: {' '.join(str(exc).split())}") from exc
+
+
+def _parse_time(raw: str) -> datetime:
+    parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+class SupabaseObjectStore:
+    def __init__(self, bucket_api: Any) -> None:
+        """``bucket_api`` is ``client.storage.from_(bucket)`` (or a stub with ``list``/``remove``)."""
+        self._bucket = bucket_api
+
+    def list(self, prefix: str) -> list[StoredObject]:
+        folder = prefix.strip("/")
+        seen: set[str] = set()
+        out: list[StoredObject] = []
+        offset = 0
+        with _mapped_errors():
+            while True:
+                page = self._bucket.list(
+                    folder,
+                    {"limit": PAGE_SIZE, "offset": offset, "sortBy": {"column": "created_at", "order": "asc"}},
+                )
+                for entry in page:
+                    name, created = entry.get("name"), entry.get("created_at")
+                    if entry.get("id") is None or not name or not created:
+                        continue  # folder entry, or no age to judge by
+                    full = f"{folder}/{name}" if folder else name
+                    if full in seen:
+                        continue
+                    seen.add(full)
+                    out.append(StoredObject(full, _parse_time(created)))
+                if len(page) < PAGE_SIZE:
+                    return out
+                offset += PAGE_SIZE
+
+    def remove(self, paths: Sequence[str]) -> None:
+        with _mapped_errors():
+            for start in range(0, len(paths), REMOVE_BATCH):
+                self._bucket.remove(list(paths[start : start + REMOVE_BATCH]))

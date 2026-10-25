@@ -153,7 +153,7 @@ EXPECTED_TIMEOUTS = {
     "unit": 30,
     "contract": 15,
     "data-gates": 15,
-    "index-sync": 5,
+    "index-sync": 15,
     "retrieval-gate": 5,
     "integration": 15,
     "deploy-api": 30,
@@ -400,6 +400,8 @@ def test_integration_job_migrates_dev_before_testing_with_step_scoped_secrets():
         "SUPABASE_DEV_URL",
         "SUPABASE_DEV_ANON_KEY",
         "SUPABASE_DEV_SERVICE_ROLE_KEY",
+        "DEV_QDRANT_URL",
+        "DEV_QDRANT_API_KEY",
     ):
         assert f"{secret}: ${{{{ secrets.{secret} }}}}" in steps[tests], secret
     install = steps[names.index("Install api dependencies")]
@@ -430,3 +432,22 @@ def test_service_role_scan_runs_after_the_web_build_and_the_prebuilt_output():
         "scripts/check_service_role.py --build .vercel/output --env-file .vercel/.env.production.local"
         in step
     )
+
+
+def test_index_sync_job_rebuilds_then_requires_a_clean_sync_and_never_skips():
+    lines = job_sections(workflow_text())["index-sync"]
+    text = "\n".join(lines)
+    assert "SKIP" not in text and "continue-on-error" not in text
+    assert not re.search(r"^\s+if:", text, re.MULTILINE)
+    assert "pgvector/pgvector:0.8.7-pg16" in text and "qdrant/qdrant:v1.19.2" in text
+    assert 'python-version: "3.12"' in text and "APP_ENV: test" in text
+    steps = job_steps(lines)
+
+    def position(fragment: str) -> int:
+        return next(i for i, step in enumerate(steps) if fragment in step)
+
+    ready, migrate = position("/readyz"), position("scripts/migrate.py")
+    seed, rebuild, check = position("testing.index_fixture seed"), position("scripts/rebuild_index.py"), position("scripts/sync_check.py")
+    assert ready < rebuild and migrate < seed < rebuild < check
+    assert "--version test" in steps[rebuild] and "--version test" in steps[check]
+    assert "secrets." not in text, "index-sync needs no secrets"

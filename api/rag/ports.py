@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from typing import NamedTuple, Protocol
 from uuid import UUID
 
@@ -81,6 +81,12 @@ class SearchIndexUnavailable(Exception):
     """The index could not be reached (timeout, connect error, 5xx)."""
 
     code = "search_index_unavailable"
+
+
+class ObjectStoreUnavailable(Exception):
+    """The object store could not be reached (timeout, connect error, API error)."""
+
+    code = "object_store_unavailable"
 
 
 class CollectionConfigMismatch(Exception):
@@ -204,6 +210,14 @@ class SnapshotRef:
     checksum: str | None
 
 
+@dataclass(frozen=True)
+class StoredObject:
+    """``name`` is the full path inside the bucket (``documents/<doc_id>.pdf``)."""
+
+    name: str
+    created_at: datetime  # timezone-aware
+
+
 # --------------------------------------------------------------------------- #
 # Ports
 # --------------------------------------------------------------------------- #
@@ -231,11 +245,23 @@ class SearchIndex(Protocol):
 
     def payloads(self, collection: str, doc_id: UUID | None = None) -> dict[UUID, PointPayload]: ...
 
+    def scan_payloads(self, collection: str, doc_id: UUID | None = None) -> dict[UUID, dict]:
+        """Raw payload dicts (all points, or one document's); never parses, so a malformed
+        payload cannot abort a sync check."""
+
     def create_snapshot(self, collection: str) -> SnapshotRef: ...
 
     def collection_metadata(self, collection: str) -> dict: ...
 
     def set_collection_metadata(self, collection: str, metadata: dict) -> None: ...
+
+
+class ObjectStore(Protocol):
+    def list(self, prefix: str) -> list[StoredObject]:
+        """Files directly under ``prefix`` (no folders, no duplicates), oldest first."""
+
+    def remove(self, paths: Sequence[str]) -> None:
+        """Delete by full path; raises :class:`ObjectStoreUnavailable` on a store error."""
 
 
 class Embedder(Protocol):

@@ -127,3 +127,21 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2a-searchindex-port-qdrant-adapter-schema-embedder-foundation.md`
   summary: Story 2.9a must reuse `rag.ports.parse_collection_name`'s version regex (`VERSION_RE`) for frozen version names instead of defining its own.
   evidence: Owner naming decision 2026-10-24 (collection names are `{version}__{layout}__{tokenizer}`; frozen-version names must also be valid collection versions and never contain `__`).
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
+  summary: Story 2.6a must store uploaded PDFs at `documents/{doc_id}.pdf` in the `STORAGE_BUCKET` (default `rag-corpus-store`); the Storage orphan purge only recognises that key grammar. Epics 2.6a pins no key: owner to amend the epics.
+  evidence: Story 2.2b purge_storage_orphans deletes only `documents/{doc_id}.pdf` objects older than 24 h whose doc_id has no `documents` row; any other key is reported and never deleted.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
+  summary: Stories 2.3a/2.4 must write the `corpus_versions` row (k1, b, avgdl > 0) for a version/layout/tokenizer before indexing it; `rebuild_index` never writes it.
+  evidence: rebuild exits 2 with `corpus_version_missing` (no row while chunks exist) or `avgdl_not_computed` (avgdl 0 while some dl > 0); BM25 weights cannot be recomputed without them.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
+  summary: Story 2.9b must widen the `index_sync.ALLOWED_VERSIONS` allow-list (dev/test/live) to frozen versions behind the fingerprint check, and add exit 5 `fingerprint_mismatch` to both CLIs.
+  evidence: Story 2.2b exits 2 `frozen_version_unsupported` for any other version; `EXIT_FINGERPRINT_MISMATCH = 5` is reserved in rag/index_sync.py.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
+  summary: The dev integration check (`test_index_sync_dev.py`) rebuilds `test__article_bc__word` from the whole dev `chunks` table and `seed` overwrites the dev `test` corpus_versions avgdl; once Story 2.4 seeds the corpus into dev, scope the check to fixture docs or give it an isolated version.
+  evidence: `chunks` carry no version column, so `rebuild --version test` indexes every ready/tombstoned dev chunk; `index_fixture.seed` upserts `corpus_versions(test, *, word)` with fixture-only avgdl and `purge` never restores it.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
+  summary: Story 2.3a must commit a chunk's `chunks` row before upserting its Qdrant point, otherwise `sync_check --purge-orphans --doc-id <processing doc>` can delete live staging points as orphans (unverified until 2.3a exists).
+  evidence: `purge_orphan_points` in doc_id mode deletes every scanned point of that doc whose chunk_id has no `chunks` row; settle by checking 2.3a's write order or adding a processing-doc test there.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
+  summary: Verify `SupabaseObjectStore.list/remove` against a live Supabase Storage bucket (folder entries `id: None`, `created_at` format, offset paging, per-object remove results) before the first real `--purge-orphans` run.
+  evidence: Only a hand-written stub covers the storage3 response shape; no integration test uploads and purges a throwaway object (unverified, medium if wrong: a silent no-op or a crash on the destructive path).

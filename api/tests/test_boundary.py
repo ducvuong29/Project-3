@@ -1,7 +1,8 @@
 """AD-7 import-boundary scan over the ``api/`` package.
 
 Within ``api/``, only ``api/rag/text.py`` may import ``underthesea`` or
-``unicodedata``, only files under ``api/adapters/`` may import ``qdrant_client``, and
+``unicodedata``, only files under ``api/adapters/`` may import ``qdrant_client``, only files
+under ``api/adapters/object_store/`` may import ``supabase`` or ``storage3``, and
 no ``api/`` product module may import the frozen ``work`` tooling. The scan covers ``api/**/*.py`` (skipping dot-directories and the
 ``tests/``/``integration_tests/`` roots), not other trees. It is AST-based, so
 comments and docstrings that mention these names are ignored, and it follows
@@ -25,6 +26,8 @@ ALLOWED_IMPORTERS = {
     "underthesea": ("rag/text.py",),
     "unicodedata": ("rag/text.py",),
     "qdrant_client": ("adapters/",),
+    "supabase": ("adapters/object_store/",),
+    "storage3": ("adapters/object_store/",),
 }
 FORBIDDEN_ROOTS = tuple(ALLOWED_IMPORTERS)
 WORK_ROOT = "work"
@@ -197,3 +200,39 @@ def test_scan_text_module_allowance_is_one_file_not_a_prefix(tmp_path):
     (tmp_path / "rag" / "text.py").write_text("import unicodedata\n", encoding="utf-8")
     (tmp_path / "rag" / "text.py.bak.py").write_text("import unicodedata\n", encoding="utf-8")
     assert _violations(tmp_path) == [("rag/text.py.bak.py", "unicodedata")]
+
+
+def test_object_store_adapter_really_imports_supabase_and_storage3():
+    adapter = API_ROOT / "adapters" / "object_store" / "supabase.py"
+    roots = {_root(module) for module in _imported_modules(adapter)}
+    assert {"supabase", "storage3"} <= roots
+
+
+def test_scan_allows_supabase_and_storage3_only_under_the_object_store_adapter(tmp_path):
+    (tmp_path / "adapters" / "object_store").mkdir(parents=True)
+    (tmp_path / "adapters" / "object_store" / "supabase.py").write_text(
+        "from supabase import create_client\nimport storage3\n", encoding="utf-8")
+    (tmp_path / "adapters" / "search_index").mkdir()
+    (tmp_path / "adapters" / "search_index" / "x.py").write_text("import supabase\n", encoding="utf-8")
+    (tmp_path / "rag").mkdir()
+    (tmp_path / "rag" / "y.py").write_text("from storage3.exceptions import StorageException\n", encoding="utf-8")
+    assert _violations(tmp_path) == [
+        ("adapters/search_index/x.py", "supabase"),
+        ("rag/y.py", "storage3.exceptions"),
+    ]
+
+
+SYNC_SOURCES = (
+    API_ROOT / "rag" / "index_sync.py",
+    API_ROOT.parent / "scripts" / "sync_check.py",
+    API_ROOT.parent / "scripts" / "rebuild_index.py",
+)
+SYNC_FORBIDDEN = ("rag.stages", "rag.pipeline", "pipeline", "adapters.embed")
+
+
+def test_sync_and_rebuild_code_imports_no_stage_pipeline_or_embedder():
+    for path in SYNC_SOURCES:
+        modules = _imported_modules(path)
+        assert modules, path
+        bad = [m for m in modules if any(m == f or m.startswith(f + ".") for f in SYNC_FORBIDDEN)]
+        assert bad == [], (path.name, bad)

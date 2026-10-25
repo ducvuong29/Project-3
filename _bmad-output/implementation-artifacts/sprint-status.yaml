@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-21-2026 23:21
-last_updated: 10-25-2026 12:00
+last_updated: 10-25-2026 18:24
 project: RAG
 project_key: NOKEY
 tracking_system: file-system
@@ -49,7 +49,7 @@ development_status:
   2-1a-text-utilities-article-index-text-layer-gate: done
   2-1b-legal-structure-chunker: review
   2-2a-searchindex-port-qdrant-adapter-schema-embedder-foundation: review
-  2-2b-sync-check-rebuild: backlog
+  2-2b-sync-check-rebuild: review
   2-3a-ingest-worker-stages: backlog
   2-3b-ingest-verify-ready-replacement-cleanup: backlog
   2-4-seed-the-49-document-corpus: backlog

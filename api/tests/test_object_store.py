@@ -1,0 +1,119 @@
+"""Supabase Storage adapter for the ObjectStore port, against a stub storage client."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+import httpx
+import pytest
+from storage3.exceptions import StorageApiError
+
+from adapters.object_store import supabase as mod
+from adapters.object_store.supabase import SupabaseObjectStore
+from rag.ports import ObjectStoreUnavailable
+
+
+def entry(name: str, created: str | None = "2026-10-24T08:30:00.123456Z", *, folder: bool = False) -> dict:
+    return {"name": name, "id": None if folder else f"id-{name}", "created_at": created}
+
+
+class StubBucket:
+    def __init__(self, entries: list[dict]) -> None:
+        self.entries, self.list_calls, self.removed = entries, [], []
+
+    def list(self, path, options):
+        self.list_calls.append((path, options))
+        return self.entries[options["offset"] : options["offset"] + options["limit"]]
+
+    def remove(self, paths):
+        self.removed.append(paths)
+
+
+@pytest.fixture(autouse=True)
+def small_pages(monkeypatch):
+    monkeypatch.setattr(mod, "PAGE_SIZE", 3)
+    monkeypatch.setattr(mod, "REMOVE_BATCH", 2)
+
+
+def test_list_pages_until_a_short_page_and_returns_full_paths():
+    bucket = StubBucket([entry(f"{i}.pdf") for i in range(7)])
+    objects = SupabaseObjectStore(bucket).list("documents")
+    assert [o.name for o in objects] == [f"documents/{i}.pdf" for i in range(7)]
+    assert [c[1]["offset"] for c in bucket.list_calls] == [0, 3, 6]
+    assert all(c[0] == "documents" and c[1]["limit"] == 3 for c in bucket.list_calls)
+    assert bucket.list_calls[0][1]["sortBy"] == {"column": "created_at", "order": "asc"}
+
+
+def test_a_full_last_page_costs_one_more_call_that_ends_the_listing():
+    bucket = StubBucket([entry(f"{i}.pdf") for i in range(6)])
+    assert len(SupabaseObjectStore(bucket).list("documents/")) == 6
+    assert [c[1]["offset"] for c in bucket.list_calls] == [0, 3, 6]
+
+
+def test_folders_are_skipped_and_duplicate_names_collapse():
+    bucket = StubBucket([entry("a.pdf"), entry("sub", None, folder=True), entry("a.pdf"), entry("b.pdf")])
+    assert [o.name for o in SupabaseObjectStore(bucket).list("documents")] == ["documents/a.pdf", "documents/b.pdf"]
+
+
+def test_entries_without_a_timestamp_are_never_returned():
+    bucket = StubBucket([entry("a.pdf", None), entry("b.pdf")])
+    assert [o.name for o in SupabaseObjectStore(bucket).list("documents")] == ["documents/b.pdf"]
+
+
+def test_z_timestamps_become_timezone_aware_utc():
+    [obj] = SupabaseObjectStore(StubBucket([entry("a.pdf", "2026-10-24T08:30:00.123456Z")])).list("documents")
+    assert obj.created_at == datetime(2026, 10, 24, 8, 30, 0, 123456, tzinfo=timezone.utc)
+    [naive] = SupabaseObjectStore(StubBucket([entry("a.pdf", "2026-10-24T08:30:00")])).list("documents")
+    assert naive.created_at.tzinfo is not None
+
+
+def test_remove_gets_full_paths_in_batches():
+    bucket = StubBucket([])
+    SupabaseObjectStore(bucket).remove([f"documents/{i}.pdf" for i in range(5)])
+    assert bucket.removed == [["documents/0.pdf", "documents/1.pdf"], ["documents/2.pdf", "documents/3.pdf"], ["documents/4.pdf"]]
+
+
+@pytest.mark.parametrize(
+    "error",
+    [StorageApiError("down", "Unavailable", 503), httpx.ConnectError("refused"), httpx.ReadTimeout("slow")],
+    ids=["5xx", "connect", "timeout"],
+)
+def test_store_errors_become_unavailable(error):
+    class Boom:
+        def list(self, *a, **k):
+            raise error
+
+        def remove(self, *a, **k):
+            raise error
+
+    store = SupabaseObjectStore(Boom())
+    with pytest.raises(ObjectStoreUnavailable) as info:
+        store.list("documents")
+    assert info.value.code == "object_store_unavailable"
+    with pytest.raises(ObjectStoreUnavailable):
+        store.remove(["documents/x.pdf"])
+
+
+def test_connect_builds_the_client_with_url_key_then_selects_the_bucket(monkeypatch):
+    import supabase
+
+    bucket = StubBucket([])
+    calls = []
+
+    class Storage:
+        def from_(self, name):
+            calls.append(("from_", name))
+            return bucket
+
+    class Client:
+        storage = Storage()
+
+    def create_client(url, key):
+        calls.append(("create_client", url, key))
+        return Client()
+
+    monkeypatch.setattr(supabase, "create_client", create_client)
+    store = mod.connect("https://abc.supabase.co", "service-key", "my-bucket")
+    assert calls == [("create_client", "https://abc.supabase.co", "service-key"), ("from_", "my-bucket")]
+    store.remove(["documents/a.pdf"])
+    assert bucket.removed == [["documents/a.pdf"]]

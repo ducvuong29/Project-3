@@ -31,6 +31,7 @@ from rag.ports import (
 REQUEST_TIMEOUT_S = 30
 UPSERT_BATCH = 256
 SCROLL_BATCH = 256
+DELETE_BATCH = 500
 
 KEYWORD_INDEXES = ("domain", "doc_id", "lifecycle")
 DATETIME_INDEXES = ("effective_date", "expiry_date")
@@ -218,7 +219,12 @@ class QdrantIndex:
     ) -> None:
         selector = _selector(doc_id, ids)
         with _mapped_errors():
-            self._client.delete(collection, points_selector=selector, wait=True)
+            if ids is None:
+                self._client.delete(collection, points_selector=selector, wait=True)
+                return
+            for start in range(0, len(ids), DELETE_BATCH):
+                batch = models.PointIdsList(points=[str(i) for i in ids[start : start + DELETE_BATCH]])
+                self._client.delete(collection, points_selector=batch, wait=True)
 
     # -- reads ------------------------------------------------------------ #
     def count(self, collection: str, filter: SearchFilter | None = None) -> int:
@@ -243,6 +249,24 @@ class QdrantIndex:
                 )
                 for record in records:
                     out[UUID(str(record.id))] = PointPayload.from_dict(record.payload or {})
+                if offset is None:
+                    return out
+
+    def scan_payloads(self, collection: str, doc_id: UUID | None = None) -> dict[UUID, dict]:
+        out: dict[UUID, dict] = {}
+        offset = None
+        with _mapped_errors():
+            while True:
+                records, offset = self._client.scroll(
+                    collection,
+                    scroll_filter=_doc_filter(doc_id) if doc_id is not None else None,
+                    limit=SCROLL_BATCH,
+                    offset=offset,
+                    with_payload=True,
+                    with_vectors=False,
+                )
+                for record in records:
+                    out[UUID(str(record.id))] = dict(record.payload or {})
                 if offset is None:
                     return out
 

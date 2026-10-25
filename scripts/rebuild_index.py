@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Rebuild a Qdrant collection from Supabase (no embedding calls), then run the full sync check.
+
+    uv run --project api python scripts/rebuild_index.py --version test [--layout article_bc]
+        [--tokenizer word]
+
+Creates the collection if missing (never drops it), upserts every expected point (`ready` and
+tombstone `retired`; in-flight `processing` documents are left alone) and deletes the points
+that should not exist. Dense vectors come from `chunks.dense`, sparse vectors from
+`chunk_terms` + the version's BM25 parameters. The sync diff JSON is printed to stdout.
+Exit codes as in scripts/sync_check.py (0 ok, 1 drift remains, 2 invalid input or
+precondition, 4 unavailable, 5 reserved). Errors: one stderr line `rebuild_index: <code>: <message>`.
+
+Environment: DATABASE_URL, QDRANT_URL, QDRANT_API_KEY, APP_ENV.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from collections.abc import Callable, Mapping
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "api"))
+
+from adapters.search_index.qdrant import QdrantIndex, connect  # noqa: E402
+from config.models import load_models_config  # noqa: E402
+from config.settings import load_settings  # noqa: E402
+from rag import index_sync  # noqa: E402
+from rag.ports import LAYOUTS, TOKENIZERS  # noqa: E402
+
+SCRIPT = "rebuild_index"
+
+
+def main(
+    argv: list[str] | None = None,
+    environ: Mapping[str, str] | None = None,
+    make_index: Callable[[str, str | None], QdrantIndex] | None = None,
+    open_db: Callable[[str], object] | None = None,
+) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--version", required=True)
+    parser.add_argument("--layout", default="article_bc", choices=LAYOUTS)
+    parser.add_argument("--tokenizer", default="word", choices=TOKENIZERS)
+    args = parser.parse_args(argv)
+    env = os.environ if environ is None else environ
+
+    try:
+        target = index_sync.resolve_target(load_settings(env), args.version, args.layout, args.tokenizer)
+        dimension = load_models_config().dimension
+        url = index_sync.require_env(env, "QDRANT_URL")
+        dsn = index_sync.require_env(env, "DATABASE_URL")
+        index = (make_index or (lambda u, k: QdrantIndex(connect(u, k))))(url, env.get("QDRANT_API_KEY"))
+        with (open_db or index_sync.open_readonly)(dsn) as conn:
+            result = index_sync.rebuild(conn, index, target, dimension)
+            print(
+                f"{SCRIPT}: rebuilt {target.collection}: upserted {result.upserted}, deleted {result.deleted}",
+                file=sys.stderr,
+            )
+            drift = index_sync.diff(conn, index, target.collection, target.layout)
+    except Exception as exc:  # noqa: BLE001 - every failure becomes one line and an exit code
+        exit_code, code, message = index_sync.classify(exc)
+        print(f"{SCRIPT}: {code}: {message}", file=sys.stderr)
+        return exit_code
+    print(json.dumps(drift.to_json(), ensure_ascii=False, indent=2))
+    return index_sync.EXIT_OK if drift.is_clean() else index_sync.EXIT_DIFF
+
+
+if __name__ == "__main__":
+    sys.exit(main())

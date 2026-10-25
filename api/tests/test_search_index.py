@@ -218,6 +218,33 @@ def test_delete_by_ids_and_by_doc_and_payload_readback(index: FakeSearchIndex) -
     assert set(index.payloads(SPEC.name)) == {a2.chunk_id}
 
 
+def test_scan_payloads_returns_raw_dicts_even_when_a_payload_is_malformed(index: FakeSearchIndex) -> None:
+    good = point(DOC_A, [1, 0, 0, 0])
+    index.upsert(SPEC.name, [good])
+    bad_id = uuid.uuid4()
+    index._client.upsert(SPEC.name, points=[models.PointStruct(
+        id=str(bad_id), vector={"dense": [0, 1, 0, 0]}, payload={"doc_id": str(DOC_B), "lifecycle": "ready"})])
+    with pytest.raises(KeyError):
+        index.payloads(SPEC.name)
+    raw = index.scan_payloads(SPEC.name)
+    assert raw[good.chunk_id] == good.payload.to_dict()
+    assert raw[bad_id] == {"doc_id": str(DOC_B), "lifecycle": "ready"}
+    assert set(index.scan_payloads(SPEC.name, doc_id=DOC_B)) == {bad_id}
+
+
+def test_delete_by_ids_is_batched_by_500() -> None:
+    client = MagicMock(wraps=QdrantClient(":memory:"))
+    idx = QdrantIndex(client)
+    idx.ensure_collection(SPEC)
+    client.reset_mock()
+    idx.delete(SPEC.name, ids=[uuid.uuid4() for _ in range(1201)])
+    sizes = [len(c.kwargs["points_selector"].points) for c in client.delete.call_args_list]
+    assert sizes == [500, 500, 201]
+    client.reset_mock()
+    idx.delete(SPEC.name, ids=[])
+    client.delete.assert_not_called()
+
+
 # --------------------------------------------------------------------------- #
 # Payload shape, RETRY
 # --------------------------------------------------------------------------- #
@@ -458,6 +485,7 @@ CALLS = {
     "delete": lambda i: i.delete(SPEC.name, doc_id=DOC_A),
     "count": lambda i: i.count(SPEC.name),
     "payloads": lambda i: i.payloads(SPEC.name),
+    "scan_payloads": lambda i: i.scan_payloads(SPEC.name),
     "snapshot": lambda i: i.create_snapshot(SPEC.name),
     "metadata": lambda i: i.collection_metadata(SPEC.name),
     "set_metadata": lambda i: i.set_collection_metadata(SPEC.name, {"a": 1}),
