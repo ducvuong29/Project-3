@@ -145,3 +145,18 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
   summary: Verify `SupabaseObjectStore.list/remove` against a live Supabase Storage bucket (folder entries `id: None`, `created_at` format, offset paging, per-object remove results) before the first real `--purge-orphans` run.
   evidence: Only a hand-written stub covers the storage3 response shape; no integration test uploads and purges a throwaway object (unverified, medium if wrong: a silent no-op or a crash on the destructive path).
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
+  summary: Run the deployed-job smoke for the Cloud Run Job `ingest` — insert a queued row and `gcloud run jobs execute ingest` against the real deployed image — once Story 3.1 lands the real embedder.
+  evidence: Story 2.3a smoke AC requires the deployed job to run all stages including embed; only FakeEmbedder exists until 3.1, so the CI smoke runs the entrypoint locally and the demo-phase deployed smoke is deferred (owner decision 2026-10-25, option A).
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
+  summary: Sync the planning docs with the owner-approved smoke renegotiation — epics.md 2.3a AC "Cloud Run Job ingest đã deploy image thật" and the spine still carry the deployed-image smoke, which now runs at demo phase after Story 3.1 (owner decision 2026-10-25, option A).
+  evidence: The decision is recorded in spec 2.3a's frozen block and deferred-work.md, but AGENTS.md requires compass/PRD/ADs/epics to be updated together when a decision changes; editing planning docs is an owner action.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
+  summary: Decide retention for terminal `ingest_jobs` rows (`done`/`failed`) — no epic story owns a purge, and the table accumulates forever.
+  evidence: Review pass 1 finding BH-6: the story adds the table with no retention path; a purge (like the pipeline_log policy in the spine) needs an owner decision or an epic-level story.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
+  summary: Assign `scripts/run_pending_ingest.py` (named in the spine repository layout, L414) to a story — no epic story creates it.
+  evidence: Review pass 1 finding BH-12: the spine lists the script but the epics never assign it; without it, an infra-failed job row is only retried when the next upload happens to invoke the job.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
+  summary: Add `api/db/migrations/0005_corpus_schema.sql` to `tests/test_repo_layout.py` REQUIRED_FILES — the corpus-schema migration itself is unguarded (0001–0004 and 0006 are pinned, 0005 is not).
+  evidence: Review pass 1 finding BH-20: pre-existing hole from 2.2a; the layout guard passes even if 0005 is deleted.

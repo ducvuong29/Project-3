@@ -236,3 +236,29 @@ def test_sync_and_rebuild_code_imports_no_stage_pipeline_or_embedder():
         assert modules, path
         bad = [m for m in modules if any(m == f or m.startswith(f + ".") for f in SYNC_FORBIDDEN)]
         assert bad == [], (path.name, bad)
+
+
+INGEST_SOURCES = (
+    API_ROOT / "rag" / "ingest" / "stages.py",
+    API_ROOT / "rag" / "ingest" / "worker.py",
+)
+INGEST_FORBIDDEN = (
+    "adapters",
+    "rag.stages",
+    "rag.pipeline",
+    "pipeline",
+    "work",
+    "qdrant_client",
+    "supabase",
+    "storage3",
+    "underthesea",
+)
+
+
+def test_ingest_worker_and_stages_import_only_ports_not_adapters_or_pipelines():
+    for path in INGEST_SOURCES:
+        assert path.is_file(), path
+        modules = _imported_modules(path)
+        assert modules, path
+        bad = [m for m in modules if any(m == f or m.startswith(f + ".") for f in INGEST_FORBIDDEN)]
+        assert bad == [], (path.name, bad)

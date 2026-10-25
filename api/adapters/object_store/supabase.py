@@ -68,6 +68,10 @@ class SupabaseObjectStore:
                     return out
                 offset += PAGE_SIZE
 
+    def download(self, path: str) -> bytes:
+        with _mapped_errors():
+            return self._bucket.download(path)
+
     def remove(self, paths: Sequence[str]) -> None:
         with _mapped_errors():
             for start in range(0, len(paths), REMOVE_BATCH):

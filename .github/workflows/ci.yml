@@ -466,10 +466,26 @@ jobs:
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
-          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+          PROD_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
         run: |
-          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
-          gcloud run jobs deploy ingest --image "$IMAGE" --region asia-southeast1 --quiet
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_SUPABASE_URL" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          case "${PROD_DATABASE_URL}${PROD_SUPABASE_URL}" in
+            *"~"*) echo "FAIL — production env values must not contain '~' (the --set-env-vars delimiter)"; exit 1 ;;
+          esac
+          # PYTHONPATH comes from the image's ENV (api/Dockerfile), never the job env.
+          ENV_VARS="APP_ENV=prod~DATABASE_URL=${PROD_DATABASE_URL}~SUPABASE_URL=${PROD_SUPABASE_URL}~STORAGE_BUCKET=rag-corpus-store"
+          # --max-retries=0: a retry while the row's lease is live would claim nothing and
+          # exit 0, masking a failure. The task timeout must exceed the 300 s lease.
+          gcloud run jobs deploy ingest \
+            --image "$IMAGE" \
+            --region asia-southeast1 \
+            --command=python \
+            --args=-m,rag.ingest.worker \
+            --set-env-vars "^~^${ENV_VARS}" \
+            --set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest" \
+            --max-retries=0 \
+            --task-timeout=900s \
+            --quiet
 
   deploy-web:
     name: Deploy web (Vercel)

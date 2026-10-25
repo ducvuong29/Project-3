@@ -18,12 +18,16 @@ def entry(name: str, created: str | None = "2026-10-24T08:30:00.123456Z", *, fol
 
 
 class StubBucket:
-    def __init__(self, entries: list[dict]) -> None:
+    def __init__(self, entries: list[dict], blobs: dict[str, bytes] | None = None) -> None:
         self.entries, self.list_calls, self.removed = entries, [], []
+        self.blobs = dict(blobs or {})
 
     def list(self, path, options):
         self.list_calls.append((path, options))
         return self.entries[options["offset"] : options["offset"] + options["limit"]]
+
+    def download(self, path):
+        return self.blobs[path]
 
     def remove(self, paths):
         self.removed.append(paths)
@@ -73,6 +77,20 @@ def test_remove_gets_full_paths_in_batches():
     assert bucket.removed == [["documents/0.pdf", "documents/1.pdf"], ["documents/2.pdf", "documents/3.pdf"], ["documents/4.pdf"]]
 
 
+def test_download_returns_the_object_bytes():
+    bucket = StubBucket([], {"documents/a.pdf": b"%PDF-1.7 bytes"})
+    assert SupabaseObjectStore(bucket).download("documents/a.pdf") == b"%PDF-1.7 bytes"
+
+
+def test_a_missing_download_is_mapped_to_unavailable():
+    class Missing:
+        def download(self, path):
+            raise StorageApiError("not found", "Not Found", 404)
+
+    with pytest.raises(ObjectStoreUnavailable):
+        SupabaseObjectStore(Missing()).download("documents/missing.pdf")
+
+
 @pytest.mark.parametrize(
     "error",
     [StorageApiError("down", "Unavailable", 503), httpx.ConnectError("refused"), httpx.ReadTimeout("slow")],
@@ -83,6 +101,9 @@ def test_store_errors_become_unavailable(error):
         def list(self, *a, **k):
             raise error
 
+        def download(self, *a, **k):
+            raise error
+
         def remove(self, *a, **k):
             raise error
 
@@ -90,6 +111,8 @@ def test_store_errors_become_unavailable(error):
     with pytest.raises(ObjectStoreUnavailable) as info:
         store.list("documents")
     assert info.value.code == "object_store_unavailable"
+    with pytest.raises(ObjectStoreUnavailable):
+        store.download("documents/x.pdf")
     with pytest.raises(ObjectStoreUnavailable):
         store.remove(["documents/x.pdf"])
 

@@ -14,6 +14,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PYTHON=3.12 \
     GIT_COMMIT="${GIT_COMMIT}" \
+    PYTHONPATH=/app/api \
     PATH="/app/.venv/bin:$PATH"
 
 COPY --from=uv /uv /uvx /bin/

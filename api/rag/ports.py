@@ -260,6 +260,9 @@ class ObjectStore(Protocol):
     def list(self, prefix: str) -> list[StoredObject]:
         """Files directly under ``prefix`` (no folders, no duplicates), oldest first."""
 
+    def download(self, path: str) -> bytes:
+        """The object's bytes; raises :class:`ObjectStoreUnavailable` when missing or on a store error."""
+
     def remove(self, paths: Sequence[str]) -> None:
         """Delete by full path; raises :class:`ObjectStoreUnavailable` on a store error."""
 

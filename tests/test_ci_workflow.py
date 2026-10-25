@@ -197,8 +197,12 @@ def test_every_deploy_action_skips_with_a_reason_when_secrets_are_absent():
             step = by_name[name]
             assert "SKIP — " in step and "exit 0" in step, f"{job}/{name}: missing guard"
             if job == "deploy-api":
-                for secret in ("GCP_SA_KEY", "PROD_DATABASE_URL", "PROD_CORS_ORIGINS"):
+                for secret in ("GCP_SA_KEY", "PROD_DATABASE_URL"):
                     assert secret in step, f"{name}: guard must include {secret}"
+                if name == "Deploy ingest job":
+                    assert "PROD_SUPABASE_URL" in step, f"{name}: guard must include PROD_SUPABASE_URL"
+                else:
+                    assert "PROD_CORS_ORIGINS" in step, f"{name}: guard must include PROD_CORS_ORIGINS"
             else:
                 assert "VERCEL_TOKEN" in step, name
 
@@ -352,6 +356,24 @@ def test_deploy_api_migrates_builds_smokes_and_promotes_in_order():
     assert migrations < build < smoke < promote < ingest
     update_steps = [index for index, step in enumerate(steps) if "update-traffic" in step]
     assert update_steps == [promote]
+
+
+def test_deploy_ingest_job_runs_the_worker_with_env_secrets_and_no_retries():
+    step = {step_name(step): step for step in _deploy_api_steps()}["Deploy ingest job"]
+    assert "--command=python" in step
+    assert "--args=-m,rag.ingest.worker" in step
+    assert (
+        'ENV_VARS="APP_ENV=prod~DATABASE_URL=${PROD_DATABASE_URL}'
+        '~SUPABASE_URL=${PROD_SUPABASE_URL}~STORAGE_BUCKET=rag-corpus-store"'
+    ) in step
+    assert '--set-env-vars "^~^${ENV_VARS}"' in step
+    assert '--set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest"' in step
+    assert "--max-retries=0" in step
+    assert "--task-timeout=900s" in step
+    assert 'case "${PROD_DATABASE_URL}${PROD_SUPABASE_URL}" in' in step
+    assert "exit 1" in step
+    assert "PROD_SUPABASE_URL" in step
+    assert "PYTHONPATH=" not in step, "the Dockerfile ENV is the single PYTHONPATH source"
 
 
 def test_deploy_service_stages_traffic_allows_public_access_and_rejects_tilde():

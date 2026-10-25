@@ -1,0 +1,6 @@
+# Ingest worker timing. heartbeat_seconds must be < lease_seconds: the heartbeat
+# refreshes the lease while a stage runs, and a killed worker's row is reclaimable
+# only after the lease expires.
+worker:
+  heartbeat_seconds: 30
+  lease_seconds: 300

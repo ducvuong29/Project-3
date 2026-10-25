@@ -4,12 +4,17 @@ from __future__ import annotations
 from collections.abc import Sequence
 from datetime import datetime
 
-from rag.ports import StoredObject
+from rag.ports import ObjectStoreUnavailable, StoredObject
 
 
 class FakeObjectStore:
-    def __init__(self, objects: dict[str, datetime] | None = None) -> None:
+    def __init__(
+        self,
+        objects: dict[str, datetime] | None = None,
+        contents: dict[str, bytes] | None = None,
+    ) -> None:
         self.objects: dict[str, datetime] = dict(objects or {})
+        self.contents: dict[str, bytes] = dict(contents or {})
         self.removed: list[str] = []
 
     def list(self, prefix: str) -> list[StoredObject]:
@@ -21,7 +26,14 @@ class FakeObjectStore:
         ]
         return sorted(found, key=lambda o: o.created_at)
 
+    def download(self, path: str) -> bytes:
+        try:
+            return self.contents[path]
+        except KeyError:
+            raise ObjectStoreUnavailable(f"object {path!r} not found") from None
+
     def remove(self, paths: Sequence[str]) -> None:
         for path in paths:
             self.objects.pop(path, None)
+            self.contents.pop(path, None)
             self.removed.append(path)

@@ -73,6 +73,10 @@ REQUIRED_FILES = (
     "api/app/deps/auth.py",
     "api/config/__init__.py",
     "api/config/settings.py",
+    "api/config/ingest.py",
+    "api/config/ingest.yaml",
+    "api/rag/ingest/stages.py",
+    "api/rag/ingest/worker.py",
     "api/db/migrations/0001_bootstrap.sql",
     "api/db/migrations/0002_alter_bootstrap.sql",
     "api/db/migrations/0003_profiles.sql",
@@ -90,6 +94,7 @@ REQUIRED_FILES = (
     "api/tests/test_public_routes.py",
     "api/integration_tests/test_caller_matrix_dev.py",
     "api/db/migrations/0004_hook_fail_closed_ledger_rls.sql",
+    "api/db/migrations/0006_ingest_jobs_doc_events.sql",
     "api/integration_tests/test_rls_matrix_dev.py",
     "api/integration_tests/test_self_escalation_dev.py",
     "scripts/check_service_role.py",
@@ -362,6 +367,9 @@ def test_dockerfile_builds_the_frozen_api_environment() -> None:
     )
     assert "uvicorn app.main:app" in dockerfile
     assert "PORT" in dockerfile and "8080" in dockerfile
+    assert "PYTHONPATH=/app/api" in dockerfile, (
+        "api/Dockerfile must set PYTHONPATH so the ingest job can run python -m rag.ingest.worker"
+    )
 
 
 def test_web_shell_serves_the_root_route() -> None:
