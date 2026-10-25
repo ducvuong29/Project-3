@@ -2,7 +2,7 @@
 title: 'Story 2.3a: Ingest Worker Stages'
 type: 'feature'
 created: '2026-10-25'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 1
 baseline_commit: '98f405ccfea3677218c477c4686e58a9a12799b9'
