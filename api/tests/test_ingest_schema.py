@@ -15,15 +15,20 @@ from psycopg import errors
 
 # Reused fixtures: DATABASE_URL guard, Supabase stub roles, throwaway schema, migrated DB,
 # rolled-back connection (the ingest tables are public-qualified, like the corpus tables).
-from test_corpus_schema import conn, dimension, migrated  # noqa: F401
+from test_corpus_schema import _doc, conn, dimension, migrated  # noqa: F401
 from test_migrations import _require_database, _supabase_stub, schema  # noqa: F401
 
 TABLE_COLUMNS = {
     "ingest_jobs": {
         "job_id", "doc_id", "state", "stage", "progress", "failure_code", "detail",
         "heartbeat_at", "lease_expires_at", "attempts", "created_at", "updated_at",
+        "test_questions", "replaces_doc_id", "succeeds_law_id", "succeeds_expiry_date",
     },
     "doc_events": {"event_id", "doc_id", "event_type", "actor", "payload", "created_at"},
+    "doc_search_checks": {
+        "check_id", "doc_id", "question", "expected_article", "hit_before", "hit_after",
+        "rank_before", "rank_after", "status", "summary_hits", "summary_total", "checked_at",
+    },
 }
 
 
@@ -76,6 +81,15 @@ def test_event_id_is_a_generated_always_identity(conn: psycopg.Connection) -> No
     assert row == ("YES", "ALWAYS")
 
 
+def test_check_id_is_a_generated_always_identity(conn: psycopg.Connection) -> None:
+    row = conn.execute(
+        "SELECT is_identity, identity_generation FROM information_schema.columns "
+        "WHERE table_schema = 'public' AND table_name = 'doc_search_checks' "
+        "AND column_name = 'check_id'"
+    ).fetchone()
+    assert row == ("YES", "ALWAYS")
+
+
 def test_column_defaults(conn: psycopg.Connection) -> None:
     job_id = _job(conn)
     row = conn.execute(
@@ -118,6 +132,32 @@ def test_progress_check_rejects_out_of_range(conn: psycopg.Connection, progress:
            (uuid.uuid4(), progress))
 
 
+@pytest.mark.parametrize("status", ["stable", "warn"])
+def test_doc_search_checks_status_check_accepts_the_two_values(
+    conn: psycopg.Connection, status: str
+) -> None:
+    conn.execute(
+        "INSERT INTO public.doc_search_checks (doc_id, question, expected_article, "
+        "hit_before, hit_after, status, summary_hits, summary_total) "
+        "VALUES (%s, 'q', '1', true, true, %s, 1, 1)",
+        (_doc(conn), status),
+    )
+
+
+@pytest.mark.parametrize("status", ["ok", "STABLE", "warn ", ""])
+def test_doc_search_checks_status_check_rejects_anything_else(
+    conn: psycopg.Connection, status: str
+) -> None:
+    _fails(
+        conn,
+        errors.CheckViolation,
+        "INSERT INTO public.doc_search_checks (doc_id, question, expected_article, "
+        "hit_before, hit_after, status, summary_hits, summary_total) "
+        "VALUES (%s, 'q', '1', true, true, %s, 1, 1)",
+        (_doc(conn), status),
+    )
+
+
 # --------------------------------------------------------------------------- #
 # RLS and privileges
 # --------------------------------------------------------------------------- #
@@ -125,18 +165,23 @@ def test_rls_is_enabled_with_no_client_policies(conn: psycopg.Connection) -> Non
     rows = conn.execute(
         "SELECT c.relname, c.relrowsecurity FROM pg_class c "
         "JOIN pg_namespace n ON n.oid = c.relnamespace "
-        "WHERE n.nspname = 'public' AND c.relname IN ('ingest_jobs', 'doc_events')"
+        "WHERE n.nspname = 'public' "
+        "AND c.relname IN ('ingest_jobs', 'doc_events', 'doc_search_checks')"
     ).fetchall()
-    assert sorted(rows) == [("doc_events", True), ("ingest_jobs", True)]
+    assert sorted(rows) == [
+        ("doc_events", True),
+        ("doc_search_checks", True),
+        ("ingest_jobs", True),
+    ]
     policies = conn.execute(
         "SELECT count(*) FROM pg_policies WHERE schemaname = 'public' "
-        "AND tablename IN ('ingest_jobs', 'doc_events')"
+        "AND tablename IN ('ingest_jobs', 'doc_events', 'doc_search_checks')"
     ).fetchone()[0]
     assert policies == 0
 
 
 @pytest.mark.parametrize("role", ["anon", "authenticated"])
-@pytest.mark.parametrize("table", ["ingest_jobs", "doc_events"])
+@pytest.mark.parametrize("table", ["ingest_jobs", "doc_events", "doc_search_checks"])
 def test_client_roles_have_no_table_privilege(conn: psycopg.Connection, role: str, table: str) -> None:
     row = conn.execute("SELECT has_table_privilege(%s, %s, 'SELECT,INSERT,UPDATE,DELETE')",
                        (role, f"public.{table}")).fetchone()
@@ -144,10 +189,15 @@ def test_client_roles_have_no_table_privilege(conn: psycopg.Connection, role: st
 
 
 @pytest.mark.parametrize("role", ["anon", "authenticated"])
-def test_client_roles_have_no_sequence_privilege(conn: psycopg.Connection, role: str) -> None:
+@pytest.mark.parametrize(
+    "sequence",
+    ["public.doc_events_event_id_seq", "public.doc_search_checks_check_id_seq"],
+)
+def test_client_roles_have_no_sequence_privilege(
+    conn: psycopg.Connection, role: str, sequence: str
+) -> None:
     row = conn.execute(
-        "SELECT has_sequence_privilege(%s, 'public.doc_events_event_id_seq', 'USAGE,SELECT,UPDATE')",
-        (role,),
+        "SELECT has_sequence_privilege(%s, %s, 'USAGE,SELECT,UPDATE')", (role, sequence)
     ).fetchone()
     assert row == (False,)
 
@@ -156,7 +206,7 @@ def test_client_roles_have_no_sequence_privilege(conn: psycopg.Connection, role:
 def test_client_roles_cannot_read_the_tables(conn: psycopg.Connection, role: str) -> None:
     conn.execute(f"SET ROLE {role}")
     try:
-        for table in ("ingest_jobs", "doc_events"):
+        for table in ("ingest_jobs", "doc_events", "doc_search_checks"):
             with pytest.raises(errors.InsufficientPrivilege):
                 with conn.transaction():
                     conn.execute(f"SELECT * FROM public.{table}")

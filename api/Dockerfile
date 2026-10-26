@@ -27,6 +27,7 @@ COPY api/pyproject.toml ./api/pyproject.toml
 RUN uv sync --frozen --no-dev --project api
 
 COPY api/ ./api/
+COPY corpus/expectations/ ./corpus/expectations/
 
 EXPOSE 8080
 

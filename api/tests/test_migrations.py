@@ -38,7 +38,7 @@ MIGRATIONS_DIR = ROOT / "api" / "db" / "migrations"
 BAD_FIXTURES_DIR = ROOT / "api" / "tests" / "fixtures"
 ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profiles.sql",
     "0004_hook_fail_closed_ledger_rls.sql", "0005_corpus_schema.sql",
-    "0006_ingest_jobs_doc_events.sql",
+    "0006_ingest_jobs_doc_events.sql", "0007_doc_search_checks.sql",
 ]
 
 
@@ -112,7 +112,8 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0004_hook_fail_closed_ledger_rls.sql" in first.stdout
     assert "applied 0005_corpus_schema.sql" in first.stdout
     assert "applied 0006_ingest_jobs_doc_events.sql" in first.stdout
-    assert "applied 6 migration(s)" in first.stdout
+    assert "applied 0007_doc_search_checks.sql" in first.stdout
+    assert "applied 7 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)

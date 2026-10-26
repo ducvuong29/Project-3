@@ -1,4 +1,5 @@
-"""Ingest stages: fetch -> gate -> parse -> chunk -> tokenize -> embed -> persist -> index.
+"""Ingest stages: fetch -> gate -> parse -> chunk -> tokenize -> embed -> persist -> index
+-> verify -> ready, plus the failure-only cleanup.
 
 Every stage is a plain function over the ports and a psycopg connection; the worker wires
 them, records job state and owns the heartbeat. Gate and parse share :func:`run_parse`
@@ -11,9 +12,11 @@ and the row stays reclaimable after its lease expires.
 from __future__ import annotations
 
 import hashlib
+import sys
 import tempfile
 from collections import Counter
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -30,7 +33,10 @@ from rag.ports import (
     ObjectStore,
     ObjectStoreUnavailable,
     PointPayload,
+    SearchFilter,
     SearchIndex,
+    SearchIndexUnavailable,
+    SearchQuery,
     SparseVector,
     parse_collection_name,
 )
@@ -38,6 +44,7 @@ from rag.text import tokenize
 
 from .article_index import ArticleIndex
 from .chunk import Chunk, ChunkConfig, ChunkDocument, chunk
+from .expectations import ArticleCount
 from .parse import IngestFailure, ParseResult, parse_pdf
 from .sparse import Bm25Params, document_vector
 from .vocab import term_ids
@@ -54,6 +61,12 @@ EMBED_FAILED = "embed_failed"
 PERSIST_FAILED = "persist_failed"
 INDEX_FAILED = "index_failed"
 DOCUMENT_NOT_FOUND = "document_not_found"
+EXPECTATION_MISSING = "expectation_missing"
+ARTICLE_COUNT_MISMATCH = "article_count_mismatch"
+SEARCH_INDEX_UNAVAILABLE = "search_index_unavailable"
+VERIFY_FAILED = "verify_failed"
+READY_FAILED = "ready_failed"
+REPLACEMENT_TARGET_INVALID = "replacement_target_invalid"
 
 CONTENT_HASH_MISMATCH_REASON = "mã băm nội dung tệp tải lên không khớp"
 OBJECT_STORE_UNAVAILABLE_REASON = "không tải được tệp từ kho lưu trữ"
@@ -64,6 +77,12 @@ EMBED_FAILED_REASON = "không tạo được vector nhúng cho đoạn văn bả
 PERSIST_FAILED_REASON = "không lưu được đoạn văn bản vào cơ sở dữ liệu"
 INDEX_FAILED_REASON = "không đánh chỉ mục được đoạn văn bản"
 DOCUMENT_NOT_FOUND_REASON = "không tìm thấy tài liệu của công việc"
+EXPECTATION_MISSING_REASON = "không có số điều kỳ vọng cho văn bản"
+ARTICLE_COUNT_MISMATCH_REASON = "số điều của văn bản không khớp với số điều kỳ vọng"
+SEARCH_INDEX_UNAVAILABLE_REASON = "không truy vấn được chỉ mục tìm kiếm"
+VERIFY_FAILED_REASON = "không kiểm tra được tài liệu"
+READY_FAILED_REASON = "không đưa được tài liệu sang trạng thái sẵn sàng"
+REPLACEMENT_TARGET_INVALID_REASON = "tài liệu được thay thế không hợp lệ"
 
 STORAGE_PREFIX = "documents"
 
@@ -520,3 +539,740 @@ def run_index(
     except Exception:
         conn.rollback()
         raise
+
+
+# --------------------------------------------------------------------------- #
+# Verify
+# --------------------------------------------------------------------------- #
+@dataclass(frozen=True)
+class TestQuestion:
+    """One verify search check: the question text and the article it must retrieve."""
+
+    question: str
+    expected_article: str
+
+
+_CHECK_INSERT = (
+    "INSERT INTO public.doc_search_checks (doc_id, question, expected_article, hit_before, "
+    "hit_after, rank_before, rank_after, status, summary_hits, summary_total) "
+    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+)
+
+
+def validate_test_questions(raw: object) -> tuple[TestQuestion, ...]:
+    """Validate the job's ``test_questions`` payload; ``None`` or ``[]`` means no checks."""
+    if raw is None:
+        return ()
+    if not isinstance(raw, (list, tuple)):
+        raise IngestFailure(
+            VERIFY_FAILED,
+            VERIFY_FAILED_REASON,
+            {"stage": "verify", "phase": "test_questions", "error": "test_questions must be a list"},
+        )
+    questions: list[TestQuestion] = []
+    for position, item in enumerate(raw, start=1):
+        if not isinstance(item, Mapping):
+            raise IngestFailure(
+                VERIFY_FAILED,
+                VERIFY_FAILED_REASON,
+                {
+                    "stage": "verify",
+                    "phase": "test_questions",
+                    "question_index": position,
+                    "error": "each test question must be an object",
+                },
+            )
+        question = item.get("question")
+        expected_article = item.get("expected_article")
+        if not isinstance(question, str) or not question.strip():
+            raise IngestFailure(
+                VERIFY_FAILED,
+                VERIFY_FAILED_REASON,
+                {
+                    "stage": "verify",
+                    "phase": "test_questions",
+                    "question_index": position,
+                    "error": "question must be a non-empty string",
+                },
+            )
+        if not isinstance(expected_article, str) or not expected_article.strip():
+            raise IngestFailure(
+                VERIFY_FAILED,
+                VERIFY_FAILED_REASON,
+                {
+                    "stage": "verify",
+                    "phase": "test_questions",
+                    "question_index": position,
+                    "error": "expected_article must be a non-empty string",
+                },
+            )
+        questions.append(TestQuestion(question, expected_article))
+    return tuple(questions)
+
+
+def _validate_succession(
+    document: IngestDocument,
+    succeeds_law_id: str | None,
+    succeeds_expiry_date: date | None,
+) -> None:
+    if (succeeds_law_id is None) != (succeeds_expiry_date is None):
+        raise IngestFailure(
+            VERIFY_FAILED,
+            VERIFY_FAILED_REASON,
+            {
+                "stage": "verify",
+                "phase": "succession",
+                "cause": "incomplete_pair",
+                "succeeds_law_id": succeeds_law_id,
+                "succeeds_expiry_date": (
+                    succeeds_expiry_date.isoformat() if succeeds_expiry_date is not None else None
+                ),
+            },
+        )
+    if succeeds_expiry_date is not None and succeeds_expiry_date < document.effective_date:
+        raise IngestFailure(
+            VERIFY_FAILED,
+            VERIFY_FAILED_REASON,
+            {
+                "stage": "verify",
+                "phase": "succession",
+                "cause": "expiry_before_effective",
+                "succeeds_expiry_date": succeeds_expiry_date.isoformat(),
+                "effective_date": document.effective_date.isoformat(),
+            },
+        )
+
+
+def _article_diff(article_index: ArticleIndex, expected: int) -> tuple[list[int], list[int]]:
+    """Numeric article ids compared against 1..expected; non-numeric ids only count."""
+    ids: set[int] = set()
+    for article in article_index.articles:
+        value = article.article_id
+        if value.isascii() and value.isdigit():
+            ids.add(int(value))
+    wanted = set(range(1, expected + 1))
+    return sorted(wanted - ids), sorted(ids - wanted)
+
+
+def _embed_questions(
+    embedder: Embedder,
+    cache: EmbedCache,
+    questions: Sequence[TestQuestion],
+) -> list[tuple[float, ...]]:
+    """Embed every not-yet-cached question in ONE batch and return the vectors in order."""
+    keys = [_text_key(question.question) for question in questions]
+    pending: dict[str, str] = {}
+    for question, key in zip(questions, keys, strict=True):
+        if cache.get(key) is None:
+            pending.setdefault(key, question.question)
+    if pending:
+        try:
+            vectors = list(embedder.embed(list(pending.values())))
+        except Exception as exc:
+            raise IngestFailure(
+                VERIFY_FAILED,
+                VERIFY_FAILED_REASON,
+                {
+                    "stage": "verify",
+                    "phase": "embed",
+                    "questions": len(questions),
+                    "error": _describe(exc),
+                },
+            ) from exc
+        if len(vectors) != len(pending):
+            raise IngestFailure(
+                VERIFY_FAILED,
+                VERIFY_FAILED_REASON,
+                {
+                    "stage": "verify",
+                    "phase": "embed",
+                    "questions": len(questions),
+                    "error": (
+                        f"embedder returned {len(vectors)} vector(s) for "
+                        f"{len(pending)} question(s)"
+                    ),
+                },
+            )
+        for (key, _), vector in zip(pending.items(), vectors, strict=True):
+            cache.put(key, vector)
+    out: list[tuple[float, ...]] = []
+    for key in keys:
+        vector = cache.get(key)
+        if vector is None:  # pragma: no cover - pending is filled above
+            raise IngestFailure(
+                VERIFY_FAILED,
+                VERIFY_FAILED_REASON,
+                {"stage": "verify", "phase": "embed", "error": "question vector missing"},
+            )
+        out.append(vector)
+    return out
+
+
+def _search_question(
+    index: SearchIndex,
+    collection: str,
+    vector: Sequence[float],
+    search_filter: SearchFilter,
+    phase: str,
+    question_index: int,
+) -> list:
+    """One dense top-5 search; adapter outage is ``search_index_unavailable``, never a warn."""
+    try:
+        query = SearchQuery(
+            collection=collection,
+            dense_vec=vector,
+            fusion="none",
+            filter=search_filter,
+            limit=5,
+        )
+        return index.search(query)
+    except SearchIndexUnavailable as exc:
+        raise IngestFailure(
+            SEARCH_INDEX_UNAVAILABLE,
+            SEARCH_INDEX_UNAVAILABLE_REASON,
+            {
+                "stage": "verify",
+                "phase": phase,
+                "question_index": question_index,
+                "error": _describe(exc),
+            },
+        ) from exc
+    except _STAGE_ERRORS as exc:
+        raise IngestFailure(
+            VERIFY_FAILED,
+            VERIFY_FAILED_REASON,
+            {
+                "stage": "verify",
+                "phase": phase,
+                "question_index": question_index,
+                "error": _describe(exc),
+            },
+        ) from exc
+
+
+def _rank(hits: Sequence, law_id: str, expected_article: str) -> int | None:
+    """1-based position of the first top-5 hit carrying the article for this law."""
+    for position, hit in enumerate(hits[:5], start=1):
+        if hit.payload.law_id == law_id and expected_article in hit.payload.article_ids:
+            return position
+    return None
+
+
+def _search_checks(
+    index: SearchIndex,
+    embedder: Embedder,
+    cache: EmbedCache,
+    collection: str,
+    document: IngestDocument,
+    questions: Sequence[TestQuestion],
+) -> list[tuple]:
+    """Run the before/after checks and return ready-to-insert ``doc_search_checks`` tuples."""
+    if not questions:
+        return []
+    vectors = _embed_questions(embedder, cache, questions)
+    rows: list[tuple] = []
+    for position, (question, vector) in enumerate(
+        zip(questions, vectors, strict=True), start=1
+    ):
+        before = _search_question(
+            index, collection, vector, SearchFilter(), "before", position
+        )
+        after = _search_question(
+            index,
+            collection,
+            vector,
+            SearchFilter(staging_doc_id=document.doc_id),
+            "after",
+            position,
+        )
+        rank_before = _rank(before, document.law_id, question.expected_article)
+        rank_after = _rank(after, document.law_id, question.expected_article)
+        rows.append(
+            {
+                "question": question.question,
+                "expected_article": question.expected_article,
+                "hit_before": rank_before is not None,
+                "hit_after": rank_after is not None,
+                "rank_before": rank_before,
+                "rank_after": rank_after,
+            }
+        )
+    summary_hits = sum(1 for row in rows if row["hit_after"])
+    summary_total = len(rows)
+    status = "stable" if summary_hits == summary_total else "warn"
+    return [
+        (
+            document.doc_id,
+            row["question"],
+            row["expected_article"],
+            row["hit_before"],
+            row["hit_after"],
+            row["rank_before"],
+            row["rank_after"],
+            status,
+            summary_hits,
+            summary_total,
+        )
+        for row in rows
+    ]
+
+
+def _write_verify(
+    conn: psycopg.Connection,
+    doc_id: UUID,
+    payload: dict,
+    check_rows: Sequence[tuple],
+) -> None:
+    """Replace this document's article-count event and search checks in ONE transaction."""
+    try:
+        conn.execute(
+            "DELETE FROM public.doc_events WHERE doc_id = %s AND event_type = 'article_count_check'",
+            (doc_id,),
+        )
+        conn.execute(
+            "INSERT INTO public.doc_events (doc_id, event_type, actor, payload) "
+            "VALUES (%s, 'article_count_check', 'system', %s)",
+            (doc_id, Jsonb(payload)),
+        )
+        conn.execute("DELETE FROM public.doc_search_checks WHERE doc_id = %s", (doc_id,))
+        if check_rows:
+            conn.cursor().executemany(_CHECK_INSERT, check_rows)
+        conn.commit()
+    except _STAGE_ERRORS as exc:
+        conn.rollback()
+        raise IngestFailure(
+            VERIFY_FAILED,
+            VERIFY_FAILED_REASON,
+            {"stage": "verify", "phase": "persist", "error": _describe(exc)},
+        ) from exc
+    except Exception:
+        conn.rollback()
+        raise
+
+
+def run_verify(
+    conn: psycopg.Connection,
+    index: SearchIndex,
+    embedder: Embedder,
+    cache: EmbedCache,
+    collection: str,
+    document: IngestDocument,
+    article_index: ArticleIndex,
+    expectations: Mapping[str, ArticleCount],
+    test_questions: object = None,
+    *,
+    succeeds_law_id: str | None = None,
+    succeeds_expiry_date: date | None = None,
+) -> None:
+    """Article-count + per-question search checks; write the event and check rows last.
+
+    Skipped entirely when the document is already ``ready`` (a reclaimed job whose ready
+    commit landed): the committed checks and events are preserved. The article-count check
+    runs before the search checks, and the search checks use AD-5's verify-only filter.
+    """
+    row = conn.execute(
+        "SELECT status FROM public.documents WHERE doc_id = %s", (document.doc_id,)
+    ).fetchone()
+    conn.commit()
+    if row is None:
+        raise IngestFailure(
+            DOCUMENT_NOT_FOUND,
+            DOCUMENT_NOT_FOUND_REASON,
+            {"doc_id": str(document.doc_id), "stage": "verify"},
+        )
+    if row[0] == "ready":
+        return
+
+    questions = validate_test_questions(test_questions)
+    _validate_succession(document, succeeds_law_id, succeeds_expiry_date)
+
+    expectation = expectations.get(document.law_id)
+    if expectation is None:
+        raise IngestFailure(
+            EXPECTATION_MISSING,
+            EXPECTATION_MISSING_REASON,
+            {
+                "stage": "verify",
+                "law_id": document.law_id,
+                "actual": len(article_index.articles),
+            },
+        )
+    expected = expectation.expected
+    actual = len(article_index.articles)
+    missing, extra = _article_diff(article_index, expected)
+    if actual == expected:
+        result = "pass"
+    elif expectation.exception_reason is not None:
+        result = "exception"
+    else:
+        raise IngestFailure(
+            ARTICLE_COUNT_MISMATCH,
+            ARTICLE_COUNT_MISMATCH_REASON,
+            {
+                "stage": "verify",
+                "law_id": document.law_id,
+                "expected": expected,
+                "actual": actual,
+                "missing": missing,
+                "extra": extra,
+            },
+        )
+
+    check_rows = _search_checks(
+        index, embedder, cache, collection, document, questions
+    )
+    _write_verify(
+        conn,
+        document.doc_id,
+        {
+            "law_id": document.law_id,
+            "expected": expected,
+            "actual": actual,
+            "missing": missing,
+            "extra": extra,
+            "exception_reason": expectation.exception_reason,
+            "result": result,
+        },
+        check_rows,
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Ready
+# --------------------------------------------------------------------------- #
+def _insert_event(
+    conn: psycopg.Connection,
+    doc_id: UUID,
+    event_type: str,
+    actor: str,
+    payload: dict | None = None,
+) -> None:
+    if payload is None:
+        conn.execute(
+            "INSERT INTO public.doc_events (doc_id, event_type, actor) VALUES (%s, %s, %s)",
+            (doc_id, event_type, actor),
+        )
+    else:
+        conn.execute(
+            "INSERT INTO public.doc_events (doc_id, event_type, actor, payload) "
+            "VALUES (%s, %s, %s, %s)",
+            (doc_id, event_type, actor, Jsonb(payload)),
+        )
+
+
+def _ready_points(
+    index: SearchIndex,
+    collection: str,
+    document: IngestDocument,
+    replaces_doc_id: UUID | None,
+) -> None:
+    """Idempotent point operations; retries repeat them after a committed transaction."""
+    try:
+        if replaces_doc_id is not None:
+            index.set_lifecycle(collection, "retired", doc_id=replaces_doc_id)
+            index.delete(collection, doc_id=replaces_doc_id)
+        index.set_lifecycle(collection, "ready", doc_id=document.doc_id)
+    except _STAGE_ERRORS as exc:
+        raise IngestFailure(
+            READY_FAILED,
+            READY_FAILED_REASON,
+            {"stage": "ready", "phase": "points", "error": _describe(exc)},
+        ) from exc
+
+
+def _ready_plain(
+    conn: psycopg.Connection,
+    index: SearchIndex,
+    collection: str,
+    document: IngestDocument,
+    actor: str,
+) -> None:
+    """Points ready first, then the upload event + status flip in ONE transaction (AD-5)."""
+    _ready_points(index, collection, document, None)
+    try:
+        _insert_event(conn, document.doc_id, "upload", actor)
+        conn.execute(
+            "UPDATE public.documents SET status = 'ready' WHERE doc_id = %s",
+            (document.doc_id,),
+        )
+        conn.commit()
+    except _STAGE_ERRORS as exc:
+        conn.rollback()
+        raise IngestFailure(
+            READY_FAILED,
+            READY_FAILED_REASON,
+            {"stage": "ready", "phase": "transaction", "error": _describe(exc)},
+        ) from exc
+    except Exception:
+        conn.rollback()
+        raise
+
+
+def _ready_replacement(
+    conn: psycopg.Connection,
+    index: SearchIndex,
+    collection: str,
+    document: IngestDocument,
+    replaces_doc_id: UUID,
+    actor: str,
+) -> None:
+    """Validate the target, commit old→replaced/new→ready + events, then flip points (AD-13)."""
+    target = conn.execute(
+        "SELECT doc_id, law_id, status, deleted_at FROM public.documents WHERE doc_id = %s",
+        (replaces_doc_id,),
+    ).fetchone()
+    conn.commit()
+    cause: str | None = None
+    if target is None:
+        cause = "missing"
+    elif target[0] == document.doc_id:
+        cause = "same_document"
+    elif target[1] != document.law_id:
+        cause = "law_id_mismatch"
+    elif target[3] is not None:
+        cause = "deleted"
+    elif target[2] != "ready":
+        cause = "not_ready"
+    if cause is not None:
+        raise IngestFailure(
+            REPLACEMENT_TARGET_INVALID,
+            REPLACEMENT_TARGET_INVALID_REASON,
+            {
+                "stage": "ready",
+                "phase": "validate",
+                "cause": cause,
+                "replaces_doc_id": str(replaces_doc_id),
+                "law_id": document.law_id,
+                "target_law_id": target[1] if target is not None else None,
+                "target_status": target[2] if target is not None else None,
+                "target_deleted": target[3] is not None if target is not None else None,
+            },
+        )
+    old_doc_id = target[0]
+    try:
+        conn.execute(
+            "UPDATE public.documents SET status = 'replaced' WHERE doc_id = %s",
+            (old_doc_id,),
+        )
+        conn.execute(
+            "UPDATE public.documents SET status = 'ready' WHERE doc_id = %s",
+            (document.doc_id,),
+        )
+        _insert_event(conn, document.doc_id, "upload", actor)
+        _insert_event(
+            conn,
+            document.doc_id,
+            "replace",
+            actor,
+            {"replaces_doc_id": str(old_doc_id)},
+        )
+        conn.commit()
+    except _STAGE_ERRORS as exc:
+        conn.rollback()
+        raise IngestFailure(
+            READY_FAILED,
+            READY_FAILED_REASON,
+            {"stage": "ready", "phase": "transaction", "error": _describe(exc)},
+        ) from exc
+    except Exception:
+        conn.rollback()
+        raise
+    _ready_points(index, collection, document, old_doc_id)
+
+
+def _ready_succession(
+    conn: psycopg.Connection,
+    index: SearchIndex,
+    collection: str,
+    document: IngestDocument,
+    succeeds_law_id: str,
+    succeeds_expiry_date: date,
+    actor: str,
+) -> None:
+    """Commit the old document's succession fields and the new status, then flip new points."""
+    target = conn.execute(
+        "SELECT doc_id FROM public.documents "
+        "WHERE law_id = %s AND status = 'ready' AND deleted_at IS NULL",
+        (succeeds_law_id,),
+    ).fetchone()
+    conn.commit()
+    if target is None:
+        raise IngestFailure(
+            REPLACEMENT_TARGET_INVALID,
+            REPLACEMENT_TARGET_INVALID_REASON,
+            {
+                "stage": "ready",
+                "phase": "validate",
+                "cause": "missing",
+                "succeeds_law_id": succeeds_law_id,
+            },
+        )
+    old_doc_id = target[0]
+    try:
+        conn.execute(
+            "UPDATE public.documents SET replaced_by = %s, expiry_date = %s WHERE doc_id = %s",
+            (document.law_id, succeeds_expiry_date, old_doc_id),
+        )
+        conn.execute(
+            "UPDATE public.documents SET status = 'ready' WHERE doc_id = %s",
+            (document.doc_id,),
+        )
+        _insert_event(conn, document.doc_id, "upload", actor)
+        conn.commit()
+    except _STAGE_ERRORS as exc:
+        conn.rollback()
+        raise IngestFailure(
+            READY_FAILED,
+            READY_FAILED_REASON,
+            {"stage": "ready", "phase": "transaction", "error": _describe(exc)},
+        ) from exc
+    except Exception:
+        conn.rollback()
+        raise
+    _ready_points(index, collection, document, None)
+
+
+def run_ready(
+    conn: psycopg.Connection,
+    index: SearchIndex,
+    collection: str,
+    document: IngestDocument,
+    *,
+    replaces_doc_id: UUID | None = None,
+    succeeds_law_id: str | None = None,
+    succeeds_expiry_date: date | None = None,
+) -> None:
+    """Flip the new document ready, committing replacement/succession in one transaction.
+
+    Validation runs first. When the document is already ``ready`` (a reclaimed job whose
+    commit landed) the transaction and events are skipped; only the idempotent point
+    operations run, so a post-commit crash converges without duplicate events or points.
+    """
+    if replaces_doc_id is not None and succeeds_law_id is not None:
+        raise IngestFailure(
+            READY_FAILED,
+            READY_FAILED_REASON,
+            {
+                "stage": "ready",
+                "phase": "validate",
+                "cause": "conflicting_intent",
+                "replaces_doc_id": str(replaces_doc_id),
+                "succeeds_law_id": succeeds_law_id,
+            },
+        )
+    if (succeeds_law_id is None) != (succeeds_expiry_date is None):
+        raise IngestFailure(
+            READY_FAILED,
+            READY_FAILED_REASON,
+            {"stage": "ready", "phase": "validate", "cause": "incomplete_pair"},
+        )
+    if succeeds_expiry_date is not None and succeeds_expiry_date < document.effective_date:
+        raise IngestFailure(
+            READY_FAILED,
+            READY_FAILED_REASON,
+            {"stage": "ready", "phase": "validate", "cause": "expiry_before_effective"},
+        )
+
+    row = conn.execute(
+        "SELECT status, uploaded_by FROM public.documents WHERE doc_id = %s",
+        (document.doc_id,),
+    ).fetchone()
+    conn.commit()
+    if row is None:
+        raise IngestFailure(
+            DOCUMENT_NOT_FOUND,
+            DOCUMENT_NOT_FOUND_REASON,
+            {"doc_id": str(document.doc_id), "stage": "ready"},
+        )
+    status, uploaded_by = row
+    actor = uploaded_by or "system"
+    if status == "ready":
+        _ready_points(index, collection, document, replaces_doc_id)
+    elif replaces_doc_id is not None:
+        _ready_replacement(
+            conn, index, collection, document, replaces_doc_id, actor
+        )
+    elif succeeds_law_id is not None:
+        _ready_succession(
+            conn,
+            index,
+            collection,
+            document,
+            succeeds_law_id,
+            succeeds_expiry_date,
+            actor,
+        )
+    else:
+        _ready_plain(conn, index, collection, document, actor)
+
+
+# --------------------------------------------------------------------------- #
+# Failure cleanup
+# --------------------------------------------------------------------------- #
+def _cleanup_log(message: str) -> None:
+    print(f"cleanup: {message}", file=sys.stderr)
+
+
+def run_cleanup(
+    open_db: Callable[[str], AbstractContextManager[psycopg.Connection]],
+    dsn: str,
+    job_id: UUID,
+    attempts: int,
+    index: SearchIndex,
+    store: ObjectStore,
+    collection: str,
+) -> None:
+    """Best-effort removal of a failed job's points, rows and stored object.
+
+    Never raises. The ownership guard (``state='running'`` and the claimed ``attempts``)
+    protects a reclaimed job's new owner; a ``ready`` document is a committed corpus change
+    and is never touched. Storage is removed only after the Supabase delete block commits.
+    """
+    try:
+        with open_db(dsn) as conn:
+            job = conn.execute(
+                "SELECT doc_id, state, attempts FROM public.ingest_jobs WHERE job_id = %s",
+                (job_id,),
+            ).fetchone()
+            conn.commit()
+            if job is None or job[1] != "running" or job[2] != attempts:
+                return
+            doc_id = job[0]
+            document = conn.execute(
+                "SELECT status FROM public.documents WHERE doc_id = %s", (doc_id,)
+            ).fetchone()
+            conn.commit()
+            if document is None or document[0] == "ready":
+                return
+    except Exception as exc:
+        _cleanup_log(f"cannot read job/document state: {_describe(exc)}")
+        return
+
+    try:
+        index.delete(collection, doc_id=doc_id)
+    except Exception as exc:
+        _cleanup_log(f"cannot delete points for {doc_id}: {_describe(exc)}")
+
+    try:
+        with open_db(dsn) as conn:
+            conn.execute(
+                "DELETE FROM public.doc_search_checks WHERE doc_id = %s", (doc_id,)
+            )
+            conn.execute("DELETE FROM public.doc_events WHERE doc_id = %s", (doc_id,))
+            conn.execute(
+                "DELETE FROM public.chunk_terms WHERE chunk_id IN "
+                "(SELECT chunk_id FROM public.chunks WHERE doc_id = %s)",
+                (doc_id,),
+            )
+            conn.execute("DELETE FROM public.chunks WHERE doc_id = %s", (doc_id,))
+            conn.execute("DELETE FROM public.documents WHERE doc_id = %s", (doc_id,))
+            conn.commit()
+    except Exception as exc:
+        # Do not remove the Storage object: the retry may still need it (review BH-9).
+        _cleanup_log(f"cannot delete rows for {doc_id}: {_describe(exc)}")
+        return
+
+    try:
+        store.remove([f"{STORAGE_PREFIX}/{doc_id}.pdf"])
+    except Exception as exc:
+        _cleanup_log(f"cannot remove stored object for {doc_id}: {_describe(exc)}")

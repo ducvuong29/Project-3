@@ -31,9 +31,17 @@ def merge_events(doc_id: uuid.UUID) -> list[dict]:
     with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
         return conn.execute(
             "SELECT event_id, doc_id, event_type, actor, payload FROM public.doc_events "
-            "WHERE doc_id = %s ORDER BY event_id",
+            "WHERE doc_id = %s AND event_type = 'chunk_merge' ORDER BY event_id",
             (doc_id,),
         ).fetchall()
+
+
+def upload_event_count(doc_id: uuid.UUID) -> int:
+    with psycopg.connect(DATABASE_URL) as conn:
+        return conn.execute(
+            "SELECT count(*) FROM public.doc_events WHERE doc_id = %s AND event_type = 'upload'",
+            (doc_id,),
+        ).fetchone()[0]
 
 
 def test_a_merged_document_gets_one_chunk_merge_event_per_merged_chunk(index, world) -> None:
@@ -85,6 +93,8 @@ def test_a_rerun_adds_no_duplicate_chunk_merge_events(index, world) -> None:
 
     after = merge_events(doc_id)
     assert after == before
+    # The ready stage skips its transaction on the already-ready document: no new upload.
+    assert upload_event_count(doc_id) == 1
     assert point_count(index) == 3
 
 

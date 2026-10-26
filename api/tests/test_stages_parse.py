@@ -20,6 +20,7 @@ from rag.ingest.stages import PARSE_ERROR, run_parse
 from test_worker_smoke import (  # noqa: F401 - fixtures
     chunks,
     conn,
+    document_exists,
     document_row,
     index,
     job_row,
@@ -130,7 +131,8 @@ def test_a_worker_level_scan_without_text_records_the_gate_stage(index, world, t
     assert row["detail"]["text_pages"] == 0 and row["detail"]["non_blank_pages"] == 2
     assert chunks(doc_id) == []
     assert point_count(index) == 0
-    assert document_row(doc_id)["pages_unindexed"] == 0
+    # Cleanup removes the failed document, leaving only the failed job row.
+    assert not document_exists(doc_id)
 
 
 def test_a_worker_level_corrupt_pdf_records_the_parse_stage(index, world) -> None:

@@ -14,7 +14,11 @@ statically.
 from __future__ import annotations
 
 import ast
+import uuid
 from pathlib import Path
+
+from adapters.search_index.qdrant import build_filter
+from rag.ports import SearchFilter
 
 API_ROOT = Path(__file__).resolve().parents[1]
 TEXT_MODULE = API_ROOT / "rag" / "text.py"
@@ -262,3 +266,35 @@ def test_ingest_worker_and_stages_import_only_ports_not_adapters_or_pipelines():
         assert modules, path
         bad = [m for m in modules if any(m == f or m.startswith(f + ".") for f in INGEST_FORBIDDEN)]
         assert bad == [], (path.name, bad)
+
+
+def test_ad5_default_search_filter_is_ready_only() -> None:
+    built = build_filter(SearchFilter())
+    assert not built.should
+    assert len(built.must) == 1
+    lifecycle = built.must[0]
+    assert lifecycle.key == "lifecycle"
+    assert lifecycle.match.value == "ready"
+
+
+def test_ad5_verify_only_filter_adds_staging_for_the_tested_document() -> None:
+    doc_id = uuid.uuid4()
+    built = build_filter(SearchFilter(staging_doc_id=doc_id))
+    assert len(built.must) == 1
+    condition = built.must[0]
+    assert condition.should is not None
+    ready, staging = condition.should
+    assert ready.key == "lifecycle" and ready.match.value == "ready"
+    values = {part.key: part.match.value for part in staging.must}
+    assert values == {"lifecycle": "staging", "doc_id": str(doc_id)}
+
+
+def test_ad5_ask_filters_never_use_the_verify_only_form() -> None:
+    for flt in (SearchFilter(), SearchFilter(domain="luat"), SearchFilter(doc_id=uuid.uuid4())):
+        built = build_filter(flt)
+        assert not built.should
+        nested = [part for part in built.must if getattr(part, "should", None)]
+        assert nested == []
+        doc_conditions = [part for part in built.must if getattr(part, "key", None) == "doc_id"]
+        if flt.doc_id is None:
+            assert doc_conditions == []

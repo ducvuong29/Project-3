@@ -102,6 +102,12 @@ class ChunkPresenceSpy:
         self.seen = (chunk_rows, term_rows)
         self.inner.upsert(collection, points)
 
+    def set_lifecycle(self, collection, lifecycle, *, doc_id=None, ids=None) -> None:
+        self.inner.set_lifecycle(collection, lifecycle, doc_id=doc_id, ids=ids)
+
+    def delete(self, collection, *, ids=None, doc_id=None) -> None:
+        self.inner.delete(collection, ids=ids, doc_id=doc_id)
+
 
 def test_a_missing_dense_vector_is_persist_failed(conn) -> None:
     piece = make_chunk(uuid.uuid4())

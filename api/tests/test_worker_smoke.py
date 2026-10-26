@@ -11,16 +11,19 @@ from __future__ import annotations
 
 import hashlib
 import os
+import tempfile
 import time
 import uuid
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from datetime import date, datetime
+from pathlib import Path
 
 import httpx
 import psycopg
 import pymupdf
 import pytest
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 
 from adapters.embed.fake import FakeEmbedder
 from adapters.object_store.fake import FakeObjectStore
@@ -31,9 +34,17 @@ from config.models import load_models_config
 from fixtures.make_synthetic_pdfs import find_font
 from rag.ingest import worker
 from rag.ingest.chunk import load_chunk_config
-from rag.ingest.stages import DEFAULT_LAYOUTS, EmbedCache
+from rag.ingest.expectations import ArticleCount
+from rag.ingest.parse import parse_pdf
+from rag.ingest.stages import DEFAULT_LAYOUTS, EmbedCache, load_document
 from rag.ingest.worker import WorkerDeps
-from rag.ports import PRODUCTION_COLLECTION, LAYOUTS
+from rag.ports import (
+    LAYOUTS,
+    PRODUCTION_COLLECTION,
+    CollectionSpec,
+    IndexPoint,
+    PointPayload,
+)
 
 # Reused fixtures: DATABASE_URL guard, Supabase stub roles, migrations runner.
 from test_migrations import (  # noqa: F401
@@ -50,6 +61,7 @@ QDRANT_URL = os.environ.get("QDRANT_URL")
 JOB_COLUMNS = (
     "state", "stage", "progress", "failure_code", "detail",
     "attempts", "heartbeat_at", "lease_expires_at", "updated_at", "created_at",
+    "test_questions", "replaces_doc_id", "succeeds_law_id", "succeeds_expiry_date",
 )
 
 
@@ -251,6 +263,7 @@ def insert_document(
     effective_date: date = date(2015, 7, 1),
     expiry_date: date | None = None,
     status: str = "processing",
+    uploaded_by: str | None = None,
 ) -> uuid.UUID:
     doc_id = doc_id or uuid.uuid4()
     if content_hash is None:
@@ -259,8 +272,8 @@ def insert_document(
         content_hash = hashlib.sha256(pdf).hexdigest() if pdf else uuid.uuid4().hex
     conn.execute(
         "INSERT INTO public.documents (doc_id, law_id, title_vi, domain, doc_type, issued_date, "
-        "effective_date, expiry_date, content_hash, status) "
-        "VALUES (%s, %s, %s, %s, 'luat', %s, %s, %s, %s, %s)",
+        "effective_date, expiry_date, content_hash, status, uploaded_by) "
+        "VALUES (%s, %s, %s, %s, 'luat', %s, %s, %s, %s, %s, %s)",
         (
             doc_id,
             law_id or f"ING-{doc_id}",
@@ -271,6 +284,7 @@ def insert_document(
             expiry_date,
             content_hash,
             status,
+            uploaded_by,
         ),
     )
     return doc_id
@@ -285,12 +299,29 @@ def insert_job(
     state: str = "queued",
     attempts: int = 0,
     lease_expires_at: datetime | None = None,
+    test_questions: Sequence[Mapping[str, object]] | None = None,
+    replaces_doc_id: uuid.UUID | None = None,
+    succeeds_law_id: str | None = None,
+    succeeds_expiry_date: date | None = None,
 ) -> uuid.UUID:
     job_id = job_id or uuid.uuid4()
     conn.execute(
         "INSERT INTO public.ingest_jobs (job_id, doc_id, state, attempts, lease_expires_at, "
-        "created_at, updated_at) VALUES (%s, %s, %s, %s, %s, COALESCE(%s, now()), now())",
-        (job_id, doc_id, state, attempts, lease_expires_at, created_at),
+        "created_at, updated_at, test_questions, replaces_doc_id, succeeds_law_id, "
+        "succeeds_expiry_date) "
+        "VALUES (%s, %s, %s, %s, %s, COALESCE(%s, now()), now(), %s, %s, %s, %s)",
+        (
+            job_id,
+            doc_id,
+            state,
+            attempts,
+            lease_expires_at,
+            created_at,
+            Jsonb(list(test_questions) if test_questions is not None else []),
+            replaces_doc_id,
+            succeeds_law_id,
+            succeeds_expiry_date,
+        ),
     )
     return job_id
 
@@ -299,6 +330,9 @@ def cleanup(doc_ids: Sequence[uuid.UUID] = (), job_ids: Sequence[uuid.UUID] = ()
     """Delete the test's documents (cascading chunks/terms), jobs, events and corpus rows."""
     with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
         if doc_ids:
+            conn.execute(
+                "DELETE FROM public.doc_search_checks WHERE doc_id = ANY(%s)", (list(doc_ids),)
+            )
             conn.execute("DELETE FROM public.doc_events WHERE doc_id = ANY(%s)", (list(doc_ids),))
             conn.execute("DELETE FROM public.ingest_jobs WHERE doc_id = ANY(%s)", (list(doc_ids),))
             conn.execute("DELETE FROM public.documents WHERE doc_id = ANY(%s)", (list(doc_ids),))
@@ -383,12 +417,72 @@ def corpus_row(name: str, layout: str, tokenizer: str) -> dict | None:
 def document_row(doc_id: uuid.UUID) -> dict:
     with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
         row = conn.execute(
-            "SELECT status, pages_unindexed, pages_unindexed_pages FROM public.documents "
+            "SELECT status, pages_unindexed, pages_unindexed_pages, law_id, uploaded_by, "
+            "uploaded_at, replaced_by, expiry_date, deleted_at FROM public.documents "
             "WHERE doc_id = %s",
             (doc_id,),
         ).fetchone()
     assert row is not None
     return row
+
+
+def search_checks(doc_id: uuid.UUID) -> list[dict]:
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        return conn.execute(
+            "SELECT check_id, doc_id, question, expected_article, hit_before, hit_after, "
+            "rank_before, rank_after, status, summary_hits, summary_total, checked_at "
+            "FROM public.doc_search_checks WHERE doc_id = %s ORDER BY check_id",
+            (doc_id,),
+        ).fetchall()
+
+
+def doc_event_rows(doc_id: uuid.UUID, event_type: str | None = None) -> list[dict]:
+    sql = (
+        "SELECT event_id, event_type, actor, payload, created_at FROM public.doc_events "
+        "WHERE doc_id = %s"
+    )
+    params: list[object] = [doc_id]
+    if event_type is not None:
+        sql += " AND event_type = %s"
+        params.append(event_type)
+    with psycopg.connect(DATABASE_URL, row_factory=dict_row) as conn:
+        return conn.execute(sql + " ORDER BY event_id", params).fetchall()
+
+
+def document_exists(doc_id: uuid.UUID) -> bool:
+    with psycopg.connect(DATABASE_URL) as conn:
+        row = conn.execute(
+            "SELECT 1 FROM public.documents WHERE doc_id = %s", (doc_id,)
+        ).fetchone()
+    return row is not None
+
+
+def _derived_expectations(
+    doc_id: uuid.UUID, pdf: bytes
+) -> dict[str, ArticleCount]:
+    """Auto-expect this fixture document's declared article count for worker tests.
+
+    Production always loads the shipped CSV. The tests instead expect the fixture document
+    to match its own parsed index, so any fixture PDF can reach ``ready``; a test that needs
+    the shipped CSV (or ``expectation_missing``) passes ``expectations=`` explicitly.
+    """
+    if not pdf:
+        return {}
+    with psycopg.connect(DATABASE_URL) as conn:
+        row = conn.execute(
+            "SELECT law_id FROM public.documents WHERE doc_id = %s", (doc_id,)
+        ).fetchone()
+    if row is None:
+        return {}
+    try:
+        with tempfile.TemporaryDirectory(prefix="expect-", ignore_cleanup_errors=True) as tmp:
+            path = Path(tmp) / f"{doc_id}.pdf"
+            path.write_bytes(pdf)
+            count = len(parse_pdf(path).index.articles)
+    except Exception:
+        # A PDF that cannot be parsed fails before verify; no expectation is needed.
+        return {}
+    return {row[0]: ArticleCount(count, count, None)}
 
 
 # --------------------------------------------------------------------------- #
@@ -405,6 +499,7 @@ def make_deps(
     layouts: Sequence[tuple[str, str]] = DEFAULT_LAYOUTS,
     index_target: str | None = COLLECTION,
     ingest_config: IngestConfig | None = None,
+    expectations: Mapping[str, ArticleCount] | None = None,
 ) -> WorkerDeps:
     return WorkerDeps(
         embedder=embedder if embedder is not None else FakeEmbedder(load_models_config().dimension),
@@ -420,6 +515,11 @@ def make_deps(
         chunk_config=load_chunk_config(),
         ingest_config=ingest_config or IngestConfig(heartbeat_seconds=30, lease_seconds=300),
         models_config=load_models_config(),
+        expectations=(
+            _derived_expectations(doc_id, pdf)
+            if expectations is None
+            else expectations
+        ),
     )
 
 
@@ -436,6 +536,66 @@ def run_worker(
     return worker.main([], environ=env, deps=deps)
 
 
+def fixture_article_index(pdf: bytes, doc_id: uuid.UUID):
+    """Parse a fixture PDF exactly as the parse stage would (for stage-level verify tests)."""
+    with tempfile.TemporaryDirectory(prefix="index-", ignore_cleanup_errors=True) as tmp:
+        path = Path(tmp) / f"{doc_id}.pdf"
+        path.write_bytes(pdf)
+        return parse_pdf(path).index
+
+
+def prepare_indexed(
+    index: QdrantIndex,
+    world: World,
+    pdf: bytes,
+    monkeypatch: pytest.MonkeyPatch,
+    **document_kwargs,
+):
+    """Run the eight 2.3a stages and stop before verify/ready for stage-level tests."""
+    doc_id = world.document(pdf=pdf, **document_kwargs)
+    world.job(doc_id)
+    monkeypatch.setattr(worker, "run_verify", lambda *args, **kwargs: None)
+    monkeypatch.setattr(worker, "run_ready", lambda *args, **kwargs: None)
+    assert run_worker(doc_id, pdf, index=index) == 0
+    with psycopg.connect(DATABASE_URL) as conn:
+        document = load_document(conn, doc_id)
+    return document, fixture_article_index(pdf, doc_id)
+
+
+def seed_point(
+    index: QdrantIndex,
+    *,
+    doc_id: uuid.UUID,
+    law_id: str,
+    article_ids: Sequence[str] = ("1",),
+    lifecycle: str = "ready",
+    dense: Sequence[float] | None = None,
+    domain: str = "dan_su",
+    effective_date: date = date(2015, 7, 1),
+) -> uuid.UUID:
+    """Insert one point directly (pre-seeded ready hits for the verify checks)."""
+    dimension = load_models_config().dimension
+    if not index._client.collection_exists(COLLECTION):
+        index.ensure_collection(CollectionSpec(name=COLLECTION, dimension=dimension))
+    chunk_id = uuid.uuid4()
+    vector = tuple(
+        dense
+        if dense is not None
+        else [1.0] + [0.0] * (dimension - 1)
+    )
+    payload = PointPayload(
+        doc_id=doc_id,
+        law_id=law_id,
+        article_ids=tuple(article_ids),
+        domain=domain,
+        lifecycle=lifecycle,
+        effective_date=effective_date,
+        expiry_date=None,
+    )
+    index.upsert(COLLECTION, [IndexPoint(chunk_id, vector, None, payload)])
+    return chunk_id
+
+
 # --------------------------------------------------------------------------- #
 # Smoke tests (AC 3 and the default-target rule)
 # --------------------------------------------------------------------------- #
@@ -447,7 +607,7 @@ def test_entrypoint_runs_every_stage_and_marks_the_job_done(index, world) -> Non
     assert run_worker(doc_id, pdf, index=index) == 0
 
     row = job_row(job_id)
-    assert (row["state"], row["stage"], row["progress"]) == ("done", "index", 100)
+    assert (row["state"], row["stage"], row["progress"]) == ("done", "ready", 100)
     assert row["failure_code"] is None and row["detail"] is None
     assert row["attempts"] == 1
     assert row["updated_at"] >= row["created_at"]
@@ -471,12 +631,12 @@ def test_entrypoint_runs_every_stage_and_marks_the_job_done(index, world) -> Non
             "doc_id", "law_id", "article_ids", "domain",
             "lifecycle", "effective_date", "expiry_date",
         }
-        assert payload["lifecycle"] == "staging"
+        assert payload["lifecycle"] == "ready"
         assert payload["doc_id"] == str(doc_id)
 
     doc = document_row(doc_id)
     assert (doc["pages_unindexed"], doc["pages_unindexed_pages"]) == (0, [])
-    assert doc["status"] == "processing"
+    assert doc["status"] == "ready"
 
     corpus = corpus_row("test", "article_bc", "word")
     assert corpus is not None

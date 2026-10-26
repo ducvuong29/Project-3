@@ -163,3 +163,6 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
   summary: Reconsider the deploy step ordering — the ingest job deploys AFTER traffic promotion, so a broken job definition is discovered only after prod has switched.
   evidence: Review pass 2 finding BH2-18: the `migrations < build < smoke < promote < ingest` order is pinned by the pre-existing Story 1.2 workflow guard; moving the job deploy before promotion is a deploy-design decision beyond story 2.3a.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-3b-ingest-verify-ready-replacement-cleanup.md`
+  summary: Owner-side planning-doc sync — epics.md Story 2.3b AC still pins "tổng expected 4.885 Article" while the frozen spec (owner decision 2026-10-26) pins 4,887 (BLDS 2005 expected 777/actual 775).
+  evidence: The spec's Design Notes and Review Triage Log (pass-1 OQ1, pass-2 BH2-15) record the amendment; AGENTS.md policy makes planning-doc edits owner-only, and the workflow defers them to the owner.

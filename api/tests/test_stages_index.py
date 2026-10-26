@@ -60,6 +60,12 @@ class CorpusBeforeUpsert:
             ).fetchone()
         self.inner.upsert(collection, points)
 
+    def set_lifecycle(self, collection, lifecycle, *, doc_id=None, ids=None) -> None:
+        self.inner.set_lifecycle(collection, lifecycle, doc_id=doc_id, ids=ids)
+
+    def delete(self, collection, *, ids=None, doc_id=None) -> None:
+        self.inner.delete(collection, ids=ids, doc_id=doc_id)
+
 
 class BrokenUpsert:
     def __init__(self, inner) -> None:
@@ -114,7 +120,7 @@ def test_the_corpus_row_is_committed_with_an_avgdl_before_the_first_point(index,
     assert point_count(index) == 2
 
 
-def test_the_staging_points_carry_the_seven_key_payload(index, world) -> None:
+def test_the_indexed_points_carry_the_seven_key_payload(index, world) -> None:
     pdf = make_pdf_bytes("index-payload")
     doc_id = world.document(pdf=pdf)
     world.job(doc_id)
@@ -131,7 +137,8 @@ def test_the_staging_points_carry_the_seven_key_payload(index, world) -> None:
         assert payload["law_id"] == f"ING-{doc_id}"
         assert payload["article_ids"] == [str(row["ordinal"] + 1)]
         assert payload["domain"] == "dan_su"
-        assert payload["lifecycle"] == "staging"
+        # run_index upserted staging points; the ready stage then flipped them.
+        assert payload["lifecycle"] == "ready"
         assert payload["effective_date"] == "2015-07-01"
         assert payload["expiry_date"] is None
 
@@ -222,6 +229,7 @@ def test_a_deterministic_upsert_failure_is_index_failed(index, world) -> None:
     row = job_row(job_id)
     assert (row["state"], row["stage"], row["failure_code"]) == ("failed", "index", INDEX_FAILED)
     assert "deterministic upsert failure" in row["detail"]["error"]
-    assert len(chunks(doc_id)) == 2
+    assert chunks(doc_id) == []
     assert point_count(index) == 0
+    # Cleanup leaves corpus_versions untouched (2.3a fill-if-zero only).
     assert corpus_row("test", "article_bc", "word") is not None

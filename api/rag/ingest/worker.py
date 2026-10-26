@@ -20,7 +20,8 @@ import sys
 import threading
 from collections.abc import Callable, Mapping, Sequence
 from contextlib import AbstractContextManager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from datetime import date
 from uuid import UUID
 
 import psycopg
@@ -30,29 +31,39 @@ from config.ingest import IngestConfig, load_ingest_config
 from config.models import EmbeddingConfig, load_models_config
 from config.settings import load_settings
 from rag.ingest.chunk import ChunkConfig, load_chunk_config
+from rag.ingest.expectations import ArticleCount, load_expectations
 from rag.ingest.parse import FILE_TOO_LARGE, NO_ARTICLES_FOUND, NO_TEXT_LAYER, IngestFailure
 from rag.ingest.stages import (
+    ARTICLE_COUNT_MISMATCH,
     CHUNK_FAILED,
     CONTENT_HASH_MISMATCH,
     DEFAULT_LAYOUTS,
     DOCUMENT_NOT_FOUND,
     EMBED_FAILED,
+    EXPECTATION_MISSING,
     INDEX_FAILED,
     OBJECT_STORE_UNAVAILABLE,
     PARSE_ERROR,
     PERSIST_FAILED,
+    READY_FAILED,
+    REPLACEMENT_TARGET_INVALID,
+    SEARCH_INDEX_UNAVAILABLE,
     TOKENIZE_FAILED,
+    VERIFY_FAILED,
     EmbedCache,
     LayoutSpec,
     distinct_layouts,
     load_document,
     run_chunk,
+    run_cleanup,
     run_embed,
     run_fetch,
     run_index,
     run_parse,
     run_persist,
+    run_ready,
     run_tokenize,
+    run_verify,
 )
 from rag.ports import (
     LAYOUTS,
@@ -66,11 +77,40 @@ from rag.ports import (
     parse_collection_name,
 )
 
-STAGES = ("fetch", "gate", "parse", "chunk", "tokenize", "embed", "persist", "index")
+STAGES = (
+    "fetch",
+    "gate",
+    "parse",
+    "chunk",
+    "tokenize",
+    "embed",
+    "persist",
+    "index",
+    "verify",
+    "ready",
+)
+
+# The 2.3a percentages are frozen; do not derive them from len(STAGES).
+_PROGRESS = {
+    "fetch": 0,
+    "gate": 12,
+    "parse": 25,
+    "chunk": 37,
+    "tokenize": 50,
+    "embed": 62,
+    "persist": 75,
+    "index": 87,
+    "verify": 90,
+    "ready": 100,
+}
 
 _GATE_CODES = frozenset({FILE_TOO_LARGE, NO_TEXT_LAYER})
 _PARSE_CODES = frozenset({PARSE_ERROR, NO_ARTICLES_FOUND})
 _FETCH_CODES = frozenset({CONTENT_HASH_MISMATCH, OBJECT_STORE_UNAVAILABLE, DOCUMENT_NOT_FOUND})
+_VERIFY_CODES = frozenset(
+    {EXPECTATION_MISSING, ARTICLE_COUNT_MISMATCH, SEARCH_INDEX_UNAVAILABLE, VERIFY_FAILED}
+)
+_READY_CODES = frozenset({READY_FAILED, REPLACEMENT_TARGET_INVALID})
 
 _CLAIM = """
 UPDATE public.ingest_jobs SET
@@ -87,7 +127,8 @@ WHERE job_id = (
     LIMIT 1
     FOR UPDATE SKIP LOCKED
 )
-RETURNING job_id, doc_id, attempts
+RETURNING job_id, doc_id, attempts, test_questions, replaces_doc_id, succeeds_law_id,
+          succeeds_expiry_date
 """
 
 _HEARTBEAT = """
@@ -118,6 +159,7 @@ class WorkerDeps:
     chunk_config: ChunkConfig = field(default_factory=load_chunk_config)
     ingest_config: IngestConfig = field(default_factory=load_ingest_config)
     models_config: EmbeddingConfig = field(default_factory=load_models_config)
+    expectations: Mapping[str, ArticleCount] | None = None
 
 
 @dataclass(frozen=True)
@@ -125,6 +167,10 @@ class Job:
     job_id: UUID
     doc_id: UUID
     attempts: int
+    test_questions: list = field(default_factory=list)
+    replaces_doc_id: UUID | None = None
+    succeeds_law_id: str | None = None
+    succeeds_expiry_date: date | None = None
 
 
 # --------------------------------------------------------------------------- #
@@ -182,11 +228,17 @@ class Heartbeat(threading.Thread):
 # Row writes
 # --------------------------------------------------------------------------- #
 def _progress(stage: str) -> int:
-    """Percentage of completed stages before ``stage`` starts (8-stage pipeline)."""
-    return STAGES.index(stage) * 100 // len(STAGES)
+    """Percentage of completed stages before ``stage`` starts (explicit 10-entry table)."""
+    try:
+        return _PROGRESS[stage]
+    except KeyError:
+        raise ValueError(f"unknown ingest stage {stage!r}") from None
 
 
-def _failure_stage(code: str) -> str:
+def _failure_stage(code: str, detail: Mapping[str, object] | None = None) -> str:
+    if code == DOCUMENT_NOT_FOUND:
+        stage = (detail or {}).get("stage")
+        return stage if stage in ("fetch", "verify", "ready") else "fetch"
     if code in _GATE_CODES:
         return "gate"
     if code in _PARSE_CODES:
@@ -203,6 +255,10 @@ def _failure_stage(code: str) -> str:
         return "persist"
     if code == INDEX_FAILED:
         return "index"
+    if code in _VERIFY_CODES:
+        return "verify"
+    if code in _READY_CODES:
+        return "ready"
     raise ValueError(f"unknown ingest failure code {code!r}")
 
 
@@ -260,12 +316,18 @@ def run_job(
     target: str,
     app_env: str,
 ) -> None:
-    """Run every stage once, from ``fetch`` to ``index``, recording done/failed on the row.
+    """Run every stage once, from ``fetch`` to ``ready``, recording done/failed on the row.
 
     Unexpected exceptions (database, index or store infrastructure) are not turned into a
-    failed job: they propagate to the entrypoint, which exits non-zero and leaves the row
-    running until the lease expires and another worker reclaims it.
+    failed job: cleanup runs best-effort, then the error propagates to the entrypoint, which
+    exits non-zero and leaves the row running until the lease expires and another worker
+    reclaims it. A handled failure cleans up BEFORE the terminal mark, so a crash mid-cleanup
+    leaves a reclaimable row instead of a failed row with orphaned data.
     """
+    expectations = deps.expectations
+    if expectations is None:
+        # Resolved before the heartbeat starts so a bad artifact cannot leak a live thread.
+        expectations = load_expectations()
     heartbeat = Heartbeat(
         deps.open_db,
         dsn,
@@ -317,6 +379,29 @@ def run_job(
                 deps.embedder.dimension,
             )
             _mark(conn, job.job_id, {"stage": "index", "progress": _progress("index")}, job.attempts)
+            _mark(conn, job.job_id, {"stage": "verify", "progress": _progress("verify")}, job.attempts)
+            run_verify(
+                conn,
+                deps.index,
+                deps.embedder,
+                deps.embed_cache,
+                target,
+                document,
+                parsed.index,
+                expectations,
+                job.test_questions,
+                succeeds_law_id=job.succeeds_law_id,
+                succeeds_expiry_date=job.succeeds_expiry_date,
+            )
+            run_ready(
+                conn,
+                deps.index,
+                target,
+                document,
+                replaces_doc_id=job.replaces_doc_id,
+                succeeds_law_id=job.succeeds_law_id,
+                succeeds_expiry_date=job.succeeds_expiry_date,
+            )
             events = [
                 {
                     "doc_id": str(document.doc_id),
@@ -330,23 +415,31 @@ def run_job(
             _mark(
                 conn,
                 job.job_id,
-                {"state": "done", "stage": "index", "progress": 100},
+                {"state": "done", "stage": "ready", "progress": 100},
                 job.attempts,
                 events,
             )
     except IngestFailure as failure:
+        run_cleanup(
+            deps.open_db, dsn, job.job_id, job.attempts, deps.index, deps.store, target
+        )
         with deps.open_db(dsn) as conn:
             _mark(
                 conn,
                 job.job_id,
                 {
                     "state": "failed",
-                    "stage": _failure_stage(failure.failure_code),
+                    "stage": _failure_stage(failure.failure_code, failure.detail),
                     "failure_code": failure.failure_code,
                     "detail": Jsonb({"reason": failure.reason, **failure.detail}),
                 },
                 job.attempts,
             )
+    except Exception:
+        run_cleanup(
+            deps.open_db, dsn, job.job_id, job.attempts, deps.index, deps.store, target
+        )
+        raise
     finally:
         heartbeat.stop()
 
@@ -423,6 +516,8 @@ def main(
         settings.validate_collection(target)
         entry = parse_collection_name(target, settings.app_env)
         _validate_layouts(active.layouts, entry)
+        if active.expectations is None:
+            active = replace(active, expectations=load_expectations())
     except Exception as exc:
         print(f"worker: {type(exc).__name__}: {' '.join(str(exc).split())}", file=sys.stderr)
         return 1

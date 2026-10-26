@@ -95,6 +95,9 @@ REQUIRED_FILES = (
     "api/integration_tests/test_caller_matrix_dev.py",
     "api/db/migrations/0004_hook_fail_closed_ledger_rls.sql",
     "api/db/migrations/0006_ingest_jobs_doc_events.sql",
+    "api/db/migrations/0007_doc_search_checks.sql",
+    "api/rag/ingest/expectations.py",
+    "corpus/expectations/article_counts.csv",
     "api/integration_tests/test_rls_matrix_dev.py",
     "api/integration_tests/test_self_escalation_dev.py",
     "scripts/check_service_role.py",
@@ -353,6 +356,9 @@ def test_dockerfile_builds_the_frozen_api_environment() -> None:
         "api/Dockerfile must copy the root workspace manifest and uv.lock"
     )
     assert "COPY api/ ./api/" in dockerfile, "api/Dockerfile must copy api/"
+    assert "COPY corpus/expectations/ ./corpus/expectations/" in dockerfile, (
+        "api/Dockerfile must ship the frozen article-count expectations CSV"
+    )
     assert "uv sync --frozen --no-dev --project api" in dockerfile, (
         "api/Dockerfile must sync the frozen lock without dev dependencies"
     )
