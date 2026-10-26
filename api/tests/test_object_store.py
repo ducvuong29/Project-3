@@ -18,8 +18,10 @@ def entry(name: str, created: str | None = "2026-10-24T08:30:00.123456Z", *, fol
 
 
 class StubBucket:
+    """Stands in for ``client.storage.from_(bucket)``: ``list``/``download``/``upload``/``remove``."""
+
     def __init__(self, entries: list[dict], blobs: dict[str, bytes] | None = None) -> None:
-        self.entries, self.list_calls, self.removed = entries, [], []
+        self.entries, self.list_calls, self.removed, self.uploads = entries, [], [], []
         self.blobs = dict(blobs or {})
 
     def list(self, path, options):
@@ -28,6 +30,9 @@ class StubBucket:
 
     def download(self, path):
         return self.blobs[path]
+
+    def upload(self, path, data, options):
+        self.uploads.append((path, data, options))
 
     def remove(self, paths):
         self.removed.append(paths)
@@ -77,6 +82,19 @@ def test_remove_gets_full_paths_in_batches():
     assert bucket.removed == [["documents/0.pdf", "documents/1.pdf"], ["documents/2.pdf", "documents/3.pdf"], ["documents/4.pdf"]]
 
 
+def test_put_uploads_with_upsert_and_maps_errors():
+    bucket = StubBucket([])
+    SupabaseObjectStore(bucket).put("documents/a.pdf", b"%PDF-1.7 bytes")
+    assert bucket.uploads == [("documents/a.pdf", b"%PDF-1.7 bytes", {"upsert": "true"})]
+
+    class Boom:
+        def upload(self, *args, **kwargs):
+            raise StorageApiError("down", "Unavailable", 503)
+
+    with pytest.raises(ObjectStoreUnavailable):
+        SupabaseObjectStore(Boom()).put("documents/a.pdf", b"%PDF-1.7 bytes")
+
+
 def test_download_returns_the_object_bytes():
     bucket = StubBucket([], {"documents/a.pdf": b"%PDF-1.7 bytes"})
     assert SupabaseObjectStore(bucket).download("documents/a.pdf") == b"%PDF-1.7 bytes"
@@ -104,6 +122,9 @@ def test_store_errors_become_unavailable(error):
         def download(self, *a, **k):
             raise error
 
+        def upload(self, *a, **k):
+            raise error
+
         def remove(self, *a, **k):
             raise error
 
@@ -113,6 +134,8 @@ def test_store_errors_become_unavailable(error):
     assert info.value.code == "object_store_unavailable"
     with pytest.raises(ObjectStoreUnavailable):
         store.download("documents/x.pdf")
+    with pytest.raises(ObjectStoreUnavailable):
+        store.put("documents/x.pdf", b"x")
     with pytest.raises(ObjectStoreUnavailable):
         store.remove(["documents/x.pdf"])
 

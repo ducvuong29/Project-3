@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import datetime, timezone
 
 from rag.ports import ObjectStoreUnavailable, StoredObject
 
@@ -25,6 +25,11 @@ class FakeObjectStore:
             if name.startswith(folder) and "/" not in name[len(folder) :]
         ]
         return sorted(found, key=lambda o: o.created_at)
+
+    def put(self, path: str, data: bytes) -> None:
+        self.contents[path] = data
+        # Record an age so list() keeps returning objects oldest first.
+        self.objects[path] = datetime.now(timezone.utc)
 
     def download(self, path: str) -> bytes:
         try:

@@ -2,8 +2,8 @@
 # db/migrations/0005_corpus_schema.sql (a test asserts it). Changing it is a re-migration:
 # see db/migrations/README.md.
 embedding:
-  provider: deepinfra        # OQ-2 placeholder (bake-off week 2)
-  model: BAAI/bge-m3         # OQ-2 placeholder (bake-off week 2)
-  dimension: 1024            # OQ-2 placeholder (bake-off week 2)
-  normalize: true            # OQ-2 placeholder (bake-off week 2)
-  batch_size: 64             # OQ-2 placeholder (bake-off week 2)
+  provider: openai                     # OQ-2 placeholder (bake-off week 2)
+  model: text-embedding-3-large        # OQ-2 placeholder (bake-off week 2)
+  dimension: 1024                      # OQ-2 placeholder (bake-off week 2)
+  normalize: true                      # OQ-2 placeholder (bake-off week 2)
+  batch_size: 64                       # OQ-2 placeholder (bake-off week 2)

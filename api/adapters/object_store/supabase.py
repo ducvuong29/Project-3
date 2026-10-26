@@ -68,6 +68,11 @@ class SupabaseObjectStore:
                     return out
                 offset += PAGE_SIZE
 
+    def put(self, path: str, data: bytes) -> None:
+        with _mapped_errors():
+            # Upsert: a resumed seed re-uploads the same document and must not fail.
+            self._bucket.upload(path, data, {"upsert": "true"})
+
     def download(self, path: str) -> bytes:
         with _mapped_errors():
             return self._bucket.download(path)

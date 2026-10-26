@@ -89,6 +89,12 @@ class ObjectStoreUnavailable(Exception):
     code = "object_store_unavailable"
 
 
+class EmbedderUnavailable(Exception):
+    """The embedder could not be reached (timeout, rate limit, server/API error)."""
+
+    code = "embedder_unavailable"
+
+
 class CollectionConfigMismatch(Exception):
     """An existing collection's vector configuration differs from the expected one."""
 
@@ -259,6 +265,9 @@ class SearchIndex(Protocol):
 class ObjectStore(Protocol):
     def list(self, prefix: str) -> list[StoredObject]:
         """Files directly under ``prefix`` (no folders, no duplicates), oldest first."""
+
+    def put(self, path: str, data: bytes) -> None:
+        """Create or replace the object's bytes (an upsert; raises :class:`ObjectStoreUnavailable`)."""
 
     def download(self, path: str) -> bytes:
         """The object's bytes; raises :class:`ObjectStoreUnavailable` when missing or on a store error."""

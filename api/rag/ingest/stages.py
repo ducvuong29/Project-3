@@ -12,6 +12,8 @@ and the row stays reclaimable after its lease expires.
 from __future__ import annotations
 
 import hashlib
+import json
+import math
 import sys
 import tempfile
 from collections import Counter
@@ -311,8 +313,18 @@ def run_tokenize(
 # --------------------------------------------------------------------------- #
 # Embed
 # --------------------------------------------------------------------------- #
+_CACHE_FORMAT = 1
+_CACHE_HEADER_KEYS = ("format", "provider", "model", "dimension")
+
+
 class EmbedCache:
-    """Process-scoped ``SHA-256(embedded_text) -> vector`` cache, injected via the worker deps."""
+    """``SHA-256(embedded_text) -> vector`` cache, injected via the worker deps.
+
+    ``save``/``load`` persist it as JSON with an embedding-config header (provider, model,
+    dimension). Loading a file written under a different config returns an empty cache, so a
+    later model change re-embeds instead of reusing stale vectors; a missing or malformed
+    file is likewise an empty cache.
+    """
 
     def __init__(self) -> None:
         self._vectors: dict[str, tuple[float, ...]] = {}
@@ -325,6 +337,67 @@ class EmbedCache:
 
     def __len__(self) -> int:
         return len(self._vectors)
+
+    def save(
+        self,
+        path: str | Path,
+        *,
+        provider: str,
+        model: str,
+        dimension: int,
+    ) -> None:
+        """Write the cache atomically, tagged with the embedding config that produced it."""
+        payload = {
+            "format": _CACHE_FORMAT,
+            "provider": provider,
+            "model": model,
+            "dimension": dimension,
+            "vectors": self._vectors,
+        }
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_name(path.name + ".tmp")
+        with open(temporary, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, ensure_ascii=False, separators=(",", ":"))
+        temporary.replace(path)
+
+    @classmethod
+    def load(
+        cls,
+        path: str | Path,
+        *,
+        provider: str,
+        model: str,
+        dimension: int,
+    ) -> "EmbedCache":
+        """Load a cache for this config; a stale header or malformed file yields an empty one."""
+        cache = cls()
+        try:
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return cache
+        if not isinstance(data, dict):
+            return cache
+        header = tuple(data.get(key) for key in _CACHE_HEADER_KEYS)
+        if header != (_CACHE_FORMAT, provider, model, dimension):
+            return cache
+        vectors = data.get("vectors")
+        if not isinstance(vectors, dict):
+            return cache
+        for key, vector in vectors.items():
+            if (
+                isinstance(key, str)
+                and isinstance(vector, list)
+                and len(vector) == dimension
+                and all(
+                    isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and math.isfinite(value)
+                    for value in vector
+                )
+            ):
+                cache.put(key, vector)
+        return cache
 
 
 def _text_key(text: str) -> str:

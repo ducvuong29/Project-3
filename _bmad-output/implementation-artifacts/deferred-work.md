@@ -166,3 +166,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-3b-ingest-verify-ready-replacement-cleanup.md`
   summary: Owner-side planning-doc sync — epics.md Story 2.3b AC still pins "tổng expected 4.885 Article" while the frozen spec (owner decision 2026-10-26) pins 4,887 (BLDS 2005 expected 777/actual 775).
   evidence: The spec's Design Notes and Review Triage Log (pass-1 OQ1, pass-2 BH2-15) record the amendment; AGENTS.md policy makes planning-doc edits owner-only, and the workflow defers them to the owner.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-seed-the-49-document-corpus.md`
+  summary: Owner-side planning-doc sync — record the Story 2.4 decisions (temporary OpenAI embedder pin, new `domains` table, `scripts/seed_corpus.py`, promoted `corpus/manifest.csv`) in `project-compass.md` and the AGENTS.md "Where things are" pointers.
+  evidence: Review pass-1 finding BH-21: the embedder decision (openai/text-embedding-3-large/1024, "dùng tạm" until the week-2 bake-off) and the new artifact locations are recorded only in the spec; AGENTS.md policy makes planning/agent-context edits owner-only.
+- source_spec: `_bmad-output/implementation-artifacts/spec-2-4-seed-the-49-document-corpus.md`
+  summary: Owner-side data review — manifest provenance notes for `guid_259-2026-ND-CP` (Công báo site root as source_url) and `guid_283-2026-ND-CP` (Quảng Nam portal folder) are not reproducible sources, and the `dist_100-2015-QH13` note describes an empty effective window that the row itself does not carry.
+  evidence: Review pass-1 finding BH-23: the manifest is frozen owner data (never edited without approval); the seed ingests whatever the promoted copy holds, so raising the notes is the owner's call.

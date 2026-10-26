@@ -28,6 +28,8 @@ next-env.d.ts
 # Large or derived data: re-downloadable (raw) or regenerable (data)
 work/raw/
 work/data/
+# Local embedding cache used by scripts/seed_corpus.py (regenerable; costs API calls)
+corpus/cache/
 
 # Weekly progress reports (local record, not in repo)
 reports/

@@ -11,8 +11,8 @@ from config.models import DEFAULT_MODELS_PATH, load_models_config
 
 MIGRATION = Path(__file__).resolve().parents[1] / "db" / "migrations" / "0005_corpus_schema.sql"
 VALID = """embedding:
-  provider: deepinfra
-  model: BAAI/bge-m3
+  provider: openai
+  model: text-embedding-3-large
   dimension: 1024
   normalize: true
   batch_size: 64
@@ -28,7 +28,7 @@ def _write(tmp_path: Path, text: str) -> Path:
 def test_shipped_config_loads_the_placeholders() -> None:
     cfg = load_models_config()
     assert (cfg.provider, cfg.model, cfg.dimension, cfg.normalize, cfg.batch_size) == (
-        "deepinfra", "BAAI/bge-m3", 1024, True, 64)
+        "openai", "text-embedding-3-large", 1024, True, 64)
 
 
 def test_every_shipped_value_is_marked_as_an_oq2_placeholder() -> None:
@@ -64,8 +64,8 @@ def test_unknown_key_is_rejected(tmp_path: Path) -> None:
         ("dimension: 1024", "dimension: '1024'", "dimension"),
         ("batch_size: 64", "batch_size: 1.5", "batch_size"),
         ("normalize: true", "normalize: 1", "normalize"),
-        ("model: BAAI/bge-m3", "model: ''", "model"),
-        ("provider: deepinfra", "provider: 7", "provider"),
+        ("model: text-embedding-3-large", "model: ''", "model"),
+        ("provider: openai", "provider: 7", "provider"),
     ],
 )
 def test_invalid_value_is_rejected_naming_the_key(tmp_path: Path, old: str, new: str, key: str) -> None:

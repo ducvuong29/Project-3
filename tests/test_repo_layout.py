@@ -101,7 +101,9 @@ REQUIRED_FILES = (
     "api/integration_tests/test_rls_matrix_dev.py",
     "api/integration_tests/test_self_escalation_dev.py",
     "scripts/check_service_role.py",
+    "scripts/seed_corpus.py",
     "tests/test_check_service_role.py",
+    "tests/test_corpus_manifest.py",
     "api/testing/rls_matrix.py",
     "scripts/migrate.py",
     "scripts/check_contract.py",
@@ -202,6 +204,7 @@ REQUIRED_FILES = (
     "eval/runs/.gitkeep",
     "eval/questions/.gitkeep",
     "corpus/.gitkeep",
+    "corpus/manifest.csv",
     # work inputs (left in place; not repackaged)
     "work/.python-version",
     "work/pyproject.toml",
