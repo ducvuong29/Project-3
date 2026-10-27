@@ -257,6 +257,7 @@ def test_point_id_is_the_chunk_id_and_payload_is_exactly_the_seven_keys(index: F
     assert record.payload["expiry_date"] is None
     assert record.payload["effective_date"] == "2015-01-01"
     assert record.payload["doc_id"] == str(DOC_A)
+    assert "effective_status" not in record.payload
     assert not {"article_title", "text", "status"} & set(record.payload)
 
 

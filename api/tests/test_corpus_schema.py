@@ -141,6 +141,20 @@ def test_content_hash_is_unique_among_live_rows_only(conn: psycopg.Connection) -
     _doc(conn, content_hash="same-bytes")
 
 
+def test_effective_date_is_required(conn: psycopg.Connection) -> None:
+    # 0005 declares documents.effective_date NOT NULL; a null silently invalidates a document.
+    _fails(conn, errors.NotNullViolation,
+           "INSERT INTO public.documents (law_id, title_vi, domain, doc_type, issued_date, content_hash) "
+           "VALUES ('n', 't', 'd', 'luat', '2020-01-01', 'h-null-effective')")
+
+
+def test_documents_has_no_effective_status_column(conn: psycopg.Connection) -> None:
+    assert conn.execute(
+        "SELECT count(*) FROM information_schema.columns "
+        "WHERE table_schema = 'public' AND table_name = 'documents' AND column_name = 'effective_status'"
+    ).fetchone() == (0,)
+
+
 def test_expiry_cannot_precede_effective_date(conn: psycopg.Connection) -> None:
     _doc(conn, effective_date=date(2020, 1, 1), expiry_date=date(2020, 1, 1))  # last day in force
     _doc(conn, expiry_date=None)
