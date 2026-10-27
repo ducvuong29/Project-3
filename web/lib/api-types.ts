@@ -48,7 +48,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * List Documents
+         * @description Every live Document, newest upload first (deleted Documents never appear).
+         */
+        get: operations["list_documents_v1_documents_get"];
         put?: never;
         /**
          * Create Document
@@ -95,6 +99,70 @@ export interface paths {
          * @description Issue a 2-hour signed URL for ``documents/{doc_id}.pdf`` and record it.
          */
         post: operations["issue_upload_url_v1_documents_upload_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/documents/{doc_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Document
+         * @description One live Document; unknown or tombstoned is 404 ``document_not_found``.
+         */
+        get: operations["get_document_v1_documents__doc_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Document
+         * @description Delete or tombstone a Document (Qdrant -> Supabase -> Storage, one audit event).
+         */
+        delete: operations["delete_document_v1_documents__doc_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Domains
+         * @description The 13 seeded values with their labels and the live corpus build date.
+         */
+        get: operations["get_domains_v1_domains_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/jobs/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Job
+         * @description One ingest job; its row outlives the Document it created.
+         */
+        get: operations["get_job_v1_jobs__job_id__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -543,6 +611,119 @@ export interface components {
              */
             job_id: string;
         };
+        /** DocumentDetail */
+        DocumentDetail: {
+            /**
+             * Doc Id
+             * Format: uuid
+             */
+            doc_id: string;
+            /** Doc Type */
+            doc_type: string;
+            /** Domain */
+            domain: string;
+            /**
+             * Effective Date
+             * Format: date
+             */
+            effective_date: string;
+            effective_status: components["schemas"]["EffectiveStatus"];
+            /** Expiry Date */
+            expiry_date: string | null;
+            /**
+             * Issued Date
+             * Format: date
+             */
+            issued_date: string;
+            /** Latest Job Id */
+            latest_job_id?: string | null;
+            /** Law Id */
+            law_id: string;
+            /** Pages Unindexed */
+            pages_unindexed: number;
+            /** Pages Unindexed Pages */
+            pages_unindexed_pages: number[];
+            /** Replaced By */
+            replaced_by?: string | null;
+            search_check?: components["schemas"]["SearchCheckSummary"] | null;
+            /** Status */
+            status: string;
+            /** Succeeds Law Id */
+            succeeds_law_id?: string | null;
+            /** Title Vi */
+            title_vi: string;
+            /**
+             * Uploaded At
+             * Format: date-time
+             */
+            uploaded_at: string;
+            /** Uploaded By */
+            uploaded_by: string | null;
+        };
+        /** DocumentListResponse */
+        DocumentListResponse: {
+            /** Documents */
+            documents: components["schemas"]["DocumentSummary"][];
+        };
+        /**
+         * DocumentSummary
+         * @description One row of ``GET /v1/documents``; ``effective_status`` is computed, never stored.
+         */
+        DocumentSummary: {
+            /**
+             * Doc Id
+             * Format: uuid
+             */
+            doc_id: string;
+            /** Domain */
+            domain: string;
+            /**
+             * Effective Date
+             * Format: date
+             */
+            effective_date: string;
+            effective_status: components["schemas"]["EffectiveStatus"];
+            /** Expiry Date */
+            expiry_date: string | null;
+            /** Latest Job Id */
+            latest_job_id?: string | null;
+            /** Law Id */
+            law_id: string;
+            /** Pages Unindexed */
+            pages_unindexed: number;
+            search_check?: components["schemas"]["SearchCheckSummary"] | null;
+            /** Status */
+            status: string;
+            /** Title Vi */
+            title_vi: string;
+            /**
+             * Uploaded At
+             * Format: date-time
+             */
+            uploaded_at: string;
+            /** Uploaded By */
+            uploaded_by: string | null;
+        };
+        /** DomainOption */
+        DomainOption: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+        };
+        /** DomainsResponse */
+        DomainsResponse: {
+            /** Corpus As Of */
+            corpus_as_of?: string | null;
+            /** Domains */
+            domains: components["schemas"]["DomainOption"][];
+        };
+        /**
+         * EffectiveStatus
+         * @description The only three outcomes of the AD-18 rule; there is no ``unknown`` in product code.
+         * @enum {string}
+         */
+        EffectiveStatus: "not_yet_in_force" | "in_force" | "replaced_repealed";
         /**
          * ErrorCode
          * @enum {string}
@@ -590,6 +771,34 @@ export interface components {
             /** Items */
             items: string[];
         };
+        /** JobStatusResponse */
+        JobStatusResponse: {
+            /** Detail */
+            detail?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Doc Id
+             * Format: uuid
+             */
+            doc_id: string;
+            /** Failure Code */
+            failure_code?: string | null;
+            /**
+             * Job Id
+             * Format: uuid
+             */
+            job_id: string;
+            /** Progress */
+            progress?: number | null;
+            /** Stage */
+            stage?: string | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "queued" | "running" | "done" | "failed";
+        };
         /** LawCheckResponse */
         LawCheckResponse: {
             existing?: components["schemas"]["ExistingDocument"] | null;
@@ -627,6 +836,26 @@ export interface components {
          * @enum {string}
          */
         Rung: "B0" | "B2" | "V0" | "V1a" | "V1a_nofeat" | "V1b" | "V2" | "V2_syl" | "V3" | "V4" | "V5a" | "V5b" | "V5a_v4" | "V5b_v4" | "B_thr" | "B_prompt" | "prod";
+        /**
+         * SearchCheckSummary
+         * @description The worst-question status of a Document's latest verify run.
+         */
+        SearchCheckSummary: {
+            /**
+             * Checked At
+             * Format: date-time
+             */
+            checked_at: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "stable" | "warn";
+            /** Summary Hits */
+            summary_hits: number;
+            /** Summary Total */
+            summary_total: number;
+        };
         /** StatusCounts */
         StatusCounts: {
             /** Articles Checked */
@@ -850,6 +1079,12 @@ export type ClaimKind = components['schemas']['ClaimKind'];
 export type DebugChunk = components['schemas']['DebugChunk'];
 export type DocumentCreateRequest = components['schemas']['DocumentCreateRequest'];
 export type DocumentCreateResponse = components['schemas']['DocumentCreateResponse'];
+export type DocumentDetail = components['schemas']['DocumentDetail'];
+export type DocumentListResponse = components['schemas']['DocumentListResponse'];
+export type DocumentSummary = components['schemas']['DocumentSummary'];
+export type DomainOption = components['schemas']['DomainOption'];
+export type DomainsResponse = components['schemas']['DomainsResponse'];
+export type EffectiveStatus = components['schemas']['EffectiveStatus'];
 export type ErrorCode = components['schemas']['ErrorCode'];
 export type EvalMode = components['schemas']['EvalMode'];
 export type EvalResult = components['schemas']['EvalResult'];
@@ -857,11 +1092,13 @@ export type ExistingDocument = components['schemas']['ExistingDocument'];
 export type GapKind = components['schemas']['GapKind'];
 export type HttpValidationError = components['schemas']['HTTPValidationError'];
 export type Interpretation = components['schemas']['Interpretation'];
+export type JobStatusResponse = components['schemas']['JobStatusResponse'];
 export type LawCheckResponse = components['schemas']['LawCheckResponse'];
 export type Part = components['schemas']['Part'];
 export type QuestionDateSource = components['schemas']['QuestionDateSource'];
 export type RetrievedArticle = components['schemas']['RetrievedArticle'];
 export type Rung = components['schemas']['Rung'];
+export type SearchCheckSummary = components['schemas']['SearchCheckSummary'];
 export type StatusCounts = components['schemas']['StatusCounts'];
 export type Step = components['schemas']['Step'];
 export type StopAfter = components['schemas']['StopAfter'];
@@ -927,6 +1164,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_documents_v1_documents_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentListResponse"];
                 };
             };
         };
@@ -1025,6 +1282,117 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UploadUrlResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_document_v1_documents__doc_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_document_v1_documents__doc_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                doc_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_domains_v1_domains_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DomainsResponse"];
+                };
+            };
+        };
+    };
+    get_job_v1_jobs__job_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobStatusResponse"];
                 };
             };
             /** @description Validation Error */

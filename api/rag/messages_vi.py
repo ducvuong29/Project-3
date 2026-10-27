@@ -54,6 +54,9 @@ MESSAGES_VI: dict[ApiErrorCode, str] = {
         "Không tìm thấy văn bản cũ còn hiệu lực để kế nhiệm."
     ),
     ApiErrorCode.storage_full: "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.",
+    ApiErrorCode.document_not_found: "Không tìm thấy văn bản.",
+    ApiErrorCode.job_not_found: "Không tìm thấy tác vụ xử lý.",
+    ApiErrorCode.job_running: "Văn bản đang được xử lý, chưa thể xóa.",
 }
 
 

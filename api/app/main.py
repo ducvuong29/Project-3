@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.deps.auth import JwtVerifier
 from app.errors import install_error_handlers
-from app.routes import documents, healthz
+from app.routes import documents, domains, healthz
 from config.settings import Settings, load_settings
 
 
@@ -35,6 +35,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.verifier = JwtVerifier.from_supabase_url(settings.supabase_url)
     install_error_handlers(app)
     app.include_router(healthz.router)
+    app.include_router(domains.router)
     app.include_router(documents.router)
     return app
 

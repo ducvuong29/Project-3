@@ -56,6 +56,7 @@ from adapters.object_store.supabase import connect as connect_store  # noqa: E40
 from adapters.search_index.qdrant import QdrantIndex, connect as connect_qdrant  # noqa: E402
 from config.ingest import IngestConfig, load_ingest_config  # noqa: E402
 from config.models import EmbeddingConfig, load_models_config  # noqa: E402
+from rag.domains import DOMAIN_LABELS  # noqa: E402
 from rag.ingest import worker  # noqa: E402
 from rag.ingest.chunk import ChunkConfig, load_chunk_config  # noqa: E402
 from rag.ingest.expectations import ArticleCount, load_expectations  # noqa: E402
@@ -115,21 +116,7 @@ _READ_COLUMNS = (
     "replaced_by",
 )
 
-DOMAINS = (
-    "dan_su",
-    "hon_nhan_gia_dinh",
-    "hinh_su",
-    "lao_dong",
-    "an_ninh_mang",
-    "ma_tuy",
-    "vien_chuc",
-    "cu_tru",
-    "giao_duc",
-    "dien_anh",
-    "du_lich",
-    "trong_tai",
-    "khac",
-)
+DOMAINS = tuple(value for value, _label in DOMAIN_LABELS)
 
 # The six scanned documents; they pass the text-layer gate with their existing layer.
 SCANNED_FILES = (

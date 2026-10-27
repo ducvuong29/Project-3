@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import uuid
+
 import httpx
 import psycopg
 import pytest
@@ -10,6 +12,7 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 from conftest import DevEnv, FixtureUser, jwt_payload, login_session, seed_fixture_users
 from config.settings import load_settings
+from rag.domains import DOMAIN_LABELS
 from testing.probe import build_probe_app
 
 
@@ -152,3 +155,56 @@ def test_documents_admin_matrix(
                 conn.execute(
                     "DELETE FROM public.upload_urls WHERE doc_id::text = ANY(%s)", (created,)
                 )
+
+
+def test_documents_read_delete_and_domains_matrix(
+    documents_client: TestClient,
+    fixture_users: dict[str, FixtureUser],
+) -> None:
+    """Story 2.6b through the real JWKS: guards, 404 envelopes, and the public domains."""
+    unknown = uuid.uuid4()
+    list_path = "/v1/documents"
+    detail_path = f"/v1/documents/{unknown}"
+    job_path = f"/v1/jobs/{unknown}"
+    user = fixture_users["a"].token
+
+    for path in (list_path, detail_path, job_path):
+        assert documents_client.get(path).status_code == 401
+        assert documents_client.get(path, headers=_headers(user)).status_code == 403
+    assert documents_client.delete(detail_path).status_code == 401
+    assert documents_client.delete(detail_path, headers=_headers(user)).status_code == 403
+
+    not_found_document = {
+        "code": "document_not_found",
+        "message_vi": "Không tìm thấy văn bản.",
+        "retryable": False,
+    }
+    for name in ("editor", "admin"):
+        token = fixture_users[name].token
+        listed = documents_client.get(list_path, headers=_headers(token))
+        assert listed.status_code == 200, listed.text
+        assert set(listed.json()) == {"documents"}
+
+        detail = documents_client.get(detail_path, headers=_headers(token))
+        assert detail.status_code == 404, detail.text
+        assert detail.json() == not_found_document
+
+        job = documents_client.get(job_path, headers=_headers(token))
+        assert job.status_code == 404, job.text
+        assert job.json() == {
+            "code": "job_not_found",
+            "message_vi": "Không tìm thấy tác vụ xử lý.",
+            "retryable": False,
+        }
+
+        deleted = documents_client.delete(detail_path, headers=_headers(token))
+        assert deleted.status_code == 404, deleted.text
+        assert deleted.json() == not_found_document
+
+    domains_response = documents_client.get("/v1/domains")
+    assert domains_response.status_code == 200, domains_response.text
+    body = domains_response.json()
+    assert body["domains"] == [
+        {"value": value, "label": label} for value, label in DOMAIN_LABELS
+    ]
+    assert body["corpus_as_of"] is None or len(body["corpus_as_of"]) == 10

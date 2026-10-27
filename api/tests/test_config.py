@@ -211,3 +211,20 @@ def test_upload_settings_are_read_from_env() -> None:
     assert settings.gcp_project == "my-project"
     assert settings.gcp_location == "europe-west1"
     assert settings.ingest_job_name == "ingest-v2"
+
+
+def test_qdrant_settings_default_to_none() -> None:
+    settings = load_settings({})
+    assert settings.qdrant_url is None
+    assert settings.qdrant_api_key is None
+    blank = load_settings({"QDRANT_URL": "  ", "QDRANT_API_KEY": " "})
+    assert blank.qdrant_url is None
+    assert blank.qdrant_api_key is None
+
+
+def test_qdrant_settings_are_read_from_env() -> None:
+    settings = load_settings(
+        {"QDRANT_URL": " http://localhost:6333 ", "QDRANT_API_KEY": " qdrant-key "}
+    )
+    assert settings.qdrant_url == "http://localhost:6333"
+    assert settings.qdrant_api_key == "qdrant-key"

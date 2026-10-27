@@ -24,42 +24,60 @@ from test_auth_guards import (
     mint,
     with_role,
 )
+from test_documents_admin import FakeAdminConn, FakeIndex, doc_row
 from test_upload import DATA, DOC_ID, HASH, JOB_ID, NOW, PATH, SIZE, FakeConn, make_row
 
 UPLOAD_URL = "/v1/documents/upload-url"
 CREATE = "/v1/documents"
 CHECK = "/v1/documents/check"
+LIST = "/v1/documents"
+DETAIL = f"/v1/documents/{DOC_ID}"
+JOB = f"/v1/jobs/{JOB_ID}"
 CALLS = [
     ("post", UPLOAD_URL, {"file_name": "luat.pdf", "file_size": SIZE, "content_hash": HASH}),
     ("post", CREATE, {}),
     ("get", CHECK, None),
+    ("get", LIST, None),
+    ("get", DETAIL, None),
+    ("get", JOB, None),
+    ("delete", DETAIL, None),
 ]
 
 
 def make_client(
     *,
-    conn: FakeConn | None = None,
+    conn: Any = None,
     data: bytes | None = DATA,
     quota: Any = None,
-) -> tuple[TestClient, FakeConn]:
+    index: FakeIndex | None = None,
+    store: FakeObjectStore | None = None,
+) -> tuple[TestClient, Any]:
     conn = conn if conn is not None else FakeConn()
+    store = store if store is not None else FakeObjectStore(
+        contents={PATH: data} if data is not None else {}
+    )
     deps = upload.UploadDeps(
         conn=conn,
-        store=FakeObjectStore(contents={PATH: data} if data is not None else {}),
+        store=store,
         quota=quota or FakeStorageQuota(),
         clock=lambda: NOW,
     )
     settings = load_settings({"APP_ENV": "test", "SUPABASE_URL": SUPABASE_URL})
     app = create_app(settings)
     app.state.verifier = JwtVerifier(ISSUER, "authenticated", StubKeys())
-    app.dependency_overrides[get_services] = lambda: Services(deps=deps)
+    app.dependency_overrides[get_services] = lambda: Services(
+        deps=deps, index=index, app_env="test"
+    )
     return TestClient(app), conn
 
 
 def call(client: TestClient, method: str, path: str, body: Any, token: str | None) -> Any:
     headers = {} if token is None else {"Authorization": f"Bearer {token}"}
     if method == "get":
-        return client.get(path, params={"law_id": "45/2019/QH14"}, headers=headers)
+        params = {"law_id": "45/2019/QH14"} if path == CHECK else None
+        return client.get(path, params=params, headers=headers)
+    if method == "delete":
+        return client.delete(path, headers=headers)
     return client.post(path, json=body or {}, headers=headers)
 
 
@@ -202,6 +220,119 @@ def test_metadata_failure_uses_the_codes_enum_in_the_body():
     )
     assert response.status_code == 422
     assert response.json()["code"] == ApiErrorCode.effective_status_not_allowed.value
+
+
+def test_list_returns_the_documents_envelope():
+    client, _ = make_client(conn=FakeAdminConn(documents=[doc_row()]))
+    response = call(client, "get", LIST, None, with_role("editor"))
+    assert response.status_code == 200
+    body = response.json()
+    assert set(body) == {"documents"}
+    assert set(body["documents"][0]) == {
+        "doc_id",
+        "law_id",
+        "title_vi",
+        "domain",
+        "effective_date",
+        "expiry_date",
+        "effective_status",
+        "status",
+        "uploaded_by",
+        "uploaded_at",
+        "pages_unindexed",
+        "latest_job_id",
+        "search_check",
+    }
+    assert body["documents"][0]["doc_id"] == str(DOC_ID)
+    assert body["documents"][0]["effective_status"] == "in_force"
+    assert body["documents"][0]["latest_job_id"] is None
+    assert body["documents"][0]["search_check"] is None
+
+
+def test_detail_returns_the_detail_only_fields():
+    client, _ = make_client(
+        conn=FakeAdminConn(
+            documents=[doc_row(pages_unindexed=1, pages_unindexed_pages=(4,))]
+        )
+    )
+    response = call(client, "get", DETAIL, None, with_role("admin"))
+    assert response.status_code == 200
+    body = response.json()
+    assert body["pages_unindexed_pages"] == [4]
+    assert body["doc_type"] == "luat"
+    assert body["issued_date"] == "2019-11-20"
+    assert body["replaced_by"] is None
+    assert body["succeeds_law_id"] is None
+
+
+def test_detail_unknown_is_the_404_document_not_found_envelope():
+    client, _ = make_client(conn=FakeAdminConn(documents=[]))
+    response = call(client, "get", DETAIL, None, with_role("editor"))
+    assert response.status_code == 404
+    assert response.json() == {
+        "code": "document_not_found",
+        "message_vi": "Không tìm thấy văn bản.",
+        "retryable": False,
+    }
+
+
+def test_job_returns_the_pinned_shape():
+    conn = FakeAdminConn(job=(JOB_ID, DOC_ID, "running", "embed", 30, None, None))
+    client, _ = make_client(conn=conn)
+    response = call(client, "get", JOB, None, with_role("editor"))
+    assert response.status_code == 200
+    assert response.json() == {
+        "job_id": str(JOB_ID),
+        "doc_id": str(DOC_ID),
+        "state": "running",
+        "stage": "embed",
+        "progress": 30,
+        "failure_code": None,
+        "detail": None,
+    }
+
+
+def test_job_unknown_is_the_404_job_not_found_envelope():
+    client, _ = make_client(conn=FakeAdminConn())
+    response = call(client, "get", JOB, None, with_role("admin"))
+    assert response.status_code == 404
+    assert response.json() == {
+        "code": "job_not_found",
+        "message_vi": "Không tìm thấy tác vụ xử lý.",
+        "retryable": False,
+    }
+
+
+def test_editor_can_delete_a_document():
+    token = mint(app_metadata={"user_role": "editor"}, email="editor@example.com")
+    conn = FakeAdminConn()
+    index = FakeIndex()
+    store = FakeObjectStore()
+    client, _ = make_client(conn=conn, index=index, store=store)
+    response = call(client, "delete", DETAIL, None, token)
+    assert response.status_code == 204
+    assert response.content == b""
+    assert conn.events == [(DOC_ID, "editor@example.com")]
+    assert index.deleted == [("test__article_bc__word", DOC_ID)]
+    assert store.removed == [PATH]
+
+
+def test_delete_busy_is_the_409_envelope():
+    client, _ = make_client(conn=FakeAdminConn(busy=True), index=FakeIndex())
+    response = call(client, "delete", DETAIL, None, with_role("admin"))
+    assert response.status_code == 409
+    assert response.json() == {
+        "code": "job_running",
+        "message_vi": "Văn bản đang được xử lý, chưa thể xóa.",
+        "retryable": False,
+    }
+
+
+def test_delete_unknown_is_the_404_document_not_found_envelope():
+    client, _ = make_client(conn=FakeAdminConn(exists=False), index=FakeIndex())
+    response = call(client, "delete", DETAIL, None, with_role("editor"))
+    assert response.status_code == 404
+    assert response.json()["code"] == "document_not_found"
 
 
 def test_missing_service_configuration_is_the_internal_envelope():

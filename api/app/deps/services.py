@@ -17,16 +17,31 @@ import psycopg
 from fastapi import Request
 
 from adapters.object_store import supabase as object_store_adapter
+from adapters.search_index import qdrant as qdrant_adapter
 from adapters.storage_quota import supabase as storage_quota_adapter
 from app.errors import misconfigured
 from config.settings import Settings
-from rag import upload
+from rag import documents_admin, upload
 from rag.ingest.trigger import trigger_ingest
+from rag.ports import SearchIndex
 
 
 @dataclass(frozen=True)
 class Services:
     deps: upload.UploadDeps
+    index: SearchIndex | None = None
+    app_env: str = "dev"
+
+    @property
+    def admin(self) -> documents_admin.AdminDeps:
+        """The read/DELETE dependencies share the request's connection and store."""
+        return documents_admin.AdminDeps(
+            conn=self.deps.conn,
+            store=self.deps.store,
+            index=self.index,
+            clock=self.deps.clock,
+            app_env=self.app_env,
+        )
 
 
 def build_services(settings: Settings) -> Services:
@@ -39,6 +54,13 @@ def build_services(settings: Settings) -> Services:
         )
         quota = storage_quota_adapter.connect(
             settings.supabase_url, settings.supabase_access_token or ""
+        )
+        index: SearchIndex | None = (
+            qdrant_adapter.QdrantIndex(
+                qdrant_adapter.connect(settings.qdrant_url, settings.qdrant_api_key)
+            )
+            if settings.qdrant_url
+            else None
         )
     except Exception:
         conn.close()
@@ -55,7 +77,7 @@ def build_services(settings: Settings) -> Services:
             settings.ingest_job_name,
         ),
     )
-    return Services(deps=deps)
+    return Services(deps=deps, index=index, app_env=settings.app_env)
 
 
 def get_services(request: Request) -> Iterator[Services]:

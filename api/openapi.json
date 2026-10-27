@@ -1043,6 +1043,329 @@
         "title": "DocumentCreateResponse",
         "type": "object"
       },
+      "DocumentDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {
+            "format": "uuid",
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "doc_type": {
+            "title": "Doc Type",
+            "type": "string"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "effective_date": {
+            "format": "date",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "effective_status": {
+            "$ref": "#/components/schemas/EffectiveStatus"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "issued_date": {
+            "format": "date",
+            "title": "Issued Date",
+            "type": "string"
+          },
+          "latest_job_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Job Id"
+          },
+          "law_id": {
+            "title": "Law Id",
+            "type": "string"
+          },
+          "pages_unindexed": {
+            "title": "Pages Unindexed",
+            "type": "integer"
+          },
+          "pages_unindexed_pages": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Pages Unindexed Pages",
+            "type": "array"
+          },
+          "replaced_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaced By"
+          },
+          "search_check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SearchCheckSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "succeeds_law_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Succeeds Law Id"
+          },
+          "title_vi": {
+            "title": "Title Vi",
+            "type": "string"
+          },
+          "uploaded_at": {
+            "format": "date-time",
+            "title": "Uploaded At",
+            "type": "string"
+          },
+          "uploaded_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uploaded By"
+          }
+        },
+        "required": [
+          "doc_id",
+          "law_id",
+          "title_vi",
+          "domain",
+          "effective_date",
+          "expiry_date",
+          "effective_status",
+          "status",
+          "uploaded_by",
+          "uploaded_at",
+          "pages_unindexed",
+          "pages_unindexed_pages",
+          "doc_type",
+          "issued_date"
+        ],
+        "title": "DocumentDetail",
+        "type": "object"
+      },
+      "DocumentListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/DocumentSummary"
+            },
+            "title": "Documents",
+            "type": "array"
+          }
+        },
+        "required": [
+          "documents"
+        ],
+        "title": "DocumentListResponse",
+        "type": "object"
+      },
+      "DocumentSummary": {
+        "additionalProperties": false,
+        "description": "One row of ``GET /v1/documents``; ``effective_status`` is computed, never stored.",
+        "properties": {
+          "doc_id": {
+            "format": "uuid",
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "effective_date": {
+            "format": "date",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "effective_status": {
+            "$ref": "#/components/schemas/EffectiveStatus"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "latest_job_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Job Id"
+          },
+          "law_id": {
+            "title": "Law Id",
+            "type": "string"
+          },
+          "pages_unindexed": {
+            "title": "Pages Unindexed",
+            "type": "integer"
+          },
+          "search_check": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SearchCheckSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title_vi": {
+            "title": "Title Vi",
+            "type": "string"
+          },
+          "uploaded_at": {
+            "format": "date-time",
+            "title": "Uploaded At",
+            "type": "string"
+          },
+          "uploaded_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uploaded By"
+          }
+        },
+        "required": [
+          "doc_id",
+          "law_id",
+          "title_vi",
+          "domain",
+          "effective_date",
+          "expiry_date",
+          "effective_status",
+          "status",
+          "uploaded_by",
+          "uploaded_at",
+          "pages_unindexed"
+        ],
+        "title": "DocumentSummary",
+        "type": "object"
+      },
+      "DomainOption": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "DomainOption",
+        "type": "object"
+      },
+      "DomainsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "corpus_as_of": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corpus As Of"
+          },
+          "domains": {
+            "items": {
+              "$ref": "#/components/schemas/DomainOption"
+            },
+            "title": "Domains",
+            "type": "array"
+          }
+        },
+        "required": [
+          "domains"
+        ],
+        "title": "DomainsResponse",
+        "type": "object"
+      },
+      "EffectiveStatus": {
+        "description": "The only three outcomes of the AD-18 rule; there is no ``unknown`` in product code.",
+        "enum": [
+          "not_yet_in_force",
+          "in_force",
+          "replaced_repealed"
+        ],
+        "title": "EffectiveStatus",
+        "type": "string"
+      },
       "ErrorCode": {
         "enum": [
           "grounding_unavailable",
@@ -1156,6 +1479,83 @@
         "title": "Interpretation",
         "type": "object"
       },
+      "JobStatusResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "doc_id": {
+            "format": "uuid",
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "failure_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failure Code"
+          },
+          "job_id": {
+            "format": "uuid",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progress"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "state": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "doc_id",
+          "state"
+        ],
+        "title": "JobStatusResponse",
+        "type": "object"
+      },
       "LawCheckResponse": {
         "additionalProperties": false,
         "properties": {
@@ -1257,6 +1657,41 @@
         ],
         "title": "Rung",
         "type": "string"
+      },
+      "SearchCheckSummary": {
+        "additionalProperties": false,
+        "description": "The worst-question status of a Document's latest verify run.",
+        "properties": {
+          "checked_at": {
+            "format": "date-time",
+            "title": "Checked At",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "stable",
+              "warn"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary_hits": {
+            "title": "Summary Hits",
+            "type": "integer"
+          },
+          "summary_total": {
+            "title": "Summary Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "summary_hits",
+          "summary_total",
+          "status",
+          "checked_at"
+        ],
+        "title": "SearchCheckSummary",
+        "type": "object"
       },
       "StatusCounts": {
         "additionalProperties": false,
@@ -1807,6 +2242,26 @@
       }
     },
     "/v1/documents": {
+      "get": {
+        "description": "Every live Document, newest upload first (deleted Documents never appear).",
+        "operationId": "list_documents_v1_documents_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Documents",
+        "tags": [
+          "documents"
+        ]
+      },
       "post": {
         "description": "Validate the uploaded object and queue the ingest job (202), or deduplicate (200).",
         "operationId": "create_document_v1_documents_post",
@@ -1940,6 +2395,151 @@
           }
         },
         "summary": "Issue Upload Url",
+        "tags": [
+          "documents"
+        ]
+      }
+    },
+    "/v1/documents/{doc_id}": {
+      "delete": {
+        "description": "Delete or tombstone a Document (Qdrant -> Supabase -> Storage, one audit event).",
+        "operationId": "delete_document_v1_documents__doc_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Doc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Document",
+        "tags": [
+          "documents"
+        ]
+      },
+      "get": {
+        "description": "One live Document; unknown or tombstoned is 404 ``document_not_found``.",
+        "operationId": "get_document_v1_documents__doc_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "doc_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Doc Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Document",
+        "tags": [
+          "documents"
+        ]
+      }
+    },
+    "/v1/domains": {
+      "get": {
+        "description": "The 13 seeded values with their labels and the live corpus build date.",
+        "operationId": "get_domains_v1_domains_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Domains",
+        "tags": [
+          "domains"
+        ]
+      }
+    },
+    "/v1/jobs/{job_id}": {
+      "get": {
+        "description": "One ingest job; its row outlives the Document it created.",
+        "operationId": "get_job_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Job",
         "tags": [
           "documents"
         ]

@@ -192,3 +192,12 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-6a-documents-admin-api-upload-path.md`
   summary: Give `upload_urls` a retention path — purge consumed/expired rows (e.g., in `sync_check --purge-orphans` or a periodic job), since the table grows with every issued upload URL and nothing sweeps it.
   evidence: 2.6a review pass 1 BH-14 (verified): no retention story owns the table; the rate-limit AC was removed by owner decision 2026-10-27, so growth is bounded only by admin activity.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-6b-documents-admin-api-list-detail-jobs-domains-delete.md`
+  summary: Extend the `upload_urls` retention sweep to the DELETE path — deleting a Document leaves its consumed `upload_urls` row (PK `doc_id`, no FK) behind, so the table grows from both uploads and deletes until a sweep exists.
+  evidence: 2.6b review pass 1 BH-1 (verified): `documents_admin._delete_rows` deletes only the five pinned tables; the 2.6a retention deferral above already owns the sweep, so this is the same gap with one more source.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-6b-documents-admin-api-list-detail-jobs-domains-delete.md`
+  summary: Add `QDRANT_URL`/`QDRANT_API_KEY` (and the `prod-qdrant-api-key` secret access) to the ingest Cloud Run job deploy when Story 3.1 lands `_default_deps` — the deployed worker currently refuses to start for lack of an Embedder adapter, so that job's env list has never been exercised.
+  evidence: 2.6b review pass 1 BH-10b (verified): `ci.yml`'s "Deploy ingest job" sets only APP_ENV/DATABASE_URL/SUPABASE_URL/STORAGE_BUCKET, while `worker._default_deps` (`api/rag/ingest/worker.py:483-493`) raises until Story 3.1; no module under `api/rag/ingest/` reads QDRANT yet.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-6b-documents-admin-api-list-detail-jobs-domains-delete.md`
+  summary: Restore the pinned decisions dropped by the Story 2.6b rewrite of `epic-2-context.md` (e.g. "live uploads continue" during freeze, `vocab` ids append-only, payload carries "no text or status", the 30 s heartbeat / 5 min lease, the admin UI's "no horizontal page scroll" rule).
+  evidence: 2.6b review pass 1 BH-15 (verified by diffing the old and new context text): the rewrite compresses these rules away, and future stories (2.9a/b) read this file as their context; AGENTS.md makes agent-context edits owner-only, so the fix is the owner's.

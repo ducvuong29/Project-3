@@ -311,6 +311,9 @@ EXPECTED_COMPONENTS = {
     # Story 2.6a documents admin routes (mounted in create_app, so they are in the export).
     "UploadUrlRequest", "UploadUrlResponse", "TestQuestion", "DocumentCreateRequest",
     "DocumentCreateResponse", "ExistingDocument", "LawCheckResponse",
+    # Story 2.6b read/delete routes and the public domain catalogue.
+    "EffectiveStatus", "DocumentSummary", "DocumentListResponse", "DocumentDetail",
+    "SearchCheckSummary", "JobStatusResponse", "DomainOption", "DomainsResponse",
     "HTTPValidationError", "ValidationError",
 }
 

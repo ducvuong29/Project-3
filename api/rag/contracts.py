@@ -52,6 +52,7 @@ from pydantic import (
     field_validator,
 )
 
+from .effective import EffectiveStatus
 from .text import nfc
 
 SCHEMA_VERSION: Final = 1
@@ -187,6 +188,10 @@ class ApiErrorCode(StrEnum):
     invalid_replacement = "invalid_replacement"
     succeeds_law_not_found = "succeeds_law_not_found"
     storage_full = "storage_full"
+    # Story 2.6b read/delete routes (additive; SCHEMA_VERSION stays 1).
+    document_not_found = "document_not_found"
+    job_not_found = "job_not_found"
+    job_running = "job_running"
 
 
 class ApiError(_Model):
@@ -272,6 +277,68 @@ class DocumentCreateResponse(_Model):
 
 class LawCheckResponse(_Model):
     existing: ExistingDocument | None = None
+
+
+# ----------------------------------------------------------- documents admin (2.6b)
+
+
+class SearchCheckSummary(_Model):
+    """The worst-question status of a Document's latest verify run."""
+
+    summary_hits: int
+    summary_total: int
+    status: Literal["stable", "warn"]
+    checked_at: AwareDatetime
+
+
+class DocumentSummary(_Model):
+    """One row of ``GET /v1/documents``; ``effective_status`` is computed, never stored."""
+
+    doc_id: UUID
+    law_id: NfcStr
+    title_vi: NfcStr
+    domain: NfcStr
+    effective_date: date
+    expiry_date: date | None
+    effective_status: EffectiveStatus
+    status: NfcStr
+    uploaded_by: NfcStr | None
+    uploaded_at: AwareDatetime
+    pages_unindexed: int
+    latest_job_id: UUID | None = None
+    search_check: SearchCheckSummary | None = None
+
+
+class DocumentListResponse(_Model):
+    documents: list[DocumentSummary]
+
+
+class DocumentDetail(DocumentSummary):
+    pages_unindexed_pages: list[int]
+    doc_type: NfcStr
+    issued_date: date
+    replaced_by: NfcStr | None = None
+    succeeds_law_id: NfcStr | None = None
+
+
+class JobStatusResponse(_Model):
+    job_id: UUID
+    doc_id: UUID
+    state: Literal["queued", "running", "done", "failed"]
+    stage: NfcStr | None = None
+    progress: int | None = None
+    failure_code: NfcStr | None = None
+    detail: dict[str, Any] | None = None
+
+
+class DomainOption(_Model):
+    value: NfcStr
+    label: NfcStr
+
+
+class DomainsResponse(_Model):
+    domains: list[DomainOption]
+    corpus_as_of: date | None = None
 
 
 # ------------------------------------------------------------------------- request

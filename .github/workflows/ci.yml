@@ -377,13 +377,13 @@ jobs:
           # The runtime SA reads the secrets mounted by --set-secrets; grant it before
           # the service deploy can reference them.
           for secret in prod-supabase-service-role prod-supabase-access-token \
-            prod-model-api-keys prod-eval-key; do
+            prod-model-api-keys prod-eval-key prod-qdrant-api-key; do
             gcloud secrets add-iam-policy-binding "$secret" \
               --member="serviceAccount:api-runner@${GCP_PROJECT}.iam.gserviceaccount.com" \
               --role="roles/secretmanager.secretAccessor" \
               --quiet
           done
-          echo "OK — api-runner service account exists and can read the four secrets"
+          echo "OK — api-runner service account exists and can read the five secrets"
       - name: Install api dependencies
         uses: nick-fields/retry@v4
         env:
@@ -429,14 +429,15 @@ jobs:
           PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
           PROD_CORS_PREVIEW_REGEX: ${{ secrets.PROD_CORS_PREVIEW_REGEX }}
           PROD_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+          PROD_QDRANT_URL: ${{ secrets.PROD_QDRANT_URL }}
           GCP_PROJECT: ${{ vars.GCP_PROJECT || 'rag-project3' }}
         run: |
-          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] && [ -n "$PROD_SUPABASE_URL" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
-          case "${PROD_DATABASE_URL}${PROD_CORS_ORIGINS}${PROD_CORS_PREVIEW_REGEX}${PROD_SUPABASE_URL}" in
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] && [ -n "$PROD_SUPABASE_URL" ] && [ -n "$PROD_QDRANT_URL" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          case "${PROD_DATABASE_URL}${PROD_CORS_ORIGINS}${PROD_CORS_PREVIEW_REGEX}${PROD_SUPABASE_URL}${PROD_QDRANT_URL}" in
             *"~"*) echo "FAIL — production env values must not contain '~' (the --set-env-vars delimiter)"; exit 1 ;;
           esac
           # '~' delimiter: values may contain commas (CORS list) and '@' (DB URL).
-          ENV_VARS="APP_ENV=prod~DATABASE_URL=${PROD_DATABASE_URL}~SUPABASE_URL=${PROD_SUPABASE_URL}~STORAGE_BUCKET=rag-corpus-store~GCP_PROJECT=${GCP_PROJECT}~GCP_LOCATION=asia-southeast1~INGEST_JOB_NAME=ingest"
+          ENV_VARS="APP_ENV=prod~DATABASE_URL=${PROD_DATABASE_URL}~SUPABASE_URL=${PROD_SUPABASE_URL}~QDRANT_URL=${PROD_QDRANT_URL}~STORAGE_BUCKET=rag-corpus-store~GCP_PROJECT=${GCP_PROJECT}~GCP_LOCATION=asia-southeast1~INGEST_JOB_NAME=ingest"
           if [ -n "$PROD_CORS_ORIGINS" ]; then ENV_VARS="${ENV_VARS}~CORS_ORIGINS=${PROD_CORS_ORIGINS}"; fi
           if [ -n "$PROD_CORS_PREVIEW_REGEX" ]; then ENV_VARS="${ENV_VARS}~CORS_PREVIEW_REGEX=${PROD_CORS_PREVIEW_REGEX}"; fi
           gcloud run deploy api \
@@ -447,7 +448,7 @@ jobs:
             --tag smoke \
             --allow-unauthenticated \
             --set-env-vars "^~^${ENV_VARS}" \
-            --set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest,SUPABASE_ACCESS_TOKEN=prod-supabase-access-token:latest,MODEL_API_KEYS=prod-model-api-keys:latest,EVAL_KEY=prod-eval-key:latest" \
+            --set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest,SUPABASE_ACCESS_TOKEN=prod-supabase-access-token:latest,MODEL_API_KEYS=prod-model-api-keys:latest,EVAL_KEY=prod-eval-key:latest,QDRANT_API_KEY=prod-qdrant-api-key:latest" \
             --quiet
       - name: Resolve smoke revision and URL
         id: smoke
@@ -455,8 +456,11 @@ jobs:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
           PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+          PROD_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+          PROD_QDRANT_URL: ${{ secrets.PROD_QDRANT_URL }}
         run: |
-          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          # Same gate as "Deploy service without traffic": never smoke or promote a revision this run did not stage.
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] && [ -n "$PROD_SUPABASE_URL" ] && [ -n "$PROD_QDRANT_URL" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
           service=$(gcloud run services describe api --region asia-southeast1 --format=json)
           revision=$(printf '%s' "$service" | jq -r '.status.latestCreatedRevisionName')
           smoke_url=$(printf '%s' "$service" | jq -r '.status.traffic[] | select(.tag == "smoke") | .url' | head -n 1)
@@ -472,8 +476,10 @@ jobs:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
           PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+          PROD_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+          PROD_QDRANT_URL: ${{ secrets.PROD_QDRANT_URL }}
         run: |
-          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] && [ -n "$PROD_SUPABASE_URL" ] && [ -n "$PROD_QDRANT_URL" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
           code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 60 "${{ steps.smoke.outputs.smoke_url }}/healthz")
           if [ "$code" != "200" ]; then
             echo "FAIL — smoke /healthz returned $code; traffic not promoted"
@@ -485,8 +491,10 @@ jobs:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
           PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+          PROD_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+          PROD_QDRANT_URL: ${{ secrets.PROD_QDRANT_URL }}
         run: |
-          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] && [ -n "$PROD_SUPABASE_URL" ] && [ -n "$PROD_QDRANT_URL" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
           gcloud run services update-traffic api --to-revisions="${{ steps.smoke.outputs.revision }}=100" --region asia-southeast1 --quiet
       - name: Deploy ingest job
         env:

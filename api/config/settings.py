@@ -34,6 +34,9 @@ class Settings:
     gcp_project: str | None = None
     gcp_location: str = DEFAULT_GCP_LOCATION
     ingest_job_name: str = DEFAULT_INGEST_JOB_NAME
+    # Story 2.6b: DELETE retires or removes Qdrant points directly.
+    qdrant_url: str | None = None
+    qdrant_api_key: str | None = None
 
     def validate_collection(self, collection: str) -> str:
         """Return the Qdrant collection name after the one naming guard.
@@ -137,4 +140,6 @@ def load_settings(environ: Mapping[str, str] | None = None) -> Settings:
         gcp_project=_optional(source.get("GCP_PROJECT")),
         gcp_location=_optional(source.get("GCP_LOCATION")) or DEFAULT_GCP_LOCATION,
         ingest_job_name=_optional(source.get("INGEST_JOB_NAME")) or DEFAULT_INGEST_JOB_NAME,
+        qdrant_url=_optional(source.get("QDRANT_URL")),
+        qdrant_api_key=_optional(source.get("QDRANT_API_KEY")),
     )

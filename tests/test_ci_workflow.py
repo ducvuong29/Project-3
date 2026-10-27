@@ -208,6 +208,14 @@ def test_every_deploy_action_skips_with_a_reason_when_secrets_are_absent():
                     assert "PROD_SUPABASE_URL" in step, f"{name}: guard must include PROD_SUPABASE_URL"
                 else:
                     assert "PROD_CORS_ORIGINS" in step, f"{name}: guard must include PROD_CORS_ORIGINS"
+                    if name in (
+                        "Deploy service without traffic",
+                        "Resolve smoke revision and URL",
+                        "Smoke /healthz on the tagged revision",
+                        "Promote the smoke revision",
+                    ):
+                        for secret in ("PROD_SUPABASE_URL", "PROD_QDRANT_URL"):
+                            assert secret in step, f"{name}: guard must include {secret}"
             else:
                 assert "VERCEL_TOKEN" in step, name
 
@@ -402,6 +410,8 @@ def test_deploy_service_runs_as_api_runner_with_the_upload_settings():
     ) in deploy
     assert '--service-account="api-runner@${GCP_PROJECT}.iam.gserviceaccount.com"' in deploy
     assert "SUPABASE_ACCESS_TOKEN=prod-supabase-access-token:latest" in deploy
+    assert "QDRANT_URL=${PROD_QDRANT_URL}" in deploy
+    assert "QDRANT_API_KEY=prod-qdrant-api-key:latest" in deploy
 
 
 def test_api_runner_gets_secret_access_then_the_job_invoker_role_after_deploy():
@@ -414,6 +424,7 @@ def test_api_runner_gets_secret_access_then_the_job_invoker_role_after_deploy():
         "prod-supabase-access-token",
         "prod-model-api-keys",
         "prod-eval-key",
+        "prod-qdrant-api-key",
     ):
         assert secret in ensure, secret
     assert "roles/secretmanager.secretAccessor" in ensure

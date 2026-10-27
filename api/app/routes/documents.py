@@ -1,25 +1,29 @@
-"""Admin/editor document upload routes (Story 2.6a): upload-url, POST, check.
+"""Admin/editor document routes: upload (2.6a), list/detail/jobs/delete (2.6b).
 
 Every route is guarded by ``require_admin`` at the router level; editor and admin behave
-identically. Business failures are raised by ``rag.upload`` as ``UploadError`` and
+identically. Business failures are raised by ``rag.upload``/``rag.documents_admin`` and
 rendered here as the ``{code, message_vi, retryable}`` envelope.
 """
 
 from __future__ import annotations
 
 from typing import Any, NoReturn
+from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from fastapi.responses import JSONResponse
 
 from app.deps.auth import Caller, require_admin
 from app.deps.services import Services, get_services
 from app.errors import ApiErrorResponse
-from rag import upload
+from rag import documents_admin, upload
 from rag.contracts import (
     DocumentCreateRequest,
     DocumentCreateResponse,
+    DocumentDetail,
+    DocumentListResponse,
     ExistingDocument,
+    JobStatusResponse,
     LawCheckResponse,
     UploadUrlRequest,
     UploadUrlResponse,
@@ -28,7 +32,7 @@ from rag.contracts import (
 router = APIRouter(prefix="/v1", tags=["documents"], dependencies=[Depends(require_admin)])
 
 
-def _raise(error: upload.UploadError) -> NoReturn:
+def _raise(error: upload.UploadError | documents_admin.DocumentError) -> NoReturn:
     raise ApiErrorResponse(
         error.status_code,
         error.code,
@@ -93,3 +97,51 @@ def check_document(
 ) -> LawCheckResponse:
     """The live document that already owns ``law_id``, if any (UI pre-check)."""
     return LawCheckResponse(existing=upload.check_law_id(services.deps, law_id))
+
+
+@router.get("/documents", response_model=DocumentListResponse)
+def list_documents(
+    services: Services = Depends(get_services),
+) -> DocumentListResponse:
+    """Every live Document, newest upload first (deleted Documents never appear)."""
+    return DocumentListResponse(documents=documents_admin.list_documents(services.admin))
+
+
+@router.get("/documents/{doc_id}", response_model=DocumentDetail)
+def get_document(
+    doc_id: UUID,
+    services: Services = Depends(get_services),
+) -> DocumentDetail:
+    """One live Document; unknown or tombstoned is 404 ``document_not_found``."""
+    try:
+        return documents_admin.get_document(services.admin, doc_id)
+    except documents_admin.DocumentError as exc:
+        _raise(exc)
+
+
+@router.get("/jobs/{job_id}", response_model=JobStatusResponse)
+def get_job(
+    job_id: UUID,
+    services: Services = Depends(get_services),
+) -> JobStatusResponse:
+    """One ingest job; its row outlives the Document it created."""
+    try:
+        return documents_admin.get_job(services.admin, job_id)
+    except documents_admin.DocumentError as exc:
+        _raise(exc)
+
+
+@router.delete("/documents/{doc_id}", status_code=204, response_class=Response)
+def delete_document(
+    doc_id: UUID,
+    caller: Caller = Depends(require_admin),
+    services: Services = Depends(get_services),
+) -> Response:
+    """Delete or tombstone a Document (Qdrant -> Supabase -> Storage, one audit event)."""
+    try:
+        documents_admin.delete_document(
+            services.admin, doc_id, actor=caller.email or caller.user_id
+        )
+    except documents_admin.DocumentError as exc:
+        _raise(exc)
+    return Response(status_code=204)
