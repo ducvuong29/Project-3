@@ -1256,7 +1256,7 @@ So that mọi upload có người chịu trách nhiệm, duplicate và failure k
 
 **Given** editor hoặc admin gọi upload-url
 **When** API trả
-**Then** URL ký có hạn 2 giờ, gắn `doc_id`/path, bucket private, và metadata của URL pin `file_name`, `file_size`, `content_hash`
+**Then** URL ký có hạn 2 giờ, gắn `doc_id` với storage key `documents/{doc_id}.pdf`, bucket private, và metadata của URL pin `file_name`, `file_size`, `content_hash`
 
 **Given** upload-url nhận file khai báo không phải PDF hoặc lớn hơn 50 MB
 **When** API kiểm
@@ -1305,10 +1305,6 @@ So that mọi upload có người chịu trách nhiệm, duplicate và failure k
 **Given** job đã tạo
 **When** API gọi Cloud Run Jobs run API
 **Then** service account chỉ có `roles/run.invoker`; trigger fail thì row vẫn `queued`, API vẫn trả 202, và `scripts/run_pending_ingest.py` drain các row queued rồi exit 0
-
-**Given** một admin gửi quá 10 POST /documents trong một phút
-**When** request vượt ngưỡng
-**Then** trả 429 `rate_limited` và không tạo job row
 
 **Given** contract admin
 **When** tôi thêm model

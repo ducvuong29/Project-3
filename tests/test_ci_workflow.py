@@ -169,12 +169,14 @@ def test_every_job_has_a_timeout():
 
 DEPLOY_ACTION_STEPS = {
     "deploy-api": (
+        "Ensure the api service account exists",
         "Install api dependencies",
         "Run migrations before deploy",
         "Build image with GIT_COMMIT",
         "Push image",
         "Deploy service without traffic",
         "Deploy ingest job",
+        "Grant the api service account run.invoker on the ingest job",
         "Resolve smoke revision and URL",
         "Smoke /healthz on the tagged revision",
         "Promote the smoke revision",
@@ -199,7 +201,10 @@ def test_every_deploy_action_skips_with_a_reason_when_secrets_are_absent():
             if job == "deploy-api":
                 for secret in ("GCP_SA_KEY", "PROD_DATABASE_URL"):
                     assert secret in step, f"{name}: guard must include {secret}"
-                if name == "Deploy ingest job":
+                if name in (
+                    "Deploy ingest job",
+                    "Grant the api service account run.invoker on the ingest job",
+                ):
                     assert "PROD_SUPABASE_URL" in step, f"{name}: guard must include PROD_SUPABASE_URL"
                 else:
                     assert "PROD_CORS_ORIGINS" in step, f"{name}: guard must include PROD_CORS_ORIGINS"
@@ -385,6 +390,40 @@ def test_deploy_service_stages_traffic_allows_public_access_and_rejects_tilde():
     assert "--tag smoke" in deploy
     assert "--allow-unauthenticated" in deploy
     assert "must not contain '~'" in deploy
+
+
+def test_deploy_service_runs_as_api_runner_with_the_upload_settings():
+    deploy = {step_name(step): step for step in _deploy_api_steps()}[
+        "Deploy service without traffic"
+    ]
+    assert (
+        "STORAGE_BUCKET=rag-corpus-store~GCP_PROJECT=${GCP_PROJECT}"
+        "~GCP_LOCATION=asia-southeast1~INGEST_JOB_NAME=ingest"
+    ) in deploy
+    assert '--service-account="api-runner@${GCP_PROJECT}.iam.gserviceaccount.com"' in deploy
+    assert "SUPABASE_ACCESS_TOKEN=prod-supabase-access-token:latest" in deploy
+
+
+def test_api_runner_gets_secret_access_then_the_job_invoker_role_after_deploy():
+    steps = _deploy_api_steps()
+    by_name = {step_name(step): step for step in steps}
+    ensure = by_name["Ensure the api service account exists"]
+    assert "gcloud iam service-accounts create api-runner" in ensure
+    for secret in (
+        "prod-supabase-service-role",
+        "prod-supabase-access-token",
+        "prod-model-api-keys",
+        "prod-eval-key",
+    ):
+        assert secret in ensure, secret
+    assert "roles/secretmanager.secretAccessor" in ensure
+
+    grant = by_name["Grant the api service account run.invoker on the ingest job"]
+    assert "roles/run.invoker" in grant and "api-runner@" in grant
+    names = [step_name(step) for step in steps]
+    assert names.index("Deploy ingest job") < names.index(
+        "Grant the api service account run.invoker on the ingest job"
+    )
 
 
 def test_authentication_is_gated_by_the_secret_check_output():

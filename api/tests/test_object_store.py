@@ -23,6 +23,8 @@ class StubBucket:
     def __init__(self, entries: list[dict], blobs: dict[str, bytes] | None = None) -> None:
         self.entries, self.list_calls, self.removed, self.uploads = entries, [], [], []
         self.blobs = dict(blobs or {})
+        self.signed_calls: list[str] = []
+        self.signed_result = {"signed_url": "https://abc.supabase.co/storage/v1/object/upload/sign/b/documents/a.pdf?token=t"}
 
     def list(self, path, options):
         self.list_calls.append((path, options))
@@ -36,6 +38,10 @@ class StubBucket:
 
     def remove(self, paths):
         self.removed.append(paths)
+
+    def create_signed_upload_url(self, path):
+        self.signed_calls.append(path)
+        return self.signed_result
 
 
 @pytest.fixture(autouse=True)
@@ -93,6 +99,22 @@ def test_put_uploads_with_upsert_and_maps_errors():
 
     with pytest.raises(ObjectStoreUnavailable):
         SupabaseObjectStore(Boom()).put("documents/a.pdf", b"%PDF-1.7 bytes")
+
+
+def test_signed_upload_url_returns_the_signed_url_for_the_path():
+    bucket = StubBucket([])
+    url = SupabaseObjectStore(bucket).signed_upload_url("documents/a.pdf", expires_seconds=7200)
+    assert url == bucket.signed_result["signed_url"]
+    assert bucket.signed_calls == ["documents/a.pdf"]
+
+
+def test_signed_upload_url_maps_storage_errors_to_unavailable():
+    class Boom:
+        def create_signed_upload_url(self, path):
+            raise StorageApiError("down", "Unavailable", 503)
+
+    with pytest.raises(ObjectStoreUnavailable):
+        SupabaseObjectStore(Boom()).signed_upload_url("documents/a.pdf", expires_seconds=7200)
 
 
 def test_download_returns_the_object_bytes():

@@ -32,7 +32,10 @@ from test_migrations import (  # noqa: F401
     schema,
 )
 
-TABLES = ("documents", "chunks", "vocab", "chunk_terms", "corpus_versions", "corpus_version_docs")
+TABLES = (
+    "documents", "chunks", "vocab", "chunk_terms", "corpus_versions",
+    "corpus_version_docs", "upload_urls",
+)
 FIXTURE = Path(__file__).parent / "fixtures" / "corpus_schema_columns.json"
 
 
@@ -172,6 +175,41 @@ def test_pages_unindexed_must_match_the_page_list(conn: psycopg.Connection) -> N
 
 def test_replaced_by_alone_does_not_need_an_expiry(conn: psycopg.Connection) -> None:
     _doc(conn, replaced_by="99/2020/QH14", expiry_date=None)
+
+
+# --------------------------------------------------------------------------- #
+# upload_urls (Story 2.6a)
+# --------------------------------------------------------------------------- #
+def test_upload_urls_pin_the_declaration_and_are_single_use(conn: psycopg.Connection) -> None:
+    doc = uuid.uuid4()
+    insert = (
+        "INSERT INTO public.upload_urls "
+        "(doc_id, file_name, file_size, content_hash, expires_at, created_by) "
+        "VALUES (%s, 'a.pdf', 10, %s, now() + interval '2 hours', 'admin@example.com')"
+    )
+    conn.execute(insert, (doc, "ab" * 32))
+    conn.execute("UPDATE public.upload_urls SET consumed_at = now() WHERE doc_id = %s", (doc,))
+    assert conn.execute(
+        "SELECT consumed_at IS NOT NULL FROM public.upload_urls WHERE doc_id = %s", (doc,)
+    ).fetchone() == (True,)
+    _fails(conn, errors.UniqueViolation, insert, (doc, "cd" * 32))
+    _fails(conn, errors.NotNullViolation,
+           "INSERT INTO public.upload_urls (doc_id, file_size, content_hash, expires_at, created_by) "
+           "VALUES (%s, 10, %s, now(), 'x')", (uuid.uuid4(), "ef" * 32))
+    _fails(conn, errors.NotNullViolation,
+           "INSERT INTO public.upload_urls (doc_id, file_name, file_size, content_hash, created_by) "
+           "VALUES (%s, 'a.pdf', 10, %s, 'x')", (uuid.uuid4(), "ef" * 32))
+
+
+def test_documents_file_metadata_is_nullable_for_seeded_rows(conn: psycopg.Connection) -> None:
+    doc = _doc(conn)
+    assert conn.execute(
+        "SELECT file_name, file_size FROM public.documents WHERE doc_id = %s", (doc,)
+    ).fetchone() == (None, None)
+    conn.execute(
+        "UPDATE public.documents SET file_name = 'a.pdf', file_size = 42 WHERE doc_id = %s",
+        (doc,),
+    )
 
 
 # --------------------------------------------------------------------------- #

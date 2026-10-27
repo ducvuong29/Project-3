@@ -165,6 +165,28 @@ class ApiErrorCode(StrEnum):
     unauthorized = "unauthorized"
     forbidden = "forbidden"
     internal = "internal"
+    # Story 2.6a upload path (additive; SCHEMA_VERSION stays 1).
+    missing_field = "missing_field"
+    invalid_date = "invalid_date"
+    expiry_before_effective = "expiry_before_effective"
+    replaced_by_requires_expiry = "replaced_by_requires_expiry"
+    succeeds_law_requires_expiry = "succeeds_law_requires_expiry"
+    invalid_succeeds_pair = "invalid_succeeds_pair"
+    conflicting_intent = "conflicting_intent"
+    effective_status_not_allowed = "effective_status_not_allowed"
+    invalid_doc_type = "invalid_doc_type"
+    invalid_file_type = "invalid_file_type"
+    invalid_file_size = "invalid_file_size"
+    file_too_large = "file_too_large"
+    file_size_mismatch = "file_size_mismatch"
+    invalid_content_hash = "invalid_content_hash"
+    upload_missing = "upload_missing"
+    upload_url_consumed = "upload_url_consumed"
+    content_hash_mismatch = "content_hash_mismatch"
+    document_exists = "document_exists"
+    invalid_replacement = "invalid_replacement"
+    succeeds_law_not_found = "succeeds_law_not_found"
+    storage_full = "storage_full"
 
 
 class ApiError(_Model):
@@ -178,6 +200,78 @@ class ApiError(_Model):
 class CitationSource(StrEnum):
     checker = "checker"
     generator = "generator"
+
+
+class DocType(StrEnum):
+    """The four document types the upload API accepts (Story 2.6a)."""
+
+    luat = "luat"
+    nghi_dinh = "nghi_dinh"
+    thong_tu = "thong_tu"
+    other = "other"
+
+
+# --------------------------------------------------------------- documents (2.6a)
+
+
+class UploadUrlRequest(_Model):
+    """What the browser declares before it uploads ``documents/{doc_id}.pdf``.
+
+    Fields are optional so a missing one is a ``missing_field`` envelope error
+    naming it (not FastAPI's ``{detail}`` shape)."""
+
+    file_name: NfcStr | None = None
+    file_size: int | None = None
+    content_hash: NfcStr | None = None
+
+
+class UploadUrlResponse(_Model):
+    doc_id: UUID
+    upload_url: NfcStr
+    expires_at: AwareDatetime
+
+
+class TestQuestion(_Model):
+    question: NonBlankStr
+    expected_article: NonBlankStr
+
+
+class DocumentCreateRequest(_Model):
+    """POST /v1/documents: metadata for the object uploaded at the signed URL.
+
+    ``effective_status`` is declared only so the service can reject it explicitly
+    (the status is always computed from the dates)."""
+
+    doc_id: UUID | None = None
+    law_id: NfcStr | None = None
+    title_vi: NfcStr | None = None
+    domain: NfcStr | None = None
+    doc_type: NfcStr | None = None
+    issued_date: NfcStr | None = None
+    effective_date: NfcStr | None = None
+    expiry_date: NfcStr | None = None
+    replaced_by: NfcStr | None = None
+    succeeds_law_id: NfcStr | None = None
+    succeeds_expiry_date: NfcStr | None = None
+    replaces_doc_id: UUID | None = None
+    test_questions: list[TestQuestion] = Field(default_factory=list, max_length=2)
+    effective_status: Any | None = None
+
+
+class ExistingDocument(_Model):
+    """A live document that already has a requested ``law_id`` or content."""
+
+    doc_id: UUID
+    title_vi: NfcStr
+    status: NfcStr
+
+
+class DocumentCreateResponse(_Model):
+    job_id: UUID
+
+
+class LawCheckResponse(_Model):
+    existing: ExistingDocument | None = None
 
 
 # ------------------------------------------------------------------------- request

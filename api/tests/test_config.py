@@ -172,3 +172,42 @@ def test_frozen_version_collection_is_allowed_in_prod() -> None:
     assert settings.validate_collection("v2026-10__fixed__syllable") == "v2026-10__fixed__syllable"
     with pytest.raises(ValueError):
         settings.validate_collection("bad__version__article_bc__word")
+
+
+def test_upload_settings_default_to_unset_or_pinned_values() -> None:
+    settings = load_settings({})
+    assert settings.service_role_key is None
+    assert settings.database_url is None
+    assert settings.storage_bucket == "rag-corpus-store"
+    assert settings.supabase_access_token is None
+    assert settings.gcp_project is None
+    assert settings.gcp_location == "asia-southeast1"
+    assert settings.ingest_job_name == "ingest"
+
+    blank = load_settings(
+        {"STORAGE_BUCKET": "  ", "GCP_LOCATION": " ", "INGEST_JOB_NAME": ""}
+    )
+    assert blank.storage_bucket == "rag-corpus-store"
+    assert blank.gcp_location == "asia-southeast1"
+    assert blank.ingest_job_name == "ingest"
+
+
+def test_upload_settings_are_read_from_env() -> None:
+    settings = load_settings(
+        {
+            "SUPABASE_SERVICE_ROLE_KEY": " service-role ",
+            "DATABASE_URL": " postgresql://db/rag ",
+            "STORAGE_BUCKET": "my-bucket",
+            "SUPABASE_ACCESS_TOKEN": " mgmt-token ",
+            "GCP_PROJECT": "my-project",
+            "GCP_LOCATION": "europe-west1",
+            "INGEST_JOB_NAME": "ingest-v2",
+        }
+    )
+    assert settings.service_role_key == "service-role"
+    assert settings.database_url == "postgresql://db/rag"
+    assert settings.storage_bucket == "my-bucket"
+    assert settings.supabase_access_token == "mgmt-token"
+    assert settings.gcp_project == "my-project"
+    assert settings.gcp_location == "europe-west1"
+    assert settings.ingest_job_name == "ingest-v2"

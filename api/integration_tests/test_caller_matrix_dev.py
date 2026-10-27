@@ -7,6 +7,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
+from app.main import create_app
 from conftest import DevEnv, FixtureUser, jwt_payload, login_session, seed_fixture_users
 from config.settings import load_settings
 from testing.probe import build_probe_app
@@ -16,6 +17,24 @@ from testing.probe import build_probe_app
 def client(dev_env: DevEnv) -> TestClient:
     settings = load_settings({"APP_ENV": "test", "SUPABASE_URL": dev_env.url})
     return TestClient(build_probe_app(settings))
+
+
+@pytest.fixture(scope="module")
+def documents_client(dev_env: DevEnv) -> TestClient:
+    """The real app against dev: the admin routes need the service-role key and DB URL.
+
+    ``SUPABASE_ACCESS_TOKEN`` is intentionally absent, so the storage-quota probe fails
+    open instead of depending on a third-party endpoint in CI.
+    """
+    settings = load_settings(
+        {
+            "APP_ENV": "test",
+            "SUPABASE_URL": dev_env.url,
+            "SUPABASE_SERVICE_ROLE_KEY": dev_env.service_key,
+            "DATABASE_URL": dev_env.database_url,
+        }
+    )
+    return TestClient(create_app(settings))
 
 
 def _call(client: TestClient, path: str, token: str | None = None, **headers: str) -> int:
@@ -83,3 +102,53 @@ def test_role_change_applies_at_refresh(
     assert jwt_payload(new_token)["app_metadata"]["user_role"] == "editor"
     assert _call(client, "/probe/admin", new_token) == 200
     assert _call(client, "/probe/admin", old_token) == 403
+
+
+UPLOAD_BODY = {"file_name": "it-matrix.pdf", "file_size": 1024, "content_hash": "0" * 64}
+UNUSED_LAW_ID = {"law_id": "it/none/2020"}
+
+
+def _headers(token: str | None) -> dict[str, str]:
+    return {} if token is None else {"Authorization": f"Bearer {token}"}
+
+
+def test_documents_admin_matrix(
+    documents_client: TestClient,
+    dev_env: DevEnv,
+    fixture_users: dict[str, FixtureUser],
+) -> None:
+    """upload-url + check through the real JWKS; POST stays offline-only (it mutates dev)."""
+    upload_url = "/v1/documents/upload-url"
+    check = "/v1/documents/check"
+    user = fixture_users["a"].token
+
+    assert documents_client.post(upload_url, json=UPLOAD_BODY).status_code == 401
+    assert documents_client.post(
+        upload_url, json=UPLOAD_BODY, headers=_headers(user)
+    ).status_code == 403
+    assert documents_client.get(check, params=UNUSED_LAW_ID).status_code == 401
+    assert documents_client.get(
+        check, params=UNUSED_LAW_ID, headers=_headers(user)
+    ).status_code == 403
+
+    created: list[str] = []
+    try:
+        for name in ("editor", "admin"):
+            token = fixture_users[name].token
+            issued = documents_client.post(
+                upload_url, json=UPLOAD_BODY, headers=_headers(token)
+            )
+            assert issued.status_code == 200, issued.text
+            assert set(issued.json()) == {"doc_id", "upload_url", "expires_at"}
+            assert f"documents/{issued.json()['doc_id']}.pdf" in issued.json()["upload_url"]
+            created.append(issued.json()["doc_id"])
+
+            checked = documents_client.get(check, params=UNUSED_LAW_ID, headers=_headers(token))
+            assert checked.status_code == 200, checked.text
+            assert checked.json() == {"existing": None}
+    finally:
+        if created:
+            with psycopg.connect(dev_env.database_url, autocommit=True) as conn:
+                conn.execute(
+                    "DELETE FROM public.upload_urls WHERE doc_id::text = ANY(%s)", (created,)
+                )

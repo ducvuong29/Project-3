@@ -41,6 +41,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Document
+         * @description Validate the uploaded object and queue the ingest job (202), or deduplicate (200).
+         */
+        post: operations["create_document_v1_documents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/documents/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Check Document
+         * @description The live document that already owns ``law_id``, if any (UI pre-check).
+         */
+        get: operations["check_document_v1_documents_check_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/documents/upload-url": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Issue Upload Url
+         * @description Issue a 2-hour signed URL for ``documents/{doc_id}.pdf`` and record it.
+         */
+        post: operations["issue_upload_url_v1_documents_upload_url_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -439,6 +499,51 @@ export interface components {
             start_page: number;
         };
         /**
+         * DocumentCreateRequest
+         * @description POST /v1/documents: metadata for the object uploaded at the signed URL.
+         *
+         *     ``effective_status`` is declared only so the service can reject it explicitly
+         *     (the status is always computed from the dates).
+         */
+        DocumentCreateRequest: {
+            /** Doc Id */
+            doc_id?: string | null;
+            /** Doc Type */
+            doc_type?: string | null;
+            /** Domain */
+            domain?: string | null;
+            /** Effective Date */
+            effective_date?: string | null;
+            /** Effective Status */
+            effective_status?: unknown | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Issued Date */
+            issued_date?: string | null;
+            /** Law Id */
+            law_id?: string | null;
+            /** Replaced By */
+            replaced_by?: string | null;
+            /** Replaces Doc Id */
+            replaces_doc_id?: string | null;
+            /** Succeeds Expiry Date */
+            succeeds_expiry_date?: string | null;
+            /** Succeeds Law Id */
+            succeeds_law_id?: string | null;
+            /** Test Questions */
+            test_questions?: components["schemas"]["TestQuestion"][];
+            /** Title Vi */
+            title_vi?: string | null;
+        };
+        /** DocumentCreateResponse */
+        DocumentCreateResponse: {
+            /**
+             * Job Id
+             * Format: uuid
+             */
+            job_id: string;
+        };
+        /**
          * ErrorCode
          * @enum {string}
          */
@@ -452,6 +557,21 @@ export interface components {
         EvalResult: {
             /** Choice */
             choice: string;
+        };
+        /**
+         * ExistingDocument
+         * @description A live document that already has a requested ``law_id`` or content.
+         */
+        ExistingDocument: {
+            /**
+             * Doc Id
+             * Format: uuid
+             */
+            doc_id: string;
+            /** Status */
+            status: string;
+            /** Title Vi */
+            title_vi: string;
         };
         /**
          * GapKind
@@ -469,6 +589,10 @@ export interface components {
             intro: string;
             /** Items */
             items: string[];
+        };
+        /** LawCheckResponse */
+        LawCheckResponse: {
+            existing?: components["schemas"]["ExistingDocument"] | null;
         };
         /** Part */
         Part: {
@@ -524,6 +648,13 @@ export interface components {
          * @enum {string}
          */
         StopAfter: "retrieve" | "rerank" | "context";
+        /** TestQuestion */
+        TestQuestion: {
+            /** Expected Article */
+            expected_article: string;
+            /** Question */
+            question: string;
+        };
         /**
          * Timings
          * @description AD-17 stage timings in milliseconds; ``None`` for stages that did not run.
@@ -629,6 +760,36 @@ export interface components {
             /** Question */
             question: string;
         };
+        /**
+         * UploadUrlRequest
+         * @description What the browser declares before it uploads ``documents/{doc_id}.pdf``.
+         *
+         *     Fields are optional so a missing one is a ``missing_field`` envelope error
+         *     naming it (not FastAPI's ``{detail}`` shape).
+         */
+        UploadUrlRequest: {
+            /** Content Hash */
+            content_hash?: string | null;
+            /** File Name */
+            file_name?: string | null;
+            /** File Size */
+            file_size?: number | null;
+        };
+        /** UploadUrlResponse */
+        UploadUrlResponse: {
+            /**
+             * Doc Id
+             * Format: uuid
+             */
+            doc_id: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Upload Url */
+            upload_url: string;
+        };
         /** Usage */
         Usage: {
             /** Cache Hits */
@@ -687,12 +848,16 @@ export type Citation = components['schemas']['Citation'];
 export type CitationSource = components['schemas']['CitationSource'];
 export type ClaimKind = components['schemas']['ClaimKind'];
 export type DebugChunk = components['schemas']['DebugChunk'];
+export type DocumentCreateRequest = components['schemas']['DocumentCreateRequest'];
+export type DocumentCreateResponse = components['schemas']['DocumentCreateResponse'];
 export type ErrorCode = components['schemas']['ErrorCode'];
 export type EvalMode = components['schemas']['EvalMode'];
 export type EvalResult = components['schemas']['EvalResult'];
+export type ExistingDocument = components['schemas']['ExistingDocument'];
 export type GapKind = components['schemas']['GapKind'];
 export type HttpValidationError = components['schemas']['HTTPValidationError'];
 export type Interpretation = components['schemas']['Interpretation'];
+export type LawCheckResponse = components['schemas']['LawCheckResponse'];
 export type Part = components['schemas']['Part'];
 export type QuestionDateSource = components['schemas']['QuestionDateSource'];
 export type RetrievedArticle = components['schemas']['RetrievedArticle'];
@@ -700,9 +865,12 @@ export type Rung = components['schemas']['Rung'];
 export type StatusCounts = components['schemas']['StatusCounts'];
 export type Step = components['schemas']['Step'];
 export type StopAfter = components['schemas']['StopAfter'];
+export type TestQuestion = components['schemas']['TestQuestion'];
 export type Timings = components['schemas']['Timings'];
 export type TrustSummary = components['schemas']['TrustSummary'];
 export type Turn = components['schemas']['Turn'];
+export type UploadUrlRequest = components['schemas']['UploadUrlRequest'];
+export type UploadUrlResponse = components['schemas']['UploadUrlResponse'];
 export type Usage = components['schemas']['Usage'];
 export type ValidationError = components['schemas']['ValidationError'];
 export type Verdict = components['schemas']['Verdict'];
@@ -750,6 +918,113 @@ export interface operations {
                 };
                 content: {
                     "text/event-stream": components["schemas"]["AskEvent"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_document_v1_documents_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocumentCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description The same bytes are already a live document (object deleted, nothing queued). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExistingDocument"];
+                };
+            };
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentCreateResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_document_v1_documents_check_get: {
+        parameters: {
+            query: {
+                /** @description The law number to look up */
+                law_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LawCheckResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    issue_upload_url_v1_documents_upload_url_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UploadUrlRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadUrlResponse"];
                 };
             };
             /** @description Validation Error */

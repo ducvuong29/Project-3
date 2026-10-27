@@ -81,3 +81,15 @@ class SupabaseObjectStore:
         with _mapped_errors():
             for start in range(0, len(paths), REMOVE_BATCH):
                 self._bucket.remove(list(paths[start : start + REMOVE_BATCH]))
+
+    def signed_upload_url(self, path: str, *, expires_seconds: int) -> str:
+        # storage3 offers no per-request TTL (options carry only ``upsert``); the API-side
+        # ``upload_urls.expires_at`` is the authoritative 2-hour window.
+        with _mapped_errors():
+            result = self._bucket.create_signed_upload_url(path)
+        url = None
+        if isinstance(result, dict):
+            url = result.get("signed_url") or result.get("signedUrl")
+        if not url:
+            raise ObjectStoreUnavailable("storage returned no signed upload url")
+        return str(url)

@@ -31,6 +31,7 @@ REQUIRED_CLAIMS = ["exp", "iat", "sub", "iss", "aud"]
 class Caller:
     user_id: str
     role: str
+    email: str | None = None
 
 
 class JwtVerifier:
@@ -86,13 +87,18 @@ class JwtVerifier:
         sub = claims.get("sub")
         if not isinstance(sub, str) or not sub:
             raise unauthorized()
-        return Caller(user_id=sub, role=_role_of(claims))
+        return Caller(user_id=sub, role=_role_of(claims), email=_email_of(claims))
 
 
 def _role_of(claims: dict[str, Any]) -> str:
     app_metadata = claims.get("app_metadata")
     role = app_metadata.get("user_role") if isinstance(app_metadata, dict) else None
     return role if isinstance(role, str) and role in ROLES else "user"
+
+
+def _email_of(claims: dict[str, Any]) -> str | None:
+    email = claims.get("email")
+    return email if isinstance(email, str) and email else None
 
 
 def _bearer_token(request: Request) -> str:

@@ -220,6 +220,8 @@ API_PINS = {
     "qdrant-client": "1.20.0",
     "supabase": "2.33.0",
     "psycopg": "3.3.6",
+    "httpx": "0.28.1",
+    "google-auth": "2.62.0",
 }
 
 WEB_PINS = {
@@ -309,7 +311,6 @@ def test_api_manifests_have_exact_pins() -> None:
         project["dependency-groups"]["dev"], "api/pyproject.toml [dev]"
     )
     assert dev.get("pytest"), "api/pyproject.toml: pytest dev dependency missing"
-    assert dev.get("httpx"), "api/pyproject.toml: httpx dev dependency missing"
 
 
 def test_lockfile_holds_the_api_pins() -> None:

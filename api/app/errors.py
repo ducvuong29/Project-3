@@ -1,23 +1,23 @@
-"""Guard error registry and the exception that renders it as ``{code, message_vi, retryable}``.
+"""The exception that renders ``{code, message_vi, retryable}``.
 
-FastAPI's own ``HTTPException``/validation errors keep their ``{detail}`` shape."""
+The Vietnamese catalog lives in :mod:`rag.messages_vi`; this module only looks strings
+up. FastAPI's own ``HTTPException``/validation errors keep their ``{detail}`` shape."""
 
 from __future__ import annotations
+
+from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from rag import messages_vi
 from rag.contracts import ApiError, ApiErrorCode
-
-MESSAGES_VI: dict[ApiErrorCode, str] = {
-    ApiErrorCode.unauthorized: "Chưa đăng nhập. Đăng nhập để tiếp tục.",
-    ApiErrorCode.forbidden: "Bạn không có quyền thực hiện việc này.",
-    ApiErrorCode.internal: "Hệ thống đang gặp sự cố. Thử lại sau.",
-}
 
 
 class ApiErrorResponse(Exception):
-    """Raise from a guard to return the ``ApiError`` body."""
+    """Raise from a guard or route to return the ``ApiError`` body.
+
+    ``extra`` merges additional keys into the envelope (e.g. ``existing`` on 409)."""
 
     def __init__(
         self,
@@ -26,11 +26,18 @@ class ApiErrorResponse(Exception):
         *,
         retryable: bool = False,
         headers: dict[str, str] | None = None,
+        message_vi: str | None = None,
+        extra: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(f"{status_code} {code.value}")
         self.status_code = status_code
-        self.error = ApiError(code=code, message_vi=MESSAGES_VI[code], retryable=retryable)
+        self.error = ApiError(
+            code=code,
+            message_vi=messages_vi.message(code) if message_vi is None else message_vi,
+            retryable=retryable,
+        )
         self.headers = headers
+        self.extra = dict(extra or {})
 
 
 def unauthorized() -> ApiErrorResponse:
@@ -51,7 +58,9 @@ def misconfigured() -> ApiErrorResponse:
 
 
 async def _handle(_: Request, exc: ApiErrorResponse) -> JSONResponse:
-    return JSONResponse(exc.error.model_dump(mode="json"), status_code=exc.status_code, headers=exc.headers)
+    payload = exc.error.model_dump(mode="json")
+    payload.update(exc.extra)
+    return JSONResponse(payload, status_code=exc.status_code, headers=exc.headers)
 
 
 def install_error_handlers(app: FastAPI) -> None:

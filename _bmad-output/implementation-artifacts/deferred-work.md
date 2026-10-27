@@ -130,6 +130,7 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
   summary: Story 2.6a must store uploaded PDFs at `documents/{doc_id}.pdf` in the `STORAGE_BUCKET` (default `rag-corpus-store`); the Storage orphan purge only recognises that key grammar. Epics 2.6a pins no key: owner to amend the epics.
   evidence: Story 2.2b purge_storage_orphans deletes only `documents/{doc_id}.pdf` objects older than 24 h whose doc_id has no `documents` row; any other key is reported and never deleted.
+  resolved: 2026-10-27 — story 2.6a spec pins `documents/{doc_id}.pdf`; epics 2.6a amended to name the key (owner-approved).
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-2b-sync-check-rebuild.md`
   summary: Stories 2.3a/2.4 must write the `corpus_versions` row (k1, b, avgdl > 0) for a version/layout/tokenizer before indexing it; `rebuild_index` never writes it.
   evidence: rebuild exits 2 with `corpus_version_missing` (no row while chunks exist) or `avgdl_not_computed` (avgdl 0 while some dl > 0); BM25 weights cannot be recomputed without them.
@@ -157,6 +158,7 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
   summary: Assign `scripts/run_pending_ingest.py` (named in the spine repository layout, L414) to a story — no epic story creates it.
   evidence: Review pass 1 finding BH-12: the spine lists the script but the epics never assign it; without it, an infra-failed job row is only retried when the next upload happens to invoke the job.
+  resolved: 2026-10-27 — assigned to story 2.6a (spec 2.6a creates the script and pins its drain-then-exit-0 behavior).
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-3a-ingest-worker-stages.md`
   summary: Add `api/db/migrations/0005_corpus_schema.sql` to `tests/test_repo_layout.py` REQUIRED_FILES — the corpus-schema migration itself is unguarded (0001–0004 and 0006 are pinned, 0005 is not).
   evidence: Review pass 1 finding BH-20: pre-existing hole from 2.2a; the layout guard passes even if 0005 is deleted.
@@ -178,3 +180,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-5-effective-status-from-dates.md`
   summary: Owner-side planning-doc sync for the api-scoped single-implementation decision — epic Story 2.5 still requires the guard over "toàn bộ codebase" (epics.md:1237-1239), AD-16 and AD-18's Scoring bullet say `verify_dates.py` calls `effective_status_at` of AD-18 (ARCHITECTURE-SPINE.md:152,168), and the spec's frozen Never "duplicate the computation in another `api/` module" should be narrowed to status classification because AD-18's Filter rule and Story 3.4's ACs (spine:165, epics.md:2295,2301-2303) require `build_filter` to encode the same date window, with the already-specified 12-date agreement test as the control. The spec's frozen Intent sentence (line 16) also names only `verify_dates.py` while `manifest.status_on()` remains a tooling computation used by `work/scripts/eval_v2/`.
   evidence: Review pass-2 findings BH2-2/BH2-3, verified: the owner decision 2026-10-27 scoped the guard to `api/` product code and exempted `work/tools/` tooling (the spec's Boundaries bullet), but the epic and AD texts were not updated; AGENTS.md requires planning docs to change together and makes those edits owner-only.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-6a-documents-admin-api-upload-path.md`
+  summary: Update story-1-1/runbook.md §5's demo-phase secret list with `prod-supabase-access-token` (referenced by the deploy-api `--set-secrets` since 2.6a) and note the api-runner secretAccessor grants now applied by the deploy workflow.
+  evidence: 2.6a review pass 1 BH-2 (verified): no workflow step or runbook section creates the Secret Manager secret; prod secrets follow the out-of-band provisioning pattern, but the runbook list is now stale.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-6a-documents-admin-api-upload-path.md`
+  summary: Declare the documents admin routes' error responses (401/403/409 with the `existing` payload, 507) and the `ApiError` component in the OpenAPI contract so the generated `api-types.ts` types the errors Story 2.7's admin UI handles.
+  evidence: 2.6a review pass 1 BH-8 (verified): the three paths document only 200/202/422 + HTTPValidationError; the 2.6a ACs required only the request/response models and regen, so the error surface belongs to the consuming story.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-6a-documents-admin-api-upload-path.md`
+  summary: Verify the Supabase Management API usage endpoint (`GET /v1/projects/{ref}/usage`, `storageSize` shape) against the real dev project before the demo-phase 507 test — the adapter's tolerant parser and fail-open design mean a shape change silently disables the storage_full gate.
+  evidence: 2.6a review pass 1 BH-12 (verified): only hand-written fake payloads cover the parser; fail-open is the spec's Design Note, so live-shape verification is the missing check.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-6a-documents-admin-api-upload-path.md`
+  summary: Give `upload_urls` a retention path — purge consumed/expired rows (e.g., in `sync_check --purge-orphans` or a periodic job), since the table grows with every issued upload URL and nothing sweeps it.
+  evidence: 2.6a review pass 1 BH-14 (verified): no retention story owns the table; the rate-limit AC was removed by owner decision 2026-10-27, so growth is bounded only by admin activity.

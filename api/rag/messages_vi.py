@@ -1,0 +1,62 @@
+"""Every Vietnamese user-facing string the API returns (ARCHITECTURE-SPINE messages catalog).
+
+``ApiError.message_vi`` values live here and nowhere else; ``app/errors.py`` only looks
+them up. Pinned strings (the caller matrix and ``storage_full``/``file_too_large``) must
+not be reworded without a spec change.
+"""
+
+from __future__ import annotations
+
+from rag.contracts import ApiErrorCode
+
+MESSAGES_VI: dict[ApiErrorCode, str] = {
+    ApiErrorCode.unauthorized: "Chưa đăng nhập. Đăng nhập để tiếp tục.",
+    ApiErrorCode.forbidden: "Bạn không có quyền thực hiện việc này.",
+    ApiErrorCode.internal: "Hệ thống đang gặp sự cố. Thử lại sau.",
+    ApiErrorCode.missing_field: "Thiếu trường bắt buộc: {field}.",
+    ApiErrorCode.invalid_date: "Ngày không hợp lệ; dùng định dạng YYYY-MM-DD.",
+    ApiErrorCode.expiry_before_effective: "Ngày hết hiệu lực phải sau ngày có hiệu lực.",
+    ApiErrorCode.replaced_by_requires_expiry: (
+        "Khi khai báo văn bản thay thế (replaced_by) phải có ngày hết hiệu lực."
+    ),
+    ApiErrorCode.succeeds_law_requires_expiry: (
+        "Khi khai báo văn bản kế nhiệm (succeeds_law_id) phải có ngày hết hiệu lực "
+        "của văn bản cũ."
+    ),
+    ApiErrorCode.invalid_succeeds_pair: (
+        "Ngày hết hiệu lực của văn bản cũ chỉ đi kèm succeeds_law_id."
+    ),
+    ApiErrorCode.conflicting_intent: (
+        "Không được khai báo đồng thời văn bản thay thế (replaces_doc_id) "
+        "và văn bản kế nhiệm (succeeds_law_id)."
+    ),
+    ApiErrorCode.effective_status_not_allowed: (
+        "Không được gửi trường effective_status; trạng thái hiệu lực do hệ thống tự tính."
+    ),
+    ApiErrorCode.invalid_doc_type: (
+        "Loại văn bản không hợp lệ; chỉ chấp nhận luat, nghi_dinh, thong_tu, other."
+    ),
+    ApiErrorCode.invalid_file_type: "Chỉ chấp nhận tệp PDF.",
+    ApiErrorCode.invalid_file_size: "Kích thước tệp không hợp lệ.",
+    ApiErrorCode.file_too_large: "Tệp vượt quá giới hạn 50 MB (52.428.800 byte).",
+    ApiErrorCode.file_size_mismatch: (
+        "Kích thước tệp không khớp với kích thước đã khai báo. Hãy tải lên lại."
+    ),
+    ApiErrorCode.invalid_content_hash: "Mã băm SHA-256 không hợp lệ.",
+    ApiErrorCode.upload_missing: "Không tìm thấy tệp đã tải lên. Hãy tải lên lại.",
+    ApiErrorCode.upload_url_consumed: (
+        "Liên kết tải lên đã được sử dụng. Hãy tạo liên kết mới."
+    ),
+    ApiErrorCode.content_hash_mismatch: "Nội dung tệp không khớp với mã băm đã khai báo.",
+    ApiErrorCode.document_exists: "Văn bản với số hiệu này đã tồn tại trong kho.",
+    ApiErrorCode.invalid_replacement: "Văn bản cần thay thế không hợp lệ.",
+    ApiErrorCode.succeeds_law_not_found: (
+        "Không tìm thấy văn bản cũ còn hiệu lực để kế nhiệm."
+    ),
+    ApiErrorCode.storage_full: "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.",
+}
+
+
+def message(code: ApiErrorCode, **fields: str) -> str:
+    """The catalog string for ``code``; ``{field}``-style placeholders are filled."""
+    return MESSAGES_VI[code].format(**fields)

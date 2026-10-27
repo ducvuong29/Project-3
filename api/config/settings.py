@@ -12,6 +12,9 @@ from rag.ports import parse_collection_name
 
 DEFAULT_APP_ENV = "dev"
 DEFAULT_CORS_ORIGINS = ("http://localhost:3000",)
+DEFAULT_STORAGE_BUCKET = "rag-corpus-store"
+DEFAULT_GCP_LOCATION = "asia-southeast1"
+DEFAULT_INGEST_JOB_NAME = "ingest"
 VALID_APP_ENVS = frozenset({"dev", "test", "prod"})
 LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1"})
 
@@ -24,6 +27,13 @@ class Settings:
     cors_origins: tuple[str, ...]
     cors_preview_regex: str | None
     supabase_url: str | None = None
+    service_role_key: str | None = None
+    database_url: str | None = None
+    storage_bucket: str = DEFAULT_STORAGE_BUCKET
+    supabase_access_token: str | None = None
+    gcp_project: str | None = None
+    gcp_location: str = DEFAULT_GCP_LOCATION
+    ingest_job_name: str = DEFAULT_INGEST_JOB_NAME
 
     def validate_collection(self, collection: str) -> str:
         """Return the Qdrant collection name after the one naming guard.
@@ -98,6 +108,12 @@ def _parse_supabase_url(raw: str | None) -> str | None:
     return entry.rstrip("/")
 
 
+def _optional(raw: str | None) -> str | None:
+    if raw is None:
+        return None
+    return raw.strip() or None
+
+
 def load_settings(environ: Mapping[str, str] | None = None) -> Settings:
     """Build settings from the process environment (or an explicit mapping)."""
     source = os.environ if environ is None else environ
@@ -114,4 +130,11 @@ def load_settings(environ: Mapping[str, str] | None = None) -> Settings:
         cors_origins=_parse_origins(source.get("CORS_ORIGINS")),
         cors_preview_regex=_parse_preview_regex(source.get("CORS_PREVIEW_REGEX")),
         supabase_url=supabase_url,
+        service_role_key=_optional(source.get("SUPABASE_SERVICE_ROLE_KEY")),
+        database_url=_optional(source.get("DATABASE_URL")),
+        storage_bucket=_optional(source.get("STORAGE_BUCKET")) or DEFAULT_STORAGE_BUCKET,
+        supabase_access_token=_optional(source.get("SUPABASE_ACCESS_TOKEN")),
+        gcp_project=_optional(source.get("GCP_PROJECT")),
+        gcp_location=_optional(source.get("GCP_LOCATION")) or DEFAULT_GCP_LOCATION,
+        ingest_job_name=_optional(source.get("INGEST_JOB_NAME")) or DEFAULT_INGEST_JOB_NAME,
     )

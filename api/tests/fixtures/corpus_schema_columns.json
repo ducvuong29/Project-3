@@ -12,8 +12,13 @@
   ],
   "documents": [
     "content_hash", "deleted_at", "doc_id", "doc_type", "domain", "effective_date", "expiry_date",
-    "issued_date", "law_id", "pages_unindexed", "pages_unindexed_pages", "replaced_by",
-    "source_file", "status", "succeeds_law_id", "title_vi", "uploaded_at", "uploaded_by"
+    "file_name", "file_size", "issued_date", "law_id", "pages_unindexed", "pages_unindexed_pages",
+    "replaced_by", "source_file", "status", "succeeds_law_id", "title_vi", "uploaded_at",
+    "uploaded_by"
+  ],
+  "upload_urls": [
+    "consumed_at", "content_hash", "created_at", "created_by", "doc_id", "expires_at",
+    "file_name", "file_size"
   ],
   "vocab": ["term", "term_id", "tokenizer"]
 }

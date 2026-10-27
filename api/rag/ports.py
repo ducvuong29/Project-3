@@ -95,6 +95,12 @@ class EmbedderUnavailable(Exception):
     code = "embedder_unavailable"
 
 
+class StorageQuotaUnavailable(Exception):
+    """The platform storage-usage probe could not answer (callers fail open)."""
+
+    code = "storage_quota_unavailable"
+
+
 class CollectionConfigMismatch(Exception):
     """An existing collection's vector configuration differs from the expected one."""
 
@@ -274,6 +280,21 @@ class ObjectStore(Protocol):
 
     def remove(self, paths: Sequence[str]) -> None:
         """Delete by full path; raises :class:`ObjectStoreUnavailable` on a store error."""
+
+    def signed_upload_url(self, path: str, *, expires_seconds: int) -> str:
+        """A signed URL the browser may PUT the object to (Story 2.6a).
+
+        ``expires_seconds`` is the API-side window: the storage platform's token TTL is
+        server-configured and cannot be shortened per request, so the caller must also
+        enforce the window. Raises :class:`ObjectStoreUnavailable` on a store error."""
+
+
+class StorageQuota(Protocol):
+    def is_full(self) -> bool:
+        """True when the platform reports the project's storage as full.
+
+        Raises :class:`StorageQuotaUnavailable` when the probe cannot answer; callers
+        fail open (an unavailable probe never blocks an upload)."""
 
 
 class Embedder(Protocol):

@@ -308,6 +308,9 @@ EXPECTED_COMPONENTS = {
     "Part", "RetrievedArticle", "Citation", "TrustSummary", "StatusCounts", "Interpretation", "Timings", "Usage", "EvalResult",
     "DebugChunk", "Rung", "StopAfter", "Verdict", "QuestionDateSource", "Step", "AnswerStatus",
     "ClaimKind", "GapKind", "ErrorCode", "CitationSource",
+    # Story 2.6a documents admin routes (mounted in create_app, so they are in the export).
+    "UploadUrlRequest", "UploadUrlResponse", "TestQuestion", "DocumentCreateRequest",
+    "DocumentCreateResponse", "ExistingDocument", "LawCheckResponse",
     "HTTPValidationError", "ValidationError",
 }
 

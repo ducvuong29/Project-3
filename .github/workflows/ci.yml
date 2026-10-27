@@ -360,6 +360,30 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
           project_id: ${{ vars.GCP_PROJECT || 'rag-project3' }}
+      - name: Ensure the api service account exists
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
+          GCP_PROJECT: ${{ vars.GCP_PROJECT || 'rag-project3' }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          # The api service runs as api-runner so the ingest trigger's ADC (metadata
+          # server) carries the job-invoker identity; the SA must exist before the
+          # service deploy references it.
+          gcloud iam service-accounts describe "api-runner@${GCP_PROJECT}.iam.gserviceaccount.com" >/dev/null 2>&1 || \
+            gcloud iam service-accounts create api-runner \
+              --display-name="API runner (invoke Cloud Run job)"
+          # The runtime SA reads the secrets mounted by --set-secrets; grant it before
+          # the service deploy can reference them.
+          for secret in prod-supabase-service-role prod-supabase-access-token \
+            prod-model-api-keys prod-eval-key; do
+            gcloud secrets add-iam-policy-binding "$secret" \
+              --member="serviceAccount:api-runner@${GCP_PROJECT}.iam.gserviceaccount.com" \
+              --role="roles/secretmanager.secretAccessor" \
+              --quiet
+          done
+          echo "OK — api-runner service account exists and can read the four secrets"
       - name: Install api dependencies
         uses: nick-fields/retry@v4
         env:
@@ -405,23 +429,25 @@ jobs:
           PROD_CORS_ORIGINS: ${{ secrets.PROD_CORS_ORIGINS }}
           PROD_CORS_PREVIEW_REGEX: ${{ secrets.PROD_CORS_PREVIEW_REGEX }}
           PROD_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+          GCP_PROJECT: ${{ vars.GCP_PROJECT || 'rag-project3' }}
         run: |
           [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_CORS_ORIGINS" ] && [ -n "$PROD_SUPABASE_URL" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
           case "${PROD_DATABASE_URL}${PROD_CORS_ORIGINS}${PROD_CORS_PREVIEW_REGEX}${PROD_SUPABASE_URL}" in
             *"~"*) echo "FAIL — production env values must not contain '~' (the --set-env-vars delimiter)"; exit 1 ;;
           esac
           # '~' delimiter: values may contain commas (CORS list) and '@' (DB URL).
-          ENV_VARS="APP_ENV=prod~DATABASE_URL=${PROD_DATABASE_URL}~SUPABASE_URL=${PROD_SUPABASE_URL}"
+          ENV_VARS="APP_ENV=prod~DATABASE_URL=${PROD_DATABASE_URL}~SUPABASE_URL=${PROD_SUPABASE_URL}~STORAGE_BUCKET=rag-corpus-store~GCP_PROJECT=${GCP_PROJECT}~GCP_LOCATION=asia-southeast1~INGEST_JOB_NAME=ingest"
           if [ -n "$PROD_CORS_ORIGINS" ]; then ENV_VARS="${ENV_VARS}~CORS_ORIGINS=${PROD_CORS_ORIGINS}"; fi
           if [ -n "$PROD_CORS_PREVIEW_REGEX" ]; then ENV_VARS="${ENV_VARS}~CORS_PREVIEW_REGEX=${PROD_CORS_PREVIEW_REGEX}"; fi
           gcloud run deploy api \
             --image "$IMAGE" \
             --region asia-southeast1 \
+            --service-account="api-runner@${GCP_PROJECT}.iam.gserviceaccount.com" \
             --no-traffic \
             --tag smoke \
             --allow-unauthenticated \
             --set-env-vars "^~^${ENV_VARS}" \
-            --set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest,MODEL_API_KEYS=prod-model-api-keys:latest,EVAL_KEY=prod-eval-key:latest" \
+            --set-secrets "SUPABASE_SERVICE_ROLE_KEY=prod-supabase-service-role:latest,SUPABASE_ACCESS_TOKEN=prod-supabase-access-token:latest,MODEL_API_KEYS=prod-model-api-keys:latest,EVAL_KEY=prod-eval-key:latest" \
             --quiet
       - name: Resolve smoke revision and URL
         id: smoke
@@ -487,6 +513,23 @@ jobs:
             --task-timeout=900s \
             --memory=1Gi \
             --quiet
+      - name: Grant the api service account run.invoker on the ingest job
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROD_DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+          PROD_SUPABASE_URL: ${{ secrets.PROD_SUPABASE_URL }}
+          GCP_PROJECT: ${{ vars.GCP_PROJECT || 'rag-project3' }}
+        run: |
+          [ -n "$GCP_SA_KEY" ] && [ -n "$PROD_DATABASE_URL" ] && [ -n "$PROD_SUPABASE_URL" ] || { echo "SKIP — deploy secrets absent (production deferred to demo phase)"; exit 0; }
+          # Job-scoped invoker only: the trigger sends no overrides (AD-11).
+          # Runs AFTER the job deploy so the first-ever production deploy (job not yet
+          # existing) cannot 404 here.
+          gcloud run jobs add-iam-policy-binding ingest \
+            --region=asia-southeast1 \
+            --member="serviceAccount:api-runner@${GCP_PROJECT}.iam.gserviceaccount.com" \
+            --role="roles/run.invoker" \
+            --quiet
+          echo "OK — api-runner can invoke the ingest job"
 
   deploy-web:
     name: Deploy web (Vercel)

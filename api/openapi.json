@@ -869,6 +869,180 @@
         "title": "DebugChunk",
         "type": "object"
       },
+      "DocumentCreateRequest": {
+        "additionalProperties": false,
+        "description": "POST /v1/documents: metadata for the object uploaded at the signed URL.\n\n``effective_status`` is declared only so the service can reject it explicitly\n(the status is always computed from the dates).",
+        "properties": {
+          "doc_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Id"
+          },
+          "doc_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Type"
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain"
+          },
+          "effective_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Date"
+          },
+          "effective_status": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Status"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "issued_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issued Date"
+          },
+          "law_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Law Id"
+          },
+          "replaced_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaced By"
+          },
+          "replaces_doc_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaces Doc Id"
+          },
+          "succeeds_expiry_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Succeeds Expiry Date"
+          },
+          "succeeds_law_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Succeeds Law Id"
+          },
+          "test_questions": {
+            "items": {
+              "$ref": "#/components/schemas/TestQuestion"
+            },
+            "maxItems": 2,
+            "title": "Test Questions",
+            "type": "array"
+          },
+          "title_vi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title Vi"
+          }
+        },
+        "title": "DocumentCreateRequest",
+        "type": "object"
+      },
+      "DocumentCreateResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "format": "uuid",
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "DocumentCreateResponse",
+        "type": "object"
+      },
       "ErrorCode": {
         "enum": [
           "grounding_unavailable",
@@ -909,6 +1083,32 @@
           "choice"
         ],
         "title": "EvalResult",
+        "type": "object"
+      },
+      "ExistingDocument": {
+        "additionalProperties": false,
+        "description": "A live document that already has a requested ``law_id`` or content.",
+        "properties": {
+          "doc_id": {
+            "format": "uuid",
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title_vi": {
+            "title": "Title Vi",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "title_vi",
+          "status"
+        ],
+        "title": "ExistingDocument",
         "type": "object"
       },
       "GapKind": {
@@ -954,6 +1154,23 @@
           "items"
         ],
         "title": "Interpretation",
+        "type": "object"
+      },
+      "LawCheckResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "existing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExistingDocument"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "LawCheckResponse",
         "type": "object"
       },
       "Part": {
@@ -1089,6 +1306,27 @@
         ],
         "title": "StopAfter",
         "type": "string"
+      },
+      "TestQuestion": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_article": {
+            "minLength": 1,
+            "title": "Expected Article",
+            "type": "string"
+          },
+          "question": {
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "expected_article"
+        ],
+        "title": "TestQuestion",
+        "type": "object"
       },
       "Timings": {
         "additionalProperties": false,
@@ -1343,6 +1581,73 @@
         "title": "Turn",
         "type": "object"
       },
+      "UploadUrlRequest": {
+        "additionalProperties": false,
+        "description": "What the browser declares before it uploads ``documents/{doc_id}.pdf``.\n\nFields are optional so a missing one is a ``missing_field`` envelope error\nnaming it (not FastAPI's ``{detail}`` shape).",
+        "properties": {
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Hash"
+          },
+          "file_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Name"
+          },
+          "file_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Size"
+          }
+        },
+        "title": "UploadUrlRequest",
+        "type": "object"
+      },
+      "UploadUrlResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {
+            "format": "uuid",
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "upload_url": {
+            "title": "Upload Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "upload_url",
+          "expires_at"
+        ],
+        "title": "UploadUrlResponse",
+        "type": "object"
+      },
       "Usage": {
         "additionalProperties": false,
         "properties": {
@@ -1498,6 +1803,145 @@
         "summary": "Ask a question (server-sent events)",
         "tags": [
           "ask"
+        ]
+      }
+    },
+    "/v1/documents": {
+      "post": {
+        "description": "Validate the uploaded object and queue the ingest job (202), or deduplicate (200).",
+        "operationId": "create_document_v1_documents_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExistingDocument"
+                }
+              }
+            },
+            "description": "The same bytes are already a live document (object deleted, nothing queued)."
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentCreateResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Document",
+        "tags": [
+          "documents"
+        ]
+      }
+    },
+    "/v1/documents/check": {
+      "get": {
+        "description": "The live document that already owns ``law_id``, if any (UI pre-check).",
+        "operationId": "check_document_v1_documents_check_get",
+        "parameters": [
+          {
+            "description": "The law number to look up",
+            "in": "query",
+            "name": "law_id",
+            "required": true,
+            "schema": {
+              "description": "The law number to look up",
+              "title": "Law Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LawCheckResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Check Document",
+        "tags": [
+          "documents"
+        ]
+      }
+    },
+    "/v1/documents/upload-url": {
+      "post": {
+        "description": "Issue a 2-hour signed URL for ``documents/{doc_id}.pdf`` and record it.",
+        "operationId": "issue_upload_url_v1_documents_upload_url_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadUrlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadUrlResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Issue Upload Url",
+        "tags": [
+          "documents"
         ]
       }
     }
