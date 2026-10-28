@@ -1,0 +1,261 @@
+// Fake Supabase auth + FastAPI backend for Playwright. The e2e build points
+// NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and
+// NEXT_PUBLIC_API_URL here so CI never needs a real Supabase project.
+import { createServer } from "node:http";
+
+const PORT = Number(process.env.FAKE_BACKEND_PORT ?? "4100");
+const ORIGIN = `http://127.0.0.1:${PORT}`;
+
+const DOMAINS = [
+  { value: "lao_dong", label: "Lao động" },
+  { value: "hinh_su", label: "Hình sự" },
+  { value: "dan_su", label: "Dân sự" },
+];
+
+const EXISTING_DOC_ID = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const DUPLICATE_DOC_ID = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+const STORAGE_FULL = "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.";
+
+let scenario = "success";
+let docSeq = 0;
+let jobSeq = 0;
+const jobs = new Map();
+
+function reset(nextScenario) {
+  scenario = typeof nextScenario === "string" ? nextScenario : "success";
+  docSeq = 0;
+  jobSeq = 0;
+  jobs.clear();
+}
+
+const docId = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const jobId = (n) => `20000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+
+function send(res, status, payload) {
+  const body = JSON.stringify(payload);
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(body);
+}
+
+async function readJson(req) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  if (chunks.length === 0) return null;
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function claimsFrom(req) {
+  const auth = req.headers.authorization ?? "";
+  const token = auth.startsWith("Bearer ") ? auth.slice("Bearer ".length) : "";
+  const part = token.split(".")[1];
+  if (!part) return null;
+  try {
+    return JSON.parse(Buffer.from(part, "base64url").toString("utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function userFor(claims) {
+  const role = claims?.app_metadata?.user_role ?? "user";
+  return {
+    id: claims?.sub ?? "00000000-0000-4000-8000-0000000000aa",
+    aud: "authenticated",
+    role: "authenticated",
+    email: `${role}@example.test`,
+    email_confirmed_at: "2026-01-01T00:00:00Z",
+    app_metadata: { user_role: role },
+    user_metadata: {},
+    created_at: "2026-01-01T00:00:00Z",
+  };
+}
+
+const server = createServer(async (req, res) => {
+  const origin = req.headers.origin;
+  res.setHeader("Access-Control-Allow-Origin", origin ?? "*");
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET, POST, PUT, OPTIONS",
+  );
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "authorization, apikey, accept, content-type, x-client-info",
+  );
+  res.setHeader("Vary", "Origin");
+
+  if (req.method === "OPTIONS") {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
+  const path = new URL(req.url ?? "/", ORIGIN).pathname;
+
+  try {
+    if (req.method === "GET" && path === "/healthz") {
+      return send(res, 200, { ok: true });
+    }
+
+    if (req.method === "POST" && path === "/__reset") {
+      const payload = await readJson(req);
+      reset(payload?.scenario);
+      return send(res, 200, { ok: true, scenario });
+    }
+
+    if (req.method === "GET" && path === "/auth/v1/user") {
+      const claims = claimsFrom(req);
+      if (!claims) return send(res, 401, { code: 401, msg: "invalid token" });
+      return send(res, 200, userFor(claims));
+    }
+
+    if (req.method === "POST" && path === "/auth/v1/logout") {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+
+    if (req.method === "GET" && path === "/v1/domains") {
+      return send(res, 200, { domains: DOMAINS, corpus_as_of: "2026-10-01" });
+    }
+
+    if (req.method === "GET" && path === "/v1/documents/check") {
+      const existing =
+        scenario === "duplicate-number"
+          ? {
+              doc_id: EXISTING_DOC_ID,
+              title_vi: "Bộ luật Lao động (bản cũ)",
+              status: "ready",
+            }
+          : null;
+      return send(res, 200, { existing });
+    }
+
+    if (req.method === "POST" && path === "/v1/documents/upload-url") {
+      if (scenario === "storage-full") {
+        return send(res, 507, {
+          code: "storage_full",
+          message_vi: STORAGE_FULL,
+          retryable: false,
+        });
+      }
+      const doc = docId(++docSeq);
+      return send(res, 200, {
+        doc_id: doc,
+        upload_url: `${ORIGIN}/storage/v1/object/upload/${doc}`,
+        expires_at: new Date(Date.now() + 3_600_000).toISOString(),
+      });
+    }
+
+    if (req.method === "POST" && path === "/v1/documents") {
+      const payload = await readJson(req);
+      if (scenario === "duplicate-bytes") {
+        return send(res, 200, {
+          doc_id: DUPLICATE_DOC_ID,
+          title_vi: "Bộ luật Lao động",
+          status: "ready",
+        });
+      }
+      const job = jobId(++jobSeq);
+      jobs.set(job, {
+        docId: typeof payload?.doc_id === "string" ? payload.doc_id : docId(1),
+        polls: 0,
+      });
+      return send(res, 202, { job_id: job });
+    }
+
+    if (req.method === "PUT" && path.startsWith("/storage/v1/object/")) {
+      await readJson(req);
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end("{}");
+      return;
+    }
+
+    if (req.method === "GET" && path.startsWith("/v1/jobs/")) {
+      const id = path.slice("/v1/jobs/".length);
+      const entry = jobs.get(id);
+      if (!entry) {
+        return send(res, 404, {
+          code: "job_not_found",
+          message_vi: "Unknown job",
+          retryable: false,
+        });
+      }
+      entry.polls += 1;
+      if (scenario === "failure") {
+        return send(res, 200, {
+          job_id: id,
+          doc_id: entry.docId,
+          state: "failed",
+          stage: "gate",
+          failure_code: "no_text_layer",
+          detail: { pages: 3 },
+        });
+      }
+      if (entry.polls === 1) {
+        return send(res, 200, {
+          job_id: id,
+          doc_id: entry.docId,
+          state: "running",
+          stage: "parse",
+        });
+      }
+      if (entry.polls === 2) {
+        return send(res, 200, {
+          job_id: id,
+          doc_id: entry.docId,
+          state: "running",
+          stage: "verify",
+        });
+      }
+      return send(res, 200, {
+        job_id: id,
+        doc_id: entry.docId,
+        state: "done",
+        stage: "ready",
+        progress: 100,
+      });
+    }
+
+    if (req.method === "GET" && path.startsWith("/v1/documents/")) {
+      const id = path.slice("/v1/documents/".length);
+      return send(res, 200, {
+        doc_id: id,
+        doc_type: "luat",
+        domain: "lao_dong",
+        effective_date: "2020-01-01",
+        effective_status: "in_force",
+        expiry_date: null,
+        issued_date: "2019-11-20",
+        law_id: "45/2019/QH14",
+        pages_unindexed: 2,
+        pages_unindexed_pages: [3, 4],
+        replaced_by: null,
+        succeeds_law_id: null,
+        title_vi: "Bộ luật Lao động",
+        status: "ready",
+        uploaded_at: "2026-10-28T00:00:00Z",
+        uploaded_by: null,
+      });
+    }
+
+    return send(res, 404, {
+      code: "not_found",
+      message_vi: `No fake route for ${req.method} ${path}`,
+      retryable: false,
+    });
+  } catch (error) {
+    return send(res, 500, {
+      code: "fake_backend_error",
+      message_vi: String(error),
+      retryable: false,
+    });
+  }
+});
+
+server.listen(PORT, "127.0.0.1", () => {
+  console.log(`fake backend listening on ${ORIGIN}`);
+});

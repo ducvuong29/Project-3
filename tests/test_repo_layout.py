@@ -239,6 +239,7 @@ WEB_PINS = {
     "tailwind-merge": "3.7.0",
     "lucide-react": "1.61.0",
     "tw-animate-css": "1.4.0",
+    "@axe-core/playwright": "4.14.0",
     "@playwright/test": "1.64.1",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.118.0",
@@ -385,7 +386,7 @@ def test_dockerfile_builds_the_frozen_api_environment() -> None:
 def test_web_shell_serves_the_root_route() -> None:
     page = _read_text("web/app/page.tsx")
     layout = _read_text("web/app/layout.tsx")
-    assert "export default function" in page
+    assert re.search(r"export default (?:async )?function", page)
     assert "APP_NAME" in page
     assert "<html lang=\"vi\">" in layout
     assert '@import "tailwindcss";' in _read_text("web/app/globals.css")

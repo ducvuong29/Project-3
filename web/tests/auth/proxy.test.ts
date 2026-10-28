@@ -101,10 +101,10 @@ describe("proxy", () => {
     expect(location(res)).toBe("http://localhost:3000/auth/login");
   });
 
-  it("role user on /admin redirects to /", async () => {
+  it("role user on /admin redirects to /?notice=forbidden", async () => {
     getClaims.mockResolvedValue(claimsFor("user"));
     const res = await proxy(request("/admin/x", STALE));
-    expect(location(res)).toBe("http://localhost:3000/");
+    expect(location(res)).toBe("http://localhost:3000/?notice=forbidden");
   });
 
   it.each(["admin", "editor"])("role %s on /admin passes through", async (role) => {
@@ -131,7 +131,7 @@ describe("proxy", () => {
       return claimsFor("user");
     });
     const res = await proxy(request("/admin", { "sb-x-auth-token": "old" }));
-    expect(location(res)).toBe("http://localhost:3000/");
+    expect(location(res)).toBe("http://localhost:3000/?notice=forbidden");
     expect(res.cookies.get("sb-x-auth-token")?.value).toBe("fresh");
     expect(res.headers.get("cache-control")).toBe(CACHE["Cache-Control"]);
   });

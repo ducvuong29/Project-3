@@ -95,8 +95,6 @@ export const RESET_ERRORS = {
 } as const;
 
 export const ADMIN = {
-  title: "Quản trị",
-  role: (role: string) => `Vai trò: ${role}`,
   signOut: "Đăng xuất",
 } as const;
 

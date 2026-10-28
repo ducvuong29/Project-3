@@ -1,30 +1,20 @@
-import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import Link from "next/link";
 
-import { SignOutButton } from "@/components/auth/sign-out-button";
-import { roleFromClaims } from "@/lib/auth/landing";
-import { ADMIN, ROUTES } from "@/lib/auth/strings";
-import { getServerSupabase } from "@/lib/supabase/server";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ADMIN_PAGES, ADMIN_ROUTES } from "@/lib/strings";
 
-export const metadata: Metadata = { title: "Quản trị" };
-
-// Per-request even without env at build time, or the redirect would be baked in.
-export const dynamic = "force-dynamic";
-
-// Placeholder. proxy.ts guards /admin first; this re-checks the claims.
-export default async function AdminPage() {
-  const supabase = await getServerSupabase();
-  if (!supabase) redirect(ROUTES.login);
-  const { data } = await supabase.auth.getClaims();
-  if (!data?.claims) redirect(ROUTES.login);
-  const role = roleFromClaims(data.claims);
-  if (role === "user") redirect(ROUTES.home);
-
+// Story 2.8 owns the document table; this screen is only the empty state.
+export default function AdminPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-reading flex-col items-center justify-center gap-3 p-6 text-center">
-      <h1 className="text-display">{ADMIN.title}</h1>
-      <p className="text-body text-muted-foreground">{ADMIN.role(role)}</p>
-      <SignOutButton />
-    </main>
+    <div className="flex flex-col gap-6">
+      <h1 className="text-display">{ADMIN_PAGES.documentsTitle}</h1>
+      <Card className="p-6">
+        <p className="text-body text-muted-foreground">{ADMIN_PAGES.empty}</p>
+        <Button asChild className="min-h-touch-target self-start">
+          <Link href={ADMIN_ROUTES.upload}>{ADMIN_PAGES.emptyAction}</Link>
+        </Button>
+      </Card>
+    </div>
   );
 }

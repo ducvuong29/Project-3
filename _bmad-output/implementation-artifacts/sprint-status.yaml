@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-21-2026 23:21
-last_updated: 10-28-2026 00:48
+last_updated: 10-28-2026 12:11
 project: RAG
 project_key: NOKEY
 tracking_system: file-system
@@ -56,7 +56,7 @@ development_status:
   2-5-effective-status-from-dates: review
   2-6a-documents-admin-api-upload-path: review
   2-6b-documents-admin-api-list-detail-jobs-domains-delete: review
-  2-7-admin-shell-upload-surface-d: backlog
+  2-7-admin-shell-upload-surface-d: review
   2-8-documents-table-e-ingest-status-delete: backlog
   2-9a-corpus-version-freeze-fingerprint-members: backlog
   2-9b-corpus-version-freeze-snapshot-restore-tombstones: backlog

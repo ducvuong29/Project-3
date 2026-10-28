@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { roleFromClaims } from "@/lib/auth/landing";
 import { ROUTES } from "@/lib/auth/strings";
+import { ADMIN_ROUTES } from "@/lib/strings";
 
 // Chunked session cookies end in .0, .1 ...; the PKCE *-code-verifier does not match.
 const SESSION_COOKIE = /^sb-.+-auth-token(\.\d+)?$/;
@@ -71,7 +72,9 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  if (inAdmin && roleFromClaims(claims) === "user") return redirect(ROUTES.home);
+  if (inAdmin && roleFromClaims(claims) === "user") {
+    return redirect(ADMIN_ROUTES.forbidden);
+  }
   return response;
 }
 
