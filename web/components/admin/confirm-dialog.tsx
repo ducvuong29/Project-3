@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ComponentProps } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -10,6 +10,7 @@ type ConfirmDialogProps = {
   body: string;
   cancelLabel: string;
   confirmLabel: string;
+  confirmVariant?: ComponentProps<typeof Button>["variant"];
   onCancel: () => void;
   onConfirm: () => void;
 };
@@ -22,6 +23,7 @@ export function ConfirmDialog({
   body,
   cancelLabel,
   confirmLabel,
+  confirmVariant,
   onCancel,
   onConfirm,
 }: ConfirmDialogProps) {
@@ -86,6 +88,7 @@ export function ConfirmDialog({
         </Button>
         <Button
           type="button"
+          variant={confirmVariant}
           className="min-h-touch-target"
           onClick={onConfirm}
         >

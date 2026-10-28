@@ -228,6 +228,7 @@ WEB_PINS = {
     "next": "16.4.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "sonner": "2.0.8",
     "tailwindcss": "4.3.3",
     "@tailwindcss/postcss": "4.3.3",
     "openapi-typescript": "7.13.0",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
+import { Toaster } from "sonner";
 
 import { AdminShell } from "@/components/admin/shell";
 import { roleFromClaims } from "@/lib/auth/landing";
@@ -31,5 +32,10 @@ export default async function AdminLayout({
   if (!claims) redirect(ADMIN_ROUTES.login);
   if (roleFromClaims(claims) === "user") redirect(ADMIN_ROUTES.forbidden);
 
-  return <AdminShell>{children}</AdminShell>;
+  return (
+    <>
+      <AdminShell>{children}</AdminShell>
+      <Toaster />
+    </>
+  );
 }

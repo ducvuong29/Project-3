@@ -21,6 +21,7 @@ const ALLOWED_DEPENDENCIES = [
   "radix-ui",
   "react",
   "react-dom",
+  "sonner",
   "tailwind-merge",
   "tw-animate-css",
 ];

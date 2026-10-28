@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import AdminDocumentsPage from "@/app/admin/documents/page";
 import AdminLayout from "@/app/admin/layout";
 import AdminPage from "@/app/admin/page";
-import { ADMIN_PAGES, ADMIN_ROUTES } from "@/lib/strings";
+import { ADMIN_DOCUMENTS, ADMIN_ROUTES } from "@/lib/strings";
 
 const { getServerSupabase, getClaims, redirect } = vi.hoisted(() => {
   const getClaims = vi.fn();
@@ -22,6 +22,10 @@ const { getServerSupabase, getClaims, redirect } = vi.hoisted(() => {
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase }));
 vi.mock("@/components/admin/shell", () => ({
   AdminShell: ({ children }: { children: ReactNode }) => children,
+}));
+vi.mock("sonner", () => ({
+  Toaster: () => null,
+  toast: { success: vi.fn() },
 }));
 vi.mock("next/navigation", () => ({
   redirect,
@@ -79,13 +83,12 @@ describe("/admin layout guard", () => {
 });
 
 describe("/admin page", () => {
-  it("renders only the empty state with an upload action", () => {
+  it("renders the documents screen header and loading state", () => {
     const html = renderToStaticMarkup(<AdminPage />);
-    expect(html).toContain(ADMIN_PAGES.documentsTitle);
-    expect(html).toContain(ADMIN_PAGES.empty);
-    expect(html).toContain(ADMIN_PAGES.emptyAction);
+    expect(html).toContain(ADMIN_DOCUMENTS.title);
     expect(html).toContain(`href="${ADMIN_ROUTES.upload}"`);
-    expect(html).not.toContain("<table");
+    expect(html).toContain(ADMIN_DOCUMENTS.loading);
+    expect(html).not.toContain(ADMIN_DOCUMENTS.empty);
   });
 });
 

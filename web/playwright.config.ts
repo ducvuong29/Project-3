@@ -8,6 +8,9 @@ export default defineConfig({
   testDir: "e2e",
   forbidOnly: !!process.env.CI,
   reporter: "list",
+  // The fake backend keeps one mutable scenario/jobs/documents state per
+  // process, so spec files must not reset it while another file is polling.
+  workers: 1,
   use: { baseURL: "http://localhost:3000" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: [

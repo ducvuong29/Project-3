@@ -54,38 +54,6 @@ async function fillMetadata(page: Page) {
   await page.getByLabel("Ngày có hiệu lực").fill("2020-01-01");
 }
 
-test("the admin dashboard shows only the empty state and passes axe", async ({
-  context,
-  page,
-  request,
-}) => {
-  await reset(request);
-  await signInAs(context, "admin");
-
-  const documentCalls: string[] = [];
-  page.on("request", (req) => {
-    if (req.url().startsWith(`${BACKEND_ORIGIN}/v1/documents`)) {
-      documentCalls.push(`${req.method()} ${req.url()}`);
-    }
-  });
-
-  await page.goto("/admin");
-
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Văn bản trong kho" }),
-  ).toBeVisible();
-  await expect(page.getByText("Chưa có dữ liệu để hiển thị.")).toBeVisible();
-  await expect(
-    page
-      .getByRole("main")
-      .getByRole("link", { name: "Tải văn bản lên" }),
-  ).toHaveAttribute("href", "/admin/upload");
-  await expect(page.locator("table")).toHaveCount(0);
-  await expectNoSeriousAxe(page);
-  // Story 2.8 owns the document list; this screen must not call the API.
-  expect(documentCalls).toEqual([]);
-});
-
 test("the shell and form stack with no horizontal scroll below 1024", async ({
   context,
   page,

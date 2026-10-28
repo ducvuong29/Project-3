@@ -18,11 +18,58 @@ export const ADMIN_SHELL = {
 } as const;
 
 export const ADMIN_PAGES = {
-  documentsTitle: "Văn bản trong kho",
-  empty: "Chưa có dữ liệu để hiển thị.",
-  emptyAction: "Tải văn bản lên",
   forbidden: "Bạn không có quyền truy cập trang này.",
   noticeForbidden: "forbidden",
+} as const;
+
+export const ADMIN_DOCUMENTS = {
+  title: "Văn bản trong kho",
+  subline: (corpusAsOf: string | null) =>
+    corpusAsOf
+      ? `Kho sản phẩm · dữ liệu pháp luật tính đến ${corpusAsOf}.`
+      : "Kho sản phẩm",
+  uploadAction: "Tải văn bản lên",
+  caption: "Văn bản trong kho",
+  regionLabel: "Bảng văn bản",
+  columns: {
+    document: "Văn bản",
+    lawId: "Số hiệu",
+    domain: "Lĩnh vực",
+    effectiveFrom: "Hiệu lực từ",
+    effectiveStatus: "Trạng thái hiệu lực",
+    processing: "Xử lý",
+    uploader: "Người tải lên",
+    actions: "Thao tác",
+  },
+  effective: {
+    inForce: "Còn hiệu lực",
+    expired: "Hết hiệu lực",
+    notYet: "Chưa có hiệu lực",
+  },
+  processing: "Đang xử lý…",
+  ready: "Sẵn sàng",
+  searchCheck: {
+    stable: (hits: number, total: number) =>
+      `Kiểm tra tìm kiếm: ${hits}/${total} đạt ✓ ổn định`,
+    warn: (hits: number, total: number) =>
+      `Kiểm tra tìm kiếm: ${hits}/${total} cần kiểm tra`,
+  },
+  unindexed: (pages: number) =>
+    `${pages} trang của tài liệu này chưa được lập chỉ mục`,
+  loading: "Đang tải…",
+  empty: "Chưa có văn bản nào trong kho.",
+  emptyAction: "Tải văn bản lên",
+  loadError: "Không tải được danh sách văn bản. Thử lại.",
+  retry: "Thử lại",
+  deleteName: (title: string) => `Xóa văn bản ${title}`,
+  deleteDisabled: "Văn bản đang được xử lý, chưa thể xóa.",
+  deleteTitle: (title: string) => `Xóa văn bản “${title}”?`,
+  deleteBody:
+    "Văn bản sẽ bị xóa khỏi kho và không còn được dùng để trả lời. Không thể hoàn tác.",
+  cancel: "Hủy",
+  confirmDelete: "Xóa văn bản",
+  deleted: "Đã xóa văn bản.",
+  deleteError: "Không xóa được văn bản. Thử lại.",
 } as const;
 
 export const UPLOAD = {

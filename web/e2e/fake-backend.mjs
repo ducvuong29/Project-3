@@ -19,6 +19,7 @@ const STORAGE_FULL = "Kho văn bản đã đầy. Hãy xóa bớt văn bản tr�
 let scenario = "success";
 let docSeq = 0;
 let jobSeq = 0;
+let documents = [];
 const jobs = new Map();
 
 function reset(nextScenario) {
@@ -26,10 +27,88 @@ function reset(nextScenario) {
   docSeq = 0;
   jobSeq = 0;
   jobs.clear();
+  documents = makeDocuments();
 }
 
 const docId = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const jobId = (n) => `20000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+
+function makeDocuments() {
+  return [
+    {
+      doc_id: docId(3),
+      law_id: "22/2026/QH15",
+      title_vi: "Luật Trọng tài",
+      domain: "trong_tai",
+      effective_date: "2026-12-01",
+      expiry_date: null,
+      effective_status: "not_yet_in_force",
+      status: "processing",
+      uploaded_by: "admin@example.test",
+      uploaded_at: "2026-10-28T01:15:00Z",
+      pages_unindexed: 0,
+      latest_job_id: jobId(900),
+      search_check: null,
+    },
+    {
+      doc_id: docId(1),
+      law_id: "45/2019/QH14",
+      title_vi: "Bộ luật Lao động",
+      domain: "lao_dong",
+      effective_date: "2020-01-01",
+      expiry_date: null,
+      effective_status: "in_force",
+      status: "ready",
+      uploaded_by: "admin@example.test",
+      uploaded_at: "2026-10-27T18:30:00Z",
+      pages_unindexed: 2,
+      latest_job_id: null,
+      search_check: {
+        summary_hits: 2,
+        summary_total: 2,
+        status: "stable",
+        checked_at: "2026-10-27T19:00:00Z",
+      },
+    },
+    {
+      doc_id: docId(2),
+      law_id: "100/2015/QH13",
+      title_vi: "Bộ luật Hình sự",
+      domain: "hinh_su",
+      effective_date: "2018-01-01",
+      expiry_date: "2025-01-01",
+      effective_status: "replaced_repealed",
+      status: "replaced",
+      uploaded_by: "editor@example.test",
+      uploaded_at: "2026-10-26T03:00:00Z",
+      pages_unindexed: 0,
+      latest_job_id: null,
+      search_check: {
+        summary_hits: 0,
+        summary_total: 2,
+        status: "warn",
+        checked_at: "2026-10-26T04:00:00Z",
+      },
+    },
+    {
+      doc_id: docId(4),
+      law_id: "01/2026/TT-BTP",
+      title_vi: "Thông tư về trọng tài",
+      domain: "khac",
+      effective_date: "2026-02-01",
+      expiry_date: null,
+      effective_status: "in_force",
+      status: "ready",
+      uploaded_by: null,
+      uploaded_at: "2026-10-25T10:00:00Z",
+      pages_unindexed: 0,
+      latest_job_id: null,
+      search_check: null,
+    },
+  ];
+}
+
+documents = makeDocuments();
 
 function send(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -79,7 +158,7 @@ const server = createServer(async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", origin ?? "*");
   res.setHeader(
     "Access-Control-Allow-Methods",
-    "GET, POST, PUT, OPTIONS",
+    "GET, POST, PUT, DELETE, OPTIONS",
   );
   res.setHeader(
     "Access-Control-Allow-Headers",
@@ -120,6 +199,33 @@ const server = createServer(async (req, res) => {
 
     if (req.method === "GET" && path === "/v1/domains") {
       return send(res, 200, { domains: DOMAINS, corpus_as_of: "2026-10-01" });
+    }
+
+    if (req.method === "GET" && path === "/v1/documents") {
+      if (scenario === "documents-empty") {
+        return send(res, 200, { documents: [] });
+      }
+      return send(res, 200, { documents });
+    }
+
+    if (req.method === "DELETE" && path.startsWith("/v1/documents/")) {
+      const id = path.slice("/v1/documents/".length);
+      if (scenario === "job-running") {
+        documents = documents.map((doc) =>
+          doc.doc_id === id
+            ? { ...doc, status: "processing", latest_job_id: jobId(901) }
+            : doc,
+        );
+        return send(res, 409, {
+          code: "job_running",
+          message_vi: "Văn bản đang được xử lý, chưa thể xóa.",
+          retryable: false,
+        });
+      }
+      documents = documents.filter((doc) => doc.doc_id !== id);
+      res.writeHead(204);
+      res.end();
+      return;
     }
 
     if (req.method === "GET" && path === "/v1/documents/check") {
