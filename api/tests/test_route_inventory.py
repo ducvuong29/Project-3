@@ -1,0 +1,399 @@
+"""Route audit: only document create/delete may write ``public.documents``/``public.chunks``.
+
+The served app is pinned by its route set; every route is then probed with an admin token
+and a recording connection, and the audit fails if any route other than
+``POST /v1/documents`` and ``DELETE /v1/documents/{doc_id}`` reaches a write to either
+corpus table. The pattern covers every SQL write verb the frozen boundary names —
+``INSERT INTO``, ``UPDATE``, ``DELETE FROM``, ``TRUNCATE [TABLE]`` and ``MERGE INTO`` —
+including quoted and schema-qualified identifiers, and it is exercised by negative cases
+so a read or a write to a neighbouring table cannot be mistaken for a corpus write.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import Any
+
+import pytest
+from fastapi import FastAPI
+from fastapi.routing import APIRoute
+from fastapi.testclient import TestClient
+
+from adapters.object_store.fake import FakeObjectStore
+from adapters.storage_quota.fake import FakeStorageQuota
+from app.deps.auth import JwtVerifier
+from app.deps.services import Services, get_services
+from app.main import create_app
+from config.settings import load_settings
+from rag import upload
+from test_auth_guards import ISSUER, SUPABASE_URL, StubKeys, with_role
+from test_upload import DATA, DOC_ID, HASH, JOB_ID, NOW, PATH, SIZE, make_row
+
+# The whole app the API actually serves: ``contract_docs`` is not mounted.
+EXPECTED_ROUTES = {
+    ("GET", "/healthz"),
+    ("GET", "/v1/domains"),
+    ("POST", "/v1/documents/upload-url"),
+    ("POST", "/v1/documents"),
+    ("GET", "/v1/documents/check"),
+    ("GET", "/v1/documents"),
+    ("GET", "/v1/documents/{doc_id}"),
+    ("GET", "/v1/jobs/{job_id}"),
+    ("DELETE", "/v1/documents/{doc_id}"),
+}
+ALLOWED_CORPUS_WRITERS = {("POST", "/v1/documents"), ("DELETE", "/v1/documents/{doc_id}")}
+
+_IDENT = r'"?[A-Za-z_][A-Za-z0-9_]*"?'
+_TARGET = rf'(?:{_IDENT}\s*\.\s*)?"?(?:documents|chunks)"?(?![A-Za-z0-9_$])'
+_WRITE_VERB = r"(?:INSERT\s+INTO|MERGE\s+INTO|UPDATE|DELETE\s+FROM|TRUNCATE(?:\s+TABLE)?)"
+WRITE_SQL = re.compile(
+    rf"\b{_WRITE_VERB}(?![A-Za-z0-9_$])\s*(?:ONLY\b\s*)?{_TARGET}",
+    re.IGNORECASE,
+)
+
+UPLOAD_BODY = {"file_name": "luat.pdf", "file_size": SIZE, "content_hash": HASH}
+CREATE_BODY = {
+    "doc_id": str(DOC_ID),
+    "law_id": "45/2019/QH14",
+    "title_vi": "Bộ luật Lao động",
+    "domain": "lao_dong",
+    "doc_type": "luat",
+    "issued_date": "2019-11-20",
+    "effective_date": "2021-01-01",
+}
+EXISTING = (DOC_ID, "Bộ luật Lao động", "ready")
+
+
+class _Result:
+    def __init__(self, rows: list[tuple] | None = None) -> None:
+        self._rows = list(rows or [])
+        self.rowcount = len(self._rows)
+
+    def fetchone(self) -> tuple | None:
+        return self._rows[0] if self._rows else None
+
+    def fetchall(self) -> list[tuple]:
+        return list(self._rows)
+
+
+class _AuditConn:
+    """A scripted psycopg connection that records every statement the route runs."""
+
+    def __init__(
+        self,
+        rows: list[tuple[str, list[tuple]]] | None = None,
+        *,
+        doc_exists: bool = True,
+        busy: bool = False,
+        frozen: bool = False,
+        claim: bool = True,
+    ) -> None:
+        self.rows = list(rows or [])
+        self.doc_exists = doc_exists
+        self.busy = busy
+        self.frozen = frozen
+        self.claim = claim
+        self.executed: list[str] = []
+        self.commits = 0
+        self.rollbacks = 0
+
+    def execute(self, sql: str, params: tuple = ()) -> _Result:
+        statement = " ".join(sql.split())
+        self.executed.append(statement)
+        for prefix, rows in self.rows:
+            if statement.startswith(prefix):
+                return _Result(rows)
+        if statement.startswith("SELECT 1 FROM public.documents WHERE doc_id"):
+            return _Result([(1,)] if self.doc_exists else [])
+        if statement.startswith("SELECT 1 FROM public.ingest_jobs"):
+            return _Result([(1,)] if self.busy else [])
+        if statement.startswith("SELECT 1 FROM public.corpus_version_docs"):
+            return _Result([(1,)] if self.frozen else [])
+        if statement.startswith("UPDATE public.upload_urls SET consumed_at"):
+            return _Result([(params[1],)] if self.claim else [])
+        if statement.startswith("UPDATE public.documents SET deleted_at"):
+            return _Result([(params[1],)])
+        if statement.startswith("DELETE FROM public.documents WHERE doc_id"):
+            return _Result([(params[0],)])
+        if statement.startswith("INSERT INTO public.doc_events"):
+            return _Result()
+        if statement.startswith("INSERT INTO public.ingest_jobs"):
+            return _Result([(JOB_ID,)])
+        return _Result()
+
+    def commit(self) -> None:
+        self.commits += 1
+
+    def rollback(self) -> None:
+        self.rollbacks += 1
+
+
+class _Index:
+    """Absorbs the Qdrant calls DELETE makes; the audit only inspects SQL."""
+
+    def delete(self, collection: str, *, ids: Any = None, doc_id: Any = None) -> None:
+        pass
+
+    def set_lifecycle(
+        self, collection: str, lifecycle: str, *, doc_id: Any = None, ids: Any = None
+    ) -> None:
+        pass
+
+
+def _doc_row() -> tuple:
+    return (
+        DOC_ID, "45/2019/QH14", "Bộ luật Lao động", "lao_dong",
+        date(2021, 1, 1), None, "ready", "editor@example.com",
+        NOW - timedelta(days=2), 0, [], "luat", date(2019, 11, 20), None, None,
+    )
+
+
+@dataclass
+class Probe:
+    method: str
+    route: str  # the served route template used as the audit key
+    conn: _AuditConn
+    url: str | None = None
+    body: Any = None
+    params: dict[str, str] | None = None
+    quota: Any = None
+    index: Any = None
+
+
+def _create_rows(
+    upload_row: tuple | None,
+    duplicate: tuple | None = None,
+    existing: tuple | None = None,
+) -> list[tuple[str, list[tuple]]]:
+    return [
+        ("SELECT file_name, file_size, content_hash, expires_at, consumed_at",
+         [upload_row] if upload_row is not None else []),
+        ("SELECT doc_id, title_vi, status FROM public.documents WHERE content_hash",
+         [duplicate] if duplicate is not None else []),
+        ("SELECT doc_id, title_vi, status FROM public.documents WHERE law_id",
+         [existing] if existing is not None else []),
+    ]
+
+
+def _read_rows(
+    documents: tuple = (),
+    job: tuple | None = None,
+    latest_jobs: tuple = (),
+    checks: tuple = (),
+) -> list[tuple[str, list[tuple]]]:
+    return [
+        ("SELECT d.doc_id", list(documents)),
+        ("SELECT DISTINCT ON (doc_id) doc_id, job_id", list(latest_jobs)),
+        ("WITH latest AS", list(checks)),
+        ("SELECT job_id, doc_id, state", [job] if job is not None else []),
+        ("SELECT max(built_at) FROM public.corpus_versions", []),
+    ]
+
+
+def _probes() -> list[Probe]:
+    upload_row = make_row()
+    mismatch_row = make_row(content_hash="0" * 64)
+    check_row = "SELECT doc_id, title_vi, status FROM public.documents WHERE law_id"
+    return [
+        Probe("GET", "/healthz", _AuditConn()),
+        Probe("GET", "/v1/domains", _AuditConn([
+            ("SELECT max(built_at) FROM public.corpus_versions", [(NOW,)]),
+        ])),
+        Probe("POST", "/v1/documents/upload-url", _AuditConn(), body=UPLOAD_BODY),
+        Probe("POST", "/v1/documents/upload-url", _AuditConn(), body=UPLOAD_BODY,
+              quota=FakeStorageQuota(full=True)),
+        Probe("POST", "/v1/documents", _AuditConn(_create_rows(None)), body=CREATE_BODY),
+        Probe("POST", "/v1/documents", _AuditConn(_create_rows(upload_row)), body=CREATE_BODY),
+        Probe("POST", "/v1/documents", _AuditConn(_create_rows(upload_row, duplicate=EXISTING)),
+              body=CREATE_BODY),
+        Probe("POST", "/v1/documents", _AuditConn(_create_rows(upload_row, existing=EXISTING)),
+              body=CREATE_BODY),
+        Probe("POST", "/v1/documents", _AuditConn(_create_rows(mismatch_row)), body=CREATE_BODY),
+        Probe("GET", "/v1/documents/check", _AuditConn([(check_row, [EXISTING])]),
+              params={"law_id": "45/2019/QH14"}),
+        Probe("GET", "/v1/documents/check", _AuditConn([(check_row, [])]),
+              params={"law_id": "45/2019/QH14"}),
+        Probe("GET", "/v1/documents", _AuditConn(_read_rows(
+            documents=[_doc_row()], latest_jobs=[(DOC_ID, JOB_ID)],
+            checks=[(DOC_ID, 3, 3, NOW, False)],
+        ))),
+        Probe("GET", "/v1/documents", _AuditConn(_read_rows())),
+        Probe("GET", "/v1/documents/{doc_id}", _AuditConn(_read_rows(documents=[_doc_row()])),
+              url=f"/v1/documents/{DOC_ID}"),
+        Probe("GET", "/v1/documents/{doc_id}", _AuditConn(_read_rows()),
+              url=f"/v1/documents/{DOC_ID}"),
+        Probe("GET", "/v1/jobs/{job_id}", _AuditConn(_read_rows(
+            job=(JOB_ID, DOC_ID, "queued", "fetch", 0, None, None),
+        )), url=f"/v1/jobs/{JOB_ID}"),
+        Probe("GET", "/v1/jobs/{job_id}", _AuditConn(_read_rows()), url=f"/v1/jobs/{JOB_ID}"),
+        Probe("DELETE", "/v1/documents/{doc_id}", _AuditConn(), url=f"/v1/documents/{DOC_ID}",
+              index=_Index()),
+        Probe("DELETE", "/v1/documents/{doc_id}", _AuditConn(busy=True),
+              url=f"/v1/documents/{DOC_ID}", index=_Index()),
+        Probe("DELETE", "/v1/documents/{doc_id}", _AuditConn(doc_exists=False),
+              url=f"/v1/documents/{DOC_ID}", index=_Index()),
+        Probe("DELETE", "/v1/documents/{doc_id}", _AuditConn(frozen=True),
+              url=f"/v1/documents/{DOC_ID}", index=_Index()),
+    ]
+
+
+def _app() -> FastAPI:
+    settings = load_settings({"APP_ENV": "test", "SUPABASE_URL": SUPABASE_URL})
+    app = create_app(settings)
+    app.state.verifier = JwtVerifier(ISSUER, "authenticated", StubKeys())
+    return app
+
+
+def _served_routes(app: FastAPI) -> set[tuple[str, str]]:
+    """Every method/path pair an ``APIRoute`` serves (FastAPI includes are lazy)."""
+    def walk(routes: Any, context: Any) -> Any:
+        for route in routes:
+            child = getattr(route, "include_context", None)
+            if child is not None:
+                merged = child if context is None else context.combine(child)
+                yield from walk(route.original_router.routes, merged)
+            elif isinstance(route, APIRoute):
+                path = context.path_for(route) if context is not None else route.path
+                for method in route.methods or ():
+                    if method not in {"HEAD", "OPTIONS"}:
+                        yield method, path
+
+    return set(walk(app.routes, None))
+
+
+def _call(client: TestClient, probe: Probe, token: str) -> Any:
+    headers = {"Authorization": f"Bearer {token}"}
+    if probe.method == "GET":
+        return client.get(probe.url or probe.route, params=probe.params, headers=headers)
+    if probe.method == "DELETE":
+        return client.delete(probe.url or probe.route, headers=headers)
+    return client.post(probe.url or probe.route, json=probe.body, headers=headers)
+
+
+@pytest.fixture(scope="module")
+def audit() -> dict[tuple[str, str], list[str]]:
+    app = _app()
+    holder: dict[str, Services] = {}
+    app.dependency_overrides[get_services] = lambda: holder["services"]
+    token = with_role("admin")
+    by_route: dict[tuple[str, str], list[str]] = {}
+    with TestClient(app) as client:
+        for probe in _probes():
+            holder["services"] = Services(
+                deps=upload.UploadDeps(
+                    conn=probe.conn,
+                    store=FakeObjectStore(contents={PATH: DATA}),
+                    quota=probe.quota or FakeStorageQuota(),
+                    clock=lambda: NOW,
+                ),
+                index=probe.index,
+                app_env="test",
+            )
+            response = _call(client, probe, token)
+            assert response.status_code not in (401, 403), (probe.method, probe.route)
+            by_route.setdefault((probe.method, probe.route), []).extend(probe.conn.executed)
+    return by_route
+
+
+def test_served_route_inventory_is_pinned() -> None:
+    assert _served_routes(_app()) == EXPECTED_ROUTES
+
+
+def test_a_new_route_is_reported_by_name() -> None:
+    app = _app()
+
+    @app.post("/v1/x")
+    def x() -> dict[str, str]:
+        return {}
+
+    assert _served_routes(app) - EXPECTED_ROUTES == {("POST", "/v1/x")}
+
+
+def test_the_audit_probes_every_served_route(audit: dict[tuple[str, str], list[str]]) -> None:
+    assert set(audit) == EXPECTED_ROUTES
+    assert set(audit) == _served_routes(_app())
+    for route, statements in audit.items():
+        if route != ("GET", "/healthz"):
+            assert statements, f"{route} never reached SQL, so the audit proves nothing"
+    assert audit[("GET", "/healthz")] == []
+    assert any(
+        statement.startswith("INSERT INTO public.upload_urls")
+        for statement in audit[("POST", "/v1/documents/upload-url")]
+    )
+    check_sql = "SELECT doc_id, title_vi, status FROM public.documents WHERE law_id"
+    assert any(statement.startswith(check_sql) for statement in audit[("GET", "/v1/documents/check")])
+
+
+def test_only_document_create_and_delete_write_the_corpus_tables(
+    audit: dict[tuple[str, str], list[str]],
+) -> None:
+    offenders = {
+        route: [statement for statement in statements if WRITE_SQL.search(statement)]
+        for route, statements in audit.items()
+        if route not in ALLOWED_CORPUS_WRITERS
+    }
+    assert {route: found for route, found in offenders.items() if found} == {}
+    matched = {
+        route
+        for route, statements in audit.items()
+        if any(WRITE_SQL.search(statement) for statement in statements)
+    }
+    assert matched == ALLOWED_CORPUS_WRITERS
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "INSERT INTO public.documents (doc_id) VALUES (%s)",
+        "insert into public.chunks (chunk_id) values (%s)",
+        "UPDATE public.documents SET deleted_at = %s WHERE doc_id = %s",
+        "delete from public.chunks where doc_id = %s",
+        "TRUNCATE public.documents",
+        "TRUNCATE TABLE public.chunks",
+        "MERGE INTO public.documents AS d USING src ON d.doc_id = src.doc_id",
+        "INSERT INTO documents (doc_id) VALUES (%s)",
+        "UPDATE chunks SET lifecycle = 'retired'",
+        'INSERT INTO "public"."documents" (doc_id) VALUES (%s)',
+        'UPDATE "public"."chunks" SET lifecycle = %s',
+        'DELETE FROM "public".documents WHERE doc_id = %s',
+        'TRUNCATE TABLE "public"."chunks"',
+        'MERGE INTO "public"."documents" USING src ON TRUE',
+        "INSERT INTO PUBLIC.DOCUMENTS (doc_id) VALUES (%s)",
+        "INSERT INTO\n    public.documents\n    (doc_id) VALUES (%s)",
+        'INSERT INTO"public"."documents" (doc_id) VALUES (%s)',
+        "UPDATE ONLY public.documents SET deleted_at = %s WHERE doc_id = %s",
+        'DELETE FROM ONLY "public"."chunks" WHERE doc_id = %s',
+        "TRUNCATE TABLE ONLY public.documents",
+        'TRUNCATE ONLY "public"."chunks"',
+        "WITH stale AS (SELECT doc_id FROM public.documents) "
+        "DELETE FROM public.documents USING stale",
+        "-- purge\nDELETE FROM public.documents WHERE doc_id = %s",
+    ],
+)
+def test_write_sql_matches_every_write_verb_and_identifier_form(sql: str) -> None:
+    assert WRITE_SQL.search(sql) is not None
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT doc_id FROM public.documents WHERE law_id = %s",
+        "SELECT count(*) FROM public.chunks",
+        "SELECT d.doc_id FROM public.documents d WHERE d.deleted_at IS NULL",
+        "INSERT INTO public.upload_urls (doc_id) VALUES (%s)",
+        "UPDATE public.upload_urls SET consumed_at = %s",
+        "INSERT INTO public.ingest_jobs (doc_id) VALUES (%s)",
+        "DELETE FROM public.chunk_terms WHERE chunk_id = %s",
+        "INSERT INTO public.doc_events (doc_id) VALUES (%s)",
+        "INSERT INTO public.documents_archive SELECT * FROM public.documents",
+        "DELETE FROM public.chunks_archive",
+        "TRUNCATE public.documents_history",
+        'INSERT INTO "public"."documents_archive" SELECT * FROM public.documents',
+        "UPDATE ONLY public.documents_history SET deleted_at = %s",
+        "DELETE FROM ONLY public.chunks_archive WHERE doc_id = %s",
+    ],
+)
+def test_write_sql_ignores_reads_and_other_tables(sql: str) -> None:
+    assert WRITE_SQL.search(sql) is None

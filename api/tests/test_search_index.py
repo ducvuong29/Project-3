@@ -8,6 +8,7 @@ import os
 import time
 import uuid
 from datetime import date
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -18,6 +19,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 
 from adapters.search_index.fake import FakeSearchIndex
 from adapters.search_index.qdrant import QdrantIndex, connect
+from rag import freeze
 from rag.ports import (
     CollectionConfigMismatch,
     CollectionSpec,
@@ -465,6 +467,61 @@ def test_fake_snapshot_is_deterministic_with_a_name(index: FakeSearchIndex) -> N
     assert index.create_snapshot(SPEC.name) == ref
 
 
+def test_download_snapshot_uses_the_rest_endpoint_and_api_key(monkeypatch) -> None:
+    seen: dict = {}
+
+    def fake_get(url, *, headers=None, timeout=None):
+        seen.update(url=url, headers=headers, timeout=timeout)
+        return httpx.Response(200, content=b"snapshot-bytes")
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    index = QdrantIndex(MagicMock(), url="http://qdrant:6333/", api_key="secret")
+    assert index.download_snapshot(SPEC.name, "x.snapshot") == b"snapshot-bytes"
+    assert seen == {
+        "url": f"http://qdrant:6333/collections/{SPEC.name}/snapshots/x.snapshot",
+        "headers": {"api-key": "secret"},
+        "timeout": 30,
+    }
+
+
+def test_download_snapshot_without_a_url_or_key(monkeypatch) -> None:
+    with pytest.raises(SearchIndexUnavailable):
+        QdrantIndex(MagicMock()).download_snapshot(SPEC.name, "x.snapshot")
+
+    seen = []
+
+    def fake_get(url, *, headers=None, timeout=None):
+        seen.append(headers)
+        return httpx.Response(200, content=b"x")
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    index = QdrantIndex(MagicMock(), url="http://qdrant:6333")
+    assert index.download_snapshot(SPEC.name, "x.snapshot") == b"x"
+    assert seen == [None]
+
+
+@pytest.mark.parametrize("failure", ["connect", 404, 503])
+def test_download_snapshot_failures_are_unavailable(monkeypatch, failure) -> None:
+    def fake_get(url, *, headers=None, timeout=None):
+        if failure == "connect":
+            raise httpx.ConnectError("refused")
+        return httpx.Response(failure)
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    with pytest.raises(SearchIndexUnavailable):
+        QdrantIndex(MagicMock(), url="http://qdrant:6333").download_snapshot(SPEC.name, "x.snapshot")
+
+
+def test_restore_snapshot_uploads_the_bytes_and_waits() -> None:
+    client = MagicMock()
+    QdrantIndex(client).restore_snapshot(SPEC.name, b"snapshot-bytes")
+    call = client.http.snapshots_api.recover_from_uploaded_snapshot.call_args
+    assert call.kwargs["collection_name"] == SPEC.name
+    assert call.kwargs["wait"] is True
+    uploaded = call.kwargs["snapshot"]
+    assert isinstance(uploaded, BytesIO) and uploaded.read() == b"snapshot-bytes"
+
+
 # --------------------------------------------------------------------------- #
 # UNAVAILABLE: error mapping through a stub client
 # --------------------------------------------------------------------------- #
@@ -520,6 +577,30 @@ def test_client_errors_propagate_unchanged(status: int) -> None:
     with pytest.raises(UnexpectedResponse) as info:
         CALLS["search"](QdrantIndex(_Boom(error)))  # type: ignore[arg-type]
     assert info.value is error
+
+
+@pytest.mark.parametrize(
+    "error, unavailable",
+    [
+        (ResponseHandlingException(httpx.ConnectError("refused")), True),
+        (_unexpected(503), True),
+        (_unexpected(500), True),
+        (_unexpected(400), False),
+        (_unexpected(404), False),
+    ],
+    ids=["connect", "503", "500", "400", "404"],
+)
+def test_restore_snapshot_error_mapping(error, unavailable) -> None:
+    client = MagicMock()
+    client.http.snapshots_api.recover_from_uploaded_snapshot.side_effect = error
+    index = QdrantIndex(client)
+    if unavailable:
+        with pytest.raises(SearchIndexUnavailable):
+            index.restore_snapshot(SPEC.name, b"x")
+    else:
+        with pytest.raises(UnexpectedResponse) as info:
+            index.restore_snapshot(SPEC.name, b"x")
+        assert info.value is error
 
 
 def test_connect_failure_on_a_dead_port_maps_to_unavailable() -> None:
@@ -627,7 +708,7 @@ def server() -> QdrantIndex:
         time.sleep(1)
     client = connect(QDRANT_URL, os.environ.get("QDRANT_API_KEY"))
     name = f"test__article_bc__word-{uuid.uuid4().hex[:8]}"  # throwaway name; adapter is name-agnostic
-    idx = QdrantIndex(client)
+    idx = QdrantIndex(client, url=QDRANT_URL, api_key=os.environ.get("QDRANT_API_KEY"))
     idx.name = name  # type: ignore[attr-defined]
     try:
         yield idx
@@ -666,6 +747,23 @@ def test_server_payload_indexes_snapshot_metadata_and_rrf_order(server: QdrantIn
     ref = server.create_snapshot(name)
     assert ref.name
     server._client.delete_snapshot(name, ref.name)
+
+
+def test_server_snapshot_download_and_restore_round_trip(server: QdrantIndex) -> None:
+    name = server.name  # type: ignore[attr-defined]
+    server.ensure_collection(CollectionSpec(name, DIM))
+    server.upsert(name, hybrid_fixture())
+    ref = server.create_snapshot(name)
+    data = server.download_snapshot(name, ref.name)
+    assert data
+    assert ref.checksum is not None  # the real checksum is what freeze.verify_snapshot compares
+    assert freeze.verify_snapshot(ref, data) == data
+    server._client.delete_snapshot(name, ref.name)
+    server._client.delete_collection(name)
+
+    server.restore_snapshot(name, data)
+
+    assert server.count(name) == 5
 
 
 def test_server_mismatch_leaves_the_collection_untouched(server: QdrantIndex) -> None:

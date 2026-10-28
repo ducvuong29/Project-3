@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -424,6 +425,18 @@ def test_gen_types_script_and_generated_files_are_pinned() -> None:
 def test_generated_contract_files_use_lf_endings() -> None:
     for relative in ("api/openapi.json", "web/lib/api-types.ts"):
         assert b"\r" not in (ROOT / relative).read_bytes(), f"{relative} has CR"
+
+
+def test_freeze_manifest_artifacts_are_gitignored() -> None:
+    """The freeze clean-repo gate must never see its own evidence files (Story 2.9b)."""
+    for name in ("freeze_manifest.json", "freeze_manifest.json.tmp"):
+        result = subprocess.run(
+            ["git", "check-ignore", "-q", "--", name],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, f".gitignore does not ignore {name}"
 
 
 def test_eval_and_corpus_placeholders_exist() -> None:

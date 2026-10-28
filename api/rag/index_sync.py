@@ -22,6 +22,8 @@ from uuid import UUID
 
 import psycopg
 
+from rag import freeze
+from rag.ingest.chunk import load_chunk_config
 from rag.ingest.sparse import Bm25Params, document_vector
 from rag.ports import (
     LIVE_VERSION,
@@ -39,9 +41,9 @@ from rag.ports import (
 )
 
 EXIT_OK, EXIT_DIFF, EXIT_PRECONDITION, EXIT_UNAVAILABLE = 0, 1, 2, 4
-EXIT_FINGERPRINT_MISMATCH = 5  # reserved for Story 2.9b
+EXIT_FINGERPRINT_MISMATCH = 5  # a frozen version's recomputed fingerprint no longer matches its row
 
-ALLOWED_VERSIONS = (LIVE_VERSION, *NON_PROD_VERSIONS)  # Story 2.9b widens this behind the fingerprint check
+ALLOWED_VERSIONS = (LIVE_VERSION, *NON_PROD_VERSIONS)  # sync_check's read-only contract; rebuild widens behind the gate
 STORAGE_PREFIX = "documents"
 STORAGE_TTL = timedelta(hours=24)  # far above the 2 h signed-upload validity
 REBUILD_BATCH = 256
@@ -103,11 +105,13 @@ class Target:
     collection: str
 
 
-def resolve_target(settings: Any, version: str, layout: str, tokenizer: str) -> Target:
-    if version not in ALLOWED_VERSIONS:
+def resolve_target(
+    settings: Any, version: str, layout: str, tokenizer: str, *, allow_frozen: bool = False
+) -> Target:
+    if version not in ALLOWED_VERSIONS and not allow_frozen:
         raise SyncError(
             "frozen_version_unsupported",
-            f"version {version!r} is a frozen version; only {', '.join(ALLOWED_VERSIONS)} are supported for now",
+            f"version {version!r} is a frozen version; only {', '.join(ALLOWED_VERSIONS)} are supported here",
         )
     try:
         name = settings.validate_collection(collection_name(version, layout, tokenizer))
@@ -309,20 +313,32 @@ def _sparse_counts(raw: Mapping[str, Any]) -> dict[int, float]:
     return out
 
 
-def _check_preconditions(conn: psycopg.Connection, target: Target) -> Bm25Params | None:
-    """Everything that can be wrong on the DB side, found before the first upsert."""
+def _member_scope(target: Target, member_ids: set[UUID] | None) -> tuple[str, tuple[Any, ...]]:
+    if member_ids is None:
+        return f"c.layout = %s AND {_EXPECTED_DOCS}", (target.layout,)
+    return "c.layout = %s AND c.doc_id = ANY(%s::uuid[])", (target.layout, sorted(member_ids))
+
+
+def _check_preconditions(
+    conn: psycopg.Connection, target: Target, member_ids: set[UUID] | None = None
+) -> Bm25Params | None:
+    """Everything that can be wrong on the DB side, found before the first upsert.
+
+    A frozen target scopes every query to its ``corpus_version_docs`` members, so the
+    ``total == 0`` branch means the members genuinely have no rows for this layout."""
+    where, scope = _member_scope(target, member_ids)
     (total,) = conn.execute(
         "SELECT count(*) FROM public.chunks c JOIN public.documents d ON d.doc_id = c.doc_id "
-        f"WHERE c.layout = %s AND {_EXPECTED_DOCS}",
-        (target.layout,),
+        f"WHERE {where}",
+        scope,
     ).fetchone()
     if total == 0:
         return None
     (missing,) = conn.execute(
         "SELECT count(*) FROM public.chunks c JOIN public.documents d ON d.doc_id = c.doc_id "
         "LEFT JOIN public.chunk_terms t ON t.chunk_id = c.chunk_id AND t.tokenizer = %s "
-        f"WHERE c.layout = %s AND {_EXPECTED_DOCS} AND t.chunk_id IS NULL",
-        (target.tokenizer, target.layout),
+        f"WHERE {where} AND t.chunk_id IS NULL",
+        (target.tokenizer, *scope),
     ).fetchone()
     if missing:
         raise SyncError(
@@ -346,8 +362,8 @@ def _check_preconditions(conn: psycopg.Connection, target: Target) -> Bm25Params
         cur.execute(
             "SELECT t.dl, t.counts FROM public.chunks c JOIN public.documents d ON d.doc_id = c.doc_id "
             "JOIN public.chunk_terms t ON t.chunk_id = c.chunk_id AND t.tokenizer = %s "
-            f"WHERE c.layout = %s AND {_EXPECTED_DOCS}",
-            (target.tokenizer, target.layout),
+            f"WHERE {where}",
+            (target.tokenizer, *scope),
         )
         while rows := cur.fetchmany(REBUILD_BATCH):
             for dl, counts in rows:
@@ -365,23 +381,66 @@ def _check_preconditions(conn: psycopg.Connection, target: Target) -> Bm25Params
     return params
 
 
+def _frozen_members(conn: psycopg.Connection, target: Target) -> set[UUID] | None:
+    """``None`` for live/dev/test; the member ids for a frozen name, after the fingerprint gate.
+
+    A frozen name with no ``corpus_versions`` row is a precondition failure (exit 2); the gate
+    itself is conditional on the row carrying ``frozen_at`` and a fingerprint, as the frozen
+    contract pins; the member set always comes from ``corpus_version_docs``."""
+    if target.version in ALLOWED_VERSIONS:
+        return None
+    row = conn.execute(
+        "SELECT fingerprint, frozen_at FROM public.corpus_versions "
+        "WHERE name = %s AND layout = %s AND tokenizer = %s",
+        (target.version, target.layout, target.tokenizer),
+    ).fetchone()
+    if row is None:
+        raise SyncError(
+            "corpus_version_missing",
+            f"no corpus_versions row for frozen version {target.version!r} "
+            f"({target.layout}/{target.tokenizer})",
+        )
+    members = freeze.version_members(conn, target.version)
+    if row[1] is not None and row[0]:
+        actual = freeze.compute_fingerprint(members, load_chunk_config())
+        if actual != row[0]:
+            raise SyncError(
+                "fingerprint_mismatch",
+                f"frozen version {target.version!r} no longer matches its stored fingerprint",
+                EXIT_FINGERPRINT_MISMATCH,
+            )
+    return {UUID(str(member["doc_id"])) for member in members}
+
+
 def rebuild(conn: psycopg.Connection, index: SearchIndex, target: Target, dimension: int) -> RebuildResult:
     """Make the collection hold exactly the expected points; never drops it, never embeds."""
-    processing = processing_doc_ids(conn)
-    params = _check_preconditions(conn, target)
+    member_ids = _frozen_members(conn, target)
+    processing = processing_doc_ids(conn) if member_ids is None else set()
+    params = _check_preconditions(conn, target, member_ids)
     index.ensure_collection(CollectionSpec(name=target.collection, dimension=dimension))
 
     expected_ids: set[UUID] = set()
     if params is not None:
-        with conn.cursor(name="rebuild_points") as cur:
-            cur.execute(
+        if member_ids is None:
+            point_sql = (
                 "SELECT c.chunk_id, c.doc_id, d.law_id, c.article_ids, d.domain, d.effective_date, "
                 "d.expiry_date, d.status, d.deleted_at, c.dense::real[], t.dl, t.counts "
                 "FROM public.chunks c JOIN public.documents d ON d.doc_id = c.doc_id "
                 "JOIN public.chunk_terms t ON t.chunk_id = c.chunk_id AND t.tokenizer = %s "
-                f"WHERE c.layout = %s AND {_EXPECTED_DOCS} ORDER BY c.chunk_id",
-                (target.tokenizer, target.layout),
+                f"WHERE c.layout = %s AND {_EXPECTED_DOCS} ORDER BY c.chunk_id"
             )
+            point_params: tuple[Any, ...] = (target.tokenizer, target.layout)
+        else:
+            point_sql = (
+                "SELECT c.chunk_id, c.doc_id, d.law_id, c.article_ids, d.domain, d.effective_date, "
+                "d.expiry_date, d.status, d.deleted_at, c.dense::real[], t.dl, t.counts "
+                "FROM public.chunks c JOIN public.documents d ON d.doc_id = c.doc_id "
+                "JOIN public.chunk_terms t ON t.chunk_id = c.chunk_id AND t.tokenizer = %s "
+                "WHERE c.layout = %s AND c.doc_id = ANY(%s::uuid[]) ORDER BY c.chunk_id"
+            )
+            point_params = (target.tokenizer, target.layout, sorted(member_ids))
+        with conn.cursor(name="rebuild_points") as cur:
+            cur.execute(point_sql, point_params)
             while rows := cur.fetchmany(REBUILD_BATCH):
                 points = []
                 for chunk_id, did, law_id, article_ids, domain, eff, exp, status, deleted_at, dense, dl, counts in rows:
@@ -397,7 +456,9 @@ def rebuild(conn: psycopg.Connection, index: SearchIndex, target: Target, dimens
                                 law_id=law_id,
                                 article_ids=tuple(article_ids),
                                 domain=domain,
-                                lifecycle=_lifecycle(status, deleted_at),  # type: ignore[arg-type]
+                                # A frozen version is the freeze-time state: tombstones must
+                                # not erase its member points.
+                                lifecycle="ready" if member_ids is not None else _lifecycle(status, deleted_at),  # type: ignore[arg-type]
                                 effective_date=eff,
                                 expiry_date=exp,
                             ),

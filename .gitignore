@@ -31,6 +31,10 @@ work/data/
 # Local embedding cache used by scripts/seed_corpus.py (regenerable; costs API calls)
 corpus/cache/
 
+# Freeze evidence written by scripts/freeze_corpus.py (the durable copy is the row SHA + tag)
+freeze_manifest.json
+freeze_manifest.json.tmp
+
 # Weekly progress reports (local record, not in repo)
 reports/
 

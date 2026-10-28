@@ -8,8 +8,14 @@ Creates the collection if missing (never drops it), upserts every expected point
 tombstone `retired`; in-flight `processing` documents are left alone) and deletes the points
 that should not exist. Dense vectors come from `chunks.dense`, sparse vectors from
 `chunk_terms` + the version's BM25 parameters. The sync diff JSON is printed to stdout.
-Exit codes as in scripts/sync_check.py (0 ok, 1 drift remains, 2 invalid input or
-precondition, 4 unavailable, 5 reserved). Errors: one stderr line `rebuild_index: <code>: <message>`.
+
+A frozen version is rebuilt behind a fingerprint gate: a row with `frozen_at` and a
+fingerprint is recomputed from its `corpus_version_docs` members first; a mismatch exits 5
+before the collection is touched. A matching frozen rebuild is member-scoped, forces every
+member point `ready` (tombstones included) and prints
+`{"collection", "upserted", "deleted", "fingerprint_verified": true}` instead of the diff.
+Exit codes: 0 ok, 1 drift remains, 2 invalid input or precondition, 4 unavailable,
+5 fingerprint mismatch. Errors: one stderr line `rebuild_index: <code>: <message>`.
 
 Environment: DATABASE_URL, QDRANT_URL, QDRANT_API_KEY, APP_ENV.
 """
@@ -47,8 +53,12 @@ def main(
     args = parser.parse_args(argv)
     env = os.environ if environ is None else environ
 
+    frozen = None
     try:
-        target = index_sync.resolve_target(load_settings(env), args.version, args.layout, args.tokenizer)
+        target = index_sync.resolve_target(
+            load_settings(env), args.version, args.layout, args.tokenizer, allow_frozen=True
+        )
+        frozen = target.version not in index_sync.ALLOWED_VERSIONS
         dimension = load_models_config().dimension
         url = index_sync.require_env(env, "QDRANT_URL")
         dsn = index_sync.require_env(env, "DATABASE_URL")
@@ -59,11 +69,25 @@ def main(
                 f"{SCRIPT}: rebuilt {target.collection}: upserted {result.upserted}, deleted {result.deleted}",
                 file=sys.stderr,
             )
-            drift = index_sync.diff(conn, index, target.collection, target.layout)
+            if not frozen:
+                drift = index_sync.diff(conn, index, target.collection, target.layout)
     except Exception as exc:  # noqa: BLE001 - every failure becomes one line and an exit code
         exit_code, code, message = index_sync.classify(exc)
         print(f"{SCRIPT}: {code}: {message}", file=sys.stderr)
         return exit_code
+    if frozen:
+        print(
+            json.dumps(
+                {
+                    "collection": target.collection,
+                    "upserted": result.upserted,
+                    "deleted": result.deleted,
+                    "fingerprint_verified": True,
+                },
+                ensure_ascii=False,
+            )
+        )
+        return index_sync.EXIT_OK
     print(json.dumps(drift.to_json(), ensure_ascii=False, indent=2))
     return index_sync.EXIT_OK if drift.is_clean() else index_sync.EXIT_DIFF
 

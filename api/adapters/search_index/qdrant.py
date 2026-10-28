@@ -7,9 +7,11 @@ from __future__ import annotations
 
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
+from io import BytesIO
 from typing import Any
 from uuid import UUID
 
+import httpx
 from qdrant_client import QdrantClient, models
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
@@ -89,8 +91,10 @@ def _sparse(vector: Any) -> models.SparseVector:
 
 
 class QdrantIndex:
-    def __init__(self, client: QdrantClient) -> None:
+    def __init__(self, client: QdrantClient, *, url: str | None = None, api_key: str | None = None) -> None:
         self._client = client
+        self._url = url.rstrip("/") if url else None
+        self._api_key = api_key or None
 
     # -- collection ------------------------------------------------------- #
     def ensure_collection(self, spec: CollectionSpec) -> bool:
@@ -277,6 +281,26 @@ class QdrantIndex:
         if snapshot is None:
             raise SearchIndexUnavailable(f"Qdrant returned no snapshot for {collection!r}")
         return SnapshotRef(name=snapshot.name, size=snapshot.size, checksum=snapshot.checksum)
+
+    def download_snapshot(self, collection: str, snapshot_name: str) -> bytes:
+        """Raw HTTP download: the generated ``get_snapshot`` cannot parse binary bodies."""
+        if self._url is None:
+            raise SearchIndexUnavailable("snapshot download needs the Qdrant REST URL")
+        url = f"{self._url}/collections/{collection}/snapshots/{snapshot_name}"
+        headers = {"api-key": self._api_key} if self._api_key else None
+        try:
+            response = httpx.get(url, headers=headers, timeout=REQUEST_TIMEOUT_S)
+        except httpx.HTTPError as exc:
+            raise SearchIndexUnavailable(str(exc)) from exc
+        if response.status_code != 200:
+            raise SearchIndexUnavailable(f"Qdrant answered {response.status_code} for snapshot download")
+        return response.content
+
+    def restore_snapshot(self, collection: str, data: bytes) -> None:
+        with _mapped_errors():
+            self._client.http.snapshots_api.recover_from_uploaded_snapshot(
+                collection_name=collection, wait=True, snapshot=BytesIO(data)
+            )
 
     def collection_exists(self, collection: str) -> bool:
         with _mapped_errors():

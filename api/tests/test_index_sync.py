@@ -14,6 +14,7 @@ import os
 import time
 import uuid
 from contextlib import nullcontext
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -28,9 +29,16 @@ from adapters.object_store.fake import FakeObjectStore
 from adapters.search_index.fake import FakeSearchIndex
 from adapters.search_index.qdrant import QdrantIndex, connect
 from config.models import load_models_config
-from rag import index_sync
+from rag import freeze, index_sync
+from rag.ingest.chunk import load_chunk_config
 from rag.ingest.sparse import Bm25Params, document_vector
-from rag.ports import LAYOUTS, CollectionConfigMismatch, ObjectStoreUnavailable, SearchIndexUnavailable
+from rag.ports import (
+    LAYOUTS,
+    CollectionConfigMismatch,
+    CollectionSpec,
+    ObjectStoreUnavailable,
+    SearchIndexUnavailable,
+)
 from testing import index_fixture
 
 # Reused fixtures: DATABASE_URL guard, Supabase stub roles, throwaway schema, migrated DB, rolled-back conn.
@@ -42,6 +50,10 @@ ROOT = Path(__file__).resolve().parents[2]
 COLL = "test__article_bc__word"
 FIXED_COLL = "test__fixed__word"
 TARGET = index_sync.Target("test", "article_bc", "word", COLL)
+FROZEN = "v10frozen"
+FROZEN_COLL = f"{FROZEN}__article_bc__word"
+FROZEN_FIXED_COLL = f"{FROZEN}__fixed__word"
+FROZEN_TARGET = index_sync.Target(FROZEN, "article_bc", "word", FROZEN_COLL)
 QDRANT_URL = os.environ.get("QDRANT_URL")
 ENV = {
     "QDRANT_URL": "http://qdrant.invalid",
@@ -50,6 +62,8 @@ ENV = {
     "SUPABASE_URL": "https://abc.supabase.co",
     "SUPABASE_SERVICE_ROLE_KEY": "service-key",
 }
+# Frozen collections are prod-only: outside prod `validate_collection` rejects the name.
+FROZEN_ENV = {**ENV, "APP_ENV": "prod"}
 NOW = datetime(2026, 10, 25, 12, 0, tzinfo=timezone.utc)
 
 
@@ -61,11 +75,12 @@ def _ci_is_true() -> bool:
 
 
 def _drop_test_collections(idx: QdrantIndex) -> None:
-    for layout in LAYOUTS:
-        for tokenizer in ("word", "syllable"):
-            name = f"test__{layout}__{tokenizer}"
-            if idx._client.collection_exists(name):
-                idx._client.delete_collection(name)
+    for version in ("test", FROZEN):
+        for layout in LAYOUTS:
+            for tokenizer in ("word", "syllable"):
+                name = f"{version}__{layout}__{tokenizer}"
+                if idx._client.collection_exists(name):
+                    idx._client.delete_collection(name)
 
 
 @pytest.fixture()
@@ -160,13 +175,38 @@ def run_sync(conn, index, *args, store=None, env=None, now=NOW):  # noqa: F811
     return code
 
 
-def run_rebuild(conn, index, *args, env=None):  # noqa: F811
+def run_rebuild(conn, index, *args, env=None, version="test"):  # noqa: F811
     return load_cli("rebuild_index").main(
-        ["--version", "test", *args],
+        ["--version", version, *args],
         env or ENV,
         make_index=lambda url, key: index,
         open_db=lambda dsn: nullcontext(conn),
     )
+
+
+def freeze_rows(conn, doc_ids):  # noqa: F811
+    """Freeze ``FROZEN`` over the given documents and return its stored fingerprint."""
+    for doc_id in doc_ids:
+        conn.execute(
+            "INSERT INTO public.corpus_version_docs (name, doc_id) VALUES (%s, %s)",
+            (FROZEN, doc_id),
+        )
+    fingerprint = freeze.compute_fingerprint(
+        freeze.version_members(conn, FROZEN), load_chunk_config()
+    )
+    for layout in ("article_bc", "fixed"):
+        conn.execute(
+            "INSERT INTO public.corpus_versions "
+            "(name, layout, tokenizer, fingerprint, avgdl, frozen_at) "
+            "VALUES (%s, %s, 'word', %s, 3.0, now())",
+            (FROZEN, layout, fingerprint),
+        )
+    return fingerprint
+
+
+def freeze_world(conn, world, members=("ready_a", "ready_b", "tombstoned")):  # noqa: F811
+    """A frozen version whose members are the fixture roles (``tombstoned`` included)."""
+    return freeze_rows(conn, [world.docs[role] for role in members])
 
 
 # --------------------------------------------------------------------------- #
@@ -409,17 +449,23 @@ def test_existing_collection_with_another_dimension_is_left_untouched(conn, inde
     assert index.scan_payloads(COLL) == {}
 
 
+_SCOPED_ARTICLE_BC_CHUNK = (
+    "SELECT c.chunk_id FROM public.chunks c JOIN public.documents d ON d.doc_id = c.doc_id "
+    "WHERE c.layout = 'article_bc' AND d.status = 'ready' ORDER BY c.chunk_id LIMIT 1"
+)
+
+
 @pytest.mark.parametrize(
     "setup, code",
     [
         ("DELETE FROM public.corpus_versions WHERE name = 'test'", "corpus_version_missing"),
         ("UPDATE public.corpus_versions SET avgdl = 0 WHERE name = 'test'", "avgdl_not_computed"),
         ("UPDATE public.chunk_terms SET counts = '{\"abc\": 1}'::jsonb "
-         "WHERE chunk_id = (SELECT chunk_id FROM public.chunks WHERE layout = 'article_bc' LIMIT 1)", "chunk_terms_invalid"),
+         f"WHERE chunk_id = ({_SCOPED_ARTICLE_BC_CHUNK})", "chunk_terms_invalid"),
         ("UPDATE public.chunk_terms SET counts = '{\"1\": \"many\"}'::jsonb "
-         "WHERE chunk_id = (SELECT chunk_id FROM public.chunks WHERE layout = 'article_bc' LIMIT 1)", "chunk_terms_invalid"),
-        ("DELETE FROM public.chunk_terms WHERE chunk_id = (SELECT chunk_id FROM public.chunks "
-         "WHERE layout = 'article_bc' LIMIT 1)", "chunk_terms_missing"),
+         f"WHERE chunk_id = ({_SCOPED_ARTICLE_BC_CHUNK})", "chunk_terms_invalid"),
+        (f"DELETE FROM public.chunk_terms WHERE chunk_id = ({_SCOPED_ARTICLE_BC_CHUNK})",
+         "chunk_terms_missing"),
     ],
     ids=["no_params", "avgdl_zero", "non_int_key", "non_number_tf", "missing_terms"],
 )
@@ -437,17 +483,106 @@ def test_syllable_tokenizer_without_its_chunk_terms_exits_2(conn, index, world, 
     assert not index._client.collection_exists("test__article_bc__syllable")
 
 
-def test_a_frozen_version_is_unsupported_for_now(conn, index, capsys):
+def test_sync_check_still_rejects_a_frozen_version(conn, capsys):
     called = []
-    env = {**ENV, "APP_ENV": "prod"}
-    for script in ("rebuild_index", "sync_check"):
-        code = load_cli(script).main(
-            ["--version", "v1", "--layout", "article_bc"], env,
-            make_index=lambda url, key: called.append(url), open_db=lambda dsn: nullcontext(conn),
-        )
-        assert code == 2
-        assert f"{script}: frozen_version_unsupported:" in capsys.readouterr().err
+    code = load_cli("sync_check").main(
+        ["--version", FROZEN, "--layout", "article_bc"], FROZEN_ENV,
+        make_index=lambda url, key: called.append(url), open_db=lambda dsn: nullcontext(conn),
+    )
+    assert code == 2
+    assert "sync_check: frozen_version_unsupported:" in capsys.readouterr().err
     assert called == []
+
+
+def test_frozen_rebuild_is_member_scoped_and_forces_members_ready(conn, index, world):
+    freeze_world(conn, world)
+    index.ensure_collection(CollectionSpec(name=FROZEN_COLL, dimension=load_models_config().dimension))
+    stale = world.chunks[("processing", "article_bc")][0]
+    index._client.upsert(
+        FROZEN_COLL,
+        points=[raw_point(stale, {"doc_id": str(world.docs["processing"]), "lifecycle": "staging"})],
+    )
+
+    result = rebuild(conn, index, FROZEN_TARGET)
+
+    members = world.chunk_ids("article_bc", "ready_a", "ready_b", "tombstoned")
+    payloads = index.scan_payloads(FROZEN_COLL)
+    assert set(payloads) == members
+    assert result == index_sync.RebuildResult(upserted=len(members), deleted=1)
+    # A member tombstoned after the freeze is rebuilt as part of the freeze-time state.
+    assert {payload["lifecycle"] for payload in payloads.values()} == {"ready"}
+
+
+def test_frozen_rebuild_exits_5_when_a_member_changes(conn, index, world, capsys):
+    freeze_world(conn, world)
+    conn.execute(
+        "UPDATE public.documents SET title_vi = 'changed' WHERE doc_id = %s", (world.docs["ready_a"],)
+    )
+    assert run_rebuild(conn, index, env=FROZEN_ENV, version=FROZEN) == 5
+    err = capsys.readouterr().err.strip()
+    assert err.startswith("rebuild_index: fingerprint_mismatch:") and len(err.splitlines()) == 1
+    assert not index._client.collection_exists(FROZEN_COLL)
+
+
+def test_frozen_rebuild_exits_5_when_the_chunk_config_changes(conn, index, world, monkeypatch):
+    freeze_world(conn, world)
+    monkeypatch.setattr(
+        index_sync, "load_chunk_config", lambda: replace(load_chunk_config(), fixed_window_tokens=600)
+    )
+    with pytest.raises(index_sync.SyncError) as raised:
+        rebuild(conn, index, FROZEN_TARGET)
+    assert (raised.value.code, raised.value.exit_code) == ("fingerprint_mismatch", 5)
+    assert not index._client.collection_exists(FROZEN_COLL)
+
+
+def test_frozen_rebuild_with_no_member_chunks_creates_an_empty_collection(conn, index, world):
+    doc_id = uuid.uuid4()
+    conn.execute(
+        "INSERT INTO public.documents (doc_id, law_id, title_vi, domain, doc_type, issued_date, "
+        "effective_date, content_hash, status) VALUES (%s, %s, 't', 'dan_su', 'luat', "
+        "'2014-01-01', '2015-01-01', %s, 'ready')",
+        (doc_id, f"empty-{doc_id}", str(doc_id)),
+    )
+    freeze_rows(conn, [doc_id])
+
+    result = rebuild(conn, index, FROZEN_TARGET)
+
+    assert result == index_sync.RebuildResult(upserted=0, deleted=0)
+    assert index._client.collection_exists(FROZEN_COLL)
+    assert index.scan_payloads(FROZEN_COLL) == {}
+
+
+def test_frozen_rebuild_with_no_version_row_exits_2_before_any_write(conn, index):
+    with pytest.raises(index_sync.SyncError) as raised:
+        rebuild(conn, index, FROZEN_TARGET)
+    assert (raised.value.code, raised.value.exit_code) == ("corpus_version_missing", 2)
+    assert not index._client.collection_exists(FROZEN_COLL)
+
+
+def test_frozen_cli_with_no_version_row_exits_2_without_claiming_verification(conn, index, capsys):
+    assert run_rebuild(conn, index, env=FROZEN_ENV, version=FROZEN) == 2
+    out = capsys.readouterr()
+    assert out.out == ""
+    assert out.err.strip().splitlines() == [
+        "rebuild_index: corpus_version_missing: "
+        f"no corpus_versions row for frozen version {FROZEN!r} (article_bc/word)"
+    ]
+    assert not index._client.collection_exists(FROZEN_COLL)
+
+
+def test_frozen_cli_reports_fingerprint_verified_and_skips_the_diff(conn, index, world, capsys):
+    freeze_world(conn, world)
+    assert run_rebuild(conn, index, env=FROZEN_ENV, version=FROZEN) == 0
+    out = capsys.readouterr()
+    assert json.loads(out.out) == {
+        "collection": FROZEN_COLL,
+        "upserted": 6,
+        "deleted": 0,
+        "fingerprint_verified": True,
+    }
+    assert out.err.strip().splitlines() == [
+        f"rebuild_index: rebuilt {FROZEN_COLL}: upserted 6, deleted 0"
+    ]
 
 
 @pytest.mark.parametrize("script", ["sync_check", "rebuild_index"])

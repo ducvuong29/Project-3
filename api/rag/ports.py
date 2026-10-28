@@ -263,6 +263,12 @@ class SearchIndex(Protocol):
 
     def create_snapshot(self, collection: str) -> SnapshotRef: ...
 
+    def download_snapshot(self, collection: str, snapshot_name: str) -> bytes:
+        """The snapshot's bytes; raises :class:`SearchIndexUnavailable` on a transport/HTTP error."""
+
+    def restore_snapshot(self, collection: str, data: bytes) -> None:
+        """Upload ``data`` as a snapshot for ``collection`` (creates or overwrites the target)."""
+
     def collection_exists(self, collection: str) -> bool:
         """True when the collection exists; never creates or changes it."""
 

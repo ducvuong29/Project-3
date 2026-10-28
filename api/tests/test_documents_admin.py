@@ -20,10 +20,19 @@ import pytest
 from psycopg.types.json import Jsonb
 
 from adapters.object_store.fake import FakeObjectStore
+from adapters.search_index.fake import FakeSearchIndex
 from config.models import load_models_config
-from rag import documents_admin, messages_vi
+from rag import documents_admin, freeze, index_sync, messages_vi
 from rag.contracts import ApiErrorCode
-from rag.ports import PRODUCTION_COLLECTION, ObjectStoreUnavailable
+from rag.ingest.chunk import load_chunk_config
+from rag.ports import (
+    PRODUCTION_COLLECTION,
+    CollectionSpec,
+    IndexPoint,
+    ObjectStoreUnavailable,
+    PointPayload,
+    SearchQuery,
+)
 from rag.upload import document_path
 
 from test_migrations import MIGRATIONS_DIR, _STUB_SQL, _run_migrate
@@ -707,6 +716,81 @@ def test_db_delete_frozen_tombstones_and_hides_without_purging(conn, dimension):
             "SELECT event_type, actor FROM public.doc_events WHERE doc_id = %s", (doc_id,)
         ).fetchall() == [("delete", "admin@example.com")]
         assert error.code is ApiErrorCode.document_not_found
+    finally:
+        _cleanup(conn, [doc_id], [version])
+
+
+def test_db_tombstoned_member_is_search_invisible_and_rebuilt_ready(conn, dimension):
+    doc_id = _insert_document(conn)
+    chunk_id = _insert_chunk(conn, doc_id, dimension)
+    law_id = conn.execute(
+        "SELECT law_id FROM public.documents WHERE doc_id = %s", (doc_id,)
+    ).fetchone()[0]
+    version = f"it-frozen-{uuid.uuid4().hex[:8]}"
+    conn.execute(
+        "INSERT INTO public.corpus_versions (name, layout, tokenizer, avgdl, frozen_at) "
+        "VALUES (%s, 'article_bc', 'word', 1.0, %s)",
+        (version, NOW),
+    )
+    conn.execute(
+        "INSERT INTO public.corpus_version_docs (name, doc_id) VALUES (%s, %s)", (version, doc_id)
+    )
+    fingerprint = freeze.compute_fingerprint(
+        freeze.version_members(conn, version), load_chunk_config()
+    )
+    conn.execute(
+        "UPDATE public.corpus_versions SET fingerprint = %s WHERE name = %s", (fingerprint, version)
+    )
+
+    live, frozen = "test__article_bc__word", f"{version}__article_bc__word"
+    dense = [1.0] + [0.0] * (dimension - 1)
+    index = FakeSearchIndex()
+    index.ensure_collection(CollectionSpec(live, dimension))
+    index.upsert(
+        live,
+        [
+            IndexPoint(
+                chunk_id,
+                tuple(dense),
+                None,
+                PointPayload(
+                    doc_id=doc_id,
+                    law_id=law_id,
+                    article_ids=("5",),
+                    domain="lao_dong",
+                    lifecycle="ready",
+                    effective_date=date(2021, 1, 1),
+                    expiry_date=None,
+                ),
+            )
+        ],
+    )
+
+    def hits(collection):
+        return [hit.chunk_id for hit in index.search(SearchQuery(collection, dense_vec=dense, fusion="none"))]
+
+    try:
+        assert hits(live) == [chunk_id]
+        with psycopg.connect(DATABASE_URL) as db:
+            deps = documents_admin.AdminDeps(
+                conn=db, store=FakeObjectStore(), index=index, clock=lambda: NOW, app_env="test"
+            )
+            documents_admin.delete_document(deps, doc_id, actor="admin@example.com")
+        assert hits(live) == []  # retired points are invisible to search
+
+        with psycopg.connect(DATABASE_URL) as db:
+            result = index_sync.rebuild(
+                db, index, index_sync.Target(version, "article_bc", "word", frozen), dimension
+            )
+        assert result == index_sync.RebuildResult(upserted=1, deleted=0)
+        assert index.scan_payloads(frozen)[chunk_id]["lifecycle"] == "ready"
+        assert hits(frozen) == [chunk_id]
+        deleted_at, chunks = conn.execute(
+            "SELECT deleted_at, (SELECT count(*) FROM public.chunks WHERE doc_id = %s) "
+            "FROM public.documents WHERE doc_id = %s",
+            (doc_id, doc_id),
+        ).fetchone()
+        assert deleted_at is not None and chunks == 1
     finally:
         _cleanup(conn, [doc_id], [version])
 

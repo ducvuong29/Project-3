@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import contextlib
 import csv
+import gzip
+import hashlib
 import importlib.util
 import json
 import os
@@ -23,10 +25,17 @@ from pathlib import Path
 import psycopg
 import pytest
 
+from adapters.object_store.fake import FakeObjectStore
+from config.models import load_models_config
 from rag import freeze
 from rag.ingest.chunk import load_chunk_config
 from rag.ingest.stages import SEED_LAYOUTS
-from rag.ports import SearchIndexUnavailable, collection_name
+from rag.ports import (
+    ObjectStoreUnavailable,
+    SearchIndexUnavailable,
+    SnapshotRef,
+    collection_name,
+)
 
 from test_migrations import DATABASE_URL, MIGRATIONS_DIR, _STUB_SQL, _run_migrate
 
@@ -268,6 +277,14 @@ def test_bad_names_name_the_regex(name: str) -> None:
     assert freeze.VERSION_RE.pattern in info.value.message
 
 
+@pytest.mark.parametrize("name", ["a__b", "v10__x", "abc_"])
+def test_names_that_cannot_form_a_collection_are_rejected(name: str) -> None:
+    with pytest.raises(freeze.FreezeError) as info:
+        freeze.validate_name(name)
+    assert info.value.exit_code == 1
+    assert "cannot form a collection name" in info.value.message
+
+
 def test_manifest_loader_normalizes_and_rejects_duplicates(tmp_path: Path) -> None:
     manifest = tmp_path / "manifest.csv"
     manifest.write_text("file,law_id\n01.pdf,91/2015/qh13\n02.pdf, 45/2019/QH14 \n", encoding="utf-8")
@@ -304,7 +321,7 @@ def test_classify_maps_codes_and_keeps_messages_one_line() -> None:
 # Test doubles
 # --------------------------------------------------------------------------- #
 class RecordingIndex:
-    """The two ports freeze needs; records metadata and can simulate failures."""
+    """Every index port freeze needs; records calls and can simulate failures."""
 
     def __init__(
         self,
@@ -313,14 +330,26 @@ class RecordingIndex:
         unsupported: bool = False,
         unavailable: bool = False,
         metadata_failure: BaseException | None = None,
+        checksum: bool = True,
+        snapshot_failure: BaseException | None = None,
+        download_failure: BaseException | None = None,
+        download_override: bytes | None = None,
+        payloads: dict[str, dict[uuid.UUID, dict]] | None = None,
     ) -> None:
         self.existing = set(REQUIRED) if existing is None else set(existing)
         self.unsupported = unsupported
         self.unavailable = unavailable
         self.metadata_failure = metadata_failure
+        self.checksum = checksum
+        self.snapshot_failure = snapshot_failure
+        self.download_failure = download_failure
+        self.download_override = download_override
+        self.payloads = payloads or {}
         self.metadata: dict[str, dict] = {}
         self.metadata_writes = 0
         self.exists_calls: list[str] = []
+        self.snapshot_calls: list[str] = []
+        self.download_calls: list[tuple[str, str]] = []
 
     def collection_exists(self, collection: str) -> bool:
         self.exists_calls.append(collection)
@@ -336,6 +365,32 @@ class RecordingIndex:
             raise NotImplementedError
         self.metadata[collection] = dict(metadata)
 
+    def scan_payloads(self, collection: str, doc_id: uuid.UUID | None = None):
+        return dict(self.payloads.get(collection, {}))
+
+    @staticmethod
+    def snapshot_bytes(collection: str) -> bytes:
+        return f"snapshot-of-{collection}".encode()
+
+    def create_snapshot(self, collection: str) -> SnapshotRef:
+        if self.snapshot_failure is not None:
+            raise self.snapshot_failure
+        self.snapshot_calls.append(collection)
+        data = self.snapshot_bytes(collection)
+        return SnapshotRef(
+            name=f"snap-{collection}.snapshot",
+            size=len(data),
+            checksum=hashlib.sha256(data).hexdigest() if self.checksum else None,
+        )
+
+    def download_snapshot(self, collection: str, snapshot_name: str) -> bytes:
+        self.download_calls.append((collection, snapshot_name))
+        if self.download_failure is not None:
+            raise self.download_failure
+        if self.download_override is not None:
+            return self.download_override
+        return self.snapshot_bytes(collection)
+
 
 @dataclass
 class Ctx:
@@ -345,11 +400,23 @@ class Ctx:
     jobs: list[uuid.UUID]
 
 
+EVIDENCE_BYTES = b'{"frozen": "evidence"}\n'
+SCRIPT_BYTES = b"# the script under test\n"
+DEFAULT_NOW = datetime(2026, 10, 28, 12, 0, tzinfo=timezone.utc)
+DEFAULT_TIMESTAMP = "2026-10-28T12:00:00Z"
+
+
 @pytest.fixture()
 def ctx(tmp_path: Path) -> Ctx:
-    root = tmp_path / "repo"
-    root.mkdir()
-    return Ctx(root=root, names=[], docs=[], jobs=[])
+    """A repo root holding the six eval files, the script and the corpus manifest."""
+    for relative in freeze.EVIDENCE_FILES:
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(EVIDENCE_BYTES)
+    script = tmp_path / "scripts" / "freeze_corpus.py"
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_bytes(SCRIPT_BYTES)
+    return Ctx(root=tmp_path, names=[], docs=[], jobs=[])
 
 
 def _new_name() -> str:
@@ -532,14 +599,26 @@ def _invoke(
     git_status=None,
     open_db=None,
     root: Path | None = None,
+    store=None,
+    make_store=None,
+    tag=None,
+    now: datetime = DEFAULT_NOW,
+    rebuild_only: bool = False,
 ):
     name = _record_name(ctx, name)
+    store = FakeObjectStore() if store is None else store
+    argv = [name, "--manifest", str(manifest)]
+    if rebuild_only:
+        argv.append("--rebuild-only")
     code = cli.main(
-        [name, "--manifest", str(manifest)],
+        argv,
         env or _env(),
         open_db=open_db or _open_db,
         make_index=lambda url, key: index,
+        make_store=make_store if make_store is not None else (lambda environment: store),
         git_status=git_status if git_status is not None else (lambda path: ""),
+        git_tag=tag if tag is not None else (lambda target: f"corpus-{target}"),
+        now=lambda: now,
         root=ctx.root if root is None else root,
     )
     captured = capsys.readouterr()
@@ -552,12 +631,37 @@ def _count(conn: psycopg.Connection, table: str, name: str) -> int:
     ).fetchone()[0]
 
 
-def _assert_no_writes(conn: psycopg.Connection, index: RecordingIndex, ctx: Ctx, name: str) -> None:
+def _assert_no_writes(
+    conn: psycopg.Connection,
+    index: RecordingIndex,
+    ctx: Ctx,
+    name: str,
+    store: FakeObjectStore | None = None,
+) -> None:
     assert _count(conn, "corpus_versions", name) == 0
     assert _count(conn, "corpus_version_docs", name) == 0
     assert index.metadata == {}
     assert index.metadata_writes == 0
+    if store is not None:
+        assert store.contents == {}
     assert not (ctx.root / "freeze_manifest.json").exists()
+
+
+def _assert_no_snapshot_calls(index: RecordingIndex) -> None:
+    assert index.snapshot_calls == []
+    assert index.download_calls == []
+
+
+def _insert_chunk(conn: psycopg.Connection, doc_id: uuid.UUID, layout: str = "article_bc") -> uuid.UUID:
+    chunk_id = uuid.uuid4()
+    dense = "[" + ",".join(["1"] + ["0"] * (load_models_config().dimension - 1)) + "]"
+    conn.execute(
+        "INSERT INTO public.chunks (chunk_id, doc_id, layout, ordinal, article_ids, text, "
+        "start_page, end_page, dense) VALUES (%s, %s, %s, 0, ARRAY['1'], 'x', 1, 1, "
+        "%s::extensions.halfvec)",
+        (chunk_id, doc_id, layout, dense),
+    )
+    return chunk_id
 
 
 def _assert_one_line_error(out: str, err: str, code: str) -> None:
@@ -698,6 +802,20 @@ def test_default_db_connection_sets_a_connect_timeout(cli, monkeypatch) -> None:
 # --------------------------------------------------------------------------- #
 # Success
 # --------------------------------------------------------------------------- #
+def _lf_sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _expected_manifest_files(root: Path, manifest: Path) -> dict[str, str]:
+    files = {relative: _lf_sha(root / relative) for relative in freeze.EVIDENCE_FILES}
+    files[manifest.resolve().relative_to(root.resolve()).as_posix()] = _lf_sha(manifest)
+    return files
+
+
+def _snapshot_path(name: str, layout: str, tokenizer: str, suffix: str = "") -> str:
+    return f"corpus_versions/{name}/{layout}__{tokenizer}.snapshot{suffix}"
+
+
 def test_success_freezes_49_members(cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path) -> None:
     law_ids = [f"FREEZE-{i:03d}-{uuid.uuid4().hex[:6]}" for i in range(49)]
     docs = [_doc(law_id) for law_id in law_ids]
@@ -710,18 +828,31 @@ def test_success_freezes_49_members(cli, admin, db_ctx: Ctx, live_rows, capsys, 
     _insert_docs(admin, db_ctx, docs)
     manifest = _manifest(tmp_path, law_ids)
     index = RecordingIndex()
+    store = FakeObjectStore()
 
-    name, code, out, err = _invoke(cli, db_ctx, capsys, manifest=manifest, index=index)
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, store=store
+    )
 
     assert code == 0, err
     assert err == ""
     assert len(out.splitlines()) == 1
     result = json.loads(out)
-    assert list(result) == ["name", "fingerprint", "members", "collections", "metadata_unavailable"]
+    assert list(result) == [
+        "name",
+        "fingerprint",
+        "members",
+        "collections",
+        "metadata_unavailable",
+        "snapshot_status",
+        "git_tag",
+    ]
     assert result["name"] == name
     assert result["members"] == 49
     assert result["collections"] == list(REQUIRED)
     assert result["metadata_unavailable"] is False
+    assert result["snapshot_status"] == "stored"
+    assert result["git_tag"] == f"corpus-{name}"
     assert len(result["fingerprint"]) == 64
     _assert_no_sse(out, err)
 
@@ -733,11 +864,28 @@ def test_success_freezes_49_members(cli, admin, db_ctx: Ctx, live_rows, capsys, 
     ).fetchall()
     assert len(rows) == 4
     assert {(row[0], row[1]) for row in rows} == set(SEED_LAYOUTS)
-    for layout, tokenizer, fingerprint, k1, b, avgdl, frozen_at, *nulls in rows:
+    manifest_bytes = (db_ctx.root / "freeze_manifest.json").read_bytes()
+    manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
+    for layout, tokenizer, fingerprint, k1, b, avgdl, frozen_at, names, paths, digests, status, tag, row_manifest in rows:
         assert fingerprint == result["fingerprint"]
         assert (k1, b, avgdl) == pytest.approx(live_rows[(layout, tokenizer)])
         assert frozen_at is not None
-        assert nulls == [None] * 6
+        collection = collection_name("live", layout, tokenizer)
+        pair_bytes = RecordingIndex.snapshot_bytes(collection)
+        assert names == [f"snap-{collection}.snapshot"]
+        assert paths == [_snapshot_path(name, layout, tokenizer)]
+        assert digests == [hashlib.sha256(pair_bytes).hexdigest()]
+        assert status == "stored"
+        assert tag == result["git_tag"]
+        assert row_manifest == manifest_sha256
+
+    assert set(store.contents) == {
+        _snapshot_path(name, layout, tokenizer) for layout, tokenizer in SEED_LAYOUTS
+    }
+    for (layout, tokenizer), blob in [
+        (pair, store.contents[_snapshot_path(name, *pair)]) for pair in SEED_LAYOUTS
+    ]:
+        assert blob == RecordingIndex.snapshot_bytes(collection_name("live", layout, tokenizer))
 
     member_ids = {
         row[0]
@@ -747,20 +895,34 @@ def test_success_freezes_49_members(cli, admin, db_ctx: Ctx, live_rows, capsys, 
     }
     assert member_ids == {doc["doc_id"] for doc in docs}
 
+    # Verification-gap row 23: the stored members re-read exactly what was fingerprinted.
+    assert freeze.version_members(admin, name) == freeze._read_members(
+        admin, set(freeze.load_manifest_law_ids(manifest))
+    )
+
     assert index.metadata == {
         collection: {"fingerprint": result["fingerprint"]} for collection in REQUIRED
     }
 
-    manifest_path = db_ctx.root / "freeze_manifest.json"
-    text = manifest_path.read_text(encoding="utf-8")
+    text = manifest_bytes.decode("utf-8")
     recorded = json.loads(text)
-    assert set(recorded) == {"name", "fingerprint", "metadata_unavailable"}
-    assert recorded == {
-        "name": name,
-        "fingerprint": result["fingerprint"],
-        "metadata_unavailable": False,
+    assert set(recorded) == {
+        "name",
+        "fingerprint",
+        "metadata_unavailable",
+        "snapshot_status",
+        "files",
+        "timestamp",
+        "script_sha256",
     }
-    assert text == json.dumps(recorded, sort_keys=True) + "\n"
+    assert recorded["name"] == name
+    assert recorded["fingerprint"] == result["fingerprint"]
+    assert recorded["metadata_unavailable"] is False
+    assert recorded["snapshot_status"] == "stored"
+    assert recorded["files"] == _expected_manifest_files(db_ctx.root, manifest)
+    assert recorded["timestamp"] == DEFAULT_TIMESTAMP
+    assert recorded["script_sha256"] == hashlib.sha256(SCRIPT_BYTES).hexdigest()
+    assert text == json.dumps(recorded, sort_keys=True, ensure_ascii=False) + "\n"
 
 
 def test_success_without_metadata_support_reports_unavailable(
@@ -776,15 +938,16 @@ def test_success_without_metadata_support_reports_unavailable(
     assert code == 0, err
     result = json.loads(out)
     assert result["metadata_unavailable"] is True
+    assert result["snapshot_status"] == "stored"
     assert _count(admin, "corpus_versions", name) == 4
     assert _count(admin, "corpus_version_docs", name) == 1
     assert index.metadata == {}
     assert index.metadata_writes == 4
-    assert json.loads((db_ctx.root / "freeze_manifest.json").read_text(encoding="utf-8")) == {
-        "name": name,
-        "fingerprint": result["fingerprint"],
-        "metadata_unavailable": True,
-    }
+    recorded = json.loads((db_ctx.root / "freeze_manifest.json").read_text(encoding="utf-8"))
+    assert recorded["name"] == name
+    assert recorded["fingerprint"] == result["fingerprint"]
+    assert recorded["metadata_unavailable"] is True
+    assert recorded["snapshot_status"] == "stored"
 
 
 # --------------------------------------------------------------------------- #
@@ -996,7 +1159,8 @@ def test_manifest_write_failure_after_commit_exits_four_and_rows_stay(
     law_id = f"FREEZE-{uuid.uuid4().hex[:8]}"
     _insert_docs(admin, db_ctx, [_doc(law_id)])
     index = RecordingIndex()
-    absent_root = tmp_path / "absent"
+    blocker = db_ctx.root / "freeze_manifest.json"
+    blocker.mkdir()  # a directory at the manifest path makes the atomic replace fail
 
     name, code, out, err = _invoke(
         cli,
@@ -1004,13 +1168,471 @@ def test_manifest_write_failure_after_commit_exits_four_and_rows_stay(
         capsys,
         manifest=_manifest(tmp_path, [law_id]),
         index=index,
-        root=absent_root,
     )
 
     assert code == 4
     assert _count(admin, "corpus_versions", name) == 4
     assert _count(admin, "corpus_version_docs", name) == 1
     assert set(index.metadata) == set(REQUIRED)
-    assert not (absent_root / "freeze_manifest.json").exists()
+    (git_tag,) = admin.execute(
+        "SELECT DISTINCT git_tag FROM public.corpus_versions WHERE name = %s", (name,)
+    ).fetchone()
+    assert git_tag is None
+    assert blocker.is_dir()
+    assert not (db_ctx.root / "freeze_manifest.json.tmp").exists()
+    _assert_one_line_error(out, err, "unavailable")
+
+
+# --------------------------------------------------------------------------- #
+# Index preflight (the four live collections must equal the member set)
+# --------------------------------------------------------------------------- #
+def _one_member(admin, db_ctx: Ctx, tmp_path: Path):
+    law_id = f"FREEZE-{uuid.uuid4().hex[:8]}"
+    doc = _doc(law_id)
+    _insert_docs(admin, db_ctx, [doc])
+    return _manifest(tmp_path, [law_id]), doc
+
+
+@pytest.mark.parametrize(
+    "payload, lifecycle, needle",
+    [
+        ("non_member", "ready", "non-member"),
+        ("member", "staging", "member has lifecycle"),
+        ("member", "ready", "member point(s), expected 0"),
+    ],
+    ids=["non_member_not_retired", "member_not_ready", "member_count_drift"],
+)
+def test_index_preflight_mismatch_exits_two_without_writing(
+    payload,
+    lifecycle,
+    needle,
+    cli,
+    admin,
+    db_ctx: Ctx,
+    live_rows,
+    capsys,
+    tmp_path: Path,
+) -> None:
+    manifest, doc = _one_member(admin, db_ctx, tmp_path)
+    owner = doc["doc_id"] if payload == "member" else uuid.uuid4()
+    index = RecordingIndex(
+        payloads={REQUIRED[0]: {uuid.uuid4(): {"doc_id": str(owner), "lifecycle": lifecycle}}}
+    )
+    store = FakeObjectStore()
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, store=store
+    )
+
+    assert code == 2
+    assert "index_mismatch" in err and needle in err
+    _assert_no_writes(admin, index, db_ctx, name, store)
+    _assert_no_snapshot_calls(index)
+    _assert_one_line_error(out, err, "index_mismatch")
+
+
+def test_index_preflight_accepts_ready_members_and_retired_non_members(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, doc = _one_member(admin, db_ctx, tmp_path)
+    member_chunk = _insert_chunk(admin, doc["doc_id"], "article_bc")
+    points = {
+        member_chunk: {"doc_id": str(doc["doc_id"]), "lifecycle": "ready"},
+        uuid.uuid4(): {"doc_id": str(uuid.uuid4()), "lifecycle": "retired"},
+    }
+    index = RecordingIndex(payloads={REQUIRED[2]: points, REQUIRED[3]: dict(points)})
+
+    name, code, out, err = _invoke(cli, db_ctx, capsys, manifest=manifest, index=index)
+
+    assert code == 0, err
+    assert json.loads(out)["snapshot_status"] == "stored"
+
+
+# --------------------------------------------------------------------------- #
+# Snapshots, Storage and the rebuild-only fallback
+# --------------------------------------------------------------------------- #
+def test_snapshot_creation_failure_exits_four_before_every_write(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    index = RecordingIndex(snapshot_failure=SearchIndexUnavailable("Qdrant is unreachable"))
+    store = FakeObjectStore()
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, store=store
+    )
+
+    assert code == 4
+    _assert_no_writes(admin, index, db_ctx, name, store)
+    _assert_one_line_error(out, err, "unavailable")
+
+
+def test_snapshot_download_failure_exits_four_before_uploads(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    index = RecordingIndex(download_failure=SearchIndexUnavailable("download refused"))
+    store = FakeObjectStore()
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, store=store
+    )
+
+    assert code == 4
+    assert index.snapshot_calls == [REQUIRED[0]]
+    assert index.download_calls == [(REQUIRED[0], f"snap-{REQUIRED[0]}.snapshot")]
+    _assert_no_writes(admin, index, db_ctx, name, store)
+    _assert_one_line_error(out, err, "unavailable")
+
+
+def test_snapshot_checksum_mismatch_exits_four_before_uploads(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    index = RecordingIndex(download_override=b"tampered bytes")
+    store = FakeObjectStore()
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, store=store
+    )
+
+    assert code == 4
+    assert "SHA-256" in err
+    assert index.snapshot_calls == [REQUIRED[0]]
+    assert index.download_calls == [(REQUIRED[0], f"snap-{REQUIRED[0]}.snapshot")]
+    _assert_no_writes(admin, index, db_ctx, name, store)
+    _assert_one_line_error(out, err, "corrupt_snapshot")
+
+
+def test_a_snapshot_without_a_qdrant_checksum_is_accepted(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    index = RecordingIndex(checksum=False)
+
+    name, code, out, err = _invoke(cli, db_ctx, capsys, manifest=manifest, index=index)
+
+    assert code == 0, err
+    assert _count(admin, "corpus_versions", name) == 4
+
+
+def test_storage_upload_failure_exits_four_with_no_rows_or_manifest(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+
+    class BrokenStore(FakeObjectStore):
+        def __init__(self) -> None:
+            super().__init__()
+            self.puts: list[str] = []
+
+        def put(self, path: str, data: bytes) -> None:
+            self.puts.append(path)
+            raise ObjectStoreUnavailable("storage answered 503")
+
+    store = BrokenStore()
+    index = RecordingIndex()
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, store=store
+    )
+
+    assert code == 4
+    assert store.puts == [_snapshot_path(name, "fixed", "word")]
+    assert _count(admin, "corpus_versions", name) == 0
+    assert _count(admin, "corpus_version_docs", name) == 0
+    assert index.metadata_writes == 0
     assert not (db_ctx.root / "freeze_manifest.json").exists()
     _assert_one_line_error(out, err, "unavailable")
+
+
+def test_rebuild_only_skips_storage_and_records_unavailable(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    index = RecordingIndex(
+        payloads={REQUIRED[0]: {uuid.uuid4(): {"doc_id": str(uuid.uuid4()), "lifecycle": "ready"}}}
+    )
+
+    name, code, out, err = _invoke(
+        cli,
+        db_ctx,
+        capsys,
+        manifest=manifest,
+        index=index,
+        make_store=_must_not_be_called,
+        rebuild_only=True,
+    )
+
+    assert code == 0, err
+    result = json.loads(out)
+    assert result["snapshot_status"] == "unavailable"
+    assert result["git_tag"] == f"corpus-{name}"
+    assert index.snapshot_calls == [] and index.download_calls == []
+    rows = admin.execute(
+        "SELECT snapshot_names, snapshot_paths, snapshot_sha256, snapshot_status "
+        "FROM public.corpus_versions WHERE name = %s",
+        (name,),
+    ).fetchall()
+    assert len(rows) == 4
+    assert all(row == (None, None, None, "unavailable") for row in rows)
+    (tag,) = admin.execute(
+        "SELECT DISTINCT git_tag FROM public.corpus_versions WHERE name = %s", (name,)
+    ).fetchone()
+    assert tag == result["git_tag"]
+    recorded = json.loads((db_ctx.root / "freeze_manifest.json").read_text(encoding="utf-8"))
+    assert recorded["snapshot_status"] == "unavailable"
+    assert recorded["files"] == _expected_manifest_files(db_ctx.root, manifest)
+
+
+# --------------------------------------------------------------------------- #
+# Manifest v2 evidence
+# --------------------------------------------------------------------------- #
+def test_evidence_hashes_use_canonical_lf(cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    crlf = b'{"a": 1}\r\nline two\r\n'
+    (db_ctx.root / freeze.EVIDENCE_FILES[0]).write_bytes(crlf)
+    index = RecordingIndex()
+
+    name, code, out, err = _invoke(cli, db_ctx, capsys, manifest=manifest, index=index)
+
+    assert code == 0, err
+    recorded = json.loads((db_ctx.root / "freeze_manifest.json").read_text(encoding="utf-8"))
+    assert recorded["files"][freeze.EVIDENCE_FILES[0]] == hashlib.sha256(
+        crlf.replace(b"\r\n", b"\n")
+    ).hexdigest()
+
+
+def test_a_manifest_outside_the_repo_root_exits_one_before_any_write(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    _, doc = _one_member(admin, db_ctx, tmp_path)
+    outside = tmp_path.parent / f"manifest-{uuid.uuid4().hex[:8]}.csv"
+    outside.write_text(f"file,law_id\n001.pdf,{doc['law_id']}\n", encoding="utf-8")
+    index = RecordingIndex()
+    store = FakeObjectStore()
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=outside, index=index, store=store
+    )
+
+    assert code == 1
+    assert "outside the repo root" in err
+    _assert_no_writes(admin, index, db_ctx, name, store)
+    _assert_no_snapshot_calls(index)
+    _assert_one_line_error(out, err, "invalid_input")
+
+
+def test_a_relative_manifest_is_resolved_against_the_repo_root(
+    cli, admin, db_ctx: Ctx, live_rows, capsys
+) -> None:
+    law_id = f"FREEZE-{uuid.uuid4().hex[:8]}"
+    _insert_docs(admin, db_ctx, [_doc(law_id)])
+    relative = Path("corpus") / "manifest.csv"
+    (db_ctx.root / relative).parent.mkdir(parents=True, exist_ok=True)
+    with open(db_ctx.root / relative, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["file", "law_id"])
+        writer.writerow(["001.pdf", law_id])
+    index = RecordingIndex()
+
+    name, code, out, err = _invoke(cli, db_ctx, capsys, manifest=relative, index=index)
+
+    assert code == 0, err
+    assert json.loads(out)["members"] == 1
+
+
+def test_missing_evidence_file_exits_one_before_snapshots(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    (db_ctx.root / freeze.EVIDENCE_FILES[2]).unlink()
+    index = RecordingIndex()
+    store = FakeObjectStore()
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, store=store
+    )
+
+    assert code == 1
+    assert freeze.EVIDENCE_FILES[2] in err
+    _assert_no_writes(admin, index, db_ctx, name, store)
+    _assert_no_snapshot_calls(index)
+    _assert_one_line_error(out, err, "invalid_input")
+
+
+# --------------------------------------------------------------------------- #
+# Tags
+# --------------------------------------------------------------------------- #
+def test_a_failed_tag_leaves_git_tag_null_and_still_succeeds(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    index = RecordingIndex()
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, tag=lambda target: None
+    )
+
+    assert code == 0, err
+    assert json.loads(out)["git_tag"] is None
+    assert _count(admin, "corpus_versions", name) == 4
+    assert _count(admin, "corpus_version_docs", name) == 1
+    assert (db_ctx.root / "freeze_manifest.json").exists()
+    (tag,) = admin.execute(
+        "SELECT DISTINCT git_tag FROM public.corpus_versions WHERE name = %s", (name,)
+    ).fetchone()
+    assert tag is None
+
+
+def test_a_raising_tag_is_tolerated(
+    cli, admin, db_ctx: Ctx, live_rows, capsys, tmp_path: Path
+) -> None:
+    manifest, _ = _one_member(admin, db_ctx, tmp_path)
+    index = RecordingIndex()
+
+    def broken(target: str) -> str | None:
+        raise RuntimeError("git is not installed")
+
+    name, code, out, err = _invoke(
+        cli, db_ctx, capsys, manifest=manifest, index=index, tag=broken
+    )
+
+    assert code == 0, err
+    assert json.loads(out)["git_tag"] is None
+
+
+def test_git_tag_creates_a_lightweight_tag_at_head(cli, tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    root.mkdir()
+    subprocess.run(["git", "-C", str(root), "init", "-q"], check=True, capture_output=True)
+    subprocess.run(
+        ["git", "-C", str(root), "config", "user.email", "test@example.com"],
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(root), "config", "user.name", "Test"],
+        check=True,
+        capture_output=True,
+    )
+    (root / "file.txt").write_text("x", encoding="utf-8")
+    subprocess.run(["git", "-C", str(root), "add", "file.txt"], check=True, capture_output=True)
+    subprocess.run(
+        ["git", "-C", str(root), "commit", "-qm", "initial"], check=True, capture_output=True
+    )
+
+    assert cli._git_tag(root, "v1") == "corpus-v1"
+    tags = subprocess.run(
+        ["git", "-C", str(root), "tag", "--list"], check=True, capture_output=True, text=True
+    ).stdout.split()
+    assert tags == ["corpus-v1"]
+    assert cli._git_tag(root / "missing", "v2") is None
+
+
+# --------------------------------------------------------------------------- #
+# Snapshot encoding and storage helpers
+# --------------------------------------------------------------------------- #
+def test_encode_snapshot_is_raw_gzip_or_ordered_parts() -> None:
+    raw = b"x" * 10
+    assert freeze.encode_snapshot(raw, 10) == (False, [raw])
+
+    text = b"a" * 100_000
+    gzipped, parts = freeze.encode_snapshot(text, 1_000)
+    assert gzipped is True and len(parts) == 1
+    assert gzip.decompress(parts[0]) == text
+    assert freeze.encode_snapshot(text, 1_000)[1] == parts  # mtime=0: deterministic
+
+    noise = os.urandom(4_096)
+    gzipped, parts = freeze.encode_snapshot(noise, 256)
+    assert gzipped is True and len(parts) > 1
+    assert all(len(part) <= 256 for part in parts)
+    assert gzip.decompress(b"".join(parts)) == noise
+
+    with pytest.raises(ValueError):
+        freeze.encode_snapshot(b"x", 0)
+
+
+def test_store_snapshots_writes_aligned_gzip_parts_and_digests() -> None:
+    store = FakeObjectStore()
+    refs = [
+        (SnapshotRef(f"snap-{collection}.snapshot", 4_096, None), os.urandom(4_096))
+        for collection in REQUIRED
+    ]
+
+    stored = freeze.store_snapshots(store, "v1", REQUIRED, refs, limit=256)
+
+    for layout, tokenizer in SEED_LAYOUTS:
+        item = stored[(layout, tokenizer)]
+        assert len(item.paths) > 1
+        assert item.paths[0] == _snapshot_path("v1", layout, tokenizer, ".gz.part-001")
+        assert item.paths[-1].endswith(f".gz.part-{len(item.paths):03d}")
+        assert item.names == (f"snap-{collection_name('live', layout, tokenizer)}.snapshot",) * len(item.paths)
+        assert item.sha256 == tuple(hashlib.sha256(store.contents[path]).hexdigest() for path in item.paths)
+        assert all(len(store.contents[path]) <= 256 for path in item.paths)
+
+
+def test_store_snapshots_rejects_a_reordered_or_partial_collection_list() -> None:
+    store = FakeObjectStore()
+    refs = [(SnapshotRef("s", 1, None), b"x")] * 4
+    with pytest.raises(freeze.FreezeError) as info:
+        freeze.store_snapshots(store, "v1", tuple(reversed(REQUIRED)), refs)
+    assert info.value.code == "invalid_input"
+    assert store.contents == {}
+
+
+# --------------------------------------------------------------------------- #
+# Seam wiring
+# --------------------------------------------------------------------------- #
+def test_default_index_keeps_the_rest_url_and_key_for_snapshot_download(cli, monkeypatch) -> None:
+    sentinel = object()
+    seen: list[tuple[str, str | None]] = []
+    monkeypatch.setattr(
+        cli, "connect_qdrant", lambda url, key: seen.append((url, key)) or sentinel
+    )
+
+    index = cli._default_index("http://qdrant:6333/", "secret")
+
+    assert seen == [("http://qdrant:6333/", "secret")]
+    assert index._client is sentinel
+    assert index._url == "http://qdrant:6333"
+    assert index._api_key == "secret"
+
+
+def test_default_store_wraps_client_errors_as_unavailable(cli, monkeypatch) -> None:
+    def broken(url, key, bucket):
+        raise RuntimeError("invalid URL")
+
+    monkeypatch.setattr(cli, "connect_store", broken)
+    with pytest.raises(ObjectStoreUnavailable):
+        cli._default_store(
+            {"SUPABASE_URL": "https://abc.supabase.co", "SUPABASE_SERVICE_ROLE_KEY": "k"}
+        )
+
+
+def test_cli_storage_construction_failure_exits_four_with_one_line(
+    cli, db_ctx: Ctx, capsys, monkeypatch, tmp_path: Path
+) -> None:
+    def broken(url, key, bucket):
+        raise RuntimeError("invalid URL")
+
+    monkeypatch.setattr(cli, "connect_store", broken)
+    env = {**_env(), "SUPABASE_SERVICE_ROLE_KEY": "service"}
+
+    code = cli.main(
+        [_new_name(), "--manifest", str(_manifest(tmp_path, ["X-1"]))],
+        env,
+        open_db=_must_not_be_called,
+        make_index=lambda url, key: RecordingIndex(),
+        git_status=lambda path: "",
+        root=db_ctx.root,
+        git_tag=lambda target: None,
+        now=lambda: DEFAULT_NOW,
+    )
+    captured = capsys.readouterr()
+    assert code == 4
+    _assert_one_line_error(captured.out, captured.err, "unavailable")
+
+
+def test_classify_maps_an_object_store_failure_to_four() -> None:
+    assert freeze.classify(ObjectStoreUnavailable("down"))[:2] == (4, "unavailable")
