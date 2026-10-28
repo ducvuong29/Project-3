@@ -451,6 +451,13 @@ def test_collection_metadata_round_trips(index: FakeSearchIndex) -> None:
     assert index.collection_metadata(SPEC.name) == {"fingerprint": "abc123", "version": "dev"}
 
 
+def test_collection_exists_is_false_before_create_and_true_after() -> None:
+    index = FakeSearchIndex()
+    assert index.collection_exists(SPEC.name) is False
+    index.ensure_collection(SPEC)
+    assert index.collection_exists(SPEC.name) is True
+
+
 def test_fake_snapshot_is_deterministic_with_a_name(index: FakeSearchIndex) -> None:
     index.upsert(SPEC.name, hybrid_fixture())
     ref = index.create_snapshot(SPEC.name)
@@ -488,6 +495,7 @@ CALLS = {
     "payloads": lambda i: i.payloads(SPEC.name),
     "scan_payloads": lambda i: i.scan_payloads(SPEC.name),
     "snapshot": lambda i: i.create_snapshot(SPEC.name),
+    "collection_exists": lambda i: i.collection_exists(SPEC.name),
     "metadata": lambda i: i.collection_metadata(SPEC.name),
     "set_metadata": lambda i: i.set_collection_metadata(SPEC.name, {"a": 1}),
 }
@@ -630,7 +638,9 @@ def server() -> QdrantIndex:
 def test_server_payload_indexes_snapshot_metadata_and_rrf_order(server: QdrantIndex) -> None:
     name = server.name  # type: ignore[attr-defined]
     spec = CollectionSpec(name, DIM)
+    assert server.collection_exists(name) is False
     assert server.ensure_collection(spec) is True
+    assert server.collection_exists(name) is True
     assert server.ensure_collection(spec) is False
 
     schema = server._client.get_collection(name).payload_schema

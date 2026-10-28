@@ -263,6 +263,9 @@ class SearchIndex(Protocol):
 
     def create_snapshot(self, collection: str) -> SnapshotRef: ...
 
+    def collection_exists(self, collection: str) -> bool:
+        """True when the collection exists; never creates or changes it."""
+
     def collection_metadata(self, collection: str) -> dict: ...
 
     def set_collection_metadata(self, collection: str, metadata: dict) -> None: ...

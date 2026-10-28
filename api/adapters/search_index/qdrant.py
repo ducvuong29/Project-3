@@ -278,6 +278,10 @@ class QdrantIndex:
             raise SearchIndexUnavailable(f"Qdrant returned no snapshot for {collection!r}")
         return SnapshotRef(name=snapshot.name, size=snapshot.size, checksum=snapshot.checksum)
 
+    def collection_exists(self, collection: str) -> bool:
+        with _mapped_errors():
+            return bool(self._client.collection_exists(collection))
+
     def collection_metadata(self, collection: str) -> dict:
         with _mapped_errors():
             return dict(self._client.get_collection(collection).config.metadata or {})
