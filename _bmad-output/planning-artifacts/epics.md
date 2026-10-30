@@ -74,9 +74,9 @@ FR-25: Eval Mode for true/false and multiple-choice — for the 248 ALQAC true/f
 
 FR-26: Log every run — each run stores its Rung, full config (models, prompts, temperature 0), code commit, corpus version, run date, tier and per-question results (each with its `question_date`), with per-stage timings, token counts, cache hits and `cost_usd`.
 
-FR-27: Compute metrics with tiered grading — scripts compute: Recall@k and MRR per `(law_id, article_id)` on answerable questions only, by question type, per retrieval stage, with Wilson CIs; exact match on true/false and multiple-choice; the 3×3 refusal confusion matrix; key-fact answer correctness by scripted match (NFC-normalized text, numbers, terms) on self-written items and the 214 ALQAC free-text Civil–Family items whose `key_facts` are split (human check where script and AI judge disagree); Citation correctness (the cited Chunk contains the text that supports the Claim): a script checks that the cited Article is a gold Article, and human grading judges sampled Citations at Clause level; Effective-status correctness (SM-6) by script over the Citation log using Document dates (never `role`); the full metric set incl. SM-7 (exception omission), SM-8 (accuracy per status bucket), SM-9 (ablation deltas), SM-10 (split/attribution), SM-11 (false gap), SM-12 (claim recall), SM-C2 (⚠️ share), SM-C3 (answer length/Claim count); free-text grading is tiered (token overlap for short near-verbatim answers — about 98% of ALQAC gold answers are verbatim law text; an LLM judge from a third model family for long answers); RAGAS only at milestones, using a model different from the Grounding Check model; reporting rules: proportions get Wilson 95% CIs, differences are paired (McNemar/bootstrap, resampled by question, by Article cluster for retrieval) with 95% CIs, a zero-event result is reported as "0/N, upper bound ≈ 3/N (rule of three)", per-stratum results are descriptive.
+FR-27: Compute metrics with tiered grading — scripts compute: Recall@k and MRR per `(law_id, article_id)` on answerable questions only, by question type, per retrieval stage, with Wilson CIs; exact match on true/false and multiple-choice; the 3×3 refusal confusion matrix; key-fact answer correctness by scripted match (NFC-normalized text, numbers, terms) on self-written items and the 214 ALQAC free-text Civil–Family items whose `key_facts` are split (human check where script and AI judge disagree); Citation correctness (the cited Chunk contains the text that supports the Claim): a script checks that the cited Article is a gold Article, and the AI judge (calibrated by the author's sample) judges sampled Citations at Clause level; Effective-status correctness (SM-6) by script over the Citation log using Document dates (never `role`); the full metric set incl. SM-7 (exception omission), SM-8 (accuracy per status bucket), SM-9 (ablation deltas), SM-10 (split/attribution), SM-11 (false gap), SM-12 (claim recall), SM-C2 (⚠️ share), SM-C3 (answer length/Claim count); free-text grading is tiered (token overlap for short near-verbatim answers — about 98% of ALQAC gold answers are verbatim law text; an LLM judge from a third model family for long answers); RAGAS only at milestones, using a model different from the Grounding Check model; reporting rules: proportions get Wilson 95% CIs, differences are paired (McNemar/bootstrap, resampled by question, by Article cluster for retrieval) with 95% CIs, a zero-event result is reported as "0/N, upper bound ≈ 3/N (rule of three)", per-stratum results are descriptive.
 
-FR-28: Grading by two humans and an AI judge — the author (Vượng) and a required second human grader (found weeks 1–2, confirmed by week 5) grade a seeded, Answer-Status-stratified sample against the source Article text, blind to the Rung, the Grounding Check verdict and the other grader's labels (target ≈ 400 Claims; the blind overlap of at least 20% ≈ 80 Claims is drawn from the same sample with the same published seed); Vượng grades at least 50–100 answers in Project 3 and 100+ in the thesis phase; Cohen's kappa is computed before disagreements are resolved (then settled by discussion for the final label); the AI judge (third model family) is never counted as human grading — Claude may assist with preparation but is never a grader — and its agreement is reported separately (human–AI percent and kappa split into false-pass and false-fail; human–Grounding Check agreement); the grading tool `eval/grading/` (sample.py, agreement.py) draws the sample, writes blind per-Claim files (the blind file schema excludes rung and verdict) and reads grades back.
+FR-28: Grading by an AI judge, calibrated by the author (changed 2026-10-30; before that, two humans plus an AI judge) — the AI judge (third model family, different from the generator and the Grounding Check; may be a Claude model if the Grounding Check is not Claude; model id and rubric hash logged per verdict) grades a seeded, Answer-Status-stratified sample of ≈ 400 Claims against the source Article text, blind to the Rung and the Grounding Check verdict; the author (Vượng) grades a blind calibration sample of 50–100 Claims (floor 50, target 100) drawn from the same sample with the same published seed, blind to the judge's labels; there is no second human grader (OQ2 closed); human–AI Cohen's kappa (percent and kappa, n, CI, split into false-pass and false-fail) is computed before any disagreement is looked at, plus human–Grounding Check agreement; the registered trust threshold is kappa ≥ 0.6 `[ASSUMPTION; owner to confirm]`; SM-1 ≤ 5% is claimed only with ≈ 400 AI-graded Claims, a calibration sample of ≥ 100 Claims and the threshold met, otherwise it is reported with its CI; results are labelled "AI-judged, human-calibrated on n Claims" and are never called hand grading; the grading tool `eval/grading/` (sample.py, agreement.py) draws the sample and the calibration sample, writes blind per-Claim files (the blind file schema excludes rung and verdict) and reads grades back.
 
 FR-29: Protect the Test Set — the Test Set runs exactly once at the end of Project 3 on corpus v1, retrieval included (no Test retrieval run before it) — "once" means once per confirmatory experiment/corpus version; the thesis-phase run on corpus v2 retrieves over the full question pool including the Project 3 Test side (retrieval-only, no LLM — owner decision 2026-10-21) and is reported as a separate experiment; all tuning uses the Dev Set; the Dev/Test boundary and targets are frozen with a git tag (or SHA-256 manifest) before the first Test run.
 
@@ -96,7 +96,7 @@ FR-37: Question date and Effective Status relative to it — every frozen evalua
 
 FR-38: Cheap refusal baselines B-thr and B-prompt — both are presets of the one pipeline, run through the same endpoint, eval-only and never `prod`; B-thr (V3 + gate on the top reranked score): below the tuned threshold the answer is Refused — no Claim and a Gap Statement per Question Part — without calling the generator, otherwise it is answered as V3; the threshold is tuned on the Dev Set only (maximizes the F1 of refusal, Dev unanswerable = positive class, partial-gold excluded) and frozen with the Dev/Test boundary (ties → lowest threshold and the structured per-part insufficiency field are AD-19 implementation details); B-prompt (V3 + an abstention instruction saying "không tìm thấy trong các văn bản đã tra cứu", grounding off, structured per-part insufficiency field); pre-registered paired comparisons V5b vs B-thr and V5b vs B-prompt on SM-1, SM-2, SM-C1, SM-11 and SM-12 with paired bootstrap 95% CIs (Dev for tuning, Test once); the report states the outcome whichever way it goes.
 
-FR-39: Legal reference date and the two evaluation scopes — the evaluation set and eval corpus describe the law as of 2025-06-01; every frozen item carries an explicit `question_date` (default 2025-06-01; exceptions with a written `date_rationale`); two distinct dates are kept apart: the evaluation reference date 2025-06-01 (PRD) and the UI/demo corpus data date (EXPERIENCE placeholder 01/10/2026 — the UI always renders the backend-supplied corpus build date; OD-2: the owner finalizes the demo date in ~2–3 weeks after a first UI review); when a cited Document has a later amendment or successor recorded in the manifest, the answer shows that fact as a notice; a live corpus updated to today's law is a separate demo task and never changes the frozen evaluation set; retrieval-only evaluation runs on every question of every domain; LLM evaluation (generation, grounding, judges) runs on the Civil–Family slice (`dan_su`, `hon_nhan_gia_dinh`), which must hold about 20–30 Test items each for unanswerable, partial, exception and version, and enough answerable items for about 400 human-graded Claims (SM-1); scoped exception (OD-3): the unanswerable items of all domains (Dev 27 / Test 39) also run, so SM-2 is computed on all 63 Test items; if an LLM metric is uninformative on this slice, other-domain items may be added only with the change logged; every manifest date used by the date filter is checked against an official source or flagged `unofficial`.
+FR-39: Legal reference date and the two evaluation scopes — the evaluation set and eval corpus describe the law as of 2025-06-01; every frozen item carries an explicit `question_date` (default 2025-06-01; exceptions with a written `date_rationale`); two distinct dates are kept apart: the evaluation reference date 2025-06-01 (PRD) and the UI/demo corpus data date (EXPERIENCE placeholder 01/10/2026 — the UI always renders the backend-supplied corpus build date; OD-2: the owner finalizes the demo date in ~2–3 weeks after a first UI review); when a cited Document has a later amendment or successor recorded in the manifest, the answer shows that fact as a notice; a live corpus updated to today's law is a separate demo task and never changes the frozen evaluation set; retrieval-only evaluation runs on every question of every domain; LLM evaluation (generation, grounding, judges) runs on the Civil–Family slice (`dan_su`, `hon_nhan_gia_dinh`), which must hold about 20–30 Test items each for unanswerable, partial, exception and version, and enough answerable items for about 400 AI-graded Claims (SM-1); scoped exception (OD-3): the unanswerable items of all domains (Dev 27 / Test 39) also run, so SM-2 is computed on all 63 Test items; if an LLM metric is uninformative on this slice, other-domain items may be added only with the change logged; every manifest date used by the date filter is checked against an official source or flagged `unofficial`.
 
 ### NonFunctional Requirements
 
@@ -122,14 +122,14 @@ Targets are pre-specified, not pre-registered: Dev targets may be revised once a
 
 | Metric | Definition (short) | Target | Realized by |
 |---|---|---|---|
-| SM-1 Unsupported-claim rate | displayed Claims graded unsupported/contradicted against the source Article, per Claim, blind | ≤ 5%, claimed only with ≈ 400 human-graded Claims (else reported with its CI) | FR-14, FR-16, FR-28 |
+| SM-1 Unsupported-claim rate | displayed Claims graded unsupported/contradicted against the source Article, per Claim, blind | ≤ 5%, claimed only with ≈ 400 AI-graded Claims, a human calibration sample of ≥ 100 Claims and the kappa threshold met (else reported with its CI) | FR-14, FR-16, FR-28 |
 | SM-2 Correct refusal | gold unanswerable & status refused / gold unanswerable (⚠️ on unanswerable = leakage; full 3×3 matrix reported) | descriptive vs V3/B0/B-thr/B-prompt; development aim ≥ 85%; scope: all 63 Test unanswerable items (CI ≈ ±9) — OD-3 resolved as a scoped FR-39 exception | FR-17, FR-38 |
 | SM-4 Recall@5 per Article | distinct gold Articles covered by top-5 Chunks / gold Articles, answerable only | ≥ 0.80 and above V0 | FR-12 |
 | SM-5 Citation precision | Citations graded correct at Clause level (cited Chunk contains the supporting text) / graded Citations; citation recall also reported | ≥ 90% | FR-14 |
 | SM-6 Out-of-force Citations | Citations to a Document not in force at the logged `question_date` with no Version Note / all Citations; computed from dates, never `role`; plus version-stratum check | 0, reported "0/N, upper bound ≈ 3/N" | FR-4, FR-18, FR-27, FR-37 |
 | SM-7 Exception omission | exception items whose displayed Claims neither cite `exception_article` nor cover its key fact / exception items answered | reported, no target in Project 3 | FR-13, FR-15, FR-27 |
 | SM-8 Answer accuracy | key-fact-based correctness overall and per Answer Status bucket | reported only | FR-17, FR-27 |
-| SM-9 Ablation delta | paired differences per Rung and against B0/B2, with each Rung's cost (latency, tokens, complexity); B1 as a descriptive case study | reported with paired bootstrap 95% CIs | FR-27, FR-33, UJ-3 eval report |
+| SM-9 Ablation delta | paired differences between the reported comparison points (chain V0, V3, V5a, V5b) and against B0, with each point's cost (latency, tokens, complexity); B1 as a descriptive case study | reported with paired bootstrap 95% CIs | FR-27, FR-33, UJ-3 eval report |
 | SM-10 Split/attribution | gold parts matched by exactly one system Part; Claims placed on the right Part (seeded sample ≈ 50 answers) | reported | FR-11 |
 | SM-11 False gap rate | answerable parts receiving a Gap Statement / answerable parts (`claim_dropped` reported separately; filter-on included) | reported | FR-17, FR-31 |
 | SM-12 Claim recall | gold `key_facts` covered by displayed Claims / key facts, at V5a (drafts) and at V5b (answers) — shows the cost of deletion | reported before and after V5b | FR-27, FR-38 |
@@ -143,42 +143,43 @@ Computation and sample-size rules (formulas in addendum §E2): gold `answerabili
 
 The ladder is cumulative; each Rung adds one component to the previous Rung; differences are reported as paired comparisons on the same questions (McNemar or bootstrap, 95% CIs). The domain filter stays "Tất cả" in every Rung and Baseline Arm run. Production features switch on at the earliest Rung where they can run and stay on from there (FR-11/FR-15 from V0; FR-13/FR-18 from V1a; B0 has FR-11/FR-15 only), so V5a/V5b measure the Grounding Check alone.
 
+**Reporting protocol (owner decision 2026-10-30):** four comparison points are reported on the Test Set — **B0, V0, V3, V5** (V5a and V5b). V1a, V1b and V2 stay as presets but run only as **Dev retrieval-only diagnostics** (no LLM call, no Test run, descriptive). `V2_syl`, `V1a_nofeat` and B2 are removed; presets 17 → 14; Test configurations 13 → 7.
+
 | Rung/Arm | Adds | Phase |
 |---|---|---|
 | B0 | closed-book: no retrieval (shows model memory) | Project 3 |
 | V0 | fixed-size chunks, vector search only | Project 3 (never cut) |
-| V1a | one Chunk per Article (long split by Clause, tiny merged) | Project 3 (never cut) |
-| V1b | hierarchy breadcrumb on each Chunk | Project 3 |
-| V2 | hybrid Qdrant: dense + one BM25 sparse vector (`sparse_bm25`), RRF fusion; bundles the sparse leg, fusion and underthesea word segmentation (stated in the report); flag-only Dev run `V2_syl` (syllable tokens) isolates segmentation | Project 3 |
-| V3 | rerank API | Project 3 |
+| V1a | one Chunk per Article (long split by Clause, tiny merged) | Project 3 (Dev retrieval-only diagnostic; the per-Article chunking itself is never cut) |
+| V1b | hierarchy breadcrumb on each Chunk | Project 3 (Dev retrieval-only diagnostic) |
+| V2 | hybrid Qdrant: dense + one BM25 sparse vector (`sparse_bm25`), RRF fusion; bundles the sparse leg, fusion and underthesea word segmentation (stated in the report; segmentation is not isolated — `V2_syl` removed 2026-10-30) | Project 3 (Dev retrieval-only diagnostic) |
+| V3 | rerank API | Project 3 (reported comparison point: advanced retrieval) |
 | V4 | query rewrite incl. follow-ups | Thesis phase |
 | V5a | Grounding Check observing only (nothing removed) | Project 3 (never cut) |
 | V5b = prod | Claim removal, Gap Statements, Answer Status, refusal | Project 3 (never cut) |
 | B1 | commercial system, manual case study (≈ 20–30 questions asked by hand, screenshot + date recorded per answer, descriptive, outside primary metrics) | Project 3 |
-| B2 | general chatbot via API, no retrieval from the Corpus, graded like other arms | Project 3 |
 | B_thr | V3 + refusal gate on the top reranked score (FR-38) | Project 3 |
 | B_prompt | V3 + abstention prompt, grounding off (FR-38) | Project 3 |
 
-Fixed comparison pairs (no other pair is tested on the Test Set): adjacent Rungs; each Rung against B0; V1a against its feature-off run (`V1a_nofeat`); `V2_syl` against V2; V5b against B_thr and against B_prompt.
+Fixed comparison pairs (no other pair is tested on the Test Set; changed 2026-10-30): adjacent points in the chain V0, V3, V5a, V5b; each of V0, V3, V5a and V5b against B0; V5b against B_thr and against B_prompt. V1a, V1b and V2 appear only in descriptive Dev retrieval-gate tables.
 
 ### Schedule Constraints and Slip Order (PRD §7)
 
 Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 — model bake-offs finished (embedding, rerank, generator, checker) and the Dev/Test re-split done; week 4 — V0 runs end-to-end on Dev, per-stage latency/tokens measured, latency targets and cost table updated; week 5 — a crude V5 (V5a + V5b) runs end-to-end on 20 Dev questions (before UI work); week 6 — V2 hybrid in Qdrant with BM25 validated against `bm25s`, index size and latency recorded; week 8 — feature freeze; weeks 9–10 — grading, the Test run and writing only. Human grading and report writing run every week, not at the end.
 
-**Never cut:** V5a/V5b and SM-1 grading; the Corpus with Citations and refusal; the Dev Set and Unanswerable Set; at least five comparison points (B0, V0, V1a, V2, V5).
+**Never cut:** V5a/V5b and SM-1 grading; the Corpus with Citations and refusal; the Dev Set and Unanswerable Set; four comparison points (B0, V0, V3, V5; changed from five on 2026-10-30).
 
-**Slip order (cut first whatever matters least):** 1) V4 (already thesis-phase); 1a) the paraphrase set; 2) admin extras (replace-on-duplicate prompt, deletion UI, Documents page polish → minimal admin: sign-in + PDF upload with mandatory metadata, seed ingest by script); 3) FR-18 version switching on time signals (no repealed Document cited, SM-6 still holds); 4) FR-13 cross-reference following (per-Article Chunks keep exceptions together; SM-7 at baseline); 5) FR-20 history list and old-answer replay UI (current conversation kept server-side; RLS and deletion stay); 6) polished UI (functional UI on default shadcn components that works on a phone); 7) RAGAS and human-grading volume (minimum 50 hand-graded answers; SM-1 reported with its CI, not claimed); 8) B-thr and B-prompt (built after V5; cut only after items 1–7 — then V5b is compared with V3 and B0 only).
+**Slip order (cut first whatever matters least):** 1) V4 (already thesis-phase); 1a) the paraphrase set; 2) admin extras (replace-on-duplicate prompt, deletion UI, Documents page polish → minimal admin: sign-in + PDF upload with mandatory metadata, seed ingest by script); 3) FR-18 version switching on time signals (no repealed Document cited, SM-6 still holds); 4) FR-13 cross-reference following (per-Article Chunks keep exceptions together; SM-7 at baseline); 5) FR-20 history list and old-answer replay UI (current conversation kept server-side; RLS and deletion stay); 6) polished UI (functional UI on default shadcn components that works on a phone); 7) RAGAS and calibration volume (calibration floor 50 Claims; the AI judge still grades the whole sample; SM-1 reported with its CI, not claimed); 8) B-thr and B-prompt (built after V5; cut only after items 1–7 — then V5b is compared with V3 and B0 only).
 
 ### Key User Journeys (PRD §2.3)
 
 - **UJ-1 (Lan, citizen):** guest home (brand, data date, sample questions, legend) → sign-in with return to the exact question prefilled, not auto-sent → ask divorce questions on a phone → ✅ custody with Citation to Điều 81 → ⚠️ partial (scoped gap for court fees + "Nên hỏi:") → ✅ separate-property with an exception callout → history drawer (server-side, privacy line). Realized by FR-10..FR-18, FR-20, FR-21, FR-31 + UX-DR4..UX-DR10, UX-DR12, UX-DR14.
 - **UJ-2 (Minh, admin):** sign in (editor/admin lands on E) → upload a text PDF with mandatory metadata (scanned PDF rejected with Công báo guidance; no status field — status is computed) → duplicate document number → "Thay thế văn bản cũ?" → ingest progress (4 stages) → new Document ready, the old one shows "Hết hiệu lực" → search-check badge updates → an old-law question shows a Version Note. Realized by FR-5, FR-6, FR-8, FR-9, FR-14 + UX-DR11, UX-DR15.
-- **UJ-3 (Vượng, operator — no product journey):** implement V2, run the eval harness on Dev through the same endpoint the UI calls against a frozen corpus version; compare runs in one table with paired metric differences, confidence intervals and the cost of each Rung (SM-9); the run record goes into the report; the Test Set stays untouched. Realized by FR-24..FR-30, FR-33, FR-34, SM-9; the `/eval` dashboard (UX-DR18) is an optional read-only view, not the harness.
+- **UJ-3 (Vượng, operator — no product journey):** implement V2 (and V3), run the eval harness on Dev through the same endpoint the UI calls against a frozen corpus version; compare runs in one table with paired metric differences, confidence intervals and the cost of each Rung (SM-9); the run record goes into the report; the Test Set stays untouched. Realized by FR-24..FR-30, FR-33, FR-34, SM-9; the `/eval` dashboard (UX-DR18) is an optional read-only view, not the harness.
 
 ### Additional Requirements
 
 - **Starter template:** none is named by the Architecture; the pinned stack serves as the scaffold basis for the first epic (marked `[ASSUMPTION: scaffold basis is an epics inference, not a spine statement]`) — web: Next.js 16.4.2 + TypeScript + Tailwind CSS 4.3.3 + shadcn/ui CLI 4.21.5 + openapi-typescript 7.13.0; api/eval/scripts: Python 3.12 (pinned for image/CI parity `[ASSUMPTION]`; note: the existing `work/` tooling runs on Python 3.14 — the two environments are separate), FastAPI 0.159.1 / uvicorn 0.54.0, Pydantic 2.14.1, qdrant-client 1.20.0, supabase-py 2.33.0, PyMuPDF 1.28.2 (AGPL — decide before public launch, OQ-7), underthesea 9.5.0, bm25s 0.3.13 (validation only), uv workspace of `api/` and `eval/`.
-- **AD-1 One pipeline, one config:** frozen `RungConfig` (Pydantic) with layout, dense, sparse, tokenizer, fusion, rerank, rewrite, grounding (off|observe|enforce), refusal_gate, abstain_prompt, features {split_parts, exceptions_prompt, xref, version_select}, pool sizes, top_k, context_token_budget, model ids, temperature 0, prompt-set hash (plus `rrf_k` — RRF k belongs to the preset and to `config_hash`); presets in `api/config/rungs.yaml` (B0, V0–V5b, `prod` = alias of V5b, B2, `B_thr`, `B_prompt`, `V1a_nofeat`, `V2_syl`, `V5a_v4`/`V5b_v4` — thesis-phase); `/v1/ask` takes preset names only; resolved config + config_hash + git_commit + corpus_version + question_date returned in the first event and written to `pipeline_log`; a contract test fails if `prod` has `grounding != enforce`; every preset has a `description`.
+- **AD-1 One pipeline, one config:** frozen `RungConfig` (Pydantic) with layout, dense, sparse, tokenizer, fusion, rerank, rewrite, grounding (off|observe|enforce), refusal_gate, abstain_prompt, features {split_parts, exceptions_prompt, xref, version_select}, pool sizes, top_k, context_token_budget, model ids, temperature 0, prompt-set hash (plus `rrf_k` — RRF k belongs to the preset and to `config_hash`); presets in `api/config/rungs.yaml` (B0, V0–V5b, `prod` = alias of V5b, `B_thr`, `B_prompt`, `V5a_v4`/`V5b_v4` — thesis-phase; 14 presets — `B2`, `V1a_nofeat` and `V2_syl` removed 2026-10-30); `/v1/ask` takes preset names only; resolved config + config_hash + git_commit + corpus_version + question_date returned in the first event and written to `pipeline_log`; a contract test fails if `prod` has `grounding != enforce`; every preset has a `description`.
 - **AD-2 Backend decides content:** the API sends Vietnamese answer text, gap texts, Trust Summary text + emoji and Citation display strings; `web/` may style but never create/edit/reorder/recompute; a `prod` request never emits a claim with `verdict != grounded`.
 - **AD-3 Contract once in Pydantic:** all request/response/stream models in `api/rag/contracts.py`; `AskEvent` discriminated union exposed via a documentation-only OpenAPI route; `scripts/export_openapi.py` → `openapi.json` → `web/lib/api-types.ts` generated with openapi-typescript (CI fails on diff; output path and npm script to fix in the first contract story); every SSE `data:` carries `type`, `schema_version` (integer, bumped on any breaking change; start at 1, owner assigned), `request_id`, `seq` (1-based global); stream grammar `meta` → `status`/`parts` → `retrieved` → `claim`/`gap` → exactly one terminal event `final` | `clarify` | `error` (`debug` precedes the terminal event); the `clarify` terminal event (FR-18) carries `{question_vi}`, emits no claim and sets no answer_status; claims are ordered by part order then `seq`; no `error` after the first `claim`; `pipeline_log` written before the terminal event; `eval/` imports `contracts.py` to validate responses.
 - **AD-4 Claims stream only after the check:** stage order split → retrieve → generate draft → ground (one batch call, one retry) → compose → emit; `claim`/`gap` only from compose; draft text never leaves the process except `pipeline_log`; grounding modes: `off` (B0, V0–V3, B_thr, B_prompt) is a pass-through — claims carry `verdict=unchecked` and the generator's hints are exposed as eval-only citations marked `source=generator` (this combination is rejected for `prod`); `observe` (V5a) emits every draft claim with its verdict and `observe_only=true` in `meta`; `enforce` (V5b/prod) emits grounded claims only; Citations built only from `support_chunk_ids` (+ optional clause) via `format_citation()` in `api/rag/citations.py` (using documents.title_vi, documents.law_id, documents.effective_date, chunks.article_title, clause); gap kinds `domain_limited`/`pages_unindexed` are notes (not counted in status); grounding unavailable → single `error{grounding_unavailable}`, no claims; `answer_status` = pure `status.compute(parts, claims, gaps)`.
@@ -207,7 +208,6 @@ Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 —
 | V1a | article | yes | off | none | off | off | off | + xref, version_select |
 | V1b | article_bc | yes | off | none | off | off | off | same |
 | V2 | article_bc | yes | bm25 | rrf | off | off | off | same |
-| V2_syl (Dev run) | article_bc | yes | bm25, tokenizer=syllable | rrf | off | off | off | same |
 | V3 | article_bc | yes | bm25 | rrf | on | off | off | same |
 | V4 (thesis) | article_bc | yes | bm25 | rrf | on | on | off | same |
 | V5a | as V3 | yes | bm25 | rrf | on | off | observe | same |
@@ -225,8 +225,8 @@ Fixed across V0–V1b: the same `context_token_budget`; chunks added in rank ord
 - **Known pitfalls for story authors (from AGENTS.md):** `FREEZE.sha256` checks out with CRLF on Windows — `sha256sum -c` fails on all entries until `\r` is stripped; evidence pages are the article span from `work/data/article_index/<file>.json`, not the quote's page, and quotes must be verbatim from the fulltext cache (NFC) with no page markers inside; a blank `question_date` or gold not in force at that date silently invalidates the item; duplicate/ALQAC checks that scan only one `question_type` miss near-duplicates in the others; corpus facts: 49 documents (not 47), and the 6 scanned PDFs now have text layers.
 - **Open items affecting stories:**
   - **Owner decisions (this workflow):** OD-1 — resolved (owner): the schema and contract gain `doc_type` and `issued_date` (mandatory) and two optional test questions + `doc_search_checks`; applied to FR-6, the data model, the contract, UX-DR11 and the ingest verify stage. OD-2 — deferred ~2–3 weeks (owner): the UI renders the backend-supplied corpus build date (placeholder 01/10/2026 per EXPERIENCE); the owner finalizes the demo date after a first UI review. OD-3 — resolved (owner): SM-2 on all 63 Test unanswerable items (CI ≈ ±9) as a scoped exception to the FR-39 Civil–Family LLM scope; recosted ≈ 5 USD in addendum §E5. OD-4 — resolved (owner): `B_thr`/`B_prompt` are reachable only with `X-Eval-Key` (AD-12 and AD-19 aligned). OD-5 — resolved (owner): account deletion uses the Supabase Auth service-role flow via an authenticated API call (FR-20, UX-DR9); no separate route design. OD-6 — resolved (owner): designed — terminal `clarify` event in the contract (AD-3/Contract) + UX-DR23 neutral clarification turn + FR-18. OD-7 — applied and verified: owner-approved sync of the planning docs (PRD, addendum, compass, ARCHITECTURE-SPINE) on 2026-10-20, checked by a verification agent; the must-fix and should-fix discrepancies it found were then applied (demo-date lines, FR-20 deletion flow, superseded 75–80 targets, compass §11 budget, git-state conditionals, upload-metadata enumerations, footer dates). All owner decisions OD-1..OD-8 are now resolved (OD-2 deferred ~2–3 weeks by design). OD-8 — resolved (owner-approved): the three question_date findings were applied — FR-18 (an explicit old-law signal is honored whether or not a `question_date` is supplied), FR-37 (date-check fails on an in-force `distractor_evidence` Document; `depends_on_text_signal` key facts must carry the Version Note facts), AD-18 (V0/B0 status logging at `question_date`; once-per-run `eval_runs.run_date`).
-  - **PRD open questions:** OQ1 — day-level schedule estimate per epic with ±50% contingency (this workflow's output); OQ2 — second human grader (found weeks 1–2, confirmed by week 5); OQ5 — corpus re-review + `civil_review.xlsx` before the first freeze; OQ10 — token/cost model measured at the week-4 checkpoint.
-  - **Architecture/addendum:** OQ-2 embedding model/dimension (bake-off week 2 → `models.yaml` + `halfvec` DDL + NFR-4 recompute); OQ-3 snapshot upload-restore round trip, 50 MB Storage limit, Qdrant 1.16+ metadata (week 2); OQ-5 context token budget/pool sizes/top_k + `rrf_k` (week 4, then fixed); OQ-7 PyMuPDF licence before public launch; OQ-1 corpus freeze timing (before the first V5 run, owner); the B_thr threshold value (tuned on Dev when V3 runs); the `khac` domain (seeded as a filter value or mapped); tiny-Article merge / long-Article split thresholds (week 3); clause-highlight response shape of `GET /articles` (deferred); V2 IDF rank-agreement validation against `bm25s` (week 6) with the client-computed full-BM25 fallback; `100/2015/QH13` nominal text window (`superseded_text`, no item cites it); addendum §E5 row-D basis (100 vs 40 full smoke runs); `corpus_as_of` definition: resolved — `corpus_versions.built_at` of the live version, set by the seed (owner 2026-10-22); history "3 turns" semantics: resolved — client-sent authoritative (owner 2026-10-22; array items = `{role, content}`, only user turns feed retrieval); grounding timeout value; B2 preset specification (model, features, description); smoke = Civil–Family Dev slice (FR-33); search-check badge data path: resolved via `doc_search_checks` (OD-1); warn fires when any expected Article leaves top-5, never blocks uploads (per-question badge, owner-approved 2026-10-21); eval-dashboard read path under RLS (admin route vs admin policies); the `eval/questions/` vs `work/questions/eval_v2/` promotion strategy.
+  - **PRD open questions:** OQ1 — day-level schedule estimate per epic with ±50% contingency (this workflow's output); OQ2 — closed 2026-10-30 (the second human grader was removed, FR-28); OQ5 — corpus re-review + `civil_review.xlsx` before the first freeze; OQ10 — token/cost model measured at the week-4 checkpoint.
+  - **Architecture/addendum:** OQ-2 embedding model/dimension (bake-off week 2 → `models.yaml` + `halfvec` DDL + NFR-4 recompute); OQ-3 snapshot upload-restore round trip, 50 MB Storage limit, Qdrant 1.16+ metadata (week 2); OQ-5 context token budget/pool sizes/top_k + `rrf_k` (week 4, then fixed); OQ-7 PyMuPDF licence before public launch; OQ-1 corpus freeze timing (before the first V5 run, owner); the B_thr threshold value (tuned on Dev when V3 runs); the `khac` domain (seeded as a filter value or mapped); tiny-Article merge / long-Article split thresholds (week 3); clause-highlight response shape of `GET /articles` (deferred); V2 IDF rank-agreement validation against `bm25s` (week 6) with the client-computed full-BM25 fallback; `100/2015/QH13` nominal text window (`superseded_text`, no item cites it); addendum §E5 row-D basis (100 vs 40 full smoke runs); `corpus_as_of` definition: resolved — `corpus_versions.built_at` of the live version, set by the seed (owner 2026-10-22); history "3 turns" semantics: resolved — client-sent authoritative (owner 2026-10-22; array items = `{role, content}`, only user turns feed retrieval); grounding timeout value; smoke = Civil–Family Dev slice (FR-33); search-check badge data path: resolved via `doc_search_checks` (OD-1); warn fires when any expected Article leaves top-5, never blocks uploads (per-question badge, owner-approved 2026-10-21); eval-dashboard read path under RLS (admin route vs admin policies); the `eval/questions/` vs `work/questions/eval_v2/` promotion strategy.
 
 ### UX Design Requirements
 
@@ -306,7 +306,7 @@ FR24: Epic 4 — Run the pipeline for evaluation through the exact /v1/ask endpo
 FR25: Epic 4 — Eval Mode for true/false and multiple-choice
 FR26: Epic 4 — Log every run (provenance, timings, tokens, cost)
 FR27: Epic 4 — Compute metrics with tiered grading (Wilson/bootstrap, key facts, citations)
-FR28: Epic 4 — Grading by two humans and an AI judge (blind, seeded, kappa)
+FR28: Epic 4 — Grading by an AI judge, calibrated by the author (blind, seeded, human–AI kappa)
 FR29: Epic 4 — Protect the Test Set (one confirmatory run, freeze tag)
 FR30: Epic 4 — Split/freeze verification (data already frozen; verify scripts + freeze gating)
 FR32: Epic 1 — One data contract (Pydantic → OpenAPI → generated TS types; CI diff)
@@ -352,7 +352,7 @@ UX-DR23: Epic 3 — Clarifying question state
 §9.2-V4: Epic 5 — Query rewrite + hardened follow-ups (presets `V5a_v4`/`V5b_v4`)
 §9.2-dates: Epic 5 — Version inference from event dates (FR-18 extension)
 §9.2-tables: Epic 6 — Table handling via vision LLM at ingest (corpus v2)
-§9.2-grading100: Epic 6 — Human grading extended to 100+ answers (FR-28)
+§9.2-grading100: Epic 6 — Grading extended to 100+ answers, AI-judged and human-calibrated (FR-28)
 §9.2-testexp: Epic 6 — Thesis-phase Test experiment on corpus v2, retrieval over the full question pool (FR-29)
 §9.2-comprehension: Epic 6 — User comprehension check of the Trust Summary (~5 citizens)
 §9.2-generality: Epic 6 — Generality check on university academic regulations (~20 self-written questions)
@@ -372,7 +372,7 @@ A signed-in citizen asks legal questions in Vietnamese on phone or desktop, foll
 **FRs covered:** FR-4, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-20, FR-21, FR-22, FR-23, FR-23a, FR-31, FR-37 (NFR-2, NFR-6; UX-DR4–UX-DR8, UX-DR10, UX-DR12–UX-DR16, UX-DR20–UX-DR23, UX-DR3 citizen set, UX-DR9 G6, UX-DR19 page-header/guest home, UX-DR14 both string homes)
 
 ### Epic 4: Evaluation Harness & Ablation Evidence
-The Operator runs any question through the exact endpoint the UI calls at every Rung and Baseline Arm (B0, B1, B2, B_thr, B_prompt), gets paired metrics with 95% CIs across four tiers with cost control, blind two-human + AI-judge grading, and the one confirmatory Test run that supports the thesis claim. (UJ-3)
+The Operator runs any question through the exact endpoint the UI calls at every Rung and Baseline Arm (B0, B1, B_thr, B_prompt), gets paired metrics with 95% CIs across four tiers with cost control, blind AI-judge grading with a human calibration sample, and the one confirmatory Test run that supports the thesis claim. (UJ-3)
 **FRs covered:** FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-33, FR-34, FR-35, FR-36, FR-38, FR-39 (NFR-3, NFR-4, NFR-5, NFR-7; UX-DR18; SM-1..SM-12, SM-C1..SM-C3 realized here)
 
 ### Epic 5: Hardened Conversation & Deep Version Handling (thesis phase)
@@ -380,10 +380,10 @@ A citizen holds a natural multi-turn conversation — the system rewrites querie
 **FRs covered:** PRD §9.2 (V4 query rewrite, event-date version inference); extends FR-18 (event-date inference) and FR-19 (V4 replaces the minimal follow-up handling); presets `V5a_v4`/`V5b_v4`; optional: cross-law cross-references, contextual retrieval for xref chunks (only if the V3 error analysis shows missing context)
 
 ### Epic 6: Generality Evidence & Final Experiment (thesis phase)
-The thesis claim generalizes beyond law: corpus v2 adds a university's academic regulations (with vision-LLM table handling at ingest), the separate thesis-phase Test experiment runs on corpus v2 with retrieval over the full question pool, human grading extends to 100+ answers, and about 5 citizens check their comprehension of the Trust Summary.
+The thesis claim generalizes beyond law: corpus v2 adds a university's academic regulations (with vision-LLM table handling at ingest), the separate thesis-phase Test experiment runs on corpus v2 with retrieval over the full question pool, grading (AI-judged, human-calibrated) extends to 100+ answers, and about 5 citizens check their comprehension of the Trust Summary.
 **FRs covered:** PRD §9.2 (table handling, grading 100+, the thesis Test experiment on corpus v2, the user comprehension check, the generality check with ≈ 20 self-written questions); extends FR-28 (100+) and FR-29 (separate experiment); optional: challenge set by an outsider, offline Vietnamese reranker, GraphRAG/agentic RAG
 
-**Planning notes:** epic dependencies — E2 ← E1 (auth/admin + platforms), E3 ← E1 (auth + contract) + E2 (seeded corpus), E4 ← E3 (endpoint) + E2 (corpus versions), E5 ← E3 (V3 pipeline), E6 ← E2 (ingest) + E3 (V5) + E4 (harness); the epics overlap on the calendar (E1+E2 weeks 1–3, E3 weeks 2–8, E4 weeks 4–10; E5+E6 run in the 5–6-week thesis phase after Project 3). Story creation (step 3) targets ≈ 30–35 stories for Epics 1–4 consolidated from the ≈ 41 estimated units, each sized 1–2 days with ±50% day estimates (PRD OQ1), each with testable Given/When/Then ACs, no story depending on a later story within its epic, and slip-order tags on cuttable stories (PRD §7). Epic 5–6 stories are marked *thesis-phase — rough; re-validate when the phase approaches* (their requirements are deliberately less specified: V4 internals deferred in the architecture, corpus v2 not frozen, the generality question set not yet written). Owner decisions from the party roundtable (2026-10-20): (1) the week-1–2 bake-off is simplified to a research-agent-driven model selection plus an optional 2–3-candidate trial on the Dev slice — models stay swappable behind the NFR-6 adapters, and a same-dimension swap is config-only while a dimension change costs one re-embed + rebuild; (2) the UI base stays the frozen shadcn/ui stack — polish comes from the UX-DR token layer, not from the library; (3) the freeze-gate scripts already exist — `work/scripts/eval_v2/verify_split.py` and `work/tools/verify_dates.py` — and are wired into the CI in Epic 1 (run from `work/` with `python scripts/eval_v2/verify_split.py` and `python tools/verify_dates.py`; both exit 0 on the frozen set, verified 2026-10-20); (4) the Recall@5 article-mode scorer (eval_retrieval.py promotion, AD-14) moves into Epic 3's first retrieval story so the week-4 V0 number is measurable — Epic 4 keeps the remaining metrics, paired comparisons and grading. (5) Calendar decision (owner 2026-10-21): a second dev agent implements Epics 1–2 in parallel with the owner — PRD §7 checkpoints unchanged; the 30–35 story target is re-based to ≈ 38–42 stories across Epics 1–4 (E1 = 7 stories / 13.5 days, E2 = 14 stories / 23 days after review fixes). (6) Epic 2 decisions (owner 2026-10-21): `succeeds_law_id` + old-document expiry for "Thay thế cho"; per-question search-check badge ("2/2 đạt"/"1/2 cần kiểm tra"); fixed-layout eval-only exemption from the merged-Article rule; verify-stage staging-inclusive filter exception (AD-5); 507 `storage_full` in the contract; failed state shown from `ingest_jobs` (no failed Document row); 283/2026/NĐ-CP added to the FR-1 known exceptions. (7) Epic 3 execution decisions (owner 2026-10-22): the week-2 bake-off and week-4 V0 checkpoints run on `work/` fixtures (fulltext cache + dev.json + FixtureSearchIndex) until the 2.4 seed lands; slips #2/#3/#4/#5/#6 are pre-cut (story ACs marked accordingly); the second dev works corpus-first (ingest/seed before admin UI); E3 owns the week-4 100-request latency measurement (first status <3 s, p50/p95, stage cache off) — E4 keeps per-arm percentiles + cold start; E3 stays 14 stories with raised estimates (~33 days after pre-cuts; E4 gets 3–7 stories within the 38–42 target). (8) Contract additions approved in one package (owner 2026-10-22): layout `none` for B0/B2, `xref_cap` + named pool sizes, preset metadata `thesis_phase`/`tuned` outside `RungConfig`, codes `rung_not_available` (409) / `unknown_rung` (422) / `eval_mode_unavailable` (400) / `conversation_busy` / `deletion_in_progress` (409), `final` fields (message_vi, trust_summary.label, status_counts, interpretation, documents_searched, corpus_as_of), `claim.kind`, `clause_span`/`pdf_url` on `/v1/articles`, `/v1/domains` shape, ER columns (`conversations.title`, `messages.error_code`/`answer_payload`, `corpus_versions.built_at`). (9) FR-19 resolved: client-sent history authoritative for Project 3 (owner 2026-10-22). (10) FR-18 detector rule accepted as `[ASSUMPTION]`: a year is a signal only next to a law name or document number (owner 2026-10-22). (11) Source-viewer badge shows current status (today ICT) as a "current status" view with Version Note explaining old-answer context (owner 2026-10-22). (12) Registry batch 3 approved (owner 2026-10-22) — full strings in the UX-DR14 coverage row. (13) Thesis Test pool decision (owner 2026-10-21): option (b) — the thesis Test experiment retrieves over the full question pool including the `eval_v2` Test side, retrieval-only (`llm_side=none`); LLM/answer confirmatory work stays on the thesis sets; "the Test Set runs once" is clarified to "once per confirmatory experiment/corpus version"; FR-29/PRD §9.2/compass/AGENTS.md updated together.
+**Planning notes:** epic dependencies — E2 ← E1 (auth/admin + platforms), E3 ← E1 (auth + contract) + E2 (seeded corpus), E4 ← E3 (endpoint) + E2 (corpus versions), E5 ← E3 (V3 pipeline), E6 ← E2 (ingest) + E3 (V5) + E4 (harness); the epics overlap on the calendar (E1+E2 weeks 1–3, E3 weeks 2–8, E4 weeks 4–10; E5+E6 run in the 5–6-week thesis phase after Project 3). Story creation (step 3) targets ≈ 30–35 stories for Epics 1–4 consolidated from the ≈ 41 estimated units, each sized 1–2 days with ±50% day estimates (PRD OQ1), each with testable Given/When/Then ACs, no story depending on a later story within its epic, and slip-order tags on cuttable stories (PRD §7). Epic 5–6 stories are marked *thesis-phase — rough; re-validate when the phase approaches* (their requirements are deliberately less specified: V4 internals deferred in the architecture, corpus v2 not frozen, the generality question set not yet written). Owner decisions from the party roundtable (2026-10-20): (1) the week-1–2 bake-off is simplified to a research-agent-driven model selection plus an optional 2–3-candidate trial on the Dev slice — models stay swappable behind the NFR-6 adapters, and a same-dimension swap is config-only while a dimension change costs one re-embed + rebuild; (2) the UI base stays the frozen shadcn/ui stack — polish comes from the UX-DR token layer, not from the library; (3) the freeze-gate scripts already exist — `work/scripts/eval_v2/verify_split.py` and `work/tools/verify_dates.py` — and are wired into the CI in Epic 1 (run from `work/` with `python scripts/eval_v2/verify_split.py` and `python tools/verify_dates.py`; both exit 0 on the frozen set, verified 2026-10-20); (4) the Recall@5 article-mode scorer (eval_retrieval.py promotion, AD-14) moves into Epic 3's first retrieval story so the week-4 V0 number is measurable — Epic 4 keeps the remaining metrics, paired comparisons and grading. (5) Calendar decision (owner 2026-10-21): a second dev agent implements Epics 1–2 in parallel with the owner — PRD §7 checkpoints unchanged; the 30–35 story target is re-based to ≈ 38–42 stories across Epics 1–4 (E1 = 7 stories / 13.5 days, E2 = 14 stories / 23 days after review fixes). (6) Epic 2 decisions (owner 2026-10-21): `succeeds_law_id` + old-document expiry for "Thay thế cho"; per-question search-check badge ("2/2 đạt"/"1/2 cần kiểm tra"); fixed-layout eval-only exemption from the merged-Article rule; verify-stage staging-inclusive filter exception (AD-5); 507 `storage_full` in the contract; failed state shown from `ingest_jobs` (no failed Document row); 283/2026/NĐ-CP added to the FR-1 known exceptions. (7) Epic 3 execution decisions (owner 2026-10-22): the week-2 bake-off and week-4 V0 checkpoints run on `work/` fixtures (fulltext cache + dev.json + FixtureSearchIndex) until the 2.4 seed lands; slips #2/#3/#4/#5/#6 are pre-cut (story ACs marked accordingly); the second dev works corpus-first (ingest/seed before admin UI); E3 owns the week-4 100-request latency measurement (first status <3 s, p50/p95, stage cache off) — E4 keeps per-arm percentiles + cold start; E3 stays 14 stories with raised estimates (~33 days after pre-cuts; E4 gets 3–7 stories within the 38–42 target). (8) Contract additions approved in one package (owner 2026-10-22): layout `none` for B0 (and formerly B2, removed 2026-10-30), `xref_cap` + named pool sizes, preset metadata `thesis_phase`/`tuned` outside `RungConfig`, codes `rung_not_available` (409) / `unknown_rung` (422) / `eval_mode_unavailable` (400) / `conversation_busy` / `deletion_in_progress` (409), `final` fields (message_vi, trust_summary.label, status_counts, interpretation, documents_searched, corpus_as_of), `claim.kind`, `clause_span`/`pdf_url` on `/v1/articles`, `/v1/domains` shape, ER columns (`conversations.title`, `messages.error_code`/`answer_payload`, `corpus_versions.built_at`). (9) FR-19 resolved: client-sent history authoritative for Project 3 (owner 2026-10-22). (10) FR-18 detector rule accepted as `[ASSUMPTION]`: a year is a signal only next to a law name or document number (owner 2026-10-22). (11) Source-viewer badge shows current status (today ICT) as a "current status" view with Version Note explaining old-answer context (owner 2026-10-22). (12) Registry batch 3 approved (owner 2026-10-22) — full strings in the UX-DR14 coverage row. (13) Thesis Test pool decision (owner 2026-10-21): option (b) — the thesis Test experiment retrieves over the full question pool including the `eval_v2` Test side, retrieval-only (`llm_side=none`); LLM/answer confirmatory work stays on the thesis sets; "the Test Set runs once" is clarified to "once per confirmatory experiment/corpus version"; FR-29/PRD §9.2/compass/AGENTS.md updated together.
 
 ## Epic 1: Accounts & Trusted Foundation
 
@@ -1908,7 +1908,11 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 
 **Given** `api/config/rungs.yaml`
 **When** config load
-**Then** có 17 preset: B0, V0, V1a, V1b, V2, V2_syl, V3, V4, V5a, V5b, `prod`, B2, B_thr, B_prompt, V1a_nofeat, V5a_v4, V5b_v4, mỗi preset có `description`
+**Then** có đúng 14 preset: B0, V0, V1a, V1b, V2, V3, V4, V5a, V5b, `prod`, B_thr, B_prompt, V5a_v4, V5b_v4, mỗi preset có `description` (`B2`, `V1a_nofeat`, `V2_syl` đã bị bỏ ngày 2026-10-30)
+
+**Given** enum `Rung` trong `api/rag/contracts.py` (hiện còn `B2`, `V1a_nofeat`, `V2_syl` từ Story 1.3)
+**When** story này bắt đầu
+**Then** việc đầu tiên là bỏ ba thành viên đó, chạy lại `scripts/export_openapi.py` và sinh lại `web/lib/api-types.ts`, và một test assert tập thành viên `Rung` bằng đúng tập tên 14 preset
 
 **Given** `rungs.yaml`
 **When** parse
@@ -1918,17 +1922,13 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 **When** config load
 **Then** `prod` là alias của V5b và có `grounding=enforce` (contract test)
 
-**Given** preset `V2` và `V2_syl`
+**Given** preset `V2`
 **When** đọc description
-**Then** V2 ghi đúng "V1b + one BM25 sparse leg + RRF fusion; bundles sparse leg, fusion and word segmentation (V2a and V2b merged, 2026-10-16)" và V2_syl ghi đúng "V2 with syllable tokens instead of underthesea; flag-only Dev run"
+**Then** V2 ghi đúng "V1b + one BM25 sparse leg + RRF fusion; bundles sparse leg, fusion and word segmentation (V2a and V2b merged, 2026-10-16); Dev retrieval-only diagnostic"
 
-**Given** preset `B2`
-**When** config load
-**Then** B2 có `layout=none`, `dense=false`, `sparse=off`, `fusion=none`, `rerank=off`, `grounding=off`, `features.split_parts=true` và dùng `b2_generator` khác generator của `prod`
-
-**Given** `b2_generator` chưa pin
-**When** config load
-**Then** load fail với code `b2_generator_unpinned`
+**Given** preset V1a, V1b hoặc V2
+**When** đọc `description`
+**Then** description nêu rõ preset chỉ chạy như Dev retrieval-only diagnostic (không LLM, không Test)
 
 **Given** preset có `refusal_gate=score_threshold`
 **When** validate
@@ -2026,7 +2026,7 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 **When** CI chạy
 **Then** job diff fail nếu `api/openapi.json` hoặc `web/lib/api-types.ts` không được sinh lại trong cùng PR
 
-**Story notes:** Contract package đã chốt trong spine (owner 2026-10-22): `layout=none` cho B0/B2, `xref_cap`, pool sizes `retrieve_top_k`/`rerank_pool_size`, metadata `thesis_phase`/`tuned` ngoài `RungConfig`, `rung_not_available` (409), `unknown_rung` (422) — trích dẫn như đã có, không cần owner sync. Gating matrix được pin ở đây nhưng enforce thật ở Story 3.9. B_thr/B_prompt chỉ reachable với `X-Eval-Key` (AD-12/AD-19). V4/V5a_v4/V5b_v4 là chỗ giữ chỗ cho Epic 5; `rewrite` không được implement ở Epic 3.
+**Story notes:** Contract package đã chốt trong spine (owner 2026-10-22): `layout=none` cho B0, `xref_cap`, pool sizes `retrieve_top_k`/`rerank_pool_size`, metadata `thesis_phase`/`tuned` ngoài `RungConfig`, `rung_not_available` (409), `unknown_rung` (422) — trích dẫn như đã có, không cần owner sync. Gating matrix được pin ở đây nhưng enforce thật ở Story 3.9. B_thr/B_prompt chỉ reachable với `X-Eval-Key` (AD-12/AD-19). V4/V5a_v4/V5b_v4 là chỗ giữ chỗ cho Epic 5; `rewrite` không được implement ở Epic 3.
 
 ### Story 3.3: V0 Pipeline End-to-End, Article-Mode Scoring & Week-4 Checkpoint
 
@@ -2314,14 +2314,6 @@ So that câu hỏi không có tín hiệu thời gian chỉ thấy luật còn h
 **When** gọi `resolve_question_date()`
 **Then** ngày trả về là ngày lịch ICT tương ứng (unit test)
 
-**Given** preset `V1a_nofeat`
-**When** build filter
-**Then** filter không có predicate ngày nào (cờ date window off, không phải không tồn tại)
-
-**Given** preset `V1a_nofeat`
-**When** chạy
-**Then** không có Article mở rộng nào được thêm
-
 **Given** request có `domain`
 **When** build filter
 **Then** điều kiện domain nằm trong Qdrant filter
@@ -2342,13 +2334,13 @@ So that câu hỏi không có tín hiệu thời gian chỉ thấy luật còn h
 **When** một Document được cite
 **Then** `effective_status_at(doc, question_date)` của nó được tính và ghi vào dữ liệu citation/`pipeline_log` (SM-6 scorable ở mọi Rung)
 
-**Story notes:** `effective_status_at` có từ Story 2.5; story này thêm `build_filter` và `resolve_question_date()`; Story 3.9 gọi lại đúng hàm resolve này (không viết bản thứ hai). `features.xref` vẫn là field config cho Epic 5 nhưng không stage nào đọc ở Epic 3; `version_select` on chỉ có nghĩa là date window. Không có `detect_version_signal`, không `version_note` ở Epic 3 (slip #3); không Document ngoài window nào bị cite nên SM-6 vẫn đứng bằng date window.
+**Story notes:** `effective_status_at` có từ Story 2.5; story này thêm `build_filter` và `resolve_question_date()`; Story 3.9 gọi lại đúng hàm resolve này (không viết bản thứ hai). `features.xref` vẫn là field config cho Epic 5 nhưng không stage nào đọc ở Epic 3; `version_select` on chỉ có nghĩa là date window. Không có `detect_version_signal`, không `version_note` ở Epic 3 (slip #3); không Document ngoài window nào bị cite nên SM-6 vẫn đứng bằng date window. Từ 2026-10-30 V1a/V1b chỉ chạy như Dev retrieval-only diagnostic (không LLM, không Test); preset `V1a_nofeat` và hai AC của nó đã bị bỏ vì FR-13/FR-18 signal đã pre-cut.
 
 ### Story 3.5: V2 Hybrid Retrieval & BM25 Validation
 
 As a **Developer**,
-I want V2 dùng đúng một sparse vector `sparse_bm25` với trọng số tính client-side, fusion RRF qua một Query API call, và `V2_syl` để tách tác động của word segmentation,
-So that V2 là một Rung trung thực (sparse + fusion + segmentation đi cùng nhau) và tuần 6 có bằng chứng BM25 khớp `bm25s` theo tiêu chí đăng ký trước.
+I want V2 dùng đúng một sparse vector `sparse_bm25` với trọng số tính client-side, fusion RRF qua một Query API call, và cùng một hàm `tokenize()` cho ingest lẫn truy vấn,
+So that V2 là một Rung trung thực (sparse + fusion + segmentation đi cùng nhau, không tách riêng) và tuần 6 có bằng chứng BM25 khớp `bm25s` theo tiêu chí đăng ký trước.
 
 **FRs:** FR-12 (retrieval portion) · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~2.5 days (±50%) · **Slip:** never cut · **Depends on:** Stories 3.4, 2.2a, 2.2b, 2.1b
 
@@ -2390,14 +2382,6 @@ So that V2 là một Rung trung thực (sparse + fusion + segmentation đi cùng
 **When** chạy V2
 **Then** request chỉ chạm `live__article_bc__word`
 
-**Given** preset `V2_syl`
-**When** build collection
-**Then** `scripts/rebuild_index.py --layout article_bc --tokenizer syllable` dựng collection từ Supabase (flag `--tokenizer` được khai báo ở story này và bổ sung vào tool của 2.2b)
-
-**Given** build `V2_syl`
-**When** chạy
-**Then** dense vector copy từ `chunks.dense` và embedder nhận 0 call
-
 **Given** query mà mọi term đều OOV
 **When** dựng sparse leg
 **Then** sparse leg bị bỏ và request chạy dense-only
@@ -2430,7 +2414,7 @@ So that V2 là một Rung trung thực (sparse + fusion + segmentation đi cùng
 **When** chạy
 **Then** zero sparse prefetch leg và zero fusion
 
-**Story notes:** V2 bundle ba thay đổi (sparse leg, RRF, word segmentation) và report phải nói rõ, không quy gain cho BM25 một mình (PRD §4). `V2_syl` là flag-only Dev run, không phải Rung. Tune `k1`/`b` trên Dev thuộc Epic 4; Epic 3 dùng default 1.2/0.75 và ghi lại. Tiêu chí `bm25s` được đăng ký trước khi chạy tuần 6.
+**Story notes:** V2 bundle ba thay đổi (sparse leg, RRF, word segmentation) và report phải nói rõ, không quy gain cho BM25 một mình (PRD §4). `V2_syl` đã bị bỏ ngày 2026-10-30: segmentation không được tách riêng và report nói rõ điều đó; giá trị `tokenizer=syllable` vẫn hợp lệ trong `RungConfig`, và `rebuild_index.py` đã có flag `--tokenizer` từ Epic 2 nên story này không thêm flag. Từ 2026-10-30 V2 chỉ chạy như Dev retrieval-only diagnostic. Tune `k1`/`b` trên Dev thuộc Epic 4; Epic 3 dùng default 1.2/0.75 và ghi lại. Tiêu chí `bm25s` được đăng ký trước khi chạy tuần 6.
 
 ### Story 3.6: V3 Rerank, Degraded Mode, Refusal Gate & status.compute
 
@@ -2550,7 +2534,7 @@ So that V3 là Rung cuối trước Grounding Check, FR-23 không bao giờ làm
 **When** tính
 **Then** giá đọc từ `eval/prices.yaml`, không hard-code
 
-**Story notes:** `status.compute` được implement đầy đủ ở đây và Story 3.8 chỉ tiêu thụ nó. Enforce gating của B_thr/B_prompt thuộc Story 3.9; story này chỉ assert B_thr không bao giờ là `prod` và test gate với threshold fixture. B_thr placeholder `tuned=false` từ Story 3.2; tune trên Dev thuộc Epic 4. `B2` không dùng rerank. Rerank provider đã có port từ Story 3.1.
+**Story notes:** `status.compute` được implement đầy đủ ở đây và Story 3.8 chỉ tiêu thụ nó. Enforce gating của B_thr/B_prompt thuộc Story 3.9; story này chỉ assert B_thr không bao giờ là `prod` và test gate với threshold fixture. B_thr placeholder `tuned=false` từ Story 3.2; tune trên Dev thuộc Epic 4. Rerank provider đã có port từ Story 3.1.
 
 ### Story 3.7: Grounding Check & V5a Observe
 
@@ -3775,7 +3759,7 @@ So that UJ-1 chạy được ở 320px và desktop, mọi state đều dùng đ�
 **Depends on:** 3.1 → 1.3, 2.2a, 2.2b · 3.2 → 3.1, 2.2a · 3.3 → 3.2, 2.2a, 2.2b, 2.4 (or `work/` fixtures until 2.4 lands), 1.7 · 3.4 → 3.3, 2.2b, 2.5, 2.2a · 3.5 → 3.4, 2.2a, 2.2b, 2.1b · 3.6 → 3.5, 3.1, 3.2 · 3.7 → 3.6, 3.1, 3.2 · 3.8 → 3.7, 3.4, 2.5 · 3.9 → 3.8, 3.4, 1.7, 2.6b · 3.10 → 3.9, 1.4, 1.6 · 3.11 → 3.10, 3.9 · 3.12 → 3.11, 2.2a, 2.5, 2.6a · 3.13 → 3.9, 1.7, 1.6 · 3.14 → 3.12, 3.13
 ## Epic 4: Evaluation Harness & Ablation Evidence
 
-The Operator runs any question through the exact endpoint the UI calls at every Rung and Baseline Arm (B0, B1, B2, B_thr, B_prompt), gets paired metrics with 95% CIs across four tiers with cost control, blind two-human + AI-judge grading, and the one confirmatory Test run that supports the thesis claim. (UJ-3)
+The Operator runs any question through the exact endpoint the UI calls at every Rung and Baseline Arm (B0, B1, B_thr, B_prompt), gets paired metrics with 95% CIs across four tiers with cost control, blind AI-judge grading with a human calibration sample, and the one confirmatory Test run that supports the thesis claim. (UJ-3)
 
 <!-- Epic 4 draft — under review (3 reviewers + verifier) -->
 
@@ -4015,7 +3999,7 @@ So that mọi tuyên bố của luận văn có một con số kèm CI, tái t�
 
 **Given** lệnh so sánh
 **When** dựng comparison plan
-**Then** plan chứa đúng các cặp đăng ký trước: adjacent Rungs, mỗi Rung với B0, V1a với V1a_nofeat, V2_syl với V2, V5b với B_thr và B_prompt
+**Then** plan chứa đúng các cặp đăng ký trước: các mốc kề nhau trong chuỗi V0, V3, V5a, V5b; mỗi mốc V0, V3, V5a, V5b với B0; V5b với B_thr và B_prompt
 
 **Given** V5b với B_thr hoặc B_prompt
 **When** report
@@ -4041,7 +4025,7 @@ So that mọi tuyên bố của luận văn có một con số kèm CI, tái t�
 **When** metrics chạy offline
 **Then** 0 HTTP request được gửi và mọi giá trị tái tạo từ `eval_results.record`
 
-**Story notes:** Article-mode scorer và `retrieval_metrics` là của 3.1; 15 timing key là của 3.3; story này chỉ tiêu thụ. B1 là case study thủ công, ngoài metric chính (PRD §4); B2 là preset và đi qua runner như mọi arm. SM-7 báo ở baseline vì FR-13 pre-cut (#4); SM-6 đứng bằng date window vì FR-18 signal path pre-cut (#3). Báo cáo no-diacritics thuộc Story 3.3, không làm lại ở đây. RAGAS + grading volume là slip #7: nếu cắt, report ghi `ragas: moved_to_thesis_phase` và vẫn giữ nguyên format.
+**Story notes:** Article-mode scorer và `retrieval_metrics` là của 3.1; 15 timing key là của 3.3; story này chỉ tiêu thụ. B1 là case study thủ công, ngoài metric chính (PRD §4); B2 đã bị bỏ ngày 2026-10-30. V1a/V1b/V2 chỉ xuất hiện trong bảng Dev retrieval-gate mô tả, không có cặp đăng ký trước. SM-7 báo ở baseline vì FR-13 pre-cut (#4); SM-6 đứng bằng date window vì FR-18 signal path pre-cut (#3). Báo cáo no-diacritics thuộc Story 3.3, không làm lại ở đây. RAGAS + grading volume là slip #7: nếu cắt, report ghi `ragas: moved_to_thesis_phase` và vẫn giữ nguyên format.
 
 ### Story 4.3: Stage Cache, Cost Control & Per-Arm Latency
 
@@ -4135,7 +4119,7 @@ So that chạy lại một Rung không trả tiền lại cho stage cũ, ngân s
 
 **Given** các arm đã có run
 **When** `eval/cost_latency.py` dựng bảng SM-9
-**Then** mỗi Rung có Δ latency, Δ token và Δ USD so với Rung trước, so với B0 và so với B2
+**Then** mỗi mốc báo cáo (V0, V3, V5a, V5b) có Δ latency, Δ token và Δ USD so với mốc trước trong chuỗi và so với B0
 
 **Story notes:** `stop_after`, seam pass-through `stage_cache` và `cache_hits=0` đã có từ 3.9; `config_hash` và fields `refusal_gate` từ 3.2; corpus fingerprint từ 2.9a. Cache nằm trong pipeline như một helper duy nhất, không phải eval path thứ hai (AD-16). Cache tắt cho `prod` và mọi latency run; `eval_results`/`eval_runs` là của 4.1. Week-4 100-request baseline thuộc Story 3.3; story này chỉ làm per-arm percentiles và cold start. Ngưỡng cảnh báo ngân sách lấy từ addendum §E5 (26,7 USD trước reserve, 33,4 USD sau reserve).
 
@@ -4246,10 +4230,10 @@ So that câu hỏi "vì sao không chỉ dùng prompt hay threshold?" có bằng
 ### Story 4.5: Blind Grading Tool & Agreement
 
 As an **Operator (Vượng)**,
-I want `eval/grading/sample.py` rút mẫu có seed, stratified theo Answer Status và ghi file per-Claim mù, cùng `agreement.py` tính Cohen's kappa human–human, human–AI (false-pass/false-fail) và human–Grounding Check,
-So that SM-1 và SM-5 được chấm độc lập với runtime check, người thứ hai chấm mù, và mọi con số agreement có n và CI.
+I want `eval/grading/sample.py` rút mẫu có seed, stratified theo Answer Status, ghi file per-Claim mù và rút mẫu hiệu chuẩn con của Vượng, cùng `agreement.py` tính Cohen's kappa human–AI (false-pass/false-fail) và human–Grounding Check,
+So that SM-1 và SM-5 được judge AI chấm độc lập với runtime check, độ tin cậy của judge được kiểm bằng mẫu người chấm mù, và mọi con số agreement có n và CI.
 
-**FRs:** FR-28 · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~2 days (±50%) · **Slip:** never cut (tối thiểu 50 answer); grading volume + RAGAS theo slip #7 · **Depends on:** Stories 4.1, 3.1, 3.2, 3.7, 3.9
+**FRs:** FR-28 · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~2 days (±50%) · **Slip:** never cut (mẫu hiệu chuẩn tối thiểu 50 Claim); calibration volume + RAGAS theo slip #7 · **Depends on:** Stories 4.1, 3.1, 3.2, 3.7, 3.9
 
 **Acceptance Criteria:**
 
@@ -4266,8 +4250,8 @@ So that SM-1 và SM-5 được chấm độc lập với runtime check, người
 **Then** report ghi `sm1_claimable=false`
 
 **Given** mẫu 400 Claim
-**When** rút overlap
-**Then** overlap có đúng 80 Claim (20%) và cùng seed
+**When** rút mẫu hiệu chuẩn
+**Then** mẫu hiệu chuẩn là tập con của mẫu, mặc định đúng 100 Claim (tối thiểu 50), cùng seed và SHA-256 khớp fixture
 
 **Given** file blind
 **When** kiểm cột
@@ -4275,7 +4259,7 @@ So that SM-1 và SM-5 được chấm độc lập với runtime check, người
 
 **Given** file blind
 **When** kiểm nội dung
-**Then** không chứa `rung`, runtime verdict hay nhãn của grader khác (assert trên byte)
+**Then** không chứa `rung`, runtime verdict hay nhãn của grader khác (assert trên byte); file hiệu chuẩn của Vượng không chứa nhãn của AI judge
 
 **Given** một Claim có citation
 **When** ghi `cited_article_text`
@@ -4299,27 +4283,27 @@ So that SM-1 và SM-5 được chấm độc lập với runtime check, người
 
 **Given** AI judge
 **When** ghi grade
-**Then** `grader_id` bằng `ai_judge:<model>` và model family khác cả generator lẫn checker (đọc `models.yaml`)
+**Then** `grader_id` bằng `ai_judge:<model>`, mỗi row ghi model id và rubric hash, và model family khác cả generator lẫn checker (đọc `models.yaml`); judge chấm toàn bộ mẫu
 
-**Given** report human
+**Given** report
 **When** đếm
-**Then** `human_graded_claims` không chứa row `ai_judge`
+**Then** `human_graded_claims` chỉ chứa row `human:vuong` của mẫu hiệu chuẩn, `ai_graded_claims` chỉ chứa row `ai_judge`, và hai số không bao giờ được cộng
 
-**Given** nhãn của hai human trên overlap
-**When** tính Cohen's kappa
-**Then** kappa và n khớp fixture và được tính trước khi giải quyết bất đồng
-
-**Given** nhãn human và AI judge
+**Given** nhãn của Vượng và AI judge trên mẫu hiệu chuẩn
 **When** tính agreement
-**Then** percent và kappa khớp fixture, tách riêng false-pass và false-fail
+**Then** percent, kappa, n và CI khớp fixture, được tính trước khi xem bất đồng, tách riêng false-pass và false-fail
+
+**Given** kappa đã tính
+**When** so với ngưỡng đăng ký trước (kappa ≥ 0,6 ⚠️ giả định, owner xác nhận)
+**Then** report ghi `judge_calibrated=true|false` và con số ngưỡng
 
 **Given** file 150 Claim đã gắn nhãn của week 2
 **When** tính human–Grounding Check
 **Then** agreement khớp fixture; nếu file vắng, report ghi `checker_human: not_available`
 
-**Given** bất đồng đã được giải quyết
-**When** ghi nhãn cuối
-**Then** file resolved tách riêng và báo cáo kappa không bị tính lại trên nhãn resolved
+**Given** Vượng và AI judge bất đồng trên một Claim hiệu chuẩn
+**When** tính SM-1
+**Then** nhãn của AI giữ nguyên trong SM-1 và bất đồng chỉ được đếm vào false-pass/false-fail; không có file nhãn resolved thay nhãn AI
 
 **Given** một item có parse failure
 **When** rút mẫu
@@ -4329,15 +4313,23 @@ So that SM-1 và SM-5 được chấm độc lập với runtime check, người
 **When** ghi output
 **Then** tồn tại `eval/grading/samples/<sample_id>/blind.csv`, `key.csv`, `grades/<grader_id>.csv` và `eval/runs/agreement-<date>.json`
 
-**Given** 50 answer đã chấm (khoảng 250 Claim)
+**Given** khoảng 250 Claim do AI chấm
 **When** report
-**Then** `answers_graded=50`, `claims_graded≈250` và `sm1_claimable=false`
+**Then** `ai_graded_claims≈250` và `sm1_claimable=false`
 
-**Given** khoảng 400 Claim đã chấm
+**Given** khoảng 400 Claim do AI chấm, mẫu hiệu chuẩn ≥ 100 Claim và `judge_calibrated=true`
 **When** report
 **Then** `sm1_claimable=true`
 
-**Story notes:** File 150 Claim của week 2 là prerequisite (addendum §E2, ±7 điểm) và là input chỉ-đọc; story này không tạo lại. Verdict runtime và `pipeline_log` từ 3.9/3.7; model family từ 3.1/3.2; record để sample từ 4.1. AI judge không bao giờ được tính là human (FR-28). Slip #7 cắt grading volume xuống tối thiểu 50 answer: SM-1 vẫn được báo với CI nhưng không claim.
+**Given** mẫu hiệu chuẩn dưới 100 Claim hoặc `judge_calibrated=false`
+**When** report
+**Then** `sm1_claimable=false` và SM-1 được báo với CI, kèm n hiệu chuẩn thực tế
+
+**Given** AI judge không chạy được
+**When** report
+**Then** report ghi `ai_judge: not_available`, `sm1_claimable=false` và không thay bằng nhãn của Vượng
+
+**Story notes:** File 150 Claim của week 2 là prerequisite (addendum §E2, ±7 điểm) và là input chỉ-đọc; story này không tạo lại. Verdict runtime và `pipeline_log` từ 3.9/3.7; model family từ 3.1/3.2; record để sample từ 4.1. Từ 2026-10-30 (owner): AI judge chấm toàn mẫu, Vượng chấm mẫu hiệu chuẩn 50–100 Claim, bỏ người chấm thứ hai và kappa human–human, bỏ overlap 20% và file nhãn resolved. AI judge không bao giờ được tính là human (FR-28). Slip #7 hạ mẫu hiệu chuẩn xuống tối thiểu 50 Claim: SM-1 vẫn được báo với CI nhưng không claim. Tên story giữ nguyên để khớp khóa trong `sprint-status.yaml`.
 
 ### Story 4.6: Confirmatory Test Run
 
@@ -4363,7 +4355,7 @@ So that luận văn có một lần chạy xác nhận duy nhất, không bị �
 
 **Given** run plan Test
 **When** resolve cấu hình
-**Then** plan có đúng 13 cấu hình: B0, B2, V0, V1a, V1a_nofeat, V1b, V2, V2_syl, V3, V5a, V5b, B_thr, B_prompt
+**Then** plan có đúng 7 cấu hình: B0, V0, V3, V5a, V5b, B_thr, B_prompt (V1a, V1b, V2 chỉ chạy Dev retrieval-only và không vào Test)
 
 **Given** mỗi cấu hình
 **When** chạy Test tier
@@ -4429,7 +4421,7 @@ So that luận văn có một lần chạy xác nhận duy nhất, không bị �
 **When** report
 **Then** chúng được liệt kê riêng theo stage và arm, và bị loại khỏi SM-1, SM-2, SM-C1
 
-**Story notes:** Đây là lần chạy Test duy nhất của Project 3; retrieval đi cùng run, không có retrieval Test nào trước đó (FR-29). 13 cấu hình = 11 cấu hình của addendum §E5 cộng B_thr/B_prompt (row BL). Gate, tier resolve và record thuộc 4.1; metrics 4.2; cache/cost 4.3; baselines 4.4; grading 4.5; corpus freeze 2.9b. Experiment corpus v2 của thesis phase không thuộc story này và không được chạy ở đây. Freeze gate không bao giờ bị cắt.
+**Story notes:** Đây là lần chạy Test duy nhất của Project 3; retrieval đi cùng run, không có retrieval Test nào trước đó (FR-29). 7 cấu hình (từ 2026-10-30; trước đó 13 = 11 cấu hình của addendum §E5 cộng B_thr/B_prompt) = B0, V0, V3, V5a, V5b cộng B_thr/B_prompt (row BL); số trong addendum §E5 chưa được tính lại và được ước lượng lại ở mốc tuần 4. Gate, tier resolve và record thuộc 4.1; metrics 4.2; cache/cost 4.3; baselines 4.4; grading 4.5; corpus freeze 2.9b. Experiment corpus v2 của thesis phase không thuộc story này và không được chạy ở đây. Freeze gate không bao giờ bị cắt.
 
 ### Story 4.7: Week-6 Capacity, Demo Readiness & Optional Eval Dashboard
 
@@ -4531,7 +4523,7 @@ So that owner biết sớm corpus có vừa free tier không, buổi demo có fa
 
 **Story notes:** Chín AC đầu là nguyên văn Story 2.10 (capacity), không đổi; report nằm dưới `work/reports/`. NFR-7 dùng `scripts/wake_services.py` đã có từ 1.2; story này hoàn thiện checklist, min-instances, recorded demo, local snapshot và rehearsal T-24h. F là optional/parallel workstream theo UX-DR18: không bao giờ chặn Epic 4, target trước week 3–4 khi có số V0 đầu tiên; cột đầy đủ là placeholder đến khi evaluation owner chốt report schema. Route guard dùng 1.7, token layer 1.4, bảng eval từ 4.1.
 
-**Coverage:** FR-24 → 4.1/4.2/4.3/4.6 (E3 portion: 3.3/3.9) · FR-25 → 4.4 (contract reserved ở 3.9) · FR-26 → 4.1/4.3/4.6 · FR-27 → 4.2/4.4/4.6 · FR-28 → 4.5/4.6 · FR-29 → 4.1 (gate)/4.6 (run) · FR-30 → 4.1 (consume frozen files + gate); CI verify đã ở 1.2 · FR-33 → 4.1/4.6 · FR-34 → 4.3 (seam 3.9) · FR-35 → 4.1 (record)/4.2 (exclusion); helper ở 3.1/3.7 · FR-36 → 4.1 (schema enforcement)/4.2 (gold fields) · FR-38 → 4.4/4.6 · FR-39 → 4.1 (scopes/override)/4.2 (SM-6 date)/4.6 · NFR-3 → 4.3/4.6 · NFR-4 → 4.7 (Story 2.10 moved) · NFR-5 → 4.1/4.2/4.3/4.6 · NFR-7 → 4.7 · UX-DR18 → 4.7 · SM-1 → 4.2/4.5/4.6 · SM-2 → 4.1/4.2/4.4/4.6 · SM-4 → 4.2/4.6 · SM-5 → 4.2/4.5/4.6 · SM-6 → 4.2/4.6 · SM-7 → 4.2/4.6 · SM-8 → 4.2/4.6 · SM-9 → 4.3/4.6 · SM-10 → 4.2 · SM-11 → 4.2/4.4/4.6 · SM-12 → 4.2/4.4/4.6 · SM-C1 → 4.2/4.4/4.6 · SM-C2 → 4.2 · SM-C3 → 4.2 · B0/B2 → 4.1 (preset runs)/4.2/4.3 (comparisons)/4.6 · B1 → 4.2 (manual case study, descriptive only) · B_thr/B_prompt → 4.4/4.6 · UJ-3 → Epic 4 as a whole.
+**Coverage:** FR-24 → 4.1/4.2/4.3/4.6 (E3 portion: 3.3/3.9) · FR-25 → 4.4 (contract reserved ở 3.9) · FR-26 → 4.1/4.3/4.6 · FR-27 → 4.2/4.4/4.6 · FR-28 → 4.5/4.6 · FR-29 → 4.1 (gate)/4.6 (run) · FR-30 → 4.1 (consume frozen files + gate); CI verify đã ở 1.2 · FR-33 → 4.1/4.6 · FR-34 → 4.3 (seam 3.9) · FR-35 → 4.1 (record)/4.2 (exclusion); helper ở 3.1/3.7 · FR-36 → 4.1 (schema enforcement)/4.2 (gold fields) · FR-38 → 4.4/4.6 · FR-39 → 4.1 (scopes/override)/4.2 (SM-6 date)/4.6 · NFR-3 → 4.3/4.6 · NFR-4 → 4.7 (Story 2.10 moved) · NFR-5 → 4.1/4.2/4.3/4.6 · NFR-7 → 4.7 · UX-DR18 → 4.7 · SM-1 → 4.2/4.5/4.6 · SM-2 → 4.1/4.2/4.4/4.6 · SM-4 → 4.2/4.6 · SM-5 → 4.2/4.5/4.6 · SM-6 → 4.2/4.6 · SM-7 → 4.2/4.6 · SM-8 → 4.2/4.6 · SM-9 → 4.3/4.6 · SM-10 → 4.2 · SM-11 → 4.2/4.4/4.6 · SM-12 → 4.2/4.4/4.6 · SM-C1 → 4.2/4.4/4.6 · SM-C2 → 4.2 · SM-C3 → 4.2 · B0 → 4.1 (preset runs)/4.2/4.3 (comparisons)/4.6 · B1 → 4.2 (manual case study, descriptive only) · B_thr/B_prompt → 4.4/4.6 · UJ-3 → Epic 4 as a whole.
 
 **Depends on:** 4.1 → 3.9, 2.9a, 1.2 · 4.2 → 4.1, 3.1, 3.3 · 4.3 → 4.1, 3.9, 3.2, 2.9a · 4.4 → 4.1, 4.2, 3.2, 3.6, 3.8, 3.9 · 4.5 → 4.1, 3.1, 3.2, 3.7, 3.9 · 4.6 → 4.1, 4.2, 4.3, 4.4, 4.5, 2.9b, 3.9 · 4.7 → 1.2, 1.4, 1.7, 2.4, 2.9a, 3.9, 4.1
 
@@ -4791,7 +4783,7 @@ As an **Operator (Vượng)**,
 I want một evaluation pre-registered chạy V3 và V4 trên cùng follow-up conversation, với paired retrieval và graded answer metric, và so sánh V5a_v4/V5b_v4 trên cùng item,
 So that thesis nói được rewrite có cải thiện follow-up quality hay không, kèm confidence interval, mà không chạm Test side.
 
-**FRs:** FR-19 (follow-up reporting), FR-27 (paired statistics and sample size), FR-28 (grading), FR-29 (Test protection), FR-33 (tiers), FR-34 (cost control), FR-35 (parse failures) · **NFRs:** NFR-2 (rewrite latency), NFR-5 · **UX-DRs:** — · **Estimate:** ~3 days (±50%; human grading là calendar-bound và không tính trong estimate) · **Slip:** không cắt (thesis evidence) · **Depends on:** Stories 5.1, 5.2, 5.3, 4.1, 4.2, 4.3, 4.5
+**FRs:** FR-19 (follow-up reporting), FR-27 (paired statistics and sample size), FR-28 (grading), FR-29 (Test protection), FR-33 (tiers), FR-34 (cost control), FR-35 (parse failures) · **NFRs:** NFR-2 (rewrite latency), NFR-5 · **UX-DRs:** — · **Estimate:** ~3 days (±50%; chấm hiệu chuẩn của Vượng là calendar-bound và không tính trong estimate) · **Slip:** không cắt (thesis evidence) · **Depends on:** Stories 5.1, 5.2, 5.3, 4.1, 4.2, 4.3, 4.5
 
 **Acceptance Criteria:**
 
@@ -4833,7 +4825,7 @@ So that thesis nói được rewrite có cải thiện follow-up quality hay kh�
 
 **Given** grading
 **When** answer side được score
-**Then** two-human grading và separate AI judge theo FR-28, blind overlap ít nhất 20% graded Claim, sample file nằm dưới `work/reports/` và keyed theo question set, disagreement được thảo luận sau khi kappa được tính
+**Then** AI judge chấm toàn mẫu và Vượng chấm mẫu hiệu chuẩn mù (50–100 Claim) theo FR-28, sample file nằm dưới `work/reports/` và keyed theo question set, kappa người–AI được tính trước khi xem bất đồng
 
 **Given** report
 **When** report được viết
@@ -5093,7 +5085,7 @@ So that missing context chỉ được sửa ở nơi V3 thật sự fail vì l�
 
 **Given** V3 error analysis trên compare/exception/version Dev item
 **When** gate được evaluate
-**Then** một report bằng văn bản dưới `work/reports/` gắn nhãn các error do missing context; report ghi N error được gắn nhãn, labeling protocol (hai người review hoặc AI judge kèm spot check), decision rule và threshold pre-registered trước mọi implementation; gate pass hoặc fail được nêu tường minh
+**Then** một report bằng văn bản dưới `work/reports/` gắn nhãn các error do missing context; report ghi N error được gắn nhãn, labeling protocol (AI judge kèm Vượng spot check), decision rule và threshold pre-registered trước mọi implementation; gate pass hoặc fail được nêu tường minh
 
 **Given** gate fail
 **When** story được xem xét
@@ -5139,11 +5131,11 @@ So that missing context chỉ được sửa ở nơi V3 thật sự fail vì l�
 
 ## Epic 6: Generality Evidence & Final Experiment (thesis phase)
 
-Luận văn chứng minh phương pháp tổng quát hóa ra ngoài luật: corpus v2 bổ sung quy chế đào tạo đại học, với bảng biểu được xử lý bằng vision LLM ở ingest (mục bị defer từ Project 3); thí nghiệm Test riêng của giai đoạn thesis chạy trên corpus v2 với retrieval trên toàn bộ question pool (gồm Test side của `eval_v2`, retrieval-only — quyết định owner 2026-10-21) và LLM trên Test side của các thesis set đã đăng ký; chấm tay mở rộng lên 100+ câu trả lời; và khoảng 5 người dân kiểm tra mức hiểu Trust Summary. Các optional arm (outsider challenge set, offline Vietnamese reranker, GraphRAG/agentic RAG) chỉ làm nếu còn thời gian.
+Luận văn chứng minh phương pháp tổng quát hóa ra ngoài luật: corpus v2 bổ sung quy chế đào tạo đại học, với bảng biểu được xử lý bằng vision LLM ở ingest (mục bị defer từ Project 3); thí nghiệm Test riêng của giai đoạn thesis chạy trên corpus v2 với retrieval trên toàn bộ question pool (gồm Test side của `eval_v2`, retrieval-only — quyết định owner 2026-10-21) và LLM trên Test side của các thesis set đã đăng ký; chấm (AI judge, Vượng hiệu chuẩn) mở rộng lên 100+ câu trả lời; và khoảng 5 người dân kiểm tra mức hiểu Trust Summary. Các optional arm (outsider challenge set, offline Vietnamese reranker, GraphRAG/agentic RAG) chỉ làm nếu còn thời gian.
 
 *Giai đoạn thesis — rough; xác nhận lại khi gần đến giai đoạn.* Các story này cố ý ít đặc tả hơn Epic 1–4, theo cùng lý do đã ghi ở Epic 5: table handling bằng vision LLM, V4 internals và event-date inference nằm trong Deferred list của ARCHITECTURE-SPINE; corpus v2, bộ quy chế, set generality và thesis Test pool chưa tồn tại. Mỗi story chốt observable behavior, seam và kỷ luật freeze/report, rồi defer model, prompt text, detector method, table serialization, exact names, sample sizes và thresholds sang phase-start decision note; tên nào xuất hiện dưới đây là placeholder cần xác nhận ở phase start.
 
-**Pre-cut context (binding):** Project 3 chỉ đo baseline `probe_table` và defer table handling bằng vision LLM (FR-36, PRD §9.2); chấm tay dừng ở 50–100 answer và Test run xác nhận chạy đúng một lần trên corpus v1 (FR-28, FR-29); comprehension check và generality check nằm ngoài Project 3. Epic 6 làm các mục này trên hạ tầng đã ship ở Epic 2–4 và các set thesis của Epic 5; không xây lại ingest, harness hay UI. Corpus v2 là một version mới, build và freeze riêng; thesis Test experiment là một experiment riêng, không phải lần chạy lại của Project 3.
+**Pre-cut context (binding):** Project 3 chỉ đo baseline `probe_table` và defer table handling bằng vision LLM (FR-36, PRD §9.2); AI judge chấm mẫu ≈400 Claim, Vượng chấm hiệu chuẩn 50–100 Claim, và Test run xác nhận chạy đúng một lần trên corpus v1 (FR-28, FR-29); comprehension check và generality check nằm ngoài Project 3. Epic 6 làm các mục này trên hạ tầng đã ship ở Epic 2–4 và các set thesis của Epic 5; không xây lại ingest, harness hay UI. Corpus v2 là một version mới, build và freeze riêng; thesis Test experiment là một experiment riêng, không phải lần chạy lại của Project 3.
 
 **Test-read rule (binding):** Không story Epic 6 nào copy, tune trên, hoặc chạy lại `eval_v2` Test split; read-only duplicate/leakage check trên `master.json` theo FR-30 là bắt buộc và được phép, và author/reviewer của một set thesis được đọc Test item của chính set đó trong lúc author/review, nhưng không được copy Test text vào set mới. Runner của thesis experiment chỉ đọc các entry frozen đã đăng ký trong thesis set registry (mỗi entry ghi `question_set`, freeze hash, `retrieval_side`, `llm_side`). Registry gồm các thesis set của Epic 5/6 cộng entry `eval_v2_thesis` (owner decision 2026-10-21) với `retrieval_side=test`, `llm_side=none` — retrieval-only trên Test side của `eval_v2`, không LLM, không answer; FR-29, PRD §9.2, compass và `AGENTS.md` đã được sửa trong cùng thay đổi; row thesis dùng `question_set='eval_v2_thesis'` để không đụng row Project 3 `question_set IS NULL`. Mọi frozen `eval_v2` file byte-identical. Mỗi set thesis có freeze riêng. Không story Epic 6 nào phụ thuộc một story sau trong cùng epic; optional story không bao giờ là dependency của story bắt buộc.
 
@@ -5253,7 +5245,7 @@ So that luận văn có bằng chứng generality trên một miền không ph�
 
 **Given** review
 **When** set được freeze
-**Then** mọi item có `review_status=human_verified`; AI có thể hỗ trợ nhưng không bao giờ là terminal cho set này; một reviewer (domain expert hoặc người chấm thứ hai) xác nhận academic fact của từng item; owner sign off (ngày và phạm vi) trong review record; item bị loại được liệt kê với lý do và count; không item nào được freeze với fact chưa chốt
+**Then** mọi item có `review_status=human_verified`; AI có thể hỗ trợ nhưng không bao giờ là terminal cho set này; một reviewer (domain expert) xác nhận academic fact của từng item; owner sign off (ngày và phạm vi) trong review record; item bị loại được liệt kê với lý do và count; không item nào được freeze với fact chưa chốt
 
 **Given** split
 **When** parameterized split build chạy với seed và script hash được ghi
@@ -5352,8 +5344,8 @@ So that luận văn có một lần chạy xác nhận riêng cho corpus v2, kh�
 ### Story 6.4: Human Grading Extended to 100+ Answers
 
 As an **Operator (Vượng)**,
-I want chấm tay ít nhất 100 câu trả lời gradable của thesis Test pool trên cả hai arm, với mẫu khoảng 400 Claim, overlap mù ≥20% cho người thứ hai và AI judge tách riêng,
-So that SM-1 của thesis có CI đáng tin, không trộn AI với human, và mọi Claim được chấm trên Article text nguồn của corpus v2.
+I want AI judge chấm ít nhất 100 câu trả lời gradable của thesis Test pool trên cả hai arm, với mẫu khoảng 400 Claim, và Vượng chấm mẫu hiệu chuẩn mù 100 Claim,
+So that SM-1 của thesis có CI đáng tin, không trộn nhãn AI với nhãn người, và mọi Claim được chấm trên Article text nguồn của corpus v2.
 
 **FRs:** FR-28, FR-27, FR-30 · **NFRs:** NFR-5 · **UX-DRs:** — · **Estimate:** ~2 days (±50%; grading là calendar-bound và không tính trong estimate) · **Slip:** không cắt (thesis evidence; volume 100+ là yêu cầu FR-28) · **Depends on:** Stories 6.3, 6.1, 4.2, 4.5, 4.6, 5.4
 
@@ -5361,7 +5353,7 @@ So that SM-1 của thesis có CI đáng tin, không trộn AI với human, và m
 
 **Given** phase-start grading design
 **When** design được commit trước khi chấm
-**Then** design chốt sampling frame là answer artifact của 6.3 từ cả hai arm (`V3` và `V5b_v4`), paired theo question; target ≥100 `answers_graded` và ≈400 Claim, seed, stratum (Answer Status, arm, set/domain), overlap ≥20% Claim (≈80), grading protocol, AI judge model (third family), analysis (SM-1 + CI, kappa) và report schema; design hash được ghi; default không đọc `eval_v2` Test; nếu thesis pool không đạt 100 `answers_graded`, owner quyết định ở phase start theo một trong hai hướng: (a) chấp nhận n nhỏ hơn, `sm1_claimable=false`, report nêu limitation; hoặc (b) waiver bằng văn bản cho phép dùng stored Project 3 Test answer như một descriptive stratum riêng, ghi rõ scope/file và disclosure; option (b) không làm thay đổi primary thesis-only sample
+**Then** design chốt sampling frame là answer artifact của 6.3 từ cả hai arm (`V3` và `V5b_v4`), paired theo question; target ≥100 `answers_graded` và ≈400 Claim, seed, stratum (Answer Status, arm, set/domain), mẫu hiệu chuẩn 100 Claim của Vượng, grading protocol, AI judge model (third family), analysis (SM-1 + CI, kappa người–AI) và report schema; design hash được ghi; default không đọc `eval_v2` Test; nếu thesis pool không đạt 100 `answers_graded`, owner quyết định ở phase start theo một trong hai hướng: (a) chấp nhận n nhỏ hơn, `sm1_claimable=false`, report nêu limitation; hoặc (b) waiver bằng văn bản cho phép dùng stored Project 3 Test answer như một descriptive stratum riêng, ghi rõ scope/file và disclosure; option (b) không làm thay đổi primary thesis-only sample
 
 **Given** `eval/grading/sample.py`
 **When** rút mẫu cho thesis
@@ -5373,15 +5365,15 @@ So that SM-1 của thesis có CI đáng tin, không trộn AI với human, và m
 
 **Given** volume
 **When** chấm xong
-**Then** Vượng chấm ít nhất 100 `answers_graded`; `answers_graded` là answer gradable sau khi loại parse failure/fallback, và các item bị loại được liệt kê với count; primary sample là thesis-only (cả hai arm); nếu thesis-only gradable <100, owner decision ở design AC được áp dụng và report ghi rõ nguồn, tỷ lệ và n thực tế; target ≈400 Claim và `sm1_claimable=true`; nếu không đạt 400 Claim, report ghi `sm1_claimable=false` và n thực tế, không im lặng
+**Then** AI judge chấm ít nhất 100 `answers_graded` và Vượng chấm mẫu hiệu chuẩn 100 Claim; `answers_graded` là answer gradable sau khi loại parse failure/fallback, và các item bị loại được liệt kê với count; primary sample là thesis-only (cả hai arm); nếu thesis-only gradable <100, owner decision ở design AC được áp dụng và report ghi rõ nguồn, tỷ lệ và n thực tế; target ≈400 Claim và `sm1_claimable=true`; nếu không đạt 400 Claim, report ghi `sm1_claimable=false` và n thực tế, không im lặng
 
-**Given** blinding và overlap
-**When** người thứ hai chấm
-**Then** Vượng và người thứ hai mù với rung/config, arm, Grounding Check verdict và nhãn của nhau; người thứ hai chấm ≥20% Claim (≈80 của 400) cùng seed; người thứ hai được recruit trước khi chấm; nếu không có người thứ hai, thesis SM-1 claim bị chặn: `sm1_claimable=false`, report ghi `human_human_kappa: not_available` và lý do; không thay bằng AI
+**Given** blinding và mẫu hiệu chuẩn
+**When** Vượng chấm
+**Then** Vượng mù với rung/config, arm, Grounding Check verdict và nhãn của AI judge; mẫu hiệu chuẩn là tập con 100 Claim của mẫu, cùng seed; nếu mẫu hiệu chuẩn dưới 100 Claim hoặc `judge_calibrated=false`, thesis SM-1 claim bị chặn: `sm1_claimable=false`, report ghi n hiệu chuẩn thực tế và lý do; không thay bằng nhãn của Vượng
 
 **Given** AI judge
 **When** ghi grade
-**Then** `grader_id=ai_judge:<model>`; model family khác generator và Grounding Check; agreement được báo riêng; không bao giờ nằm trong `human_graded_claims`; nếu AI judge không chạy được, human grading tiếp tục và report ghi `ai_judge: not_available`
+**Then** `grader_id=ai_judge:<model>`; model family khác generator và Grounding Check; model id và rubric hash được ghi; agreement được báo riêng; không bao giờ nằm trong `human_graded_claims`; nếu AI judge không chạy được, report ghi `ai_judge: not_available` và `sm1_claimable=false`
 
 **Given** file grade
 **When** validate
@@ -5389,11 +5381,11 @@ So that SM-1 của thesis có CI đáng tin, không trộn AI với human, và m
 
 **Given** agreement
 **When** tính
-**Then** Cohen's kappa human–human trên overlap được tính trước khi giải quyết bất đồng, kèm n và CI; human–AI percent/kappa tách false-pass/false-fail; human–Grounding Check agreement; bất đồng được giải quyết sau kappa và giữ ở file resolved riêng; không tính lại kappa trên nhãn resolved
+**Then** Cohen's kappa human–AI trên mẫu hiệu chuẩn được tính trước khi xem bất đồng, kèm n và CI, tách false-pass/false-fail; human–Grounding Check agreement; nhãn AI giữ nguyên trong SM-1, không có file nhãn resolved
 
 **Given** SM-1 report
 **When** báo cáo
-**Then** unsupported Claim rate của primary thesis-only sample có CI, theo set/domain và overall; `sm1_claimable` được tính trên thesis-only Claim, không bao giờ trên pooled sample; stored Project 3 answer, nếu owner waiver, được báo riêng như descriptive stratum và không vào primary; denominator (Claim, answer, overlap) được nêu; không pool che khác biệt giữa set
+**Then** unsupported Claim rate của primary thesis-only sample có CI, theo set/domain và overall; `sm1_claimable` được tính trên thesis-only Claim, không bao giờ trên pooled sample; stored Project 3 answer, nếu owner waiver, được báo riêng như descriptive stratum và không vào primary; denominator (Claim, answer, mẫu hiệu chuẩn) được nêu; không pool che khác biệt giữa set
 
 **Given** artifacts
 **When** phiên chấm kết thúc
@@ -5401,9 +5393,9 @@ So that SM-1 của thesis có CI đáng tin, không trộn AI với human, và m
 
 **Given** Test protection và publication
 **When** report được publish
-**Then** thesis Test item là self-written nên được publish; không ALQAC content; default không đọc `eval_v2` Test; nếu owner waiver dùng stored Project 3 Test answer, chỉ đúng file/scope đã ghi được đọc, không chạy lại, người chấm thứ hai chỉ thấy sampled stored claims, và report ghi nhãn stored; không file `eval_v2` nào bị sửa; blind/key file không lộ nhãn của người kia trước khi chấm xong
+**Then** thesis Test item là self-written nên được publish; không ALQAC content; default không đọc `eval_v2` Test; nếu owner waiver dùng stored Project 3 Test answer, chỉ đúng file/scope đã ghi được đọc, không chạy lại, và report ghi nhãn stored; không file `eval_v2` nào bị sửa; blind/key file không lộ nhãn của AI judge cho Vượng trước khi chấm xong
 
-**Story notes:** FR-28 yêu cầu 100+ answer trong thesis phase và target ≈400 Claim là điều kiện để claim SM-1. Hai arm `V3` và `V5b_v4` trên cùng thesis Test pool cho khoảng 106 answer gradable cho khoảng 53 item, nên default đạt 100+ mà không cần đọc stored Project 3 Test answer. Nếu thesis-only vẫn thiếu, owner decision ở phase start là con đường duy nhất để dùng stored Project 3 answer; mặc định không đọc, và waiver phải bằng văn bản, có scope/file, disclosure và không làm thay đổi primary thesis-only sample. File blind schema là bất biến theo 4.5; chỉ key file được thêm `run_id`/`arm`/`question_set`. Text nguồn cho Article quy chế và Article pháp lý là v2 export, không phải Chunk retrieve. Người thứ hai là bắt buộc theo FR-28; thiếu người thứ hai thì `sm1_claimable=false`, không phải một limitation nhẹ. `sample.py` hiện nhận một run; story mở rộng nhận run list/group và arm list, giữ default một run, và cập nhật test tương ứng. AI judge không bao giờ là human.
+**Story notes:** FR-28 yêu cầu 100+ answer trong thesis phase và target ≈400 Claim là điều kiện để claim SM-1. Hai arm `V3` và `V5b_v4` trên cùng thesis Test pool cho khoảng 106 answer gradable cho khoảng 53 item, nên default đạt 100+ mà không cần đọc stored Project 3 Test answer. Nếu thesis-only vẫn thiếu, owner decision ở phase start là con đường duy nhất để dùng stored Project 3 answer; mặc định không đọc, và waiver phải bằng văn bản, có scope/file, disclosure và không làm thay đổi primary thesis-only sample. File blind schema là bất biến theo 4.5; chỉ key file được thêm `run_id`/`arm`/`question_set`. Text nguồn cho Article quy chế và Article pháp lý là v2 export, không phải Chunk retrieve. Từ 2026-10-30 không còn người thứ hai (FR-28): mẫu hiệu chuẩn dưới 100 Claim hoặc kappa dưới ngưỡng thì `sm1_claimable=false`, không phải một limitation nhẹ. Tên story giữ nguyên để khớp khóa trong `sprint-status.yaml`; nội dung nay là AI chấm, người hiệu chuẩn. `sample.py` hiện nhận một run; story mở rộng nhận run list/group và arm list, giữ default một run, và cập nhật test tương ứng. AI judge không bao giờ là human.
 
 ### Story 6.5: Trust Summary Comprehension Check (~5 Citizens)
 

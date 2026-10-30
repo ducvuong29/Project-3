@@ -17,7 +17,7 @@
 | Tỷ lệ từ chối đúng trên bộ 106 câu đã đóng băng (Dev 43 / Test 63; 40 trong lát cắt Dân sự – HNGĐ), kèm khoảng tin cậy, so với V3, B0, B-thr và B-prompt; CI ≈ ±9 trên 63 câu Test | SM-2, FR-30 |
 | **So sánh định trước V5b với hai baseline rẻ:** B-thr (từ chối khi điểm rerank cao nhất dưới ngưỡng, không gọi generator) và B-prompt (prompt bảo nói "không tìm thấy trong các văn bản đã tra cứu", không kiểm từng ý). Đây là câu trả lời cho hội đồng khi hỏi "sao không chỉ dùng prompt hay ngưỡng?". Bootstrap ghép cặp 95%, Dev để tinh chỉnh, Test một lần | SM-1, SM-2, SM-C1, SM-11, SM-12; FR-38 |
 | Từ chối nhầm và báo thiếu nhầm | SM-C1, SM-11 |
-| So sánh từng cặp giữa các bậc, với B0 (closed-book) và B2 (chatbot phổ thông), kèm khoảng tin cậy 95% | SM-9, FR-27, §4 |
+| So sánh từng cặp giữa 4 mốc báo cáo (B0 closed-book, V0, V3, V5), kèm khoảng tin cậy 95%; V1a/V1b/V2 chỉ là chẩn đoán retrieval trên Dev | SM-9, FR-27, §4 |
 | Nghiên cứu tình huống với hệ thống thương mại (B1, hỏi tay, chụp màn hình) | §4 |
 | Kiểm tra tính tổng quát trên quy chế đào tạo đại học | §9.2 |
 
@@ -38,10 +38,10 @@
 - Đóng băng ranh giới dev/test và các target bằng git tag trước lần chạy test đầu tiên (FR-29). Đóng băng danh sách câu bằng hash (gồm cả `question_date`) trước lần chạy V5 đầu tiên (FR-30). **Repo git đã có** (init + commit 19/10/2026); bộ câu hỏi hiện đóng băng bằng `questions/eval_v2/FREEZE.sha256` — chạy `python scripts/eval_v2/freeze.py` sau mọi thay đổi dữ liệu (FR-3, OQ15).
 - Code eval không được tự viết lại chunking, retrieval hay generation (FR-24).
 - **Mỗi câu eval được chấm theo `question_date` của nó** (thiếu thì lấy ngày chạy): tình trạng hiệu lực tính từ ngày, không từ cột `role`; câu hỏi có ngày quá khứ đảo vai trò luật cũ và luật mới (FR-37).
-- **Chấm tay = hai người** (Vượng và một người chấm thứ hai, bắt buộc). Judge AI (họ model thứ ba) báo riêng dưới dạng đồng thuận người–AI và **không bao giờ tính là chấm tay**. Claude chỉ hỗ trợ chuẩn bị (FR-28).
+- **Cơ chế chấm (đổi 30/10/2026): AI chấm, Vượng chấm mẫu hiệu chuẩn.** Judge AI (họ model thứ ba, khác generator và khác model kiểm tra căn cứ) chấm mù toàn bộ mẫu ≈400 ý. Vượng chấm mù một mẫu con 50–100 ý (cùng seed) để báo Cohen's kappa người–AI, tách false-pass và false-fail. Con số do AI chấm luôn được ghi là "AI chấm, người hiệu chuẩn trên n ý" và **không bao giờ gọi là chấm tay**. Không còn yêu cầu người chấm thứ hai (FR-28).
 - **Không công bố lại câu ALQAC, kể cả bản diễn đạt lại.** Chỉ công bố câu tự soạn, script và ID/mapping (FR-30).
 - Hệ thống thương mại chỉ được hỏi tay, không dùng bot (§4 B1).
-- **Không bao giờ cắt:** V5a/V5b và việc chấm SM-1; kho có trích dẫn và từ chối; Dev Set và Unanswerable Set; 5 mốc so sánh B0, V0, V1a, V2, V5 (§7).
+- **Không bao giờ cắt:** V5a/V5b và việc chấm SM-1; kho có trích dẫn và từ chối; Dev Set và Unanswerable Set; 4 mốc so sánh B0, V0, V3 (hybrid + RRF + rerank), V5 (§7).
 
 ## 4. Quyết định đã chốt
 | Quyết định | Lý do ngắn | PRD |
@@ -67,19 +67,20 @@
 | Hợp đồng dữ liệu: Pydantic → OpenAPI → kiểu TypeScript. Frontend không bao giờ sửa nội dung, nhãn, trích dẫn. Mỗi câu trả lời mang cấu hình Rung, commit và phiên bản kho, đều được log | Eval đo đúng cái người dùng thấy | FR-32 |
 | Ladder **cộng dồn**; tách V5a (chỉ quan sát) và V5b (xóa ý, gắn nhãn, từ chối); thêm B0 closed-book | So sánh từng cặp trên cùng bản nháp | §4 |
 | Tách vế (FR-11) và nhắc ngoại lệ (FR-15) bật từ V0; dẫn chiếu (FR-13) và chọn phiên bản (FR-18) bật từ V1a | V5 chỉ đo đúng bước kiểm tra | §4 |
-| V1a chạy thêm một lần với FR-13 và FR-18 tắt; báo cáo theo nhóm câu | Tách riêng ảnh hưởng của chunk theo Điều | §4 |
-| **V2 = một bậc duy nhất** (gộp V2a/V2b, 16/10/2026): hybrid trong Qdrant gồm dense + **một** vector sparse BM25 thật (client tự tính TF bão hòa và chuẩn hóa độ dài, Qdrant áp IDF) + RRF; kiểm chứng với `bm25s`. Bỏ nhánh đếm thô (TF-IDF) và vector sparse thứ hai. Tách từ bằng underthesea ở cả ingest và truy vấn. **V1b→V2 gộp ba thay đổi** (nhánh sparse + RRF + tách từ), báo cáo nói thẳng điều này; thêm **một lần chạy Dev chỉ đổi cờ `V2_syl`** (token âm tiết thay underthesea) để đo riêng tác dụng của tách từ | Qdrant có sẵn BM25 rẻ; bậc TF-IDF không phục vụ luận điểm; bớt một vector sparse | §4, addendum §A2 |
+| *(Đã bỏ 30/10/2026)* Lần chạy thêm `V1a_nofeat` (V1a với FR-13 và FR-18 tắt). FR-13 và FR-18 đã được cắt trước từ 22/10/2026 nên không còn khác biệt để đo. Kết quả theo nhóm câu vẫn chỉ mô tả | Bớt một cấu hình; không còn gì để tách | §4 |
+| **V2 = một bậc duy nhất** (gộp V2a/V2b, 16/10/2026): hybrid trong Qdrant gồm dense + **một** vector sparse BM25 thật (client tự tính TF bão hòa và chuẩn hóa độ dài, Qdrant áp IDF) + RRF; kiểm chứng với `bm25s`. Bỏ nhánh đếm thô (TF-IDF) và vector sparse thứ hai. Tách từ bằng underthesea ở cả ingest và truy vấn. **V1b→V2 gộp ba thay đổi** (nhánh sparse + RRF + tách từ), báo cáo nói thẳng điều này. *(30/10/2026: bỏ lần chạy Dev `V2_syl`; tokenizer âm tiết vẫn là một giá trị cấu hình nhưng không còn là nhánh được đo. V2 giờ chỉ là chẩn đoán retrieval trên Dev, không phải mốc báo cáo; tác dụng của hybrid nằm trong mốc V3)* | Qdrant có sẵn BM25 rẻ; bậc TF-IDF không phục vụ luận điểm; bớt một vector sparse | §4, addendum §A2 |
 | Thiết kế BM25 bằng SQL (addendum §A1) **bị thay thế**, giữ làm phương án ghi nhận | Không còn dùng Postgres làm chỉ mục | addendum §A1 |
-| Đối chứng: B0 closed-book, B1 thương mại (hỏi tay), B2 chatbot phổ thông, B-thr và B-prompt (từ chối rẻ); rerank local chỉ là nhánh thêm | Đo trung thực so với hệ thống khác | §4 |
+| Đối chứng: B0 closed-book, B1 thương mại (hỏi tay), B-thr và B-prompt (từ chối rẻ); rerank local chỉ là nhánh thêm. *(30/10/2026: bỏ B2 chatbot phổ thông)* | Đo trung thực so với hệ thống khác | §4 |
+| **Rút gọn giao thức đo (chốt 30/10/2026).** Bốn mốc báo cáo trên Test: **B0, V0, V3, V5** (V3 = chunk theo Điều + breadcrumb + hybrid dense/BM25 + RRF + rerank; V5 = V5a quan sát + V5b xóa ý). Cặp so sánh định trước: các mốc kề nhau trong chuỗi V0, V3, V5a, V5b; mỗi mốc với B0; V5b với B-thr và với B-prompt. **V1a, V1b, V2 giữ làm preset nhưng chỉ chạy retrieval-only trên Dev** (không LLM, không chạy Test, mô tả). **Bỏ:** `V2_syl`, `V1a_nofeat`, B2. Preset 17 → 14. Tên V3 và các preset còn lại không đổi. Ngân sách ở addendum §E5 chưa tính lại, đo lại ở mốc tuần 4 | Hiệu quả hybrid/RRF/rerank đã có trong tài liệu; mẫu 63 câu Test không tách được bậc kề nhau; luận điểm nằm ở V5 | §4, FR-27, SM-9, Sprint Change Proposal 30/10 |
 | ViLegalExpert chỉ dùng đánh giá tìm kiếm, sau khi kiểm license, độ trùng, gold | License NC-SA | FR-30 |
 | Chia dev/test **theo cụm Điều** (mọi câu cùng Điều gold, câu gần trùng, câu diễn đạt lại và lượt hội thoại cùng một bên), seed cố định 42, **đã chạy xong (v3)** và đóng băng bằng `FREEZE.sha256`; git tag trước lần chạy test đầu tiên. Một định nghĩa duy nhất (`cluster_lib.py`); smoke chỉ lấy từ dev | Tránh rò rỉ giữa dev và test | FR-30, addendum §E1 |
 | Chấm tự luận theo tầng: câu ngắn đếm từ trùng, câu dài dùng LLM judge thuộc họ model thứ ba | Đáp án ALQAC khoảng 98% là nguyên văn luật | FR-27 |
 | Tách vế lỗi thì coi cả câu là một vế | Có hành vi dự phòng | FR-11 |
 | **Bốn tầng eval có định nghĩa:** smoke (24 câu dev, phân tầng), Dev (527 câu), cổng retrieval (= toàn bộ phía dev, chỉ retrieval, chạy mỗi lần đổi), Test (1.039 câu, chạy 1 lần, gồm retrieval). Bỏ con số "~780" vì không truy được nguồn | Mỗi tầng đo được và lặp lại được | FR-33 |
-| **Ba người chấm:** Vượng + một người chấm thứ hai (bắt buộc, chấm mù tối thiểu 20% số ý, báo Cohen's kappa) + judge AI họ model thứ ba (báo riêng đồng thuận người–AI, không tính là chấm tay) | Bằng chứng chấm khách quan | FR-28 |
+| **Judge AI chấm, Vượng hiệu chuẩn (30/10/2026; thay cho ba người chấm):** judge AI họ model thứ ba chấm mù toàn bộ mẫu ≈400 ý; Vượng chấm mù mẫu con 50–100 ý để báo Cohen's kappa người–AI (n và khoảng tin cậy). Bỏ người chấm thứ hai và kappa người–người. Chỉ khẳng định SM-1 ≤ 5% khi có đủ ≈400 ý do AI chấm, mẫu hiệu chuẩn ≥ 100 ý **và** độ đồng thuận hiệu chuẩn đạt ngưỡng đăng ký trước (kappa ≥ 0,6 ⚠️ giả định, chủ đồ án xác nhận); không thì báo kèm khoảng tin cậy, không khẳng định | Chấm tay 400 ý không khả thi với một người; hiệu chuẩn nhỏ là thực hành chuẩn của LLM-as-judge | FR-28 |
 | Chấm retrieval theo `(law_id, article_id)`; chế độ file + trang chỉ để chẩn đoán phụ | Một trang chứa nhiều Điều làm Recall bị thổi phồng | FR-12, FR-27 |
 | Định dạng gold và phân loại câu: partial (gold theo từng vế), version, exception, paraphrase (chỉ từ câu tự soạn), unanswerable có 4 loại con. Mục tiêu ban đầu: unanswerable ≈75–80 (đã vượt — đóng băng 106), partial ≈30, version ≥30, compare/exception ≈30, paraphrase ≈60 (cắt đầu tiên khi trễ). Bản nháp ở `work/questions/v2_drafts/` cần người duyệt | Mọi chỉ số tin cậy tính được từ gold | FR-36 |
-| Báo cáo thống kê: Wilson cho tỉ lệ, bootstrap ghép cặp cho hiệu; không có sự kiện thì ghi "0/N, cận trên ≈3/N"; kết quả theo nhóm chỉ mô tả; cần ≈400 ý được người chấm mới khẳng định SM-1 ≤5% | Không nói quá | §11, addendum §E2 |
+| Báo cáo thống kê: Wilson cho tỉ lệ, bootstrap ghép cặp cho hiệu; không có sự kiện thì ghi "0/N, cận trên ≈3/N"; kết quả theo nhóm chỉ mô tả; cần ≈400 ý do AI chấm, mẫu hiệu chuẩn của Vượng ≥ 100 ý và kappa đạt ngưỡng mới khẳng định SM-1 ≤5% | Không nói quá | §11, addendum §E2 |
 | Latency: log từng bước (tách từ, embed câu hỏi, Qdrant, rerank, token đầu và tổng thời gian sinh, kiểm tra căn cứ, end-to-end); báo p50 và p95; cold start đo riêng; target đặt sau khi đo ở tuần 4 (giả định ban đầu p50 ≤ 20 s) | Số đo, không phải giả định | NFR-2 |
 | Runner tiết kiệm: cache theo từng bước, `stop_after=retrieve` (có cache bước tách vế nên retrieval-only không gọi LLM), retrieval-only mỗi lần đổi, smoke LLM chỉ khi đổi code sinh/kiểm tra hoặc prompt, RAGAS chỉ ở mốc, DeepSeek chạy ngoài giờ cao điểm, batch API chỉ cho judge/RAGAS, V5b dùng lại nháp và verdict của V5a. Ngân sách ≈27–33 USD (tối ưu) so với ≈60–75 USD (không tối ưu), gồm 25% dự phòng và hai baseline rẻ; token/câu đo ở tuần 4 | Giữ trong ngân sách 20–30 USD | FR-34, addendum §E5 |
 | Output có cấu trúc: kiểm bằng Pydantic, thử lại 1 lần, lỗi parse log riêng và **không bao giờ tính là "không có căn cứ"** | Lỗi kỹ thuật không được tính thành lỗi của hệ thống | FR-35 |
@@ -97,7 +98,7 @@
   - Suy luận phiên bản theo ngày sự kiện.
   - Bảng biểu bằng vision LLM.
   - Kho v2 dùng bản có lớp chữ của 6 file scan (đã thay thế 19/10/2026, không cần OCR).
-  - Chấm tay 100+ câu và thí nghiệm test riêng.
+  - Chấm 100+ câu (AI chấm, Vượng hiệu chuẩn) và thí nghiệm test riêng.
   - Retrieval trên toàn bộ tập câu hỏi (gồm phía test, retrieval-only — không LLM; quyết định owner 2026-10-21), thuộc thí nghiệm test riêng trên kho v2.
   - Cho khoảng 5 người dân thử hiểu nhãn.
   - Kiểm tra tính tổng quát trên quy chế đào tạo đại học.
@@ -120,7 +121,7 @@
 | 4 | FR-13 lần theo dẫn chiếu | Chunk theo Điều; SM-7 báo cáo ở mức cơ sở |
 | 5 | FR-20 danh sách lịch sử hội thoại phía máy chủ | Chỉ giữ hội thoại hiện tại (vẫn lưu server-side, RLS theo người dùng; giữ quyền xóa) |
 | 6 | UI "đẹp" | UI chức năng dùng shadcn mặc định, chạy được trên điện thoại |
-| 7 | RAGAS và lượng chấm tay | Chấm tay tối thiểu 50 câu (khi đó SM-1 ≤ 5% chỉ báo cáo kèm khoảng tin cậy, không khẳng định) |
+| 7 | RAGAS và lượng chấm hiệu chuẩn | Vượng chấm hiệu chuẩn tối thiểu 50 ý (mục tiêu 100); judge AI vẫn chấm toàn mẫu. Khi đó SM-1 ≤ 5% chỉ báo cáo kèm khoảng tin cậy, không khẳng định |
 | 8 | B-thr và B-prompt (FR-38): không cắt đầu tiên, xếp sau V5, chỉ cắt sau các mục 1–7 | V5b chỉ so với V3 và B0; báo cáo nêu rõ chưa chạy hai baseline rẻ |
 
 ## 7. Mốc kiểm tra (§7)
@@ -134,7 +135,7 @@
 | 9–10 | Chỉ chấm, chạy test và viết |
 
 - *(Đã bỏ)* Thời hạn 2–3 ngày của V2b: V2a/V2b đã gộp thành V2. BM25 vẫn phải kiểm chứng với `bm25s` ở tuần 6.
-- Chấm tay và viết báo cáo **mỗi tuần**.
+- Chấm (judge AI, rồi Vượng hiệu chuẩn) và viết báo cáo **mỗi tuần**.
 - ⚠️ PRD chưa có kế hoạch chi tiết từng tuần. Sẽ chốt ở bước chia epic (Open Question 1).
 
 ## 8. Chỉ số thành công (§11)
@@ -142,9 +143,9 @@ Mọi chỉ số chính báo cáo dạng **k/n kèm khoảng tin cậy 95%** (Wi
 
 | Mã | Chỉ số | Mục tiêu | Cách đo | Counter-metric |
 |---|---|---|---|---|
-| SM-1 | Tỷ lệ ý không có căn cứ (theo từng ý) | ≤ 5% | Hai người chấm mù với văn bản Điều gốc; judge AI họ model thứ ba báo riêng. Cần ≈400 ý được chấm mới khẳng định ≤ 5% | SM-12, SM-C3 |
+| SM-1 | Tỷ lệ ý không có căn cứ (theo từng ý) | ≤ 5% | Judge AI họ model thứ ba chấm mù với văn bản Điều gốc; Vượng chấm hiệu chuẩn mù 50–100 ý (kappa người–AI). Cần ≈400 ý được chấm, hiệu chuẩn ≥ 100 ý và đạt ngưỡng mới khẳng định ≤ 5% | SM-12, SM-C3 |
 | SM-2 | Từ chối đúng (106 câu đóng băng: Dev 43 / Test 63; 40 trong lát cắt) | Mô tả, so với V3, B0, B-thr và B-prompt; mục tiêu phát triển ≥ 85% ⚠️; phạm vi chốt 20/10/2026: cả 63 câu Test (CI ≈ ±9, ngoại lệ scoped của FR-39, recost ≈ 5 USD) | Ma trận 3×3; ⚠️ trên câu không có căn cứ tính là rò rỉ | SM-C1 |
-| SM-4 | Recall@5 theo Điều | ≥ 0.80 và cao hơn V0 | Chỉ tính câu có đáp án, theo `(law_id, article_id)`; V1b→V2 gộp nhánh sparse + RRF + tách từ, `V2_syl` so với V2 | — |
+| SM-4 | Recall@5 theo Điều | ≥ 0.80 và cao hơn V0 | Chỉ tính câu có đáp án, theo `(law_id, article_id)`; V1b→V2 gộp nhánh sparse + RRF + tách từ (chẩn đoán Dev, retrieval-only) | — |
 | SM-5 | Citation precision | ≥ 90% | Chấm từng trích dẫn, ở mức Khoản nếu được | Citation recall |
 | SM-6 | Trích văn bản không còn hiệu lực (hoặc chưa có hiệu lực) tại `question_date` | 0 | Script; tình trạng tính từ ngày hiệu lực, ngày hết hiệu lực và `replaced_by` tại `question_date` của từng câu (mặc định ngày chạy), không dùng `role`. **Phụ thuộc ngày do admin nhập** | — |
 | SM-12 | Độ đầy đủ | Báo cáo trước và sau V5b | Chấm | — |
@@ -193,8 +194,8 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 - **Answer Status / Trust Summary:** Fully / Partially / Refused, hiển thị là ✅ / ⚠️ / ❌.
 - **Effective Status:** còn hiệu lực / chưa có hiệu lực / hết hiệu lực, **tự tính theo `question_date`** từ ngày hiệu lực, ngày hết hiệu lực và `replaced_by` do admin nhập (admin không nhập trạng thái). Không còn "unverified".
 - **`question_date`:** ngày (ISO) dùng để tính tình trạng hiệu lực. Người dùng thật luôn là hôm nay; câu eval có thể mang ngày riêng, thiếu thì lấy ngày chạy (FR-37).
-- **Rung / Baseline Arm:** một bậc của ladder cộng dồn / nhánh đối chứng ngoài ladder (B0, B2, B-thr, B-prompt).
-- **Người chấm:** ba loại: Vượng, người chấm thứ hai (cả hai là chấm tay), và judge AI (báo riêng, không tính là chấm tay).
+- **Rung / Baseline Arm:** một bậc của ladder cộng dồn / nhánh đối chứng ngoài ladder (B0, B-thr, B-prompt).
+- **Người chấm:** hai loại: judge AI (chấm toàn mẫu) và Vượng (chấm mẫu hiệu chuẩn). Con số do AI chấm không gọi là chấm tay.
 - *(Đã bỏ: Notebook, Basic Mode.)*
 - **Unanswerable Set:** 106 câu đã đóng băng (Dev 43 / Test 63; 40 trong lát cắt Dân sự – HNGĐ), dùng cho SM-2.
 - **Eval Mode:** tham số riêng của eval trên cùng endpoint (Đúng/Sai, trắc nghiệm).
@@ -212,14 +213,14 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 | Upload 50 MB vượt giới hạn request | Upload thẳng lên Supabase Storage, FastAPI xử lý nền; kiến trúc quyết chi tiết | OQ7 |
 | Thiếu khoản ngoại lệ dù từng câu đều có căn cứ | Chunk theo Điều, lần dẫn chiếu, nhắc ngoại lệ; đo bằng SM-7 | §7 |
 | Retrieval sót làm báo thiếu nhầm | Đo SM-11 và nêu trong báo cáo | §7 |
-| Không tìm được người chấm thứ hai thì không có kappa (không còn lối "ghi là giới hạn") | Tìm từ tuần 1–2, chốt tuần 5 | FR-28, OQ2 |
+| Judge AI chấm sai theo một chiều mà không ai biết nếu hiệu chuẩn quá nhỏ hoặc lệch | Chấm hiệu chuẩn mù 50–100 ý từ tuần 5; báo false-pass/false-fail; ngưỡng kappa đăng ký trước | FR-28 |
 | Chi phí eval vượt ngân sách (≈27–33 USD tối ưu / ≈60–75 USD không tối ưu, gồm 25% dự phòng) | Cache theo bước, retrieval-only, chạy ngoài giờ cao điểm; đo token ở tuần 4 | FR-34, addendum §E5 |
 
 ## 12. Việc còn mở và giả định ⚠️
 | Việc | Ai / khi nào |
 |---|---|
 | Kế hoạch chi tiết từng tuần, ước lượng ngày cho mỗi epic (±50%) | Bước chia epic (OQ1) |
-| Người chấm thứ hai (bắt buộc) | Vượng; tìm tuần 1–2, chốt tuần 5 (OQ2) |
+| *(Đã bỏ 30/10/2026)* Người chấm thứ hai. OQ2 đóng | Không còn việc tìm người |
 | ~~Phạm vi chia lại dev/test~~ ✅ đã chia lại trên toàn bộ `master.json` (1.566 câu) | — (OQ13) |
 | **Đã chốt 18/10/2026:** thêm hai baseline rẻ B-thr (từ chối theo ngưỡng điểm rerank) và B-prompt (prompt bảo nói không tìm thấy), so với V5b (FR-38). Còn lại: giá trị ngưỡng B-thr, chọn trên Dev khi V3 chạy | Vượng (OQ14) |
 | ~~`git init` và commit trước lần đóng băng đầu tiên~~ ✅ xong 19/10/2026 (2 commit) | — (OQ15) |
@@ -233,7 +234,7 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 | Latency ≤ 20 s p50 (giả định ban đầu), target p95 và cold start | Đo ở mốc tuần 4 (NFR-2) |
 | Cách mở trích dẫn, câu chữ phần nhắc nhở | UX (FR-14, FR-15) |
 | Ngưỡng câu ngắn/dài khi chấm | Sau V0 (FR-27) |
-| Các giả định khác: admin và editor cùng quyền; admin/editor do admin cấp, người dùng tự đăng ký; hạn 50 MB; ngưỡng 90% số trang có chữ; thay thế văn bản chỉ khi xử lý xong; văn bản quá ngày hết hiệu lực coi là repealed; lịch sử hội thoại lưu phía máy chủ theo người dùng (RLS); bộ paraphrase ≈60 câu; tầng smoke 20–30 câu dev (số câu các tầng điền sau khi chia lại); lần chạy `V2_syl` dùng token âm tiết; ngưỡng Jaccard 0,85 khi gom câu gần trùng; thảo luận để chốt nhãn khi hai người chấm bất đồng; hạn bake-off hết tuần 2; dẫn chiếu 1 bước; retry 1 lần; cách trích văn bản chưa có hiệu lực; câu hỏi tiếp theo trước V4; tỷ lệ chi phí lỗi 2:1; chính sách lưu log; mục tiêu SM-2 ≥ 85%; SM-7 không đặt target; ngày hết hiệu lực là ngày cuối còn hiệu lực; `question_date` quyết định bản nào là hiện hành nhưng không bao giờ tắt tín hiệu luật cũ (FR-18, đổi 18/10/2026); B-thr từ chối theo cả câu hỏi | **PRD đã liệt kê ở §13** |
+| Các giả định khác: admin và editor cùng quyền; admin/editor do admin cấp, người dùng tự đăng ký; hạn 50 MB; ngưỡng 90% số trang có chữ; thay thế văn bản chỉ khi xử lý xong; văn bản quá ngày hết hiệu lực coi là repealed; lịch sử hội thoại lưu phía máy chủ theo người dùng (RLS); bộ paraphrase ≈60 câu; tầng smoke 20–30 câu dev (số câu các tầng điền sau khi chia lại); ngưỡng Jaccard 0,85 khi gom câu gần trùng; hạn bake-off hết tuần 2; dẫn chiếu 1 bước; retry 1 lần; cách trích văn bản chưa có hiệu lực; câu hỏi tiếp theo trước V4; tỷ lệ chi phí lỗi 2:1; chính sách lưu log; mục tiêu SM-2 ≥ 85%; SM-7 không đặt target; ngày hết hiệu lực là ngày cuối còn hiệu lực; `question_date` quyết định bản nào là hiện hành nhưng không bao giờ tắt tín hiệu luật cũ (FR-18, đổi 18/10/2026); B-thr từ chối theo cả câu hỏi | **PRD đã liệt kê ở §13** |
 
 ## 13. Câu hỏi tự kiểm tra trước mỗi quyết định
 1. Việc này có giúp chứng minh luận điểm ở mục 2 không?
@@ -248,6 +249,8 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 
 ## Nhật ký thay đổi
 
+- **2026-10-30 (b) (đổi cơ chế chấm, chủ đồ án quyết định):** đồng bộ với PRD, addendum, kiến trúc, epics (xem `sprint-change-proposal-2026-10-30-grading.md`). (1) Judge AI họ model thứ ba chấm toàn bộ mẫu ≈400 ý; Vượng chấm mù mẫu hiệu chuẩn 50–100 ý và báo kappa người–AI. (2) Bỏ người chấm thứ hai, kappa người–người, overlap 20% và OQ2. (3) SM-1 ≤ 5% chỉ khẳng định khi ≈400 ý do AI chấm, hiệu chuẩn ≥ 100 ý và kappa ≥ 0,6 ⚠️ (ngưỡng là giả định, chủ đồ án xác nhận). (4) Slip #7 hạ mẫu hiệu chuẩn xuống tối thiểu 50 ý. (5) Story 4.5 và 6.4 giữ tên, đổi nội dung.
+- **2026-10-30 (rút gọn giao thức đo, chủ đồ án quyết định):** đồng bộ với PRD, addendum, kiến trúc, epics (xem `sprint-change-proposal-2026-10-30.md`). (1) Bốn mốc báo cáo B0, V0, V3, V5 thay cho năm mốc B0, V0, V1a, V2, V5. (2) V1a, V1b, V2 chỉ còn là chẩn đoán retrieval-only trên Dev. (3) Bỏ `V2_syl`, `V1a_nofeat` và B2; preset 17 → 14. (4) Bỏ lần chạy Test cho V1a, V1b, V2: cấu hình Test 13 → 7 (B0, V0, V3, V5a, V5b, B-thr, B-prompt). (5) Không đổi: V5a/V5b, B-thr, B-prompt, B1, phạm vi sản phẩm, RAGAS chỉ ở mốc. (6) Cần dọn code: enum `Rung` trong `api/rag/contracts.py` còn B2, V1a_nofeat, V2_syl (việc đầu của Story 3.2).
 - **2026-10-20 (epic review):** đồng bộ với PRD/addendum/kiến trúc sau quyết định của chủ đồ án. (1) Unanswerable Set và SM-2 dùng số đã đóng băng (106: Dev 43 / Test 63; 40 trong lát cắt). (2) Ngân sách eval ≈27–33 / ≈60–75 USD (đã gồm dự phòng 25%). (3) Sửa giả định FR-18 ở mục 12: `question_date` không tắt tín hiệu luật cũ. (4) OD-1/OD-5/OD-6 chốt: metadata upload thêm loại văn bản + ngày ban hành + 2 câu kiểm thử (`doc_search_checks`); xóa tài khoản dùng flow Supabase Auth (service role); câu hỏi làm rõ phiên bản thành event `clarify` trong contract. (5) Ngày dữ liệu UI demo: backend cung cấp, chốt sau ~2–3 tuần (placeholder 01/10/2026). (6) OD-3 chốt: SM-2 tính trên cả 63 câu Test unanswerable (CI ≈ ±9; ngoại lệ scoped của FR-39, recost ≈ 5 USD).
 
 - **2026-10-19 (UX):** sau phiên UX, chủ đồ án chốt ba thay đổi phạm vi (đồng bộ với PRD revision 2026-10-19 và kiến trúc AD-12). (1) **Bắt buộc đăng nhập để hỏi:** Supabase Auth email + mật khẩu; `profiles.role` gồm `user` (tự đăng ký), `editor`, `admin` (do admin cấp); đăng nhập xong user về `/`, editor/admin về `/admin`; trang chủ khách vẫn hiện tên sản phẩm, "Dữ liệu pháp luật cập nhật đến…", câu hỏi mẫu, chú giải nhãn; bấm câu hỏi mẫu/ô hỏi thì đăng nhập rồi quay lại đúng câu hỏi đã điền sẵn, không tự gửi; có màn hình G1–G6; không OAuth/2FA. (2) **Lịch sử hội thoại phía máy chủ:** Supabase `conversations` + `messages` theo `user_id`; mỗi message lưu nhãn, trích dẫn, `corpus_as_of`; câu trả lời cũ hiện "Trả lời ngày … · dữ liệu đến …" và nút "Hỏi lại với dữ liệu mới"; mở hội thoại cũ không chạy lại; xóa từng hội thoại/toàn bộ/tài khoản, xóa cả log debug tương ứng; admin không có màn hình đọc chat. (3) **RLS theo người dùng cho bảng lịch sử** (đảo ngược câu chữ cũ "không per-user RLS"): RLS bật mọi bảng; `conversations`/`messages` có policy `auth.uid() = user_id` cho `authenticated`; các bảng khác deny-by-default; service-role của API vẫn là bên truy cập, web không giữ key; Storage private, signed URL. Đã cập nhật mục 4, mục 5, mục 6 (dòng cắt 5), mục 10, mục 12 và nhật ký này.

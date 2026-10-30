@@ -32,7 +32,7 @@ This PRD defines what the product must do for its users and how success is measu
 | **Is not** | A legal chatbot competing on coverage or data freshness with commercial products |
 | **Is** | An open-source, measured prototype of trustworthy RAG, plus a public evaluation set that can measure the honesty of any Vietnamese legal Q&A system |
 | **Who benefits** | **Citizens** learn which parts of an answer to trust. **Organizations** building RAG on their own normative documents get a method and measuring tools. **Researchers** get a Vietnamese honesty evaluation set |
-| **Evidence** | The cumulative Ablation Ladder, with numbers for every Rung; a comparison with a commercial system (manual case study) and a general chatbot on the same questions (§4) |
+| **Evidence** | The cumulative Ablation Ladder reduced to four reported comparison points (B0, V0, V3, V5; V1a, V1b and V2 are Dev retrieval-only diagnostics), with numbers for each; a comparison with a commercial system (manual case study) on the same questions (§4) |
 
 **How it works for a citizen.** The guest home is public: it shows the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the ✅/⚠️/❌ legend. To ask a question, a citizen signs in with an account (email + password) and searches the Corpus of Documents that logged-in Admins have uploaded with accountable metadata, optionally narrowing the search to one legal domain. The citizen web app is the **demonstrator** of the method.
 - Every sentence that states a legal rule carries a Citation to the exact Article and Clause the system verified.
@@ -94,7 +94,7 @@ This PRD defines what the product must do for its users and how success is measu
 
 - **UJ-3. Vượng runs a Rung of the Ablation Ladder and reads its tradeoff.**
   - Vượng, as Operator, implements V2 and runs the eval harness on the Dev Set against the frozen corpus version, through the same endpoint the UI calls.
-  - He compares the run with V1b in one table. It shows paired metric differences with confidence intervals, plus the cost of each Rung.
+  - He compares the run with the previous reported Rung (for V2 on the Dev retrieval gate, V1b) in one table. It shows paired metric differences with confidence intervals, plus the cost of each Rung.
   - The run record goes into the report. The Test Set stays untouched.
   - Realizes FR-24 through FR-30.
 
@@ -129,7 +129,7 @@ This PRD defines what the product must do for its users and how success is measu
 - **Cross-reference** — a phrase in an Article, such as "quy định tại Điều X", that points to another Article.
 - **Version Note** — a notice shown when an answer uses a repealed version of a law.
 - **Ablation Ladder / Rung** — the ordered, **cumulative** pipeline variants (§4). Each Rung adds one component to the previous Rung, and the secondary factors that change with it are recorded.
-- **Baseline Arm** — a comparison variant outside the ladder: B0 closed-book, B1 commercial system (manual case study), B2 general chatbot, B-thr retrieval-score threshold refusal, B-prompt prompt-only abstention (§4, FR-38).
+- **Baseline Arm** — a comparison variant outside the ladder: B0 closed-book, B1 commercial system (manual case study), B-thr retrieval-score threshold refusal, B-prompt prompt-only abstention (§4, FR-38).
 - **Dev Set / Test Set** — the question sets in `work/questions/`, split by Article cluster (FR-30). All tuning uses the Dev Set. The Test Set is locked. The split in the files today leaks and is redone before any reported number (FR-30). Tiers: FR-33.
 - **Unanswerable Set** — the stratified set of Questions with no supporting provision in the Corpus (subtypes in FR-36), used for SM-2. Original target ≈ 75–80, superseded; frozen set **106** whole-set (Dev 43 / Test 63), **40** in the Civil–Family slice (Dev 16 / Test 24).
 - **Project 3 / Thesis phase** — the 10-week IT3943 build, and the 5–6 week follow-on (§7, §9).
@@ -138,7 +138,7 @@ This PRD defines what the product must do for its users and how success is measu
 - **Documents page** — the Admin page that lists Documents with their metadata, uploader and Effective Status, and offers upload and delete (FR-6, FR-9).
 - **Conversation** — the series of Questions and answers stored server-side for one User (`conversations`, `messages`, FR-20), shown in their history and scoped to them by RLS.
 - **Eval Mode** — an evaluation-only parameter on the same endpoint, for example to answer true/false and multiple-choice items (FR-25). Users never see it.
-- **Graders** — three: the two human graders (Vượng, the author, and one other human) and the AI judge. Only the two humans count as human grading; the AI judge is reported separately (FR-28).
+- **Graders** — two kinds (changed 2026-10-30): the AI judge, which grades the whole sample, and Vượng (the author), who grades a blind calibration sample. Judge results are never called hand grading; they are reported as "AI-judged, human-calibrated on n Claims" (FR-28).
 - **Eval tiers** — smoke, Dev, retrieval gate and Test (FR-33).
 - **Removed terms (2026-10-16):** Notebook, Basic Mode, *unverified* Effective Status and Document detail page no longer exist. "Shared Corpus" is now just the Corpus, and "Legal Document" is now just Document.
 
@@ -146,13 +146,15 @@ This PRD defines what the product must do for its users and how success is measu
 
 The ladder is **cumulative**. Each Rung adds one component to the previous Rung. Secondary factors that change with it are listed per Rung in `addendum.md` §C, for example chunk count, context tokens, candidate pool size and prompt changes. Differences between Rungs are reported as **paired** comparisons on the same questions (McNemar or bootstrap) with 95% CIs, not just as raw deltas.
 
+**Reporting protocol (owner decision 2026-10-30).** Four comparison points are reported on the Test Set: **B0, V0, V3 and V5** (V5 = V5a observe and V5b enforce). V3 is the "advanced retrieval" point: per-Article Chunks with breadcrumb, hybrid dense + BM25 search fused by RRF, and reranking. V1a, V1b and V2 stay as presets but are **Dev-only, retrieval-only diagnostics** (no LLM call, not run on the Test Set, descriptive, no pre-registered pair). Reason: with 63 Test unanswerable items (CI ≈ ±9) adjacent-Rung differences cannot be resolved, and the effect of hybrid search, RRF and reranking is documented in the literature; the thesis claim is V5. The report states that the retrieval gain is not attributed to individual components.
+
 | Rung | Adds | Phase |
 |---|---|---|
 | V0 | Fixed-size chunks, vector search only | Project 3 |
-| V1a | One Chunk per Article | Project 3. **Never cut** |
-| V1b | Hierarchy breadcrumb on each Chunk | Project 3 |
-| V2 | Hybrid search in Qdrant: dense vector + one BM25 sparse vector (client-side saturated TF with length normalization, Qdrant `idf` modifier, addendum §A2), fused by RRF. Replaces the former V2a and V2b (merged 2026-10-16) | Project 3 |
-| V3 | Reranking | Project 3 |
+| V1a | One Chunk per Article | Project 3. Dev retrieval-only diagnostic; the per-Article chunking itself is never cut |
+| V1b | Hierarchy breadcrumb on each Chunk | Project 3. Dev retrieval-only diagnostic |
+| V2 | Hybrid search in Qdrant: dense vector + one BM25 sparse vector (client-side saturated TF with length normalization, Qdrant `idf` modifier, addendum §A2), fused by RRF. Replaces the former V2a and V2b (merged 2026-10-16) | Project 3. Dev retrieval-only diagnostic |
+| V3 | Reranking | Project 3. **Reported comparison point** (advanced retrieval) |
 | V4 | Query rewrite, including follow-ups | **Thesis phase** |
 | V5a | Grounding Check run on the same draft answers, observing only (nothing removed) | Project 3. **Never cut** |
 | V5b | Claim removal, Gap Statements, Answer Status, refusal | Project 3. **Never cut** |
@@ -160,7 +162,7 @@ The ladder is **cumulative**. Each Rung adds one component to the previous Rung.
 - **V5a vs V5b:** V5a lets the effect of the check be measured on identical drafts before anything is removed. V5b is the full user-facing flow.
 - **Baseline Arm B0 (closed-book):** the generator answers with no retrieval. It shows how much comes from model memory, since ALQAC and the statutes are public.
 - **Baseline Arm B1 (commercial system, manual case study):** a stratified sample of about 20–30 Questions, asked **by hand** in a commercial Vietnamese legal assistant such as AI Pháp luật. Its terms forbid bots, and free questions are limited, so every answer is recorded with a screenshot and a date. The results are reported as a **descriptive case study**, outside the primary metrics.
-- **Baseline Arm B2 (general chatbot):** a general-purpose chatbot answers the same Questions through its API, with no retrieval from the Corpus. It is run automatically and graded like the other arms.
+- **Baseline Arm B2 (general chatbot) — removed 2026-10-30.** B0 already shows what a model answers without retrieval; a second no-retrieval arm added a model-family comparison, not evidence for the thesis claim.
 - **Baseline Arm B-thr (retrieval-score threshold refusal; decided 2026-10-18, resolves OQ14):** on the V3 pipeline, the answer is Refused without calling the generator when the top reranked score is below a threshold; otherwise it is answered exactly as V3. The threshold is tuned on the Dev Set only, by maximizing the F1 of refusal on Dev unanswerable questions (the positive class) against Dev answerable questions, and is then frozen with the Dev/Test boundary. Inspired by the AnythingLLM query-mode refusal. Extra LLM cost is about zero (FR-38, addendum §C).
 - **Baseline Arm B-prompt (prompt-only abstention; decided 2026-10-18):** V3 with an added instruction to say "không tìm thấy trong các văn bản đã tra cứu" when the documents are insufficient. There is no per-claim check. Cost is about one Dev run (and one Test run).
 - **Why these two arms:** the committee will ask "why not just a prompt or a threshold?". Both arms sit outside the cumulative ladder, like B0, and are the cheap alternatives to V5b for the honest-refusal claim. The comparisons V5b vs B-thr and V5b vs B-prompt are pre-registered (FR-38). If V5b does not beat them, the report says so.
@@ -168,7 +170,7 @@ The ladder is **cumulative**. Each Rung adds one component to the previous Rung.
 - **Features per Rung:** each production feature is switched on at the earliest Rung where it can run, and stays on from there. V5a and V5b therefore measure the Grounding Check alone.
   - FR-11 part splitting and FR-15 exception prompting are on from V0.
   - FR-13 Cross-references and FR-18 version selection are on from V1a.
-  - One extra Dev run at V1a with FR-13 and FR-18 off isolates the effect of per-Article chunking.
+  - ~~One extra Dev run at V1a with FR-13 and FR-18 off~~ — removed 2026-10-30. FR-13 and FR-18 were pre-cut on 2026-10-22 (slip items 3 and 4), so there is no feature difference left to isolate.
   - Results are reported per question stratum (version-trap, comparison/exception, ALQAC).
   - Details are in addendum §C, and the feature settings are logged per run.
 - **Follow-ups:** V4 was moved to the thesis phase to make room for the full UI in Project 3. Until it lands, follow-up questions use the minimal handling in FR-19.
@@ -177,9 +179,9 @@ The ladder is **cumulative**. Each Rung adds one component to the previous Rung.
   - It has one sparse vector, `sparse_bm25`. The raw-count (TF-IDF) leg and the second sparse vector (`sparse_tf`) are removed.
   - Word segmentation (underthesea) is used on the sparse leg from V2 on and is not a separate Rung.
   - **Honest attribution:** V1b → V2 is **not** a one-component change. It bundles the sparse leg, RRF fusion and (on the sparse leg) word segmentation. The report says so and does not credit the gain to BM25 alone `[tradeoff: one Rung and one sparse vector fewer, in exchange for finer attribution]`.
-  - **Extra flag-only Dev run `V2_syl`:** identical to V2 except that syllable tokens replace underthesea. Compared with V2 only, it measures the effect of word segmentation.
+  - **`V2_syl` removed 2026-10-30.** The flag-only Dev run that replaced underthesea with syllable tokens is no longer run; word segmentation stays bundled in V2 and V3, and the report states that its effect is not isolated. The `syllable` tokenizer value remains a `RungConfig` option.
   - The old V2a (Postgres full text) and V2b (SQL BM25) are retired. No earlier figure is comparable.
-- **Comparison pairs, fixed in advance:** adjacent Rungs (V0, V1a, V1b, V2, V3, V5a, V5b), each Rung against B0, V1a against its feature-off run, V2_syl against V2, and V5b against B-thr and against B-prompt (FR-38). No other pair is tested on the Test Set.
+- **Comparison pairs, fixed in advance (changed 2026-10-30):** adjacent Rungs in the reduced chain V0, V3, V5a, V5b; each of V0, V3, V5a and V5b against B0; and V5b against B-thr and against B-prompt (FR-38). No other pair is tested on the Test Set. V1a, V1b and V2 appear only in Dev retrieval-gate tables, descriptively.
 
 ## 5. Features
 
@@ -463,8 +465,8 @@ For the 248 ALQAC true/false and multiple-choice items, Eval Mode injects the op
   - Recall@k and MRR per `(law_id, article_id)` (FR-12), on answerable questions only, by question type, per retrieval stage, with Wilson CIs.
   - Exact match on true/false and multiple-choice.
   - The 3×3 refusal confusion matrix (gold answerable / partial / unanswerable × system answered / partial / refused, from the gold format of FR-36).
-  - **Key-fact answer correctness:** the share of a question's `key_facts` found in the displayed Claims, by scripted match (normalized text, numbers and terms). The script's result is checked by a human wherever the script and the AI judge disagree. Self-written items and the 214 ALQAC free-text Civil–Family items whose `key_facts` are split (FR-36).
-  - **Citation correctness:** the cited Chunk contains the text that supports the Claim. A script checks that the cited Article is a gold Article, and the human grading (FR-28) judges each sampled Citation at Clause level.
+  - **Key-fact answer correctness:** the share of a question's `key_facts` found in the displayed Claims, by scripted match (normalized text, numbers and terms). Where the script and the AI judge disagree, the AI judge decides and the disagreement count is reported. Self-written items and the 214 ALQAC free-text Civil–Family items whose `key_facts` are split (FR-36).
+  - **Citation correctness:** the cited Chunk contains the text that supports the Claim. A script checks that the cited Article is a gold Article, and the AI judge (FR-28), calibrated by Vượng's sample, judges each sampled Citation at Clause level.
   - **Effective-status correctness (SM-6):** a script over the Citation log that computes each cited Document's Effective Status at the answer's logged `question_date` from the Document's dates (never from `role`), plus the version-stratum check of the correct version.
   - Repealed-law Citations, accuracy per Answer Status bucket, exception omission, Question Part split quality, false gaps, the share of Partially grounded answers, and answer length and Claim count.
   - Exact formulas for SM-1, SM-2, SM-C1, SM-10, SM-11 and SM-12 are in addendum §E2.
@@ -475,19 +477,19 @@ For the 248 ALQAC true/false and multiple-choice items, Eval Mode injects the op
 - **Reporting rules** (SM-level detail in §11): proportions carry Wilson 95% CIs; differences are paired and carry bootstrap CIs (resampled by question, or by Article cluster for retrieval); a zero-event result is reported as "0/N, upper bound ≈ 3/N (rule of three)"; per-stratum results are descriptive.
 - **Paired comparisons:** differences between Rungs and Baseline Arms are paired per question and reported with 95% CIs (McNemar or bootstrap).
 
-#### FR-28: Grading by two humans and an AI judge
-Three graders are used: **the author (Vượng), one other human grader (a classmate or a law student), and an AI judge.**
+#### FR-28: Grading by an AI judge, calibrated by the author
+Two graders are used (changed 2026-10-30; before that, three graders including a required second human): **an AI judge that grades the whole sample, and the author (Vượng), who grades a blind calibration sample.**
 **Consequences (testable):**
-- **Only human grades count as human grading.** "Hand grading" means the two humans and nobody else. Claude may assist with preparation but is never a grader and never counts in agreement figures. The AI judge comes from a third model family (different from the generator and from the Grounding Check) and is **never counted as human grading**; its agreement with the humans is reported separately.
-- **Volume:** Vượng grades at least 50–100 answers in Project 3 and 100+ in the thesis phase. The target is about 400 Claims, which is what claiming SM-1 ≤ 5% needs (§11).
-- **Second human grader:** required. Vượng finds one in weeks 1–2 and confirms by week 5 (OQ2). They grade an overlap of **at least 20% of the graded Claims** (about 80 of 400), **blind** to Vượng's grades, to the Rung and to the Grounding Check verdict.
+- **The AI judge is not human grading.** "Hand grading" means Vượng's own grades and nobody else's. The AI judge comes from a third model family (different from the generator and from the Grounding Check). It may be a Claude model if the Grounding Check model is not Claude. Its model id and rubric hash are logged with every verdict, and it is **never counted as human grading**. Reported figures say "AI-judged, human-calibrated on n Claims".
+- **Volume:** the AI judge grades about 400 Claims (about 80–100 answers) in Project 3 and 100+ answers in the thesis phase; 400 Claims is what claiming SM-1 ≤ 5% needs (§11). Vượng grades a calibration sample of **50–100 Claims** drawn from the same sample (floor 50, target 100).
+- **No second human grader (removed 2026-10-30; OQ2 closed).** Vượng grades the calibration sample **blind** to the AI judge's verdicts, to the Rung and to the Grounding Check verdict.
 - **Blinding:** all grading is blind to the Rung and to the Grounding Check verdict.
-- **Sampling:** the sample is drawn with a published seed and stratified by Answer Status; the overlap is drawn from the same sample with the same seed.
+- **Sampling:** the sample is drawn with a published seed and stratified by Answer Status; the calibration sample is drawn from the same sample with the same seed.
 - **Unit:** SM-1 grading is done per Claim, against the source Article text, not against the retrieved Chunks.
 - **Agreement figures, reported separately:**
-  1. **Human–human:** Cohen's kappa between the two humans on the overlap, with the overlap size (Claims) and a CI. It is computed before any disagreement is resolved. Disagreements are then settled by discussion for the final label `[ASSUMPTION]`.
-  2. **Human–AI:** agreement (percent and kappa) between the AI judge and the human grades, split into false-pass and false-fail.
-  3. **Human–Grounding Check:** agreement between the human grades and the runtime Grounding Check (the model-switch trigger is in addendum §B).
+  1. **Human–AI (the calibration figure):** agreement (percent and Cohen's kappa) between the AI judge and Vượng's grades on the calibration sample, with n and a CI, split into false-pass and false-fail. It is computed before any disagreement is looked at. Registered threshold for trusting the judge: kappa ≥ 0.6 `[ASSUMPTION: Landis–Koch "substantial"; owner to confirm]`.
+  2. **Human–Grounding Check:** agreement between Vượng's grades and the runtime Grounding Check on the same sample (the model-switch trigger is in addendum §B).
+  - **Claim rule:** SM-1 ≤ 5% is claimed only with about 400 AI-graded Claims, a calibration sample of at least 100 Claims and the registered calibration threshold met; otherwise SM-1 is reported with its CI and not claimed. Where Vượng and the AI judge disagree, the AI label stays in the SM-1 figure and the disagreement is counted in the false-pass/false-fail split; the report does not replace AI labels with human ones.
 - **Grading tool:** `eval/grading/` draws the seeded sample, writes a blind per-Claim file (CSV or JSON) and reads the grades back (addendum §E2).
 
 #### FR-29: Protect the Test Set
@@ -526,7 +528,7 @@ Three graders are used: **the author (Vượng), one other human grader (a class
 #### FR-33: Four evaluation tiers
 **Consequences (testable):**
 - **Smoke:** **24 questions** drawn **only from the Dev side**, stratified (for example ALQAC, unanswerable, version, compare, everyday, follow-up), with the id list frozen. It runs on every change. Retrieval-only smoke is free; LLM smoke runs only when generation, grounding or prompt code changes (FR-34). The current 50-question smoke file is redrawn.
-- **Dev:** all **527** questions on the Dev side after the re-split; LLM stages run on the 231-item Civil–Family slice (FR-39). Used for all tuning and for the full ladder at Rung milestones.
+- **Dev:** all **527** questions on the Dev side after the re-split; LLM stages run on the 231-item Civil–Family slice (FR-39). Used for all tuning and for the full Dev run at each reported comparison point (B0, V0, V3, V5; V1a, V1b and V2 run retrieval-only).
 - **Retrieval gate:** the **full Dev side (527 questions)**, scored for retrieval only (Recall@k, MRR; FR-12, FR-27), cheap enough to run on every change. This replaces the earlier "~780 questions" gate, a figure that traces to no file.
 - **Test:** the **Test side (1,039 questions)**, run **once**, retrieval included (FR-29); LLM stages run on the 441-item Civil–Family slice (FR-39).
 - Counts per tier and per stratum: Dev 527, Test 1,039, smoke 24; the per-stratum counts are recorded in the eval report and in `work/questions/README_eval_v2.md` (v3 update).
@@ -535,7 +537,7 @@ Three graders are used: **the author (Vượng), one other human grader (a class
 **Consequences (testable):**
 - **Stage cache:** the result of each stage (Question-Part split, query embedding, each retrieval leg, rerank, generate, ground) is cached under the key (config hash up to that stage, question id, corpus version). Changing a later stage does not repay the earlier ones. The cache sits inside the pipeline, is honored only for evaluation requests, and is off for the product and for latency runs.
 - **`stop_after=retrieve`:** an eval-only parameter on the same endpoint that ends the run after retrieval. The Question-Part split is cached (it is an LLM call), so a retrieval-only run makes **no LLM call**. The parameter cuts the pipeline and never changes its logic.
-- **Cadence:** retrieval-only on every change; LLM smoke only when generation or grounding code or prompts change; the full Dev ladder at Rung milestones; RAGAS only at milestones; Test once (addendum §E4).
+- **Cadence:** retrieval-only on every change; LLM smoke only when generation or grounding code or prompts change; the full Dev run at the reported comparison points; RAGAS only at milestones; Test once (addendum §E4).
 - **V5b reuses V5a:** V5b replays the drafts and verdicts V5a produced, so it makes no new model call.
 - **Scheduling and batching:** DeepSeek runs are scheduled off-peak where pricing allows; batch APIs are used only for judge and RAGAS calls.
 - Every run records its tier, cache hits and `cost_usd`.
@@ -595,7 +597,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - **Demo:** the UI states the backend-supplied corpus data date ("Dữ liệu pháp luật cập nhật đến …"; placeholder 01/10/2026, finalized ~2–3 weeks after the UI is reviewable — decided 2026-10-20). 2025-06-01 remains the evaluation reference date only. When a cited Document has a later amendment or successor recorded in the manifest, the answer shows that fact as a notice. A live corpus updated to today's law is a separate demo task and never changes the frozen evaluation set.
 - **Two scopes:**
   - **Retrieval-only evaluation (no LLM call):** every question of every domain, on both sides of the split (retrieval gate on the Dev side; Test once). It covers Recall@k, MRR, the date filter, the version-retrieval expectations of version items and the near-miss Articles of unanswerable items.
-  - **LLM evaluation (generation, grounding, judges):** the Civil–Family slice (`dan_su`, `hon_nhan_gia_dinh`) of each side. That slice must hold enough items in every trust stratum to report a usable CI: about 20–30 Test items each for unanswerable, partial, exception and version, and enough answerable items for about 400 human-graded Claims (SM-1). **Scoped exception (decided 2026-10-20):** SM-2 also runs on the unanswerable items outside the slice (Dev 27 / Test 39), so the refusal comparison uses all 63 Test items; the change is logged and recosted in addendum §E5. If an LLM metric turns out uninformative on this slice (for example too easy), items from other domains are added later, with the change logged.
+  - **LLM evaluation (generation, grounding, judges):** the Civil–Family slice (`dan_su`, `hon_nhan_gia_dinh`) of each side. That slice must hold enough items in every trust stratum to report a usable CI: about 20–30 Test items each for unanswerable, partial, exception and version, and enough answerable items for about 400 AI-graded Claims (SM-1). **Scoped exception (decided 2026-10-20):** SM-2 also runs on the unanswerable items outside the slice (Dev 27 / Test 39), so the refusal comparison uses all 63 Test items; the change is logged and recosted in addendum §E5. If an LLM metric turns out uninformative on this slice (for example too easy), items from other domains are added later, with the change logged.
 - **Verification:** every manifest date used by the date filter is checked against an official source (Công báo, vbpl.vn, quochoi.vn) or flagged `unofficial` in the manifest notes; the check scripts of FR-37 run on the frozen files.
 
 ## 6. Cross-Cutting NFRs
@@ -657,15 +659,15 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
     | 4 | FR-13 Cross-reference following | Per-Article Chunks keep exceptions together. SM-7 is reported at baseline |
     | 5 | FR-20 history list and old-answer replay UI | Only the current conversation is kept (server-side, per-user); RLS and account/conversation deletion stay |
     | 6 | "Polished" UI | A functional UI on default shadcn components that still works on a phone |
-    | 7 | RAGAS and human-grading volume | The minimum of 50 hand-graded answers (SM-1 ≤ 5% is then reported with its CI but not claimed, §11). RAGAS moves to the thesis phase |
+    | 7 | RAGAS and calibration volume | The calibration sample shrinks to the floor of 50 Claims; the AI judge still grades the whole sample (SM-1 ≤ 5% is then reported with its CI but not claimed, §11). RAGAS moves to the thesis phase |
     | 8 | B-thr and B-prompt (FR-38). They are not cut first: they are built after V5 runs, and cut only after items 1 to 7 | V5b is compared with V3 and B0 only. The report states that the cheap refusal baselines were not run |
 
   - **Never cut:**
     - V5a/V5b and SM-1 grading.
     - The Corpus with Citations and refusal.
     - The Dev Set and Unanswerable Set.
-    - At least five comparison points: B0, V0, V1a, hybrid (V2) and V5. A reduced set means no attribution between the Rungs that were skipped.
-  - Human grading and report writing run every week, not at the end.
+    - Four comparison points: B0, V0, V3 (hybrid search + RRF + rerank) and V5. A reduced set means no attribution between the Rungs that were skipped (changed from five points on 2026-10-30).
+  - Grading (AI judge, then Vượng's calibration) and report writing run every week, not at the end.
 - **UI quality bar:** the UI must be polished, attractive and easy to use, not a minimal prototype, unless slip item 6 is triggered. The UX spec is completed during planning, so the UI weeks only build.
 - **Known limitation, missing exceptions:** an answer can state a correct rule and omit an exception from an Article that was not retrieved, with every sentence still grounded. Mitigations are FR-2, FR-13 and FR-15. The residual rate is measured by SM-7 and reported, not eliminated.
 - **Corpus as issued:** the Corpus holds legal texts as originally issued, not consolidated. Demos state that answers follow the versions in the Corpus. BLDS 2005 and Luật HNGĐ 2000 are kept on purpose as version traps for SM-6. Because status is computed from dates (FR-37), the Luật An ninh mạng 2018, Luật Phòng, chống ma túy 2021 and Luật Viên chức 2010 files (replaced on 2026-07-01 by files the manifest labels distractor) are version traps for questions dated today and gold for questions dated before 2026-07-01.
@@ -686,7 +688,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 
 ### 9.1 In Scope: Project 3 (10 weeks)
 - The Corpus with legal-structure chunking, Effective Status and known exceptions (FR-1 to FR-4).
-- Rungs V0–V3, V5a and V5b, plus Baseline Arms B0, B-thr and B-prompt (§4, FR-38), with full evaluation (FR-24 to FR-30), including the confirmatory Test run.
+- Rungs V0–V3, V5a and V5b are built as presets. Reported with full evaluation (FR-24 to FR-30), including the confirmatory Test run: V0, V3, V5a and V5b, plus Baseline Arms B0, B-thr and B-prompt (§4, FR-38). V1a, V1b and V2 run only as Dev retrieval-only diagnostics.
 - Grounded answers, Citations, the Grounding Check, the Trust Summary and refusal, with status streaming (FR-10 to FR-17).
 - Version handling on explicit signals (FR-18) and minimal follow-ups (FR-19).
 - The full responsive UI, with user auth screens (register, verify email, login, forgot password, reset password, account), role-based landing (user → Q&A `/`; editor/admin → `/admin`), Admin sign-in (Supabase Auth) and text-PDF upload with mandatory metadata, the domain filter and server-side conversation history (FR-5, FR-6, FR-8, FR-9, FR-20 to FR-23a, FR-31), subject to the §7 slip order.
@@ -697,7 +699,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Version inference from event dates.
 - Table handling via vision LLM at ingest. Project 3 only measures the baseline on `probe_table`.
 - *Removed 2026-10-18:* Operator OCR of the 6 scanned Documents. They were replaced by text-layer copies in Project 3 (FR-1), and UJ-1 question 3 was given a new gap example.
-- Human grading extended to 100+ answers, and the separate thesis-phase Test experiment (FR-29).
+- Grading extended to 100+ answers (AI-judged, human-calibrated), and the separate thesis-phase Test experiment (FR-29).
 - Retrieval over the full question pool, including its Test side (retrieval-only — no second LLM run on the Test side; owner decision 2026-10-21). This belongs to the separate thesis-phase Test experiment on corpus v2 (FR-29), so the Project 3 rule that Test retrieval runs once is not broken.
 - A small user comprehension check of the Trust Summary, with about 5 citizens.
 - **Generality check on a university's academic regulations** (quy chế đào tạo, student handbook), with about 20 self-written Questions. It tests the claim that the method applies to any organization's normative documents. These are structured in Chương/Điều like law.
@@ -739,8 +741,8 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 **Primary**
 - **SM-1 Unsupported-claim rate:** ≤ 5% of displayed Claims are unsupported by the source Article they cite.
   - **Per Claim, not per answer,** which gives hundreds of graded units. The per-answer rate is reported as secondary.
-  - **Graded independently of the runtime Grounding Check:** by blind grading of the two human graders against the source Article text (FR-28). A judge model from a third family grades the same Claims, and its agreement with the humans is reported separately; it never counts as human grading.
-  - **Sample size:** about 400 human-graded Claims are needed to claim ≤ 5%. For example, 11 unsupported in 400 (2.75%) has a Wilson upper bound of about 4.9%. With about 250 Claims (50 answers) the upper bound stays above 5%, so SM-1 is reported with its CI and not claimed.
+  - **Graded independently of the runtime Grounding Check:** by blind grading of a judge model from a third family against the source Article text (FR-28). Vượng grades a blind calibration sample of the same Claims, and the human–AI agreement is reported with the figure; the judge never counts as human grading.
+  - **Sample size:** about 400 AI-graded Claims, with the calibration threshold met, are needed to claim ≤ 5%. For example, 11 unsupported in 400 (2.75%) has a Wilson upper bound of about 4.9%. With about 250 Claims (50 answers) the upper bound stays above 5%, so SM-1 is reported with its CI and not claimed.
   - **Reported jointly with SM-12** (claim recall), so that V5b cannot win by deleting Claims.
   - **Context:**
     - Commercial legal research tools (Lexis+ AI, Westlaw AI-Assisted Research, Ask Practical Law AI) hallucinate in 17–33% of responses, counting incorrect or misgrounded answers [R1].
@@ -772,7 +774,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 **Secondary**
 - **SM-7 Exception omission rate** on comparison questions. Reported, with no target in Project 3 `[ASSUMPTION]`. Validates FR-13 and FR-15.
 - **SM-8 Answer accuracy:** reported only, overall and per Answer Status bucket. This is how Partially grounded is evaluated.
-- **SM-9 Ablation delta:** paired differences per Rung and against B0 and B2, with each Rung's cost in latency, tokens and complexity. B1 is reported separately as a case study.
+- **SM-9 Ablation delta:** paired differences between the reported comparison points (chain V0, V3, V5a, V5b) and against B0, with each point's cost in latency, tokens and complexity. B1 is reported separately as a case study.
 - **SM-10 Question Part split and Claim-to-Part attribution quality:** reported, computed against the per-part gold of FR-36 (addendum §E2). Validates FR-11.
 - **SM-11 False gap rate:** the share of answerable Question Parts that receive a Gap Statement. Validates FR-17.
 - **SM-12 Claim recall (completeness):** the share of gold-answer facts retained in the displayed answer. It is reported before V5b (on the V5a drafts) and after, so the effect of deletion is visible.
@@ -787,7 +789,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - **Proportions:** Wilson 95% CIs. **Differences between Rungs or arms:** paired bootstrap CIs, resampled by question (by Article cluster for retrieval).
 - **Zero events:** reported as "0/N, upper bound ≈ 3/N (rule of three)", for example 0 of 30 version-trap citations is an upper bound of about 10%.
 - **Strata:** per-stratum results (version, compare/exception, partial, follow-up, paraphrase) are descriptive and are not used to rank adjacent Rungs; only the trust metrics pooled over a tier and the retrieval gate support comparisons.
-- **Claim thresholds:** SM-1 ≤ 5% is claimed only with about 400 human-graded Claims. SM-2 is claimed as a result with its CI, not as a gate.
+- **Claim thresholds:** SM-1 ≤ 5% is claimed only with about 400 AI-graded Claims and the calibration threshold met. SM-2 is claimed as a result with its CI, not as a gate.
 
 **References** (from `research/academic-lit-rag-trust-benchmarks-2026-10-14/research.md`)
 - [R1] Magesh, Surani, Dahl, Suzgun, Manning, Ho. "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools." arXiv:2405.20362 (JELS 2025).
@@ -799,8 +801,8 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 ## 12. Open Questions
 
 1. **Schedule detail:** with a crude V5 due by week 5 and feature freeze at week 8, the epics need a day-level estimate per epic, with a ±50% contingency. *(Input for epics.)*
-2. **Second human grader (required):** a classmate or a law student who grades the blind overlap and makes Cohen's kappa possible (FR-28). Vượng looks in weeks 1–2 and confirms by week 5.
-3. **Vietnamese keyword search: resolved 2026-10-16.** underthesea word segmentation, through one function used at ingest and at query time, with NFC normalization (addendum §A). `V2_syl` is the syllable-token Dev run (§4).
+2. **Second human grader: removed 2026-10-30.** The AI judge grades the whole sample and Vượng grades a blind calibration sample of 50–100 Claims (FR-28). OQ2 is closed.
+3. **Vietnamese keyword search: resolved 2026-10-16.** underthesea word segmentation, through one function used at ingest and at query time, with NFC normalization (addendum §A). The syllable-token run `V2_syl` was removed on 2026-10-30 (§4).
 4. **Storage math** (NFR-4): confirm the embedding size and type against the Supabase 500 MB and Qdrant 1 GB RAM limits.
 5. **Corpus re-review:** a second review of the Corpus after the architecture is locked, before the first corpus version is frozen (FR-3). `civil_review.xlsx` is pending. The currency audit of 2026-10-16 (`work/reports/07_corpus_currency_audit.md`) proposed effective and expiry dates and `replaced_by`; these are now in `manifest.csv` for all 49 rows (`effective_date` on every row, `expiry_date` only where the Document has ended, `replaced_by` on 17 rows) and the dates were audited on 2026-10-18 (A1/A2 summaries). One recorded exception: `100/2015/QH13` keeps its nominal text window (2016-07-01 to 2017-12-31, `effective_status = superseded_text`), because the original text never took effect; no evaluation item cites it.
 6. **The 6 scanned files: resolved 2026-10-18.** Replaced by text-layer copies (FR-1); no OCR. The deferred questions (sup-008, sup-021…) and the Unanswerable Set are re-checked against the new texts before the freeze.
@@ -839,9 +841,9 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - FR-27 — the short/long free-text threshold is set after V0.
 - FR-30 — the near-duplicate threshold (token Jaccard ≥ 0.85), merging of repeated topics, and **63** unanswerable items on the Test side (**24** in the Civil–Family LLM slice); FR-36 — the target counts (paraphrase target ≈ 60; frozen **58** whole-set, **32** in the Civil–Family slice).
 - FR-33 — smoke is 24 Dev questions; tier counts are 527 Dev / 1,039 Test (Civil–Family LLM slice 231 / 441).
-- FR-28 — disagreements between the two humans are settled by discussion after kappa is computed; the overlap is at least 20% of graded Claims.
-- FR-27 — key-fact correctness is checked by a human where the script and the AI judge disagree; a Claim counts as unsupported for SM-1 when graded unsupported or contradicted.
-- §4 — word segmentation is used from V2 on, and the V2_syl run uses syllable tokens.
+- FR-28 — the calibration sample is 50–100 Claims; the trust threshold kappa ≥ 0.6 is an assumption for the owner to confirm (changed 2026-10-30).
+- FR-27 — where the script and the AI judge disagree on key-fact correctness, the AI judge decides and the disagreement count is reported; a Claim counts as unsupported for SM-1 when graded unsupported or contradicted.
+- §4 — word segmentation is used from V2 on (the V2_syl run was removed 2026-10-30).
 - §7 — the model bake-offs finish by the end of week 2.
 - §7 — the 2:1 error cost is a design choice.
 - §8 — a person can ask the Operator to delete a logged Question, and the pipeline log retention.
@@ -852,6 +854,19 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Removal of Basic Mode (non-legal upload handling) — it existed only for end-user uploads, and Admin uploads require a document number.
 
 ## 14. Changelog
+
+- **2026-10-30 (b) — grading mechanism changed to an AI judge calibrated by the author** (owner decision; `sprint-change-proposal-2026-10-30-grading.md`).
+  - **FR-28:** the AI judge (third model family, may be Claude if the Grounding Check is not Claude) grades the whole sample of about 400 Claims; Vượng grades a blind calibration sample of 50–100 Claims and Cohen's kappa human–AI is reported (n, CI, false-pass/false-fail). The required second human and the human–human kappa are removed; OQ2 is closed. Results are labelled "AI-judged, human-calibrated on n Claims".
+  - **SM-1:** claimed ≤ 5% only with about 400 AI-graded Claims and kappa ≥ 0.6 `[ASSUMPTION]`.
+  - **Slip item 7:** the calibration sample shrinks to 50 Claims; the judge still grades everything.
+  - Updated: glossary, FR-27 citation check, FR-28, §9.1 sample line, §7 slip 7 and weekly line, §9.2, SM-1, §11 thresholds, §12 item 2, §13, this log.
+
+- **2026-10-30 — evaluation protocol reduced to four comparison points** (owner decision; see `sprint-change-proposal-2026-10-30.md`).
+  - **Reported points on Test:** B0, V0, V3, V5 (was B0, V0, V1a, V2, V5). Pairs: adjacent in V0, V3, V5a, V5b; each against B0; V5b against B-thr and B-prompt.
+  - **V1a, V1b, V2:** kept as presets, Dev retrieval-only diagnostics, descriptive.
+  - **Removed:** Baseline Arm B2, the `V2_syl` run, the V1a feature-off run (`V1a_nofeat`). Presets 17 → 14; Test configurations 13 → 7.
+  - **Unchanged:** V5a/V5b, SM-1 grading, B-thr, B-prompt, B1, product scope, RAGAS at milestones only. The §E5 budget is not recomputed; it is re-estimated at the week-4 checkpoint (OQ10).
+  - Updated: §1 evidence row, UJ-3, glossary, §4 (protocol note, rung tags, B2, extra runs, V2 bullets, pairs), §7 never-cut, §9.1, FR-33 Dev wording, SM-9, §12 item 3, §13.
 
 - **2026-10-20 — owner decisions from the epic-review session.** FR-6 metadata gains document type (loại văn bản) and issue date (ngày ban hành) as mandatory fields plus two optional test questions feeding the per-document search-check badge (`doc_search_checks`); account deletion uses the Supabase Auth service-role flow (FR-20); the FR-18 clarifying question is designed as a terminal `clarify` event (architecture AD-3/Contract); §13 FR-18 assumption corrected to the 2026-10-18 rule (a supplied `question_date` never switches off explicit old-law signals); UJ-1 resolution line updated to server-side history; git-repository references updated (repo exists since 2026-10-19, OQ15 resolved); the UI demo data date is deferred ~2–3 weeks (backend-supplied corpus build date; placeholder 01/10/2026); SM-2 scope decided: all 63 Test unanswerable items (scoped exception to the FR-39 Civil–Family LLM scope, recost ≈ 5 USD in addendum §E5).
 
