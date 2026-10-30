@@ -67,8 +67,8 @@ development_status:
   3-1-model-ports-adapters-week-2-model-selection: backlog
   3-2-rungconfig-presets-prompt-files-config-hash: backlog
   3-3-v0-pipeline-end-to-end-article-mode-scoring-week-4-checkpoin: backlog
-  3-4-v1a-v1b-layouts-question-date-window-domain-filter: backlog
-  3-5-v2-hybrid-retrieval-bm25-validation: backlog
+  3-4-layout-selection-question-date-window-domain-filter: backlog
+  3-5-hybrid-retrieval-bm25-validation: backlog
   3-6-v3-rerank-degraded-mode-refusal-gate-status-compute: backlog
   3-7-grounding-check-v5a-observe: backlog
   3-8-v5b-compose-answer-status-citations-trust-summary-refusal: backlog

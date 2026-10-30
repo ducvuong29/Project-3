@@ -32,7 +32,7 @@ This PRD defines what the product must do for its users and how success is measu
 | **Is not** | A legal chatbot competing on coverage or data freshness with commercial products |
 | **Is** | An open-source, measured prototype of trustworthy RAG, plus a public evaluation set that can measure the honesty of any Vietnamese legal Q&A system |
 | **Who benefits** | **Citizens** learn which parts of an answer to trust. **Organizations** building RAG on their own normative documents get a method and measuring tools. **Researchers** get a Vietnamese honesty evaluation set |
-| **Evidence** | The cumulative Ablation Ladder reduced to four reported comparison points (B0, V0, V3, V5; V1a, V1b and V2 are Dev retrieval-only diagnostics), with numbers for each; a comparison with a commercial system (manual case study) on the same questions (§4) |
+| **Evidence** | The cumulative Ablation Ladder reduced to four reported comparison points (B0, V0, V3, V5), with numbers for each; a comparison with a commercial system (manual case study) on the same questions (§4) |
 
 **How it works for a citizen.** The guest home is public: it shows the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the ✅/⚠️/❌ legend. To ask a question, a citizen signs in with an account (email + password) and searches the Corpus of Documents that logged-in Admins have uploaded with accountable metadata, optionally narrowing the search to one legal domain. The citizen web app is the **demonstrator** of the method.
 - Every sentence that states a legal rule carries a Citation to the exact Article and Clause the system verified.
@@ -93,8 +93,8 @@ This PRD defines what the product must do for its users and how success is measu
   - Realizes FR-5, FR-6, FR-8, FR-9 and FR-14.
 
 - **UJ-3. Vượng runs a Rung of the Ablation Ladder and reads its tradeoff.**
-  - Vượng, as Operator, implements V2 and runs the eval harness on the Dev Set against the frozen corpus version, through the same endpoint the UI calls.
-  - He compares the run with the previous reported Rung (for V2 on the Dev retrieval gate, V1b) in one table. It shows paired metric differences with confidence intervals, plus the cost of each Rung.
+  - Vượng, as Operator, implements V3 and runs the eval harness on the Dev Set against the frozen corpus version, through the same endpoint the UI calls.
+  - He compares the run with the previous reported Rung (V0) in one table. It shows paired metric differences with confidence intervals, plus the cost of each Rung.
   - The run record goes into the report. The Test Set stays untouched.
   - Realizes FR-24 through FR-30.
 
@@ -146,15 +146,12 @@ This PRD defines what the product must do for its users and how success is measu
 
 The ladder is **cumulative**. Each Rung adds one component to the previous Rung. Secondary factors that change with it are listed per Rung in `addendum.md` §C, for example chunk count, context tokens, candidate pool size and prompt changes. Differences between Rungs are reported as **paired** comparisons on the same questions (McNemar or bootstrap) with 95% CIs, not just as raw deltas.
 
-**Reporting protocol (owner decision 2026-10-30).** Four comparison points are reported on the Test Set: **B0, V0, V3 and V5** (V5 = V5a observe and V5b enforce). V3 is the "advanced retrieval" point: per-Article Chunks with breadcrumb, hybrid dense + BM25 search fused by RRF, and reranking. V1a, V1b and V2 stay as presets but are **Dev-only, retrieval-only diagnostics** (no LLM call, not run on the Test Set, descriptive, no pre-registered pair). Reason: with 63 Test unanswerable items (CI ≈ ±9) adjacent-Rung differences cannot be resolved, and the effect of hybrid search, RRF and reranking is documented in the literature; the thesis claim is V5. The report states that the retrieval gain is not attributed to individual components.
+**Reporting protocol (owner decision 2026-10-30).** Four comparison points are reported on the Test Set: **B0, V0, V3 and V5** (V5 = V5a observe and V5b enforce). V3 is the "advanced retrieval" point: per-Article Chunks with breadcrumb, hybrid dense + BM25 search fused by RRF, and reranking. **V1a, V1b and V2 were removed** (second reduction, 2026-10-30): they existed only to attribute small gains to single components, which is not measured anymore, so they are not built, indexed or maintained. Reason: with 63 Test unanswerable items (CI ≈ ±9) adjacent-Rung differences cannot be resolved, and the effect of hybrid search, RRF and reranking is documented in the literature; the thesis claim is V5. The report states that the gain of V3 over V0 is not attributed to individual components.
 
 | Rung | Adds | Phase |
 |---|---|---|
 | V0 | Fixed-size chunks, vector search only | Project 3 |
-| V1a | One Chunk per Article | Project 3. Dev retrieval-only diagnostic; the per-Article chunking itself is never cut |
-| V1b | Hierarchy breadcrumb on each Chunk | Project 3. Dev retrieval-only diagnostic |
-| V2 | Hybrid search in Qdrant: dense vector + one BM25 sparse vector (client-side saturated TF with length normalization, Qdrant `idf` modifier, addendum §A2), fused by RRF. Replaces the former V2a and V2b (merged 2026-10-16) | Project 3. Dev retrieval-only diagnostic |
-| V3 | Reranking | Project 3. **Reported comparison point** (advanced retrieval) |
+| V3 | One Chunk per Article with hierarchy breadcrumb (long Articles split by Clause, tiny ones merged); hybrid search in Qdrant: dense vector + one BM25 sparse vector (client-side saturated TF with length normalization, Qdrant `idf` modifier, addendum §A2), fused by RRF; reranking. Replaces the former V1a, V1b, V2 (removed 2026-10-30) and V2a/V2b (merged 2026-10-16) | Project 3. **Reported comparison point** (advanced retrieval) |
 | V4 | Query rewrite, including follow-ups | **Thesis phase** |
 | V5a | Grounding Check run on the same draft answers, observing only (nothing removed) | Project 3. **Never cut** |
 | V5b | Claim removal, Gap Statements, Answer Status, refusal | Project 3. **Never cut** |
@@ -169,19 +166,19 @@ The ladder is **cumulative**. Each Rung adds one component to the previous Rung.
 - **Extra arm, local reranker:** a locally run Vietnamese reranker (e.g. AITeamVN/Vietnamese_Reranker) is tried as an extra arm next to V3. **The main Rungs use the product's own rerank API.** The local reranker is never part of the live system.
 - **Features per Rung:** each production feature is switched on at the earliest Rung where it can run, and stays on from there. V5a and V5b therefore measure the Grounding Check alone.
   - FR-11 part splitting and FR-15 exception prompting are on from V0.
-  - FR-13 Cross-references and FR-18 version selection are on from V1a.
+  - FR-13 Cross-references and FR-18 version selection are on from V3.
   - ~~One extra Dev run at V1a with FR-13 and FR-18 off~~ — removed 2026-10-30. FR-13 and FR-18 were pre-cut on 2026-10-22 (slip items 3 and 4), so there is no feature difference left to isolate.
   - Results are reported per question stratum (version-trap, comparison/exception, ALQAC).
   - Details are in addendum §C, and the feature settings are logged per run.
 - **Follow-ups:** V4 was moved to the thesis phase to make room for the full UI in Project 3. Until it lands, follow-up questions use the minimal handling in FR-19.
 - **Domain filter (FR-31):** left at "Tất cả" in every Rung and Baseline Arm run.
-- **V2 is one merged Rung (decision 2026-10-16).**
+- **Hybrid retrieval is part of V3 (V2a/V2b merged 2026-10-16; merged into V3 2026-10-30).**
   - It has one sparse vector, `sparse_bm25`. The raw-count (TF-IDF) leg and the second sparse vector (`sparse_tf`) are removed.
-  - Word segmentation (underthesea) is used on the sparse leg from V2 on and is not a separate Rung.
-  - **Honest attribution:** V1b → V2 is **not** a one-component change. It bundles the sparse leg, RRF fusion and (on the sparse leg) word segmentation. The report says so and does not credit the gain to BM25 alone `[tradeoff: one Rung and one sparse vector fewer, in exchange for finer attribution]`.
-  - **`V2_syl` removed 2026-10-30.** The flag-only Dev run that replaced underthesea with syllable tokens is no longer run; word segmentation stays bundled in V2 and V3, and the report states that its effect is not isolated. The `syllable` tokenizer value remains a `RungConfig` option.
+  - Word segmentation (underthesea) is used on the sparse leg from V3 on and is not a separate Rung.
+  - **Honest attribution:** V0 → V3 is **not** a one-component change. It bundles per-Article chunking with breadcrumb, the sparse leg, RRF fusion, word segmentation on the sparse leg, reranking and the question-date window. The report says so and does not credit the gain to any single component `[tradeoff: one Rung and one sparse vector fewer, in exchange for finer attribution]`.
+  - **`V2_syl` removed 2026-10-30.** The flag-only Dev run that replaced underthesea with syllable tokens is no longer run; word segmentation stays bundled in V3, and the report states that its effect is not isolated. The `syllable` tokenizer value remains a `RungConfig` option.
   - The old V2a (Postgres full text) and V2b (SQL BM25) are retired. No earlier figure is comparable.
-- **Comparison pairs, fixed in advance (changed 2026-10-30):** adjacent Rungs in the reduced chain V0, V3, V5a, V5b; each of V0, V3, V5a and V5b against B0; and V5b against B-thr and against B-prompt (FR-38). No other pair is tested on the Test Set. V1a, V1b and V2 appear only in Dev retrieval-gate tables, descriptively.
+- **Comparison pairs, fixed in advance (changed 2026-10-30):** adjacent Rungs in the reduced chain V0, V3, V5a, V5b; each of V0, V3, V5a and V5b against B0; and V5b against B-thr and against B-prompt (FR-38). No other pair is tested on the Test Set. V1a, V1b and V2 no longer exist (removed 2026-10-30).
 
 ## 5. Features
 
@@ -528,7 +525,7 @@ Two graders are used (changed 2026-10-30; before that, three graders including a
 #### FR-33: Four evaluation tiers
 **Consequences (testable):**
 - **Smoke:** **24 questions** drawn **only from the Dev side**, stratified (for example ALQAC, unanswerable, version, compare, everyday, follow-up), with the id list frozen. It runs on every change. Retrieval-only smoke is free; LLM smoke runs only when generation, grounding or prompt code changes (FR-34). The current 50-question smoke file is redrawn.
-- **Dev:** all **527** questions on the Dev side after the re-split; LLM stages run on the 231-item Civil–Family slice (FR-39). Used for all tuning and for the full Dev run at each reported comparison point (B0, V0, V3, V5; V1a, V1b and V2 run retrieval-only).
+- **Dev:** all **527** questions on the Dev side after the re-split; LLM stages run on the 231-item Civil–Family slice (FR-39). Used for all tuning and for the full Dev run at each reported comparison point (B0, V0, V3, V5).
 - **Retrieval gate:** the **full Dev side (527 questions)**, scored for retrieval only (Recall@k, MRR; FR-12, FR-27), cheap enough to run on every change. This replaces the earlier "~780 questions" gate, a figure that traces to no file.
 - **Test:** the **Test side (1,039 questions)**, run **once**, retrieval included (FR-29); LLM stages run on the 441-item Civil–Family slice (FR-39).
 - Counts per tier and per stratum: Dev 527, Test 1,039, smoke 24; the per-stratum counts are recorded in the eval report and in `work/questions/README_eval_v2.md` (v3 update).
@@ -611,7 +608,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
   - Claims are checked in one structured Grounding Check call per answer where possible.
 - **NFR-3 Cost:** the product runs on free tiers for hosting, database and search index (Vercel, Google Cloud Run free tier, which needs a billing account, Supabase and Qdrant Cloud), plus pay-per-use model APIs. The model API budget for Project 3 is about 20–30 USD (addendum §B). The optimized evaluation plan comes to ≈ 27–33 USD including a 25% reserve, against ≈ 60–75 USD unoptimized (addendum §E5, estimates), which is why the cost-controlled runner (FR-34) is needed. Batch evaluation runs off-peak where pricing allows.
 - **NFR-4 Storage and index capacity:**
-  - **Measured 2026-10-15:** the Corpus has 4,647 Articles (≈ Chunks at V1a; perhaps 6–8k if long Articles are split by Clause). The earlier estimate of 15–25k was 3–5× too high.
+  - **Measured 2026-10-15:** the Corpus has 4,647 Articles (≈ Chunks at V3; perhaps 6–8k if long Articles are split by Clause). The earlier estimate of 15–25k was 3–5× too high.
   - Chunk text and embeddings are stored in Supabase, the source of truth. Qdrant Cloud free tier (1 GB RAM, 4 GB disk) holds only the search index.
   - Estimate `[ASSUMPTION]`: at 1024 dimensions, the dense vectors for 6–8k Chunks are about 25–35 MB raw, so Qdrant has large headroom. The 3072-dimension variant tested in the bake-off is about three times that and should still fit. Supabase must hold the same embeddings plus Chunk text within its 500 MB database limit.
   - Only Admins upload, so no per-user quota is needed. FR-6 rejects an upload when storage is full.
@@ -643,11 +640,11 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
     | 2 | Model bake-offs finished: embedding, rerank, generator, Grounding Check model `[ASSUMPTION: end of week 2, from "weeks 1–2"]`. The Dev/Test re-split by Article cluster is done before the first reported number (FR-30) |
     | 4 | V0 runs end to end on the Dev Set. Per-stage latency, p50/p95 and token counts per question are measured, and the latency targets and the cost table are updated (NFR-2, addendum §E5) |
     | 5 | A crude V5 (V5a + V5b) runs end to end on 20 Dev questions |
-    | 6 | Hybrid search (V2) runs in Qdrant; its BM25 weights are validated against `bm25s`, and index size and query latency are recorded (addendum §A2) |
+    | 6 | Hybrid search (inside V3) runs in Qdrant; its BM25 weights are validated against `bm25s`, and index size and query latency are recorded (addendum §A2) |
     | 8 | **Feature freeze** |
     | 9–10 | Grading, the Test run and writing only |
 
-  - **V2 validation (the old V2b timebox no longer applies):** V2a and V2b are merged, so there is no separate BM25 Rung to slip. The client-side BM25 weights are validated against `bm25s` at week 6; if the ranking does not agree, the report documents the difference (architecture, Open Issues).
+  - **BM25 validation (the old V2b timebox no longer applies):** V2a and V2b are merged into V3's hybrid retrieval, so there is no separate BM25 Rung to slip. The client-side BM25 weights are validated against `bm25s` at week 6; if the ranking does not agree, the report documents the difference (architecture, Open Issues).
   - **Slip order.** Cut first whatever matters least to the core claim (grounded answers, honest refusal) and to the demo:
 
     | # | Cut or shrink | What remains |
@@ -688,7 +685,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 
 ### 9.1 In Scope: Project 3 (10 weeks)
 - The Corpus with legal-structure chunking, Effective Status and known exceptions (FR-1 to FR-4).
-- Rungs V0–V3, V5a and V5b are built as presets. Reported with full evaluation (FR-24 to FR-30), including the confirmatory Test run: V0, V3, V5a and V5b, plus Baseline Arms B0, B-thr and B-prompt (§4, FR-38). V1a, V1b and V2 run only as Dev retrieval-only diagnostics.
+- Rungs V0, V3, V5a and V5b, plus Baseline Arms B0, B-thr and B-prompt (§4, FR-38), with full evaluation (FR-24 to FR-30), including the confirmatory Test run.
 - Grounded answers, Citations, the Grounding Check, the Trust Summary and refusal, with status streaming (FR-10 to FR-17).
 - Version handling on explicit signals (FR-18) and minimal follow-ups (FR-19).
 - The full responsive UI, with user auth screens (register, verify email, login, forgot password, reset password, account), role-based landing (user → Q&A `/`; editor/admin → `/admin`), Admin sign-in (Supabase Auth) and text-PDF upload with mandatory metadata, the domain filter and server-side conversation history (FR-5, FR-6, FR-8, FR-9, FR-20 to FR-23a, FR-31), subject to the §7 slip order.
@@ -807,7 +804,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 5. **Corpus re-review:** a second review of the Corpus after the architecture is locked, before the first corpus version is frozen (FR-3). `civil_review.xlsx` is pending. The currency audit of 2026-10-16 (`work/reports/07_corpus_currency_audit.md`) proposed effective and expiry dates and `replaced_by`; these are now in `manifest.csv` for all 49 rows (`effective_date` on every row, `expiry_date` only where the Document has ended, `replaced_by` on 17 rows) and the dates were audited on 2026-10-18 (A1/A2 summaries). One recorded exception: `100/2015/QH13` keeps its nominal text window (2016-07-01 to 2017-12-31, `effective_status = superseded_text`), because the original text never took effect; no evaluation item cites it.
 6. **The 6 scanned files: resolved 2026-10-18.** Replaced by text-layer copies (FR-1); no OCR. The deferred questions (sup-008, sup-021…) and the Unanswerable Set are re-checked against the new texts before the freeze.
 7. **50 MB uploads vs request limits:** the Vercel request body limit (4.5 MB) and the Cloud Run request size limit both apply, so architecture must define a direct-to-storage upload and a background processing path (addendum §D). The limit may be lowered later. The largest seed file is about 25 MB.
-8. **BM25 for V2 (formerly V2b): superseded 2026-10-16.** The self-built SQL BM25 (addendum §A1) is replaced by client-side BM25 weighting in Qdrant (addendum §A2). It must be validated against `bm25s` on the Dev Set.
+8. **BM25 in V3 (formerly V2b): superseded 2026-10-16.** The self-built SQL BM25 (addendum §A1) is replaced by client-side BM25 weighting in Qdrant (addendum §A2). It must be validated against `bm25s` on the Dev Set.
 9. **Model quality for Vietnamese:** to be decided by the bake-offs in weeks 1–2.
 10. **Token and cost model:** estimated per Rung per question in addendum §E5; the token assumptions are measured at the week-4 checkpoint and the table is then updated.
 11. **Freeze timing and eval Document set: partly resolved 2026-10-18.** The eval set describes the law as of 2025-06-01 and uses all 49 manifest Documents, including the repealed ones kept as version traps (FR-39). Still open: the freeze date itself, before the first V5 run. Owner: Vượng.
@@ -843,7 +840,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - FR-33 — smoke is 24 Dev questions; tier counts are 527 Dev / 1,039 Test (Civil–Family LLM slice 231 / 441).
 - FR-28 — the calibration sample is 50–100 Claims; the trust threshold kappa ≥ 0.6 is an assumption for the owner to confirm (changed 2026-10-30).
 - FR-27 — where the script and the AI judge disagree on key-fact correctness, the AI judge decides and the disagreement count is reported; a Claim counts as unsupported for SM-1 when graded unsupported or contradicted.
-- §4 — word segmentation is used from V2 on (the V2_syl run was removed 2026-10-30).
+- §4 — word segmentation is used from V3 on (the V2_syl run was removed 2026-10-30).
 - §7 — the model bake-offs finish by the end of week 2.
 - §7 — the 2:1 error cost is a design choice.
 - §8 — a person can ask the Operator to delete a logged Question, and the pipeline log retention.
@@ -854,6 +851,8 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Removal of Basic Mode (non-legal upload handling) — it existed only for end-user uploads, and Admin uploads require a document number.
 
 ## 14. Changelog
+
+- **2026-10-30 (c) — V1a, V1b and V2 removed** (owner decision; `sprint-change-proposal-2026-10-30-b.md`). The ladder is V0, V3, V4 (thesis phase), V5a, V5b. V3 now carries per-Article chunking with breadcrumb, hybrid + RRF and reranking. Presets 17 → 11. The seed Corpus builds two chunk sets (`fixed`, `article_bc`). FR-13/FR-18 (`version_select`) are on from V3. Updated: §1 evidence, UJ-3, §4 (protocol note, ladder table, features per Rung, V2 bullets, pairs), §9.1, §7 week 6 and BM25 validation, §9.2 scope, §12 item 8, §13. This supersedes the "Dev retrieval-only diagnostic" wording of the entry below.
 
 - **2026-10-30 (b) — grading mechanism changed to an AI judge calibrated by the author** (owner decision; `sprint-change-proposal-2026-10-30-grading.md`).
   - **FR-28:** the AI judge (third model family, may be Claude if the Grounding Check is not Claude) grades the whole sample of about 400 Claims; Vượng grades a blind calibration sample of 50–100 Claims and Cohen's kappa human–AI is reported (n, CI, false-pass/false-fail). The required second human and the human–human kappa are removed; OQ2 is closed. Results are labelled "AI-judged, human-calibrated on n Claims".

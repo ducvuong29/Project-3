@@ -141,18 +141,15 @@ Computation and sample-size rules (formulas in addendum §E2): gold `answerabili
 
 ### Ablation Ladder and Baseline Arms (PRD §4)
 
-The ladder is cumulative; each Rung adds one component to the previous Rung; differences are reported as paired comparisons on the same questions (McNemar or bootstrap, 95% CIs). The domain filter stays "Tất cả" in every Rung and Baseline Arm run. Production features switch on at the earliest Rung where they can run and stay on from there (FR-11/FR-15 from V0; FR-13/FR-18 from V1a; B0 has FR-11/FR-15 only), so V5a/V5b measure the Grounding Check alone.
+The ladder is cumulative; each Rung adds one component to the previous Rung; differences are reported as paired comparisons on the same questions (McNemar or bootstrap, 95% CIs). The domain filter stays "Tất cả" in every Rung and Baseline Arm run. Production features switch on at the earliest Rung where they can run and stay on from there (FR-11/FR-15 from V0; FR-13/FR-18 from V3; B0 has FR-11/FR-15 only), so V5a/V5b measure the Grounding Check alone.
 
-**Reporting protocol (owner decision 2026-10-30):** four comparison points are reported on the Test Set — **B0, V0, V3, V5** (V5a and V5b). V1a, V1b and V2 stay as presets but run only as **Dev retrieval-only diagnostics** (no LLM call, no Test run, descriptive). `V2_syl`, `V1a_nofeat` and B2 are removed; presets 17 → 14; Test configurations 13 → 7.
+**Reporting protocol (owner decision 2026-10-30):** four comparison points are reported on the Test Set — **B0, V0, V3, V5** (V5a and V5b). **V1a, V1b and V2 are removed** (second reduction, same day), together with `V2_syl`, `V1a_nofeat` and B2; V3 carries per-Article chunks with breadcrumb, hybrid BM25 + RRF and rerank; presets 17 → 11; Test configurations 13 → 7; the seed builds two chunk sets (`fixed`, `article_bc`).
 
 | Rung/Arm | Adds | Phase |
 |---|---|---|
 | B0 | closed-book: no retrieval (shows model memory) | Project 3 |
 | V0 | fixed-size chunks, vector search only | Project 3 (never cut) |
-| V1a | one Chunk per Article (long split by Clause, tiny merged) | Project 3 (Dev retrieval-only diagnostic; the per-Article chunking itself is never cut) |
-| V1b | hierarchy breadcrumb on each Chunk | Project 3 (Dev retrieval-only diagnostic) |
-| V2 | hybrid Qdrant: dense + one BM25 sparse vector (`sparse_bm25`), RRF fusion; bundles the sparse leg, fusion and underthesea word segmentation (stated in the report; segmentation is not isolated — `V2_syl` removed 2026-10-30) | Project 3 (Dev retrieval-only diagnostic) |
-| V3 | rerank API | Project 3 (reported comparison point: advanced retrieval) |
+| V3 | one Chunk per Article with hierarchy breadcrumb (long split by Clause, tiny merged); hybrid Qdrant: dense + one BM25 sparse vector (`sparse_bm25`), RRF fusion, underthesea word segmentation on the sparse leg; rerank API. Replaces V1a, V1b and V2 (removed 2026-10-30); the report states that the gain over V0 is not attributed to single components | Project 3 (reported comparison point: advanced retrieval) |
 | V4 | query rewrite incl. follow-ups | Thesis phase |
 | V5a | Grounding Check observing only (nothing removed) | Project 3 (never cut) |
 | V5b = prod | Claim removal, Gap Statements, Answer Status, refusal | Project 3 (never cut) |
@@ -160,11 +157,11 @@ The ladder is cumulative; each Rung adds one component to the previous Rung; dif
 | B_thr | V3 + refusal gate on the top reranked score (FR-38) | Project 3 |
 | B_prompt | V3 + abstention prompt, grounding off (FR-38) | Project 3 |
 
-Fixed comparison pairs (no other pair is tested on the Test Set; changed 2026-10-30): adjacent points in the chain V0, V3, V5a, V5b; each of V0, V3, V5a and V5b against B0; V5b against B_thr and against B_prompt. V1a, V1b and V2 appear only in descriptive Dev retrieval-gate tables.
+Fixed comparison pairs (no other pair is tested on the Test Set; changed 2026-10-30): adjacent points in the chain V0, V3, V5a, V5b; each of V0, V3, V5a and V5b against B0; V5b against B_thr and against B_prompt. V1a, V1b and V2 no longer exist.
 
 ### Schedule Constraints and Slip Order (PRD §7)
 
-Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 — model bake-offs finished (embedding, rerank, generator, checker) and the Dev/Test re-split done; week 4 — V0 runs end-to-end on Dev, per-stage latency/tokens measured, latency targets and cost table updated; week 5 — a crude V5 (V5a + V5b) runs end-to-end on 20 Dev questions (before UI work); week 6 — V2 hybrid in Qdrant with BM25 validated against `bm25s`, index size and latency recorded; week 8 — feature freeze; weeks 9–10 — grading, the Test run and writing only. Human grading and report writing run every week, not at the end.
+Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 — model bake-offs finished (embedding, rerank, generator, checker) and the Dev/Test re-split done; week 4 — V0 runs end-to-end on Dev, per-stage latency/tokens measured, latency targets and cost table updated; week 5 — a crude V5 (V5a + V5b) runs end-to-end on 20 Dev questions (before UI work); week 6 — hybrid retrieval (inside V3) in Qdrant with BM25 validated against `bm25s`, index size and latency recorded; week 8 — feature freeze; weeks 9–10 — grading, the Test run and writing only. Human grading and report writing run every week, not at the end.
 
 **Never cut:** V5a/V5b and SM-1 grading; the Corpus with Citations and refusal; the Dev Set and Unanswerable Set; four comparison points (B0, V0, V3, V5; changed from five on 2026-10-30).
 
@@ -174,12 +171,12 @@ Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 —
 
 - **UJ-1 (Lan, citizen):** guest home (brand, data date, sample questions, legend) → sign-in with return to the exact question prefilled, not auto-sent → ask divorce questions on a phone → ✅ custody with Citation to Điều 81 → ⚠️ partial (scoped gap for court fees + "Nên hỏi:") → ✅ separate-property with an exception callout → history drawer (server-side, privacy line). Realized by FR-10..FR-18, FR-20, FR-21, FR-31 + UX-DR4..UX-DR10, UX-DR12, UX-DR14.
 - **UJ-2 (Minh, admin):** sign in (editor/admin lands on E) → upload a text PDF with mandatory metadata (scanned PDF rejected with Công báo guidance; no status field — status is computed) → duplicate document number → "Thay thế văn bản cũ?" → ingest progress (4 stages) → new Document ready, the old one shows "Hết hiệu lực" → search-check badge updates → an old-law question shows a Version Note. Realized by FR-5, FR-6, FR-8, FR-9, FR-14 + UX-DR11, UX-DR15.
-- **UJ-3 (Vượng, operator — no product journey):** implement V2 (and V3), run the eval harness on Dev through the same endpoint the UI calls against a frozen corpus version; compare runs in one table with paired metric differences, confidence intervals and the cost of each Rung (SM-9); the run record goes into the report; the Test Set stays untouched. Realized by FR-24..FR-30, FR-33, FR-34, SM-9; the `/eval` dashboard (UX-DR18) is an optional read-only view, not the harness.
+- **UJ-3 (Vượng, operator — no product journey):** implement V3, run the eval harness on Dev through the same endpoint the UI calls against a frozen corpus version; compare runs in one table with paired metric differences, confidence intervals and the cost of each Rung (SM-9); the run record goes into the report; the Test Set stays untouched. Realized by FR-24..FR-30, FR-33, FR-34, SM-9; the `/eval` dashboard (UX-DR18) is an optional read-only view, not the harness.
 
 ### Additional Requirements
 
 - **Starter template:** none is named by the Architecture; the pinned stack serves as the scaffold basis for the first epic (marked `[ASSUMPTION: scaffold basis is an epics inference, not a spine statement]`) — web: Next.js 16.4.2 + TypeScript + Tailwind CSS 4.3.3 + shadcn/ui CLI 4.21.5 + openapi-typescript 7.13.0; api/eval/scripts: Python 3.12 (pinned for image/CI parity `[ASSUMPTION]`; note: the existing `work/` tooling runs on Python 3.14 — the two environments are separate), FastAPI 0.159.1 / uvicorn 0.54.0, Pydantic 2.14.1, qdrant-client 1.20.0, supabase-py 2.33.0, PyMuPDF 1.28.2 (AGPL — decide before public launch, OQ-7), underthesea 9.5.0, bm25s 0.3.13 (validation only), uv workspace of `api/` and `eval/`.
-- **AD-1 One pipeline, one config:** frozen `RungConfig` (Pydantic) with layout, dense, sparse, tokenizer, fusion, rerank, rewrite, grounding (off|observe|enforce), refusal_gate, abstain_prompt, features {split_parts, exceptions_prompt, xref, version_select}, pool sizes, top_k, context_token_budget, model ids, temperature 0, prompt-set hash (plus `rrf_k` — RRF k belongs to the preset and to `config_hash`); presets in `api/config/rungs.yaml` (B0, V0–V5b, `prod` = alias of V5b, `B_thr`, `B_prompt`, `V5a_v4`/`V5b_v4` — thesis-phase; 14 presets — `B2`, `V1a_nofeat` and `V2_syl` removed 2026-10-30); `/v1/ask` takes preset names only; resolved config + config_hash + git_commit + corpus_version + question_date returned in the first event and written to `pipeline_log`; a contract test fails if `prod` has `grounding != enforce`; every preset has a `description`.
+- **AD-1 One pipeline, one config:** frozen `RungConfig` (Pydantic) with layout, dense, sparse, tokenizer, fusion, rerank, rewrite, grounding (off|observe|enforce), refusal_gate, abstain_prompt, features {split_parts, exceptions_prompt, xref, version_select}, pool sizes, top_k, context_token_budget, model ids, temperature 0, prompt-set hash (plus `rrf_k` — RRF k belongs to the preset and to `config_hash`); presets in `api/config/rungs.yaml` (B0, V0, V3, V4, V5a, V5b, `prod` = alias of V5b, `B_thr`, `B_prompt`, `V5a_v4`/`V5b_v4` — thesis-phase; 11 presets — `B2`, `V1a_nofeat`, `V2_syl`, `V1a`, `V1b`, `V2` removed 2026-10-30); `/v1/ask` takes preset names only; resolved config + config_hash + git_commit + corpus_version + question_date returned in the first event and written to `pipeline_log`; a contract test fails if `prod` has `grounding != enforce`; every preset has a `description`.
 - **AD-2 Backend decides content:** the API sends Vietnamese answer text, gap texts, Trust Summary text + emoji and Citation display strings; `web/` may style but never create/edit/reorder/recompute; a `prod` request never emits a claim with `verdict != grounded`.
 - **AD-3 Contract once in Pydantic:** all request/response/stream models in `api/rag/contracts.py`; `AskEvent` discriminated union exposed via a documentation-only OpenAPI route; `scripts/export_openapi.py` → `openapi.json` → `web/lib/api-types.ts` generated with openapi-typescript (CI fails on diff; output path and npm script to fix in the first contract story); every SSE `data:` carries `type`, `schema_version` (integer, bumped on any breaking change; start at 1, owner assigned), `request_id`, `seq` (1-based global); stream grammar `meta` → `status`/`parts` → `retrieved` → `claim`/`gap` → exactly one terminal event `final` | `clarify` | `error` (`debug` precedes the terminal event); the `clarify` terminal event (FR-18) carries `{question_vi}`, emits no claim and sets no answer_status; claims are ordered by part order then `seq`; no `error` after the first `claim`; `pipeline_log` written before the terminal event; `eval/` imports `contracts.py` to validate responses.
 - **AD-4 Claims stream only after the check:** stage order split → retrieve → generate draft → ground (one batch call, one retry) → compose → emit; `claim`/`gap` only from compose; draft text never leaves the process except `pipeline_log`; grounding modes: `off` (B0, V0–V3, B_thr, B_prompt) is a pass-through — claims carry `verdict=unchecked` and the generator's hints are exposed as eval-only citations marked `source=generator` (this combination is rejected for `prod`); `observe` (V5a) emits every draft claim with its verdict and `observe_only=true` in `meta`; `enforce` (V5b/prod) emits grounded claims only; Citations built only from `support_chunk_ids` (+ optional clause) via `format_citation()` in `api/rag/citations.py` (using documents.title_vi, documents.law_id, documents.effective_date, chunks.article_title, clause); gap kinds `domain_limited`/`pages_unindexed` are notes (not counted in status); grounding unavailable → single `error{grounding_unavailable}`, no claims; `answer_status` = pure `status.compute(parts, claims, gaps)`.
@@ -205,17 +202,14 @@ Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 —
 |---|---|---|---|---|---|---|---|---|
 | B0 | none (no retrieval) | – | – | – | – | – | off | split_parts, exceptions_prompt |
 | V0 | fixed | yes | off | none | off | off | off | split_parts, exceptions_prompt |
-| V1a | article | yes | off | none | off | off | off | + xref, version_select |
-| V1b | article_bc | yes | off | none | off | off | off | same |
-| V2 | article_bc | yes | bm25 | rrf | off | off | off | same |
-| V3 | article_bc | yes | bm25 | rrf | on | off | off | same |
+| V3 | article_bc | yes | bm25 | rrf | on | off | off | + xref, version_select |
 | V4 (thesis) | article_bc | yes | bm25 | rrf | on | on | off | same |
 | V5a | as V3 | yes | bm25 | rrf | on | off | observe | same |
 | V5b = prod | as V3 | yes | bm25 | rrf | on | off | enforce | same |
 | B_thr | as V3 | yes | bm25 | rrf | on | off | off | same, refusal_gate=score_threshold |
 | B_prompt | as V3 | yes | bm25 | rrf | on | off | off | same, abstain_prompt=true |
 
-Fixed across V0–V1b: the same `context_token_budget`; chunks added in rank order until it is full. Rerank failure → `degraded=true`, continue with the fused order (FR-23); split failure → one Part, logged (FR-11); empty retrieval → Refused without calling the generator (FR-17); invalid structured output retried once then `error{generation_failed}`; `xref` adds same-Document Articles named by "Điều X" in retrieved Articles, one hop, logged; FR-19 before V4: retrieval query = current question + previous user questions from the last 3 turns (client-sent or server-read — semantics fixed in the contract story).
+Fixed across V0 and V3: the same `context_token_budget`; chunks added in rank order until it is full. Rerank failure → `degraded=true`, continue with the fused order (FR-23); split failure → one Part, logged (FR-11); empty retrieval → Refused without calling the generator (FR-17); invalid structured output retried once then `error{generation_failed}`; `xref` adds same-Document Articles named by "Điều X" in retrieved Articles, one hop, logged; FR-19 before V4: retrieval query = current question + previous user questions from the last 3 turns (client-sent or server-read — semantics fixed in the contract story).
 - **REST contract (16 routes):** `POST /ask` (SSE, signed-in; body `AskRequest{question, history[≤3], domain?, rung="prod", corpus_version="live", question_date?, debug=false, eval_mode?, stop_after?, stage_cache=false}`; eval-only fields per AD-12; `domain=null` = "Tất cả"; the turn is appended to the user's conversation), `GET /domains` (public), `GET /articles/{chunk_id}` (public; Article text with the cited Clause span; 404 for a deleted Document; the original-PDF link needs a signed URL — add `pdf_url` to the response or a dedicated route, pending contract design), `GET|POST /conversations`, `GET /conversations/{id}/messages` (add `limit` + cursor for the UX-DR10 load-more of 20), `DELETE /conversations/{id}`, `DELETE /conversations` (signed-in; deletions remove/anonymize matching debug-log rows), `POST /documents/upload-url` (admin), `POST /documents` (admin; metadata incl. `doc_type`, `issued_date`, optional `succeeds_law_id` + the succeeded law's expiry date, optional `test_questions[]`, and `replaces_doc_id?`; 202 `{job_id}`), `GET /documents`, `GET /documents/{id}`, `GET /jobs/{job_id}` (admin), `DELETE /documents/{id}` (admin), `GET /documents/check?law_id=` (admin; drives "Thay thế văn bản cũ?"), `GET /healthz` (public). Account deletion (FR-20, UX-DR9 G6) uses the Supabase Auth service-role flow via an authenticated API call (OD-5); the route shape is an implementation detail of the account story. Stream events (`event:` name = `type`; each `data:` is JSON with `schema_version`, `request_id`, `seq`): `meta` (rung, config_hash, git_commit, corpus_version, question_date, question_date_source, observe_only), `status` (step in {split, retrieve, rerank, generate, check} — codes only), `parts`, `retrieved` (article titles only, before the check), `claim` (claim_id, part_id, text, verdict, citations[] incl. display + version_note?), `gap` (part_id?, kind in {part_not_found, claim_dropped, domain_limited, pages_unindexed}, text beginning "Không tìm thấy quy định trong các văn bản đã tra cứu"), `final` (answer_status, trust_summary{emoji,text}, suggestions[], degraded, usage, stopped_after?, eval?{choice}), `clarify` (question_vi — FR-18 clarifying question; terminal, no claims, no answer_status), `debug`, `error` (code, message_vi, retryable — codes `grounding_unavailable`, `generation_failed`, `corpus_mismatch`, `layout_unavailable`, `internal`). Admin HTTP codes: `document_exists` 409, `job_running` 409, `storage_full` 507; job-stage failures via `ingest_jobs.failure_code` (`file_too_large`, `no_articles_found`, `parse_error`, `expectation_missing`…); CLI scripts use exit codes + stderr, never SSE events. The spine's Contract section is normative for the full payloads.
 - **Data model (Supabase):** `profiles` (user_id, role user|editor|admin — deny-by-default: no `anon`/`authenticated` policies; a SECURITY DEFINER signup trigger creates it, a custom-access-token hook puts the role into the JWT as `app_metadata.user_role` — Supabase reserves the top-level `role` claim, E1 owner-approved 2026-10-20), `documents` (doc_id, law_id unique among `status='ready' AND deleted_at IS NULL`, source_file, title_vi, deleted_at, domain, doc_type, issued_date, effective_date, expiry_date, replaced_by, content_hash, status, uploaded_by, uploaded_at, succeeds_law_id, pages_unindexed, pages_unindexed_pages int[]), `chunks` (chunk_id uuid5, doc_id, layout, article_ids[], breadcrumb, article_title, text, start_page, end_page, dense halfvec — dimension gated on OQ-2; enable pgvector first), `chunk_terms`, `vocab`, `ingest_jobs` (doc_id without FK, state, stage, progress, failure_code, detail jsonb, heartbeat/lease — stale leases reclaimable), `doc_events`, `corpus_versions`, `corpus_version_docs`, `eval_runs`, `eval_results`, `pipeline_log`, `stage_cache`, `conversations` (user_id, RLS), `messages` (user_id, role, content, answer_status nullable — analysis-error and clarification turns are stored with `answer_status=null`; error turns add an `error_code`, citations jsonb, corpus_as_of, RLS), `domains`, `doc_search_checks` (doc_id, question, expected_article, hit_before, hit_after, rank_before, rank_after, status, checked_at — written by the ingest verify stage before ready via a verify-only staging-inclusive filter; feeds the per-question search-check badge); Qdrant payload per point (id = chunk_id): doc_id, law_id, article_ids[], domain (keyword index), lifecycle, effective_date, expiry_date (datetime indexes); vectors dense (cosine) + `sparse_bm25` (idf).
 - **Platform provisioning and migrations (prerequisite epic):** create the Supabase prod + dev projects (auth settings: email confirmation, minimum 8-char password, redirect URLs, resend throttling), the Qdrant cluster, the Vercel project, the Cloud Run service + job (region near Singapore), service accounts (`roles/run.invoker`), Secret Manager entries (`X-Eval-Key`, model keys), the private Storage bucket and the Cloud Scheduler ping; SQL migrations in `api/db/migrations/` applied in an ordered list before deploy (enable pgvector → schema tables → RLS policies → the OQ-2-gated `halfvec` dimension); CI builds one image (with `GIT_COMMIT`), deploys service + job, and runs the gate matrix (contract diff, unit tests, `verify_split`, `verify_dates`, `sync_check` against a `test__` prefix, retrieval gate); nightly-on-demand `pg_dump` + Storage PDFs + `corpus/manifest.csv` in git as recovery; `scripts/sync_check.py --purge-orphans`; `pipeline_log` purged after the thesis defense and on request by `request_id`; `scripts/wake_services.py`; Cloud Scheduler ping of `GET /healthz` every ~5 minutes always on (near-zero cost) vs `min-instances=1` reserved for the defense-demo window (owner switches); CORS allows only the Vercel origin and local dev. Git state: the repository exists (init 2026-10-19); git tags are the primary freeze mechanism and the SHA-256 freeze manifest is the contingency.
@@ -226,7 +220,7 @@ Fixed across V0–V1b: the same `context_token_budget`; chunks added in rank ord
 - **Open items affecting stories:**
   - **Owner decisions (this workflow):** OD-1 — resolved (owner): the schema and contract gain `doc_type` and `issued_date` (mandatory) and two optional test questions + `doc_search_checks`; applied to FR-6, the data model, the contract, UX-DR11 and the ingest verify stage. OD-2 — deferred ~2–3 weeks (owner): the UI renders the backend-supplied corpus build date (placeholder 01/10/2026 per EXPERIENCE); the owner finalizes the demo date after a first UI review. OD-3 — resolved (owner): SM-2 on all 63 Test unanswerable items (CI ≈ ±9) as a scoped exception to the FR-39 Civil–Family LLM scope; recosted ≈ 5 USD in addendum §E5. OD-4 — resolved (owner): `B_thr`/`B_prompt` are reachable only with `X-Eval-Key` (AD-12 and AD-19 aligned). OD-5 — resolved (owner): account deletion uses the Supabase Auth service-role flow via an authenticated API call (FR-20, UX-DR9); no separate route design. OD-6 — resolved (owner): designed — terminal `clarify` event in the contract (AD-3/Contract) + UX-DR23 neutral clarification turn + FR-18. OD-7 — applied and verified: owner-approved sync of the planning docs (PRD, addendum, compass, ARCHITECTURE-SPINE) on 2026-10-20, checked by a verification agent; the must-fix and should-fix discrepancies it found were then applied (demo-date lines, FR-20 deletion flow, superseded 75–80 targets, compass §11 budget, git-state conditionals, upload-metadata enumerations, footer dates). All owner decisions OD-1..OD-8 are now resolved (OD-2 deferred ~2–3 weeks by design). OD-8 — resolved (owner-approved): the three question_date findings were applied — FR-18 (an explicit old-law signal is honored whether or not a `question_date` is supplied), FR-37 (date-check fails on an in-force `distractor_evidence` Document; `depends_on_text_signal` key facts must carry the Version Note facts), AD-18 (V0/B0 status logging at `question_date`; once-per-run `eval_runs.run_date`).
   - **PRD open questions:** OQ1 — day-level schedule estimate per epic with ±50% contingency (this workflow's output); OQ2 — closed 2026-10-30 (the second human grader was removed, FR-28); OQ5 — corpus re-review + `civil_review.xlsx` before the first freeze; OQ10 — token/cost model measured at the week-4 checkpoint.
-  - **Architecture/addendum:** OQ-2 embedding model/dimension (bake-off week 2 → `models.yaml` + `halfvec` DDL + NFR-4 recompute); OQ-3 snapshot upload-restore round trip, 50 MB Storage limit, Qdrant 1.16+ metadata (week 2); OQ-5 context token budget/pool sizes/top_k + `rrf_k` (week 4, then fixed); OQ-7 PyMuPDF licence before public launch; OQ-1 corpus freeze timing (before the first V5 run, owner); the B_thr threshold value (tuned on Dev when V3 runs); the `khac` domain (seeded as a filter value or mapped); tiny-Article merge / long-Article split thresholds (week 3); clause-highlight response shape of `GET /articles` (deferred); V2 IDF rank-agreement validation against `bm25s` (week 6) with the client-computed full-BM25 fallback; `100/2015/QH13` nominal text window (`superseded_text`, no item cites it); addendum §E5 row-D basis (100 vs 40 full smoke runs); `corpus_as_of` definition: resolved — `corpus_versions.built_at` of the live version, set by the seed (owner 2026-10-22); history "3 turns" semantics: resolved — client-sent authoritative (owner 2026-10-22; array items = `{role, content}`, only user turns feed retrieval); grounding timeout value; smoke = Civil–Family Dev slice (FR-33); search-check badge data path: resolved via `doc_search_checks` (OD-1); warn fires when any expected Article leaves top-5, never blocks uploads (per-question badge, owner-approved 2026-10-21); eval-dashboard read path under RLS (admin route vs admin policies); the `eval/questions/` vs `work/questions/eval_v2/` promotion strategy.
+  - **Architecture/addendum:** OQ-2 embedding model/dimension (bake-off week 2 → `models.yaml` + `halfvec` DDL + NFR-4 recompute); OQ-3 snapshot upload-restore round trip, 50 MB Storage limit, Qdrant 1.16+ metadata (week 2); OQ-5 context token budget/pool sizes/top_k + `rrf_k` (week 4, then fixed); OQ-7 PyMuPDF licence before public launch; OQ-1 corpus freeze timing (before the first V5 run, owner); the B_thr threshold value (tuned on Dev when V3 runs); the `khac` domain (seeded as a filter value or mapped); tiny-Article merge / long-Article split thresholds (week 3); clause-highlight response shape of `GET /articles` (deferred); BM25 IDF rank-agreement validation against `bm25s` (week 6) with the client-computed full-BM25 fallback; `100/2015/QH13` nominal text window (`superseded_text`, no item cites it); addendum §E5 row-D basis (100 vs 40 full smoke runs); `corpus_as_of` definition: resolved — `corpus_versions.built_at` of the live version, set by the seed (owner 2026-10-22); history "3 turns" semantics: resolved — client-sent authoritative (owner 2026-10-22; array items = `{role, content}`, only user turns feed retrieval); grounding timeout value; smoke = Civil–Family Dev slice (FR-33); search-check badge data path: resolved via `doc_search_checks` (OD-1); warn fires when any expected Article leaves top-5, never blocks uploads (per-question badge, owner-approved 2026-10-21); eval-dashboard read path under RLS (admin route vs admin policies); the `eval/questions/` vs `work/questions/eval_v2/` promotion strategy.
 
 ### UX Design Requirements
 
@@ -1894,7 +1888,7 @@ As a **Developer**,
 I want một `RungConfig` frozen với đầy đủ preset trong `rungs.yaml` (kèm `layout=none`, `xref_cap`, pool sizes có tên và preset metadata ngoài config), prompt file có version header, và một `config_hash` tất định theo RFC 8785 JCS,
 So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` chỉ nhận tên preset, và mọi con số eval truy được về đúng cấu hình đã sinh ra nó.
 
-**FRs:** FR-38 (preset definitions) · **NFRs:** NFR-6 · **UX-DRs:** — · **Estimate:** ~1.5 days (±50%) · **Slip:** never cut · **Depends on:** Stories 3.1, 2.2a
+**FRs:** FR-38 (preset definitions) · **NFRs:** NFR-6 · **UX-DRs:** — · **Estimate:** ~2 days (±50%; tăng từ ~1.5 ngày vì thêm việc dọn enum `Rung` và `SEED_LAYOUTS`, 2026-10-30) · **Slip:** never cut · **Depends on:** Stories 3.1, 2.2a
 
 **Acceptance Criteria:**
 
@@ -1908,11 +1902,15 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 
 **Given** `api/config/rungs.yaml`
 **When** config load
-**Then** có đúng 14 preset: B0, V0, V1a, V1b, V2, V3, V4, V5a, V5b, `prod`, B_thr, B_prompt, V5a_v4, V5b_v4, mỗi preset có `description` (`B2`, `V1a_nofeat`, `V2_syl` đã bị bỏ ngày 2026-10-30)
+**Then** có đúng 11 preset: B0, V0, V3, V4, V5a, V5b, `prod`, B_thr, B_prompt, V5a_v4, V5b_v4, mỗi preset có `description` (`B2`, `V1a_nofeat`, `V2_syl`, `V1a`, `V1b`, `V2` đã bị bỏ ngày 2026-10-30)
 
-**Given** enum `Rung` trong `api/rag/contracts.py` (hiện còn `B2`, `V1a_nofeat`, `V2_syl` từ Story 1.3)
+**Given** enum `Rung` trong `api/rag/contracts.py` (hiện còn `B2`, `V1a`, `V1a_nofeat`, `V1b`, `V2`, `V2_syl` từ Story 1.3)
 **When** story này bắt đầu
-**Then** việc đầu tiên là bỏ ba thành viên đó, chạy lại `scripts/export_openapi.py` và sinh lại `web/lib/api-types.ts`, và một test assert tập thành viên `Rung` bằng đúng tập tên 14 preset
+**Then** việc đầu tiên là bỏ sáu thành viên đó, chạy lại `scripts/export_openapi.py` và sinh lại `web/lib/api-types.ts`, và một test assert tập thành viên `Rung` bằng đúng tập tên 11 preset
+
+**Given** `SEED_LAYOUTS` trong `api/rag/ingest/stages.py` (hiện 4 chunk set: `fixed/word`, `article/word`, `article_bc/word`, `article_bc/syllable`)
+**When** story này bắt đầu
+**Then** `SEED_LAYOUTS` còn đúng 2 chunk set (`fixed/word`, `article_bc/word`), `seed_corpus.py`, `freeze_corpus.py`, `restore_corpus.py` và test của chúng chạy với 2 set, và dung lượng 4 → 2 collection được ghi lại cho Story 2.10
 
 **Given** `rungs.yaml`
 **When** parse
@@ -1922,13 +1920,9 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 **When** config load
 **Then** `prod` là alias của V5b và có `grounding=enforce` (contract test)
 
-**Given** preset `V2`
+**Given** preset `V3`
 **When** đọc description
-**Then** V2 ghi đúng "V1b + one BM25 sparse leg + RRF fusion; bundles sparse leg, fusion and word segmentation (V2a and V2b merged, 2026-10-16); Dev retrieval-only diagnostic"
-
-**Given** preset V1a, V1b hoặc V2
-**When** đọc `description`
-**Then** description nêu rõ preset chỉ chạy như Dev retrieval-only diagnostic (không LLM, không Test)
+**Then** V3 ghi đúng "article_bc chunks + one BM25 sparse leg + RRF fusion + rerank; bundles chunking, breadcrumb, sparse leg, fusion, word segmentation and rerank (V1a/V1b/V2 removed 2026-10-30)"
 
 **Given** preset có `refusal_gate=score_threshold`
 **When** validate
@@ -1946,7 +1940,7 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 **When** conformance test chạy
 **Then** cả hai có `features.split_parts=true` và `features.exceptions_prompt=true`
 
-**Given** row `V1a`
+**Given** row `V3`
 **When** conformance test chạy
 **Then** row có `features.xref=true` và `features.version_select=true`
 
@@ -1991,11 +1985,11 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 **Then** 422 `unknown_rung`
 
 **Given** request có `X-Eval-Key`
-**When** gọi với `rung=V1b`, `debug=true`, `stop_after=rerank`
-**Then** mọi field eval được honor (rung V1b, đúng một debug event, `stopped_after="rerank"`)
+**When** gọi với `rung=V3`, `debug=true`, `stop_after=rerank`
+**Then** mọi field eval được honor (rung V3, đúng một debug event, `stopped_after="rerank"`)
 
 **Given** request có admin JWT nhưng không `X-Eval-Key`
-**When** gọi với `rung=V1b` và `debug=true`
+**When** gọi với `rung=V3` và `debug=true`
 **Then** `rung` và `debug` được honor
 
 **Given** request có admin JWT nhưng không `X-Eval-Key`
@@ -2006,7 +2000,7 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 **When** xử lý
 **Then** `question_date_source=today` và giá trị `2020-01-01` không xuất hiện trong `meta`/`pipeline_log`
 
-**Given** request không có quyền eval và mang `rung=V2`
+**Given** request không có quyền eval và mang `rung=V3`
 **When** xử lý
 **Then** request chạy `prod`
 
@@ -2240,43 +2234,39 @@ So that V0 thực sự chạy end-to-end trước tuần 4, mọi Rung sau chỉ
 
 **Story notes:** Route ở story này là transport eval-only, không phải endpoint sản phẩm: `prod`, `question_date`, history, `corpus_version`, `clarify`, `pipeline_log` đầy đủ và ma trận quyền eval thuộc Story 3.9; route từ chối `prod`. Story 3.3 sở hữu bộ grammar test; 3.9 mở rộng cùng bộ, không tạo file thứ hai. Fixtures: `work/data/fulltext_cache`, `work/questions/eval_v2/dev.json`, `FixtureSearchIndex` cho đến khi 2.4 lands. Đo NFR-2 100 request thuộc story này (owner 2026-10-22); per-arm percentile và cold start thuộc Epic 4. Ở V0 grounding `off`, claim có `verdict=unchecked` và chỉ tồn tại cho eval. `doc_search_checks` của Epic 2 không được đọc ở Epic 3.
 
-### Story 3.4: V1a/V1b Layouts, Question-Date Window & Domain Filter
+### Story 3.4: Layout Selection, Question-Date Window & Domain Filter
 
 As a **Developer**,
-I want V1a/V1b chọn đúng layout, `build_filter` áp date window theo `question_date`, và `resolve_question_date()` là một hàm thuần dùng chung,
+I want V0 và V3 chọn đúng layout, `build_filter` áp date window theo `question_date`, và `resolve_question_date()` là một hàm thuần dùng chung,
 So that câu hỏi không có tín hiệu thời gian chỉ thấy luật còn hiệu lực tại ngày hỏi, và cùng một hàm ngày được pipeline lẫn endpoint sử dụng.
 
 **[PRE-CUT slip #4 — owner 2026-10-22: not built in Project 3]** — FR-13 xref không được xây: per-Article Chunks vẫn giữ exception trong cùng Article; SM-7 báo ở baseline.
 
 **[PRE-CUT slip #3 — owner 2026-10-22: not built in Project 3]** — FR-18 explicit-signal switching (`detect_version_signal`, Version Note) không được xây: date window vẫn bật, không Document ngoài window nào được cite, SM-6 giữ.
 
-**FRs:** FR-4, FR-31 (filter portion), FR-37 (filter/resolve portion), FR-13 (pre-cut), FR-18 (pre-cut) · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~3 days (±50%) · **Slip:** FR-13 pre-cut #4; FR-18 signal portion pre-cut #3 · **Depends on:** Stories 3.3, 2.2b, 2.5, 2.2a
+**FRs:** FR-4, FR-31 (filter portion), FR-37 (filter/resolve portion), FR-13 (pre-cut), FR-18 (pre-cut) · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~2.5 days (±50%; giảm từ ~3 ngày vì bỏ V1a/V1b, 2026-10-30) · **Slip:** FR-13 pre-cut #4; FR-18 signal portion pre-cut #3 · **Depends on:** Stories 3.3, 2.2b, 2.5, 2.2a
 
 **Acceptance Criteria:**
 
-**Given** preset V1a
+**Given** preset V0
 **When** pipeline chọn collection
-**Then** request chỉ chạm `live__article__word`
+**Then** request chỉ chạm `live__fixed__word`
 
-**Given** preset V1b
+**Given** preset V3
 **When** pipeline chọn collection
 **Then** request chỉ chạm `live__article_bc__word`
 
-**Given** collection `article`
-**When** embed text của chunk
-**Then** embedded text không có breadcrumb
-
 **Given** collection `article_bc`
 **When** embed text của chunk
-**Then** embedded text có breadcrumb (fixture so sánh hai layout)
+**Then** embedded text có breadcrumb (fixture)
 
-**Given** chuẩn bị run V1a/V1b
-**When** build collection
-**Then** collection được dựng từ Supabase bằng `scripts/rebuild_index.py --layout article` / `--layout article_bc` với `--tokenizer word`, và bước build được ghi vào report
+**Given** collection `fixed`
+**When** embed text của chunk
+**Then** embedded text là cửa sổ token cố định và không có breadcrumb (fixture)
 
-**Given** run V1a/V1b kết thúc
-**When** dọn môi trường
-**Then** collection thử nghiệm được drop (ghi trong report)
+**Given** hai collection `live__fixed__word` và `live__article_bc__word`
+**When** chuẩn bị chạy V0 và V3
+**Then** cả hai đã có từ seed và đóng băng (`SEED_LAYOUTS` còn 2 set), và `scripts/rebuild_index.py --layout fixed` / `--layout article_bc` với `--tokenizer word` dựng lại được từ Supabase
 
 **Given** collection của layout cần dùng không tồn tại
 **When** request chạy
@@ -2334,19 +2324,19 @@ So that câu hỏi không có tín hiệu thời gian chỉ thấy luật còn h
 **When** một Document được cite
 **Then** `effective_status_at(doc, question_date)` của nó được tính và ghi vào dữ liệu citation/`pipeline_log` (SM-6 scorable ở mọi Rung)
 
-**Story notes:** `effective_status_at` có từ Story 2.5; story này thêm `build_filter` và `resolve_question_date()`; Story 3.9 gọi lại đúng hàm resolve này (không viết bản thứ hai). `features.xref` vẫn là field config cho Epic 5 nhưng không stage nào đọc ở Epic 3; `version_select` on chỉ có nghĩa là date window. Không có `detect_version_signal`, không `version_note` ở Epic 3 (slip #3); không Document ngoài window nào bị cite nên SM-6 vẫn đứng bằng date window. Từ 2026-10-30 V1a/V1b chỉ chạy như Dev retrieval-only diagnostic (không LLM, không Test); preset `V1a_nofeat` và hai AC của nó đã bị bỏ vì FR-13/FR-18 signal đã pre-cut.
+**Story notes:** `effective_status_at` có từ Story 2.5; story này thêm `build_filter` và `resolve_question_date()`; Story 3.9 gọi lại đúng hàm resolve này (không viết bản thứ hai). `features.xref` vẫn là field config cho Epic 5 nhưng không stage nào đọc ở Epic 3; `version_select` on chỉ có nghĩa là date window. Không có `detect_version_signal`, không `version_note` ở Epic 3 (slip #3); không Document ngoài window nào bị cite nên SM-6 vẫn đứng bằng date window. Từ 2026-10-30 V1a, V1b, V2 và `V1a_nofeat` đã bị bỏ hẳn: story chỉ còn chọn layout cho V0 và V3, date window và domain filter. Tên story đổi để khớp nội dung và khóa trong `sprint-status.yaml` đổi theo. Estimate đã tính lại ngày 2026-10-30 theo phạm vi mới (phán đoán, chưa đo).
 
-### Story 3.5: V2 Hybrid Retrieval & BM25 Validation
+### Story 3.5: Hybrid Retrieval & BM25 Validation
 
 As a **Developer**,
-I want V2 dùng đúng một sparse vector `sparse_bm25` với trọng số tính client-side, fusion RRF qua một Query API call, và cùng một hàm `tokenize()` cho ingest lẫn truy vấn,
-So that V2 là một Rung trung thực (sparse + fusion + segmentation đi cùng nhau, không tách riêng) và tuần 6 có bằng chứng BM25 khớp `bm25s` theo tiêu chí đăng ký trước.
+I want V3 dùng đúng một sparse vector `sparse_bm25` với trọng số tính client-side, fusion RRF qua một Query API call, và cùng một hàm `tokenize()` cho ingest lẫn truy vấn,
+So that hybrid retrieval trong V3 trung thực (sparse + fusion + segmentation đi cùng nhau, không tách riêng) và tuần 6 có bằng chứng BM25 khớp `bm25s` theo tiêu chí đăng ký trước.
 
-**FRs:** FR-12 (retrieval portion) · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~2.5 days (±50%) · **Slip:** never cut · **Depends on:** Stories 3.4, 2.2a, 2.2b, 2.1b
+**FRs:** FR-12 (retrieval portion) · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~2 days (±50%; giảm từ ~2.5 ngày vì bỏ `V2_syl` và so sánh V1b/V2, 2026-10-30) · **Slip:** never cut · **Depends on:** Stories 3.4, 2.2a, 2.2b, 2.1b
 
 **Acceptance Criteria:**
 
-**Given** preset V2
+**Given** preset V3
 **When** retrieve chạy
 **Then** đó là một Query API call với hai `prefetch` leg (dense + `sparse_bm25`) và `RrfQuery(k=rrf_k)` từ preset
 
@@ -2379,7 +2369,7 @@ So that V2 là một Rung trung thực (sparse + fusion + segmentation đi cùng
 **Then** bị từ chối
 
 **Given** corpus tokenizer `word`
-**When** chạy V2
+**When** chạy V3
 **Then** request chỉ chạm `live__article_bc__word`
 
 **Given** query mà mọi term đều OOV
@@ -2407,14 +2397,14 @@ So that V2 là một Rung trung thực (sparse + fusion + segmentation đi cùng
 **Then** script không ghi vào index (0 mutation)
 
 **Given** Dev retrieval gate
-**When** chạy V2 và V1b
+**When** chạy V3 và V0
 **Then** report ghi Recall@5/MRR/index size/query latency cho cả hai, kèm delta paired mô tả (không SM-4 gate)
 
-**Given** preset V0/V1a/V1b
+**Given** preset V0
 **When** chạy
 **Then** zero sparse prefetch leg và zero fusion
 
-**Story notes:** V2 bundle ba thay đổi (sparse leg, RRF, word segmentation) và report phải nói rõ, không quy gain cho BM25 một mình (PRD §4). `V2_syl` đã bị bỏ ngày 2026-10-30: segmentation không được tách riêng và report nói rõ điều đó; giá trị `tokenizer=syllable` vẫn hợp lệ trong `RungConfig`, và `rebuild_index.py` đã có flag `--tokenizer` từ Epic 2 nên story này không thêm flag. Từ 2026-10-30 V2 chỉ chạy như Dev retrieval-only diagnostic. Tune `k1`/`b` trên Dev thuộc Epic 4; Epic 3 dùng default 1.2/0.75 và ghi lại. Tiêu chí `bm25s` được đăng ký trước khi chạy tuần 6.
+**Story notes:** V3 bundle nhiều thay đổi (chunk theo Điều + breadcrumb, sparse leg, RRF, word segmentation, rerank) và report phải nói rõ, không quy gain cho BM25 một mình (PRD §4). `V2_syl` đã bị bỏ ngày 2026-10-30: segmentation không được tách riêng và report nói rõ điều đó; giá trị `tokenizer=syllable` vẫn hợp lệ trong `RungConfig`, và `rebuild_index.py` đã có flag `--tokenizer` từ Epic 2 nên story này không thêm flag. Từ 2026-10-30 V2 không còn là preset riêng: hybrid là một phần của V3. Tên story đổi để khớp nội dung và khóa trong `sprint-status.yaml` đổi theo. Estimate đã tính lại ngày 2026-10-30 theo phạm vi mới (phán đoán, chưa đo). Tune `k1`/`b` trên Dev thuộc Epic 4; Epic 3 dùng default 1.2/0.75 và ghi lại. Tiêu chí `bm25s` được đăng ký trước khi chạy tuần 6.
 
 ### Story 3.6: V3 Rerank, Degraded Mode, Refusal Gate & status.compute
 
@@ -4025,7 +4015,7 @@ So that mọi tuyên bố của luận văn có một con số kèm CI, tái t�
 **When** metrics chạy offline
 **Then** 0 HTTP request được gửi và mọi giá trị tái tạo từ `eval_results.record`
 
-**Story notes:** Article-mode scorer và `retrieval_metrics` là của 3.1; 15 timing key là của 3.3; story này chỉ tiêu thụ. B1 là case study thủ công, ngoài metric chính (PRD §4); B2 đã bị bỏ ngày 2026-10-30. V1a/V1b/V2 chỉ xuất hiện trong bảng Dev retrieval-gate mô tả, không có cặp đăng ký trước. SM-7 báo ở baseline vì FR-13 pre-cut (#4); SM-6 đứng bằng date window vì FR-18 signal path pre-cut (#3). Báo cáo no-diacritics thuộc Story 3.3, không làm lại ở đây. RAGAS + grading volume là slip #7: nếu cắt, report ghi `ragas: moved_to_thesis_phase` và vẫn giữ nguyên format.
+**Story notes:** Article-mode scorer và `retrieval_metrics` là của 3.1; 15 timing key là của 3.3; story này chỉ tiêu thụ. B1 là case study thủ công, ngoài metric chính (PRD §4); B2 đã bị bỏ ngày 2026-10-30. V1a, V1b và V2 đã bị bỏ hẳn. SM-7 báo ở baseline vì FR-13 pre-cut (#4); SM-6 đứng bằng date window vì FR-18 signal path pre-cut (#3). Báo cáo no-diacritics thuộc Story 3.3, không làm lại ở đây. RAGAS + grading volume là slip #7: nếu cắt, report ghi `ragas: moved_to_thesis_phase` và vẫn giữ nguyên format.
 
 ### Story 4.3: Stage Cache, Cost Control & Per-Arm Latency
 
@@ -4355,7 +4345,7 @@ So that luận văn có một lần chạy xác nhận duy nhất, không bị �
 
 **Given** run plan Test
 **When** resolve cấu hình
-**Then** plan có đúng 7 cấu hình: B0, V0, V3, V5a, V5b, B_thr, B_prompt (V1a, V1b, V2 chỉ chạy Dev retrieval-only và không vào Test)
+**Then** plan có đúng 7 cấu hình: B0, V0, V3, V5a, V5b, B_thr, B_prompt (V1a, V1b, V2 không còn tồn tại)
 
 **Given** mỗi cấu hình
 **When** chạy Test tier
@@ -5037,7 +5027,7 @@ So that một comparison hoặc exception question có thể hiện provision đ
 
 **Given** same-Document `xref` stage (FR-13, pre-cut #4)
 **When** optional arm bắt đầu
-**Then** same-Document one-hop stage được khôi phục và đọc flag `features.xref` hiện có; flag này đã là `true` từ V1a trở đi (AD-1, Story 3.2) và cho tới story này không stage nào đọc nó (Story 3.4 note); phần được khôi phục là stage implementation, không phải flag; nếu owner không khôi phục stage, story này không bắt đầu
+**Then** same-Document one-hop stage được khôi phục và đọc flag `features.xref` hiện có; flag này đã là `true` từ V3 trở đi (AD-1, Story 3.2) và cho tới story này không stage nào đọc nó (Story 3.4 note); phần được khôi phục là stage implementation, không phải flag; nếu owner không khôi phục stage, story này không bắt đầu
 
 **Given** một retrieved Article nêu "Điều X của Luật Y", "Điều X Luật Y" hoặc "khoản Y Điều X của Luật Z" (pattern chốt ở phase start)
 **When** xref stage chạy
@@ -5065,13 +5055,13 @@ So that một comparison hoặc exception question có thể hiện provision đ
 
 **Given** `prod`
 **When** arm không được ship
-**Then** cross-law extension vẫn unimplemented, `prod` và mọi preset row không đổi; `features.xref` vẫn là `true` từ V1a nhưng không có stage nào đọc nó; khi arm được ship, owner decision được ghi
+**Then** cross-law extension vẫn unimplemented, `prod` và mọi preset row không đổi; `features.xref` vẫn là `true` từ V3 nhưng không có stage nào đọc nó; khi arm được ship, owner decision được ghi
 
 **Given** one-hop assumption và cap
 **When** story đóng
 **Then** không multi-hop behavior, không Test-side run và không frozen-artifact change nào được đưa vào
 
-**Story notes:** Story này là optional, theo Epic List và PRD §9.2. Addendum kỳ vọng FR-13 chủ yếu có ý nghĩa ở comparison và exception question. Pre-cut #4 base nghĩa là same-Document stage phải được khôi phục trước; việc khôi phục đó là một phần của optional arm này, không phải core Epic 5 story. `features.xref` đã `true` từ V1a theo AD-1; pre-cut chỉ để lại flag không có consumer, nên không cần thêm flag mới — cross-law extension được gate bởi quyết định ship của arm. Rủi ro là reference sai; mọi expansion được log và audit được. Nếu arm không được làm, Story 5.8 không thể bắt đầu vì không có xref chunk để enrich.
+**Story notes:** Story này là optional, theo Epic List và PRD §9.2. Addendum kỳ vọng FR-13 chủ yếu có ý nghĩa ở comparison và exception question. Pre-cut #4 base nghĩa là same-Document stage phải được khôi phục trước; việc khôi phục đó là một phần của optional arm này, không phải core Epic 5 story. `features.xref` đã `true` từ V3 theo AD-1; pre-cut chỉ để lại flag không có consumer, nên không cần thêm flag mới — cross-law extension được gate bởi quyết định ship của arm. Rủi ro là reference sai; mọi expansion được log và audit được. Nếu arm không được làm, Story 5.8 không thể bắt đầu vì không có xref chunk để enrich.
 
 ### Story 5.8: Contextual Retrieval for Cross-referencing Chunks (Optional, Gated)
 
