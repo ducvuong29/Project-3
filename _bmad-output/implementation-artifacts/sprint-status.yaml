@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-21-2026 23:21
-last_updated: 10-28-2026 23:22
+last_updated: 11-01-2026 00:00
 project: RAG
 project_key: NOKEY
 tracking_system: file-system
@@ -60,7 +60,7 @@ development_status:
   2-8-documents-table-e-ingest-status-delete: review
   2-9a-corpus-version-freeze-fingerprint-members: review
   2-9b-corpus-version-freeze-snapshot-restore-tombstones: review
-  2-10-week-6-capacity-measurement-epic-4-move-week-6-checkpoint: backlog
+  2-10-week-6-capacity-measurement-epic-4-move-week-6-checkpoint: review
   epic-2-retrospective: optional
 
   epic-3: backlog

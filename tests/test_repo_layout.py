@@ -103,6 +103,7 @@ REQUIRED_FILES = (
     "api/integration_tests/test_self_escalation_dev.py",
     "scripts/check_service_role.py",
     "scripts/seed_corpus.py",
+    "scripts/capacity_report.py",
     "tests/test_check_service_role.py",
     "tests/test_corpus_manifest.py",
     "api/testing/rls_matrix.py",
