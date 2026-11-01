@@ -1,0 +1,52 @@
+"""Opt-in live provider smoke tests (owner decision 2026-11-01).
+
+They run only when the provider key is present; CI without keys skips them. The rerank
+smoke is deferred until the owner supplies ``JINA_API_KEY``.
+"""
+from __future__ import annotations
+
+import os
+
+import pytest
+from pydantic import BaseModel
+
+from adapters.llm import deepseek, openai_checker
+from config.models import load_model_roles
+from rag.model_ports import GenerateRequest, Message
+from rag.structured import ParseFailure, call_structured
+
+
+class _Verdict(BaseModel):
+    verdict: str
+
+
+@pytest.mark.skipif(
+    not os.environ.get("DEEPSEEK_API_KEY"), reason="DEEPSEEK_API_KEY is not set"
+)
+def test_deepseek_live_generation_returns_text() -> None:
+    roles = load_model_roles()
+    generator = deepseek.connect(os.environ, roles.generator)
+    result = generator.generate_stream(
+        GenerateRequest(
+            messages=[Message(role="user", content="Trả lời đúng một từ: xin chào")],
+            max_tokens=16,
+        )
+    )
+    assert result.text.strip()
+    assert result.ttft_ms >= 0
+
+
+@pytest.mark.skipif(
+    not os.environ.get("OPENAI_API_KEY"), reason="OPENAI_API_KEY is not set"
+)
+def test_openai_checker_live_structured_output_parses() -> None:
+    roles = load_model_roles()
+    checker = openai_checker.connect(os.environ, roles.checker)
+    parsed = call_structured(
+        checker,
+        _Verdict,
+        'Return JSON exactly as {"verdict": "ok"}.',
+        stage="live_smoke",
+    )
+    assert not isinstance(parsed, ParseFailure), parsed
+    assert parsed.verdict == "ok"

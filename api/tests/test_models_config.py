@@ -1,4 +1,4 @@
-"""models.yaml loader (the embedder pin) and its agreement with the migration's halfvec literal."""
+"""models.yaml loader (four role pins) and its agreement with the migration's halfvec literal."""
 
 from __future__ import annotations
 
@@ -7,7 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from config.models import DEFAULT_MODELS_PATH, load_models_config
+from config.models import (
+    DEFAULT_MODELS_PATH,
+    ROLE_NAMES,
+    ConfigError,
+    load_model_roles,
+    load_models_config,
+)
 
 MIGRATION = Path(__file__).resolve().parents[1] / "db" / "migrations" / "0005_corpus_schema.sql"
 VALID = """embedding:
@@ -17,6 +23,37 @@ VALID = """embedding:
   normalize: true
   batch_size: 64
 """
+VALID_ROLES = """embedding:
+  provider: openai
+  model: text-embedding-3-large
+  family: openai
+  price_ref: "https://example.test/embedding"
+  selection_id: model-selection-2026-11-01
+  dimension: 1024
+  normalize: true
+  batch_size: 64
+
+generator:
+  provider: deepseek
+  model: deepseek-flash
+  family: deepseek
+  price_ref: "https://example.test/generator"
+  selection_id: model-selection-2026-11-01
+
+checker:
+  provider: openai
+  model: gpt-5.4-nano
+  family: openai
+  price_ref: "https://example.test/checker"
+  selection_id: model-selection-2026-11-01
+
+reranker:
+  provider: jina
+  model: jina-reranker-v2-base-multilingual
+  family: jina
+  price_ref: "https://example.test/reranker"
+  selection_id: model-selection-2026-11-01
+"""
 
 
 def _write(tmp_path: Path, text: str) -> Path:
@@ -25,17 +62,34 @@ def _write(tmp_path: Path, text: str) -> Path:
     return path
 
 
-def test_shipped_config_loads_the_placeholders() -> None:
+def _drop_role(text: str, role: str) -> str:
+    blocks = text.split("\n\n")
+    kept = [block for block in blocks if not block.startswith(f"{role}:")]
+    return "\n\n".join(kept)
+
+
+def test_shipped_config_loads_the_embedding_pin() -> None:
     cfg = load_models_config()
     assert (cfg.provider, cfg.model, cfg.dimension, cfg.normalize, cfg.batch_size) == (
         "openai", "text-embedding-3-large", 1024, True, 64)
 
 
-def test_every_shipped_value_is_marked_as_an_oq2_placeholder() -> None:
-    lines = DEFAULT_MODELS_PATH.read_text(encoding="utf-8").splitlines()
-    value_lines = [ln for ln in lines if re.match(r"\s+\w+:\s", ln)]
-    assert len(value_lines) == 5
-    assert all("# OQ-2 placeholder (bake-off week 2)" in ln for ln in value_lines)
+def test_shipped_config_loads_all_four_roles_with_one_selection_id() -> None:
+    roles = load_model_roles()
+    assert tuple(name for name in ROLE_NAMES if getattr(roles, name)) == ROLE_NAMES
+    assert roles.embedding.provider == "openai"
+    assert roles.embedding.model == "text-embedding-3-large"
+    assert roles.generator.provider == "deepseek"
+    assert roles.checker.provider == "openai"
+    assert roles.reranker.provider == "jina"
+    assert {getattr(roles, name).selection_id for name in ROLE_NAMES} == {
+        "model-selection-2026-11-01"
+    }
+
+
+def test_shipped_checker_family_differs_from_the_generator_family() -> None:
+    roles = load_model_roles()
+    assert roles.checker.family.strip().casefold() != roles.generator.family.strip().casefold()
 
 
 def test_sql_halfvec_literal_equals_the_configured_dimension() -> None:
@@ -43,14 +97,82 @@ def test_sql_halfvec_literal_equals_the_configured_dimension() -> None:
     assert literals == [str(load_models_config().dimension)]
 
 
+def test_role_configs_from_a_valid_file_are_parsed(tmp_path: Path) -> None:
+    roles = load_model_roles(_write(tmp_path, VALID_ROLES))
+    assert roles.generator.model == "deepseek-flash"
+    assert roles.checker.family == "openai"
+    assert roles.reranker.price_ref == "https://example.test/reranker"
+
+
+@pytest.mark.parametrize("role", ROLE_NAMES)
+def test_missing_role_section_is_rejected_naming_the_role(tmp_path: Path, role: str) -> None:
+    with pytest.raises(ConfigError, match=role):
+        load_model_roles(_write(tmp_path, _drop_role(VALID_ROLES, role)))
+
+
+@pytest.mark.parametrize("role", ROLE_NAMES)
+def test_missing_role_key_is_rejected_naming_the_role_and_key(
+    tmp_path: Path, role: str
+) -> None:
+    block = next(b for b in VALID_ROLES.split("\n\n") if b.startswith(f"{role}:"))
+    broken = block.replace("  family: ", "  not_family: ", 1)
+    text = VALID_ROLES.replace(block, broken)
+    with pytest.raises(ConfigError, match="family") as caught:
+        load_model_roles(_write(tmp_path, text))
+    assert role in str(caught.value)
+
+
+def test_unknown_role_key_is_rejected(tmp_path: Path) -> None:
+    text = VALID_ROLES.replace(
+        "  price_ref: \"https://example.test/reranker\"",
+        "  price_ref: \"https://example.test/reranker\"\n  extra: 1",
+    )
+    with pytest.raises(ConfigError, match="extra") as caught:
+        load_model_roles(_write(tmp_path, text))
+    assert "reranker" in str(caught.value)
+
+
+def test_same_family_is_rejected_case_insensitively(tmp_path: Path) -> None:
+    text = VALID_ROLES.replace("  family: deepseek", "  family: ' OpenAI '")
+    with pytest.raises(ConfigError, match="different model family"):
+        load_model_roles(_write(tmp_path, text))
+
+
+def test_missing_selection_id_is_rejected(tmp_path: Path) -> None:
+    text = VALID_ROLES.replace("  selection_id: model-selection-2026-11-01\n", "", 1)
+    with pytest.raises(ConfigError, match="selection_id") as caught:
+        load_model_roles(_write(tmp_path, text))
+    assert "embedding" in str(caught.value)
+
+
+def test_batch_size_on_a_non_embedding_role_is_rejected(tmp_path: Path) -> None:
+    text = VALID_ROLES.replace(
+        "  family: jina\n", "  family: jina\n  batch_size: 8\n", 1
+    )
+    with pytest.raises(ConfigError, match="batch_size") as caught:
+        load_model_roles(_write(tmp_path, text))
+    assert "reranker" in str(caught.value)
+
+
+def test_embedding_still_needs_its_vector_keys(tmp_path: Path) -> None:
+    text = VALID_ROLES.replace("  batch_size: 64\n", "", 1)
+    with pytest.raises(ConfigError, match="batch_size") as caught:
+        load_models_config(_write(tmp_path, text))
+    assert "embedding" in str(caught.value)
+
+
+def test_config_error_is_a_value_error() -> None:
+    assert issubclass(ConfigError, ValueError)
+
+
 @pytest.mark.parametrize("key", ["provider", "model", "dimension", "normalize", "batch_size"])
-def test_missing_key_is_rejected_naming_the_key(tmp_path: Path, key: str) -> None:
+def test_missing_embedding_key_is_rejected_naming_the_key(tmp_path: Path, key: str) -> None:
     text = "\n".join(ln for ln in VALID.splitlines() if not ln.strip().startswith(f"{key}:"))
     with pytest.raises(ValueError, match=key):
         load_models_config(_write(tmp_path, text))
 
 
-def test_unknown_key_is_rejected(tmp_path: Path) -> None:
+def test_unknown_embedding_key_is_rejected(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="extra"):
         load_models_config(_write(tmp_path, VALID + "  extra: 1\n"))
 
@@ -82,3 +204,8 @@ def test_bad_structure_or_yaml_is_rejected(tmp_path: Path, text: str) -> None:
 def test_unreadable_file_is_a_value_error(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="cannot read"):
         load_models_config(tmp_path / "missing.yaml")
+
+
+def test_default_path_points_at_the_shipped_file() -> None:
+    assert DEFAULT_MODELS_PATH.is_file()
+    assert DEFAULT_MODELS_PATH.name == "models.yaml"

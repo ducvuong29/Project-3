@@ -2,9 +2,12 @@
 
 Within ``api/``, only ``api/rag/text.py`` may import ``underthesea`` or
 ``unicodedata``, only files under ``api/adapters/`` may import ``qdrant_client``, only files
-under ``api/adapters/object_store/`` may import ``supabase`` or ``storage3``, and
-no ``api/`` product module may import the frozen ``work`` tooling. The scan covers ``api/**/*.py`` (skipping dot-directories and the
-``tests/``/``integration_tests/`` roots), not other trees. It is AST-based, so
+under ``api/adapters/object_store/`` may import ``supabase`` or ``storage3``, and no
+``api/`` product module may import the frozen ``work`` tooling. Provider HTTP calls
+(``httpx``) live under ``api/adapters/`` except the pre-existing ingestion trigger, and the
+provider SDK roots (``openai``, ``deepseek``, ``jina``) are adapter-only. The scan covers
+``api/**/*.py`` (skipping dot-directories and the ``tests/``/``integration_tests/`` roots),
+not other trees. It is AST-based, so
 comments and docstrings that mention these names are ignored, and it follows
 literal-string ``importlib.import_module(...)`` / ``__import__(...)`` calls,
 including aliased imports; dynamically computed module names cannot be resolved
@@ -32,6 +35,10 @@ ALLOWED_IMPORTERS = {
     "qdrant_client": ("adapters/",),
     "supabase": ("adapters/object_store/",),
     "storage3": ("adapters/object_store/",),
+    "httpx": ("adapters/", "rag/ingest/trigger.py"),
+    "openai": ("adapters/",),
+    "deepseek": ("adapters/",),
+    "jina": ("adapters/",),
 }
 FORBIDDEN_ROOTS = tuple(ALLOWED_IMPORTERS)
 WORK_ROOT = "work"
@@ -266,6 +273,46 @@ def test_ingest_worker_and_stages_import_only_ports_not_adapters_or_pipelines():
         assert modules, path
         bad = [m for m in modules if any(m == f or m.startswith(f + ".") for f in INGEST_FORBIDDEN)]
         assert bad == [], (path.name, bad)
+
+
+def test_model_adapters_really_import_httpx() -> None:
+    for relative in (
+        "adapters/llm/deepseek.py",
+        "adapters/llm/openai_checker.py",
+        "adapters/rerank/jina.py",
+    ):
+        modules = _imported_modules(API_ROOT / relative)
+        assert "httpx" in {_root(module) for module in modules}, relative
+
+
+def test_scan_allows_httpx_only_under_adapters_and_the_ingest_trigger(tmp_path) -> None:
+    (tmp_path / "adapters" / "llm").mkdir(parents=True)
+    (tmp_path / "adapters" / "llm" / "deepseek.py").write_text(
+        "import httpx\n", encoding="utf-8")
+    (tmp_path / "rag" / "ingest").mkdir(parents=True)
+    (tmp_path / "rag" / "ingest" / "trigger.py").write_text(
+        "import httpx\n", encoding="utf-8")
+    assert _violations(tmp_path) == []
+    (tmp_path / "rag" / "routes.py").write_text("import httpx\n", encoding="utf-8")
+    assert _violations(tmp_path) == [("rag/routes.py", "httpx")]
+
+
+def test_scan_allows_provider_sdks_only_under_adapters(tmp_path) -> None:
+    (tmp_path / "adapters" / "llm").mkdir(parents=True)
+    (tmp_path / "adapters" / "llm" / "providers.py").write_text(
+        "import openai\nimport deepseek\n", encoding="utf-8")
+    (tmp_path / "adapters" / "rerank").mkdir()
+    (tmp_path / "adapters" / "rerank" / "jina.py").write_text("import jina\n", encoding="utf-8")
+    assert _violations(tmp_path) == []
+    (tmp_path / "rag").mkdir()
+    (tmp_path / "rag" / "generate.py").write_text("import deepseek\n", encoding="utf-8")
+    (tmp_path / "app.py").write_text("from openai import OpenAI\n", encoding="utf-8")
+    (tmp_path / "rag" / "rank.py").write_text("import jina\n", encoding="utf-8")
+    assert _violations(tmp_path) == [
+        ("app.py", "openai"),
+        ("rag/generate.py", "deepseek"),
+        ("rag/rank.py", "jina"),
+    ]
 
 
 def test_ad5_default_search_filter_is_ready_only() -> None:

@@ -420,6 +420,7 @@ def test_gen_types_script_and_generated_files_are_pinned() -> None:
     assert scripts["lint"] == "eslint ."
     attributes = _read_text(".gitattributes").splitlines()
     assert "api/openapi.json text eol=lf" in attributes
+    assert "api/config/models.yaml text eol=lf" in attributes
     assert "web/lib/api-types.ts text eol=lf" in attributes
 
 
@@ -456,3 +457,39 @@ def test_eval_and_corpus_placeholders_exist() -> None:
         assert directory.is_dir(), f"missing {relative}/"
         names = {path.name for path in directory.iterdir()} - OS_JUNK_NAMES
         assert ".gitkeep" in names, f"{relative}/.gitkeep missing"
+
+
+def test_secret_files_are_gitignored_and_none_are_tracked() -> None:
+    """`.env*` files, keys and certificates stay out of git; examples assign no secrets."""
+    for name in (".env", ".env.local", ".env.production", "service.key", "cert.pem"):
+        result = subprocess.run(
+            ["git", "check-ignore", "-q", "--", name],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, f".gitignore does not ignore {name}"
+    examples = subprocess.run(
+        ["git", "check-ignore", "-q", "--", ".env.example"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert examples.returncode == 1, ".env.example must stay trackable"
+    tracked = subprocess.run(
+        ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.splitlines()
+    secret_like = [
+        path
+        for path in tracked
+        if Path(path).name.startswith(".env") or path.endswith((".key", ".pem"))
+    ]
+    assert secret_like == [".env.example", "web/.env.example"], secret_like
+    for relative in secret_like:
+        for line in _read_text(relative).splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+            name, _, value = stripped.partition("=")
+            if name.endswith(("_KEY", "_TOKEN", "_SECRET", "_PASSWORD")):
+                assert value == "", f"{relative} assigns a value to {name}"

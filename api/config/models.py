@@ -1,4 +1,11 @@
-"""Strict loader for ``models.yaml``: the embedder pin (provider, model, dimension)."""
+"""Strict loader for ``models.yaml``: the four selected roles and their pins.
+
+The embedding role keeps its vector keys (``dimension``, ``normalize``, ``batch_size``);
+every role carries ``provider``, ``model``, ``family``, ``price_ref`` and ``selection_id``.
+``load_models_config`` keeps its historical signature and ``EmbeddingConfig`` return value,
+so the five existing callers are unaffected. Every problem is a :class:`ConfigError`, a
+``ValueError`` subclass, naming the role/key.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -8,10 +15,14 @@ import yaml
 
 DEFAULT_MODELS_PATH = Path(__file__).resolve().parent / "models.yaml"
 
-_STR_KEYS = ("provider", "model")
-_INT_KEYS = ("dimension", "batch_size")
-_BOOL_KEYS = ("normalize",)
-_KEYS = (*_STR_KEYS, *_INT_KEYS, *_BOOL_KEYS)
+ROLE_NAMES = ("embedding", "generator", "checker", "reranker")
+_SELECTION_KEYS = ("provider", "model", "family", "price_ref", "selection_id")
+_EMBEDDING_KEYS = ("dimension", "normalize", "batch_size")
+_LEGACY_EMBEDDING_KEYS = ("provider", "model", *_EMBEDDING_KEYS)
+
+
+class ConfigError(ValueError):
+    """A ``models.yaml`` problem; ``ValueError`` keeps existing callers working."""
 
 
 @dataclass(frozen=True)
@@ -23,31 +34,122 @@ class EmbeddingConfig:
     batch_size: int
 
 
-def load_models_config(path: str | Path = DEFAULT_MODELS_PATH) -> EmbeddingConfig:
-    """Load the ``embedding:`` mapping; every problem is a ``ValueError`` naming the key."""
+@dataclass(frozen=True)
+class RoleConfig:
+    provider: str
+    model: str
+    family: str
+    price_ref: str
+    selection_id: str
+
+
+@dataclass(frozen=True)
+class ModelRoles:
+    embedding: RoleConfig
+    generator: RoleConfig
+    checker: RoleConfig
+    reranker: RoleConfig
+
+
+def _read(path: str | Path) -> dict:
     try:
         with open(path, encoding="utf-8") as handle:
             data = yaml.safe_load(handle)
     except (OSError, yaml.YAMLError) as exc:
-        raise ValueError(f"cannot read models config {str(path)!r}: {exc}") from exc
-    section = data.get("embedding") if isinstance(data, dict) else None
+        raise ConfigError(f"cannot read models config {str(path)!r}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ConfigError(f"models config {str(path)!r} is not a mapping")
+    return data
+
+
+def _section(data: dict, role: str, path: str | Path) -> dict:
+    section = data.get(role)
     if not isinstance(section, dict):
-        raise ValueError(f"models config {str(path)!r} needs an 'embedding:' mapping")
-    missing = [key for key in _KEYS if key not in section]
-    if missing:
-        raise ValueError(f"models config {str(path)!r} is missing key(s): {', '.join(missing)}")
-    unknown = sorted(str(key) for key in section if key not in _KEYS)
-    if unknown:
-        raise ValueError(f"models config {str(path)!r} has unknown key(s): {', '.join(unknown)}")
-    for key in _STR_KEYS:
+        raise ConfigError(f"models config {str(path)!r} needs a '{role}:' mapping")
+    return section
+
+
+def _check_strings(section: dict, keys: tuple[str, ...], role: str) -> None:
+    for key in keys:
         value = section[key]
         if not isinstance(value, str) or not value.strip():
-            raise ValueError(f"models config {key!r} must be a non-empty string, got {value!r}")
-    for key in _INT_KEYS:
+            raise ConfigError(
+                f"models config role {role!r} key {key!r} must be a non-empty string, "
+                f"got {value!r}"
+            )
+
+
+def _embedding_config(data: dict, path: str | Path) -> EmbeddingConfig:
+    section = _section(data, "embedding", path)
+    missing = [key for key in _LEGACY_EMBEDDING_KEYS if key not in section]
+    if missing:
+        raise ConfigError(
+            f"models config {str(path)!r} role 'embedding' is missing key(s): "
+            f"{', '.join(missing)}"
+        )
+    allowed = (*_SELECTION_KEYS, *_EMBEDDING_KEYS)
+    unknown = sorted(str(key) for key in section if key not in allowed)
+    if unknown:
+        raise ConfigError(
+            f"models config {str(path)!r} role 'embedding' has unknown key(s): "
+            f"{', '.join(unknown)}"
+        )
+    _check_strings(section, ("provider", "model"), "embedding")
+    for key in ("dimension", "batch_size"):
         value = section[key]
         if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
-            raise ValueError(f"models config {key!r} must be a positive integer, got {value!r}")
-    for key in _BOOL_KEYS:
-        if not isinstance(section[key], bool):
-            raise ValueError(f"models config {key!r} must be a boolean, got {section[key]!r}")
-    return EmbeddingConfig(**{key: section[key] for key in _KEYS})
+            raise ConfigError(
+                f"models config role 'embedding' key {key!r} must be a positive integer, "
+                f"got {value!r}"
+            )
+    if not isinstance(section["normalize"], bool):
+        raise ConfigError(
+            f"models config role 'embedding' key 'normalize' must be a boolean, "
+            f"got {section['normalize']!r}"
+        )
+    return EmbeddingConfig(
+        provider=section["provider"],
+        model=section["model"],
+        dimension=section["dimension"],
+        normalize=section["normalize"],
+        batch_size=section["batch_size"],
+    )
+
+
+def load_models_config(path: str | Path = DEFAULT_MODELS_PATH) -> EmbeddingConfig:
+    """Load the ``embedding:`` mapping; every problem is a ``ConfigError`` naming the key."""
+    return _embedding_config(_read(path), path)
+
+
+def load_model_roles(path: str | Path = DEFAULT_MODELS_PATH) -> ModelRoles:
+    """Load all four roles; missing keys, unknown keys and a same-family pair are errors."""
+    data = _read(path)
+    _embedding_config(data, path)
+    roles: dict[str, RoleConfig] = {}
+    for role in ROLE_NAMES:
+        section = _section(data, role, path)
+        missing = [key for key in _SELECTION_KEYS if key not in section]
+        if missing:
+            raise ConfigError(
+                f"models config {str(path)!r} role {role!r} is missing key(s): "
+                f"{', '.join(missing)}"
+            )
+        allowed = (*_SELECTION_KEYS, *_EMBEDDING_KEYS) if role == "embedding" else _SELECTION_KEYS
+        unknown = sorted(str(key) for key in section if key not in allowed)
+        if unknown:
+            raise ConfigError(
+                f"models config {str(path)!r} role {role!r} has unknown key(s): "
+                f"{', '.join(unknown)}"
+            )
+        _check_strings(section, _SELECTION_KEYS, role)
+        roles[role] = RoleConfig(**{key: section[key] for key in _SELECTION_KEYS})
+    if (
+        roles["checker"].family.strip().casefold()
+        == roles["generator"].family.strip().casefold()
+    ):
+        raise ConfigError(
+            f"models config {str(path)!r} has checker.family == generator.family "
+            f"({roles['checker'].family!r}); the grounding checker must come from a "
+            f"different model family than the generator"
+        )
+    return ModelRoles(**roles)

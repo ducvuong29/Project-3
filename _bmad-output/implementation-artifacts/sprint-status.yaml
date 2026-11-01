@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-21-2026 23:21
-last_updated: 11-01-2026 00:00
+last_updated: 11-01-2026 21:44
 project: RAG
 project_key: NOKEY
 tracking_system: file-system
@@ -63,8 +63,8 @@ development_status:
   2-10-week-6-capacity-measurement-epic-4-move-week-6-checkpoint: review
   epic-2-retrospective: optional
 
-  epic-3: backlog
-  3-1-model-ports-adapters-week-2-model-selection: backlog
+  epic-3: in-progress
+  3-1-model-ports-adapters-week-2-model-selection: review
   3-2-rungconfig-presets-prompt-files-config-hash: backlog
   3-3-v0-pipeline-end-to-end-article-mode-scoring-week-4-checkpoin: backlog
   3-4-layout-selection-question-date-window-domain-filter: backlog
