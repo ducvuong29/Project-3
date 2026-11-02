@@ -2,8 +2,9 @@
 title: 'Story 3.2b — RungConfig, Presets, Prompt Files & Config Hash'
 type: 'feature'
 created: '2026-11-01'
-status: 'ready-for-dev'
+status: 'done'
 route: 'dispatch'
+baseline_commit: c43f4d6f49bab9e286e2a60740e96d694dcb08ae
 review_loop_iteration: 0
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-3-context.md'
@@ -67,15 +68,15 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `api/rag/contracts.py`, `api/rag/messages_vi.py`, contract regen -- two codes.
-- [ ] `api/pyproject.toml`, `uv.lock` -- `rfc8785==<latest at implementation>` then `uv lock`.
-- [ ] `api/prompts/README.md` -- research notes (sources + choices) written first.
-- [ ] `api/prompts/{split,claims,exceptions,ground,abstain}.md` -- front-matter header (`prompt: <name>`, `version: 1`) + English instructions requiring Vietnamese output.
-- [ ] `api/rag/prompts.py` -- header validation, `prompt_sha256`, rung prompt set, `build(template, *, question, documents)` with escaped `<document id=…>`/`<question>` blocks.
-- [ ] `api/rag/config.py` -- `Features`, `ModelIds`, `RungConfig`, validators, `load_rungs()`, `canonical_config()`, `config_hash()`.
-- [ ] `api/config/rungs.yaml` -- `defaults` + 11 explicit presets + `prod: {alias_of: V5b}`, each with `description`, `thesis_phase`, `tuned`.
-- [ ] `api/app/ask_gate.py` -- `Privilege`, `ResolvedAsk`, `resolve_ask(body, privilege, registry)`.
-- [ ] `api/tests/test_rung_config.py`, `test_prompts.py`, `test_config_hash.py`, `test_ask_gate.py`, `fixtures/rungs-conformance.json`, `fixtures/config-hash.golden.json`.
+- [x] `api/rag/contracts.py`, `api/rag/messages_vi.py`, contract regen -- two codes.
+- [x] `api/pyproject.toml`, `uv.lock` -- `rfc8785==<latest at implementation>` then `uv lock`.
+- [x] `api/prompts/README.md` -- research notes (sources + choices) written first.
+- [x] `api/prompts/{split,claims,exceptions,ground,abstain}.md` -- front-matter header (`prompt: <name>`, `version: 1`) + English instructions requiring Vietnamese output.
+- [x] `api/rag/prompts.py` -- header validation, `prompt_sha256`, rung prompt set, `build(template, *, question, documents)` with escaped `<document id=…>`/`<question>` blocks.
+- [x] `api/rag/config.py` -- `Features`, `ModelIds`, `RungConfig`, validators, `load_rungs()`, `canonical_config()`, `config_hash()`.
+- [x] `api/config/rungs.yaml` -- `defaults` + 11 explicit presets + `prod: {alias_of: V5b}`, each with `description`, `thesis_phase`, `tuned`.
+- [x] `api/app/ask_gate.py` -- `Privilege`, `ResolvedAsk`, `resolve_ask(body, privilege, registry)`.
+- [x] `api/tests/test_rung_config.py`, `test_prompts.py`, `test_config_hash.py`, `test_ask_gate.py`, `fixtures/rungs-conformance.json`, `fixtures/config-hash.golden.json`.
 
 **Acceptance Criteria:**
 - Given `RungConfig`, then its field set is exactly `layout, dense, sparse, tokenizer, fusion, rerank, rewrite, grounding, refusal_gate, refusal_threshold, abstain_prompt, features, xref_cap, retrieve_top_k, rerank_pool_size, top_k, context_token_budget, rrf_k, models, temperature, prompt_set_hash`, with no `thesis_phase`/`tuned`.
@@ -113,3 +114,41 @@ Provisional numbers (OQ-5 fixes them at the 3.3 week-4 checkpoint): `retrieve_to
 - `uv run --locked --project api pytest -q api/tests` -- all pass
 - `uv run --locked --with pytest==9.1.1 --with fonttools==4.63.0 python -m pytest -q tests` -- all pass
 - contract regen -- no diff
+
+## Review Triage Log
+
+- **BH1** `api/rag/config.py` prompt set derived with `bool()` from raw YAML: quoted `"false"` hashes differently from the validated `Features` → **medium** — verified: Pydantic v2 coerces `"false"`→`False` while `bool("false")` is `True`, so `prompt_set_hash` covers prompts the resolved config does not consume. Patch: derive from validated `Features`.
+- **BH2** `api/rag/config.py` alias target only checked for `grounding=enforce`: `prod: {alias_of: V5b_v4}` loads → **medium** — verified by constructing: unprivileged traffic would run a thesis preset (`rewrite=true`). Patch: only `prod` may alias and its target must be `V5b`.
+- **BH3** `api/rag/config.py` "any problem is a ConfigError" contract broken: non-mapping `defaults.features` → bare `ValueError`; non-UTF-8 file → `UnicodeDecodeError` → **low** — both confirmed in code. Patch: catch `UnicodeDecodeError`; type-check defaults.
+- **BH4** B0 consumes `claims`/`split`/`exceptions` but no-retrieval means zero documents and the prompts forbid outside knowledge → **low** — tension between frozen B0 preset and frozen prompt-set rule; resolution belongs to the 3.3 pipeline composition / owner wording review (frozen decision). Deferred.
+- **BH5** `claims.md` and `exceptions.md` both define `kind="exception"` with no ownership/merge rule for V3+ rungs consuming both → **low** — real for 3.3 composition; frozen prompt-set rule pins both files. Deferred.
+- **BH6** `ground.md` requires `claim_id` but `claims.md`/`abstain.md` shapes have none and no one assigns ids → **low** — confirmed in the prompt files. Patch: document server-assigned claim ids in README.
+- **BH7** `abstain.md` gives the exact refusal sentence but its JSON shape has no field for it → **low** — confirmed. Patch: document that the server composes the sentence from `insufficient=true`.
+- **BH8** `split.md` lacks an explicit Vietnamese-output rule though the spec task requires it for all five prompts; the test passes on the substring "Vietnamese" → **low** — confirmed. Patch: add the rule, strengthen the test.
+- **BH9** the question block is untrusted input but no prompt declares it data (only document blocks are covered) → **low** — confirmed. Patch: add the question-is-data rule to every prompt reading `<question>`.
+- **BH10** nothing rejects delimiter tags in a future prompt body (`build()` would render them as trusted blocks); README's "the only tags" claim also misses `<Vietnamese claim>` placeholders → **low** — confirmed. Patch: reject delimiters at load; reword README.
+- **BH11** hash domain documented as "NFC" but `text.nfc()` also repairs `Ð/ð`, NBSP and ZWSP (AD-7) → **low** — verified `api/rag/text.py`. Patch: document the full normalization.
+- **BH12** `config.py` docstring (and Design Notes line) say `meta.rung`; the attribute is `meta.name` → **low** — confirmed. Patch: fix the docstring; the Design Notes line is not edited (spec-edit fix rejected by rule).
+- **BH13** `rungs.yaml` prod description "the only preset reachable without an eval key" is wrong (admin JWT selects V3+); `ask_gate.py` docstring says thesis presets are "rejected ... with 409" though unprivileged falls back to prod → **low** — confirmed. Patch: correct both texts.
+- **BH14** `sprint-status.yaml` still `in-progress` while the spec is `in-review` → **low** — confirmed; synced to `review`.
+- **BH15** task line says "11 explicit presets + prod" but the file has 10 explicit + prod (11 total, matching the AC and `set(Rung)`) → **rejected** — implementation matches the acceptance criterion and the `Rung` enum; the fix would edit this build's spec.
+- **BH16** matrix row "counting fake ports ... record 0 calls" cannot be exercised by the pure gate (`resolve_ask` takes no ports) → **rejected** — the gate raises before any pipeline call so zero calls is structural; the fix would edit the frozen block.
+- **BH17** missing regression tests (ground/split/exceptions hash wiring, malformed `defaults.features`, `prod→V5b_v4`, quoted-string flags) → **low** — the wiring gaps are real (see V2); the `_preset_meta` fallback test is dead code for the shipped path. Patch: fold the real ones into the guard patches.
+- **BH18** golden fixture pins only a synthetic config so "real drift can pass the suite" → **false** — defaults drift on any key fails via the conformance table plus the V3 provisional-number pins; prompt/model-id changes are intended hash changes by design, not drift.
+- **BH19** `split.md` "self-contained parts" conflicts with "preserve every condition in exactly one part" for shared conditions → **low** — confirmed wording ambiguity. Patch: add a tie-break rule.
+- **BH20** `ground.md` does not require exactly one verdict per claim → **low** — confirmed. Patch: add the coverage rule.
+- **BH21** `messages_vi.py` "Rung không hợp lệ." shows internal preset jargon → **low** — only API callers who sent a `rung` value can see it. Patch: reword to reference the field.
+- **E1** non-UTF-8 `rungs.yaml` → `UnicodeDecodeError` escapes `load_rungs` → **low** — same defect as BH3. Patch together.
+- **E2** duplicate YAML keys silently last-win → **low** — verified: appended duplicate `V3` key overrides silently; YAML 1.2 requires unique keys. Patch: reject duplicates in the loader.
+- **E3** non-mapping `defaults.features` → bare `ValueError` when a preset overrides features → **low** — same defect as BH3. Patch together.
+- **E4** quoted-string feature flag hashes differently from validated config → **medium** — same defect as BH1 (verified). Patch together.
+- **E5** alias-of-alias "accepted or rejected depending on entry order" → **false** — `configs` only ever holds explicit presets (aliases are resolved against it afterwards), so an alias target that is itself an alias always fails with "not an explicit preset" regardless of order.
+- **E6** thesis 409 trusts `meta.thesis_phase` from YAML; editing rungs.yaml could open V4/V5a_v4/V5b_v4 → **low** — confirmed: gate reads the metadata, not the name set. Patch: the `THESIS_PRESETS` name set must dominate.
+- **E7** `KeyError` when a registry lacks `prod` → **false** — `load_rungs()` raises `ConfigError` when `prod` is not an alias, so every loaded registry contains it; the gate only ever sees loaded registries.
+- **E8** sprint-status stale → **low** — same as BH14, synced.
+- **E9** task line "11 explicit presets" → **rejected** — same as BH15.
+- **V1** JCS is unpinned: the golden config and the JCS test use no floats, so the suite would pass with compact JSON (`0.0` vs JCS `0`) — gap finding, filed pre-verified → **medium** — confirmed: `B_thr` is the only preset with a float and no test pins its bytes. Patch: add float-divergence assertions.
+- **V2** prompt-set hash wiring tested end-to-end only for `claims.md`/`abstain.md`; editing `ground.md`/`split.md`/`exceptions.md` has no assertion — gap finding, filed pre-verified → **medium** — confirmed: deleting the wiring keeps the suite green. Patch: parametrize the prompt-edit tests.
+- **V3** unprivileged `stop_after` override is never tested in `ignored_fields` — gap finding, filed pre-verified → **low** — the code entry exists; only coverage is missing. Patch: add the assertion.
+- **V4** `meta.rung` docstring → **low** — same as BH12. Patch together.
+- **V5** task line "11 explicit presets" → **rejected** — same as BH15.

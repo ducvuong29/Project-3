@@ -1,0 +1,262 @@
+"""Story 3.2b ask gate: the AD-12/AD-19 privilege matrix on the raw JSON body."""
+
+from __future__ import annotations
+
+import pytest
+from pydantic import ValidationError
+
+from app.ask_gate import Privilege, ResolvedAsk, privilege_for, resolve_ask
+from app.errors import ApiErrorResponse
+from rag.config import PresetMeta, load_rungs
+from rag.contracts import ApiErrorCode, QuestionDateSource, Rung
+
+
+@pytest.fixture(scope="module")
+def registry():
+    return load_rungs()
+
+
+def _body(**overrides):
+    return {"question": "Luật này quy định gì?", **overrides}
+
+
+@pytest.mark.parametrize(
+    "role, eval_key, expected",
+    [
+        (None, False, Privilege.none),
+        ("viewer", False, Privilege.none),
+        ("editor", False, Privilege.admin),
+        ("admin", False, Privilege.admin),
+        ("editor", True, Privilege.eval),
+        ("admin", True, Privilege.eval),
+        (None, True, Privilege.eval),
+    ],
+)
+def test_privilege_mapping(role, eval_key, expected):
+    assert privilege_for(role, eval_key=eval_key) is expected
+
+
+def test_unprivileged_eval_fields_are_overridden_and_reported(registry):
+    resolved = resolve_ask(
+        _body(rung="V3", question_date="2020-01-01", debug=True),
+        Privilege.none,
+        registry,
+    )
+    assert resolved.rung is Rung.prod
+    assert resolved.config == registry["prod"]
+    assert resolved.corpus_version == "live"
+    assert resolved.question_date is None
+    assert resolved.question_date_source is QuestionDateSource.today
+    assert resolved.debug is False
+    assert resolved.eval_mode is None
+    assert resolved.stop_after is None
+    assert resolved.stage_cache is False
+    assert resolved.ignored is True
+    assert resolved.ignored_fields == ("debug", "question_date", "rung")
+    assert "2020-01-01" not in resolved.model_dump_json()
+    assert "2020-01-01" not in repr(resolved)
+
+
+def test_unprivileged_eval_mode_and_corpus_version_are_ignored(registry):
+    resolved = resolve_ask(
+        _body(
+            corpus_version="v2",
+            eval_mode={"options": ["A", "B"]},
+            stage_cache=True,
+        ),
+        Privilege.none,
+        registry,
+    )
+    assert resolved.corpus_version == "live"
+    assert resolved.eval_mode is None
+    assert resolved.stage_cache is False
+    assert resolved.ignored_fields == (
+        "corpus_version",
+        "eval_mode",
+        "stage_cache",
+    )
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"question": "Hỏi?"},
+        {"question": "Hỏi?", "rung": "prod"},
+        {"question": "Hỏi?", "debug": False, "corpus_version": "live"},
+    ],
+)
+def test_unprivileged_defaults_report_nothing_ignored(registry, body):
+    resolved = resolve_ask(body, Privilege.none, registry)
+    assert resolved.ignored is False
+    assert resolved.ignored_fields == ()
+    assert resolved.rung is Rung.prod
+
+
+def test_unprivileged_stop_after_is_ignored(registry):
+    resolved = resolve_ask(_body(stop_after="rerank"), Privilege.none, registry)
+    assert resolved.stop_after is None
+    assert resolved.ignored is True
+    assert "stop_after" in resolved.ignored_fields
+
+
+def test_editor_privilege_behaves_like_admin(registry):
+    assert privilege_for("editor", eval_key=False) is Privilege.admin
+    resolved = resolve_ask(
+        _body(rung="V3", debug=True, stop_after="rerank"),
+        privilege_for("editor", eval_key=False),
+        registry,
+    )
+    assert resolved.rung is Rung.V3
+    assert resolved.config == registry["V3"]
+    assert resolved.debug is True
+    assert resolved.stop_after is None
+    assert resolved.ignored_fields == ("stop_after",)
+
+
+def test_admin_honours_ask_fields_but_not_eval_only_fields(registry):
+    resolved = resolve_ask(
+        _body(
+            rung="V3",
+            corpus_version="v2",
+            question_date="2020-01-01",
+            debug=True,
+            eval_mode={"options": ["A"]},
+            stop_after="rerank",
+            stage_cache=True,
+        ),
+        Privilege.admin,
+        registry,
+    )
+    assert resolved.rung is Rung.V3
+    assert resolved.corpus_version == "v2"
+    assert resolved.question_date.isoformat() == "2020-01-01"
+    assert resolved.question_date_source is QuestionDateSource.request
+    assert resolved.debug is True
+    assert resolved.eval_mode is not None
+    assert resolved.eval_mode.options == ["A"]
+    assert resolved.stop_after is None
+    assert resolved.stage_cache is False
+    assert resolved.ignored is True
+    assert resolved.ignored_fields == ("stage_cache", "stop_after")
+
+
+def test_admin_falsey_eval_only_fields_are_not_reported_ignored(registry):
+    resolved = resolve_ask(
+        _body(rung="V3", stop_after=None, stage_cache=False),
+        Privilege.admin,
+        registry,
+    )
+    assert resolved.ignored is False
+    assert resolved.ignored_fields == ()
+
+
+def test_eval_key_honours_every_field(registry):
+    resolved = resolve_ask(
+        _body(
+            rung="V3",
+            corpus_version="v2",
+            question_date="2020-01-01",
+            debug=True,
+            eval_mode={"options": ["A"]},
+            stop_after="rerank",
+            stage_cache=True,
+        ),
+        Privilege.eval,
+        registry,
+    )
+    assert resolved.rung is Rung.V3
+    assert resolved.corpus_version == "v2"
+    assert resolved.question_date.isoformat() == "2020-01-01"
+    assert resolved.question_date_source is QuestionDateSource.request
+    assert resolved.debug is True
+    assert resolved.eval_mode.options == ["A"]
+    assert resolved.stop_after == "rerank"
+    assert resolved.stage_cache is True
+    assert resolved.ignored is False
+    assert resolved.ignored_fields == ()
+
+
+@pytest.mark.parametrize("name", ["B_thr", "B_prompt"])
+def test_admin_cannot_use_the_baseline_presets(registry, name):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(rung=name), Privilege.admin, registry)
+    assert caught.value.status_code == 409
+    assert caught.value.error.code is ApiErrorCode.rung_not_available
+
+
+@pytest.mark.parametrize("name", ["B_thr", "B_prompt"])
+def test_eval_key_can_use_the_baseline_presets(registry, name):
+    resolved = resolve_ask(_body(rung=name), Privilege.eval, registry)
+    assert resolved.rung.value == name
+    assert resolved.config == registry[name]
+
+
+@pytest.mark.parametrize("name", ["V4", "V5a_v4", "V5b_v4"])
+@pytest.mark.parametrize("privilege", [Privilege.admin, Privilege.eval])
+def test_thesis_presets_are_not_available(registry, name, privilege):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(rung=name), privilege, registry)
+    assert caught.value.status_code == 409
+    assert caught.value.error.code is ApiErrorCode.rung_not_available
+
+
+def test_unprivileged_thesis_request_falls_back_to_prod(registry):
+    resolved = resolve_ask(_body(rung="V4"), Privilege.none, registry)
+    assert resolved.rung is Rung.prod
+    assert resolved.ignored_fields == ("rung",)
+
+
+def test_thesis_preset_names_beat_yaml_metadata():
+    class FalseMetaRegistry(dict):
+        def meta(self, name):
+            return PresetMeta(
+                name=name, description="Out-of-spec metadata.", thesis_phase=False, tuned=False
+            )
+
+    registry = FalseMetaRegistry({member.value: None for member in Rung})
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(rung="V4"), Privilege.eval, registry)
+    assert caught.value.error.code is ApiErrorCode.rung_not_available
+
+
+@pytest.mark.parametrize("privilege", list(Privilege))
+@pytest.mark.parametrize("rung", ["V2", "v3", "unknown", 3])
+def test_unknown_rung_is_rejected_for_every_privilege(registry, privilege, rung):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(rung=rung), privilege, registry)
+    assert caught.value.status_code == 422
+    assert caught.value.error.code is ApiErrorCode.unknown_rung
+
+
+def test_unknown_rung_is_checked_before_request_validation(registry):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask({"rung": "V2", "layout": "fixed"}, Privilege.none, registry)
+    assert caught.value.error.code is ApiErrorCode.unknown_rung
+
+
+def test_a_loose_flag_is_a_validation_error(registry):
+    with pytest.raises(ValidationError):
+        resolve_ask({**_body(), "layout": "fixed"}, Privilege.none, registry)
+
+
+def test_resolved_ask_keeps_only_honoured_fields(registry):
+    assert set(ResolvedAsk.model_fields) == {
+        "question",
+        "history",
+        "domain",
+        "rung",
+        "config",
+        "corpus_version",
+        "question_date",
+        "question_date_source",
+        "debug",
+        "eval_mode",
+        "stop_after",
+        "stage_cache",
+        "ignored",
+        "ignored_fields",
+    }
+    resolved = resolve_ask(_body(history=[{"question": "Trước?"}]), Privilege.none, registry)
+    assert resolved.model_fields_set == set(ResolvedAsk.model_fields)
+    with pytest.raises(ValidationError):
+        resolved.debug = True

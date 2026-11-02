@@ -216,3 +216,9 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-2a-rung-enum-seed-layouts-cleanup.md`
   summary: The 3.2b entry above calls the story a "draft" while `spec-3-2b-rungconfig-presets-prompts-config-hash.md` frontmatter says `status: 'ready-for-dev'` with actionable tasks — align the wording when 3.2b is resumed.
   evidence: 3.2a review BH-16 (carried, loop 2): deferred-work.md's split note says "draft with owner decisions saved", which reads as an unapproved draft; the spec itself is ready-for-dev and its step-02 will re-check it against the 3.2a result.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-2b-rungconfig-presets-prompts-config-hash.md`
+  summary: Resolve the B0 prompt-set tension — B0 consumes `claims`/`split`/`exceptions` but retrieves zero documents, and every prompt forbids outside knowledge, so B0 has no prompt path that can answer; decide the no-document composition (or a B0 prompt variant) as part of the Story 3.3 pipeline and the owner's 3.3/3.7 wording review.
+  evidence: 3.2b review BH4 (verified): B0's preset (frozen: F features, no legs) plus the frozen "claims always" prompt-set rule leave the no-retrieval baseline with document-requiring prompts; the frozen block forbids pipeline work in this story, so resolution is 3.3's.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-2b-rungconfig-presets-prompts-config-hash.md`
+  summary: Define ownership of `kind="exception"` claims for rungs that consume both `claims.md` and `exceptions.md` (V3+), plus how the pipeline composes the two outputs (dedup/merge or separate calls), in Story 3.3.
+  evidence: 3.2b review BH5 (verified): both prompt files emit `kind="exception"` with no documented owner or merge rule; the frozen prompt-set rule pins both files for V3+, and pipeline composition is explicitly out of this story's scope.

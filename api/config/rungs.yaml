@@ -1,0 +1,150 @@
+# Frozen Rung presets (spine AD-1, AD-12, AD-19). One entry per `Rung` member; the loader
+# refuses any other name set. `defaults` is merged into every explicit preset, then
+# `models` (from models.yaml) and `prompt_set_hash` (from the prompt files the preset
+# consumes) are filled in by `rag/config.py`. Metadata (`description`, `thesis_phase`,
+# `tuned`) lives here beside each preset and never inside `RungConfig`.
+defaults:
+  layout: article_bc
+  dense: true
+  sparse: bm25
+  tokenizer: word
+  fusion: rrf
+  rerank: true
+  rewrite: false
+  grounding: "off"
+  refusal_gate: "off"
+  refusal_threshold: null
+  abstain_prompt: false
+  features:
+    split_parts: false
+    exceptions_prompt: false
+    xref: false
+    version_select: false
+  xref_cap: 3
+  retrieve_top_k: 100
+  rerank_pool_size: 50
+  top_k: 5
+  context_token_budget: 6000
+  rrf_k: 60
+  temperature: 0
+
+B0:
+  description: "No-retrieval baseline: the generator answers from the question alone, with split and exception prompts"
+  thesis_phase: false
+  tuned: false
+  layout: "none"
+  dense: false
+  sparse: "off"
+  fusion: "none"
+  rerank: false
+  features:
+    split_parts: true
+    exceptions_prompt: true
+
+V0:
+  description: "Dense-only baseline on fixed chunks: no sparse leg, no fusion and no rerank"
+  thesis_phase: false
+  tuned: false
+  layout: fixed
+  sparse: "off"
+  fusion: "none"
+  rerank: false
+  features:
+    split_parts: true
+    exceptions_prompt: true
+
+V3:
+  description: "article_bc chunks + one BM25 sparse leg + RRF fusion + rerank; bundles chunking, breadcrumb, sparse leg, fusion, word segmentation and rerank (V1a/V1b/V2 removed 2026-10-30)"
+  thesis_phase: false
+  tuned: false
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+V4:
+  description: "V3 plus the rewrite stage; thesis-phase placeholder (rewrite is not implemented in Epic 3)"
+  thesis_phase: true
+  tuned: false
+  rewrite: true
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+V5a:
+  description: "V3 plus grounding observe: every draft claim is emitted with the checker's verdict"
+  thesis_phase: false
+  tuned: false
+  grounding: observe
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+V5b:
+  description: "V3 plus grounding enforce: only checker-supported claims are emitted"
+  thesis_phase: false
+  tuned: false
+  grounding: enforce
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+V5a_v4:
+  description: "V4 plus grounding observe; thesis-phase placeholder (rewrite is not implemented in Epic 3)"
+  thesis_phase: true
+  tuned: false
+  rewrite: true
+  grounding: observe
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+V5b_v4:
+  description: "V4 plus grounding enforce; thesis-phase placeholder (rewrite is not implemented in Epic 3)"
+  thesis_phase: true
+  tuned: false
+  rewrite: true
+  grounding: enforce
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+B_thr:
+  description: "V3 plus the score-threshold refusal gate; the threshold is tuned on Dev in Epic 4"
+  thesis_phase: false
+  tuned: false
+  refusal_gate: score_threshold
+  refusal_threshold: 0.0
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+B_prompt:
+  description: "V3 plus the abstain prompt with a per-part insufficient flag"
+  thesis_phase: false
+  tuned: false
+  abstain_prompt: true
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+prod:
+  alias_of: V5b
+  description: "Production alias of V5b: the only preset for unprivileged requests"
+  thesis_phase: false
+  tuned: false

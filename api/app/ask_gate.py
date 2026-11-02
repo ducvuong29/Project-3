@@ -1,0 +1,206 @@
+"""Pure ``/v1/ask`` request gate: privilege matrix, resolved values and ignored fields.
+
+The gate takes the raw JSON body, not a parsed ``AskRequest``. It checks the rung
+against the preset names first, so an unknown rung is a 422 ``unknown_rung`` for
+every caller before any privilege logic or field validation. It then validates
+``AskRequest`` (other errors stay Pydantic ``ValidationError``) and applies AD-12:
+
+- ``none``: always ``prod``/``live``/``question_date=None`` with
+  ``question_date_source=today``, and no debug or eval fields; any explicitly
+  supplied value that had to be overridden is reported in ``ignored_fields``
+  (names only, sorted).
+- ``admin`` (JWT role ``editor`` or ``admin``): ``rung``, ``corpus_version``,
+  ``question_date``, ``debug`` and ``eval_mode`` are honoured; ``stop_after`` and
+  ``stage_cache`` are eval-key-only (AD-16).
+- ``eval`` (``X-Eval-Key``, dominates): every field is honoured.
+
+``B_thr``/``B_prompt`` are reachable only with the eval key (AD-19). The thesis
+presets (V4, V5a_v4, V5b_v4) are rejected for admin and eval until Epic 5 with
+409 ``rung_not_available``; unprivileged requests never reach them because they
+fall back to ``prod``. The raw request is never retained on ``ResolvedAsk``, so
+an ignored ``question_date`` cannot leak through the resolved object.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from datetime import date
+from enum import StrEnum
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict
+
+from app.deps.auth import ADMIN_ROLES
+from app.errors import ApiErrorResponse
+from rag.config import PresetMeta, RungConfig
+from rag.contracts import (
+    ApiErrorCode,
+    AskRequest,
+    EvalMode,
+    NfcStr,
+    NonBlankStr,
+    QuestionDateSource,
+    Rung,
+    StopAfter,
+    Turn,
+)
+
+
+class Privilege(StrEnum):
+    none = "none"
+    admin = "admin"
+    eval = "eval"
+
+
+BASELINE_PRESETS = frozenset({Rung.B_thr.value, Rung.B_prompt.value})
+THESIS_PRESETS = frozenset({Rung.V4.value, Rung.V5a_v4.value, Rung.V5b_v4.value})
+
+
+def privilege_for(role: str | None, *, eval_key: bool) -> Privilege:
+    """Map a JWT role plus eval-key presence to the gate privilege.
+
+    The eval key dominates an admin JWT (AD-12); ``editor`` and ``admin`` share
+    the same rights (``ADMIN_ROLES``).
+    """
+    if eval_key:
+        return Privilege.eval
+    if role in ADMIN_ROLES:
+        return Privilege.admin
+    return Privilege.none
+
+
+class ResolvedAsk(BaseModel):
+    """The honoured request values for the pipeline; the raw body is not kept."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    question: NonBlankStr
+    history: list[Turn]
+    domain: NfcStr | None
+    rung: Rung
+    config: RungConfig
+    corpus_version: NfcStr
+    question_date: date | None
+    question_date_source: QuestionDateSource
+    debug: bool
+    eval_mode: EvalMode | None
+    stop_after: StopAfter | None
+    stage_cache: bool
+    ignored: bool
+    ignored_fields: tuple[str, ...]
+
+
+def _preset_meta(
+    registry: Mapping[str, RungConfig], name: str
+) -> PresetMeta | None:
+    getter = getattr(registry, "meta", None)
+    if not callable(getter):
+        return None
+    try:
+        return getter(name)
+    except KeyError:
+        return None
+
+
+def _ignored_fields(privilege: Privilege, request: AskRequest) -> tuple[str, ...]:
+    supplied = request.model_fields_set
+    ignored: set[str] = set()
+    if privilege is Privilege.admin:
+        if "stop_after" in supplied and request.stop_after is not None:
+            ignored.add("stop_after")
+        if "stage_cache" in supplied and request.stage_cache:
+            ignored.add("stage_cache")
+    elif privilege is Privilege.none:
+        overridden = {
+            "rung": request.rung != Rung.prod,
+            "corpus_version": request.corpus_version != "live",
+            "question_date": request.question_date is not None,
+            "debug": request.debug is True,
+            "eval_mode": request.eval_mode is not None,
+            "stop_after": request.stop_after is not None,
+            "stage_cache": request.stage_cache is True,
+        }
+        ignored.update(
+            name
+            for name, differs in overridden.items()
+            if differs and name in supplied
+        )
+    return tuple(sorted(ignored))
+
+
+def resolve_ask(
+    body: Mapping[str, Any],
+    privilege: Privilege,
+    registry: Mapping[str, RungConfig],
+) -> ResolvedAsk:
+    """Apply the privilege matrix to a raw JSON body.
+
+    Raises ``ApiErrorResponse`` for ``unknown_rung`` (422) and
+    ``rung_not_available`` (409); Pydantic ``ValidationError`` for any other
+    invalid field (the standard 422).
+    """
+    raw_rung = body.get("rung", Rung.prod.value)
+    if not isinstance(raw_rung, str) or raw_rung not in registry:
+        raise ApiErrorResponse(422, ApiErrorCode.unknown_rung)
+
+    privilege = Privilege(privilege)
+    request = AskRequest.model_validate(body)
+
+    if privilege is not Privilege.none:
+        meta = _preset_meta(registry, request.rung.value)
+        thesis = request.rung.value in THESIS_PRESETS or (
+            meta is not None and meta.thesis_phase
+        )
+        baseline_for_admin = (
+            privilege is Privilege.admin and request.rung.value in BASELINE_PRESETS
+        )
+        if thesis or baseline_for_admin:
+            raise ApiErrorResponse(409, ApiErrorCode.rung_not_available)
+
+    if privilege is Privilege.eval:
+        values: dict[str, Any] = {
+            "rung": request.rung,
+            "corpus_version": request.corpus_version,
+            "question_date": request.question_date,
+            "debug": request.debug,
+            "eval_mode": request.eval_mode,
+            "stop_after": request.stop_after,
+            "stage_cache": request.stage_cache,
+        }
+    elif privilege is Privilege.admin:
+        values = {
+            "rung": request.rung,
+            "corpus_version": request.corpus_version,
+            "question_date": request.question_date,
+            "debug": request.debug,
+            "eval_mode": request.eval_mode,
+            "stop_after": None,
+            "stage_cache": False,
+        }
+    else:
+        values = {
+            "rung": Rung.prod,
+            "corpus_version": "live",
+            "question_date": None,
+            "debug": False,
+            "eval_mode": None,
+            "stop_after": None,
+            "stage_cache": False,
+        }
+
+    ignored_fields = _ignored_fields(privilege, request)
+    resolved_date = values["question_date"]
+    return ResolvedAsk(
+        question=request.question,
+        history=request.history,
+        domain=request.domain,
+        config=registry[values["rung"].value],
+        question_date_source=(
+            QuestionDateSource.request
+            if resolved_date is not None
+            else QuestionDateSource.today
+        ),
+        ignored=bool(ignored_fields),
+        ignored_fields=ignored_fields,
+        **values,
+    )

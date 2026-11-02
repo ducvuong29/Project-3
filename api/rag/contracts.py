@@ -186,6 +186,9 @@ class ApiErrorCode(StrEnum):
     document_not_found = "document_not_found"
     job_not_found = "job_not_found"
     job_running = "job_running"
+    # Story 3.2b ask gate (additive; SCHEMA_VERSION stays 2).
+    unknown_rung = "unknown_rung"
+    rung_not_available = "rung_not_available"
 
 
 class ApiError(_Model):

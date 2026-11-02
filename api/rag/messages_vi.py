@@ -57,6 +57,10 @@ MESSAGES_VI: dict[ApiErrorCode, str] = {
     ApiErrorCode.document_not_found: "Không tìm thấy văn bản.",
     ApiErrorCode.job_not_found: "Không tìm thấy tác vụ xử lý.",
     ApiErrorCode.job_running: "Văn bản đang được xử lý, chưa thể xóa.",
+    ApiErrorCode.unknown_rung: "Giá trị rung không hợp lệ.",
+    ApiErrorCode.rung_not_available: (
+        "Cấu hình rung này không khả dụng cho yêu cầu hiện tại."
+    ),
 }
 
 

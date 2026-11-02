@@ -1,0 +1,37 @@
+{
+  "config": {
+    "layout": "article_bc",
+    "dense": true,
+    "sparse": "bm25",
+    "tokenizer": "word",
+    "fusion": "rrf",
+    "rerank": true,
+    "rewrite": false,
+    "grounding": "enforce",
+    "refusal_gate": "off",
+    "refusal_threshold": null,
+    "abstain_prompt": false,
+    "features": {
+      "split_parts": true,
+      "exceptions_prompt": true,
+      "xref": true,
+      "version_select": false
+    },
+    "xref_cap": 3,
+    "retrieve_top_k": 100,
+    "rerank_pool_size": 50,
+    "top_k": 5,
+    "context_token_budget": 6000,
+    "rrf_k": 60,
+    "models": {
+      "embedding": "embed-x",
+      "generator": "gen-x",
+      "checker": "chk-x",
+      "reranker": "rerank-x"
+    },
+    "temperature": 0,
+    "prompt_set_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+  },
+  "canonical": "{\"abstain_prompt\":false,\"context_token_budget\":6000,\"dense\":true,\"features\":{\"exceptions_prompt\":true,\"split_parts\":true,\"version_select\":false,\"xref\":true},\"fusion\":\"rrf\",\"grounding\":\"enforce\",\"layout\":\"article_bc\",\"models\":{\"checker\":\"chk-x\",\"embedding\":\"embed-x\",\"generator\":\"gen-x\",\"reranker\":\"rerank-x\"},\"prompt_set_hash\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"refusal_gate\":\"off\",\"refusal_threshold\":null,\"rerank\":true,\"rerank_pool_size\":50,\"retrieve_top_k\":100,\"rewrite\":false,\"rrf_k\":60,\"sparse\":\"bm25\",\"temperature\":0,\"tokenizer\":\"word\",\"top_k\":5,\"xref_cap\":3}",
+  "sha256": "c0056580c2d7d3f6620b89f2ad69af3096f1aa71dd4e79cf685e1ca164e6d029"
+}

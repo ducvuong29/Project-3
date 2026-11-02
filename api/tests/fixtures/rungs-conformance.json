@@ -1,0 +1,188 @@
+{
+  "fields": [
+    "layout",
+    "dense",
+    "sparse",
+    "fusion",
+    "rerank",
+    "rewrite",
+    "grounding",
+    "refusal_gate",
+    "abstain_prompt"
+  ],
+  "presets": {
+    "B0": {
+      "layout": "none",
+      "dense": false,
+      "sparse": "off",
+      "fusion": "none",
+      "rerank": false,
+      "rewrite": false,
+      "grounding": "off",
+      "refusal_gate": "off",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": false,
+        "version_select": false
+      }
+    },
+    "V0": {
+      "layout": "fixed",
+      "dense": true,
+      "sparse": "off",
+      "fusion": "none",
+      "rerank": false,
+      "rewrite": false,
+      "grounding": "off",
+      "refusal_gate": "off",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": false,
+        "version_select": false
+      }
+    },
+    "V3": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": false,
+      "grounding": "off",
+      "refusal_gate": "off",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "V4": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": true,
+      "grounding": "off",
+      "refusal_gate": "off",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "V5a": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": false,
+      "grounding": "observe",
+      "refusal_gate": "off",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "V5b": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": false,
+      "grounding": "enforce",
+      "refusal_gate": "off",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "V5a_v4": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": true,
+      "grounding": "observe",
+      "refusal_gate": "off",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "V5b_v4": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": true,
+      "grounding": "enforce",
+      "refusal_gate": "off",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "B_thr": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": false,
+      "grounding": "off",
+      "refusal_gate": "score_threshold",
+      "abstain_prompt": false,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "B_prompt": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": false,
+      "grounding": "off",
+      "refusal_gate": "off",
+      "abstain_prompt": true,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    }
+  },
+  "prod": {
+    "alias_of": "V5b"
+  }
+}
