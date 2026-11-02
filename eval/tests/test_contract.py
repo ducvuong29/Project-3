@@ -75,7 +75,7 @@ def test_validate_accepts_models_and_dicts_alike():
 
 def test_schema_rejects_a_foreign_schema_version(event_validator):
     event = copy.deepcopy(load("meta_error")[0])
-    event["schema_version"] = 2
+    event["schema_version"] = make_fixture.SCHEMA_VERSION + 1
     assert list(event_validator.iter_errors(event))
     with pytest.raises(StreamError, match="invalid event"):
         validate_stream([event])

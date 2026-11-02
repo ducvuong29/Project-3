@@ -50,9 +50,7 @@ GOLDEN_FINGERPRINT = "1cabb43c3be0e0b4ee4005be532d6c2831a04bd45ad90e896a2575589a
 
 LIVE_VALUES = {
     ("fixed", "word"): (1.1, 0.71, 101.5),
-    ("article", "word"): (1.2, 0.72, 202.5),
     ("article_bc", "word"): (1.3, 0.73, 303.5),
-    ("article_bc", "syllable"): (1.4, 0.74, 404.5),
 }
 
 
@@ -106,11 +104,10 @@ def _golden_member() -> dict:
     )
 
 
-def test_required_collections_are_the_four_seed_pairs() -> None:
+def test_required_collections_are_the_seed_pairs() -> None:
     assert freeze.required_collections() == tuple(
         collection_name("live", layout, tokenizer) for layout, tokenizer in SEED_LAYOUTS
     )
-    assert len(REQUIRED) == 4
 
 
 def test_chunking_config_hash_is_pinned() -> None:
@@ -862,7 +859,7 @@ def test_success_freezes_49_members(cli, admin, db_ctx: Ctx, live_rows, capsys, 
         "FROM public.corpus_versions WHERE name = %s",
         (name,),
     ).fetchall()
-    assert len(rows) == 4
+    assert len(rows) == len(SEED_LAYOUTS)
     assert {(row[0], row[1]) for row in rows} == set(SEED_LAYOUTS)
     manifest_bytes = (db_ctx.root / "freeze_manifest.json").read_bytes()
     manifest_sha256 = hashlib.sha256(manifest_bytes).hexdigest()
@@ -939,10 +936,10 @@ def test_success_without_metadata_support_reports_unavailable(
     result = json.loads(out)
     assert result["metadata_unavailable"] is True
     assert result["snapshot_status"] == "stored"
-    assert _count(admin, "corpus_versions", name) == 4
+    assert _count(admin, "corpus_versions", name) == len(SEED_LAYOUTS)
     assert _count(admin, "corpus_version_docs", name) == 1
     assert index.metadata == {}
-    assert index.metadata_writes == 4
+    assert index.metadata_writes == len(SEED_LAYOUTS)
     recorded = json.loads((db_ctx.root / "freeze_manifest.json").read_text(encoding="utf-8"))
     assert recorded["name"] == name
     assert recorded["fingerprint"] == result["fingerprint"]
@@ -1066,7 +1063,7 @@ def test_zero_avgdl_exits_one(
     _insert_docs(admin, db_ctx, [_doc(law_id)])
     admin.execute(
         "UPDATE public.corpus_versions SET avgdl = 0 "
-        "WHERE name = 'live' AND layout = 'article_bc' AND tokenizer = 'syllable'"
+        "WHERE name = 'live' AND layout = 'article_bc' AND tokenizer = 'word'"
     )
     index = RecordingIndex()
 
@@ -1075,7 +1072,7 @@ def test_zero_avgdl_exits_one(
     )
 
     assert code == 1
-    assert "avgdl=0" in err and "article_bc/syllable" in err
+    assert "avgdl=0" in err and "article_bc/word" in err
     _assert_no_writes(admin, index, db_ctx, name)
     _assert_one_line_error(out, err, "live_params_missing")
 
@@ -1085,14 +1082,14 @@ def test_missing_collection_exits_three(
 ) -> None:
     law_id = f"FREEZE-{uuid.uuid4().hex[:8]}"
     _insert_docs(admin, db_ctx, [_doc(law_id)])
-    index = RecordingIndex(existing=set(REQUIRED) - {REQUIRED[3]})
+    index = RecordingIndex(existing=set(REQUIRED) - {REQUIRED[-1]})
 
     name, code, out, err = _invoke(
         cli, db_ctx, capsys, manifest=_manifest(tmp_path, [law_id]), index=index
     )
 
     assert code == 3
-    assert "layout_unavailable" in err and "article_bc/syllable" in err
+    assert "layout_unavailable" in err and "article_bc/word" in err
     _assert_no_writes(admin, index, db_ctx, name)
     _assert_one_line_error(out, err, "layout_unavailable")
 
@@ -1171,7 +1168,7 @@ def test_manifest_write_failure_after_commit_exits_four_and_rows_stay(
     )
 
     assert code == 4
-    assert _count(admin, "corpus_versions", name) == 4
+    assert _count(admin, "corpus_versions", name) == len(SEED_LAYOUTS)
     assert _count(admin, "corpus_version_docs", name) == 1
     assert set(index.metadata) == set(REQUIRED)
     (git_tag,) = admin.execute(
@@ -1184,7 +1181,7 @@ def test_manifest_write_failure_after_commit_exits_four_and_rows_stay(
 
 
 # --------------------------------------------------------------------------- #
-# Index preflight (the four live collections must equal the member set)
+# Index preflight (the live collections, one per seed pair, must equal the member set)
 # --------------------------------------------------------------------------- #
 def _one_member(admin, db_ctx: Ctx, tmp_path: Path):
     law_id = f"FREEZE-{uuid.uuid4().hex[:8]}"
@@ -1240,7 +1237,8 @@ def test_index_preflight_accepts_ready_members_and_retired_non_members(
         member_chunk: {"doc_id": str(doc["doc_id"]), "lifecycle": "ready"},
         uuid.uuid4(): {"doc_id": str(uuid.uuid4()), "lifecycle": "retired"},
     }
-    index = RecordingIndex(payloads={REQUIRED[2]: points, REQUIRED[3]: dict(points)})
+    # Only the article_bc seed pair owns the member's chunk; fixed/word stays empty.
+    index = RecordingIndex(payloads={collection_name("live", "article_bc", "word"): points})
 
     name, code, out, err = _invoke(cli, db_ctx, capsys, manifest=manifest, index=index)
 
@@ -1313,7 +1311,7 @@ def test_a_snapshot_without_a_qdrant_checksum_is_accepted(
     name, code, out, err = _invoke(cli, db_ctx, capsys, manifest=manifest, index=index)
 
     assert code == 0, err
-    assert _count(admin, "corpus_versions", name) == 4
+    assert _count(admin, "corpus_versions", name) == len(SEED_LAYOUTS)
 
 
 def test_storage_upload_failure_exits_four_with_no_rows_or_manifest(
@@ -1374,7 +1372,7 @@ def test_rebuild_only_skips_storage_and_records_unavailable(
         "FROM public.corpus_versions WHERE name = %s",
         (name,),
     ).fetchall()
-    assert len(rows) == 4
+    assert len(rows) == len(SEED_LAYOUTS)
     assert all(row == (None, None, None, "unavailable") for row in rows)
     (tag,) = admin.execute(
         "SELECT DISTINCT git_tag FROM public.corpus_versions WHERE name = %s", (name,)
@@ -1476,7 +1474,7 @@ def test_a_failed_tag_leaves_git_tag_null_and_still_succeeds(
 
     assert code == 0, err
     assert json.loads(out)["git_tag"] is None
-    assert _count(admin, "corpus_versions", name) == 4
+    assert _count(admin, "corpus_versions", name) == len(SEED_LAYOUTS)
     assert _count(admin, "corpus_version_docs", name) == 1
     assert (db_ctx.root / "freeze_manifest.json").exists()
     (tag,) = admin.execute(

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Restore a frozen corpus version from Supabase Storage into four Qdrant collections.
+"""Restore a frozen corpus version from Supabase Storage into its Qdrant collections.
 
     uv run --project api python scripts/restore_corpus.py <name>
 
-Reads the four ``corpus_versions`` rows of ``<name>``, downloads every stored part,
+Reads the ``corpus_versions`` rows of ``<name>`` (one per seed pair), downloads every stored part,
 verifies each part's SHA-256, reassembles gzip/split snapshots, and only then restores the
 targets ``{name}__{layout}__{tokenizer}`` through Qdrant's uploaded-snapshot API (which
 creates or overwrites each target). Finally it scans every restored target and checks that
@@ -126,7 +126,7 @@ class Restorable:
 def _read_rows(
     conn: psycopg.Connection, name: str, collections: Sequence[str]
 ) -> list[StoredPair]:
-    """The four stored pairs; a missing row or nothing stored is exit 2."""
+    """The stored seed pairs; a missing row or nothing stored is exit 2."""
     pairs: list[StoredPair] = []
     for collection, (layout, tokenizer) in zip(collections, SEED_LAYOUTS, strict=True):
         row = conn.execute(_ROW_SQL, (name, layout, tokenizer)).fetchone()

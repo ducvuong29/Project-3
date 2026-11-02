@@ -110,6 +110,12 @@ def _version_rows(
     ]
 
 
+def test_a_frozen_version_with_retired_rows_still_qualifies(cli) -> None:
+    retired = _version_rows("week6", pairs=(("article", "word"), ("article_bc", "syllable")))
+    versions = cli._frozen_versions(_version_rows("week6") + retired)
+    assert set(versions) == {"week6"}
+
+
 def _partial_version_rows(name: str = "partial") -> list[tuple]:
     layout, tokenizer = SEED_LAYOUTS[0]
     return [(name, layout, tokenizer, "a" * 64, NOW - timedelta(days=2))]
@@ -745,11 +751,8 @@ def test_preconditions_exit_two_without_a_report(
 
 def test_a_missing_required_collection_exits_two(cli, tmp_path, capsys) -> None:
     stub = StubDB()
-    names = [
-        name
-        for name in _happy_names(include_dev_test=False)
-        if name != collection_name("live", "article_bc", "syllable")
-    ]
+    missing = collection_name("live", *SEED_LAYOUTS[-1])
+    names = [name for name in _happy_names(include_dev_test=False) if name != missing]
     index = _happy_index(stub, names)
 
     code, output = _run(cli, tmp_path, names=names, index=index, prod_db=stub)
@@ -757,13 +760,13 @@ def test_a_missing_required_collection_exits_two(cli, tmp_path, capsys) -> None:
     captured = capsys.readouterr()
     assert code == 2
     _one_line_error(captured.out, captured.err, "missing_collection")
-    assert "live__article_bc__syllable" in captured.err
+    assert missing in captured.err
     assert not output.exists()
 
 
 def test_a_missing_required_frozen_collection_exits_two(cli, tmp_path, capsys) -> None:
     stub = StubDB()
-    missing = collection_name("week6", "article_bc", "syllable")
+    missing = collection_name("week6", *SEED_LAYOUTS[-1])
     names = [name for name in _happy_names(include_dev_test=False) if name != missing]
     index = _happy_index(stub, names)
 

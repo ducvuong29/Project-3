@@ -3,13 +3,13 @@
 A freeze binds the current ``ready`` Document set to a name: a SHA-256 fingerprint over the
 members plus the chunking-config hash, copied into every required collection's metadata,
 one ``corpus_versions`` row per ``(layout, tokenizer)``, one ``corpus_version_docs`` row
-per member, Qdrant snapshots of the four live collections stored in Supabase Storage as
-gzip/split parts with per-part SHA-256, a seven-key ``freeze_manifest.json`` pinned to the
-evaluated files, and a lightweight ``corpus-<name>`` tag.
+per member, Qdrant snapshots of the live collections (one per seed pair) stored in Supabase
+Storage as gzip/split parts with per-part SHA-256, a seven-key ``freeze_manifest.json``
+pinned to the evaluated files, and a lightweight ``corpus-<name>`` tag.
 
 Every business check runs before every write, in this order: name -> duplicate -> quiet
 window -> members -> live parameters -> required collections -> index preflight -> evidence
-files -> fingerprint -> snapshot create/download/verify all four -> encode/upload ->
+files -> fingerprint -> snapshot create/download/verify all snapshots -> encode/upload ->
 collection metadata -> version/member rows (one transaction) -> manifest -> tag. Downloads
 precede uploads so a Qdrant outage leaves no Storage object. The rows are committed before
 the manifest is written: a committed freeze without a manifest is recoverable, a manifest
@@ -134,7 +134,7 @@ def validate_name(name: str) -> str:
 
 
 def required_collections() -> tuple[str, ...]:
-    """The four ``live__{layout}__{tokenizer}`` collections a freeze requires."""
+    """The ``live__{layout}__{tokenizer}`` collections a freeze requires, one per seed pair."""
     return tuple(
         collection_name(LIVE_VERSION, layout, tokenizer) for layout, tokenizer in SEED_LAYOUTS
     )
@@ -409,7 +409,7 @@ def _read_members(conn: psycopg.Connection, manifest_ids: set[str]) -> list[dict
 
 
 def live_params(conn: psycopg.Connection) -> dict[tuple[str, str], tuple[float, float, float]]:
-    """``{(layout, tokenizer): (k1, b, avgdl)}`` from the four ``name='live'`` rows."""
+    """``{(layout, tokenizer): (k1, b, avgdl)}`` from the ``name='live'`` rows, one per seed pair."""
     params: dict[tuple[str, str], tuple[float, float, float]] = {}
     for layout, tokenizer in SEED_LAYOUTS:
         row = conn.execute(
@@ -542,7 +542,7 @@ def store_snapshots(
     if tuple(collections) != required_collections():
         raise FreezeError(
             "invalid_input",
-            "snapshot collections must be the four live collections in "
+            "snapshot collections must be the live collections (one per seed pair) in "
             f"{', '.join(required_collections())} order",
         )
     stored: dict[tuple[str, str], StoredSnapshot] = {}
@@ -656,7 +656,7 @@ def _write_rows(
     snapshot_status: str,
     freeze_manifest_sha256: str,
 ) -> None:
-    """Four version rows and one member row per Document, in one transaction.
+    """One version row per seed pair and one member row per Document, in one transaction.
 
     Each pair's row carries only its own parts; ``git_tag`` is NULL until the tag step."""
     versions = []
@@ -784,7 +784,7 @@ def freeze(
     if required != required_collections():
         raise FreezeError(
             "invalid_input",
-            f"expected the four live collections in {', '.join(required_collections())} order, "
+            f"expected the live collections (one per seed pair) in {', '.join(required_collections())} order, "
             f"got {', '.join(required) or '<none>'}",
         )
 

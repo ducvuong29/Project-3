@@ -24,6 +24,7 @@ from rag.contracts import (
     AskEventMeta,
     AskRequest,
     Citation,
+    Rung,
     Timings,
 )
 
@@ -153,6 +154,13 @@ def meta_payload(**extra):
     )
 
 
+def test_rung_has_exactly_the_eleven_preset_names():
+    assert {member.value for member in Rung} == {
+        "B0", "V0", "V3", "V4", "V5a", "V5b",
+        "V5a_v4", "V5b_v4", "B_thr", "B_prompt", "prod",
+    }
+
+
 def test_discriminator_picks_the_model_by_type():
     event = AskEvent.model_validate(meta_payload())
     assert isinstance(event.root, AskEventMeta)
@@ -168,7 +176,7 @@ def test_unknown_type_is_rejected():
 @pytest.mark.parametrize(
     "patch",
     [
-        {"schema_version": 2},
+        {"schema_version": SCHEMA_VERSION + 1},
         {"schema_version": "1"},
         {"seq": 0},
         {"seq": -3},

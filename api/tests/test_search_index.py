@@ -460,6 +460,28 @@ def test_collection_exists_is_false_before_create_and_true_after() -> None:
     assert index.collection_exists(SPEC.name) is True
 
 
+def test_list_collections_is_sorted_and_drop_collection_is_idempotent() -> None:
+    index = FakeSearchIndex()
+    for name in ("test__article_bc__word", "dev__fixed__word"):
+        index.ensure_collection(CollectionSpec(name, DIM))
+    assert index.list_collections() == ["dev__fixed__word", "test__article_bc__word"]
+    index.drop_collection("dev__fixed__word")
+    assert index.list_collections() == ["test__article_bc__word"]
+    index.drop_collection("dev__fixed__word")  # already gone: a no-op
+    assert index.list_collections() == ["test__article_bc__word"]
+
+
+def test_drop_collection_swallows_a_lost_race_404() -> None:
+    class _Vanishing:
+        def collection_exists(self, name: str) -> bool:
+            return True
+
+        def delete_collection(self, name: str) -> None:
+            raise _unexpected(404)
+
+    QdrantIndex(_Vanishing()).drop_collection(SPEC.name)  # type: ignore[arg-type]
+
+
 def test_fake_snapshot_is_deterministic_with_a_name(index: FakeSearchIndex) -> None:
     index.upsert(SPEC.name, hybrid_fixture())
     ref = index.create_snapshot(SPEC.name)
@@ -544,6 +566,8 @@ class _Boom:
 
 CALLS = {
     "ensure": lambda i: i.ensure_collection(SPEC),
+    "list": lambda i: i.list_collections(),
+    "drop": lambda i: i.drop_collection(SPEC.name),
     "search": lambda i: i.search(SearchQuery(SPEC.name, dense_vec=[1, 0, 0, 0], fusion="none")),
     "upsert": lambda i: i.upsert(SPEC.name, [point(DOC_A, [1, 0, 0, 0])]),
     "lifecycle": lambda i: i.set_lifecycle(SPEC.name, "ready", doc_id=DOC_A),

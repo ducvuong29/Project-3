@@ -121,6 +121,20 @@ class QdrantIndex:
             self._ensure_payload_indexes(spec.name)
             return True
 
+    def list_collections(self) -> list[str]:
+        with _mapped_errors():
+            return sorted(collection.name for collection in self._client.get_collections().collections)
+
+    def drop_collection(self, name: str) -> None:
+        with _mapped_errors():
+            if not self._client.collection_exists(name):
+                return
+            try:
+                self._client.delete_collection(name)
+            except UnexpectedResponse as exc:
+                if exc.status_code != 404:  # lost a race with another dropper
+                    raise
+
     def _ensure_payload_indexes(self, name: str) -> None:
         """Create each of the five payload indexes missing from the collection (local mode
         reports an empty schema, so it re-requests them, which is harmless)."""

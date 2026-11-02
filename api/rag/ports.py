@@ -239,6 +239,12 @@ class SearchIndex(Protocol):
 
         Raises :class:`CollectionConfigMismatch`; never drops or recreates."""
 
+    def list_collections(self) -> list[str]:
+        """Every collection name on the cluster, sorted."""
+
+    def drop_collection(self, name: str) -> None:
+        """Delete ``name``; a collection that is already absent is a no-op."""
+
     def search(self, query: SearchQuery) -> list[Hit]: ...
 
     def upsert(self, collection: str, points: Sequence[IndexPoint]) -> None:

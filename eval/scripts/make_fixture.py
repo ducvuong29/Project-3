@@ -127,7 +127,7 @@ def build_streams() -> dict[str, list]:
         ),
     ]
     stopped = [
-        _meta(1, Rung.V2),
+        _meta(1, Rung.V3),
         AskEventStatus(**_envelope(2), step=Step.retrieve),
         AskEventRetrieved(**_envelope(3), articles=[retrieved]),
         AskEventDebug(

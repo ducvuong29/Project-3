@@ -9,16 +9,16 @@ Reads the promoted ``corpus/manifest.csv``, preflights it before any write (head
 per row, required fields, ISO dates, the 13 domains, unique normalized ``law_id`` and file,
 readable PDFs, and an exact ``law_id`` <-> frozen-expectations cross-check), seeds the 13
 domains idempotently, then ingests every PDF in-process through ``worker.run_job`` with
-``SEED_LAYOUTS`` (four ``(layout, tokenizer)`` chunk sets; only ``live__article_bc__word``
-is indexed). Afterwards it recomputes ``avgdl`` for the four ``live`` ``corpus_versions``
-rows and writes ``reports/seed_corpus.md``.
+``SEED_LAYOUTS`` (the ``(layout, tokenizer)`` chunk sets, one per seed pair; only
+``live__article_bc__word`` is indexed). Afterwards it recomputes ``avgdl`` for the ``live``
+``corpus_versions`` rows and writes ``reports/seed_corpus.md``.
 
 Re-runs converge: a ``ready`` document is skipped, a ``processing`` document resumes its
 job (its stale lease is force-expired first), a missing document is re-inserted, and the
 embedding-config-keyed cache on disk keeps re-embeds at zero.
 
 Exit codes: 0 done, 1 one or more documents failed or the avgdl post-pass found fewer
-than four ``(layout, tokenizer)`` pairs, 2 invalid input or precondition, 4 unavailable
+than the ``SEED_LAYOUTS`` ``(layout, tokenizer)`` pairs, 2 invalid input or precondition, 4 unavailable
 before any write (adapter construction, database connection, or the single-text embed
 probe). An embeddings/network outage while a document is running fails that document
 after its cleanup (exit 1), not the whole run with exit 4. Errors: one stderr line
@@ -829,7 +829,7 @@ def _render_report(
         f"- Commit: `{_git_commit()}`",
         f"- Kho: {ready}/{len(outcomes)} tài liệu sẵn sàng, {len(DOMAINS)} lĩnh vực",
         f"- Điều thực tế / kỳ vọng: {actual_total:,} / {expected_total:,}",
-        f"- `corpus_versions` live: {len(avgdl)}/4 cặp (layout, tokenizer), k1=1.2, b=0.75",
+        f"- `corpus_versions` live: {len(avgdl)}/{len(SEED_LAYOUTS)} cặp (layout, tokenizer), k1=1.2, b=0.75",
         f"- Collection: `{PRODUCTION_COLLECTION}`",
         "",
     ]

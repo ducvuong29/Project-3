@@ -93,12 +93,10 @@ EMBED_ATTEMPTS = 3
 
 LayoutSpec = tuple[str, str]
 DEFAULT_LAYOUTS: tuple[LayoutSpec, ...] = (("article_bc", "word"),)
-# Story 2.4's full-set seed; only the production pair is ever indexed.
+# Story 2.4's seed set after the 2026-10-30 ladder cut; only the production pair is indexed.
 SEED_LAYOUTS: tuple[LayoutSpec, ...] = (
     ("fixed", "word"),
-    ("article", "word"),
     ("article_bc", "word"),
-    ("article_bc", "syllable"),
 )
 
 # parse_pdf's causes that are structural parse failures; the other no_articles_found

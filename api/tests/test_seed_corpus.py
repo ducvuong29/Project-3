@@ -730,7 +730,7 @@ def test_avgdl_is_the_global_mean_over_all_ready_documents(
     ).fetchall()
     conn.commit()
     assert {(row[0], row[1]) for row in rows} == set(stages.SEED_LAYOUTS)
-    assert len(rows) == 4
+    assert len(rows) == 2
 
     def chunk_mean(ids, layout, tokenizer):
         mean = conn.execute(
@@ -769,7 +769,7 @@ def test_update_avgdl_repairs_k1_and_b_on_conflict(
         "SELECT k1, b FROM public.corpus_versions WHERE name = 'live'"
     ).fetchall()
     conn.commit()
-    assert len(rows) == 4
+    assert len(rows) == 2
     assert all(float(k1) == 1.2 and float(b) == 0.75 for k1, b in rows)
 
 
@@ -1001,7 +1001,7 @@ def test_an_approved_exception_is_ready_and_the_report_records_it(
     assert "Article counts (actual / expected): 4 / 5" in report
     assert "| `02/2020/QH14` | 2 | 3 | source-PDF defect |" in report
     assert "| `guid_53-2022-seedtest.pdf` | pass | false |" in report
-    assert "- `corpus_versions` live: 4/4 cặp (layout, tokenizer), k1=1.2, b=0.75" in report
+    assert "- `corpus_versions` live: 2/2 cặp (layout, tokenizer), k1=1.2, b=0.75" in report
     assert "## Mốc dữ liệu" in report
     for prefix in seed.SCANNED_FILES:
         assert prefix in report

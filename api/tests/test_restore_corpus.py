@@ -146,7 +146,7 @@ def _world(
     rows: dict[tuple[str, str], tuple] | None = None,
     blobs: dict[str, bytes] | None = None,
 ):
-    """A valid four-pair world; callers override one dimension per test."""
+    """A valid seed-pair world; callers override one dimension per test."""
     member = members[0] if members else uuid.uuid4()
     members = [member] if members is None else members
     counts = {"fixed": 1, "article_bc": 1} if counts is None else counts
@@ -160,8 +160,7 @@ def _world(
     if payloads is None:
         payloads = {
             COLLECTIONS[0]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
-            COLLECTIONS[2]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
-            COLLECTIONS[3]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
+            COLLECTIONS[-1]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
         }
     db = StubDB(rows, members=members, counts=counts)
     index = RestoreIndex(payloads)
@@ -202,10 +201,8 @@ def test_restore_uploads_verified_parts_and_checks_every_target(cli, capsys) -> 
     assert result == {
         "name": NAME,
         "restored": [
-            {"collection": COLLECTIONS[0], "parts": 1, "points": 1},
-            {"collection": COLLECTIONS[1], "parts": 1, "points": 0},
-            {"collection": COLLECTIONS[2], "parts": 1, "points": 1},
-            {"collection": COLLECTIONS[3], "parts": 1, "points": 1},
+            {"collection": collection, "parts": 1, "points": 1}
+            for collection in COLLECTIONS
         ],
     }
     assert list(index.restored) == COLLECTIONS
@@ -220,15 +217,26 @@ def test_retired_non_members_are_ignored_and_a_tombstoned_member_counts(cli, cap
             uuid.uuid4(): {"doc_id": str(uuid.uuid4()), "lifecycle": "retired"},
             uuid.uuid4(): {"doc_id": "not-a-uuid", "lifecycle": "ready"},
         },
-        COLLECTIONS[2]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
-        COLLECTIONS[3]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
+        COLLECTIONS[-1]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
     }
     db, index, store = _world(members=[member], payloads=payloads)
 
     assert _run(cli, db, index, store) == 0
 
     result = json.loads(capsys.readouterr().out)
-    assert [entry["points"] for entry in result["restored"]] == [1, 0, 1, 1]
+    assert [entry["points"] for entry in result["restored"]] == [1, 1]
+
+
+def test_a_version_frozen_with_four_rows_restores_only_the_seed_pairs(cli, capsys) -> None:
+    db, index, store = _world()
+    for pair in (("article", "word"), ("article_bc", "syllable")):
+        db.rows[pair] = _row(*pair, b"retired-snapshot")
+
+    assert _run(cli, db, index, store) == 0
+
+    result = json.loads(capsys.readouterr().out)
+    assert [entry["collection"] for entry in result["restored"]] == COLLECTIONS
+    assert list(index.restored) == COLLECTIONS
 
 
 def test_gzip_parts_are_reassembled_before_the_restore(cli, capsys) -> None:
@@ -321,7 +329,7 @@ def test_a_missing_object_exits_four_before_any_restore(cli, capsys) -> None:
 
 def test_a_part_checksum_mismatch_exits_four_before_any_restore(cli, capsys) -> None:
     db, index, store = _world()
-    path = db.rows[SEED_LAYOUTS[2]][1][0]
+    path = db.rows[SEED_LAYOUTS[-1]][1][0]
     store.contents[path] = b"tampered"
 
     assert _run(cli, db, index, store) == 4
@@ -331,7 +339,7 @@ def test_a_part_checksum_mismatch_exits_four_before_any_restore(cli, capsys) -> 
 
 def test_invalid_gzip_exits_four_before_any_restore(cli, capsys) -> None:
     db, index, store = _world()
-    layout, tokenizer = SEED_LAYOUTS[3]
+    layout, tokenizer = SEED_LAYOUTS[-1]
     blob = b"not gzip at all"
     path = _snapshot_path(layout, tokenizer, ".gz")
     db.rows[(layout, tokenizer)] = _row(layout, tokenizer, blob, paths=[path])
@@ -365,8 +373,7 @@ def test_a_member_point_that_is_not_ready_is_a_restore_mismatch(cli, capsys) -> 
     member = uuid.uuid4()
     payloads = {
         COLLECTIONS[0]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "retired"}},
-        COLLECTIONS[2]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
-        COLLECTIONS[3]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
+        COLLECTIONS[-1]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
     }
     db, index, store = _world(members=[member], payloads=payloads)
 
@@ -381,8 +388,7 @@ def test_a_member_count_mismatch_is_a_restore_mismatch(cli, capsys) -> None:
     member = uuid.uuid4()
     payloads = {
         COLLECTIONS[0]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
-        COLLECTIONS[2]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
-        COLLECTIONS[3]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
+        COLLECTIONS[-1]: {uuid.uuid4(): {"doc_id": str(member), "lifecycle": "ready"}},
     }
     db, index, store = _world(members=[member], counts={"fixed": 1, "article_bc": 2}, payloads=payloads)
 

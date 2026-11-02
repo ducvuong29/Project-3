@@ -210,3 +210,9 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-2-9b-corpus-version-freeze-snapshot-restore-tombstones.md`
   summary: Confirm the Qdrant snapshot download needs no redirect handling — `httpx.get` defaults to `follow_redirects=False`, so any 3xx from `/collections/{c}/snapshots/{n}` surfaces as `SearchIndexUnavailable` (exit 4) and the custom `api-key` header can never cross to another origin; only a deployment proxy deliberately redirecting that endpoint would need revisit.
   evidence: 2.9b implementation review G17 (rows 4/27/37, low): verified against httpx 0.28.1 that `follow_redirects` defaults to False and `QdrantIndex.download_snapshot` passes no redirect option; the original note's premise (httpx forwards the header across origins) holds only when redirects are explicitly enabled.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-2a-rung-enum-seed-layouts-cleanup.md`
+  summary: Story 3.2b — frozen `RungConfig`, 11 presets in `rungs.yaml`, five research-backed versioned prompt files, RFC 8785 JCS `config_hash` and the request privilege gate; draft with owner decisions saved at `spec-3-2b-rungconfig-presets-prompts-config-hash.md`.
+  evidence: Story 3.2 spec was ~3,000 tokens; owner chose to split on 2026-11-01, doing the enum/seed-layout cleanup (3.2a) first as the epic's "first thing".
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-2a-rung-enum-seed-layouts-cleanup.md`
+  summary: The 3.2b entry above calls the story a "draft" while `spec-3-2b-rungconfig-presets-prompts-config-hash.md` frontmatter says `status: 'ready-for-dev'` with actionable tasks — align the wording when 3.2b is resumed.
+  evidence: 3.2a review BH-16 (carried, loop 2): deferred-work.md's split note says "draft with owner decisions saved", which reads as an unapproved draft; the spec itself is ready-for-dev and its step-02 will re-check it against the 3.2a result.

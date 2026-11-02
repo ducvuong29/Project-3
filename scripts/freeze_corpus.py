@@ -4,11 +4,11 @@ Usage: ``python scripts/freeze_corpus.py <name> [--manifest corpus/manifest.csv]
 [--rebuild-only]``.
 
 Runs every precondition (clean repo, unique name, quiet ingest window, exactly the
-manifest Documents ready, live BM25 parameters present, all four live collections, and a
-live index that matches the member set) before writing anything, then creates and
-downloads the four snapshots, uploads gzip/split parts to Storage with per-part SHA-256,
-writes the fingerprint into collection metadata, four ``corpus_versions`` rows and the
-member rows in one transaction, ``freeze_manifest.json`` at the repo root, and the
+manifest Documents ready, live BM25 parameters present, all live collections (one per seed
+pair), and a live index that matches the member set) before writing anything, then creates
+and downloads the snapshots, uploads gzip/split parts to Storage with per-part SHA-256,
+writes the fingerprint into collection metadata, one ``corpus_versions`` row per seed pair
+plus the member rows in one transaction, ``freeze_manifest.json`` at the repo root, and the
 lightweight ``corpus-<name>`` tag (failure tolerated). ``--rebuild-only`` skips Storage
 entirely and records ``snapshot_status='unavailable'``.
 

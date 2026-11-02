@@ -202,7 +202,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /** Text */
@@ -230,7 +230,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /**
@@ -252,7 +252,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /**
@@ -277,7 +277,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /**
@@ -319,7 +319,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /** @default null */
@@ -353,7 +353,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /** Text */
@@ -390,7 +390,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /**
@@ -412,7 +412,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /**
@@ -434,7 +434,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             /**
@@ -454,7 +454,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 1;
+            schema_version: 2;
             /** Seq */
             seq: number;
             step: components["schemas"]["Step"];
@@ -835,7 +835,7 @@ export interface components {
          * Rung
          * @enum {string}
          */
-        Rung: "B0" | "B2" | "V0" | "V1a" | "V1a_nofeat" | "V1b" | "V2" | "V2_syl" | "V3" | "V4" | "V5a" | "V5b" | "V5a_v4" | "V5b_v4" | "B_thr" | "B_prompt" | "prod";
+        Rung: "B0" | "V0" | "V3" | "V4" | "V5a" | "V5b" | "V5a_v4" | "V5b_v4" | "B_thr" | "B_prompt" | "prod";
         /**
          * SearchCheckSummary
          * @description The worst-question status of a Document's latest verify run.

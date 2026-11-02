@@ -44,7 +44,8 @@ def term_pairs(doc_id: uuid.UUID) -> set[tuple[str, str]]:
 
 
 def test_the_seed_layout_list_has_one_entry_per_distinct_layout() -> None:
-    assert distinct_layouts(SEED_LAYOUTS) == ("fixed", "article", "article_bc")
+    assert SEED_LAYOUTS == (("fixed", "word"), ("article_bc", "word"))
+    assert distinct_layouts(SEED_LAYOUTS) == ("fixed", "article_bc")
     assert distinct_layouts(DEFAULT_LAYOUTS) == ("article_bc",)
 
 
@@ -75,16 +76,14 @@ def test_the_seed_set_builds_every_layout_and_tokenizer_pair(index, world) -> No
     assert run_worker(doc_id, pdf, index=index, layouts=SEED_LAYOUTS) == 0
 
     grouped = rows_by_layout(doc_id)
-    assert set(grouped) == {"fixed", "article", "article_bc"}
-    assert [len(grouped[layout]) for layout in ("fixed", "article", "article_bc")] == [1, 2, 2]
-    assert all(row["breadcrumb"] == "" for row in grouped["fixed"] + grouped["article"])
+    assert set(grouped) == {"fixed", "article_bc"}
+    assert [len(grouped[layout]) for layout in ("fixed", "article_bc")] == [1, 2]
+    assert all(row["breadcrumb"] == "" for row in grouped["fixed"])
     assert all(row["breadcrumb"] == TITLE for row in grouped["article_bc"])
 
     assert term_pairs(doc_id) == {
         ("fixed", "word"),
-        ("article", "word"),
         ("article_bc", "word"),
-        ("article_bc", "syllable"),
     }
 
 
@@ -95,7 +94,7 @@ def test_every_layout_chunk_id_is_the_deterministic_uuid5(index, world) -> None:
     assert run_worker(doc_id, pdf, index=index, layouts=SEED_LAYOUTS) == 0
 
     rows = chunks(doc_id)
-    assert len(rows) == 5
+    assert len(rows) == 3
     for row in rows:
         assert row["chunk_id"] == uuid.uuid5(doc_id, f"{row['layout']}:{row['ordinal']}")
 
@@ -125,5 +124,5 @@ def test_each_chunk_has_the_term_rows_its_layout_asks_for(index, world) -> None:
 
     layout_of = {row["chunk_id"]: row["layout"] for row in chunks(doc_id)}
     per_layout = Counter(layout_of[row["chunk_id"]] for row in chunk_terms(doc_id))
-    # article_bc has two chunks and two tokenizers; fixed/article only the word one.
-    assert per_layout == {"fixed": 1, "article": 2, "article_bc": 4}
+    # article_bc has two chunks, both tokenized with word; fixed has one.
+    assert per_layout == {"fixed": 1, "article_bc": 2}

@@ -55,7 +55,7 @@ from pydantic import (
 from .effective import EffectiveStatus
 from .text import nfc
 
-SCHEMA_VERSION: Final = 1
+SCHEMA_VERSION: Final = 2
 
 MAX_HISTORY_TURNS: Final = 3
 MAX_QUESTION_CHARS: Final = 2000
@@ -91,13 +91,7 @@ class _Model(BaseModel):
 
 class Rung(StrEnum):
     B0 = "B0"
-    B2 = "B2"
     V0 = "V0"
-    V1a = "V1a"
-    V1a_nofeat = "V1a_nofeat"
-    V1b = "V1b"
-    V2 = "V2"
-    V2_syl = "V2_syl"
     V3 = "V3"
     V4 = "V4"
     V5a = "V5a"
@@ -166,7 +160,7 @@ class ApiErrorCode(StrEnum):
     unauthorized = "unauthorized"
     forbidden = "forbidden"
     internal = "internal"
-    # Story 2.6a upload path (additive; SCHEMA_VERSION stays 1).
+    # Story 2.6a upload path (additive at the time; SCHEMA_VERSION was 1).
     missing_field = "missing_field"
     invalid_date = "invalid_date"
     expiry_before_effective = "expiry_before_effective"
@@ -188,7 +182,7 @@ class ApiErrorCode(StrEnum):
     invalid_replacement = "invalid_replacement"
     succeeds_law_not_found = "succeeds_law_not_found"
     storage_full = "storage_full"
-    # Story 2.6b read/delete routes (additive; SCHEMA_VERSION stays 1).
+    # Story 2.6b read/delete routes (additive at the time; SCHEMA_VERSION was 1).
     document_not_found = "document_not_found"
     job_not_found = "job_not_found"
     job_running = "job_running"
