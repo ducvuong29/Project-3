@@ -12,7 +12,7 @@ import pytest
 from conftest import DevEnv, FixtureUser
 from config.models import load_models_config
 
-TABLES = ("documents", "chunks", "vocab", "chunk_terms", "corpus_versions", "corpus_version_docs")
+TABLES = ("documents", "chunks", "vocab", "chunk_terms", "corpus_versions", "corpus_version_docs", "upload_urls")
 FIXTURE = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "corpus_schema_columns.json"
 
 
