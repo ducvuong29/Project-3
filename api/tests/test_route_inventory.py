@@ -21,15 +21,29 @@ from fastapi import FastAPI
 from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
 
+from adapters.embed.fake import FakeEmbedder
 from adapters.object_store.fake import FakeObjectStore
 from adapters.storage_quota.fake import FakeStorageQuota
+from app.deps.ask import AskServices, get_ask_services
 from app.deps.auth import JwtVerifier
 from app.deps.services import Services, get_services
 from app.main import create_app
 from config.settings import load_settings
 from rag import upload
+from rag.chunks import InMemoryChunkStore
+from rag.pipeline import PipelinePorts
 from test_auth_guards import ISSUER, SUPABASE_URL, StubKeys, with_role
+from test_pipeline import (
+    EMPTY_CLAIMS,
+    SPLIT_ONE,
+    VI_QUESTION,
+    ConstantCounter,
+    RecordingIndex,
+    ScriptedGenerator,
+)
 from test_upload import DATA, DOC_ID, HASH, JOB_ID, NOW, PATH, SIZE, make_row
+
+EVAL_KEY = "route-inventory-eval-key"
 
 # The whole app the API actually serves: ``contract_docs`` is not mounted.
 EXPECTED_ROUTES = {
@@ -42,6 +56,7 @@ EXPECTED_ROUTES = {
     ("GET", "/v1/documents/{doc_id}"),
     ("GET", "/v1/jobs/{job_id}"),
     ("DELETE", "/v1/documents/{doc_id}"),
+    ("POST", "/v1/ask"),
 }
 ALLOWED_CORPUS_WRITERS = {("POST", "/v1/documents"), ("DELETE", "/v1/documents/{doc_id}")}
 
@@ -98,6 +113,7 @@ class _AuditConn:
         self.executed: list[str] = []
         self.commits = 0
         self.rollbacks = 0
+        self.closed = False
 
     def execute(self, sql: str, params: tuple = ()) -> _Result:
         statement = " ".join(sql.split())
@@ -128,6 +144,9 @@ class _AuditConn:
 
     def rollback(self) -> None:
         self.rollbacks += 1
+
+    def close(self) -> None:
+        self.closed = True
 
 
 class _Index:
@@ -160,6 +179,8 @@ class Probe:
     params: dict[str, str] | None = None
     quota: Any = None
     index: Any = None
+    headers: dict[str, str] | None = None
+    ask: AskServices | None = None
 
 
 def _create_rows(
@@ -190,6 +211,28 @@ def _read_rows(
         ("SELECT job_id, doc_id, state", [job] if job is not None else []),
         ("SELECT max(built_at) FROM public.corpus_versions", []),
     ]
+
+
+def _ask_probe() -> Probe:
+    """A B0 stream whose ``corpus_as_of`` query runs on the audited connection."""
+    conn = _AuditConn(
+        [("SELECT max(built_at) FROM public.corpus_versions", [(NOW,)])]
+    )
+    ports = PipelinePorts(
+        embedder=FakeEmbedder(8),
+        search_index=RecordingIndex(),
+        generator=ScriptedGenerator([SPLIT_ONE, EMPTY_CLAIMS]),
+        chunks=InMemoryChunkStore(),
+        counter=ConstantCounter(1),
+    )
+    return Probe(
+        "POST",
+        "/v1/ask",
+        conn,
+        body={"question": VI_QUESTION, "rung": "B0"},
+        headers={"X-Eval-Key": EVAL_KEY},
+        ask=AskServices(ports=ports, conn=conn),
+    )
 
 
 def _probes() -> list[Probe]:
@@ -236,11 +279,14 @@ def _probes() -> list[Probe]:
               url=f"/v1/documents/{DOC_ID}", index=_Index()),
         Probe("DELETE", "/v1/documents/{doc_id}", _AuditConn(frozen=True),
               url=f"/v1/documents/{DOC_ID}", index=_Index()),
+        _ask_probe(),
     ]
 
 
 def _app() -> FastAPI:
-    settings = load_settings({"APP_ENV": "test", "SUPABASE_URL": SUPABASE_URL})
+    settings = load_settings(
+        {"APP_ENV": "test", "SUPABASE_URL": SUPABASE_URL, "EVAL_KEY": EVAL_KEY}
+    )
     app = create_app(settings)
     app.state.verifier = JwtVerifier(ISSUER, "authenticated", StubKeys())
     return app
@@ -264,7 +310,7 @@ def _served_routes(app: FastAPI) -> set[tuple[str, str]]:
 
 
 def _call(client: TestClient, probe: Probe, token: str) -> Any:
-    headers = {"Authorization": f"Bearer {token}"}
+    headers = {"Authorization": f"Bearer {token}", **(probe.headers or {})}
     if probe.method == "GET":
         return client.get(probe.url or probe.route, params=probe.params, headers=headers)
     if probe.method == "DELETE":
@@ -272,11 +318,20 @@ def _call(client: TestClient, probe: Probe, token: str) -> Any:
     return client.post(probe.url or probe.route, json=probe.body, headers=headers)
 
 
+def _ask_factory(services: AskServices | None) -> Any:
+    def factory() -> AskServices:
+        assert services is not None
+        return services
+
+    return factory
+
+
 @pytest.fixture(scope="module")
 def audit() -> dict[tuple[str, str], list[str]]:
     app = _app()
-    holder: dict[str, Services] = {}
+    holder: dict[str, Any] = {}
     app.dependency_overrides[get_services] = lambda: holder["services"]
+    app.dependency_overrides[get_ask_services] = lambda: holder["ask_factory"]
     token = with_role("admin")
     by_route: dict[tuple[str, str], list[str]] = {}
     with TestClient(app) as client:
@@ -291,6 +346,7 @@ def audit() -> dict[tuple[str, str], list[str]]:
                 index=probe.index,
                 app_env="test",
             )
+            holder["ask_factory"] = _ask_factory(probe.ask)
             response = _call(client, probe, token)
             assert response.status_code not in (401, 403), (probe.method, probe.route)
             by_route.setdefault((probe.method, probe.route), []).extend(probe.conn.executed)

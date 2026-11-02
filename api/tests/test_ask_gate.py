@@ -176,7 +176,7 @@ def test_eval_key_honours_every_field(registry):
     assert resolved.ignored_fields == ()
 
 
-@pytest.mark.parametrize("name", ["B_thr", "B_prompt"])
+@pytest.mark.parametrize("name", ["B0", "B_thr", "B_prompt"])
 def test_admin_cannot_use_the_baseline_presets(registry, name):
     with pytest.raises(ApiErrorResponse) as caught:
         resolve_ask(_body(rung=name), Privilege.admin, registry)
@@ -184,7 +184,7 @@ def test_admin_cannot_use_the_baseline_presets(registry, name):
     assert caught.value.error.code is ApiErrorCode.rung_not_available
 
 
-@pytest.mark.parametrize("name", ["B_thr", "B_prompt"])
+@pytest.mark.parametrize("name", ["B0", "B_thr", "B_prompt"])
 def test_eval_key_can_use_the_baseline_presets(registry, name):
     resolved = resolve_ask(_body(rung=name), Privilege.eval, registry)
     assert resolved.rung.value == name

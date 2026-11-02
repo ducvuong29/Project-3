@@ -3,17 +3,27 @@
 from __future__ import annotations
 
 import logging
+from functools import lru_cache
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.deps.auth import JwtVerifier
 from app.errors import install_error_handlers
-from app.routes import documents, domains, healthz
+from app.routes import ask, documents, domains, healthz
+from config.models import ConfigError
 from config.settings import Settings, load_settings
+from rag.config import load_rungs
+from rag.tokens import DeepSeekTokenCounter
 
 
 logger = logging.getLogger(__name__)
+
+
+@lru_cache(maxsize=1)
+def _token_counter() -> DeepSeekTokenCounter:
+    """Parse the 7.5MB tokenizer once per process, not once per app or request."""
+    return DeepSeekTokenCounter()
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -34,9 +44,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     else:
         app.state.verifier = JwtVerifier.from_supabase_url(settings.supabase_url)
     install_error_handlers(app)
+    try:
+        app.state.rungs = load_rungs()
+    except ConfigError as exc:
+        logger.error("rung registry failed to load: %s", exc)
+        app.state.rungs = None
+    app.state.token_counter = _token_counter()
     app.include_router(healthz.router)
     app.include_router(domains.router)
     app.include_router(documents.router)
+    app.include_router(ask.router)
     return app
 
 

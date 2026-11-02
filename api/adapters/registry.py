@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import replace
+from functools import lru_cache
 from pathlib import Path
 
 from adapters.embed import openai as embed_openai
@@ -47,16 +48,43 @@ def _connector(role: str, provider: str) -> Callable[..., object]:
     return connector
 
 
+@lru_cache(maxsize=1)
+def _default_roles() -> ModelRoles:
+    """The shipped ``models.yaml``, parsed once per process instead of per request."""
+    return load_model_roles()
+
+
+@lru_cache(maxsize=1)
+def _default_embedding() -> EmbeddingConfig:
+    """The shipped embedding section, parsed once per process."""
+    return load_models_config()
+
+
 def resolve(
     role: str,
     environ: Mapping[str, str],
     *,
     path: str | Path = DEFAULT_MODELS_PATH,
 ) -> object:
-    """Load the pinned role from ``path`` and build its adapter."""
+    """Load the pinned role from ``path`` and build its adapter.
+
+    The default path is memoized (the API reads it on every ask request); an explicit
+    path always re-reads, so tests and bake-off can rewrite a file and reload it.
+    """
     _check_role(role)
-    roles = load_model_roles(path)
-    return build(role, getattr(roles, role), environ, path=path)
+    if Path(path) == DEFAULT_MODELS_PATH:
+        roles = _default_roles()
+        embedding_params: EmbeddingConfig | None = _default_embedding()
+    else:
+        roles = load_model_roles(path)
+        embedding_params = None
+    return build(
+        role,
+        getattr(roles, role),
+        environ,
+        path=path,
+        embedding_params=embedding_params,
+    )
 
 
 def build(

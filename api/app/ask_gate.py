@@ -14,7 +14,7 @@ every caller before any privilege logic or field validation. It then validates
   ``stage_cache`` are eval-key-only (AD-16).
 - ``eval`` (``X-Eval-Key``, dominates): every field is honoured.
 
-``B_thr``/``B_prompt`` are reachable only with the eval key (AD-19). The thesis
+``B0``/``B_thr``/``B_prompt`` are reachable only with the eval key (AD-19). The thesis
 presets (V4, V5a_v4, V5b_v4) are rejected for admin and eval until Epic 5 with
 409 ``rung_not_available``; unprivileged requests never reach them because they
 fall back to ``prod``. The raw request is never retained on ``ResolvedAsk``, so
@@ -52,7 +52,9 @@ class Privilege(StrEnum):
     eval = "eval"
 
 
-BASELINE_PRESETS = frozenset({Rung.B_thr.value, Rung.B_prompt.value})
+BASELINE_PRESETS = frozenset(
+    {Rung.B0.value, Rung.B_thr.value, Rung.B_prompt.value}
+)
 THESIS_PRESETS = frozenset({Rung.V4.value, Rung.V5a_v4.value, Rung.V5b_v4.value})
 
 

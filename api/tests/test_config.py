@@ -228,3 +228,18 @@ def test_qdrant_settings_are_read_from_env() -> None:
     )
     assert settings.qdrant_url == "http://localhost:6333"
     assert settings.qdrant_api_key == "qdrant-key"
+
+
+def test_eval_key_defaults_to_none() -> None:
+    assert load_settings({}).eval_key is None
+    assert load_settings({"EVAL_KEY": "  "}).eval_key is None
+
+
+def test_eval_key_is_read_and_stripped() -> None:
+    assert load_settings({"EVAL_KEY": " eval-secret "}).eval_key == "eval-secret"
+
+
+def test_eval_key_is_absent_from_repr() -> None:
+    settings = load_settings({"EVAL_KEY": " eval-secret "})
+    assert settings.eval_key == "eval-secret"
+    assert "eval-secret" not in repr(settings)

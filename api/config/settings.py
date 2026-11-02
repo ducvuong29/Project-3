@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
 from rag.ports import parse_collection_name
@@ -31,6 +31,9 @@ class Settings:
     database_url: str | None = None
     storage_bucket: str = DEFAULT_STORAGE_BUCKET
     supabase_access_token: str | None = None
+    # Story 3.3b: the eval privilege switch; unset means every sent key is rejected.
+    # repr=False keeps the secret out of logs and tracebacks that format settings.
+    eval_key: str | None = field(default=None, repr=False)
     gcp_project: str | None = None
     gcp_location: str = DEFAULT_GCP_LOCATION
     ingest_job_name: str = DEFAULT_INGEST_JOB_NAME
@@ -137,6 +140,7 @@ def load_settings(environ: Mapping[str, str] | None = None) -> Settings:
         database_url=_optional(source.get("DATABASE_URL")),
         storage_bucket=_optional(source.get("STORAGE_BUCKET")) or DEFAULT_STORAGE_BUCKET,
         supabase_access_token=_optional(source.get("SUPABASE_ACCESS_TOKEN")),
+        eval_key=_optional(source.get("EVAL_KEY")),
         gcp_project=_optional(source.get("GCP_PROJECT")),
         gcp_location=_optional(source.get("GCP_LOCATION")) or DEFAULT_GCP_LOCATION,
         ingest_job_name=_optional(source.get("INGEST_JOB_NAME")) or DEFAULT_INGEST_JOB_NAME,

@@ -4,16 +4,32 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import logging
 import unicodedata
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+from adapters.embed.fake import FakeEmbedder
+from app.ask_gate import Privilege, resolve_ask
+from app.deps import ask as ask_deps
+from app.deps.ask import AskServices, build_ask_services, build_env, get_ask_services
+from app.deps.auth import JwtVerifier
+from app.errors import ApiErrorResponse
 from app.main import create_app
+from app.routes.ask import sse_frames
+from config.models import ConfigError
+from config.settings import Settings, load_settings
+from rag.chunks import HydratedChunk, InMemoryChunkStore
+from rag.config import config_hash, load_rungs
 from rag.contracts import (
     SCHEMA_VERSION,
     ApiError,
@@ -26,6 +42,30 @@ from rag.contracts import (
     Citation,
     Rung,
     Timings,
+    validate_stream,
+)
+from rag.messages_vi import PIPELINE_VI
+from rag.pipeline import PipelinePorts
+from test_auth_guards import (
+    FORBIDDEN,
+    ISSUER,
+    MISCONFIGURED,
+    SUPABASE_URL,
+    StubKeys,
+    UNAUTHORIZED,
+    with_role,
+)
+from test_pipeline import (
+    EMPTY_CLAIMS,
+    NON_VIETNAMESE,
+    SPLIT_ONE,
+    VI_QUESTION,
+    ConstantCounter,
+    RecordingIndex,
+    ScriptedGenerator,
+    claims_json,
+    make_chunk,
+    make_hit,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -356,10 +396,14 @@ def test_openapi_version_is_the_schema_version(exported):
     assert exported["info"]["version"] == str(SCHEMA_VERSION)
 
 
-def test_served_app_does_not_mount_v1_ask():
+def test_served_v1_ask_is_hidden_from_openapi_and_rejects_anonymous():
     app = create_app()
     assert "/v1/ask" not in app.openapi()["paths"]
-    assert TestClient(app).post("/v1/ask", json={"question": "x"}).status_code == 404
+    response = TestClient(app).post(
+        "/v1/ask", json={"question": "x"}, headers={"X-Eval-Key": "any-key"}
+    )
+    assert response.status_code == 401
+    assert response.json() == UNAUTHORIZED
 
 
 def test_export_is_deterministic_and_matches_the_committed_file():
@@ -369,3 +413,598 @@ def test_export_is_deterministic_and_matches_the_committed_file():
     assert first.endswith("}\n") and "\r" not in first
     assert json.loads(first) == json.loads((ROOT / "api" / "openapi.json").read_text(encoding="utf-8"))
     assert (ROOT / "api" / "openapi.json").read_bytes() == first.encode("utf-8")
+
+
+# --------------------------------------------------------------- served route
+
+EVAL_KEY = "eval-route-secret"
+USER_TOKEN = with_role("user")
+ADMIN_TOKEN = with_role("admin")
+ICT = ZoneInfo("Asia/Ho_Chi_Minh")
+BUILT_AT = datetime(2026, 10, 1, tzinfo=timezone.utc)
+
+
+class _CorpusConn:
+    """The connection ``corpus_as_of`` reads and the frame generator closes."""
+
+    def __init__(self, built_at: datetime | None = BUILT_AT) -> None:
+        self.built_at = built_at
+        self.closed = False
+        self.statements: list[str] = []
+
+    def execute(self, sql: str, params: tuple = ()) -> SimpleNamespace:
+        self.statements.append(" ".join(sql.split()))
+        return SimpleNamespace(fetchone=lambda: (self.built_at,))
+
+    def close(self) -> None:
+        self.closed = True
+
+
+class _BrokenCorpusConn:
+    """A connection whose corpus lookup fails (DB down / missing table)."""
+
+    def execute(self, sql: str, params: tuple = ()) -> None:
+        raise RuntimeError("db down")
+
+
+class _FakeDbConn:
+    """The minimal connection surface ``build_ask_services`` opens and closes."""
+
+    def __init__(self) -> None:
+        self.closed = False
+
+    def close(self) -> None:
+        self.closed = True
+
+
+def _settings() -> Settings:
+    return load_settings(
+        {"APP_ENV": "test", "SUPABASE_URL": SUPABASE_URL, "EVAL_KEY": EVAL_KEY}
+    )
+
+
+def _settings_without_eval_key() -> Settings:
+    return load_settings({"APP_ENV": "test", "SUPABASE_URL": SUPABASE_URL})
+
+
+def _pipeline_settings() -> Settings:
+    return load_settings(
+        {
+            "APP_ENV": "test",
+            "SUPABASE_URL": SUPABASE_URL,
+            "DATABASE_URL": "postgresql://user:pass@db.example.test:5432/rag",
+            "QDRANT_URL": "http://localhost:6333",
+        }
+    )
+
+
+def _provider(services: AskServices) -> Any:
+    def factory() -> AskServices:
+        return services
+
+    return factory
+
+
+def _harness(
+    *,
+    generator: ScriptedGenerator | None = None,
+    index: Any = None,
+    embedder: Any = None,
+    chunks: tuple[HydratedChunk, ...] = (),
+    conn: _CorpusConn | None = None,
+    settings: Settings | None = None,
+    install: bool = True,
+) -> tuple[FastAPI, _CorpusConn]:
+    app = create_app(settings if settings is not None else _settings())
+    app.state.verifier = JwtVerifier(ISSUER, "authenticated", StubKeys())
+    corpus_conn = conn if conn is not None else _CorpusConn()
+    if install:
+        services = AskServices(
+            ports=PipelinePorts(
+                embedder=embedder if embedder is not None else FakeEmbedder(8),
+                search_index=index if index is not None else RecordingIndex(),
+                generator=generator if generator is not None else ScriptedGenerator(),
+                chunks=InMemoryChunkStore(chunks),
+                counter=ConstantCounter(1),
+            ),
+            conn=corpus_conn,
+        )
+        app.dependency_overrides[get_ask_services] = lambda: _provider(services)
+    return app, corpus_conn
+
+
+def _auth(token: str = USER_TOKEN, **headers: str) -> dict[str, str]:
+    return {"Authorization": f"Bearer {token}", **headers}
+
+
+def _eval_headers(token: str = USER_TOKEN) -> dict[str, str]:
+    return _auth(token, **{"X-Eval-Key": EVAL_KEY})
+
+
+def _body(**extra: Any) -> dict[str, Any]:
+    return {"question": VI_QUESTION, **extra}
+
+
+def _parse_frames(lines: list[str]) -> list[Any]:
+    """Parse SSE lines, checking ``event:`` always equals the ``data.type``."""
+    events: list[Any] = []
+    name: str | None = None
+    data: list[str] = []
+    for line in lines:
+        if line.startswith("event: "):
+            name = line[len("event: "):]
+        elif line.startswith("data: "):
+            data.append(line[len("data: "):])
+        elif line == "":
+            if name is not None:
+                assert data, "SSE frame without a data line"
+                event = AskEvent.model_validate_json("\n".join(data)).root
+                assert name == event.type
+                events.append(event)
+            name, data = None, []
+    assert name is None and not data, "stream ended without a blank line"
+    return events
+
+
+def _read_stream(
+    client: TestClient, body: dict[str, Any], headers: dict[str, str]
+) -> tuple[list[Any], str]:
+    with client.stream("POST", "/v1/ask", json=body, headers=headers) as response:
+        assert response.status_code == 200
+        assert response.headers["content-type"].startswith("text/event-stream")
+        assert response.headers["cache-control"] == "no-cache"
+        lines = list(response.iter_lines())
+    events = _parse_frames(lines)
+    validate_stream(events)
+    assert [event.seq for event in events] == list(range(1, len(events) + 1))
+    assert events[0].type == "meta"
+    assert sum(event.type in {"final", "clarify", "error"} for event in events) == 1
+    assert events[-1].type in {"final", "clarify", "error"}
+    return events, "\n".join(lines)
+
+
+def _types(events: list[Any]) -> list[str]:
+    return [event.type for event in events]
+
+
+def test_anonymous_is_401_even_with_an_eval_key():
+    app, _ = _harness()
+    with TestClient(app) as client:
+        bare = client.post("/v1/ask", json=_body(rung="V0"))
+        with_key = client.post(
+            "/v1/ask", json=_body(rung="V0"), headers={"X-Eval-Key": EVAL_KEY}
+        )
+    assert bare.status_code == 401 and bare.json() == UNAUTHORIZED
+    assert with_key.status_code == 401 and with_key.json() == UNAUTHORIZED
+
+
+def test_signed_in_without_key_resolves_to_prod_and_is_409():
+    app, _ = _harness()
+    with TestClient(app) as client:
+        response = client.post(
+            "/v1/ask", json=_body(rung="V0", debug=True), headers=_auth()
+        )
+    assert response.status_code == 409
+    assert response.json()["code"] == "rung_not_available"
+    assert "V0" not in response.text and "debug" not in response.text
+
+
+def test_eval_key_v0_streams_a_valid_grammar(monkeypatch, caplog):
+    monkeypatch.setenv("GIT_COMMIT", "test-commit")
+    monkeypatch.setattr("app.routes.ask.today_ict", lambda: date(2026, 11, 2))
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    index = RecordingIndex([[make_hit(chunk)]])
+    app, conn = _harness(generator=generator, index=index, chunks=(chunk,))
+    with caplog.at_level(logging.INFO):
+        with TestClient(app) as client:
+            events, raw = _read_stream(client, _body(rung="V0"), _eval_headers())
+    meta = events[0]
+    assert meta.rung == "V0"
+    assert meta.git_commit == "test-commit"
+    assert meta.config_hash == config_hash(
+        resolve_ask(_body(rung="V0"), Privilege.eval, load_rungs()).config
+    )
+    assert meta.question_date == date(2026, 11, 2)
+    assert meta.question_date_source == "today"
+    assert index.queries and all(
+        query.collection.startswith("test__") for query in index.queries
+    )
+    claims = [event for event in events if event.type == "claim"]
+    assert len(claims) == 1
+    assert claims[0].citations[0].chunk_id == chunk.chunk_id
+    final = events[-1]
+    assert final.type == "final"
+    assert final.answer_status == "fully"
+    assert final.corpus_as_of == datetime(2026, 10, 1, tzinfo=ICT)
+    assert EVAL_KEY not in raw
+    assert conn.closed is True
+    assert generator.calls == 3
+    assert "ask stream ended" in caplog.text
+
+
+def test_eval_key_b0_streams_without_retrieval():
+    generator = ScriptedGenerator(
+        [SPLIT_ONE, claims_json(("p1", "answer", "Câu trả lời.", []))]
+    )
+    app, _ = _harness(generator=generator)
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="B0"), _eval_headers())
+    assert "retrieved" not in _types(events)
+    claims = [event for event in events if event.type == "claim"]
+    assert len(claims) == 1 and claims[0].citations == []
+    assert events[-1].answer_status == "fully"
+    assert events[-1].trust_summary.label == "Đã trả lời"
+    assert generator.calls == 2
+
+
+def test_a_wrong_eval_key_is_403_and_never_logged(caplog):
+    secret = "definitely-not-the-key"
+    app, _ = _harness()
+    with caplog.at_level(logging.DEBUG):
+        with TestClient(app) as client:
+            response = client.post(
+                "/v1/ask", json=_body(rung="V0"), headers=_auth(**{"X-Eval-Key": secret})
+            )
+    assert response.status_code == 403 and response.json() == FORBIDDEN
+    assert secret not in response.text
+    assert secret not in caplog.text
+    assert "X-Eval-Key rejected" in caplog.text
+
+
+def test_an_unset_eval_key_rejects_every_sent_key():
+    app, _ = _harness(settings=_settings_without_eval_key())
+    with TestClient(app) as client:
+        response = client.post(
+            "/v1/ask", json=_body(rung="V0"), headers=_auth(**{"X-Eval-Key": "any-key"})
+        )
+    assert response.status_code == 403 and response.json() == FORBIDDEN
+
+
+@pytest.mark.parametrize("key_state", ["wrong", "unset"])
+@pytest.mark.parametrize("body_kind", ["malformed", "invalid-field"])
+def test_a_key_rejection_precedes_body_validation(key_state, body_kind):
+    settings = _settings() if key_state == "wrong" else _settings_without_eval_key()
+    app, _ = _harness(settings=settings, install=False)
+    headers = _auth(
+        **{"X-Eval-Key": "wrong-key" if key_state == "wrong" else "any-key"}
+    )
+    with TestClient(app) as client:
+        if body_kind == "malformed":
+            response = client.post(
+                "/v1/ask",
+                content=b"{",
+                headers={**headers, "Content-Type": "application/json"},
+            )
+        else:
+            response = client.post(
+                "/v1/ask", json={"question": "   ", "rung": "V0"}, headers=headers
+            )
+    assert response.status_code == 403
+    assert response.json() == FORBIDDEN
+
+
+def test_a_wrong_key_is_403_before_the_service_factory_runs():
+    app, _ = _harness(settings=_settings(), install=False)
+    with TestClient(app) as client:
+        response = client.post(
+            "/v1/ask", json=_body(rung="V0"), headers=_auth(**{"X-Eval-Key": "wrong-key"})
+        )
+    assert response.status_code == 403
+    assert response.json() == FORBIDDEN
+
+
+def test_an_unknown_rung_is_422_unknown_rung():
+    app, _ = _harness()
+    with TestClient(app) as client:
+        response = client.post("/v1/ask", json=_body(rung="X"), headers=_eval_headers())
+    assert response.status_code == 422
+    assert response.json()["code"] == "unknown_rung"
+
+
+def test_stop_after_and_debug_yield_one_debug_then_a_stopped_final():
+    chunk = make_chunk()
+    app, _ = _harness(
+        generator=ScriptedGenerator([SPLIT_ONE]),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(
+            client,
+            _body(rung="V0", stop_after="retrieve", debug=True),
+            _eval_headers(),
+        )
+    debug = [event for event in events if event.type == "debug"]
+    assert len(debug) == 1 and events[-2].type == "debug"
+    final = events[-1]
+    assert final.type == "final"
+    assert final.stopped_after == "retrieve"
+    assert final.answer_status is None
+    assert "claim" not in _types(events) and "gap" not in _types(events)
+
+
+def test_a_port_outage_keeps_http_200_and_ends_with_internal_error():
+    app, _ = _harness(
+        generator=ScriptedGenerator([SPLIT_ONE]),
+        embedder=FakeEmbedder(8, fail=True),
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="V0"), _eval_headers())
+    error = events[-1]
+    assert error.type == "error"
+    assert error.code == "internal" and error.retryable is True
+
+
+def test_admin_cannot_use_b0():
+    app, _ = _harness()
+    with TestClient(app) as client:
+        response = client.post("/v1/ask", json=_body(rung="B0"), headers=_auth(ADMIN_TOKEN))
+    assert response.status_code == 409
+    assert response.json()["code"] == "rung_not_available"
+
+
+def test_admin_with_a_valid_eval_key_can_stream_b0():
+    generator = ScriptedGenerator(
+        [SPLIT_ONE, claims_json(("p1", "answer", "Câu trả lời.", []))]
+    )
+    app, _ = _harness(generator=generator)
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="B0"), _eval_headers(ADMIN_TOKEN))
+    assert "retrieved" not in _types(events)
+    assert events[-1].type == "final"
+    assert events[-1].answer_status == "fully"
+
+
+def test_the_eval_key_cannot_open_a_thesis_preset():
+    app, _ = _harness()
+    with TestClient(app) as client:
+        response = client.post("/v1/ask", json=_body(rung="V4"), headers=_eval_headers())
+    assert response.status_code == 409
+    assert response.json()["code"] == "rung_not_available"
+
+
+def test_admin_v0_honours_debug_but_ignores_stop_after():
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    app, _ = _harness(
+        generator=generator,
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(
+            client,
+            _body(rung="V0", debug=True, stop_after="retrieve"),
+            _auth(ADMIN_TOKEN),
+        )
+    assert "debug" in _types(events)
+    assert "claim" in _types(events)
+    final = events[-1]
+    assert final.type == "final"
+    assert final.stopped_after is None
+    assert final.answer_status == "fully"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"question": "   ", "rung": "V0"},
+        {"question": VI_QUESTION, "rung": "V0", "question_date": "2025-02-30"},
+        {"question": VI_QUESTION, "rung": "V0", "history": [{"question": "q", "extra": 1}]},
+        {"question": VI_QUESTION, "rung": "V0", "unknown": 1},
+    ],
+)
+def test_an_invalid_field_is_a_standard_422(body):
+    app, _ = _harness()
+    with TestClient(app) as client:
+        response = client.post("/v1/ask", json=body, headers=_eval_headers())
+    assert response.status_code == 422
+    assert "detail" in response.json() and "code" not in response.json()
+
+
+@pytest.mark.parametrize("body", ["malformed", "non-object"])
+def test_a_malformed_or_non_object_body_is_a_standard_422(body):
+    app, _ = _harness()
+    headers = _eval_headers()
+    with TestClient(app) as client:
+        if body == "malformed":
+            response = client.post(
+                "/v1/ask",
+                content=b"{",
+                headers={**headers, "Content-Type": "application/json"},
+            )
+        else:
+            response = client.post("/v1/ask", json=[], headers=headers)
+    assert response.status_code == 422
+    assert "detail" in response.json() and "code" not in response.json()
+
+
+def test_an_unprivileged_unconfigured_environment_is_409_not_500():
+    app, _ = _harness(settings=_settings(), install=False)
+    with TestClient(app) as client:
+        response = client.post("/v1/ask", json=_body(rung="V0"), headers=_auth())
+    assert response.status_code == 409
+    assert response.json()["code"] == "rung_not_available"
+
+
+def test_a_keyed_unconfigured_environment_is_500_internal():
+    app, _ = _harness(settings=_settings(), install=False)
+    with TestClient(app) as client:
+        response = client.post("/v1/ask", json=_body(rung="V0"), headers=_eval_headers())
+    assert response.status_code == 500 and response.json() == MISCONFIGURED
+
+
+def test_a_broken_rung_config_does_not_crash_the_app(monkeypatch, caplog):
+    def broken() -> None:
+        raise ConfigError("broken rungs.yaml")
+
+    monkeypatch.setattr("app.main.load_rungs", broken)
+    with caplog.at_level(logging.ERROR):
+        app = create_app(_settings())
+        app.state.verifier = JwtVerifier(ISSUER, "authenticated", StubKeys())
+        with TestClient(app) as client:
+            health = client.get("/healthz")
+            response = client.post(
+                "/v1/ask", json=_body(rung="V0"), headers=_eval_headers()
+            )
+    assert health.status_code == 200
+    assert response.status_code == 500
+    assert response.json() == MISCONFIGURED
+    assert "rung registry failed to load" in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("environ", "expected_index_version"),
+    [
+        ({"APP_ENV": "dev"}, "dev"),
+        ({"APP_ENV": "test"}, "test"),
+        ({"APP_ENV": "prod", "SUPABASE_URL": SUPABASE_URL}, "live"),
+    ],
+)
+def test_build_env_maps_app_env_and_defaults_git_commit(
+    monkeypatch, environ, expected_index_version
+):
+    monkeypatch.delenv("GIT_COMMIT", raising=False)
+    resolved = resolve_ask(_body(rung="V0"), Privilege.eval, load_rungs())
+    today = date(2026, 11, 2)
+    env = build_env(load_settings(environ), resolved, _CorpusConn(), today)
+    assert env.index_version == expected_index_version
+    assert env.git_commit == "unknown"
+    assert env.today == today
+    assert env.corpus_as_of == datetime(2026, 10, 1, tzinfo=ICT)
+    assert env.config_hash == config_hash(resolved.config)
+
+
+def test_build_env_maps_a_corpus_query_failure_to_internal(caplog):
+    resolved = resolve_ask(_body(rung="V0"), Privilege.eval, load_rungs())
+    with caplog.at_level(logging.ERROR):
+        with pytest.raises(ApiErrorResponse) as caught:
+            build_env(_settings(), resolved, _BrokenCorpusConn(), date(2026, 11, 2))
+    assert caught.value.status_code == 500
+    assert caught.value.error.model_dump(mode="json") == MISCONFIGURED
+    assert "corpus version lookup failed" in caplog.text
+
+
+def test_build_ask_services_maps_a_connect_failure_to_internal(monkeypatch):
+    def fail(*args, **kwargs):
+        raise OSError("db down")
+
+    monkeypatch.setattr(ask_deps.psycopg, "connect", fail)
+    with pytest.raises(ApiErrorResponse) as caught:
+        build_ask_services(_pipeline_settings(), {}, ConstantCounter(1))
+    assert caught.value.status_code == 500
+    assert caught.value.error.model_dump(mode="json") == MISCONFIGURED
+
+
+def test_build_ask_services_closes_the_connection_when_a_port_fails(monkeypatch):
+    conn = _FakeDbConn()
+    monkeypatch.setattr(ask_deps.psycopg, "connect", lambda *args, **kwargs: conn)
+
+    def fail(role, environ):
+        raise RuntimeError(f"cannot build {role}")
+
+    monkeypatch.setattr(ask_deps.registry, "resolve", fail)
+    with pytest.raises(ApiErrorResponse) as caught:
+        build_ask_services(_pipeline_settings(), {}, ConstantCounter(1))
+    assert conn.closed is True
+    assert caught.value.status_code == 500
+    assert caught.value.error.model_dump(mode="json") == MISCONFIGURED
+
+
+def test_build_ask_services_builds_ports_with_the_cached_counter(monkeypatch):
+    conn = _FakeDbConn()
+    calls: dict[str, Any] = {}
+
+    def connect(dsn, **kwargs):
+        calls["dsn"] = dsn
+        calls["kwargs"] = kwargs
+        return conn
+
+    monkeypatch.setattr(ask_deps.psycopg, "connect", connect)
+    monkeypatch.setattr(
+        ask_deps.registry, "resolve", lambda role, environ: f"adapter:{role}"
+    )
+    client = object()
+    monkeypatch.setattr(ask_deps.qdrant_adapter, "connect", lambda url, key: client)
+    monkeypatch.setattr(
+        ask_deps.qdrant_adapter, "QdrantIndex", lambda wrapped: ("index", wrapped)
+    )
+    counter = ConstantCounter(7)
+    services = build_ask_services(_pipeline_settings(), {}, counter)
+    assert services.conn is conn and conn.closed is False
+    assert services.ports.embedder == "adapter:embedding"
+    assert services.ports.generator == "adapter:generator"
+    assert services.ports.search_index == ("index", client)
+    assert services.ports.counter is counter
+    assert calls["dsn"] == "postgresql://user:pass@db.example.test:5432/rag"
+    assert calls["kwargs"] == {"connect_timeout": 5}
+
+
+def test_a_missing_corpus_version_is_500_logged_and_closes_the_connection(caplog):
+    conn = _CorpusConn(built_at=None)
+    app, _ = _harness(conn=conn)
+    with caplog.at_level(logging.ERROR):
+        with TestClient(app) as client:
+            response = client.post(
+                "/v1/ask", json=_body(rung="V0"), headers=_eval_headers()
+            )
+    assert response.status_code == 500 and response.json() == MISCONFIGURED
+    assert "no corpus version built" in caplog.text
+    assert conn.closed is True
+    assert conn.statements == [
+        "SELECT max(built_at) FROM public.corpus_versions WHERE name = 'live'"
+    ]
+
+
+def test_empty_retrieval_streams_a_refusal():
+    app, _ = _harness(
+        generator=ScriptedGenerator([SPLIT_ONE]), index=RecordingIndex([[]])
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="V0"), _eval_headers())
+    retrieved = [event for event in events if event.type == "retrieved"]
+    assert len(retrieved) == 1 and retrieved[0].articles == []
+    assert "gap" in _types(events)
+    assert events[-1].answer_status == "refused"
+
+
+def test_a_non_vietnamese_question_streams_the_fixed_message():
+    generator = ScriptedGenerator()
+    app, _ = _harness(generator=generator)
+    with TestClient(app) as client:
+        events, _ = _read_stream(
+            client, {"question": NON_VIETNAMESE, "rung": "V0"}, _eval_headers()
+        )
+    assert events[-1].type == "final"
+    assert events[-1].message_vi == PIPELINE_VI["non_vietnamese"]
+    assert generator.calls == 0
+
+
+def test_a_frame_is_one_event_line_and_one_json_data_line():
+    event = AskEvent.model_validate(meta_payload()).root
+    frame = next(sse_frames([event], close=lambda: None))
+    assert frame == f"event: meta\ndata: {event.model_dump_json()}\n\n"
+    payload = json.loads(frame.split("data: ", 1)[1])
+    assert payload["type"] == "meta" and payload["seq"] == 1
+
+
+def test_closing_the_frame_generator_closes_the_connection():
+    conn = _CorpusConn()
+    event = AskEvent.model_validate(meta_payload()).root
+    frames = sse_frames([event], close=conn.close)
+    assert next(frames).startswith("event: meta\n")
+    frames.close()
+    assert conn.closed is True
