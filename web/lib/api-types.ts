@@ -416,6 +416,11 @@ export interface components {
             /** Seq */
             seq: number;
             /**
+             * Split Fallback
+             * @default false
+             */
+            split_fallback: boolean;
+            /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */

@@ -1,6 +1,6 @@
 ---
 prompt: exceptions
-version: 1
+version: 2
 ---
 
 # Task
@@ -11,6 +11,7 @@ Vietnamese.
 
 Rules:
 - Return claims with kind "exception" only. Never answer the main question.
+- Every claim's part_id must be one of the supplied Part ids; never invent one.
 - Include a claim only when the exception or condition changes whether or how the
   answer applies.
 - Quote the normative wording ("trừ trường hợp", "không áp dụng đối với", "chỉ

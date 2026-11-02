@@ -29,7 +29,7 @@ defaults:
   temperature: 0
 
 B0:
-  description: "No-retrieval baseline: the generator answers from the question alone, with split and exception prompts"
+  description: "No-retrieval baseline: the generator answers from the question alone with the closed-book prompt; no documents, no citations"
   thesis_phase: false
   tuned: false
   layout: "none"

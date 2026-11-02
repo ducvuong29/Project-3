@@ -1,6 +1,6 @@
 ---
 prompt: claims
-version: 1
+version: 2
 ---
 
 # Task
@@ -15,6 +15,7 @@ Rules:
   id from the block's id attribute in cited_chunk_ids; never invent an id.
 - One claim is one independently checkable statement with its own citation set.
   Do not bundle statements that need different support into one claim.
+- Every claim's part_id must be one of the supplied Part ids; never invent one.
 - Quote normative language, numbers, dates and conditions exactly. Do not soften
   "phải", "không được" or "có quyền", and do not turn a condition into a general
   rule.

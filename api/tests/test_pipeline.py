@@ -1,0 +1,1288 @@
+"""Story 3.3a: V0/B0 pipeline core, the matrix and the review-triage patches."""
+
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timezone
+from types import SimpleNamespace
+from uuid import UUID, uuid4
+
+import pytest
+
+from adapters.embed.fake import FakeEmbedder
+from rag.chunks import HydratedChunk, InMemoryChunkStore
+from rag.config import load_rungs
+from rag.contracts import (
+    AnswerStatus,
+    ApiErrorCode,
+    CitationSource,
+    ClaimKind,
+    ErrorCode,
+    GapKind,
+    QuestionDateSource,
+    Rung,
+    Step,
+    StopAfter,
+    Verdict,
+    validate_stream,
+)
+from rag.messages_vi import MESSAGES_VI, PIPELINE_VI
+from rag.model_ports import GenerateResult
+from rag.pipeline import PipelineEnv, PipelinePorts, run_pipeline
+from rag.prompts import PromptDocument, document_block
+from rag.ports import Hit, PointPayload
+from rag.text import nfc
+
+REGISTRY = load_rungs()
+VI_QUESTION = "Người lao động được nghỉ phép bao nhiêu ngày?"
+VI_QUESTION_2 = "Người sử dụng lao động phải trả lương thế nào?"
+NON_VIETNAMESE = "What is the inheritance law?"
+ENV = PipelineEnv(
+    config_hash="config-hash",
+    git_commit="abc1234",
+    today=date(2026, 11, 2),
+    corpus_as_of=datetime(2026, 11, 1, tzinfo=timezone.utc),
+    request_id=UUID("00000000-0000-4000-8000-000000000001"),
+)
+
+
+def split_json(*pairs: tuple[str, str]) -> str:
+    return json.dumps(
+        {"parts": [{"part_id": part_id, "text": text} for part_id, text in pairs]},
+        ensure_ascii=False,
+    )
+
+
+def claims_json(*claims: tuple[str, str, str, list[UUID]]) -> str:
+    return json.dumps(
+        {
+            "claims": [
+                {
+                    "part_id": part_id,
+                    "kind": kind,
+                    "text": text,
+                    "cited_chunk_ids": [str(chunk_id) for chunk_id in cited],
+                }
+                for part_id, kind, text, cited in claims
+            ]
+        },
+        ensure_ascii=False,
+    )
+
+
+SPLIT_ONE = split_json(("p1", VI_QUESTION))
+SPLIT_TWO = split_json(("p1", VI_QUESTION), ("p2", VI_QUESTION_2))
+EMPTY_CLAIMS = claims_json()
+
+
+class ScriptedGenerator:
+    """A Generator fake with queued raw answers (or exceptions) and call recording."""
+
+    def __init__(self, results: list[object] | None = None) -> None:
+        self._results = list(results or [])
+        self.calls = 0
+        self.requests = []
+
+    def generate_stream(self, request):
+        self.calls += 1
+        self.requests.append(request)
+        if not self._results:
+            return GenerateResult(text="", ttft_ms=0.0)
+        item = self._results.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        if isinstance(item, GenerateResult):
+            return item
+        return GenerateResult(text=str(item), ttft_ms=0.0)
+
+
+class RecordingIndex:
+    def __init__(self, responses: list[object] | None = None, *, fail: bool = False) -> None:
+        self._responses = list(responses or [])
+        self.fail = fail
+        self.queries = []
+
+    def search(self, query):
+        self.queries.append(query)
+        if self.fail:
+            raise RuntimeError("index down")
+        if not self._responses:
+            return []
+        item = self._responses.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return list(item)
+
+
+class FailingStore:
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def fetch(self, chunk_ids):
+        self.calls += 1
+        raise RuntimeError("store down")
+
+
+class ConstantCounter:
+    def __init__(self, value: int) -> None:
+        self.value = value
+
+    def count(self, text: str) -> int:
+        return self.value
+
+
+class MarkerCounter:
+    """Counts a block by a marker in the chunk text; a fixture word/syllable counter."""
+
+    def __init__(self, values: dict[str, int]) -> None:
+        self.values = values
+
+    def count(self, text: str) -> int:
+        for marker, value in self.values.items():
+            if marker in text:
+                return value
+        return 1
+
+
+class RecordingCounter:
+    """A marker counter that records every string the pipeline asks it to count."""
+
+    def __init__(self, values: dict[str, int] | None = None, value: int = 1) -> None:
+        self.values = values or {}
+        self.value = value
+        self.inputs: list[str] = []
+
+    def count(self, text: str) -> int:
+        self.inputs.append(text)
+        for marker, value in self.values.items():
+            if marker in text:
+                return value
+        return self.value
+
+
+def make_chunk(
+    *,
+    text: str = "Điều 1. Nội dung quy định.",
+    article_ids: tuple[str, ...] = ("1",),
+    article_title: str = "Phạm vi điều chỉnh",
+    law_id: str = "01/2020/QH14",
+    title_vi: str = "Luật thử nghiệm",
+    source_file: str = "luat-thu-nghiem.pdf",
+    effective_date: date = date(2020, 1, 1),
+) -> HydratedChunk:
+    return HydratedChunk(
+        chunk_id=uuid4(),
+        doc_id=uuid4(),
+        text=text,
+        article_ids=article_ids,
+        article_title=article_title,
+        start_page=1,
+        end_page=2,
+        law_id=law_id,
+        title_vi=title_vi,
+        source_file=source_file,
+        effective_date=effective_date,
+    )
+
+
+def make_hit(chunk: HydratedChunk, score: float = 0.9) -> Hit:
+    return Hit(
+        chunk_id=chunk.chunk_id,
+        score=score,
+        payload=PointPayload(
+            doc_id=chunk.doc_id,
+            law_id=chunk.law_id,
+            article_ids=chunk.article_ids,
+            domain="dan_su",
+            lifecycle="ready",
+            effective_date=chunk.effective_date,
+            expiry_date=None,
+        ),
+    )
+
+
+def make_config(name: str = "V0", **updates):
+    config = REGISTRY[name]
+    if updates:
+        config = config.model_copy(update=updates)
+    return config
+
+
+def make_ask(
+    config,
+    *,
+    question: str = VI_QUESTION,
+    debug: bool = False,
+    stop_after: StopAfter | None = None,
+    corpus_version: str = "live",
+):
+    return SimpleNamespace(
+        question=question,
+        rung=Rung(config.layout == "none" and "B0" or "V0"),
+        config=config,
+        corpus_version=corpus_version,
+        question_date=None,
+        question_date_source=QuestionDateSource.today,
+        debug=debug,
+        stop_after=stop_after,
+    )
+
+
+def run_case(
+    *,
+    config=None,
+    generator: ScriptedGenerator | None = None,
+    chunks: list[HydratedChunk] | None = None,
+    index: RecordingIndex | None = None,
+    store=None,
+    counter=None,
+    embedder=None,
+    question: str = VI_QUESTION,
+    debug: bool = False,
+    stop_after: StopAfter | None = None,
+    corpus_version: str = "live",
+    index_version: str = "live",
+):
+    config = config or make_config("V0")
+    chunks = chunks or []
+    generator = generator or ScriptedGenerator()
+    index = index or RecordingIndex([[make_hit(chunk)] for chunk in chunks])
+    store = store or InMemoryChunkStore(chunks)
+    counter = counter or ConstantCounter(1)
+    embedder = embedder or FakeEmbedder(4)
+    ask = make_ask(
+        config, question=question, debug=debug, stop_after=stop_after,
+        corpus_version=corpus_version,
+    )
+    env = PipelineEnv(
+        config_hash=ENV.config_hash,
+        git_commit=ENV.git_commit,
+        today=ENV.today,
+        corpus_as_of=ENV.corpus_as_of,
+        index_version=index_version,
+        request_id=ENV.request_id,
+    )
+    ports = PipelinePorts(
+        embedder=embedder,
+        search_index=index,
+        generator=generator,
+        chunks=store,
+        counter=counter,
+    )
+    clock = _clock()
+    run = run_pipeline(ask, ports, env, clock=lambda: next(clock))
+    events = list(run)
+    validate_stream(events)
+    return SimpleNamespace(
+        events=events,
+        result=run.result,
+        generator=generator,
+        index=index,
+        store=store,
+        embedder=embedder,
+        types=[event.type for event in events],
+    )
+
+
+def _clock():
+    value = 0.0
+    while True:
+        value += 0.001
+        yield value
+
+
+def claims_of(events):
+    return [event for event in events if event.type == "claim"]
+
+
+def gaps_of(events):
+    return [event for event in events if event.type == "gap"]
+
+
+def final_of(events):
+    return next(event for event in events if event.type == "final")
+
+
+def error_of(events):
+    return next(event for event in events if event.type == "error")
+
+
+def generate_calls(generator: ScriptedGenerator) -> int:
+    """Calls after the split call (the split is an LLM call too)."""
+    return generator.calls - 1
+
+
+def test_v0_stage_order_collection_and_event_grammar() -> None:
+    chunk = make_chunk()
+    config = make_config("V0")
+    generator = ScriptedGenerator(
+        [
+            SPLIT_TWO,
+            claims_json(
+                ("p1", "answer", "Câu trả lời một.", [chunk.chunk_id]),
+                ("p2", "answer", "Câu trả lời hai.", [chunk.chunk_id]),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(
+        config=config,
+        generator=generator,
+        chunks=[chunk],
+        index=RecordingIndex([[make_hit(chunk)], [make_hit(chunk)]]),
+    )
+
+    assert case.result.stages == [
+        "lang_check",
+        "split_parts",
+        "retrieve",
+        "hydrate",
+        "context",
+        "generate",
+        "compose",
+        "emit",
+    ]
+    assert {query.collection for query in case.index.queries} == {"live__fixed__word"}
+    assert len(case.index.queries) == 2
+    assert case.embedder.calls == 1
+    assert case.generator.calls == 3
+
+    assert case.types == [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "final",
+    ]
+    statuses = [event.step for event in case.events if event.type == "status"]
+    assert statuses == [Step.split, Step.retrieve, Step.generate]
+    assert final_of(case.events).answer_status is AnswerStatus.fully
+    assert final_of(case.events).message_vi is None
+    assert [event.claim_id for event in claims_of(case.events)] == ["c1", "c2"]
+    assert all(event.verdict is Verdict.unchecked for event in claims_of(case.events))
+    assert all(event.kind is ClaimKind.answer for event in claims_of(case.events))
+    citations = claims_of(case.events)[0].citations
+    assert len(citations) == 1
+    assert citations[0].source is CitationSource.generator
+    assert citations[0].display == "Điều 1, Phạm vi điều chỉnh (01/2020/QH14)"
+    assert not gaps_of(case.events)
+
+
+def test_v0_exceptions_call_is_forced_to_exception_kind() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            claims_json(("p1", "answer", "Trường hợp ngoại lệ.", [chunk.chunk_id])),
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    claims = claims_of(case.events)
+    assert [claim.kind for claim in claims] == [ClaimKind.answer, ClaimKind.exception]
+    assert final_of(case.events).answer_status is AnswerStatus.fully
+    # generate_ttft is the first (claims) call's ttft; the exceptions call adds none.
+    assert case.result.timings.generate_ttft == 0
+
+
+def test_generate_retry_then_success_is_not_a_parse_failure() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            "not json",
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    assert case.result.parse_failures == {}
+    assert case.generator.calls == 4
+    assert final_of(case.events).answer_status is AnswerStatus.fully
+
+
+def test_split_broken_twice_falls_back_to_one_part() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            "not json",
+            "still not json",
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    parts_event = next(event for event in case.events if event.type == "parts")
+    assert parts_event.split_fallback is True
+    assert parts_event.parts[0].part_id == "p1"
+    assert parts_event.parts[0].text == VI_QUESTION
+    assert case.result.split_fallback is True
+    assert case.result.parse_failures == {"split": 1}
+    assert case.result.parts[0].text == VI_QUESTION
+
+
+def test_duplicate_split_part_ids_are_a_parse_failure_and_fall_back() -> None:
+    duplicate = split_json(("p1", VI_QUESTION), ("p1", VI_QUESTION_2))
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            duplicate,
+            duplicate,
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    parts_event = next(event for event in case.events if event.type == "parts")
+    assert parts_event.split_fallback is True
+    assert [part.part_id for part in parts_event.parts] == ["p1"]
+    assert case.result.parse_failures == {"split": 1}
+
+
+def test_unknown_part_id_is_dropped_and_counted() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(
+                ("p1", "answer", "Câu trả lời.", [chunk.chunk_id]),
+                ("p9", "answer", "Bịa.", [chunk.chunk_id]),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    assert case.result.dropped_claims == 1
+    assert [claim.part_id for claim in claims_of(case.events)] == ["p1"]
+
+
+def test_duplicate_claims_are_dropped_silently() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(
+                ("p1", "answer", "Câu trả lời.", [chunk.chunk_id]),
+                ("p1", "answer", "Câu trả lời.", [chunk.chunk_id]),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    assert len(claims_of(case.events)) == 1
+    assert case.result.dropped_claims == 0
+
+
+@pytest.mark.parametrize(
+    "second_claim",
+    [
+        ("p2", "answer", "Không có căn cứ.", []),
+        ("p2", "exception", "Trường hợp ngoại lệ.", "cite"),
+    ],
+)
+def test_coverage_requires_an_answer_claim_with_a_context_citation(second_claim) -> None:
+    chunk = make_chunk()
+    part_id, kind, text, cited = second_claim
+    citations = [chunk.chunk_id] if cited == "cite" else cited
+    generator = ScriptedGenerator(
+        [
+            SPLIT_TWO,
+            claims_json(
+                ("p1", "answer", "Câu trả lời một.", [chunk.chunk_id]),
+                (part_id, kind, text, citations),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    final = final_of(case.events)
+    assert final.answer_status is AnswerStatus.partial
+    gaps = gaps_of(case.events)
+    assert [(gap.part_id, gap.kind) for gap in gaps] == [("p2", GapKind.part_not_found)]
+    assert gaps[0].text == PIPELINE_VI["refusal"]
+
+
+def test_zero_covered_parts_is_refused_with_a_gap_per_part() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_TWO,
+            claims_json(
+                ("p1", "answer", "Không có căn cứ.", []),
+                ("p2", "answer", "Cũng không.", []),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    assert final_of(case.events).answer_status is AnswerStatus.refused
+    assert [gap.part_id for gap in gaps_of(case.events)] == ["p1", "p2"]
+
+
+def test_citations_to_budget_dropped_chunks_are_not_context_citations() -> None:
+    big = make_chunk(text="BIG")
+    small = make_chunk(text="SMALL")
+    hit_big, hit_small = make_hit(big, 0.95), make_hit(small, 0.5)
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Chỉ trích dẫn ngoài ngữ cảnh.", [big.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(
+        generator=generator,
+        chunks=[big, small],
+        index=RecordingIndex([[hit_big, hit_small]]),
+        counter=MarkerCounter({"BIG": 10, "SMALL": 2}),
+        config=make_config("V0", context_token_budget=5),
+    )
+
+    assert case.result.context_chunk_ids == [small.chunk_id]
+    assert case.result.context_overflow is True
+    claims = claims_of(case.events)
+    assert claims[0].citations == []
+    assert final_of(case.events).answer_status is AnswerStatus.refused
+    assert [gap.part_id for gap in gaps_of(case.events)] == ["p1"]
+
+
+def test_budget_skips_an_oversized_first_chunk_and_keeps_the_next() -> None:
+    big = make_chunk(text="BIG")
+    small = make_chunk(text="SMALL")
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời.", [small.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    counter = RecordingCounter({"BIG": 10, "SMALL": 2})
+    case = run_case(
+        generator=generator,
+        chunks=[big, small],
+        index=RecordingIndex([[make_hit(big, 0.9), make_hit(small, 0.5)]]),
+        counter=counter,
+        config=make_config("V0", context_token_budget=5),
+    )
+
+    retrieved = next(event for event in case.events if event.type == "retrieved")
+    assert [article.chunk_id for article in retrieved.articles] == [small.chunk_id]
+    assert case.result.context_chunk_ids == [small.chunk_id]
+    assert case.result.context_overflow is True
+    assert final_of(case.events).answer_status is AnswerStatus.fully
+    assert counter.inputs == [
+        document_block(PromptDocument(id=str(big.chunk_id), text="BIG")),
+        document_block(PromptDocument(id=str(small.chunk_id), text="SMALL")),
+    ]
+
+
+def test_word_and_syllable_fixture_counters_build_different_contexts() -> None:
+    first = make_chunk(text="FIRST")
+    second = make_chunk(text="SECOND")
+    hits = [make_hit(first, 0.9), make_hit(second, 0.8)]
+
+    def build(counter):
+        generator = ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [first.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        )
+        return run_case(
+            generator=generator,
+            chunks=[first, second],
+            index=RecordingIndex([hits]),
+            counter=counter,
+            config=make_config("V0", context_token_budget=7),
+        )
+
+    word = build(MarkerCounter({"FIRST": 3, "SECOND": 4}))
+    syllable = build(MarkerCounter({"FIRST": 6, "SECOND": 2}))
+
+    assert word.result.context_chunk_ids == [first.chunk_id, second.chunk_id]
+    assert syllable.result.context_chunk_ids == [first.chunk_id]
+    assert word.result.context_overflow is False
+    assert syllable.result.context_overflow is True
+
+
+def test_union_keeps_one_entry_with_the_max_score() -> None:
+    first = make_chunk(text="FIRST")
+    second = make_chunk(text="SECOND")
+    generator = ScriptedGenerator(
+        [
+            SPLIT_TWO,
+            claims_json(
+                ("p1", "answer", "Một.", [first.chunk_id]),
+                ("p2", "answer", "Hai.", [second.chunk_id]),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(
+        generator=generator,
+        chunks=[first, second],
+        index=RecordingIndex(
+            [
+                [make_hit(first, 0.5), make_hit(second, 0.7)],
+                [make_hit(first, 0.9), make_hit(second, 0.7)],
+            ]
+        ),
+        counter=ConstantCounter(1),
+    )
+
+    scores = {hit.chunk_id: hit.score for hit in case.result.hits}
+    assert scores[first.chunk_id] == 0.9
+    assert scores[second.chunk_id] == 0.7
+    assert len(case.result.hits) == 2
+
+
+def test_union_breaks_equal_scores_by_chunk_id() -> None:
+    first = make_chunk(text="FIRST")
+    second = make_chunk(text="SECOND")
+    generator = ScriptedGenerator(
+        [
+            SPLIT_TWO,
+            claims_json(
+                ("p1", "answer", "Một.", [first.chunk_id]),
+                ("p2", "answer", "Hai.", [second.chunk_id]),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(
+        generator=generator,
+        chunks=[first, second],
+        index=RecordingIndex(
+            [
+                [make_hit(second, 0.5), make_hit(first, 0.5)],
+                [make_hit(first, 0.5), make_hit(second, 0.5)],
+            ]
+        ),
+        counter=ConstantCounter(1),
+    )
+
+    assert [hit.chunk_id for hit in case.result.hits] == sorted(
+        [first.chunk_id, second.chunk_id], key=str
+    )
+
+
+def test_sync_fault_drops_the_hit_and_lists_its_id() -> None:
+    present = make_chunk(text="PRESENT")
+    missing = make_chunk(text="MISSING")
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời.", [present.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(
+        generator=generator,
+        chunks=[present],
+        index=RecordingIndex([[make_hit(present, 0.9), make_hit(missing, 0.8)]]),
+    )
+
+    assert case.result.sync_faults == [missing.chunk_id]
+    retrieved = next(event for event in case.events if event.type == "retrieved")
+    assert [article.chunk_id for article in retrieved.articles] == [present.chunk_id]
+
+
+def test_debug_chunk_fields_and_one_debug_before_the_terminal() -> None:
+    chunk = make_chunk()
+    case = run_case(
+        generator=ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        ),
+        chunks=[chunk],
+        debug=True,
+    )
+
+    debug = [event for event in case.events if event.type == "debug"]
+    assert len(debug) == 1
+    assert case.events[-2].type == "debug"
+    assert case.events[-1].type == "final"
+    item = debug[0].chunks[0]
+    assert item.file == chunk.source_file
+    assert item.law_id == chunk.law_id
+    assert item.article_ids == list(chunk.article_ids)
+    assert (item.start_page, item.end_page) == (chunk.start_page, chunk.end_page)
+    assert item.rank == 1
+    assert item.score == 0.9
+    assert item.stage == "retrieve"
+
+
+def test_retrieved_article_uses_the_first_article_id_and_title_fallback() -> None:
+    titled = make_chunk(article_ids=("15a", "16"), article_title="Thừa kế")
+    untitled = make_chunk(article_ids=("2",), article_title="", title_vi="Luật Dân sự")
+    case = run_case(
+        generator=ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [titled.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        ),
+        chunks=[titled, untitled],
+        index=RecordingIndex([[make_hit(titled, 0.9), make_hit(untitled, 0.8)]]),
+    )
+
+    retrieved = next(event for event in case.events if event.type == "retrieved")
+    assert retrieved.articles[0].article_id == "15a"
+    assert retrieved.articles[0].title == "Thừa kế"
+    assert retrieved.articles[0].doc_number == titled.law_id
+    assert retrieved.articles[1].title == "Luật Dân sự"
+
+
+def test_non_uuid_and_unknown_citation_ids_are_dropped() -> None:
+    chunk = make_chunk()
+    raw = json.dumps(
+        {
+            "claims": [
+                {
+                    "part_id": "p1",
+                    "kind": "answer",
+                    "text": "Câu trả lời.",
+                    "cited_chunk_ids": ["not-a-uuid", str(uuid4()), str(chunk.chunk_id)],
+                }
+            ]
+        },
+        ensure_ascii=False,
+    )
+    case = run_case(
+        generator=ScriptedGenerator([SPLIT_ONE, raw, EMPTY_CLAIMS]),
+        chunks=[chunk],
+    )
+
+    citations = claims_of(case.events)[0].citations
+    assert [citation.chunk_id for citation in citations] == [chunk.chunk_id]
+    assert final_of(case.events).answer_status is AnswerStatus.fully
+
+
+def test_empty_article_ids_do_not_break_retrieved_or_citations() -> None:
+    chunk = make_chunk(article_ids=())
+    case = run_case(
+        generator=ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        ),
+        chunks=[chunk],
+        debug=True,
+    )
+
+    retrieved = next(event for event in case.events if event.type == "retrieved")
+    assert retrieved.articles[0].article_id == ""
+    assert claims_of(case.events)[0].citations == []
+    debug = next(event for event in case.events if event.type == "debug")
+    assert debug.chunks[0].article_ids == []
+
+
+@pytest.mark.parametrize(
+    "stop_after", [StopAfter.retrieve, StopAfter.rerank, StopAfter.context]
+)
+def test_stop_after_on_a_retrieved_rung_ends_before_generate(stop_after) -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator([SPLIT_ONE])
+    case = run_case(
+        generator=generator,
+        chunks=[chunk],
+        debug=True,
+        stop_after=stop_after,
+    )
+
+    assert case.types == ["meta", "status", "parts", "status", "retrieved", "debug", "final"]
+    final = final_of(case.events)
+    assert final.stopped_after is stop_after
+    assert final.answer_status is None
+    assert final.trust_summary.label == "Chưa có kết quả"
+    assert claims_of(case.events) == []
+    assert gaps_of(case.events) == []
+    assert "generate" not in case.result.stages
+    assert generate_calls(generator) == 0
+    assert case.result.timings.generate == 0
+    assert case.result.timings.generate_ttft == 0
+
+
+@pytest.mark.parametrize(
+    "stop_after", [StopAfter.retrieve, StopAfter.rerank, StopAfter.context]
+)
+def test_stop_after_on_b0_ends_right_after_split(stop_after) -> None:
+    generator = ScriptedGenerator([SPLIT_ONE])
+    case = run_case(
+        config=make_config("B0"),
+        generator=generator,
+        chunks=[make_chunk()],
+        debug=True,
+        stop_after=stop_after,
+    )
+
+    assert case.types == ["meta", "status", "parts", "debug", "final"]
+    final = final_of(case.events)
+    assert final.stopped_after is stop_after
+    assert final.answer_status is None
+    assert claims_of(case.events) == []
+    assert gaps_of(case.events) == []
+    assert case.result.stages == ["lang_check", "split_parts", "compose", "emit"]
+    assert generate_calls(generator) == 0
+
+
+def test_non_vietnamese_turn_ends_after_meta_with_a_fixed_message() -> None:
+    generator = ScriptedGenerator()
+    case = run_case(generator=generator, question=NON_VIETNAMESE, debug=True)
+
+    assert case.types == ["meta", "debug", "final"]
+    final = final_of(case.events)
+    assert final.answer_status is None
+    assert final.message_vi == PIPELINE_VI["non_vietnamese"]
+    assert final.trust_summary.label == "Chưa có kết quả"
+    assert case.result.timings.time_to_first_status_ms == 0
+    assert case.result.stages == ["lang_check", "compose", "emit"]
+    assert generator.calls == 0
+
+
+def test_corpus_mismatch_ends_before_split_with_a_fixed_error() -> None:
+    generator = ScriptedGenerator([SPLIT_ONE])
+    case = run_case(generator=generator, corpus_version="dev")
+
+    assert case.types == ["meta", "error"]
+    error = error_of(case.events)
+    assert error.code is ErrorCode.corpus_mismatch
+    assert error.message_vi == PIPELINE_VI["corpus_mismatch"]
+    assert error.retryable is False
+    assert case.result.error_code is ErrorCode.corpus_mismatch
+    assert generator.calls == 0
+    assert case.result.stages == ["lang_check", "compose", "emit"]
+
+
+@pytest.mark.parametrize(
+    "fault, failed_stage",
+    [("embedder", "retrieve"), ("index", "retrieve"), ("store", "hydrate")],
+)
+def test_port_outage_ends_with_a_valid_internal_error(fault, failed_stage) -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator([SPLIT_ONE])
+    kwargs = {
+        "embedder": FakeEmbedder(4, fail=fault == "embedder"),
+        "index": RecordingIndex([[make_hit(chunk)]], fail=fault == "index"),
+        "store": FailingStore() if fault == "store" else InMemoryChunkStore([chunk]),
+    }
+    case = run_case(
+        generator=generator,
+        chunks=[chunk],
+        debug=True,
+        **kwargs,
+    )
+
+    assert case.types[-2:] == ["debug", "error"]
+    error = error_of(case.events)
+    assert error.code is ErrorCode.internal
+    assert error.message_vi == MESSAGES_VI[ApiErrorCode.internal]
+    assert error.retryable is True
+    assert case.result.error_code is ErrorCode.internal
+    assert case.result.failed_stage == failed_stage
+    assert generate_calls(generator) == 0
+    assert not claims_of(case.events)
+
+
+def test_generator_outage_during_split_is_generation_failed() -> None:
+    case = run_case(generator=ScriptedGenerator([RuntimeError("provider down")]))
+
+    assert case.types[-1] == "error"
+    error = error_of(case.events)
+    assert error.code is ErrorCode.generation_failed
+    assert error.message_vi == PIPELINE_VI["generation_failed"]
+    assert error.retryable is True
+    assert case.result.failed_stage == "split"
+    assert case.result.parts == []
+
+
+def test_generator_outage_during_generate_is_generation_failed_without_claims() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [SPLIT_ONE, claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])), RuntimeError("down")]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    assert error_of(case.events).code is ErrorCode.generation_failed
+    assert case.result.failed_stage == "generate"
+    assert not claims_of(case.events)
+    assert case.result.parse_failures == {}
+
+
+def test_generate_broken_twice_is_generation_failed_with_no_claim() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator([SPLIT_ONE, "bad", "still bad"])
+    case = run_case(generator=generator, chunks=[chunk], debug=True)
+
+    assert case.types[-2:] == ["debug", "error"]
+    error = error_of(case.events)
+    assert error.code is ErrorCode.generation_failed
+    assert error.retryable is True
+    assert case.result.error_code is ErrorCode.generation_failed
+    assert case.result.failed_stage == "generate"
+    assert case.result.parse_failures == {"generate": 1}
+    assert not claims_of(case.events)
+    assert case.generator.calls == 3
+
+
+def test_zero_hits_refuses_without_calling_generate() -> None:
+    generator = ScriptedGenerator([SPLIT_TWO])
+    case = run_case(
+        generator=generator,
+        chunks=[],
+        index=RecordingIndex([[], []]),
+    )
+
+    assert final_of(case.events).answer_status is AnswerStatus.refused
+    retrieved = next(event for event in case.events if event.type == "retrieved")
+    assert retrieved.articles == []
+    assert [gap.part_id for gap in gaps_of(case.events)] == ["p1", "p2"]
+    assert all(gap.text == PIPELINE_VI["refusal"] for gap in gaps_of(case.events))
+    assert generate_calls(generator) == 0
+    assert "generate" not in case.result.stages
+
+
+def test_zero_budget_refuses_but_still_runs_split_and_retrieve() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator([SPLIT_ONE])
+    case = run_case(
+        generator=generator,
+        chunks=[chunk],
+        config=make_config("V0", context_token_budget=0),
+        counter=ConstantCounter(1),
+    )
+
+    assert final_of(case.events).answer_status is AnswerStatus.refused
+    assert case.result.context_overflow is True
+    assert case.result.context_chunk_ids == []
+    assert generate_calls(generator) == 0
+
+
+def test_b0_is_closed_book_with_no_document_block_and_no_retrieval() -> None:
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời từ mô hình.", [])),
+        ]
+    )
+    case = run_case(config=make_config("B0"), generator=generator, chunks=[make_chunk()])
+
+    assert case.result.stages == ["lang_check", "split_parts", "generate", "compose", "emit"]
+    assert "retrieved" not in case.types
+    assert not [event for event in case.events if event.type == "status" and event.step is Step.retrieve]
+    assert case.generator.calls == 2
+    prompt = case.generator.requests[1].messages[0].content
+    assert "<document" not in prompt
+    assert "your own legal knowledge" in prompt
+    assert "<part id=\"p1\">" in prompt
+    claims = claims_of(case.events)
+    assert len(claims) == 1
+    assert claims[0].citations == []
+    # Closed book: a citation-less claim still covers its Part (layout=none).
+    final = final_of(case.events)
+    assert final.answer_status is AnswerStatus.fully
+    assert gaps_of(case.events) == []
+    assert final.trust_summary.emoji == "✅"
+    assert final.trust_summary.label == "Đã trả lời"
+    assert "chưa được đối chiếu" in final.trust_summary.text
+
+
+def test_b0_is_partial_when_a_part_has_no_claim() -> None:
+    generator = ScriptedGenerator(
+        [
+            SPLIT_TWO,
+            claims_json(("p1", "answer", "Câu trả lời từ mô hình.", [])),
+        ]
+    )
+    case = run_case(config=make_config("B0"), generator=generator, chunks=[make_chunk()])
+
+    final = final_of(case.events)
+    assert final.answer_status is AnswerStatus.partial
+    assert [(gap.part_id, gap.kind) for gap in gaps_of(case.events)] == [
+        ("p2", GapKind.part_not_found)
+    ]
+    assert final.trust_summary.emoji == "⚠️"
+    assert "chưa được đối chiếu" in final.trust_summary.text
+
+
+@pytest.mark.parametrize(
+    "claims",
+    [
+        EMPTY_CLAIMS,
+        claims_json(("p1", "exception", "Trường hợp ngoại lệ.", [])),
+    ],
+    ids=["empty-claims", "exception-only"],
+)
+def test_b0_is_refused_without_an_answer_claim(claims) -> None:
+    case = run_case(
+        config=make_config("B0"),
+        generator=ScriptedGenerator([SPLIT_ONE, claims]),
+        chunks=[make_chunk()],
+    )
+
+    final = final_of(case.events)
+    assert final.answer_status is AnswerStatus.refused
+    assert [(gap.part_id, gap.kind) for gap in gaps_of(case.events)] == [
+        ("p1", GapKind.part_not_found)
+    ]
+    assert final.trust_summary.emoji == "❌"
+    assert final.trust_summary.label == "Chưa trả lời"
+    assert final.trust_summary.text == "Mô hình chưa tạo câu trả lời cho câu hỏi."
+
+
+def test_v0_uses_the_claims_prompt_with_document_and_part_blocks() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    claims_prompt = case.generator.requests[1].messages[0].content
+    exceptions_prompt = case.generator.requests[2].messages[0].content
+    assert '<document id="' in claims_prompt
+    assert '<part id="p1">' in claims_prompt
+    assert "at least one document" in claims_prompt
+    assert "Return claims with kind \"exception\" only" in exceptions_prompt
+    assert '<document id="' in exceptions_prompt
+
+
+def test_final_trust_summary_mapping_is_pinned() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    fully = run_case(generator=generator, chunks=[chunk])
+    assert final_of(fully.events).trust_summary.emoji == "✅"
+    assert final_of(fully.events).trust_summary.label == "Đủ căn cứ"
+    assert "đã tra cứu" in final_of(fully.events).trust_summary.text
+
+    partial = run_case(
+        generator=ScriptedGenerator(
+            [
+                SPLIT_TWO,
+                claims_json(("p1", "answer", "Câu trả lời một.", [chunk.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        ),
+        chunks=[chunk],
+    )
+    summary = final_of(partial.events).trust_summary
+    assert summary.emoji == "⚠️"
+    assert summary.label == "Một phần"
+    assert summary.text == (
+        "Một số phần của câu hỏi chưa tìm thấy căn cứ trong văn bản đã tra cứu."
+    )
+
+    refused = run_case(
+        generator=ScriptedGenerator([SPLIT_ONE, claims_json(("p1", "answer", "Không.", [])), EMPTY_CLAIMS]),
+        chunks=[chunk],
+    )
+    assert final_of(refused.events).trust_summary.emoji == "❌"
+    assert final_of(refused.events).trust_summary.text == PIPELINE_VI["refusal"]
+
+    closed = run_case(
+        config=make_config("B0"),
+        generator=ScriptedGenerator([SPLIT_ONE, EMPTY_CLAIMS]),
+        chunks=[chunk],
+    )
+    summary = final_of(closed.events).trust_summary
+    assert summary.emoji == "❌"
+    assert summary.label == "Chưa trả lời"
+    assert summary.text == "Mô hình chưa tạo câu trả lời cho câu hỏi."
+
+    neutral = run_case(generator=ScriptedGenerator([SPLIT_ONE]), question=NON_VIETNAMESE)
+    assert final_of(neutral.events).trust_summary.emoji == "ℹ️"
+    assert final_of(neutral.events).trust_summary.label == "Chưa có kết quả"
+
+
+def test_timings_are_all_integers_and_generate_ttft_is_the_stream_ttft() -> None:
+    chunk = make_chunk()
+    generator = ScriptedGenerator(
+        [
+            GenerateResult(text=SPLIT_ONE, ttft_ms=12.0),
+            GenerateResult(
+                text=claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                ttft_ms=34.0,
+            ),
+            GenerateResult(text=EMPTY_CLAIMS, ttft_ms=56.0),
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    timings = case.result.timings
+    for name in type(timings).model_fields:
+        assert isinstance(getattr(timings, name), int), name
+    assert timings.generate_ttft == 34
+    assert timings.tokenize == 0
+    assert timings.xref == 0
+    assert timings.rerank == 0
+    assert timings.gate == 0
+    assert timings.ground == 0
+    assert timings.time_to_first_status_ms > 0
+    assert case.result.tokens["generate_prompt"] == 0
+
+
+@pytest.mark.parametrize(
+    "path", ["normal", "non_vietnamese", "stop_retrieve", "stop_context", "b0"]
+)
+def test_every_path_has_integer_timings(path: str) -> None:
+    chunk = make_chunk()
+    if path == "non_vietnamese":
+        case = run_case(generator=ScriptedGenerator(), question=NON_VIETNAMESE)
+    elif path == "b0":
+        case = run_case(
+            config=make_config("B0"),
+            generator=ScriptedGenerator(
+                [SPLIT_ONE, claims_json(("p1", "answer", "Câu trả lời.", []))]
+            ),
+            chunks=[chunk],
+        )
+    else:
+        stop_after = {
+            "stop_retrieve": StopAfter.retrieve,
+            "stop_context": StopAfter.context,
+        }.get(path)
+        case = run_case(
+            generator=ScriptedGenerator(
+                [
+                    SPLIT_ONE,
+                    claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                    EMPTY_CLAIMS,
+                ]
+            ),
+            chunks=[chunk],
+            stop_after=stop_after,
+        )
+
+    status_emitted = any(event.type == "status" for event in case.events)
+    timings = case.result.timings
+    for name in type(timings).model_fields:
+        value = getattr(timings, name)
+        assert isinstance(value, int), name
+        assert value >= 0, name
+    assert (timings.time_to_first_status_ms == 0) is (not status_emitted)
+    assert set(case.result.tokens) == {
+        "split_prompt",
+        "split_completion",
+        "generate_prompt",
+        "generate_completion",
+    }
+
+
+def test_index_version_selects_the_collection() -> None:
+    for version in ("dev", "test"):
+        chunk = make_chunk()
+        case = run_case(
+            generator=ScriptedGenerator(
+                [
+                    SPLIT_ONE,
+                    claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                    EMPTY_CLAIMS,
+                ]
+            ),
+            chunks=[chunk],
+            index_version=version,
+        )
+        assert {query.collection for query in case.index.queries} == {
+            f"{version}__fixed__word"
+        }
+        assert all(query.fusion == "none" for query in case.index.queries)
+        assert all(query.sparse_vec is None for query in case.index.queries)
+        assert all(query.limit == query.limit_per_leg == 100 for query in case.index.queries)
+
+
+def test_embed_count_mismatch_is_an_internal_error_not_a_partial_search() -> None:
+    class ShortEmbedder:
+        dimension = 4
+        calls = 0
+
+        def embed(self, texts):
+            self.calls += 1
+            return [[0.0, 0.0, 0.0, 0.0]]
+
+    case = run_case(
+        generator=ScriptedGenerator([SPLIT_TWO]),
+        chunks=[make_chunk()],
+        embedder=ShortEmbedder(),
+    )
+
+    assert error_of(case.events).code is ErrorCode.internal
+    assert case.result.failed_stage == "retrieve"
+    assert case.index.queries == []
+
+
+def test_result_is_unavailable_until_the_stream_is_exhausted() -> None:
+    chunk = make_chunk()
+    ask = make_ask(make_config("V0"))
+    ports = PipelinePorts(
+        embedder=FakeEmbedder(4),
+        search_index=RecordingIndex([[make_hit(chunk)]]),
+        generator=ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        ),
+        chunks=InMemoryChunkStore([chunk]),
+        counter=ConstantCounter(1),
+    )
+    clock = _clock()
+    run = run_pipeline(ask, ports, ENV, clock=lambda: next(clock))
+    next(run)
+    with pytest.raises(RuntimeError, match="exhausted"):
+        run.result
+    list(run)
+    assert run.result.parts[0].part_id == "p1"
+
+
+def test_claim_text_is_nfc_normalized_from_the_model() -> None:
+    chunk = make_chunk()
+    decomposed = "Câu trả lời."
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", decomposed, [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(generator=generator, chunks=[chunk])
+
+    assert claims_of(case.events)[0].text == nfc(decomposed)
+
+
+def test_pipeline_env_rejects_a_naive_corpus_as_of() -> None:
+    with pytest.raises(ValueError, match="timezone-aware"):
+        PipelineEnv(
+            config_hash="h",
+            git_commit="c",
+            today=date(2026, 11, 2),
+            corpus_as_of=datetime(2026, 11, 1),
+        )

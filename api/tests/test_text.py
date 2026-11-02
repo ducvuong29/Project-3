@@ -11,13 +11,32 @@ from pathlib import Path
 import pytest
 
 import rag.text
-from rag.text import nfc, norm_article_id, norm_law_id, tokenize
+from rag.text import nfc, norm_article_id, norm_law_id, strip_diacritics, tokenize
 
 API_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_exports_exactly_the_canonical_functions():
-    assert rag.text.__all__ == ["nfc", "norm_law_id", "norm_article_id", "tokenize"]
+    assert rag.text.__all__ == [
+        "nfc",
+        "norm_law_id",
+        "norm_article_id",
+        "strip_diacritics",
+        "tokenize",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Điều 5", "dieu 5"),
+        ("Pháp luật", "phap luat"),
+        ("Thời hiệu", "thoi hieu"),
+        ("đ/Đ", "d/d"),
+    ],
+)
+def test_strip_diacritics_folds_vietnamese_to_ascii(raw, expected):
+    assert strip_diacritics(raw) == expected
 
 
 # --------------------------------------------------------------------- nfc

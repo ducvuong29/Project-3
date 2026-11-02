@@ -276,6 +276,7 @@ def _build_config(
             exceptions_prompt=features.exceptions_prompt,
             grounding=str(fields.get("grounding", "off")),
             abstain_prompt=bool(fields.get("abstain_prompt", False)),
+            layout=str(fields.get("layout", "")),
         )
         digest = prompt_set_hash(names, directory=prompts_dir)
     except PromptError as exc:

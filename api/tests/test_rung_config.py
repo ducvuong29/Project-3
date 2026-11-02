@@ -300,7 +300,7 @@ def test_quoted_feature_flag_uses_the_validated_value_for_the_hash(tmp_path):
     assert changed["B0"].features.split_parts is False
     assert changed["B0"].features.exceptions_prompt is False
     assert changed["B0"].prompt_set_hash == prompt_set_hash(
-        ["claims"], directory=PROMPTS_DIR
+        ["claims_closed_book"], directory=PROMPTS_DIR
     )
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import unicodedata
 from pathlib import Path
@@ -151,10 +152,16 @@ def test_hash_changes_when_a_consumed_prompt_body_changes(
 def test_hash_changes_when_a_prompt_version_changes(tmp_path, registry):
     prompts = _copy_prompts(tmp_path)
     claims = prompts / "claims.md"
-    claims.write_text(
-        claims.read_text(encoding="utf-8").replace("version: 1", "version: 2", 1),
-        encoding="utf-8",
+    text = claims.read_text(encoding="utf-8")
+    bumped, count = re.subn(
+        r"^version: (\d+)$",
+        lambda match: f"version: {int(match.group(1)) + 1}",
+        text,
+        count=1,
+        flags=re.MULTILINE,
     )
+    assert count == 1
+    claims.write_text(bumped, encoding="utf-8")
     changed = load_rungs(prompts_dir=prompts)
     assert config_hash(changed["V3"]) != config_hash(registry["V3"])
 

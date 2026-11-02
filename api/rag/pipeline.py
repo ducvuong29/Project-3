@@ -1,0 +1,807 @@
+"""The one ask pipeline: V0 and B0 (Story 3.3a; AD-1, AD-4, AD-7, AD-17).
+
+``run_pipeline`` turns a resolved ask plus injected ports into a stream of
+contract events and, once the stream is exhausted, a :class:`PipelineResult`.
+Rungs are presets of the frozen ``RungConfig``, never code forks: V0 retrieves
+densely from ``{index_version}__{layout}__{tokenizer}`` and hydrates from
+Supabase; B0 (``layout="none"``) is closed book and never retrieves.
+
+The stage order is ``lang_check, split_parts, retrieve, hydrate, context,
+generate, compose, emit``. Skipped stages are absent from ``PipelineResult.stages``
+and their timings are 0. Every event sequence satisfies
+``rag.contracts.validate_stream``; exactly one ``debug`` event is emitted
+immediately before the terminal event when ``ask.debug`` is set.
+"""
+from __future__ import annotations
+
+import time
+from collections.abc import Callable, Iterable, Iterator
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from typing import Any, Literal, Protocol
+from uuid import UUID, uuid4
+
+from rag.chunks import ChunkStore, HydratedChunk
+from rag.citations import format_citation
+from rag.config import RungConfig
+from rag.contracts import (
+    AnswerStatus,
+    ApiErrorCode,
+    AskEventClaim,
+    AskEventDebug,
+    AskEventError,
+    AskEventFinal,
+    AskEventGap,
+    AskEventMeta,
+    AskEventParts,
+    AskEventRetrieved,
+    AskEventStatus,
+    Citation,
+    CitationSource,
+    ClaimKind,
+    DebugChunk,
+    ErrorCode,
+    GapKind,
+    Part,
+    RetrievedArticle,
+    Rung,
+    SCHEMA_VERSION,
+    Step,
+    StopAfter,
+    Timings,
+    Usage,
+    Verdict,
+)
+from rag.lang import is_vietnamese
+from rag.messages_vi import MESSAGES_VI, PIPELINE_VI, trust_summary
+from rag.model_ports import Generator
+from rag.pipeline_schemas import ClaimDraft, ClaimsOutput, SplitOutput
+from rag.ports import (
+    Embedder,
+    Hit,
+    SearchFilter,
+    SearchIndex,
+    SearchQuery,
+    collection_name,
+)
+from rag.prompts import PromptDocument, build, document_block, load_prompt
+from rag.structured import ParseFailure, generate_structured
+from rag.text import nfc
+from rag.tokens import TokenCounter
+
+_TIMING_FIELDS = (
+    "lang_check",
+    "split",
+    "tokenize",
+    "embed",
+    "qdrant",
+    "hydrate",
+    "xref",
+    "rerank",
+    "gate",
+    "context",
+    "generate_ttft",
+    "generate",
+    "ground",
+    "compose",
+    "total",
+)
+_TOKEN_KEYS = ("split_prompt", "split_completion", "generate_prompt", "generate_completion")
+
+
+def _ms(seconds: float) -> int:
+    return int(round(seconds * 1000))
+
+
+class AskInput(Protocol):
+    """What the pipeline reads from ``app.ask_gate.ResolvedAsk`` (never imported here)."""
+
+    question: str
+    rung: Rung
+    config: RungConfig
+    corpus_version: str
+    question_date: date | None
+    question_date_source: Any
+    debug: bool
+    stop_after: StopAfter | None
+
+
+@dataclass(frozen=True)
+class PipelineEnv:
+    """Run-level values that are not part of the ask request (3.3b builds this)."""
+
+    config_hash: str
+    git_commit: str
+    today: date
+    corpus_as_of: datetime
+    index_version: Literal["live", "dev", "test"] = "live"
+    request_id: UUID = field(default_factory=uuid4)
+
+    def __post_init__(self) -> None:
+        if self.corpus_as_of.tzinfo is None or self.corpus_as_of.utcoffset() is None:
+            raise ValueError("corpus_as_of must be a timezone-aware datetime")
+
+
+@dataclass(frozen=True)
+class PipelinePorts:
+    """Every outside dependency of the pipeline (fakes in tests, adapters in 3.3b)."""
+
+    embedder: Embedder
+    search_index: SearchIndex
+    generator: Generator
+    chunks: ChunkStore
+    counter: TokenCounter
+
+
+@dataclass(frozen=True)
+class PipelineResult:
+    """The end state 3.3b streams and 3.9 logs, available after the stream ends."""
+
+    parts: list[Part]
+    split_fallback: bool
+    hits: list[Hit]
+    sync_faults: list[UUID]
+    context_chunk_ids: list[UUID]
+    context_overflow: bool
+    timings: Timings
+    tokens: dict[str, int]
+    parse_failures: dict[str, int]
+    dropped_claims: int
+    stages: list[str]
+    error_code: ErrorCode | None = None
+    failed_stage: str | None = None
+
+
+class _Emitter:
+    """Builds contract events with one ``request_id`` and a global 1-based ``seq``."""
+
+    def __init__(self, request_id: UUID) -> None:
+        self._request_id = request_id
+        self._seq = 0
+
+    def _event(self, model: type, **fields: Any) -> Any:
+        self._seq += 1
+        return model(
+            schema_version=SCHEMA_VERSION,
+            request_id=self._request_id,
+            seq=self._seq,
+            **fields,
+        )
+
+    def meta(self, **fields: Any) -> AskEventMeta:
+        return self._event(AskEventMeta, **fields)
+
+    def status(self, step: Step) -> AskEventStatus:
+        return self._event(AskEventStatus, step=step)
+
+    def parts(self, parts: list[Part], split_fallback: bool) -> AskEventParts:
+        return self._event(AskEventParts, parts=parts, split_fallback=split_fallback)
+
+    def retrieved(self, articles: list[RetrievedArticle]) -> AskEventRetrieved:
+        return self._event(AskEventRetrieved, articles=articles)
+
+    def claim(
+        self,
+        *,
+        claim_id: str,
+        part_id: str,
+        text: str,
+        kind: ClaimKind,
+        citations: list[Citation],
+    ) -> AskEventClaim:
+        return self._event(
+            AskEventClaim,
+            claim_id=claim_id,
+            part_id=part_id,
+            text=text,
+            kind=kind,
+            citations=citations,
+            verdict=Verdict.unchecked,
+        )
+
+    def gap(self, *, part_id: str | None, kind: GapKind, text: str) -> AskEventGap:
+        return self._event(AskEventGap, part_id=part_id, kind=kind, text=text)
+
+    def final(self, **fields: Any) -> AskEventFinal:
+        return self._event(AskEventFinal, **fields)
+
+    def debug(self, chunks: list[DebugChunk]) -> AskEventDebug:
+        return self._event(AskEventDebug, chunks=chunks)
+
+    def error(self, **fields: Any) -> AskEventError:
+        return self._event(AskEventError, **fields)
+
+
+def _retrieved_articles(chunks: Iterable[HydratedChunk]) -> list[RetrievedArticle]:
+    return [
+        RetrievedArticle(
+            chunk_id=chunk.chunk_id,
+            law_id=chunk.law_id,
+            article_id=chunk.article_ids[0] if chunk.article_ids else "",
+            title=chunk.article_title or chunk.title_vi,
+            doc_number=chunk.law_id,
+        )
+        for chunk in chunks
+    ]
+
+
+def _debug_chunks(hydrated_hits: Iterable[tuple[Hit, HydratedChunk]]) -> list[DebugChunk]:
+    return [
+        DebugChunk(
+            chunk_id=chunk.chunk_id,
+            file=chunk.source_file,
+            law_id=chunk.law_id,
+            article_ids=list(chunk.article_ids),
+            start_page=chunk.start_page,
+            end_page=chunk.end_page,
+            rank=rank,
+            score=hit.score,
+            stage="retrieve",
+        )
+        for rank, (hit, chunk) in enumerate(hydrated_hits, start=1)
+    ]
+
+
+def _citation(chunk: HydratedChunk) -> Citation | None:
+    if not chunk.article_ids:
+        return None
+    article_id = chunk.article_ids[0]
+    title = chunk.article_title or chunk.title_vi
+    return Citation(
+        chunk_id=chunk.chunk_id,
+        doc_id=chunk.doc_id,
+        law_id=chunk.law_id,
+        article_id=article_id,
+        doc_number=chunk.law_id,
+        effective_date=chunk.effective_date,
+        display=format_citation(article_id, title, chunk.law_id),
+        source=CitationSource.generator,
+    )
+
+
+def _resolve_claims(
+    drafts: Iterable[ClaimDraft],
+    parts: list[Part],
+    context: dict[UUID, HydratedChunk],
+) -> tuple[list[tuple[ClaimDraft, list[Citation]]], int]:
+    """Validate drafts against the Parts and the built context.
+
+    Unknown ``part_id`` values are dropped and counted; exact duplicates on
+    ``(part_id, NFC text)`` are dropped silently. Citations are built only from
+    cited ids present in the context (AD-4 pass-through), and a chunk without an
+    article id cannot back a citation.
+    """
+    part_ids = {part.part_id for part in parts}
+    seen: set[tuple[str, str]] = set()
+    resolved: list[tuple[ClaimDraft, list[Citation]]] = []
+    dropped = 0
+    for draft in drafts:
+        key = (draft.part_id, nfc(draft.text))
+        if key in seen:
+            continue
+        seen.add(key)
+        if draft.part_id not in part_ids:
+            dropped += 1
+            continue
+        citations: list[Citation] = []
+        seen_chunks: set[UUID] = set()
+        for raw in draft.cited_chunk_ids:
+            try:
+                chunk_id = UUID(raw)
+            except (ValueError, AttributeError):
+                continue
+            if chunk_id in seen_chunks:
+                continue
+            chunk = context.get(chunk_id)
+            if chunk is None:
+                continue
+            citation = _citation(chunk)
+            if citation is None:
+                continue
+            seen_chunks.add(chunk_id)
+            citations.append(citation)
+        resolved.append((draft, citations))
+    return resolved, dropped
+
+
+class PipelineRun:
+    """The event iterator plus the result that becomes readable once it is exhausted."""
+
+    def __init__(
+        self,
+        ask: AskInput,
+        ports: PipelinePorts,
+        env: PipelineEnv,
+        clock: Callable[[], float],
+    ) -> None:
+        self._ask = ask
+        self._ports = ports
+        self._env = env
+        self._clock = clock
+        self._events = self._run()
+        self._exhausted = False
+        self._result: PipelineResult | None = None
+
+    def __iter__(self) -> PipelineRun:
+        return self
+
+    def __next__(self) -> Any:
+        try:
+            return next(self._events)
+        except StopIteration:
+            self._exhausted = True
+            raise
+
+    @property
+    def result(self) -> PipelineResult:
+        if not self._exhausted or self._result is None:
+            raise RuntimeError("PipelineResult is available only after the stream is exhausted")
+        return self._result
+
+    def _run(self) -> Iterator[Any]:
+        ask = self._ask
+        ports = self._ports
+        env = self._env
+        config = ask.config
+        clock = self._clock
+        start = clock()
+
+        marks: dict[str, int] = {name: 0 for name in _TIMING_FIELDS}
+        tokens: dict[str, int] = {name: 0 for name in _TOKEN_KEYS}
+        parse_failures: dict[str, int] = {}
+        stages: list[str] = []
+        emitter = _Emitter(env.request_id)
+        first_status: int | None = None
+
+        parts: list[Part] = []
+        split_fallback = False
+        hits: list[Hit] = []
+        sync_faults: list[UUID] = []
+        context_ids: list[UUID] = []
+        context_overflow = False
+        dropped_claims = 0
+        debug_chunks: list[DebugChunk] = []
+
+        def status(step: Step) -> AskEventStatus:
+            nonlocal first_status
+            event = emitter.status(step)
+            if first_status is None:
+                first_status = _ms(clock() - start)
+            return event
+
+        def finish(
+            compose_start: float,
+            build_event: Callable[[Usage], Any],
+            *,
+            error_code: ErrorCode | None = None,
+            failed_stage: str | None = None,
+        ) -> Iterator[Any]:
+            marks["compose"] = _ms(clock() - compose_start)
+            marks["total"] = _ms(clock() - start)
+            stages.append("compose")
+            stages.append("emit")
+            timings = Timings(**marks, time_to_first_status_ms=first_status or 0)
+            usage = Usage(
+                timings_ms=timings,
+                tokens=dict(tokens),
+                parse_failures=dict(parse_failures),
+            )
+            self._result = PipelineResult(
+                parts=parts,
+                split_fallback=split_fallback,
+                hits=hits,
+                sync_faults=sync_faults,
+                context_chunk_ids=context_ids,
+                context_overflow=context_overflow,
+                timings=timings,
+                tokens=dict(tokens),
+                parse_failures=dict(parse_failures),
+                dropped_claims=dropped_claims,
+                stages=stages,
+                error_code=error_code,
+                failed_stage=failed_stage,
+            )
+            if ask.debug:
+                yield emitter.debug(debug_chunks)
+            yield build_event(usage)
+
+        def final_event(
+            answer_status: AnswerStatus | None,
+            *,
+            message_vi: str | None = None,
+        ) -> Callable[[Usage], AskEventFinal]:
+            def build_event(usage: Usage) -> AskEventFinal:
+                return emitter.final(
+                    answer_status=answer_status,
+                    trust_summary=trust_summary(
+                        answer_status, closed_book=config.layout == "none"
+                    ),
+                    suggestions=[],
+                    message_vi=message_vi,
+                    corpus_as_of=env.corpus_as_of,
+                    degraded=False,
+                    usage=usage,
+                    stopped_after=ask.stop_after,
+                )
+
+            return build_event
+
+        def error_event(
+            code: ErrorCode, message_vi: str, *, retryable: bool
+        ) -> Callable[[Usage], AskEventError]:
+            def build_event(usage: Usage) -> AskEventError:
+                return emitter.error(code=code, message_vi=message_vi, retryable=retryable)
+
+            return build_event
+
+        yield emitter.meta(
+            rung=ask.rung,
+            config_hash=env.config_hash,
+            git_commit=env.git_commit,
+            corpus_version=ask.corpus_version or "live",
+            question_date=ask.question_date or env.today,
+            question_date_source=ask.question_date_source,
+            observe_only=False,
+        )
+
+        # lang_check -----------------------------------------------------------
+        stages.append("lang_check")
+        lang_start = clock()
+        vietnamese = is_vietnamese(ask.question)
+        marks["lang_check"] = _ms(clock() - lang_start)
+        if not vietnamese:
+            compose_start = clock()
+            yield from finish(
+                compose_start,
+                final_event(None, message_vi=PIPELINE_VI["non_vietnamese"]),
+            )
+            return
+
+        # corpus_version is served only as "live" in 3.3a ----------------------
+        corpus_version = ask.corpus_version or "live"
+        if corpus_version != "live":
+            compose_start = clock()
+            yield from finish(
+                compose_start,
+                error_event(
+                    ErrorCode.corpus_mismatch,
+                    PIPELINE_VI["corpus_mismatch"],
+                    retryable=False,
+                ),
+                error_code=ErrorCode.corpus_mismatch,
+            )
+            return
+
+        # split_parts ----------------------------------------------------------
+        if config.features.split_parts:
+            stages.append("split_parts")
+            yield status(Step.split)
+            split_start = clock()
+            split_prompt = build(
+                load_prompt("split"),
+                question=ask.question,
+                documents=[],
+            )
+            try:
+                split = generate_structured(
+                    ports.generator, SplitOutput, split_prompt, stage="split"
+                )
+            except Exception:
+                marks["split"] = _ms(clock() - split_start)
+                compose_start = clock()
+                yield from finish(
+                    compose_start,
+                    error_event(
+                        ErrorCode.generation_failed,
+                        PIPELINE_VI["generation_failed"],
+                        retryable=True,
+                    ),
+                    error_code=ErrorCode.generation_failed,
+                    failed_stage="split",
+                )
+                return
+            marks["split"] = _ms(clock() - split_start)
+            tokens["split_prompt"] += split.usage.prompt_tokens
+            tokens["split_completion"] += split.usage.completion_tokens
+            if isinstance(split, ParseFailure):
+                parse_failures["split"] = 1
+                parts = [Part(part_id="p1", text=ask.question)]
+                split_fallback = True
+            else:
+                parts = [
+                    Part(part_id=part.part_id, text=part.text)
+                    for part in split.value.parts
+                ]
+            yield emitter.parts(parts, split_fallback)
+        else:
+            parts = [Part(part_id="p1", text=ask.question)]
+
+        def generate_drafts(
+            documents: list[PromptDocument],
+        ) -> list[ClaimDraft] | None:
+            """Make the configured generator calls; ``None`` means the stage failed."""
+            nonlocal first_ttft
+            if config.layout == "none":
+                calls: list[tuple[str, ClaimKind | None]] = [("claims_closed_book", None)]
+            else:
+                calls = [("claims", None)]
+                if config.features.exceptions_prompt:
+                    calls.append(("exceptions", ClaimKind.exception))
+            generate_start = clock()
+            drafts: list[ClaimDraft] = []
+            for name, forced_kind in calls:
+                prompt = build(
+                    load_prompt(name),
+                    question=ask.question,
+                    documents=documents,
+                    parts=[(part.part_id, part.text) for part in parts],
+                )
+                try:
+                    outcome = generate_structured(
+                        ports.generator, ClaimsOutput, prompt, stage="generate"
+                    )
+                except Exception:
+                    marks["generate"] = _ms(clock() - generate_start)
+                    marks["generate_ttft"] = (
+                        int(round(first_ttft)) if first_ttft is not None else 0
+                    )
+                    return None
+                tokens["generate_prompt"] += outcome.usage.prompt_tokens
+                tokens["generate_completion"] += outcome.usage.completion_tokens
+                if first_ttft is None:
+                    first_ttft = outcome.ttft_ms
+                if isinstance(outcome, ParseFailure):
+                    parse_failures["generate"] = 1
+                    marks["generate"] = _ms(clock() - generate_start)
+                    marks["generate_ttft"] = int(round(first_ttft))
+                    return None
+                drafts.extend(
+                    claim
+                    if forced_kind is None or claim.kind is forced_kind
+                    else claim.model_copy(update={"kind": forced_kind})
+                    for claim in outcome.value.claims
+                )
+            marks["generate"] = _ms(clock() - generate_start)
+            marks["generate_ttft"] = int(round(first_ttft)) if first_ttft is not None else 0
+            return drafts
+
+        first_ttft: float | None = None
+
+        def emit_claims(
+            drafts: list[ClaimDraft],
+            context: dict[UUID, HydratedChunk],
+        ) -> Iterator[Any]:
+            nonlocal dropped_claims
+            resolved, dropped_claims = _resolve_claims(drafts, parts, context)
+            covered: set[str] = set()
+            for index, (draft, citations) in enumerate(resolved, start=1):
+                if draft.kind is ClaimKind.answer and (
+                    config.layout == "none" or citations
+                ):
+                    covered.add(draft.part_id)
+                yield emitter.claim(
+                    claim_id=f"c{index}",
+                    part_id=draft.part_id,
+                    text=draft.text,
+                    kind=draft.kind,
+                    citations=citations,
+                )
+            uncovered = [part for part in parts if part.part_id not in covered]
+            for part in uncovered:
+                yield emitter.gap(
+                    part_id=part.part_id,
+                    kind=GapKind.part_not_found,
+                    text=PIPELINE_VI["refusal"],
+                )
+            if not uncovered:
+                return AnswerStatus.fully
+            if covered:
+                return AnswerStatus.partial
+            return AnswerStatus.refused
+
+        # closed book (B0): no retrieve/hydrate/context ------------------------
+        if config.layout == "none":
+            if ask.stop_after is not None:
+                compose_start = clock()
+                yield from finish(compose_start, final_event(None))
+                return
+            stages.append("generate")
+            yield status(Step.generate)
+            drafts = generate_drafts([])
+            if drafts is None:
+                compose_start = clock()
+                yield from finish(
+                    compose_start,
+                    error_event(
+                        ErrorCode.generation_failed,
+                        PIPELINE_VI["generation_failed"],
+                        retryable=True,
+                    ),
+                    error_code=ErrorCode.generation_failed,
+                    failed_stage="generate",
+                )
+                return
+            compose_start = clock()
+            answer_status = yield from emit_claims(drafts, {})
+            yield from finish(compose_start, final_event(answer_status))
+            return
+
+        # retrieve -------------------------------------------------------------
+        stages.append("retrieve")
+        yield status(Step.retrieve)
+        embed_start = clock()
+        try:
+            vectors = ports.embedder.embed([part.text for part in parts])
+        except Exception:
+            marks["embed"] = _ms(clock() - embed_start)
+            compose_start = clock()
+            yield from finish(
+                compose_start,
+                error_event(
+                    ErrorCode.internal,
+                    MESSAGES_VI[ApiErrorCode.internal],
+                    retryable=True,
+                ),
+                error_code=ErrorCode.internal,
+                failed_stage="retrieve",
+            )
+            return
+        marks["embed"] = _ms(clock() - embed_start)
+        try:
+            pairs = list(zip(parts, vectors, strict=True))
+        except Exception:
+            compose_start = clock()
+            yield from finish(
+                compose_start,
+                error_event(
+                    ErrorCode.internal,
+                    MESSAGES_VI[ApiErrorCode.internal],
+                    retryable=True,
+                ),
+                error_code=ErrorCode.internal,
+                failed_stage="retrieve",
+            )
+            return
+
+        collection = collection_name(env.index_version, config.layout, config.tokenizer)
+        union: dict[UUID, Hit] = {}
+        qdrant_ms = 0
+        for part, vector in pairs:
+            query = SearchQuery(
+                collection=collection,
+                dense_vec=vector,
+                sparse_vec=None,
+                fusion="none",
+                rrf_k=config.rrf_k,
+                filter=SearchFilter(),
+                limit_per_leg=config.retrieve_top_k,
+                limit=config.retrieve_top_k,
+            )
+            search_start = clock()
+            try:
+                found = ports.search_index.search(query)
+            except Exception:
+                qdrant_ms += _ms(clock() - search_start)
+                marks["qdrant"] = qdrant_ms
+                compose_start = clock()
+                yield from finish(
+                    compose_start,
+                    error_event(
+                        ErrorCode.internal,
+                        MESSAGES_VI[ApiErrorCode.internal],
+                        retryable=True,
+                    ),
+                    error_code=ErrorCode.internal,
+                    failed_stage="retrieve",
+                )
+                return
+            qdrant_ms += _ms(clock() - search_start)
+            for hit in found:
+                existing = union.get(hit.chunk_id)
+                if existing is None or hit.score > existing.score:
+                    union[hit.chunk_id] = hit
+        marks["qdrant"] = qdrant_ms
+        hits = sorted(union.values(), key=lambda hit: (-hit.score, str(hit.chunk_id)))
+
+        # hydrate --------------------------------------------------------------
+        stages.append("hydrate")
+        hydrate_start = clock()
+        wanted = list(dict.fromkeys(hit.chunk_id for hit in hits))
+        try:
+            fetched = ports.chunks.fetch(wanted)
+        except Exception:
+            marks["hydrate"] = _ms(clock() - hydrate_start)
+            compose_start = clock()
+            yield from finish(
+                compose_start,
+                error_event(
+                    ErrorCode.internal,
+                    MESSAGES_VI[ApiErrorCode.internal],
+                    retryable=True,
+                ),
+                error_code=ErrorCode.internal,
+                failed_stage="hydrate",
+            )
+            return
+        marks["hydrate"] = _ms(clock() - hydrate_start)
+        sync_faults = [chunk_id for chunk_id in wanted if chunk_id not in fetched]
+        hydrated_hits = [
+            (hit, fetched[hit.chunk_id]) for hit in hits if hit.chunk_id in fetched
+        ]
+        debug_chunks = _debug_chunks(hydrated_hits)
+
+        if ask.stop_after in (StopAfter.retrieve, StopAfter.rerank):
+            compose_start = clock()
+            yield emitter.retrieved(_retrieved_articles(chunk for _, chunk in hydrated_hits))
+            yield from finish(compose_start, final_event(None))
+            return
+
+        # context --------------------------------------------------------------
+        stages.append("context")
+        context_start = clock()
+        context_chunks: list[HydratedChunk] = []
+        used = 0
+        for _, chunk in hydrated_hits:
+            block = document_block(PromptDocument(id=str(chunk.chunk_id), text=chunk.text))
+            count = ports.counter.count(block)
+            if used + count <= config.context_token_budget:
+                context_chunks.append(chunk)
+                used += count
+            else:
+                context_overflow = True
+        marks["context"] = _ms(clock() - context_start)
+        context_ids = [chunk.chunk_id for chunk in context_chunks]
+        yield emitter.retrieved(_retrieved_articles(context_chunks))
+
+        if ask.stop_after == StopAfter.context:
+            compose_start = clock()
+            yield from finish(compose_start, final_event(None))
+            return
+
+        if not context_chunks:
+            compose_start = clock()
+            for part in parts:
+                yield emitter.gap(
+                    part_id=part.part_id,
+                    kind=GapKind.part_not_found,
+                    text=PIPELINE_VI["refusal"],
+                )
+            yield from finish(compose_start, final_event(AnswerStatus.refused))
+            return
+
+        # generate -------------------------------------------------------------
+        stages.append("generate")
+        yield status(Step.generate)
+        documents = [
+            PromptDocument(id=str(chunk.chunk_id), text=chunk.text)
+            for chunk in context_chunks
+        ]
+        drafts = generate_drafts(documents)
+        if drafts is None:
+            compose_start = clock()
+            yield from finish(
+                compose_start,
+                error_event(
+                    ErrorCode.generation_failed,
+                    PIPELINE_VI["generation_failed"],
+                    retryable=True,
+                ),
+                error_code=ErrorCode.generation_failed,
+                failed_stage="generate",
+            )
+            return
+        compose_start = clock()
+        context = {chunk.chunk_id: chunk for chunk in context_chunks}
+        answer_status = yield from emit_claims(drafts, context)
+        yield from finish(compose_start, final_event(answer_status))
+
+
+def run_pipeline(
+    ask: AskInput,
+    ports: PipelinePorts,
+    env: PipelineEnv,
+    *,
+    clock: Callable[[], float] = time.perf_counter,
+) -> PipelineRun:
+    """Start a pipeline run; iterate the returned object for events."""
+    return PipelineRun(ask, ports, env, clock)

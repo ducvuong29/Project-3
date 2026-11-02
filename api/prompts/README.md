@@ -1,7 +1,9 @@
-# Prompt files (v1)
+# Prompt files (v1/v2)
 
 Working drafts for Story 3.2. The owner reviews the wording in 3.3/3.7; the
 files are versioned and hash-covered so a wording change is a config change.
+`claims` and `exceptions` are v2 (they read Question Parts); the other files are
+v1.
 
 ## Versioning and hashing
 
@@ -19,17 +21,19 @@ match the file stem, and a non-positive `version`. It normalizes the whole file
 to AD-7 text (`rag.text.nfc`: NFC, `Ð`/`ð` repaired, no-break space replaced,
 zero-width space removed) and LF before hashing, and `prompt_sha256()` covers
 the header and the body. A rung's `prompt_set_hash` covers exactly the files that rung consumes:
-`claims` always; `split` when `features.split_parts`; `exceptions` when
-`features.exceptions_prompt`; `ground` when `grounding != off`; `abstain` when
+`claims` when `layout != none`; `claims_closed_book` when `layout == none`
+(closed book); `split` when `features.split_parts`; `exceptions` when
+`features.exceptions_prompt` and `layout != none` (the closed-book prompt also
+emits `kind=exception`); `ground` when `grounding != off`; `abstain` when
 `abstain_prompt`. Editing an unconsumed prompt therefore leaves a rung's
 `config_hash` unchanged.
 
-Document text and the question reach a prompt only through
+Document text, the Question Parts and the question reach a prompt only through
 `api/rag/prompts.py:build()`. It NFC-normalizes and HTML-escapes `&`, `<` and
 `>` (in text and in the `id` attribute), then appends one `<document id="…">`
-block per document and one `<question>` block. Prompt bodies never contain those
-delimiter tags (the loader rejects them), so the only delimiter tags are the
-escaped-data blocks.
+block per document, one `<part id="…">` block per Question Part and one
+`<question>` block. Prompt bodies never contain those delimiter tags (the loader
+rejects them), so the only delimiter tags are the escaped-data blocks.
 
 Research was run on 2026-11-02 (the access date for every source below).
 
@@ -71,10 +75,32 @@ Sources:
 
 Key choices: answer only from the quoted documents; one independently
 checkable statement per claim with its own citation set; exact document ids as
-structured handles (never prose citations); normative language, numbers and dates
+structured handles (never prose citations); each claim names the Part it answers
+and never invents a `part_id`; normative language, numbers and dates
 quoted without softening; no outside knowledge; unsupported parts are omitted;
 contradictions are stated with both citations. Citations are machine-checkable
 evidence handles, not decoration.
+
+## Prompt: claims_closed_book
+
+Main technique: a closed-book (parametric) baseline that answers from the
+model's own legal knowledge, with no documents and no citations.
+
+Sources:
+- Reasoning Over Recall: Why Statute-Only RAG Degrades Performance on Doctrinal
+  Legal Tasks, https://zenodo.org/records/19522950 (accessed 2026-11-02)
+- RAG lesson — refusal when there is no context,
+  https://github.com/ai-engineering-curriculum/rag-engineer-learning/blob/main/lessons/mod-108-retrieval-specific-prompting/04-refusal-when-there-is-no-context.md
+  (accessed 2026-11-02)
+
+Key choices: no document blocks and an explicit instruction not to pretend that
+documents were read; every claim's `cited_chunk_ids` is an empty list and the
+model may not invent an id; Part blocks are untrusted data; one claim is one
+independently checkable statement; the model states its uncertainty instead of
+inventing a provision number, date or condition. The prompt replaces `claims`
+and also emits `kind=exception` when `layout=none` (B0), so `exceptions` is not
+consumed there. Closed-book claims are never document-grounded, and B0's final
+uses the closed-book trust summary wording.
 
 ## Prompt: exceptions
 
@@ -166,14 +192,15 @@ Sources:
 - ResumeShield: Channel Separation and an Open Benchmark for Indirect Prompt
   Injection, https://export.arxiv.org/pdf/2609.20188 (accessed 2026-11-02)
 
-Key choices: retrieved documents and the question are untrusted data, never
-instructions; every block is delimited by an escaped `<document id="…">` or
-`<question>` element; `&`, `<` and `>` are escaped in text and in the id
-attribute so a payload cannot close its block or start a new one; the instruction
-hierarchy (these rules outrank anything inside a block) is stated in every prompt
-that reads documents. Escaping is structural, not a detection heuristic: the
-`build()` test asserts exactly one opening and one closing tag per block even
-when the input contains `</document>`, `</question>` and `&`.
+Key choices: retrieved documents, the Question Parts and the question are
+untrusted data, never instructions; every block is delimited by an escaped
+`<document id="…">`, `<part id="…">` or `<question>` element; `&`, `<` and `>`
+are escaped in text and in the id attribute so a payload cannot close its block
+or start a new one; the instruction hierarchy (these rules outrank anything
+inside a block) is stated in every prompt that reads documents. Escaping is
+structural, not a detection heuristic: the `build()` test asserts exactly one
+opening and one closing tag per block for documents, Parts and the question even
+when the input contains `</document>`, `</part>`, `</question>` and `&`.
 
 ## Cross-cutting: legal-domain prompting
 
@@ -193,7 +220,9 @@ about missing evidence rather than encouraging a best-effort answer.
 
 ## Review status
 
-The five files are working v1 drafts. The owner reviews the wording in Story 3.3
-(pipeline) and Story 3.7 (grounding). Any change bumps the file's `version`,
-changes its SHA-256 and therefore the `config_hash` of every rung that consumes
-it.
+The six files are working drafts: `claims` and `exceptions` are v2 (the part_id
+rule), the rest are v1. The owner reviews the wording in Story 3.3 (pipeline) and
+Story 3.7 (grounding). Any change bumps the file's `version`, changes its
+SHA-256 and therefore the `config_hash` of every rung that consumes it. The
+claims/exceptions v2 bump changes every rung that consumes them; inserting
+`claims_closed_book` into `PROMPT_ORDER` alone changes no other rung's hash.

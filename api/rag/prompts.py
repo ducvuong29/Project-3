@@ -7,10 +7,11 @@ file is normalized to AD-7 text (``rag.text.nfc``: NFC, ``Ð``/``ð`` repaired t
 before hashing, so a checkout with CRLF line endings or decomposed Vietnamese
 text hashes the same bytes.
 
-Document text and the user question reach a model only through :func:`build`. It
-normalizes and HTML-escapes ``&``, ``<`` and ``>`` (in the text and in the
-``id`` attribute) and appends one ``<document id="...">`` block per document plus
-one ``<question>`` block; a prompt body containing any of those delimiter tags is
+Document text, the question Parts and the user question reach a model only
+through :func:`build`. It normalizes and HTML-escapes ``&``, ``<`` and ``>`` (in
+the text and in the ``id`` attribute) and appends one ``<document id="...">``
+block per document, one ``<part id="...">`` block per question Part and one
+``<question>`` block; a prompt body containing any of those delimiter tags is
 rejected at load. This is the structural prompt-injection boundary from the
 story's I/O matrix.
 """
@@ -29,12 +30,33 @@ from .text import nfc
 
 DEFAULT_PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 
-PROMPT_NAMES: tuple[str, ...] = ("split", "claims", "exceptions", "ground", "abstain")
+PROMPT_NAMES: tuple[str, ...] = (
+    "split",
+    "claims",
+    "claims_closed_book",
+    "exceptions",
+    "ground",
+    "abstain",
+)
 # Canonical order used by prompt_set_hash; independent of the file listing order.
-PROMPT_ORDER: tuple[str, ...] = ("claims", "split", "exceptions", "ground", "abstain")
+PROMPT_ORDER: tuple[str, ...] = (
+    "claims",
+    "claims_closed_book",
+    "split",
+    "exceptions",
+    "ground",
+    "abstain",
+)
 
 _HEADER_KEYS = frozenset({"prompt", "version"})
-_DELIMITERS = ("<document", "</document>", "<question>", "</question>")
+_DELIMITERS = (
+    "<document",
+    "</document>",
+    "<question>",
+    "</question>",
+    "<part",
+    "</part>",
+)
 
 
 class PromptError(ValueError):
@@ -141,16 +163,21 @@ def rung_prompt_names(
     exceptions_prompt: bool,
     grounding: str,
     abstain_prompt: bool,
+    layout: str,
 ) -> tuple[str, ...]:
     """The prompt files one rung consumes, in the canonical hash order.
 
-    ``claims`` is always consumed; the others follow the feature and grounding
-    flags (AD-1, AD-19). Only ``B_prompt`` consumes ``abstain``.
+    ``claims`` is consumed unless the rung has ``layout=none`` (closed book):
+    then ``claims_closed_book`` replaces it and ``exceptions`` is not consumed,
+    because that prompt also emits ``kind=exception`` (Story 3.3a). The other
+    prompts follow the feature and grounding flags (AD-1, AD-19). Only
+    ``B_prompt`` consumes ``abstain``.
     """
-    selected = {"claims"}
+    closed = layout == "none"
+    selected = {"claims_closed_book"} if closed else {"claims"}
     if split_parts:
         selected.add("split")
-    if exceptions_prompt:
+    if exceptions_prompt and not closed:
         selected.add("exceptions")
     if grounding != "off":
         selected.add("ground")
@@ -207,10 +234,35 @@ def _escape_attribute(value: str) -> str:
     return _escape(value).replace('"', "&quot;").replace("'", "&#x27;")
 
 
-def _document_block(document: PromptDocument) -> str:
+def document_block(document: PromptDocument | tuple[str, str] | Any) -> str:
+    """Render one escaped ``<document id="…">`` block.
+
+    Public because the context builder counts tokens over exactly the text the
+    generator reads (Story 3.3a). Accepts the same forms as :func:`build`.
+    """
+    document = _coerce_document(document)
     doc_id = _escape_attribute(nfc(document.id))
     body = _escape(nfc(document.text))
     return f'<document id="{doc_id}">\n{body}\n</document>'
+
+
+def _coerce_part(value: Any) -> tuple[str, str]:
+    if isinstance(value, tuple) and len(value) == 2:
+        part_id, text = value
+    elif hasattr(value, "part_id") and hasattr(value, "text"):
+        part_id, text = value.part_id, value.text
+    else:
+        raise TypeError("parts must be (part_id, text) pairs or objects with part_id/text")
+    if not isinstance(part_id, str) or not isinstance(text, str):
+        raise TypeError("part_id and text must be strings")
+    return part_id, text
+
+
+def _part_block(value: Any) -> str:
+    part_id, text = _coerce_part(value)
+    attribute = _escape_attribute(nfc(part_id))
+    body = _escape(nfc(text))
+    return f'<part id="{attribute}">\n{body}\n</part>'
 
 
 def _question_block(question: str) -> str:
@@ -222,13 +274,14 @@ def build(
     *,
     question: str,
     documents: Sequence[PromptDocument | tuple[str, str]] | Iterable[Any],
+    parts: Sequence[tuple[str, str]] | Iterable[Any] | None = None,
 ) -> str:
     """Append escaped quoted-data blocks to a prompt template.
 
     The template is the prompt body (the instructions). Documents are appended in
-    order, then the question. Input text is AD-7-normalized and escaped, so an
-    injected ``</document>``/``</question>`` cannot close a block and ``&`` is
-    rendered inert.
+    order, then the Question Parts (when supplied), then the question. Input text
+    is AD-7-normalized and escaped, so an injected ``</document>``,
+    ``</part>``/``</question>`` cannot close a block and ``&`` is rendered inert.
     """
     if isinstance(template, Prompt):
         instructions = template.body
@@ -239,7 +292,9 @@ def build(
     if not isinstance(question, str):
         raise TypeError("question must be a string")
 
-    blocks = [_document_block(_coerce_document(document)) for document in documents]
+    blocks = [document_block(document) for document in documents]
+    if parts is not None:
+        blocks.extend(_part_block(part) for part in parts)
     blocks.append(_question_block(question))
     prefix = _normalize(instructions).rstrip("\n")
     body = "\n".join(blocks)

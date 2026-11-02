@@ -496,6 +496,7 @@ class AskEventStatus(_Event):
 class AskEventParts(_Event):
     type: Literal["parts"] = "parts"
     parts: list[Part]
+    split_fallback: bool = False
 
 
 class AskEventRetrieved(_Event):

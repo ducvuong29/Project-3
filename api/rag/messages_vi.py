@@ -7,7 +7,7 @@ not be reworded without a spec change.
 
 from __future__ import annotations
 
-from rag.contracts import ApiErrorCode
+from rag.contracts import AnswerStatus, ApiErrorCode, TrustSummary
 
 MESSAGES_VI: dict[ApiErrorCode, str] = {
     ApiErrorCode.unauthorized: "Chưa đăng nhập. Đăng nhập để tiếp tục.",
@@ -67,3 +67,62 @@ MESSAGES_VI: dict[ApiErrorCode, str] = {
 def message(code: ApiErrorCode, **fields: str) -> str:
     """The catalog string for ``code``; ``{field}``-style placeholders are filled."""
     return MESSAGES_VI[code].format(**fields)
+
+
+PIPELINE_VI: dict[str, str] = {
+    "non_vietnamese": "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.",
+    "refusal": "Không tìm thấy quy định trong các văn bản đã tra cứu",
+    "generation_failed": "Không tạo được câu trả lời. Thử lại sau.",
+    "corpus_mismatch": "Phiên bản dữ liệu này chưa được hỗ trợ.",
+}
+
+_TRUST_VI: dict[AnswerStatus | None, tuple[str, str, str]] = {
+    AnswerStatus.fully: (
+        "✅",
+        "Đủ căn cứ",
+        "Mọi phần của câu hỏi đều có căn cứ trong văn bản đã tra cứu.",
+    ),
+    AnswerStatus.partial: (
+        "⚠️",
+        "Một phần",
+        "Một số phần của câu hỏi chưa tìm thấy căn cứ trong văn bản đã tra cứu.",
+    ),
+    AnswerStatus.refused: ("❌", "Không đủ căn cứ", PIPELINE_VI["refusal"]),
+    None: ("ℹ️", "Chưa có kết quả", "Chưa có kết quả trả lời."),
+}
+
+# Closed book (layout=none, B0): no documents are retrieved, so the summary must
+# never claim document grounding. Provisional wording; Story 3.11 owns final copy.
+_TRUST_CLOSED_BOOK_VI: dict[AnswerStatus | None, tuple[str, str, str]] = {
+    AnswerStatus.fully: (
+        "✅",
+        "Đã trả lời",
+        "Câu trả lời do mô hình tạo từ câu hỏi và chưa được đối chiếu với văn bản pháp luật.",
+    ),
+    AnswerStatus.partial: (
+        "⚠️",
+        "Một phần",
+        "Một số phần của câu hỏi chưa được trả lời; câu trả lời chưa được đối chiếu "
+        "với văn bản pháp luật.",
+    ),
+    AnswerStatus.refused: (
+        "❌",
+        "Chưa trả lời",
+        "Mô hình chưa tạo câu trả lời cho câu hỏi.",
+    ),
+    None: ("ℹ️", "Chưa có kết quả", "Chưa có kết quả trả lời."),
+}
+
+
+def trust_summary(
+    status: AnswerStatus | None, *, closed_book: bool = False
+) -> TrustSummary:
+    """The ✅/⚠️/❌ summary for an interim answer status (``None`` is neutral).
+
+    ``closed_book`` selects the B0 (no-retrieval) wording, which never claims the
+    answer was checked against retrieved documents.
+    """
+    emoji, label, text = (
+        _TRUST_CLOSED_BOOK_VI if closed_book else _TRUST_VI
+    )[status]
+    return TrustSummary(emoji=emoji, label=label, text=text)

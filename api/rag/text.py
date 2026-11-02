@@ -8,13 +8,26 @@ from __future__ import annotations
 import re
 import unicodedata
 
-__all__ = ["nfc", "norm_law_id", "norm_article_id", "tokenize"]
+__all__ = ["nfc", "norm_law_id", "norm_article_id", "strip_diacritics", "tokenize"]
 
 # Look-alike characters that appear in real PDFs instead of Vietnamese "Đ/đ".
 # U+00D0 (Icelandic Eth) looks identical to U+0110 (Vietnamese D with stroke).
 _LOOKALIKES = str.maketrans({"Ð": "Đ", "ð": "đ"})
 _NO_BREAK_SPACE = "\u00a0"
 _ZERO_WIDTH_SPACE = "\u200b"
+
+# Lowercase Vietnamese-only letters and tone marks. A token carrying one of
+# these is evidence of Vietnamese spelling; shared by the language check and
+# the syllable-list builder so the two cannot drift apart.
+VI_MARKS = frozenset(
+    "àáảãạăằắẳẵặâầấẩẫậ"
+    "èéẻẽẹêềếểễệ"
+    "ìíỉĩị"
+    "òóỏõọôồốổỗộơờớởỡợ"
+    "ùúủũụưừứửữự"
+    "ỳýỷỹỵ"
+    "đ"
+)
 
 # One syllable: ASCII letters/digits plus the Vietnamese letters through "ỹ" and "đ".
 _SYLLABLE = re.compile(r"[0-9a-zà-ỹđ]+")
@@ -60,6 +73,18 @@ def norm_article_id(article_id: str | int) -> str:
     normalized = re.sub(r"^điều\s*", "", normalized)
     normalized = _CLAUSE_REF.sub("", normalized)
     return normalized.rstrip(".: ")
+
+
+def strip_diacritics(text: str) -> str:
+    """Fold Vietnamese text to lowercase ASCII: ``"Điều 5"`` -> ``"dieu 5"``.
+
+    NFC first (so tone marks are single code points), then NFD and removal of
+    combining marks. ``đ``/``Đ`` do not decompose, so they are mapped explicitly.
+    Characters outside the Vietnamese alphabet are left as they are.
+    """
+    decomposed = unicodedata.normalize("NFD", nfc(text).lower())
+    stripped = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    return stripped.replace("đ", "d")
 
 
 def tokenize(text: str, tokenizer: str) -> list[str]:

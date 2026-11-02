@@ -18,6 +18,7 @@ dependencies = [
     "httpx==0.28.1",
     "google-auth==2.62.0",
     "rfc8785==0.1.4",
+    "tokenizers==0.23.3",
 ]
 
 [dependency-groups]

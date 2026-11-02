@@ -7,9 +7,19 @@ from dataclasses import FrozenInstanceError
 import pytest
 from pydantic import BaseModel, ConfigDict, Field
 
-from adapters.llm.fake import FakeChecker
-from rag.model_ports import CheckerUnavailable
-from rag.structured import ParseFailure, call_structured
+from adapters.llm.fake import FakeChecker, FakeGenerator
+from rag.model_ports import (
+    CheckerUnavailable,
+    GenerateResult,
+    GeneratorUnavailable,
+    TokenUsage,
+)
+from rag.structured import (
+    ParseFailure,
+    StructuredGeneration,
+    call_structured,
+    generate_structured,
+)
 
 
 class Verdict(BaseModel):
@@ -84,3 +94,62 @@ def test_the_port_is_called_at_most_twice_even_with_more_answers_queued() -> Non
     result = call_structured(checker, Verdict, "judge this", stage="verify")
     assert isinstance(result, ParseFailure)
     assert checker.calls == 2
+
+
+# --------------------------------------------------------- generate_structured
+
+
+def _usage(prompt: int, completion: int, total: int) -> TokenUsage:
+    return TokenUsage(
+        prompt_tokens=prompt, completion_tokens=completion, total_tokens=total
+    )
+
+
+def test_generate_structured_returns_the_value_ttft_and_usage() -> None:
+    generator = FakeGenerator(
+        [GenerateResult(text=GOOD, ttft_ms=12.5, usage=_usage(3, 4, 7))]
+    )
+    result = generate_structured(generator, Verdict, "judge this", stage="generate")
+    assert isinstance(result, StructuredGeneration)
+    assert result.value == Verdict(grounded=True, citations=[1, 2])
+    assert result.ttft_ms == 12.5
+    assert result.usage == _usage(3, 4, 7)
+    assert generator.calls == 1
+    assert generator.requests[0].messages[0].content == "judge this"
+
+
+def test_generate_structured_retries_once_and_sums_both_attempts() -> None:
+    generator = FakeGenerator(
+        [
+            GenerateResult(text='{"grounded": "maybe"}', ttft_ms=10.0, usage=_usage(1, 2, 3)),
+            GenerateResult(text=GOOD, ttft_ms=20.0, usage=_usage(4, 5, 9)),
+        ]
+    )
+    result = generate_structured(generator, Verdict, "judge this", stage="generate")
+    assert isinstance(result, StructuredGeneration)
+    assert result.ttft_ms == 10.0
+    assert result.usage == _usage(5, 7, 12)
+    assert generator.calls == 2
+
+
+def test_generate_structured_invalid_twice_carries_ttft_and_summed_usage() -> None:
+    generator = FakeGenerator(
+        [
+            GenerateResult(text="not json", ttft_ms=10.0, usage=_usage(1, 2, 3)),
+            GenerateResult(text="still not json", ttft_ms=20.0, usage=_usage(4, 5, 9)),
+        ]
+    )
+    result = generate_structured(generator, Verdict, "judge this", stage="generate")
+    assert isinstance(result, ParseFailure)
+    assert result.stage == "generate"
+    assert result.raw == "still not json"
+    assert result.ttft_ms == 10.0
+    assert result.usage == _usage(5, 7, 12)
+    assert generator.calls == 2
+
+
+def test_generate_structured_propagates_generator_unavailability() -> None:
+    generator = FakeGenerator([GOOD], fail=True)
+    with pytest.raises(GeneratorUnavailable):
+        generate_structured(generator, Verdict, "judge this", stage="generate")
+    assert generator.calls == 1

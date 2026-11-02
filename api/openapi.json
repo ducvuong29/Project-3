@@ -540,6 +540,11 @@
             "title": "Seq",
             "type": "integer"
           },
+          "split_fallback": {
+            "default": false,
+            "title": "Split Fallback",
+            "type": "boolean"
+          },
           "type": {
             "const": "parts",
             "default": "parts",

@@ -5,7 +5,7 @@ event: status
 data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "status", "step": "split"}
 
 event: parts
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 3, "type": "parts", "parts": [{"part_id": "p1", "text": "Thời hiệu khởi kiện là bao lâu?"}]}
+data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 3, "type": "parts", "parts": [{"part_id": "p1", "text": "Thời hiệu khởi kiện là bao lâu?"}], "split_fallback": false}
 
 event: status
 data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 4, "type": "status", "step": "retrieve"}
