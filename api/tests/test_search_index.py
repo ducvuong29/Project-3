@@ -4,6 +4,7 @@ error mapping via a stub client, the CLI, and server-only checks when QDRANT_URL
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import time
 import uuid
@@ -20,6 +21,8 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 from adapters.search_index.fake import FakeSearchIndex
 from adapters.search_index.qdrant import QdrantIndex, connect
 from rag import freeze
+from rag.config import load_rungs
+from rag.effective import EffectiveStatus, effective_status_at
 from rag.ports import (
     CollectionConfigMismatch,
     CollectionSpec,
@@ -30,6 +33,7 @@ from rag.ports import (
     SearchQuery,
     SparseVector,
 )
+from rag.retrieval_filter import build_filter as build_retrieval_filter
 
 DIM = 4
 SPEC = CollectionSpec(name="dev__article_bc__word", dimension=DIM)
@@ -803,6 +807,54 @@ def test_server_missing_collection_raises_collection_not_found(server: QdrantInd
     from rag.ports import CollectionNotFound
     with pytest.raises(CollectionNotFound):
         server.search(SearchQuery("test__article_bc__word-missing", dense_vec=[1, 0, 0, 0], fusion="none"))
+
+
+_DATE_WINDOW_ROWS = json.loads(
+    (Path(__file__).parent / "fixtures" / "date-window-boundary.json").read_text(encoding="utf-8")
+)
+
+
+@pytest.mark.parametrize("row", _DATE_WINDOW_ROWS,
+                         ids=lambda row: row["document"] + "-" + row["question_date"])
+def test_server_date_window_agrees_with_effective_status(server: QdrantIndex, row) -> None:
+    effective = date.fromisoformat(row["effective_date"])
+    expiry = date.fromisoformat(row["expiry_date"]) if row["expiry_date"] else None
+    day = date.fromisoformat(row["question_date"])
+    name = server.name
+    server.ensure_collection(CollectionSpec(name, DIM))
+    candidate = IndexPoint(uuid.uuid4(), (1.0, 0.0, 0.0, 0.0), None, PointPayload(
+        uuid.uuid4(), row["document"], ("1",), "dan_su", "ready", effective, expiry
+    ))
+    server.upsert(name, [candidate])
+    hits = server.search(SearchQuery(
+        name, dense_vec=[1.0, 0.0, 0.0, 0.0], fusion="none",
+        filter=build_retrieval_filter(load_rungs()["V3"], day, None),
+    ))
+    assert bool(hits) is row["in_force"]
+    assert (effective_status_at(effective, expiry, day) is EffectiveStatus.in_force) is row["in_force"]
+
+
+@pytest.mark.parametrize("rung", ["V0", "V3"])
+@pytest.mark.parametrize("domain", [None, "dan_su"])
+def test_server_rung_date_domain_and_lifecycle_filters(server: QdrantIndex, rung, domain) -> None:
+    name = server.name
+    server.ensure_collection(CollectionSpec(name, DIM))
+    expired = point(DOC_A, [1.0, 0.0, 0.0, 0.0], expiry=date(2020, 12, 31))
+    current = point(DOC_B, [0.9, 0.1, 0.0, 0.0])
+    other_domain = point(DOC_C, [0.8, 0.2, 0.0, 0.0], domain="hinh_su")
+    staging = point(DOC_C, [1.0, 0.0, 0.0, 0.0], lifecycle="staging")
+    server.upsert(name, [expired, current, other_domain, staging])
+    hits = server.search(SearchQuery(
+        name, dense_vec=[1.0, 0.0, 0.0, 0.0], fusion="none",
+        filter=build_retrieval_filter(load_rungs()[rung], date(2025, 6, 1), domain),
+        limit=10,
+    ))
+    expected = {current.chunk_id}
+    if rung == "V0":
+        expected.add(expired.chunk_id)
+    if domain is None:
+        expected.add(other_domain.chunk_id)
+    assert set(ids_of(hits)) == expected
 
 # Story 3.4: only an actual missing collection has the typed missing-layout path.
 def test_search_404_maps_to_collection_not_found():

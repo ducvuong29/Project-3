@@ -30,7 +30,7 @@ context:
 - The route reads the clock once (`now`) and passes it to both `resolve_ask` and `build_env`, so the question date and `env.today` cannot straddle ICT midnight. `resolve_ask`'s `now` is an optional keyword (default: current clock).
 - Before any LLM split, a retrieval-enabled request checks `SearchIndex.collection_exists(collection)` once; B0 skips this check. Its elapsed time is included in `timings_ms.qdrant`. A missing collection ends the stream with `error{code:"layout_unavailable", retryable:false}` before any `claim`; zero claims, no generator call. Only a real "collection not found" maps to `CollectionNotFound`: server `UnexpectedResponse.status_code == 404`; in local mode a `ValueError` only when `collection_exists(name)` is false (other `ValueError`s propagate). The pipeline catches `CollectionNotFound` before its generic `except Exception`.
 - Date conditions are nested in `must` like the lifecycle condition: `must=[lifecycle, DatetimeRange(effective_date, lte=D), Filter(should=[IsNull(expiry_date), DatetimeRange(expiry_date, gte=D)]), domain?]`. Payload dates and the `date` bound are both date-only ISO, read by Qdrant as UTC midnight, so the comparison is a pure calendar comparison.
-- Tests use `FakeSearchIndex` (Qdrant local mode) and fakes; no network or paid call.
+- Unit coverage uses `FakeSearchIndex` (in-process local mode) and fakes. Owner-requested integration coverage additionally uses disposable localhost PostgreSQL/pgvector and Qdrant servers; no remote application service or paid model call.
 
 **Never:**
 - No `detect_version_signal`, `version_note`, `clarify` or xref stage (pre-cut #3/#4); `features.xref` stays unread.
@@ -112,14 +112,24 @@ Boundary rows (doc A eff 2025-01-01 / exp 2025-12-31; B eff 2025-01-01 / exp nul
 - `git diff --stat -- api/openapi.json web/lib/api-types.ts` -- empty
 - `cd work && python scripts/eval_v2/verify_freeze.py` -- OK
 
+**Local server verification (owner request, 2026-11-03):**
+- Disposable Docker services: `codex-rag-story34-postgres` (`pgvector/pgvector:0.8.7-pg16`, bound to `127.0.0.1:55434`) and `codex-rag-story34-qdrant` (`qdrant/qdrant:v1.19.2`, bound to `127.0.0.1:56334`). The images match the CI service versions.
+- Set process-local `DATABASE_URL=postgresql://app:p@127.0.0.1:55434/app`, `QDRANT_URL=http://127.0.0.1:56334`, `APP_ENV=test`, `CI=true`; clear `QDRANT_API_KEY`. The password is a disposable local test credential, matching CI. Do not load the application's remote `.env` into these tests.
+- Focused: `uv run --locked --project api pytest -q -rs api/tests/test_search_index.py api/tests/test_chunks.py --junitxml=work/data/story-3-4-local-focused.xml`.
+- Full API/eval: `uv run --locked --project api pytest -q -rs api/tests eval/tests --junitxml=work/data/story-3-4-local-full.xml`.
+- Server-specific retrieval coverage exercises all 12 date boundaries and all four V0/V3 × all-domain/specific-domain combinations while retaining the lifecycle restriction. The existing PostgreSQL round trip checks non-null and null expiry-date hydration.
+
 ## Implementation Notes
 
+- Owner-requested localhost verification completed after the initial review: full API/eval `2039 passed, 2 skipped` (580.67 s); focused Qdrant/SQL hydration suite `149 passed, 0 skipped`. Both remaining skips are optional paid-provider smoke tests (`DEEPSEEK_API_KEY`/`OPENAI_API_KEY` unset), not database/search integration. See [local integration evidence and rerun commands](story-3-4-local-integration-2026-11-03.md).
 - Shared question-date resolver and config-based retrieval filter are wired through the gate, route and pipeline. Hydration includes expiry dates; only surviving citations populate internal effective statuses.
 - Owner-approved readiness check runs before split/embedding for retrieval-enabled layouts. B0 skips it; a collection deleted after the check still maps to `layout_unavailable` during search. The extra round trip is included in Qdrant timing.
-- Final verification after review fixes: API/eval `1668 passed, 357 skipped` (61.63 s); root `127 passed` (29.51 s); freeze verifier OK; OpenAPI and generated types unchanged. New matrix tests all ran. The real DB hydration assertion and live-server adapter tests remain gated by unset `DATABASE_URL`/`QDRANT_URL`.
+- Initial verification after review fixes: API/eval `1668 passed, 357 skipped` (61.63 s); root `127 passed` (29.51 s); freeze verifier OK; OpenAPI and generated types unchanged. New in-process matrix tests ran; the database/server gates from this initial run were subsequently exercised by the localhost verification above.
 - Windows sandbox execution: process-local writable TEMP/TMP and UV_CACHE_DIR resolved uv metadata access errors. TestClient tests required approved execution outside the sandbox because Windows asyncio socketpair creation hung before app execution. Full tests used normal external temp storage to avoid Git discovering the repository from a temp-directory test.
 
 ## Spec Change Log
+
+- **2026-11-03 — owner-requested server validation:** expand verification beyond in-process Qdrant and fake SQL. Use isolated localhost services matching CI; add server date/domain/lifecycle regressions. The application's `.env` contains remote URLs and remains unchanged.
 
 - **2026-11-03 — owner renegotiation:** check collection existence before the LLM split to satisfy zero generator calls for an already-missing layout. Accept one extra round trip per retrieval-enabled request; retain typed missing-collection handling at search for deletion races.
 
