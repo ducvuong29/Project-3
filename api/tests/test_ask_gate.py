@@ -5,6 +5,8 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
+from rag.effective import today_ict
+
 from app.ask_gate import Privilege, ResolvedAsk, privilege_for, resolve_ask
 from app.errors import ApiErrorResponse
 from rag.config import PresetMeta, load_rungs
@@ -45,7 +47,7 @@ def test_unprivileged_eval_fields_are_overridden_and_reported(registry):
     assert resolved.rung is Rung.prod
     assert resolved.config == registry["prod"]
     assert resolved.corpus_version == "live"
-    assert resolved.question_date is None
+    assert resolved.question_date == today_ict()
     assert resolved.question_date_source is QuestionDateSource.today
     assert resolved.debug is False
     assert resolved.eval_mode is None
@@ -260,3 +262,11 @@ def test_resolved_ask_keeps_only_honoured_fields(registry):
     assert resolved.model_fields_set == set(ResolvedAsk.model_fields)
     with pytest.raises(ValidationError):
         resolved.debug = True
+
+@pytest.mark.parametrize('privilege', [Privilege.none, Privilege.admin, Privilege.eval])
+def test_gate_passes_shared_clock_to_question_date_resolver(registry, privilege):
+    from datetime import date, datetime, timezone
+    now = datetime(2025, 6, 1, 17, 0, 0, tzinfo=timezone.utc)
+    resolved = resolve_ask(_body(), privilege, registry, now=now)
+    assert resolved.question_date == date(2025, 6, 2)
+    assert resolved.question_date_source is QuestionDateSource.today

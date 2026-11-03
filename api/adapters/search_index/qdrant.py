@@ -20,6 +20,7 @@ from rag.ports import (
     LIFECYCLES,
     SPARSE_VECTOR,
     CollectionConfigMismatch,
+    CollectionNotFound,
     CollectionSpec,
     Hit,
     IndexPoint,
@@ -75,6 +76,14 @@ def _lifecycle_condition(staging_doc_id: UUID | None) -> models.Condition:
 def build_filter(flt: SearchFilter) -> models.Filter:
     """Every search carries a lifecycle condition; ``domain``/``doc_id`` only narrow further."""
     must: list[models.Condition] = [_lifecycle_condition(flt.staging_doc_id)]
+    if flt.window_date is not None:
+        must.extend([
+            models.FieldCondition(key="effective_date", range=models.DatetimeRange(lte=flt.window_date)),
+            models.Filter(should=[
+                models.IsNullCondition(is_null=models.PayloadField(key="expiry_date")),
+                models.FieldCondition(key="expiry_date", range=models.DatetimeRange(gte=flt.window_date)),
+            ]),
+        ])
     if flt.domain is not None:
         must.append(_match("domain", flt.domain))
     if flt.doc_id is not None:
@@ -169,6 +178,14 @@ class QdrantIndex:
 
     # -- search ----------------------------------------------------------- #
     def search(self, query: SearchQuery) -> list[Hit]:
+        try:
+            return self._search(query)
+        except UnexpectedResponse as exc:
+            if exc.status_code == 404:
+                raise CollectionNotFound(query.collection) from exc
+            raise
+
+    def _search(self, query: SearchQuery) -> list[Hit]:
         flt = build_filter(query.filter)
         with _mapped_errors():
             if query.dense_vec is not None and query.sparse_vec is not None:

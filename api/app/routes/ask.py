@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 from collections.abc import Callable, Iterable, Iterator
+from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, Request
@@ -94,7 +95,8 @@ async def ask(
         logger.error("rung registry is unavailable")
         raise misconfigured()
     try:
-        resolved = resolve_ask(body, privilege, rungs)
+        now = datetime.now(timezone.utc)
+        resolved = resolve_ask(body, privilege, rungs, now=now)
     except ValidationError as exc:
         raise RequestValidationError(exc.errors(), body=body) from exc
 
@@ -104,7 +106,7 @@ async def ask(
     services = await run_in_threadpool(services_factory)
     try:
         env = await run_in_threadpool(
-            build_env, settings, resolved, services.conn, today_ict()
+            build_env, settings, resolved, services.conn, today_ict(now)
         )
         events = run_pipeline(resolved, services.ports, env)
     except BaseException:

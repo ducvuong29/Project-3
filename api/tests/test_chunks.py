@@ -32,6 +32,7 @@ def make_chunk(**overrides) -> HydratedChunk:
         title_vi="Bộ luật Dân sự",
         source_file="bo-luat-dan-su.pdf",
         effective_date=date(2017, 1, 1),
+        expiry_date=None,
     )
     values.update(overrides)
     return HydratedChunk(**values)
@@ -88,7 +89,7 @@ def test_postgres_store_dedupes_ids_and_parameterizes_the_join() -> None:
 
 
 def test_postgres_store_maps_the_joined_row() -> None:
-    chunk = make_chunk(article_ids=("15", "16"))
+    chunk = make_chunk(article_ids=("15", "16"), expiry_date=date(2030, 12, 31))
     row = (
         chunk.chunk_id,
         chunk.doc_id,
@@ -101,6 +102,7 @@ def test_postgres_store_maps_the_joined_row() -> None:
         chunk.title_vi,
         chunk.source_file,
         chunk.effective_date,
+        chunk.expiry_date,
     )
     fetched = PostgresChunkStore(FakeConnection([row])).fetch([chunk.chunk_id])
 
@@ -110,7 +112,7 @@ def test_postgres_store_maps_the_joined_row() -> None:
 
 def test_postgres_store_keeps_the_last_duplicate_row() -> None:
     chunk = make_chunk()
-    first = (chunk.chunk_id, uuid.uuid4(), "old", ["1"], "", 1, 1, "L", "T", "", date(2020, 1, 1))
+    first = (chunk.chunk_id, uuid.uuid4(), "old", ["1"], "", 1, 1, "L", "T", "", date(2020, 1, 1), None)
     second = (
         chunk.chunk_id,
         chunk.doc_id,
@@ -123,6 +125,7 @@ def test_postgres_store_keeps_the_last_duplicate_row() -> None:
         chunk.title_vi,
         chunk.source_file,
         chunk.effective_date,
+        chunk.expiry_date,
     )
     fetched = PostgresChunkStore(FakeConnection([first, second])).fetch([chunk.chunk_id])
 
@@ -160,12 +163,13 @@ def test_postgres_store_round_trips_against_a_real_database(migrated_database) -
                 """
                 INSERT INTO public.documents
                     (doc_id, law_id, source_file, title_vi, domain, doc_type,
-                     issued_date, effective_date, content_hash)
-                VALUES (%s, %s, %s, %s, 'dan_su', 'luat', %s, %s, %s)
+                     issued_date, effective_date, expiry_date, content_hash)
+                VALUES (%s, %s, %s, %s, 'dan_su', 'luat', %s, %s, %s, %s)
                 """,
                 (
                     doc_id, inserted_law, "bo-luat-dan-su.pdf", "Bộ luật Dân sự",
-                    date(2015, 11, 24), date(2017, 1, 1), uuid.uuid4().hex,
+                    date(2015, 11, 24), date(2017, 1, 1), date(2030, 12, 31),
+                    uuid.uuid4().hex,
                 ),
             )
             conn.execute(
@@ -210,7 +214,9 @@ def test_postgres_store_round_trips_against_a_real_database(migrated_database) -
             assert chunk.title_vi == "Bộ luật Dân sự"
             assert chunk.source_file == "bo-luat-dan-su.pdf"
             assert chunk.effective_date == date(2017, 1, 1)
+            assert chunk.expiry_date == date(2030, 12, 31)
             assert fetched[null_source_chunk_id].source_file == ""
+            assert fetched[null_source_chunk_id].expiry_date is None
             assert store.fetch([]) == {}
         finally:
             conn.rollback()

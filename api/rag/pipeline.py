@@ -52,19 +52,21 @@ from rag.contracts import (
     Usage,
     Verdict,
 )
+from rag.effective import EffectiveStatus, effective_status_at
 from rag.lang import is_vietnamese
 from rag.messages_vi import MESSAGES_VI, PIPELINE_VI, trust_summary
 from rag.model_ports import Generator
 from rag.pipeline_schemas import ClaimDraft, ClaimsOutput, SplitOutput
 from rag.ports import (
+    CollectionNotFound,
     Embedder,
     Hit,
-    SearchFilter,
     SearchIndex,
     SearchQuery,
     collection_name,
 )
 from rag.prompts import PromptDocument, build, document_block, load_prompt
+from rag.retrieval_filter import build_filter
 from rag.structured import ParseFailure, generate_structured
 from rag.text import nfc
 from rag.tokens import TokenCounter
@@ -100,7 +102,8 @@ class AskInput(Protocol):
     rung: Rung
     config: RungConfig
     corpus_version: str
-    question_date: date | None
+    question_date: date
+    domain: str | None
     question_date_source: Any
     debug: bool
     stop_after: StopAfter | None
@@ -148,6 +151,7 @@ class PipelineResult:
     parse_failures: dict[str, int]
     dropped_claims: int
     stages: list[str]
+    cited_effective_status: dict[UUID, EffectiveStatus] = field(default_factory=dict)
     error_code: ErrorCode | None = None
     failed_stage: str | None = None
 
@@ -360,6 +364,7 @@ class PipelineRun:
         context_ids: list[UUID] = []
         context_overflow = False
         dropped_claims = 0
+        cited_effective_status: dict[UUID, EffectiveStatus] = {}
         debug_chunks: list[DebugChunk] = []
 
         def status(step: Step) -> AskEventStatus:
@@ -397,6 +402,7 @@ class PipelineRun:
                 tokens=dict(tokens),
                 parse_failures=dict(parse_failures),
                 dropped_claims=dropped_claims,
+                cited_effective_status=dict(cited_effective_status),
                 stages=stages,
                 error_code=error_code,
                 failed_stage=failed_stage,
@@ -439,7 +445,7 @@ class PipelineRun:
             config_hash=env.config_hash,
             git_commit=env.git_commit,
             corpus_version=ask.corpus_version or "live",
-            question_date=ask.question_date or env.today,
+            question_date=ask.question_date,
             question_date_source=ask.question_date_source,
             observe_only=False,
         )
@@ -472,10 +478,50 @@ class PipelineRun:
             )
             return
 
+        # Check the requested layout before any split/generation call. A search
+        # still catches CollectionNotFound if the collection disappears later.
+        if config.layout != "none":
+            yield status(Step.split if config.features.split_parts else Step.retrieve)
+            collection = collection_name(env.index_version, config.layout, config.tokenizer)
+            check_start = clock()
+            try:
+                exists = ports.search_index.collection_exists(collection)
+            except Exception:
+                marks["qdrant"] = _ms(clock() - check_start)
+                stages.append("retrieve")
+                compose_start = clock()
+                yield from finish(
+                    compose_start,
+                    error_event(
+                        ErrorCode.internal,
+                        MESSAGES_VI[ApiErrorCode.internal],
+                        retryable=True,
+                    ),
+                    error_code=ErrorCode.internal,
+                    failed_stage="retrieve",
+                )
+                return
+            marks["qdrant"] = _ms(clock() - check_start)
+            if not exists:
+                stages.append("retrieve")
+                compose_start = clock()
+                yield from finish(
+                    compose_start,
+                    error_event(
+                        ErrorCode.layout_unavailable,
+                        PIPELINE_VI["layout_unavailable"],
+                        retryable=False,
+                    ),
+                    error_code=ErrorCode.layout_unavailable,
+                    failed_stage="retrieve",
+                )
+                return
+
         # split_parts ----------------------------------------------------------
         if config.features.split_parts:
             stages.append("split_parts")
-            yield status(Step.split)
+            if config.layout == "none":
+                yield status(Step.split)
             split_start = clock()
             split_prompt = build(
                 load_prompt("split"),
@@ -573,6 +619,15 @@ class PipelineRun:
         ) -> Iterator[Any]:
             nonlocal dropped_claims
             resolved, dropped_claims = _resolve_claims(drafts, parts, context)
+            for _, citations in resolved:
+                for citation in citations:
+                    chunk = context[citation.chunk_id]
+                    try:
+                        cited_effective_status[chunk.doc_id] = effective_status_at(
+                            chunk.effective_date, chunk.expiry_date, ask.question_date
+                        )
+                    except ValueError:
+                        continue
             covered: set[str] = set()
             for index, (draft, citations) in enumerate(resolved, start=1):
                 if draft.kind is ClaimKind.answer and (
@@ -628,7 +683,8 @@ class PipelineRun:
 
         # retrieve -------------------------------------------------------------
         stages.append("retrieve")
-        yield status(Step.retrieve)
+        if config.features.split_parts:
+            yield status(Step.retrieve)
         embed_start = clock()
         try:
             vectors = ports.embedder.embed([part.text for part in parts])
@@ -663,9 +719,8 @@ class PipelineRun:
             )
             return
 
-        collection = collection_name(env.index_version, config.layout, config.tokenizer)
         union: dict[UUID, Hit] = {}
-        qdrant_ms = 0
+        qdrant_ms = marks["qdrant"]
         for part, vector in pairs:
             query = SearchQuery(
                 collection=collection,
@@ -673,13 +728,28 @@ class PipelineRun:
                 sparse_vec=None,
                 fusion="none",
                 rrf_k=config.rrf_k,
-                filter=SearchFilter(),
+                filter=build_filter(config, ask.question_date, ask.domain),
                 limit_per_leg=config.retrieve_top_k,
                 limit=config.retrieve_top_k,
             )
             search_start = clock()
             try:
                 found = ports.search_index.search(query)
+            except CollectionNotFound:
+                qdrant_ms += _ms(clock() - search_start)
+                marks["qdrant"] = qdrant_ms
+                compose_start = clock()
+                yield from finish(
+                    compose_start,
+                    error_event(
+                        ErrorCode.layout_unavailable,
+                        PIPELINE_VI["layout_unavailable"],
+                        retryable=False,
+                    ),
+                    error_code=ErrorCode.layout_unavailable,
+                    failed_stage="retrieve",
+                )
+                return
             except Exception:
                 qdrant_ms += _ms(clock() - search_start)
                 marks["qdrant"] = qdrant_ms

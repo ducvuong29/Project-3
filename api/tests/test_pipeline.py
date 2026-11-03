@@ -102,6 +102,9 @@ class RecordingIndex:
         self.fail = fail
         self.queries = []
 
+    def collection_exists(self, name):
+        return True
+
     def search(self, query):
         self.queries.append(query)
         if self.fail:
@@ -182,6 +185,7 @@ def make_chunk(
         title_vi=title_vi,
         source_file=source_file,
         effective_date=effective_date,
+        expiry_date=None,
     )
 
 
@@ -221,7 +225,8 @@ def make_ask(
         rung=Rung(config.layout == "none" and "B0" or "V0"),
         config=config,
         corpus_version=corpus_version,
-        question_date=None,
+        question_date=ENV.today,
+        domain=None,
         question_date_source=QuestionDateSource.today,
         debug=debug,
         stop_after=stop_after,
@@ -1286,3 +1291,261 @@ def test_pipeline_env_rejects_a_naive_corpus_as_of() -> None:
             today=date(2026, 11, 2),
             corpus_as_of=datetime(2026, 11, 1),
         )
+
+# Story 3.4 retrieval windows and collection layout selection use the real local index.
+@pytest.mark.parametrize('name', ['V0', 'V3'])
+def test_each_layout_searches_only_its_collection(name):
+    from adapters.search_index.fake import FakeSearchIndex
+    from rag.ports import CollectionSpec
+    from unittest.mock import Mock
+    idx = FakeSearchIndex()
+    try:
+        for layout in ('fixed', 'article_bc'):
+            idx.ensure_collection(CollectionSpec(f'live__{layout}__word', 4))
+        idx.search = Mock(wraps=idx.search)
+        case = run_case(config=make_config(name), index=idx,
+                        generator=ScriptedGenerator([SPLIT_ONE]))
+        assert case.result.error_code is None
+        assert {call.args[0].collection for call in idx.search.call_args_list} == {
+            f'live__{REGISTRY[name].layout}__word'}
+    finally:
+        idx._client.close()
+
+
+@pytest.mark.parametrize('excluded', ['window', 'domain'])
+def test_pipeline_filters_highest_cosine_before_top_k(excluded):
+    from adapters.search_index.fake import FakeSearchIndex
+    from dataclasses import replace
+    from rag.ports import CollectionSpec, IndexPoint
+    from unittest.mock import Mock
+    idx = FakeSearchIndex()
+    good = make_chunk()
+    bad = make_chunk(effective_date=date(2099, 1, 1) if excluded == 'window' else date(2020, 1, 1))
+    good_payload = make_hit(good).payload
+    bad_payload = replace(make_hit(bad).payload, domain='hinh_su' if excluded == 'domain' else 'dan_su')
+    try:
+        idx.ensure_collection(CollectionSpec('live__article_bc__word', 4))
+        idx.upsert('live__article_bc__word', [
+            IndexPoint(bad.chunk_id, (1.0, 0.0, 0.0, 0.0), None, bad_payload),
+            IndexPoint(good.chunk_id, (0.8, 0.2, 0.0, 0.0), None, good_payload),
+        ])
+        idx.search = Mock(wraps=idx.search)
+        config = make_config('V3', retrieve_top_k=1)
+        ask = make_ask(config, debug=True, stop_after=StopAfter.retrieve)
+        ask.domain = 'dan_su'
+        embedder = Mock()
+        embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
+        run = run_pipeline(ask, PipelinePorts(embedder, idx, ScriptedGenerator([SPLIT_ONE]),
+            InMemoryChunkStore([good, bad]), ConstantCounter(1)), ENV)
+        events = list(run)
+        validate_stream(events)
+        assert [hit.chunk_id for hit in run.result.hits] == [good.chunk_id]
+        assert [chunk.chunk_id for event in events if event.type == 'debug'
+                for chunk in event.chunks] == [good.chunk_id]
+        assert idx.search.call_count == 1
+        assert idx.search.call_args.args[0].sparse_vec is None
+        assert idx.search.call_args.args[0].fusion == 'none'
+    finally:
+        idx._client.close()
+
+
+@pytest.mark.parametrize('name', ['V0', 'V3'])
+def test_missing_layout_is_terminal_before_any_claim(name):
+    from adapters.search_index.fake import FakeSearchIndex
+    idx = FakeSearchIndex()
+    try:
+        generator = ScriptedGenerator([SPLIT_ONE])
+        case = run_case(config=make_config(name), generator=generator, index=idx)
+        assert case.events[-1].type == 'error'
+        assert case.events[-1].code is ErrorCode.layout_unavailable
+        assert case.events[-1].retryable is False
+        assert claims_of(case.events) == []
+        assert case.result.error_code is ErrorCode.layout_unavailable
+        assert case.result.failed_stage == 'retrieve'
+        assert 'retrieve' in case.result.stages
+        assert 'generate' not in case.result.stages
+        assert generator.calls == 0
+        assert generator.requests == []
+        assert case.embedder.calls == 0
+        assert case.result.timings.qdrant > 0
+    finally:
+        idx._client.close()
+
+
+def test_local_bad_query_keeps_internal_terminal():
+    case = run_case(index=RecordingIndex([ValueError('bad query')]),
+                    generator=ScriptedGenerator([SPLIT_ONE]))
+    assert error_of(case.events).code is ErrorCode.internal
+
+
+def test_cited_status_contains_only_surviving_claim_citations():
+    from dataclasses import replace
+    from rag.effective import EffectiveStatus
+    expired = replace(make_chunk(), expiry_date=date(2020, 12, 31))
+    dropped = make_chunk()
+    generator = ScriptedGenerator([SPLIT_ONE, claims_json(
+        ('p1', 'answer', 'Được hưởng quyền.', [expired.chunk_id]),
+        ('unknown_part', 'answer', 'Bị loại.', [dropped.chunk_id]),
+    ), EMPTY_CLAIMS])
+    case = run_case(chunks=[expired, dropped],
+        index=RecordingIndex([[make_hit(expired), make_hit(dropped)]]), generator=generator)
+    assert case.result.cited_effective_status == {expired.doc_id: EffectiveStatus.replaced_repealed}
+    assert case.result.dropped_claims == 1
+
+
+def test_invalid_cited_dates_skip_status_without_aborting_stream():
+    from dataclasses import replace
+    invalid = replace(make_chunk(), expiry_date=date(2010, 1, 1))
+    generator = ScriptedGenerator([SPLIT_ONE, claims_json(
+        ('p1', 'answer', 'Được hưởng quyền.', [invalid.chunk_id])), EMPTY_CLAIMS])
+    case = run_case(chunks=[invalid], generator=generator)
+    assert case.result.cited_effective_status == {}
+    assert len(claims_of(case.events)) == 1
+    assert case.events[-1].type == 'final'
+
+
+def test_closed_book_has_no_cited_status():
+    case = run_case(config=make_config('B0'), generator=ScriptedGenerator([
+        SPLIT_ONE, claims_json(('p1', 'answer', 'Nội dung.', []))]))
+    assert case.result.cited_effective_status == {}
+
+
+def test_collection_removed_after_readiness_check_is_still_layout_unavailable():
+    from rag.ports import CollectionNotFound
+    generator = ScriptedGenerator([SPLIT_ONE])
+    case = run_case(index=RecordingIndex([CollectionNotFound('live__fixed__word')]),
+                    generator=generator)
+    assert error_of(case.events).code is ErrorCode.layout_unavailable
+    assert error_of(case.events).retryable is False
+    assert claims_of(case.events) == []
+    assert 'generate' not in case.result.stages
+
+
+def test_collection_readiness_failure_is_internal_before_generator():
+    from unittest.mock import Mock
+    index = RecordingIndex()
+    index.collection_exists = Mock(side_effect=RuntimeError('index unavailable'))
+    generator = ScriptedGenerator()
+    case = run_case(index=index, generator=generator)
+    assert error_of(case.events).code is ErrorCode.internal
+    assert error_of(case.events).retryable is True
+    assert generator.calls == 0
+    assert index.queries == []
+    assert case.result.failed_stage == 'retrieve'
+    assert 'retrieve' in case.result.stages
+
+
+def test_b0_skips_collection_readiness_check():
+    from unittest.mock import Mock
+    index = RecordingIndex()
+    index.collection_exists = Mock(side_effect=AssertionError('B0 must not inspect collections'))
+    case = run_case(config=make_config('B0'), index=index,
+                    generator=ScriptedGenerator([SPLIT_ONE, EMPTY_CLAIMS]))
+    assert case.events[-1].type == 'final'
+    index.collection_exists.assert_not_called()
+
+@pytest.mark.parametrize('split_parts', [True, False])
+def test_first_status_precedes_slow_collection_readiness(split_parts):
+    from unittest.mock import Mock
+    config = make_config('V0')
+    config = make_config('V0', features=config.features.model_copy(update={'split_parts': split_parts}))
+    generator = ScriptedGenerator()
+    index = RecordingIndex()
+    elapsed = [0.0]
+    def slow_missing_collection(name):
+        elapsed[0] += 30
+        return False
+    index.collection_exists = Mock(side_effect=slow_missing_collection)
+    run = run_pipeline(make_ask(config), PipelinePorts(FakeEmbedder(4), index, generator,
+        InMemoryChunkStore(), ConstantCounter(1)), ENV, clock=lambda: elapsed[0])
+    meta = next(run)
+    first_status = next(run)
+    assert first_status.type == 'status'
+    assert first_status.step is (Step.split if split_parts else Step.retrieve)
+    index.collection_exists.assert_not_called()
+    assert elapsed[0] == 0
+    events = [meta, first_status, *run]
+    validate_stream(events)
+    index.collection_exists.assert_called_once_with('live__fixed__word')
+    assert run.result.timings.time_to_first_status_ms == 0
+    assert run.result.timings.qdrant == 30000
+    assert generator.calls == 0
+
+
+@pytest.mark.parametrize('split_parts', [True, False])
+def test_readiness_preserves_successful_status_order(split_parts):
+    chunk = make_chunk()
+    config = make_config('V0')
+    config = make_config('V0', features=config.features.model_copy(update={'split_parts': split_parts}))
+    responses = ([SPLIT_ONE] if split_parts else []) + [
+        claims_json(('p1', 'answer', 'Nội dung.', [chunk.chunk_id])), EMPTY_CLAIMS]
+    case = run_case(config=config, chunks=[chunk], generator=ScriptedGenerator(responses))
+    assert [event.step for event in case.events if event.type == 'status'] == (
+        ([Step.split] if split_parts else []) + [Step.retrieve, Step.generate])
+
+
+def test_v3_retrieval_uses_historical_question_date_instead_of_env_today():
+    from adapters.search_index.fake import FakeSearchIndex
+    from dataclasses import replace
+    from rag.ports import CollectionSpec, IndexPoint
+    from unittest.mock import Mock
+    historical_date = date(2025, 6, 1)
+    historical = replace(make_chunk(), expiry_date=date(2025, 12, 31))
+    current = make_chunk(effective_date=date(2026, 1, 1))
+    index = FakeSearchIndex()
+    try:
+        index.ensure_collection(CollectionSpec('live__article_bc__word', 4))
+        index.upsert('live__article_bc__word', [
+            IndexPoint(historical.chunk_id, (0.8, 0.2, 0.0, 0.0), None,
+                replace(make_hit(historical).payload, expiry_date=historical.expiry_date)),
+            IndexPoint(current.chunk_id, (1.0, 0.0, 0.0, 0.0), None, make_hit(current).payload),
+        ])
+        ask = make_ask(make_config('V3', retrieve_top_k=1), debug=True, stop_after=StopAfter.retrieve)
+        ask.question_date = historical_date
+        assert ask.question_date != ENV.today
+        embedder = Mock()
+        embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
+        run = run_pipeline(ask, PipelinePorts(embedder, index, ScriptedGenerator([SPLIT_ONE]),
+            InMemoryChunkStore([historical, current]), ConstantCounter(1)), ENV)
+        events = list(run)
+        validate_stream(events)
+        assert events[0].question_date == historical_date
+        assert [hit.chunk_id for hit in run.result.hits] == [historical.chunk_id]
+        assert [chunk.chunk_id for event in events if event.type == 'debug'
+                for chunk in event.chunks] == [historical.chunk_id]
+    finally:
+        index._client.close()
+
+
+def test_v0_domain_filter_retains_expired_and_future_documents():
+    from adapters.search_index.fake import FakeSearchIndex
+    from dataclasses import replace
+    from rag.ports import CollectionSpec, IndexPoint
+    from unittest.mock import Mock
+    expired = replace(make_chunk(), expiry_date=date(2020, 12, 31))
+    future = make_chunk(effective_date=date(2099, 1, 1))
+    other_domain = make_chunk()
+    index = FakeSearchIndex()
+    try:
+        index.ensure_collection(CollectionSpec('live__fixed__word', 4))
+        index.upsert('live__fixed__word', [
+            IndexPoint(expired.chunk_id, (0.8, 0.2, 0.0, 0.0), None,
+                replace(make_hit(expired).payload, expiry_date=expired.expiry_date)),
+            IndexPoint(future.chunk_id, (0.9, 0.1, 0.0, 0.0), None, make_hit(future).payload),
+            IndexPoint(other_domain.chunk_id, (1.0, 0.0, 0.0, 0.0), None,
+                replace(make_hit(other_domain).payload, domain='hinh_su')),
+        ])
+        ask = make_ask(make_config('V0', retrieve_top_k=2), debug=True, stop_after=StopAfter.retrieve)
+        ask.domain = 'dan_su'
+        embedder = Mock()
+        embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
+        run = run_pipeline(ask, PipelinePorts(embedder, index, ScriptedGenerator([SPLIT_ONE]),
+            InMemoryChunkStore([expired, future, other_domain]), ConstantCounter(1)), ENV)
+        events = list(run)
+        validate_stream(events)
+        expected = {expired.chunk_id, future.chunk_id}
+        assert {hit.chunk_id for hit in run.result.hits} == expected
+        assert {chunk.chunk_id for event in events if event.type == 'debug'
+                for chunk in event.chunks} == expected
+    finally:
+        index._client.close()

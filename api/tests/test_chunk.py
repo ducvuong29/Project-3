@@ -374,6 +374,7 @@ def test_article_and_article_bc_differ_only_by_breadcrumb():
                (y.article_ids, y.text, y.start_page, y.end_page, y.merge_record)
         assert x.breadcrumb == "" and x.embedded_text == x.text
         assert y.embedded_text == y.breadcrumb + "\n" + y.text
+        assert y.embedded_text.startswith(y.breadcrumb + "\n")
     # article_title appears in a breadcrumb only for split pieces after the first.
     for y in b:
         in_crumb = f"Điều {y.article_ids[0]}. " in y.breadcrumb
@@ -398,6 +399,7 @@ def test_fixed_windows_cover_articles_in_order():
     assert len(chunks[0].text.split()) == 50
     for k, c in enumerate(chunks):
         assert c.text.split() == tokens[k * 40:k * 40 + 50]
+        assert c.embedded_text == c.text
     assert chunks[-1].text.split()[-1] == tokens[-1]
     assert any(len(c.article_ids) > 1 for c in chunks)
     assert chunks[0].article_ids[0] == "1"
@@ -573,3 +575,22 @@ def test_tiny_middle_piece_that_cannot_join_forward_joins_the_previous_piece():
     assert chunks[0].merge_record == {"reason": "tiny_clause", "threshold": 10,
                                       "article_ids": ["4"], "chapter_ids": []}
     assert chunks[1].merge_record is None
+
+@pytest.mark.parametrize('layout', ['fixed', 'article_bc'])
+def test_seed_layouts_and_rebuild_parser_support_both_layouts(layout, monkeypatch):
+    import importlib.util
+    from pathlib import Path
+    from rag.ingest.stages import SEED_LAYOUTS
+    assert SEED_LAYOUTS == (('fixed', 'word'), ('article_bc', 'word'))
+    path = Path(__file__).resolve().parents[2] / 'scripts' / 'rebuild_index.py'
+    spec = importlib.util.spec_from_file_location('rebuild_layout_test', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    seen = []
+    def resolve(settings, version, selected_layout, tokenizer, **kwargs):
+        seen.append((selected_layout, tokenizer))
+        raise ValueError('stop after argument parsing')
+    monkeypatch.setattr(module.index_sync, 'resolve_target', resolve)
+    module.main(['--version', 'dev', '--layout', layout, '--tokenizer', 'word'],
+                environ={'APP_ENV': 'dev'})
+    assert seen == [(layout, 'word')]

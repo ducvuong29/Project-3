@@ -595,7 +595,7 @@ def test_unavailable_errors_are_mapped(call: str, error: Exception) -> None:
     assert info.value.code == "search_index_unavailable"
 
 
-@pytest.mark.parametrize("status", [400, 404, 429])
+@pytest.mark.parametrize("status", [400, 429])
 def test_client_errors_propagate_unchanged(status: int) -> None:
     error = _unexpected(status)
     with pytest.raises(UnexpectedResponse) as info:
@@ -799,7 +799,44 @@ def test_server_mismatch_leaves_the_collection_untouched(server: QdrantIndex) ->
     assert server._client.get_collection(name).config.params == before
 
 
-def test_server_missing_collection_is_a_client_error_not_unavailable(server: QdrantIndex) -> None:
-    with pytest.raises(UnexpectedResponse) as info:
+def test_server_missing_collection_raises_collection_not_found(server: QdrantIndex) -> None:
+    from rag.ports import CollectionNotFound
+    with pytest.raises(CollectionNotFound):
         server.search(SearchQuery("test__article_bc__word-missing", dense_vec=[1, 0, 0, 0], fusion="none"))
-    assert info.value.status_code == 404
+
+# Story 3.4: only an actual missing collection has the typed missing-layout path.
+def test_search_404_maps_to_collection_not_found():
+    from rag.ports import CollectionNotFound
+    client = MagicMock()
+    client.query_points.side_effect = _unexpected(404)
+    with pytest.raises(CollectionNotFound):
+        QdrantIndex(client).search(SearchQuery(SPEC.name, dense_vec=[1, 0, 0, 0]))
+    client.collection_exists.assert_not_called()
+
+
+@pytest.mark.parametrize('status', [400, 403])
+def test_search_other_client_errors_propagate(status):
+    client = MagicMock()
+    error = _unexpected(status)
+    client.query_points.side_effect = error
+    with pytest.raises(UnexpectedResponse) as info:
+        QdrantIndex(client).search(SearchQuery(SPEC.name, dense_vec=[1, 0, 0, 0]))
+    assert info.value is error
+
+
+def test_local_search_missing_collection_is_typed():
+    from rag.ports import CollectionNotFound
+    idx = FakeSearchIndex()
+    try:
+        with pytest.raises(CollectionNotFound):
+            idx.search(SearchQuery(SPEC.name, dense_vec=[1, 0, 0, 0]))
+    finally:
+        idx._client.close()
+
+
+def test_local_search_other_value_error_propagates(index, monkeypatch):
+    def fail(*args, **kwargs):
+        raise ValueError('bad query')
+    monkeypatch.setattr(index._client, 'query_points', fail)
+    with pytest.raises(ValueError, match='bad query'):
+        index.search(SearchQuery(SPEC.name, dense_vec=[1, 0, 0, 0]))

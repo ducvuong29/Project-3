@@ -1,0 +1,64 @@
+{
+  "should": null,
+  "min_should": null,
+  "must": [
+    {
+      "key": "lifecycle",
+      "match": {
+        "value": "ready"
+      },
+      "range": null,
+      "geo_bounding_box": null,
+      "geo_radius": null,
+      "geo_polygon": null,
+      "values_count": null,
+      "is_empty": null,
+      "is_null": null
+    },
+    {
+      "key": "effective_date",
+      "match": null,
+      "range": {
+        "lt": null,
+        "gt": null,
+        "gte": null,
+        "lte": "2025-06-01"
+      },
+      "geo_bounding_box": null,
+      "geo_radius": null,
+      "geo_polygon": null,
+      "values_count": null,
+      "is_empty": null,
+      "is_null": null
+    },
+    {
+      "should": [
+        {
+          "is_null": {
+            "key": "expiry_date"
+          }
+        },
+        {
+          "key": "expiry_date",
+          "match": null,
+          "range": {
+            "lt": null,
+            "gt": null,
+            "gte": "2025-06-01",
+            "lte": null
+          },
+          "geo_bounding_box": null,
+          "geo_radius": null,
+          "geo_polygon": null,
+          "values_count": null,
+          "is_empty": null,
+          "is_null": null
+        }
+      ],
+      "min_should": null,
+      "must": null,
+      "must_not": null
+    }
+  ],
+  "must_not": null
+}

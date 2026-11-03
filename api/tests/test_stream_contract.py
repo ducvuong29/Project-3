@@ -591,7 +591,23 @@ def test_signed_in_without_key_resolves_to_prod_and_is_409():
 
 def test_eval_key_v0_streams_a_valid_grammar(monkeypatch, caplog):
     monkeypatch.setenv("GIT_COMMIT", "test-commit")
-    monkeypatch.setattr("app.routes.ask.today_ict", lambda: date(2026, 11, 2))
+    clock_reads = []
+    env_dates = []
+
+    class FixedDateTime:
+        @staticmethod
+        def now(tz):
+            clock_reads.append(tz)
+            assert len(clock_reads) == 1
+            return datetime(2026, 11, 2, 16, 59, 59, tzinfo=timezone.utc)
+
+    def capture_env(*args):
+        env = build_env(*args)
+        env_dates.append(env.today)
+        return env
+
+    monkeypatch.setattr("app.routes.ask.datetime", FixedDateTime)
+    monkeypatch.setattr("app.routes.ask.build_env", capture_env)
     chunk = make_chunk()
     generator = ScriptedGenerator(
         [
@@ -612,6 +628,8 @@ def test_eval_key_v0_streams_a_valid_grammar(monkeypatch, caplog):
         resolve_ask(_body(rung="V0"), Privilege.eval, load_rungs()).config
     )
     assert meta.question_date == date(2026, 11, 2)
+    assert clock_reads == [timezone.utc]
+    assert env_dates == [meta.question_date]
     assert meta.question_date_source == "today"
     assert index.queries and all(
         query.collection.startswith("test__") for query in index.queries

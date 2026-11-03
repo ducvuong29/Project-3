@@ -30,6 +30,7 @@ class HydratedChunk:
     title_vi: str
     source_file: str
     effective_date: date
+    expiry_date: date | None
 
 
 class ChunkStore(Protocol):
@@ -56,7 +57,7 @@ class InMemoryChunkStore(ChunkStore):
 _HYDRATE_SQL = """
 SELECT c.chunk_id, c.doc_id, c.text, c.article_ids, c.article_title,
        c.start_page, c.end_page, d.law_id, d.title_vi,
-       COALESCE(d.source_file, ''), d.effective_date
+       COALESCE(d.source_file, ''), d.effective_date, d.expiry_date
 FROM public.chunks AS c
 JOIN public.documents AS d ON d.doc_id = c.doc_id
 WHERE c.chunk_id = ANY(%s)
@@ -88,6 +89,7 @@ class PostgresChunkStore(ChunkStore):
                 title_vi=row[8],
                 source_file=row[9],
                 effective_date=row[10],
+                expiry_date=row[11],
             )
             chunks[chunk.chunk_id] = chunk
         return chunks

@@ -12,12 +12,20 @@ import hashlib
 from qdrant_client import QdrantClient
 
 from adapters.search_index.qdrant import QdrantIndex
-from rag.ports import SnapshotRef
+from rag.ports import CollectionNotFound, Hit, SearchQuery, SnapshotRef
 
 
 class FakeSearchIndex(QdrantIndex):
     def __init__(self) -> None:
         super().__init__(QdrantClient(":memory:"))
+
+    def search(self, query: SearchQuery) -> list[Hit]:
+        try:
+            return super().search(query)
+        except ValueError as exc:
+            if not self.collection_exists(query.collection):
+                raise CollectionNotFound(query.collection) from exc
+            raise
 
     def create_snapshot(self, collection: str) -> SnapshotRef:
         count = self.count(collection)

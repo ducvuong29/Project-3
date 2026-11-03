@@ -5,7 +5,7 @@ against the preset names first, so an unknown rung is a 422 ``unknown_rung`` for
 every caller before any privilege logic or field validation. It then validates
 ``AskRequest`` (other errors stay Pydantic ``ValidationError``) and applies AD-12:
 
-- ``none``: always ``prod``/``live``/``question_date=None`` with
+- ``none``: always ``prod``/``live``/today in ICT with
   ``question_date_source=today``, and no debug or eval fields; any explicitly
   supplied value that had to be overridden is reported in ``ignored_fields``
   (names only, sorted).
@@ -24,7 +24,7 @@ an ignored ``question_date`` cannot leak through the resolved object.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from datetime import date
+from datetime import date, datetime
 from enum import StrEnum
 from typing import Any
 
@@ -44,6 +44,7 @@ from rag.contracts import (
     StopAfter,
     Turn,
 )
+from rag.question_date import resolve_question_date
 
 
 class Privilege(StrEnum):
@@ -82,7 +83,7 @@ class ResolvedAsk(BaseModel):
     rung: Rung
     config: RungConfig
     corpus_version: NfcStr
-    question_date: date | None
+    question_date: date
     question_date_source: QuestionDateSource
     debug: bool
     eval_mode: EvalMode | None
@@ -134,6 +135,8 @@ def resolve_ask(
     body: Mapping[str, Any],
     privilege: Privilege,
     registry: Mapping[str, RungConfig],
+    *,
+    now: datetime | None = None,
 ) -> ResolvedAsk:
     """Apply the privilege matrix to a raw JSON body.
 
@@ -191,17 +194,16 @@ def resolve_ask(
         }
 
     ignored_fields = _ignored_fields(privilege, request)
-    resolved_date = values["question_date"]
+    resolved_date = resolve_question_date(
+        request.question_date, privileged=privilege is not Privilege.none, now=now
+    )
+    values["question_date"] = resolved_date.date
     return ResolvedAsk(
         question=request.question,
         history=request.history,
         domain=request.domain,
         config=registry[values["rung"].value],
-        question_date_source=(
-            QuestionDateSource.request
-            if resolved_date is not None
-            else QuestionDateSource.today
-        ),
+        question_date_source=resolved_date.source,
         ignored=bool(ignored_fields),
         ignored_fields=ignored_fields,
         **values,

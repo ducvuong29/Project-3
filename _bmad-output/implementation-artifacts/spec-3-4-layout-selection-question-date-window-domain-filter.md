@@ -2,7 +2,7 @@
 title: 'Story 3.4 — Layout Selection, Question-Date Window & Domain Filter'
 type: 'feature'
 created: '2026-11-03'
-status: 'ready-for-dev'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '82ca03893d92547ee2d358f435b24a0098ef506e'
@@ -28,7 +28,7 @@ context:
 - `domain=None` ("Tất cả") adds no domain condition; any other value adds `domain = value`.
 - `resolve_question_date(requested, *, privileged, now=None)` lives in a new `api/rag/question_date.py` (not `effective.py`: `contracts.py:55` imports `effective`, so `QuestionDateSource` there would be a cycle). It is pure and returns the date plus `source`: privileged with a date → that date, `source=request`; otherwise `today_ict(now)`, `source=today`. The gate passes `privileged = privilege is not Privilege.none` (AD-12: admin or eval); `_ignored_fields` is unchanged. The gate calls it; nothing else resolves dates.
 - The route reads the clock once (`now`) and passes it to both `resolve_ask` and `build_env`, so the question date and `env.today` cannot straddle ICT midnight. `resolve_ask`'s `now` is an optional keyword (default: current clock).
-- A missing collection ends the stream with `error{code:"layout_unavailable", retryable:false}` before any `claim`; zero claims, no generator call. Only a real "collection not found" maps to `CollectionNotFound`: server `UnexpectedResponse.status_code == 404`; in local mode a `ValueError` only when `collection_exists(name)` is false (other `ValueError`s propagate). The pipeline catches `CollectionNotFound` before its generic `except Exception`.
+- Before any LLM split, a retrieval-enabled request checks `SearchIndex.collection_exists(collection)` once; B0 skips this check. Its elapsed time is included in `timings_ms.qdrant`. A missing collection ends the stream with `error{code:"layout_unavailable", retryable:false}` before any `claim`; zero claims, no generator call. Only a real "collection not found" maps to `CollectionNotFound`: server `UnexpectedResponse.status_code == 404`; in local mode a `ValueError` only when `collection_exists(name)` is false (other `ValueError`s propagate). The pipeline catches `CollectionNotFound` before its generic `except Exception`.
 - Date conditions are nested in `must` like the lifecycle condition: `must=[lifecycle, DatetimeRange(effective_date, lte=D), Filter(should=[IsNull(expiry_date), DatetimeRange(expiry_date, gte=D)]), domain?]`. Payload dates and the `date` bound are both date-only ISO, read by Qdrant as UTC midnight, so the comparison is a pure calendar comparison.
 - Tests use `FakeSearchIndex` (Qdrant local mode) and fakes; no network or paid call.
 
@@ -77,14 +77,14 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `api/rag/question_date.py` (new) -- `resolve_question_date` -- single shared resolver.
-- [ ] `api/rag/ports.py`, `api/adapters/search_index/qdrant.py`, `fake.py` -- `window_date`, nested date conditions, `CollectionNotFound` (narrow mapping).
-- [ ] `api/rag/retrieval_filter.py` (new) -- `build_filter(config, question_date, domain) -> SearchFilter`.
-- [ ] `api/rag/chunks.py` -- `expiry_date` on `HydratedChunk` and `_HYDRATE_SQL`.
-- [ ] `api/rag/pipeline.py`, `api/rag/messages_vi.py` -- use the filter, `layout_unavailable` terminal, `PipelineResult.cited_effective_status`, `AskInput.question_date: date`.
-- [ ] `api/app/ask_gate.py`, `api/app/routes/ask.py` -- gate delegates to the resolver; one clock read in the route.
-- [ ] `api/tests/fixtures/date-window-boundary.json` (new, 12 rows) + `api/tests/fixtures/date-window-filter.json` (serialized V3 filter) -- see Design Notes.
-- [ ] `api/tests/test_question_date.py`, `test_retrieval_filter.py` (new), `test_search_index.py`, `test_pipeline.py`, `test_ask_gate.py`, `test_chunk.py`, `test_chunks.py` -- every matrix row and AC below.
+- [x] `api/rag/question_date.py` (new) -- `resolve_question_date` -- single shared resolver.
+- [x] `api/rag/ports.py`, `api/adapters/search_index/qdrant.py`, `fake.py` -- `window_date`, nested date conditions, `CollectionNotFound` (narrow mapping).
+- [x] `api/rag/retrieval_filter.py` (new) -- `build_filter(config, question_date, domain) -> SearchFilter`.
+- [x] `api/rag/chunks.py` -- `expiry_date` on `HydratedChunk` and `_HYDRATE_SQL`.
+- [x] `api/rag/pipeline.py`, `api/rag/messages_vi.py` -- use the filter, `layout_unavailable` terminal, `PipelineResult.cited_effective_status`, `AskInput.question_date: date`.
+- [x] `api/app/ask_gate.py`, `api/app/routes/ask.py` -- gate delegates to the resolver; one clock read in the route.
+- [x] `api/tests/fixtures/date-window-boundary.json` (new, 12 rows) + `api/tests/fixtures/date-window-filter.json` (serialized V3 filter) -- see Design Notes.
+- [x] `api/tests/test_question_date.py`, `test_retrieval_filter.py` (new), `test_search_index.py`, `test_pipeline.py`, `test_ask_gate.py`, `test_chunk.py`, `test_chunks.py` -- every matrix row and AC below.
 
 **Acceptance Criteria:**
 - Given V0 and V3 runs over a `FakeSearchIndex` holding both `live__fixed__word` and `live__article_bc__word`, when each runs, then each `search` call names only its own collection.
@@ -100,7 +100,7 @@ context:
 
 ## Design Notes
 
-Load `qdrant-search-quality` and `python-testing-patterns` first (AGENTS.md). `build_filter` lives in `rag/` (pure, no Qdrant import); the adapter's existing `build_filter(flt)` keeps translating `SearchFilter` → `models.Filter`, so the serialized-filter AC composes both. Missing collection uses a typed port error rather than a `list_collections` pre-check: no extra round trip per Part, and a race-dropped collection is still caught.
+Load `qdrant-search-quality` and `python-testing-patterns` first (AGENTS.md). `build_filter` lives in `rag/` (pure, no Qdrant import); the adapter's existing `build_filter(flt)` keeps translating `SearchFilter` → `models.Filter`, so the serialized-filter AC composes both. Missing collection uses one `collection_exists` request before any LLM split, so an absent layout spends no generator calls (owner renegotiation, 2026-11-03). This costs one extra index round trip per retrieval-enabled request, included in `timings_ms.qdrant`, and none for B0. The typed port error remains on the actual search so a race-dropped collection is still caught.
 
 Boundary rows (doc A eff 2025-01-01 / exp 2025-12-31; B eff 2025-01-01 / exp null; C eff=exp 2025-06-01): A at 2024-12-31 out, 01-01 in, 01-02 in, 12-30 in, 12-31 in, 2026-01-01 out; B at 2024-12-31 out, 2025-01-01 in, 2099-12-31 in; C at 05-31 out, 06-01 in, 06-02 out.
 
@@ -114,9 +114,36 @@ Boundary rows (doc A eff 2025-01-01 / exp 2025-12-31; B eff 2025-01-01 / exp nul
 
 ## Implementation Notes
 
+- Shared question-date resolver and config-based retrieval filter are wired through the gate, route and pipeline. Hydration includes expiry dates; only surviving citations populate internal effective statuses.
+- Owner-approved readiness check runs before split/embedding for retrieval-enabled layouts. B0 skips it; a collection deleted after the check still maps to `layout_unavailable` during search. The extra round trip is included in Qdrant timing.
+- Final verification after review fixes: API/eval `1668 passed, 357 skipped` (61.63 s); root `127 passed` (29.51 s); freeze verifier OK; OpenAPI and generated types unchanged. New matrix tests all ran. The real DB hydration assertion and live-server adapter tests remain gated by unset `DATABASE_URL`/`QDRANT_URL`.
+- Windows sandbox execution: process-local writable TEMP/TMP and UV_CACHE_DIR resolved uv metadata access errors. TestClient tests required approved execution outside the sandbox because Windows asyncio socketpair creation hung before app execution. Full tests used normal external temp storage to avoid Git discovering the repository from a temp-directory test.
+
 ## Spec Change Log
 
+- **2026-11-03 — owner renegotiation:** check collection existence before the LLM split to satisfy zero generator calls for an already-missing layout. Accept one extra round trip per retrieval-enabled request; retain typed missing-collection handling at search for deletion races.
+
 ## Review Triage Log
+
+### 2026-11-03 implementation review (three independent layers)
+
+| ID | Finding | Verdict and evidence | Route |
+| --- | --- | --- | --- |
+| B1 | Readiness blocks the first status frame | **medium**: the new synchronous `collection_exists` precedes both status sites and the adapter timeout is 30 seconds, delaying visible progress. Emit the planned first status before readiness without duplicating successful status frames. | patch |
+| B2 | Readiness failure is absent from stages | **medium**: both readiness error paths set `failed_stage="retrieve"` while only `lang_check` ran in the recorded list. Record retrieval on these failure paths. | patch |
+| B3 | Server date-window integration coverage | **false**: no incorrect server outcome was demonstrated. The approved test boundary uses real local Qdrant, serialization is pinned, and ingestion already stores date-only ISO payloads. A missing optional live-server test does not establish a defect in this change. | reject |
+| B4 | Missing-layout timing assertion is flaky | **false**: `run_case` supplies `_clock()` with deterministic 1 ms increments; this assertion never uses wall-clock time. | reject |
+| B5 | Historical requested date lacks pipeline regression | **low**: resolver and filter unit tests pass, but existing pipeline dates equal `ENV.today`, so an accidental substitution would escape them. Add one distinct-date pipeline test. | patch |
+| B6 | V0 domain/window combination lacks pipeline regression | **low**: the actual exclusion test uses V3; the V0 test inspects filter construction. Add a local V0 case retaining an out-of-window matching-domain document and excluding the other domain. | patch |
+| B7 | Existing eval run has unknown Git provenance | **medium**, pre-existing: `dev527-v0-2026-11-03.json` was already committed before this build; it cannot establish reproducible source provenance. Do not rewrite its historical evidence in this story. | defer |
+| B8 | Machine-specific MCP configuration | **false**: `.codex/config.toml` was an existing untracked local file, and this workflow stages no files or publishes configuration. Keeping it local is already the current state. | reject |
+| B9 | Installer backup files would be published | **false**: backups existed before this run and remain untracked; no commit, staging or publication is performed. Their presence in the all-worktree review snapshot does not add them to the feature. | reject |
+| B10 | Installer and prior eval changes obscure feature | **false**: the preserved spec baseline predates the already committed installer refresh and evaluation reports. Story changes are restricted to the API and implementation tracking; unrelated existing changes were preserved. | reject |
+| V1 | Real DB hydration never asserts non-null expiry | **medium**: canned-row tests do not execute the changed SQL and the existing DB round trip only creates null expiry dates. Extend the existing DB-gated test with non-null and null assertions; report the environment gate explicitly. | patch |
+
+The edge-case layer returned no findings. Root verification also corrected the pre-existing server-gated missing-collection test to expect the new typed error.
+
+All patch entries (B1, B2, B5, B6, V1) were applied. Deterministic tests prove progress is yielded before readiness starts, successful status order is unchanged, retrieval failures have consistent stage records, historical dates differ from environment today, and V0 domain narrowing preserves expired/future documents. The DB integration assertion was extended but remains environment-skipped; canned hydration mapping and in-memory cited-status tests pass. Focused patch suite: `78 passed, 1 skipped`; final API/eval and root suites passed as recorded above.
 
 ### 2026-11-03 spec review (pre-approval, 1 adversarial reviewer)
 

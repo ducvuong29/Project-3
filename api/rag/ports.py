@@ -77,6 +77,10 @@ def collection_name(version: str, layout: str, tokenizer: str) -> str:
 # --------------------------------------------------------------------------- #
 # Errors
 # --------------------------------------------------------------------------- #
+class CollectionNotFound(Exception):
+    """The requested search collection does not exist."""
+
+
 class SearchIndexUnavailable(Exception):
     """The index could not be reached (timeout, connect error, 5xx)."""
 
@@ -174,6 +178,7 @@ class SearchFilter:
     """Optional narrowing. A lifecycle condition is always applied: ``ready`` by default,
     or with ``staging_doc_id=X`` the verify-only form ``ready OR (staging AND doc_id=X)``."""
 
+    window_date: date | None = None
     staging_doc_id: UUID | None = None
     domain: str | None = None
     doc_id: UUID | None = None
@@ -245,7 +250,8 @@ class SearchIndex(Protocol):
     def drop_collection(self, name: str) -> None:
         """Delete ``name``; a collection that is already absent is a no-op."""
 
-    def search(self, query: SearchQuery) -> list[Hit]: ...
+    def search(self, query: SearchQuery) -> list[Hit]:
+        """Search one collection; raises CollectionNotFound when it is absent."""
 
     def upsert(self, collection: str, points: Sequence[IndexPoint]) -> None:
         """Idempotent by chunk id."""

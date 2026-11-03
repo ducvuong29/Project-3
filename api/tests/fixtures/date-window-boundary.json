@@ -1,0 +1,86 @@
+[
+  {
+    "document": "A",
+    "effective_date": "2025-01-01",
+    "expiry_date": "2025-12-31",
+    "question_date": "2024-12-31",
+    "in_force": false
+  },
+  {
+    "document": "A",
+    "effective_date": "2025-01-01",
+    "expiry_date": "2025-12-31",
+    "question_date": "2025-01-01",
+    "in_force": true
+  },
+  {
+    "document": "A",
+    "effective_date": "2025-01-01",
+    "expiry_date": "2025-12-31",
+    "question_date": "2025-01-02",
+    "in_force": true
+  },
+  {
+    "document": "A",
+    "effective_date": "2025-01-01",
+    "expiry_date": "2025-12-31",
+    "question_date": "2025-12-30",
+    "in_force": true
+  },
+  {
+    "document": "A",
+    "effective_date": "2025-01-01",
+    "expiry_date": "2025-12-31",
+    "question_date": "2025-12-31",
+    "in_force": true
+  },
+  {
+    "document": "A",
+    "effective_date": "2025-01-01",
+    "expiry_date": "2025-12-31",
+    "question_date": "2026-01-01",
+    "in_force": false
+  },
+  {
+    "document": "B",
+    "effective_date": "2025-01-01",
+    "expiry_date": null,
+    "question_date": "2024-12-31",
+    "in_force": false
+  },
+  {
+    "document": "B",
+    "effective_date": "2025-01-01",
+    "expiry_date": null,
+    "question_date": "2025-01-01",
+    "in_force": true
+  },
+  {
+    "document": "B",
+    "effective_date": "2025-01-01",
+    "expiry_date": null,
+    "question_date": "2099-12-31",
+    "in_force": true
+  },
+  {
+    "document": "C",
+    "effective_date": "2025-06-01",
+    "expiry_date": "2025-06-01",
+    "question_date": "2025-05-31",
+    "in_force": false
+  },
+  {
+    "document": "C",
+    "effective_date": "2025-06-01",
+    "expiry_date": "2025-06-01",
+    "question_date": "2025-06-01",
+    "in_force": true
+  },
+  {
+    "document": "C",
+    "effective_date": "2025-06-01",
+    "expiry_date": "2025-06-01",
+    "question_date": "2025-06-02",
+    "in_force": false
+  }
+]

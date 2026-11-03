@@ -243,3 +243,7 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-3c-article-scorer-week-4-checkpoint.md`
   summary: Owner task — finish the week-4 runbook: re-run `latency` (30 requests) and re-run `gate` (provenance re-run with GIT_COMMIT) against the local backend, then `report` (before and after the drop, with exit codes) and the `drop_collection.py` step (pause 3). The story is done only when all four JSON artifacts + `week4-report-<date>.md` exist in `eval/runs/`.
   evidence: Owner paused 2026-11-03 — the machine repeatedly hit memory limits (~1.1 GB free of 15.7) and the background reaper killed the backend and the latency run three times. 3 of 4 artifacts exist; `dev527-v0` needs the re-run because its `git_commit` is "unknown" (backend ran without GIT_COMMIT). DATABASE_URL now uses the IPv4 pooler (owner-approved 2026-11-03). Backend needs GIT_COMMIT set from `git rev-parse HEAD`; EVAL_JWT is re-minted before each step (1-hour lifetime).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-4-layout-selection-question-date-window-domain-filter.md`
+  summary: Existing dev527 V0 run records unknown source revision and must not be used as reproducible confirmatory evidence without a provenance-valid rerun.
+  evidence: Three-layer Story 3.4 review observed git_commit=unknown in the pre-existing eval/runs/dev527-v0-2026-11-03.json committed before this build; preserve the historical run and settle provenance by rerunning with a canonical Git revision.
