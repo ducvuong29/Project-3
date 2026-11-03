@@ -1,0 +1,2998 @@
+{
+  "backend_url": "http://127.0.0.1:8000",
+  "collection": "live__fixed__word",
+  "config_hash": "76538a70afae7a01c2f5fe17ca4d7285ba0babb1db88cf8e26950a6b3a224452",
+  "corpus_as_of": "2026-11-03T00:00:00+07:00",
+  "date": "2026-11-03",
+  "debug": true,
+  "failed": [],
+  "git_commit": "unknown",
+  "items": [
+    {
+      "id": "alqac_0004",
+      "llm_tokens": 514,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0008",
+      "llm_tokens": 598,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0014",
+      "llm_tokens": 528,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0026",
+      "llm_tokens": 637,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0027",
+      "llm_tokens": 613,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0029",
+      "llm_tokens": 502,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0033",
+      "llm_tokens": 703,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0034",
+      "llm_tokens": 768,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0036",
+      "llm_tokens": 851,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0042",
+      "llm_tokens": 867,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0045",
+      "llm_tokens": 830,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0047",
+      "llm_tokens": 604,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0048",
+      "llm_tokens": 649,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0050",
+      "llm_tokens": 649,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0051",
+      "llm_tokens": 523,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0052",
+      "llm_tokens": 633,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0056",
+      "llm_tokens": 491,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0057",
+      "llm_tokens": 456,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0065",
+      "llm_tokens": 555,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0067",
+      "llm_tokens": 457,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0071",
+      "llm_tokens": 541,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0074",
+      "llm_tokens": 614,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0076",
+      "llm_tokens": 407,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0078",
+      "llm_tokens": 471,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0079",
+      "llm_tokens": 539,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0080",
+      "llm_tokens": 543,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0084",
+      "llm_tokens": 386,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0097",
+      "llm_tokens": 599,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0105",
+      "llm_tokens": 531,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0107",
+      "llm_tokens": 511,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0112",
+      "llm_tokens": 2464,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0120",
+      "llm_tokens": 579,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0121",
+      "llm_tokens": 543,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0123",
+      "llm_tokens": 615,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0130",
+      "llm_tokens": 673,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0132",
+      "llm_tokens": 648,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0141",
+      "llm_tokens": 647,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0145",
+      "llm_tokens": 662,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0147",
+      "llm_tokens": 478,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0149",
+      "llm_tokens": 573,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0150",
+      "llm_tokens": 571,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0154",
+      "llm_tokens": 658,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0156",
+      "llm_tokens": 566,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0163",
+      "llm_tokens": 589,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0169",
+      "llm_tokens": 634,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0170",
+      "llm_tokens": 501,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0183",
+      "llm_tokens": 488,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0184",
+      "llm_tokens": 598,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0187",
+      "llm_tokens": 577,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0189",
+      "llm_tokens": 553,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0201",
+      "llm_tokens": 736,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0203",
+      "llm_tokens": 538,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0204",
+      "llm_tokens": 905,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0207",
+      "llm_tokens": 625,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0209",
+      "llm_tokens": 536,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0210",
+      "llm_tokens": 599,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0214",
+      "llm_tokens": 653,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0217",
+      "llm_tokens": 592,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0220",
+      "llm_tokens": 1571,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0222",
+      "llm_tokens": 705,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0223",
+      "llm_tokens": 700,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0225",
+      "llm_tokens": 561,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0233",
+      "llm_tokens": 1678,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0235",
+      "llm_tokens": 524,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0242",
+      "llm_tokens": 500,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0243",
+      "llm_tokens": 644,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0244",
+      "llm_tokens": 518,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0245",
+      "llm_tokens": 578,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0249",
+      "llm_tokens": 557,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0250",
+      "llm_tokens": 536,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0254",
+      "llm_tokens": 805,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0257",
+      "llm_tokens": 812,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0261",
+      "llm_tokens": 585,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0263",
+      "llm_tokens": 545,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0265",
+      "llm_tokens": 453,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0266",
+      "llm_tokens": 527,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0287",
+      "llm_tokens": 476,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0291",
+      "llm_tokens": 555,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0293",
+      "llm_tokens": 465,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0297",
+      "llm_tokens": 486,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0298",
+      "llm_tokens": 416,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0301",
+      "llm_tokens": 611,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0307",
+      "llm_tokens": 642,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0313",
+      "llm_tokens": 564,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0314",
+      "llm_tokens": 736,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0316",
+      "llm_tokens": 1351,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0322",
+      "llm_tokens": 631,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0332",
+      "llm_tokens": 872,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0335",
+      "llm_tokens": 982,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0338",
+      "llm_tokens": 914,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0346",
+      "llm_tokens": 1349,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0347",
+      "llm_tokens": 902,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0348",
+      "llm_tokens": 709,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0352",
+      "llm_tokens": 1008,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0353",
+      "llm_tokens": 744,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0361",
+      "llm_tokens": 492,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0364",
+      "llm_tokens": 1117,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0370",
+      "llm_tokens": 491,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0371",
+      "llm_tokens": 530,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0372",
+      "llm_tokens": 418,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0373",
+      "llm_tokens": 480,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0376",
+      "llm_tokens": 439,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0378",
+      "llm_tokens": 717,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0379",
+      "llm_tokens": 537,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0380",
+      "llm_tokens": 672,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0381",
+      "llm_tokens": 615,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0383",
+      "llm_tokens": 2751,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0393",
+      "llm_tokens": 752,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0394",
+      "llm_tokens": 528,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0398",
+      "llm_tokens": 707,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0399",
+      "llm_tokens": 1325,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0402",
+      "llm_tokens": 517,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0405",
+      "llm_tokens": 644,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0406",
+      "llm_tokens": 678,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0407",
+      "llm_tokens": 604,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0421",
+      "llm_tokens": 527,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0422",
+      "llm_tokens": 425,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0425",
+      "llm_tokens": 488,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0429",
+      "llm_tokens": 604,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0433",
+      "llm_tokens": 796,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0439",
+      "llm_tokens": 749,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0440",
+      "llm_tokens": 575,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0443",
+      "llm_tokens": 544,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0444",
+      "llm_tokens": 589,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0445",
+      "llm_tokens": 1086,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0446",
+      "llm_tokens": 560,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0451",
+      "llm_tokens": 470,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0455",
+      "llm_tokens": 652,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0459",
+      "llm_tokens": 713,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0460",
+      "llm_tokens": 613,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0466",
+      "llm_tokens": 666,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0467",
+      "llm_tokens": 599,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0468",
+      "llm_tokens": 427,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0469",
+      "llm_tokens": 1164,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0472",
+      "llm_tokens": 2088,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0473",
+      "llm_tokens": 512,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0481",
+      "llm_tokens": 1135,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0484",
+      "llm_tokens": 700,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0485",
+      "llm_tokens": 608,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0486",
+      "llm_tokens": 730,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0487",
+      "llm_tokens": 498,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0499",
+      "llm_tokens": 551,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0501",
+      "llm_tokens": 487,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0502",
+      "llm_tokens": 494,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0505",
+      "llm_tokens": 492,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0509",
+      "llm_tokens": 542,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0510",
+      "llm_tokens": 1825,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0515",
+      "llm_tokens": 1041,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0516",
+      "llm_tokens": 892,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0522",
+      "llm_tokens": 924,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0524",
+      "llm_tokens": 819,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0525",
+      "llm_tokens": 545,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0526",
+      "llm_tokens": 590,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0527",
+      "llm_tokens": 638,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0528",
+      "llm_tokens": 527,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0536",
+      "llm_tokens": 532,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0538",
+      "llm_tokens": 525,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0539",
+      "llm_tokens": 820,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0541",
+      "llm_tokens": 606,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0542",
+      "llm_tokens": 692,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0760",
+      "llm_tokens": 608,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0761",
+      "llm_tokens": 681,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0762",
+      "llm_tokens": 465,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0768",
+      "llm_tokens": 543,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0769",
+      "llm_tokens": 726,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0771",
+      "llm_tokens": 688,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0772",
+      "llm_tokens": 594,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0773",
+      "llm_tokens": 536,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0781",
+      "llm_tokens": 612,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0782",
+      "llm_tokens": 548,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0788",
+      "llm_tokens": 603,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0791",
+      "llm_tokens": 722,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0795",
+      "llm_tokens": 524,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0804",
+      "llm_tokens": 530,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0806",
+      "llm_tokens": 460,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0912",
+      "llm_tokens": 487,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0916",
+      "llm_tokens": 487,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0920",
+      "llm_tokens": 805,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0923",
+      "llm_tokens": 576,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0927",
+      "llm_tokens": 560,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0929",
+      "llm_tokens": 518,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0930",
+      "llm_tokens": 544,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0931",
+      "llm_tokens": 1198,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0932",
+      "llm_tokens": 1277,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0936",
+      "llm_tokens": 683,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0937",
+      "llm_tokens": 850,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0938",
+      "llm_tokens": 670,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0941",
+      "llm_tokens": 521,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0948",
+      "llm_tokens": 839,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0950",
+      "llm_tokens": 532,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0951",
+      "llm_tokens": 484,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0952",
+      "llm_tokens": 527,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0953",
+      "llm_tokens": 590,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0978",
+      "llm_tokens": 384,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0979",
+      "llm_tokens": 521,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0980",
+      "llm_tokens": 542,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0994",
+      "llm_tokens": 552,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0997",
+      "llm_tokens": 548,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_0998",
+      "llm_tokens": 833,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1006",
+      "llm_tokens": 437,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1013",
+      "llm_tokens": 529,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1016",
+      "llm_tokens": 887,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1021",
+      "llm_tokens": 436,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1022",
+      "llm_tokens": 467,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1025",
+      "llm_tokens": 492,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1027",
+      "llm_tokens": 549,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1033",
+      "llm_tokens": 558,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1034",
+      "llm_tokens": 505,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1035",
+      "llm_tokens": 713,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1036",
+      "llm_tokens": 603,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1037",
+      "llm_tokens": 1049,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1038",
+      "llm_tokens": 430,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1039",
+      "llm_tokens": 485,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1040",
+      "llm_tokens": 454,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1041",
+      "llm_tokens": 409,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1058",
+      "llm_tokens": 729,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1059",
+      "llm_tokens": 767,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1068",
+      "llm_tokens": 599,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1074",
+      "llm_tokens": 687,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1075",
+      "llm_tokens": 526,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1076",
+      "llm_tokens": 488,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1078",
+      "llm_tokens": 1554,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1079",
+      "llm_tokens": 792,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1080",
+      "llm_tokens": 552,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1085",
+      "llm_tokens": 595,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1086",
+      "llm_tokens": 591,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1087",
+      "llm_tokens": 561,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1088",
+      "llm_tokens": 578,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1089",
+      "llm_tokens": 526,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1090",
+      "llm_tokens": 702,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1091",
+      "llm_tokens": 628,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1092",
+      "llm_tokens": 604,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1093",
+      "llm_tokens": 459,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1109",
+      "llm_tokens": 726,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1112",
+      "llm_tokens": 508,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1113",
+      "llm_tokens": 681,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1114",
+      "llm_tokens": 1102,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1127",
+      "llm_tokens": 533,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1128",
+      "llm_tokens": 621,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1129",
+      "llm_tokens": 502,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1130",
+      "llm_tokens": 586,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1142",
+      "llm_tokens": 465,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1143",
+      "llm_tokens": 488,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1144",
+      "llm_tokens": 821,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1145",
+      "llm_tokens": 555,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1146",
+      "llm_tokens": 551,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1147",
+      "llm_tokens": 495,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1153",
+      "llm_tokens": 537,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1155",
+      "llm_tokens": 453,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1168",
+      "llm_tokens": 564,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1169",
+      "llm_tokens": 451,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1170",
+      "llm_tokens": 500,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1171",
+      "llm_tokens": 632,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1172",
+      "llm_tokens": 791,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1174",
+      "llm_tokens": 487,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1175",
+      "llm_tokens": 452,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1183",
+      "llm_tokens": 617,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1184",
+      "llm_tokens": 2687,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1196",
+      "llm_tokens": 539,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1197",
+      "llm_tokens": 557,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1198",
+      "llm_tokens": 660,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1203",
+      "llm_tokens": 499,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1204",
+      "llm_tokens": 403,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1205",
+      "llm_tokens": 452,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1208",
+      "llm_tokens": 572,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1215",
+      "llm_tokens": 471,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1216",
+      "llm_tokens": 508,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1218",
+      "llm_tokens": 744,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1226",
+      "llm_tokens": 605,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1227",
+      "llm_tokens": 629,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1228",
+      "llm_tokens": 630,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1229",
+      "llm_tokens": 590,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1230",
+      "llm_tokens": 708,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1231",
+      "llm_tokens": 656,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1232",
+      "llm_tokens": 768,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1233",
+      "llm_tokens": 641,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1235",
+      "llm_tokens": 601,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1236",
+      "llm_tokens": 506,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1237",
+      "llm_tokens": 571,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1238",
+      "llm_tokens": 776,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1239",
+      "llm_tokens": 816,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1240",
+      "llm_tokens": 929,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1253",
+      "llm_tokens": 857,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1254",
+      "llm_tokens": 674,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1255",
+      "llm_tokens": 921,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1256",
+      "llm_tokens": 1179,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1257",
+      "llm_tokens": 686,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1263",
+      "llm_tokens": 679,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1264",
+      "llm_tokens": 1063,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1265",
+      "llm_tokens": 1152,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1266",
+      "llm_tokens": 851,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1283",
+      "llm_tokens": 539,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1284",
+      "llm_tokens": 758,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1285",
+      "llm_tokens": 497,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1286",
+      "llm_tokens": 491,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1287",
+      "llm_tokens": 641,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1288",
+      "llm_tokens": 542,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1289",
+      "llm_tokens": 637,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1299",
+      "llm_tokens": 616,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1300",
+      "llm_tokens": 564,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1301",
+      "llm_tokens": 469,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1302",
+      "llm_tokens": 845,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1314",
+      "llm_tokens": 454,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1323",
+      "llm_tokens": 499,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1324",
+      "llm_tokens": 672,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1325",
+      "llm_tokens": 536,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1326",
+      "llm_tokens": 498,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1331",
+      "llm_tokens": 389,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1332",
+      "llm_tokens": 505,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1333",
+      "llm_tokens": 416,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1334",
+      "llm_tokens": 708,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1335",
+      "llm_tokens": 509,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1336",
+      "llm_tokens": 493,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1341",
+      "llm_tokens": 698,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1342",
+      "llm_tokens": 552,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1356",
+      "llm_tokens": 553,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1357",
+      "llm_tokens": 628,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1360",
+      "llm_tokens": 605,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1361",
+      "llm_tokens": 527,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1362",
+      "llm_tokens": 566,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1363",
+      "llm_tokens": 689,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1364",
+      "llm_tokens": 774,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1368",
+      "llm_tokens": 863,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1369",
+      "llm_tokens": 759,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1377",
+      "llm_tokens": 827,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1385",
+      "llm_tokens": 494,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1387",
+      "llm_tokens": 493,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1388",
+      "llm_tokens": 476,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1389",
+      "llm_tokens": 754,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1391",
+      "llm_tokens": 620,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1392",
+      "llm_tokens": 533,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1393",
+      "llm_tokens": 573,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1394",
+      "llm_tokens": 723,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1396",
+      "llm_tokens": 474,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1397",
+      "llm_tokens": 605,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1398",
+      "llm_tokens": 676,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1400",
+      "llm_tokens": 525,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1401",
+      "llm_tokens": 743,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1402",
+      "llm_tokens": 595,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1403",
+      "llm_tokens": 730,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1404",
+      "llm_tokens": 917,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "alqac_1410",
+      "llm_tokens": 566,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-003",
+      "llm_tokens": 1368,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-004",
+      "llm_tokens": 2572,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-conv1#2",
+      "llm_tokens": 1057,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-conv1#3",
+      "llm_tokens": 745,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-016",
+      "llm_tokens": 1085,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-020",
+      "llm_tokens": 934,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-029",
+      "llm_tokens": 454,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-008",
+      "llm_tokens": 1193,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-009",
+      "llm_tokens": 770,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-014",
+      "llm_tokens": 925,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-010",
+      "llm_tokens": 3324,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-016",
+      "llm_tokens": 1977,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-017",
+      "llm_tokens": 1645,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-018",
+      "llm_tokens": 1716,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-020",
+      "llm_tokens": 929,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-035",
+      "llm_tokens": 949,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv07#1",
+      "llm_tokens": 855,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv07#2",
+      "llm_tokens": 1235,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv07#3",
+      "llm_tokens": 565,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv07#4",
+      "llm_tokens": 1159,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-013",
+      "llm_tokens": 577,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-014",
+      "llm_tokens": 531,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-015",
+      "llm_tokens": 600,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-004",
+      "llm_tokens": 614,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-010",
+      "llm_tokens": 781,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-011",
+      "llm_tokens": 1749,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-003",
+      "llm_tokens": 2916,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-013",
+      "llm_tokens": 1927,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-014",
+      "llm_tokens": 830,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-015",
+      "llm_tokens": 611,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-023",
+      "llm_tokens": 730,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-038",
+      "llm_tokens": 754,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-039",
+      "llm_tokens": 5294,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv02#1",
+      "llm_tokens": 658,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv02#2",
+      "llm_tokens": 902,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv02#3",
+      "llm_tokens": 512,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv06#1",
+      "llm_tokens": 2018,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv06#2",
+      "llm_tokens": 1155,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv08#1",
+      "llm_tokens": 1628,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv08#2",
+      "llm_tokens": 1161,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv08#3",
+      "llm_tokens": 638,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv10#1",
+      "llm_tokens": 1263,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv10#2",
+      "llm_tokens": 636,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-004",
+      "llm_tokens": 518,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-005",
+      "llm_tokens": 605,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-006",
+      "llm_tokens": 1093,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "tbl-003",
+      "llm_tokens": 577,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "tbl-004",
+      "llm_tokens": 611,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "tbl-007",
+      "llm_tokens": 855,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-001",
+      "llm_tokens": 828,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-003",
+      "llm_tokens": 785,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-011",
+      "llm_tokens": 1650,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-012",
+      "llm_tokens": 1218,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-015",
+      "llm_tokens": 1079,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-016",
+      "llm_tokens": 907,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-017",
+      "llm_tokens": 1054,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-018",
+      "llm_tokens": 1056,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-021",
+      "llm_tokens": 920,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-023",
+      "llm_tokens": 1174,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-028",
+      "llm_tokens": 1290,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-029",
+      "llm_tokens": 708,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-004",
+      "llm_tokens": 670,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-005",
+      "llm_tokens": 1282,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-010",
+      "llm_tokens": 536,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-012",
+      "llm_tokens": 893,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-013",
+      "llm_tokens": 1291,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-017",
+      "llm_tokens": 909,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-020",
+      "llm_tokens": 516,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cmp-002",
+      "llm_tokens": 2758,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cmp-009",
+      "llm_tokens": 542,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-exc-002",
+      "llm_tokens": 925,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-exc-007",
+      "llm_tokens": 1278,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-exc-008",
+      "llm_tokens": 1185,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-exc-010",
+      "llm_tokens": 846,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-007",
+      "llm_tokens": 829,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-008",
+      "llm_tokens": 627,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-010",
+      "llm_tokens": 1000,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-013",
+      "llm_tokens": 1287,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-014",
+      "llm_tokens": 814,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-015",
+      "llm_tokens": 1122,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-016",
+      "llm_tokens": 1168,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-018",
+      "llm_tokens": 2777,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-020",
+      "llm_tokens": 3818,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-027",
+      "llm_tokens": 580,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-034",
+      "llm_tokens": 1024,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-036",
+      "llm_tokens": 529,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-039",
+      "llm_tokens": 1271,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-002",
+      "llm_tokens": 2977,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-005",
+      "llm_tokens": 1550,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-007",
+      "llm_tokens": 648,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-008",
+      "llm_tokens": 2646,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-009",
+      "llm_tokens": 1957,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-011",
+      "llm_tokens": 2492,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-021",
+      "llm_tokens": 1448,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-026",
+      "llm_tokens": 654,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-029",
+      "llm_tokens": 888,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-030",
+      "llm_tokens": 1172,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-040",
+      "llm_tokens": 916,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-047",
+      "llm_tokens": 821,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-050",
+      "llm_tokens": 895,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-051",
+      "llm_tokens": 1064,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-058",
+      "llm_tokens": 1413,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-059",
+      "llm_tokens": 786,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-005",
+      "llm_tokens": 1478,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-006",
+      "llm_tokens": 1728,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-008",
+      "llm_tokens": 5433,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-010",
+      "llm_tokens": 4725,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-011",
+      "llm_tokens": 3323,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-014",
+      "llm_tokens": 2884,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-015",
+      "llm_tokens": 2106,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-018",
+      "llm_tokens": 2576,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-023",
+      "llm_tokens": 2158,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-025",
+      "llm_tokens": 3142,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-026",
+      "llm_tokens": 1261,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w1-un-os-06",
+      "llm_tokens": 1543,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-002",
+      "llm_tokens": 3645,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-005",
+      "llm_tokens": 3384,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-006",
+      "llm_tokens": 2378,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-007",
+      "llm_tokens": 702,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-016",
+      "llm_tokens": 5297,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-017",
+      "llm_tokens": 3898,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-020",
+      "llm_tokens": 1688,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-021",
+      "llm_tokens": 2040,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-022",
+      "llm_tokens": 1572,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-023",
+      "llm_tokens": 1282,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-026",
+      "llm_tokens": 1667,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-028",
+      "llm_tokens": 8836,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-003",
+      "llm_tokens": 2508,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-012",
+      "llm_tokens": 1688,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-014",
+      "llm_tokens": 1263,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-015",
+      "llm_tokens": 1362,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-016",
+      "llm_tokens": 7690,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-017",
+      "llm_tokens": 3138,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-018",
+      "llm_tokens": 2883,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-021",
+      "llm_tokens": 2976,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-022",
+      "llm_tokens": 4287,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-001",
+      "llm_tokens": 2265,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-002",
+      "llm_tokens": 1544,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-003",
+      "llm_tokens": 3192,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-005",
+      "llm_tokens": 2959,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-007",
+      "llm_tokens": 11440,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e2-004",
+      "llm_tokens": 5141,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    }
+  ],
+  "k": 5,
+  "label": "descriptive",
+  "llm_tokens_total": 473236,
+  "metrics": {
+    "article": {
+      "by_question_type": {
+        "alqac": {
+          "hit": 0.8046647230320699,
+          "mrr": 0.5441690962099126,
+          "n": 343,
+          "ndcg": 0.6076808213633137,
+          "recall": 0.8032069970845481
+        },
+        "compare": {
+          "hit": 1.0,
+          "mrr": 0.619047619047619,
+          "n": 14,
+          "ndcg": 0.4756696068701827,
+          "recall": 0.8333333333333333
+        },
+        "everyday": {
+          "hit": 0.7631578947368421,
+          "mrr": 0.6074561403508771,
+          "n": 38,
+          "ndcg": 0.6368019083867406,
+          "recall": 0.7631578947368421
+        },
+        "exception": {
+          "hit": 0.6842105263157895,
+          "mrr": 0.4114035087719298,
+          "n": 19,
+          "ndcg": 0.38282194883692977,
+          "recall": 0.5087719298245613
+        },
+        "follow_up": {
+          "hit": 0.375,
+          "mrr": 0.2833333333333333,
+          "n": 16,
+          "ndcg": 0.28125,
+          "recall": 0.375
+        },
+        "partial": {
+          "hit": 0.68,
+          "mrr": 0.42133333333333334,
+          "n": 25,
+          "ndcg": 0.41555982295738986,
+          "recall": 0.56
+        },
+        "table": {
+          "hit": 0.4,
+          "mrr": 0.3,
+          "n": 5,
+          "ndcg": 0.3261859507142915,
+          "recall": 0.4
+        },
+        "version": {
+          "hit": 0.7916666666666666,
+          "mrr": 0.5708333333333333,
+          "n": 24,
+          "ndcg": 0.5525303157818039,
+          "recall": 0.71875
+        }
+      },
+      "overall": {
+        "hit": 0.7768595041322314,
+        "mrr": 0.5299242424242424,
+        "n": 484,
+        "ndcg": 0.5709641294972447,
+        "recall": 0.7543044077134986
+      }
+    }
+  },
+  "mode": "article",
+  "n_dev_items": 527,
+  "n_failed": 0,
+  "n_items": 484,
+  "n_scored": 484,
+  "n_unanswerable": 43,
+  "run": "dev527-v0",
+  "rung": "V0",
+  "stage_cache": false,
+  "stop_after": "retrieve"
+}

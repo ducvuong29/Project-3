@@ -1,0 +1,948 @@
+{
+  "backend_url": "http://127.0.0.1:8000",
+  "collection": "live__fixed__word",
+  "config_hash": "76538a70afae7a01c2f5fe17ca4d7285ba0babb1db88cf8e26950a6b3a224452",
+  "corpus_as_of": "2026-11-03T00:00:00+07:00",
+  "date": "2026-11-03",
+  "debug": true,
+  "failed": [],
+  "git_commit": "221b5df03693cae083098166d28b7231c901d0f3",
+  "items": [
+    {
+      "id": "civ-cmp-004-nd",
+      "llm_tokens": 875,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-008-nd",
+      "llm_tokens": 1230,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-009-nd",
+      "llm_tokens": 717,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-010-nd",
+      "llm_tokens": 689,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-011-nd",
+      "llm_tokens": 1646,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-cmp-014-nd",
+      "llm_tokens": 1126,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv02#1-nd",
+      "llm_tokens": 918,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv02#2-nd",
+      "llm_tokens": 653,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv02#3-nd",
+      "llm_tokens": 618,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv06#1-nd",
+      "llm_tokens": 1005,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv06#2-nd",
+      "llm_tokens": 600,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv07#1-nd",
+      "llm_tokens": 683,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv07#2-nd",
+      "llm_tokens": 1396,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv07#3-nd",
+      "llm_tokens": 1176,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv07#4-nd",
+      "llm_tokens": 5178,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv08#1-nd",
+      "llm_tokens": 1620,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv08#2-nd",
+      "llm_tokens": 635,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv08#3-nd",
+      "llm_tokens": 1204,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv10#1-nd",
+      "llm_tokens": 924,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-conv10#2-nd",
+      "llm_tokens": 1168,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-003-nd",
+      "llm_tokens": 3031,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-010-nd",
+      "llm_tokens": 5676,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-013-nd",
+      "llm_tokens": 1442,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-014-nd",
+      "llm_tokens": 740,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-015-nd",
+      "llm_tokens": 1348,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-016-nd",
+      "llm_tokens": 2491,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-017-nd",
+      "llm_tokens": 1327,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-018-nd",
+      "llm_tokens": 1885,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-020-nd",
+      "llm_tokens": 1651,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-023-nd",
+      "llm_tokens": 1409,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-035-nd",
+      "llm_tokens": 1550,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-038-nd",
+      "llm_tokens": 858,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ev-039-nd",
+      "llm_tokens": 6313,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-004-nd",
+      "llm_tokens": 732,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-005-nd",
+      "llm_tokens": 992,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-006-nd",
+      "llm_tokens": 716,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-013-nd",
+      "llm_tokens": 725,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-014-nd",
+      "llm_tokens": 582,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "civ-ver-015-nd",
+      "llm_tokens": 983,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-001-nd",
+      "llm_tokens": 3503,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-002-nd",
+      "llm_tokens": 5535,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-003-nd",
+      "llm_tokens": 3713,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-005-nd",
+      "llm_tokens": 5544,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e1-007-nd",
+      "llm_tokens": 5134,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "e2-004-nd",
+      "llm_tokens": 3315,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-003-nd",
+      "llm_tokens": 723,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-004-nd",
+      "llm_tokens": 3401,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-016-nd",
+      "llm_tokens": 521,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-020-nd",
+      "llm_tokens": 854,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-029-nd",
+      "llm_tokens": 519,
+      "question_type": "alqac",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-conv1#2-nd",
+      "llm_tokens": 870,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "sup-conv1#3-nd",
+      "llm_tokens": 1047,
+      "question_type": "follow_up",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "tbl-003-nd",
+      "llm_tokens": 752,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "tbl-004-nd",
+      "llm_tokens": 662,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "tbl-007-nd",
+      "llm_tokens": 1261,
+      "question_type": "table",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cmp-002-nd",
+      "llm_tokens": 3855,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cmp-009-nd",
+      "llm_tokens": 902,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-007-nd",
+      "llm_tokens": 704,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-008-nd",
+      "llm_tokens": 783,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-010-nd",
+      "llm_tokens": 2034,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-013-nd",
+      "llm_tokens": 972,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-014-nd",
+      "llm_tokens": 1226,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-015-nd",
+      "llm_tokens": 1816,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-016-nd",
+      "llm_tokens": 1606,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-018-nd",
+      "llm_tokens": 1203,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-020-nd",
+      "llm_tokens": 6221,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-027-nd",
+      "llm_tokens": 892,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-034-nd",
+      "llm_tokens": 1176,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-036-nd",
+      "llm_tokens": 629,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-cov-039-nd",
+      "llm_tokens": 1519,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-exc-002-nd",
+      "llm_tokens": 1571,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-exc-007-nd",
+      "llm_tokens": 1270,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-exc-008-nd",
+      "llm_tokens": 896,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-exc-010-nd",
+      "llm_tokens": 720,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-001-nd",
+      "llm_tokens": 1451,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-003-nd",
+      "llm_tokens": 828,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-011-nd",
+      "llm_tokens": 1953,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-012-nd",
+      "llm_tokens": 1658,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-015-nd",
+      "llm_tokens": 1931,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-016-nd",
+      "llm_tokens": 1448,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-017-nd",
+      "llm_tokens": 1115,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-018-nd",
+      "llm_tokens": 1460,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-021-nd",
+      "llm_tokens": 905,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-023-nd",
+      "llm_tokens": 1585,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-028-nd",
+      "llm_tokens": 764,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-par-029-nd",
+      "llm_tokens": 852,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-002-nd",
+      "llm_tokens": 1666,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-005-nd",
+      "llm_tokens": 2488,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-007-nd",
+      "llm_tokens": 888,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-008-nd",
+      "llm_tokens": 3022,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-009-nd",
+      "llm_tokens": 1786,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-011-nd",
+      "llm_tokens": 1063,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-021-nd",
+      "llm_tokens": 904,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-026-nd",
+      "llm_tokens": 1075,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-029-nd",
+      "llm_tokens": 796,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-030-nd",
+      "llm_tokens": 669,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-040-nd",
+      "llm_tokens": 1091,
+      "question_type": "compare",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-047-nd",
+      "llm_tokens": 1090,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-050-nd",
+      "llm_tokens": 976,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-051-nd",
+      "llm_tokens": 2334,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-058-nd",
+      "llm_tokens": 947,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-para-059-nd",
+      "llm_tokens": 560,
+      "question_type": "everyday",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-004-nd",
+      "llm_tokens": 1077,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-005-nd",
+      "llm_tokens": 2978,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-010-nd",
+      "llm_tokens": 651,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-012-nd",
+      "llm_tokens": 962,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-013-nd",
+      "llm_tokens": 1065,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-017-nd",
+      "llm_tokens": 1752,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "v2-ver-020-nd",
+      "llm_tokens": 599,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w1-un-os-06-nd",
+      "llm_tokens": 3823,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-003-nd",
+      "llm_tokens": 7515,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-012-nd",
+      "llm_tokens": 1630,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-014-nd",
+      "llm_tokens": 4734,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-015-nd",
+      "llm_tokens": 1564,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-016-nd",
+      "llm_tokens": 4551,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-017-nd",
+      "llm_tokens": 5646,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-018-nd",
+      "llm_tokens": 5822,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-021-nd",
+      "llm_tokens": 8627,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-exc-022-nd",
+      "llm_tokens": 7383,
+      "question_type": "exception",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-002-nd",
+      "llm_tokens": 3527,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-005-nd",
+      "llm_tokens": 8536,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-006-nd",
+      "llm_tokens": 5395,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-007-nd",
+      "llm_tokens": 1249,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-016-nd",
+      "llm_tokens": 2368,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-017-nd",
+      "llm_tokens": 4344,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-020-nd",
+      "llm_tokens": 3647,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-021-nd",
+      "llm_tokens": 2362,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-022-nd",
+      "llm_tokens": 1815,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-023-nd",
+      "llm_tokens": 2376,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-026-nd",
+      "llm_tokens": 2899,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w2-par-028-nd",
+      "llm_tokens": 8973,
+      "question_type": "partial",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-005-nd",
+      "llm_tokens": 4661,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-006-nd",
+      "llm_tokens": 3348,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-008-nd",
+      "llm_tokens": 4469,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-010-nd",
+      "llm_tokens": 1491,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-011-nd",
+      "llm_tokens": 4292,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-014-nd",
+      "llm_tokens": 4110,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-015-nd",
+      "llm_tokens": 4403,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-018-nd",
+      "llm_tokens": 3100,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-023-nd",
+      "llm_tokens": 4342,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-025-nd",
+      "llm_tokens": 2435,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    },
+    {
+      "id": "w3-ver-026-nd",
+      "llm_tokens": 2120,
+      "question_type": "version",
+      "stopped_after": "retrieve"
+    }
+  ],
+  "k": 5,
+  "label": "descriptive",
+  "llm_tokens_total": 309807,
+  "metrics": {
+    "article": {
+      "by_question_type": {
+        "alqac": {
+          "hit": 1.0,
+          "mrr": 0.5,
+          "n": 1,
+          "ndcg": 0.6309297535714575,
+          "recall": 1.0
+        },
+        "compare": {
+          "hit": 0.8571428571428571,
+          "mrr": 0.5595238095238095,
+          "n": 14,
+          "ndcg": 0.42751593402559085,
+          "recall": 0.7619047619047619
+        },
+        "everyday": {
+          "hit": 0.7105263157894737,
+          "mrr": 0.5381578947368421,
+          "n": 38,
+          "ndcg": 0.5706531298666987,
+          "recall": 0.7105263157894737
+        },
+        "exception": {
+          "hit": 0.5789473684210527,
+          "mrr": 0.4140350877192982,
+          "n": 19,
+          "ndcg": 0.3643304809950582,
+          "recall": 0.45614035087719296
+        },
+        "follow_up": {
+          "hit": 0.3125,
+          "mrr": 0.19791666666666666,
+          "n": 16,
+          "ndcg": 0.21167830045215885,
+          "recall": 0.3125
+        },
+        "partial": {
+          "hit": 0.64,
+          "mrr": 0.3893333333333333,
+          "n": 25,
+          "ndcg": 0.37632420354852614,
+          "recall": 0.5
+        },
+        "table": {
+          "hit": 0.4,
+          "mrr": 0.3,
+          "n": 5,
+          "ndcg": 0.3261859507142915,
+          "recall": 0.4
+        },
+        "version": {
+          "hit": 0.7083333333333334,
+          "mrr": 0.525,
+          "n": 24,
+          "ndcg": 0.4917472303037034,
+          "recall": 0.6006944444444444
+        }
+      },
+      "overall": {
+        "hit": 0.6408450704225352,
+        "mrr": 0.4482394366197183,
+        "n": 142,
+        "ndcg": 0.43275402873646773,
+        "recall": 0.5721830985915493
+      }
+    }
+  },
+  "mode": "article",
+  "n_dev_items": 185,
+  "n_failed": 0,
+  "n_items": 142,
+  "n_scored": 142,
+  "n_unanswerable": 43,
+  "run": "dev-nodiacritics-v0",
+  "rung": "V0",
+  "scope": "self-written Dev items, diacritics stripped",
+  "source_fixture": "fixtures/dev_nodiacritics.json",
+  "stage_cache": false,
+  "stop_after": "retrieve"
+}

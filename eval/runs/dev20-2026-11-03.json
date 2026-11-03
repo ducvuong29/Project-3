@@ -1,0 +1,372 @@
+{
+  "answer_status_counts": {
+    "fully": 17,
+    "partial": 3
+  },
+  "backend_url": "http://127.0.0.1:8000",
+  "collection": "live__fixed__word",
+  "config_hash": "76538a70afae7a01c2f5fe17ca4d7285ba0babb1db88cf8e26950a6b3a224452",
+  "corpus_as_of": "2026-11-03T00:00:00+07:00",
+  "date": "2026-11-03",
+  "debug": true,
+  "domains": [
+    "dan_su",
+    "hon_nhan_gia_dinh"
+  ],
+  "failed": [],
+  "git_commit": "221b5df03693cae083098166d28b7231c901d0f3",
+  "items": [
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "alqac_0014",
+      "llm_tokens": 14964,
+      "question_type": "alqac",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 2593,
+        "generate_prompt": 11712,
+        "split_completion": 308,
+        "split_prompt": 351
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-cmp-004",
+      "llm_tokens": 24632,
+      "question_type": "compare",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 11919,
+        "generate_prompt": 12108,
+        "split_completion": 263,
+        "split_prompt": 342
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-ev-003",
+      "llm_tokens": 30396,
+      "question_type": "everyday",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 17742,
+        "generate_prompt": 11526,
+        "split_completion": 791,
+        "split_prompt": 337
+      }
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "id": "e1-001",
+      "llm_tokens": 40462,
+      "question_type": "exception",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 22206,
+        "generate_prompt": 13164,
+        "split_completion": 4494,
+        "split_prompt": 598
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-conv02#1",
+      "llm_tokens": 16384,
+      "question_type": "follow_up",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 4326,
+        "generate_prompt": 11346,
+        "split_completion": 365,
+        "split_prompt": 347
+      }
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "id": "v2-par-028",
+      "llm_tokens": 36392,
+      "question_type": "partial",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 22514,
+        "generate_prompt": 12844,
+        "split_completion": 671,
+        "split_prompt": 363
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-ver-004",
+      "llm_tokens": 31002,
+      "question_type": "version",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 19133,
+        "generate_prompt": 11376,
+        "split_completion": 155,
+        "split_prompt": 338
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "alqac_0107",
+      "llm_tokens": 18896,
+      "question_type": "alqac",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 6081,
+        "generate_prompt": 12300,
+        "split_completion": 190,
+        "split_prompt": 325
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-cmp-008",
+      "llm_tokens": 17708,
+      "question_type": "compare",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 5351,
+        "generate_prompt": 11302,
+        "split_completion": 692,
+        "split_prompt": 363
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-ev-010",
+      "llm_tokens": 19605,
+      "question_type": "everyday",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 4520,
+        "generate_prompt": 11220,
+        "split_completion": 3499,
+        "split_prompt": 366
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "e1-002",
+      "llm_tokens": 42279,
+      "question_type": "exception",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 23578,
+        "generate_prompt": 12236,
+        "split_completion": 5904,
+        "split_prompt": 561
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-conv02#2",
+      "llm_tokens": 30144,
+      "question_type": "follow_up",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 18535,
+        "generate_prompt": 11120,
+        "split_completion": 178,
+        "split_prompt": 311
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "v2-par-029",
+      "llm_tokens": 29291,
+      "question_type": "partial",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 16313,
+        "generate_prompt": 11348,
+        "split_completion": 1253,
+        "split_prompt": 377
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-ver-005",
+      "llm_tokens": 29759,
+      "question_type": "version",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 17609,
+        "generate_prompt": 11466,
+        "split_completion": 328,
+        "split_prompt": 356
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "alqac_0120",
+      "llm_tokens": 15390,
+      "question_type": "alqac",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 3277,
+        "generate_prompt": 11504,
+        "split_completion": 271,
+        "split_prompt": 338
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-cmp-009",
+      "llm_tokens": 40055,
+      "question_type": "compare",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 26456,
+        "generate_prompt": 12934,
+        "split_completion": 330,
+        "split_prompt": 335
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-ev-013",
+      "llm_tokens": 47135,
+      "question_type": "everyday",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 32821,
+        "generate_prompt": 12974,
+        "split_completion": 976,
+        "split_prompt": 364
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "e1-003",
+      "llm_tokens": 20874,
+      "question_type": "exception",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 6279,
+        "generate_prompt": 12452,
+        "split_completion": 1511,
+        "split_prompt": 632
+      }
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "id": "civ-conv02#3",
+      "llm_tokens": 35729,
+      "question_type": "follow_up",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 24031,
+        "generate_prompt": 11104,
+        "split_completion": 278,
+        "split_prompt": 316
+      }
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "id": "w1-un-os-06",
+      "llm_tokens": 38311,
+      "question_type": "partial",
+      "stopped_after": null,
+      "tokens": {
+        "generate_completion": 23723,
+        "generate_prompt": 12620,
+        "split_completion": 1541,
+        "split_prompt": 427
+      }
+    }
+  ],
+  "k": 5,
+  "label": "descriptive",
+  "llm_tokens_total": 579408,
+  "metrics": {
+    "article": {
+      "by_question_type": {
+        "alqac": {
+          "hit": 0.3333333333333333,
+          "mrr": 0.1111111111111111,
+          "n": 3,
+          "ndcg": 0.16666666666666666,
+          "recall": 0.3333333333333333
+        },
+        "compare": {
+          "hit": 1.0,
+          "mrr": 0.611111111111111,
+          "n": 3,
+          "ndcg": 0.5145904363840085,
+          "recall": 1.0
+        },
+        "everyday": {
+          "hit": 0.3333333333333333,
+          "mrr": 0.16666666666666666,
+          "n": 3,
+          "ndcg": 0.2103099178571525,
+          "recall": 0.3333333333333333
+        },
+        "exception": {
+          "hit": 0.3333333333333333,
+          "mrr": 0.16666666666666666,
+          "n": 3,
+          "ndcg": 0.2103099178571525,
+          "recall": 0.3333333333333333
+        },
+        "follow_up": {
+          "hit": 0.3333333333333333,
+          "mrr": 0.16666666666666666,
+          "n": 3,
+          "ndcg": 0.2103099178571525,
+          "recall": 0.3333333333333333
+        },
+        "partial": {
+          "hit": 0.6666666666666666,
+          "mrr": 0.2333333333333333,
+          "n": 3,
+          "ndcg": 0.2080168400012793,
+          "recall": 0.5
+        },
+        "version": {
+          "hit": 1.0,
+          "mrr": 0.29166666666666663,
+          "n": 2,
+          "ndcg": 0.46533827903669656,
+          "recall": 1.0
+        }
+      },
+      "overall": {
+        "hit": 0.55,
+        "mrr": 0.2475,
+        "n": 20,
+        "ndcg": 0.27456438239718145,
+        "recall": 0.525
+      }
+    }
+  },
+  "n_failed": 0,
+  "n_items": 20,
+  "n_scored": 20,
+  "run": "dev20",
+  "rung": "V0",
+  "scope": "civil_family",
+  "stage_cache": false
+}

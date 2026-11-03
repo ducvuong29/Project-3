@@ -1,0 +1,131 @@
+---
+title: 'Story 3.4 — Layout Selection, Question-Date Window & Domain Filter'
+type: 'feature'
+created: '2026-11-03'
+status: 'ready-for-dev'
+route: 'dispatch'
+review_loop_iteration: 0
+baseline_commit: '82ca03893d92547ee2d358f435b24a0098ef506e'
+context:
+  - '{project-root}/_bmad-output/implementation-artifacts/epic-3-context.md'
+  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-RAG-2026-10-16/ARCHITECTURE-SPINE.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** The pipeline searches with an empty `SearchFilter()`: no date window, no domain condition, and a missing collection surfaces as a generic `internal` error. The question date is resolved inline (`ask.question_date or env.today` plus gate logic), so Story 3.9 has no single function to reuse.
+
+**Approach:** Add one pure `resolve_question_date()` and one `build_filter(ctx)` that turns the rung config, question date and domain into a `SearchFilter`; the Qdrant adapter translates its new date-window field. The pipeline uses both, maps a missing collection to terminal `layout_unavailable`, and computes `effective_status_at` for every Document V0 cites.
+
+## Boundaries & Constraints
+
+**Always:**
+- Spine AD-5/AD-12/AD-13/AD-18 bind. In force at D iff `effective_date <= D` and (`expiry_date` is null or `D <= expiry_date`); reuse `rag.effective.effective_status_at` and `today_ict`; never read `role`.
+- Collection is `collection_name(env.index_version, config.layout, config.tokenizer)`: V0 → `live__fixed__word`, V3 → `live__article_bc__word`. No rung name is branched on; only `RungConfig` fields.
+- `version_select=true` adds the date window; `false` (V0) adds no date predicate. B0 (`layout="none"`) never builds a filter. `lifecycle=ready` stays on every search.
+- `domain=None` ("Tất cả") adds no domain condition; any other value adds `domain = value`.
+- `resolve_question_date(requested, *, privileged, now=None)` lives in a new `api/rag/question_date.py` (not `effective.py`: `contracts.py:55` imports `effective`, so `QuestionDateSource` there would be a cycle). It is pure and returns the date plus `source`: privileged with a date → that date, `source=request`; otherwise `today_ict(now)`, `source=today`. The gate passes `privileged = privilege is not Privilege.none` (AD-12: admin or eval); `_ignored_fields` is unchanged. The gate calls it; nothing else resolves dates.
+- The route reads the clock once (`now`) and passes it to both `resolve_ask` and `build_env`, so the question date and `env.today` cannot straddle ICT midnight. `resolve_ask`'s `now` is an optional keyword (default: current clock).
+- A missing collection ends the stream with `error{code:"layout_unavailable", retryable:false}` before any `claim`; zero claims, no generator call. Only a real "collection not found" maps to `CollectionNotFound`: server `UnexpectedResponse.status_code == 404`; in local mode a `ValueError` only when `collection_exists(name)` is false (other `ValueError`s propagate). The pipeline catches `CollectionNotFound` before its generic `except Exception`.
+- Date conditions are nested in `must` like the lifecycle condition: `must=[lifecycle, DatetimeRange(effective_date, lte=D), Filter(should=[IsNull(expiry_date), DatetimeRange(expiry_date, gte=D)]), domain?]`. Payload dates and the `date` bound are both date-only ISO, read by Qdrant as UTC midnight, so the comparison is a pure calendar comparison.
+- Tests use `FakeSearchIndex` (Qdrant local mode) and fakes; no network or paid call.
+
+**Never:**
+- No `detect_version_signal`, `version_note`, `clarify` or xref stage (pre-cut #3/#4); `features.xref` stays unread.
+- No sparse leg, RRF or rerank (3.5/3.6): V3 runs dense-only over `article_bc` until then.
+- No `pipeline_log` table or write (3.9). No DB migration, no edit to frozen eval artifacts, planning docs or `manifest.csv`.
+- No change to chunking or embedding code; breadcrumb ACs are met by tests over the existing `chunk.py`.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected | Error handling |
+|---|---|---|---|
+| V3 window | `version_select=true`, D=2025-06-01 | filter = ready AND eff<=D AND (exp null OR exp>=D); serialized `models.Filter` equals fixture | — |
+| V0 | `version_select=false` | ready (+ domain) only, no date key | — |
+| Out-of-window top dense | doc with highest cosine but `effective_date > D` | never in hits | — |
+| Domain | `domain="dan_su"` | other-domain doc never in top-k | — |
+| Missing collection | Qdrant 404 / local missing collection | terminal `layout_unavailable`, retryable false, 0 claims, generator not called | adapter raises typed `CollectionNotFound` |
+| Other local `ValueError` | collection exists, bad query | propagates → existing `internal` terminal | not mapped |
+| Resolver, privileged | eval/admin, `question_date=2024-03-15` | `2024-03-15` (serializes `YYYY-MM-DD`), `source=request` | — |
+| Resolver, unprivileged | no privilege, `question_date=2024-03-15` | today ICT, `source=today` | — |
+| Resolver, no date | any privilege, no `question_date` | today ICT, `source=today` | — |
+| ICT midnight | `now` = 23:59:59 and 00:00:00 ICT | ICT calendar date of each | naive `now` → `ValueError` (existing) |
+| Cited status | V0 claim citing doc X; one claim dropped | `cited_effective_status` holds only the surviving claims' cited docs | `effective_status_at` `ValueError` → doc skipped, stream continues |
+
+**Decisions (owner, 2026-11-03):**
+- Cited effective status is internal: `PipelineResult.cited_effective_status: dict[UUID, EffectiveStatus]` (doc_id → status at the question date) for every Document V0 cites; Story 3.9 writes it to `pipeline_log`. No `contracts.py` change, no `Citation` field.
+- Spec size (~2,300 tokens, ~3,400 after the review fixes) accepted; no split.
+
+</frozen-after-approval>
+
+## Code Map
+
+- `api/rag/pipeline.py:666-681` -- retrieve loop builds `SearchQuery(filter=SearchFilter())`; replace with `build_filter(...)`. `:442` `question_date=ask.question_date or env.today` → use the resolved `ask.question_date`. `:245` `_citation` stays pure; compute `cited_effective_status` after `_resolve_claims` over the surviving claims' citations, keyed by `doc_id`. `PipelineResult` `:138`. `AskInput.question_date` `:103` → `date` (non-null). Keep `PipelineEnv.today` (`test_stream_contract.py:886` asserts it); it now comes from the same `now`.
+- `api/rag/ports.py:173` `SearchFilter` -- add `window_date: date | None = None`. `:236` `SearchIndex` -- document that `search` raises `CollectionNotFound` (new, beside `SearchIndexUnavailable`).
+- `api/adapters/search_index/qdrant.py:75` `build_filter(flt)` -- add `DatetimeRange(lte=D)` on `effective_date` and `should=[IsNull(expiry_date), DatetimeRange(gte=D)]`; payload dates are ISO strings with DATETIME indexes (`:39`). `search` maps 404 → `CollectionNotFound`. `fake.py` -- local mode raises `ValueError` for a missing collection; map it there.
+- `api/rag/question_date.py` (new) -- `resolve_question_date` + a small frozen result type; imports `rag.effective.today_ict` and `rag.contracts.QuestionDateSource`.
+- `api/app/ask_gate.py:191-205` -- `resolve_ask` sets `question_date_source` inline; call `resolve_question_date` instead (gate gains an optional `now` keyword, so the 21 existing call sites keep working); `ResolvedAsk.question_date` becomes a non-null `date` (internal model, not in openapi). `api/app/routes/ask.py:97` calls `resolve_ask` and `:107` calls `today_ict()` separately; read `now` once.
+- `api/rag/chunks.py` `HydratedChunk` + `_HYDRATE_SQL` -- append `d.expiry_date` as the last column (row[11]) so existing indexes do not shift; update every constructor (`chunks.py:79`, `tests/test_pipeline.py:173`, `tests/test_chunks.py:37`).
+- `api/rag/messages_vi.py:72` `PIPELINE_VI` -- add `layout_unavailable`: "Cấu hình tra cứu này chưa sẵn sàng." (eval-facing; prod always has `article_bc`).
+- `api/rag/contracts.py:153` `ErrorCode.layout_unavailable` exists; reuse.
+- `api/rag/ingest/chunk.py:123` `embed_text` -- breadcrumb only for `article_bc`; `api/tests/test_chunk.py:365,393` already cover the layouts — add explicit `embed_text` assertions there.
+- `api/rag/ingest/stages.py:97` `SEED_LAYOUTS` (2 pairs) and `scripts/rebuild_index.py --layout {fixed,article_bc} --tokenizer word` -- read only.
+- Tests: `api/tests/test_pipeline.py` (`SimpleNamespace(question_date=None)` at `:224` → a date), `test_search_index.py:161` (existing filter test style), `test_ask_gate.py`, `test_stream_contract.py`.
+
+## Tasks & Acceptance
+
+**Execution:**
+- [ ] `api/rag/question_date.py` (new) -- `resolve_question_date` -- single shared resolver.
+- [ ] `api/rag/ports.py`, `api/adapters/search_index/qdrant.py`, `fake.py` -- `window_date`, nested date conditions, `CollectionNotFound` (narrow mapping).
+- [ ] `api/rag/retrieval_filter.py` (new) -- `build_filter(config, question_date, domain) -> SearchFilter`.
+- [ ] `api/rag/chunks.py` -- `expiry_date` on `HydratedChunk` and `_HYDRATE_SQL`.
+- [ ] `api/rag/pipeline.py`, `api/rag/messages_vi.py` -- use the filter, `layout_unavailable` terminal, `PipelineResult.cited_effective_status`, `AskInput.question_date: date`.
+- [ ] `api/app/ask_gate.py`, `api/app/routes/ask.py` -- gate delegates to the resolver; one clock read in the route.
+- [ ] `api/tests/fixtures/date-window-boundary.json` (new, 12 rows) + `api/tests/fixtures/date-window-filter.json` (serialized V3 filter) -- see Design Notes.
+- [ ] `api/tests/test_question_date.py`, `test_retrieval_filter.py` (new), `test_search_index.py`, `test_pipeline.py`, `test_ask_gate.py`, `test_chunk.py`, `test_chunks.py` -- every matrix row and AC below.
+
+**Acceptance Criteria:**
+- Given V0 and V3 runs over a `FakeSearchIndex` holding both `live__fixed__word` and `live__article_bc__word`, when each runs, then each `search` call names only its own collection.
+- Given the 12 boundary rows, when each row's D goes through `build_filter` + a real local-mode search and through `effective_status_at`, then both agree in/out on all 12.
+- Given the V3 config with D=2025-06-01 and no domain, when `build_filter` → adapter `build_filter` runs, then `model_dump(mode="json")` equals `date-window-filter.json`; with the V0 config, no `effective_date`/`expiry_date` key appears.
+- Given a `FakeSearchIndex` where the highest-cosine point is out of window (V3) or out of domain (`domain="dan_su"`), when the pipeline retrieves, then that point is in no `search` result and no debug chunk.
+- Given the requested collection is absent, when V0 or V3 runs, then the last frame is `error{code:"layout_unavailable", retryable:false}`, no `claim` frame exists and the fake generator recorded zero calls.
+- Given the matrix's three resolver rows and the two ICT-midnight clocks, when `resolve_question_date` runs, then each returns the stated date and `source`.
+- Given `chunk.py` output for one fixture Article, when `embed_text` is read, then `article_bc` starts with its breadcrumb line and `fixed` equals its token window with no breadcrumb.
+- Given `SEED_LAYOUTS` and `rebuild_index.py`'s parser, when a test inspects them, then `SEED_LAYOUTS == (("fixed","word"),("article_bc","word"))` and `--layout` accepts `fixed` and `article_bc` with `--tokenizer word`.
+- Given V0 cites a Document, when the run ends, then `result().cited_effective_status[doc_id]` equals `effective_status_at(effective_date, expiry_date, question_date)`; B0 leaves it empty.
+- Given the api, eval and root suites, when run, then they pass and `openapi.json`/`api-types.ts` are unchanged.
+
+## Design Notes
+
+Load `qdrant-search-quality` and `python-testing-patterns` first (AGENTS.md). `build_filter` lives in `rag/` (pure, no Qdrant import); the adapter's existing `build_filter(flt)` keeps translating `SearchFilter` → `models.Filter`, so the serialized-filter AC composes both. Missing collection uses a typed port error rather than a `list_collections` pre-check: no extra round trip per Part, and a race-dropped collection is still caught.
+
+Boundary rows (doc A eff 2025-01-01 / exp 2025-12-31; B eff 2025-01-01 / exp null; C eff=exp 2025-06-01): A at 2024-12-31 out, 01-01 in, 01-02 in, 12-30 in, 12-31 in, 2026-01-01 out; B at 2024-12-31 out, 2025-01-01 in, 2099-12-31 in; C at 05-31 out, 06-01 in, 06-02 out.
+
+## Verification
+
+**Commands:**
+- `uv run --locked --project api pytest -q api/tests eval/tests` -- all pass
+- `uv run --locked --with pytest==9.1.1 --with fonttools==4.63.0 python -m pytest -q tests` -- all pass
+- `git diff --stat -- api/openapi.json web/lib/api-types.ts` -- empty
+- `cd work && python scripts/eval_v2/verify_freeze.py` -- OK
+
+## Implementation Notes
+
+## Spec Change Log
+
+## Review Triage Log
+
+### 2026-11-03 spec review (pre-approval, 1 adversarial reviewer)
+
+- **F1** resolver in `effective.py` creates an import cycle with `contracts.py:55` — **high, fixed**: moved to `api/rag/question_date.py`.
+- **F2** epic ACs only in Always/matrix (resolver 3 cases, breadcrumb, SEED_LAYOUTS/rebuild, out-of-window/domain, layout_unavailable) — **medium, fixed**: matrix rows + Given/When/Then ACs added.
+- **F3** local-mode `ValueError` mapping too broad; server 4xx re-raised — **medium, fixed**: narrow mapping + catch order stated.
+- **F4** non-null `question_date` ripple (AskInput, fixtures, HydratedChunk column order, two clock reads) — **medium, fixed**: Code Map + one-clock rule.
+- **F5** cited-status location and drop/ValueError rules undefined — **medium, fixed**: after `_resolve_claims`, surviving claims only, ValueError skips.
+- **F6** redundant `privileged` flag — **low, fixed**: derived as `privilege is not Privilege.none`.
+- **F7** top-level vs nested `should` changes the serialized fixture — **low, fixed**: nested structure pinned; UTC-midnight note added.
+- **F8** contract/openapi — **false**: `ResolvedAsk` is internal; `layout_unavailable` already in openapi.
+- **F9** AGENTS.md conflicts — **false**: none.
