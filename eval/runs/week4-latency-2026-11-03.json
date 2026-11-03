@@ -1,0 +1,330 @@
+{
+  "backend_url": "http://127.0.0.1:8000",
+  "client_first_status_ms": {
+    "max_ms": 1222.089,
+    "n": 30,
+    "p50_ms": 457.854,
+    "p95_ms": 1209.147
+  },
+  "cold_start_excluded": true,
+  "collection": "live__fixed__word",
+  "config_hash": "76538a70afae7a01c2f5fe17ca4d7285ba0babb1db88cf8e26950a6b3a224452",
+  "corpus_as_of": "2026-11-03T00:00:00+07:00",
+  "date": "2026-11-03",
+  "degraded_ids": [],
+  "deviation": "owner-approved deviation: a local backend against the single cloud Supabase/Qdrant project, not the deployed service",
+  "failed": [],
+  "git_commit": "2cfe768008a7bb0fef759b12e6e6a10b71994fc2",
+  "k": 5,
+  "label": "descriptive",
+  "n_degraded": 0,
+  "n_failed": 0,
+  "n_requests": 30,
+  "n_usable": 30,
+  "n_warmup_excluded": 1,
+  "p50_p95": {
+    "compose": {
+      "n": 30,
+      "p50_ms": 2,
+      "p95_ms": 8
+    },
+    "context": {
+      "n": 30,
+      "p50_ms": 229,
+      "p95_ms": 389
+    },
+    "embed": {
+      "n": 30,
+      "p50_ms": 613,
+      "p95_ms": 1162
+    },
+    "gate": {
+      "n": 30,
+      "p50_ms": 0,
+      "p95_ms": 0
+    },
+    "generate": {
+      "n": 30,
+      "p50_ms": 62684,
+      "p95_ms": 178752
+    },
+    "generate_ttft": {
+      "n": 30,
+      "p50_ms": 20834,
+      "p95_ms": 96040
+    },
+    "ground": {
+      "n": 30,
+      "p50_ms": 0,
+      "p95_ms": 0
+    },
+    "hydrate": {
+      "n": 30,
+      "p50_ms": 262,
+      "p95_ms": 825
+    },
+    "lang_check": {
+      "n": 30,
+      "p50_ms": 0,
+      "p95_ms": 0
+    },
+    "qdrant": {
+      "n": 30,
+      "p50_ms": 1095,
+      "p95_ms": 1642
+    },
+    "rerank": {
+      "n": 30,
+      "p50_ms": 0,
+      "p95_ms": 0
+    },
+    "split": {
+      "n": 30,
+      "p50_ms": 2521,
+      "p95_ms": 14669
+    },
+    "time_to_first_status_ms": {
+      "n": 30,
+      "p50_ms": 1,
+      "p95_ms": 1
+    },
+    "tokenize": {
+      "n": 30,
+      "p50_ms": 0,
+      "p95_ms": 0
+    },
+    "total": {
+      "n": 30,
+      "p50_ms": 67068,
+      "p95_ms": 188453
+    },
+    "xref": {
+      "n": 30,
+      "p50_ms": 0,
+      "p95_ms": 0
+    }
+  },
+  "percentile_method": "nearest-rank ceil(p*n)",
+  "requests": [
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 454.169,
+      "id": "alqac_0014"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 465.098,
+      "id": "civ-cmp-004"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 469.358,
+      "id": "civ-ev-003"
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 464.173,
+      "id": "e1-001"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 856.869,
+      "id": "civ-conv02#1"
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 453.566,
+      "id": "v2-par-028"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 444.837,
+      "id": "civ-ver-004"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 445.558,
+      "id": "alqac_0107"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 441.695,
+      "id": "civ-cmp-008"
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 1222.089,
+      "id": "civ-ev-010"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 467.661,
+      "id": "e1-002"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 423.761,
+      "id": "civ-conv02#2"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 429.867,
+      "id": "v2-par-029"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 856.424,
+      "id": "civ-ver-005"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 445.964,
+      "id": "alqac_0120"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 446.255,
+      "id": "civ-cmp-009"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 457.304,
+      "id": "civ-ev-013"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 1209.147,
+      "id": "e1-003"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 457.854,
+      "id": "civ-conv02#3"
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 439.535,
+      "id": "w1-un-os-06"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 853.646,
+      "id": "civ-ver-006"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 434.003,
+      "id": "alqac_0154"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 482.168,
+      "id": "civ-cmp-010"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 519.059,
+      "id": "civ-ev-014"
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 1126.675,
+      "id": "e1-005"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 438.713,
+      "id": "civ-conv06#1"
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 492.658,
+      "id": "w2-par-002"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 430.547,
+      "id": "civ-ver-013"
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 543.926,
+      "id": "alqac_0201"
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error": null,
+      "first_status_ms": 498.816,
+      "id": "civ-cmp-011"
+    }
+  ],
+  "run": "week4-latency",
+  "rung": "V0",
+  "slow_ids": [],
+  "stage_cache": false,
+  "threshold_ms": 3000,
+  "warm_up": {
+    "error": null,
+    "first_status_ms": 1009.64,
+    "id": "alqac_0014"
+  }
+}
