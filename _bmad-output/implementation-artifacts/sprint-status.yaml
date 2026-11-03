@@ -66,6 +66,7 @@ development_status:
   epic-3: in-progress
   3-1-model-ports-adapters-week-2-model-selection: review
   3-2-rungconfig-presets-prompt-files-config-hash: review
+  # 3-3c code is reviewed; the week-4 runbook is paused (owner 2026-11-03, machine RAM limits): re-run latency (30) + gate (git_commit provenance), then report + drop (pause 3). Details in deferred-work.md and the 3.3c spec Design Notes.
   3-3-v0-pipeline-end-to-end-article-mode-scoring-week-4-checkpoin: review
   3-4-layout-selection-question-date-window-domain-filter: backlog
   3-5-hybrid-retrieval-bm25-validation: backlog

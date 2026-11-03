@@ -292,7 +292,7 @@ Bootstrap resampling for retrieval is by cluster, because the effective sample i
 ### E3. Latency measurement (PRD NFR-2)
 
 - **Per-stage timings** in `usage.timings_ms` and the pipeline log, monotonic server clock: `lang_check, split, tokenize` (word segmentation), `embed` (query embedding), `qdrant, hydrate, xref, rerank, gate (B-thr only), context, generate_ttft` (time to first token of the generator, measured on the provider stream even though answer text is never streamed to the client), `generate` (total generation), `ground, compose, total` (end to end), plus `tokens_in`/`tokens_out` per LLM stage and `cache_hit`. The time to the first `status` event is logged as well.
-- **Method:** sequential requests (concurrency 1) against the deployed Cloud Run backend, stage cache off, at least 100 requests, UTC time recorded (DeepSeek peak hours matter). Failed and degraded requests are counted and excluded from the percentiles. Report p50, p90 and p95.
+- **Method:** sequential requests (concurrency 1) against the deployed Cloud Run backend, stage cache off, at least 30 requests (owner 2026-11-03: reduced from 100), UTC time recorded (DeepSeek peak hours matter). Failed and degraded requests are counted and excluded from the percentiles. Report p50, p90 and p95.
 - **Cold start** is measured separately: scale to zero, then time `/healthz` and the first status event, about 10 times. It is not part of p50 or p95.
 - **Targets** are set from the week-4 measurement. Until then p50 ≤ 20 s is the initial assumption and there is no p95 target. A back-of-the-envelope sum of the stages gives about 12 s `[ASSUMPTION: unmeasured]`.
 - A per-Rung table of Δ latency, Δ tokens and Δ USD is produced by `eval/cost_latency.py` (SM-9).

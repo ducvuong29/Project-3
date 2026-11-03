@@ -13,4 +13,4 @@ members = ["api"]
 
 [tool.pytest.ini_options]
 # Lets one pytest run span api/tests and eval/tests (the nearer api/ and eval/ configs win otherwise).
-pythonpath = ["api"]
+pythonpath = ["api", "eval/tools"]

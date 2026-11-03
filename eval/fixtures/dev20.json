@@ -1,0 +1,30 @@
+{
+  "count": 20,
+  "ids": [
+    "alqac_0014",
+    "civ-cmp-004",
+    "civ-ev-003",
+    "e1-001",
+    "civ-conv02#1",
+    "v2-par-028",
+    "civ-ver-004",
+    "alqac_0107",
+    "civ-cmp-008",
+    "civ-ev-010",
+    "e1-002",
+    "civ-conv02#2",
+    "v2-par-029",
+    "civ-ver-005",
+    "alqac_0120",
+    "civ-cmp-009",
+    "civ-ev-013",
+    "e1-003",
+    "civ-conv02#3",
+    "w1-un-os-06"
+  ],
+  "selection_rule": "Civil-Family answerable Dev items sorted by id, round-robin across question_type; first 20",
+  "source": {
+    "git_blob_sha1": "17f0a26307a777866c10e1bf893f785ca27526ef",
+    "path": "work/questions/eval_v2/dev.json"
+  }
+}

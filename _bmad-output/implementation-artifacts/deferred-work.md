@@ -231,3 +231,15 @@
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-3a-v0-b0-pipeline-core.md`
   summary: Owner-approved planning edit — Story 3.3 epic ACs (epics.md ~2089/2093) say `meta.split_fallback=true`; the carrier is the `parts` event (`split_fallback`) plus `PipelineResult`, because `meta` precedes the split stage.
   evidence: 3.3a spec review finding 6; owner decision 2026-11-02 (carrier on `parts`). AGENTS.md makes planning-doc edits owner-only.
+- source_spec: none
+  summary: Story 3.7 — fix the live checker smoke `api/tests/test_live_smoke.py::test_openai_checker_live_structured_output_parses` (OpenAI `gpt-5.4-nano`), which fails locally with a real key; root cause not investigated.
+  evidence: Local full api suite on 2026-11-02 (after commit 221b5df): fails with and without that change; skipped in CI (no OpenAI key). V0/3.3c do not use the checker; owner deferred it to 3.7.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-3c-article-scorer-week-4-checkpoint.md`
+  summary: Owner-approved AC wording edit — the Story 3.3 epic AC for the Dev-527 gate assumes zero LLM calls, but 3.3c option (c) keeps V0's split call on every item; reword the AC so 0-LLM retrieval-only runs arrive with Story 4.3's stage cache.
+  evidence: 3.3c spec decisions (owner, 2026-11-02), "Zero-LLM gate: option (c)". AGENTS.md makes planning-doc edits owner-only.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-3c-article-scorer-week-4-checkpoint.md`
+  summary: Clarify "(not dev20)" in the latency fixture selection — `latency100.json`'s rule says "first 100 (not the dev20 slice)" yet its ids start with dev20's 20, so the rule text contradicts its own data.
+  evidence: 3.3c review finding BH-5 (maybe-false, medium unverified): if the owner meant a disjoint slice, latency should select 100 ids excluding dev20's; settle by asking the owner what "(not dev20)" means, then fix the slice + rule text + fixture or the wording.
+- source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-3c-article-scorer-week-4-checkpoint.md`
+  summary: Owner task — finish the week-4 runbook: re-run `latency` (30 requests) and re-run `gate` (provenance re-run with GIT_COMMIT) against the local backend, then `report` (before and after the drop, with exit codes) and the `drop_collection.py` step (pause 3). The story is done only when all four JSON artifacts + `week4-report-<date>.md` exist in `eval/runs/`.
+  evidence: Owner paused 2026-11-03 — the machine repeatedly hit memory limits (~1.1 GB free of 15.7) and the background reaper killed the backend and the latency run three times. 3 of 4 artifacts exist; `dev527-v0` needs the re-run because its `git_commit` is "unknown" (backend ran without GIT_COMMIT). DATABASE_URL now uses the IPv4 pooler (owner-approved 2026-11-03). Backend needs GIT_COMMIT set from `git rev-parse HEAD`; EVAL_JWT is re-minted before each step (1-hour lifetime).
