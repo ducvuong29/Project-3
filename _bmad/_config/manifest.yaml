@@ -1,27 +1,36 @@
 installation:
-  version: 6.12.2
+  version: 6.12.4
   installDate: 2026-10-13T14:27:37.080Z
-  lastUpdated: 2026-10-13T14:27:37.080Z
+  lastUpdated: 2026-11-03T14:26:56.671Z
   installShims: false
 modules:
   - name: core
-    version: 6.12.2
+    version: 6.12.4
     installDate: 2026-10-13T14:27:35.207Z
-    lastUpdated: 2026-10-13T14:27:37.067Z
+    lastUpdated: 2026-11-03T14:26:56.659Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmm
-    version: 6.12.2
+    version: 6.12.4
     installDate: 2026-10-13T14:27:35.488Z
-    lastUpdated: 2026-10-13T14:27:37.069Z
+    lastUpdated: 2026-11-03T14:26:56.661Z
     source: built-in
     npmPackage: null
     repoUrl: null
+  - name: cis
+    version: v0.3.2
+    installDate: 2026-10-13T14:27:36.776Z
+    lastUpdated: 2026-11-03T14:26:56.664Z
+    source: external
+    npmPackage: bmad-creative-intelligence-suite
+    repoUrl: https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
+    channel: pinned
+    sha: 97298b22fee1c7e482710d3a8414adb5cfccccd9
   - name: tea
     version: v1.27.2
     installDate: 2026-10-13T14:27:36.605Z
-    lastUpdated: 2026-10-13T14:27:37.072Z
+    lastUpdated: 2026-11-03T14:26:56.666Z
     source: external
     npmPackage: bmad-method-test-architecture-enterprise
     repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
@@ -30,21 +39,12 @@ modules:
   - name: bmad-loop
     version: v0.13.2
     installDate: 2026-10-13T14:27:36.703Z
-    lastUpdated: 2026-10-13T14:27:37.077Z
+    lastUpdated: 2026-11-03T14:26:56.671Z
     source: external
     npmPackage: null
     repoUrl: https://github.com/bmad-code-org/bmad-loop
     channel: stable
     sha: 4a5c45390ff46c0fc28d316004ffe0ed7c8eea60
-  - name: cis
-    version: v0.3.2
-    installDate: 2026-10-13T14:27:36.776Z
-    lastUpdated: 2026-10-13T14:27:37.080Z
-    source: external
-    npmPackage: bmad-creative-intelligence-suite
-    repoUrl: https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite
-    channel: pinned
-    sha: 97298b22fee1c7e482710d3a8414adb5cfccccd9
 ides:
   - claude-code
   - codex
