@@ -244,8 +244,8 @@
   summary: Owner task — after Story 3.5 Phase B, run `drop_collection.py --version live --layout fixed --tokenizer word` (pause 3), then re-run `report --date 2026-11-03 --build-exit 0 --drop-exit <code>`.
   evidence: Latency (30), gate provenance re-run and the pre-drop report finished 2026-11-03/04 (all four JSON artifacts + `week4-report-2026-11-03.md` in `eval/runs/`; see the 3.3c spec "Runbook completion"). The drop waits because the 3.5 spec (decision 2026-11-03) re-runs V0 on `live__fixed__word` in Phase B.
 - source_spec: `F:/RAG/_bmad-output/implementation-artifacts/spec-3-3c-article-scorer-week-4-checkpoint.md`
-  summary: Runbook env fixes — `.env` line `DEEPSEEK_API_KEY =...` has a space so shell `source` does not export it; the cloud anon key (needed to re-mint EVAL_JWT) is not in `.env`; `JINA_API_KEY` is absent; `eval/README.md` points to `/readyz` but the backend exposes only `/healthz`.
-  evidence: Observed while running the week-4 runbook 2026-11-03/04; worked around in-session (key parsed separately, anon key taken from the Supabase publishable-keys listing, `/healthz` used).
+  summary: Runbook gaps — no checked-in step to re-mint `EVAL_JWT` (password grant with `SUPABASE_DEV_ANON_KEY`, which holds the single cloud project's anon key); `JINA_API_KEY` is absent (owner key; V0 does not need it, rerank does from 3.6).
+  evidence: Observed while running the week-4 runbook 2026-11-03/04; the mint script lived only in the session scratchpad. The `.env` `DEEPSEEK_API_KEY =` stray space was fixed locally 2026-11-04.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-4-layout-selection-question-date-window-domain-filter.md`
   summary: Existing dev527 V0 run records unknown source revision and must not be used as reproducible confirmatory evidence without a provenance-valid rerun.
