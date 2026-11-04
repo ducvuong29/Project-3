@@ -116,6 +116,11 @@ context:
 - Phase B is pending under the approved two-phase decision. No live validation or paid V3/V0 runs were executed. The story cannot be marked done until the owner-paused runbook produces and commits the required live artifacts.
 - Review patches completed: fallback merge scores now use the same RRF contribution units while V0/raw search behavior stays unchanged; gate rejects within-run provenance drift and cross-rung commit/corpus-date mismatches. Distinct per-Part sparse evidence and varied-length/multi-term BM25 regressions added. Targeted 111 tests passed; deliberately reusing the first sparse vector and forcing b=0 each failed the new regressions as expected.
 
+- Phase B live log 2026-11-04/05 (owner-approved V3 only; V0 not started):
+  - BM25 validation at ce8205f: exit 0, agreement 1.0 (`eval/runs/bm25-validate-2026-11-04.json`), after Story 3.5a.
+  - V3 run 1 at d4e3c4d: exit 0 but 346/484 failed (1 `generation_failed`, then 345 `http 500: internal` = "ask pipeline is not configured", cause not logged); 138 alqac items scored (~100k DeepSeek tokens). Not reproducible offline (200 pooler connects, 400 service builds OK); likely a transient outage. Artifact kept outside the repo; not usable. Fix 75e552d: the cause is now logged and `hybrid_gate run` aborts after 10 consecutive failures (exit 4).
+  - V3 run 2 at 75e552d: no failures in the backend log (~333 requests, all 200) but the orchestrator launched it under a 30-minute background-task limit, which killed it before the artifact was written. No artifact, no exit code; tokens for ~333 items spent. Next run must use a background timeout of at least 2 h and a fresh JWT (~1 h lifetime), and the run took ~5.4 s/item (vs ~2.2 s in run 1), so watch the JWT expiry.
+
 ## Spec Change Log
 
 ## Review Triage Log
