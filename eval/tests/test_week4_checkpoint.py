@@ -311,6 +311,12 @@ def _has_key(value, key: str) -> bool:
     return False
 
 
+def test_request_rung_defaults_to_v0_and_can_be_overridden():
+    item = {"question": "Câu hỏi", "question_date": "2025-06-01"}
+    assert week4._body(item, debug=True)["rung"] == "V0"
+    assert week4._body(item, debug=True, rung="V3")["rung"] == "V3"
+
+
 def _has_diacritics(value: str) -> bool:
     return (
         "đ" in value

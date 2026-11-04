@@ -77,3 +77,114 @@ Supabase/Qdrant project, not the deployed service.
 The no-diacritics fixture is the only checked-in file with question text: it is
 diacritic-stripped text of self-written Dev items with `-nd` ids and the
 original gold. `dev20.json` and `latency30.json` carry Dev ids only (FR-30).
+
+## Hybrid gate & BM25 validation runbook (Story 3.5)
+
+Phase A is offline code, tests and the generated `fixtures/bm25-queries.json`
+id list. Phase B is this owner-run live session. Phase A alone leaves the story
+at **review**; it is **done** only after the three final artifacts below are
+committed. No test or fixture generation command calls a model or the cloud.
+
+Use the week-4 preconditions above: exported `.env` values, `EVAL_JWT`, the
+local backend running with `APP_ENV=prod`, and the seed already built. Both
+`live__article_bc__word` and `live__fixed__word` must still exist. **Run this
+before the week-4 “drop fixed” step**; drop fixed only after both 3.3c and 3.5
+have finished. Do not rebuild, upload, delete or retire documents during this
+session: IDF uses all collection points, and the DB snapshot and Qdrant are not
+one transaction. Set the backend's `GIT_COMMIT` to the actual implementation
+commit (`git rev-parse HEAD`) before starting it. The comparison refuses
+`git_commit=unknown`. Keep the same date for validation and both gate runs.
+
+PowerShell examples below run from the repository root after environment
+export; the tools never source `.env`. The backend must receive `GIT_COMMIT`
+and `APP_ENV=prod` in its own shell too:
+
+```powershell
+$env:PYTHONUTF8 = '1'
+$DATE = Get-Date -Format 'yyyy-MM-dd'
+$env:GIT_COMMIT = git rev-parse HEAD
+uv run --locked --project api python scripts/validate_bm25.py make-fixture
+```
+
+The deterministic fixture holds exactly 100 distinct Dev ids, selected from
+all Dev items sorted by id, round-robin across `question_type`, taking the
+first 100. It records the canonical-LF source blob SHA and contains no question
+text. The validator resolves the ids against Dev and checks this SHA.
+
+**Owner pause before the live validation step.** This step reads only: DB
+SELECTs, Qdrant `count` and `search`; no embedding, split or other model call.
+The session is read-only in Postgres. The validator records collection point
+counts (`count_all`, `count_ready`) and loaded chunk row count. It refuses
+before any search unless all three agree (at least 10 chunks), preventing
+staging or retired points from silently changing IDF. Do not remove points to
+make this condition pass without investigating the ingest state.
+
+```powershell
+uv run --locked --project api python scripts/validate_bm25.py validate --collection live__article_bc__word --date $DATE
+$BM25_EXIT = $LASTEXITCODE
+```
+
+Exit **0** means agreement passes; **1** means below criterion, with the JSON
+still written. Record either exit and inspect the result before continuing.
+Exit **2** is a precondition/input failure and **4** means unavailable: stop,
+fix the problem and repeat the read-only validation. The artifact is
+`runs/bm25-validate-<date>.json`, with all 100 fixture ids, per-query agreement,
+overall mean, pass flag, the registered criterion text, stored k1/b/avgdl and
+recomputed avgdl, both rankings/scores on each diverging query, and tie flags.
+
+Registered criterion: per query = share of positions 1–10 holding the same
+chunk id in Qdrant and bm25s; overall = mean over scored queries; pass iff
+overall ≥ 0.95. Diff rows flag positions whose bm25s scores tie within 1e-6
+relative, but ties still count as disagreement. All-OOV queries are counted in
+`n_skipped_oov` and excluded from the mean; if none are scored, the result
+cannot pass. Missing top-10 positions count as disagreements. The reference
+is real `bm25s==0.3.13`, `method="lucene"`, no stemming/stopword removal, over
+stored term counts expanded to integer token ids. Query terms are unique ids
+with weight 1.0 from the same tokenizer and SELECT-only lookup as the pipeline.
+No domain or date filter is applied; the mandatory ready filter remains.
+Stored avgdl can drift after uploads; it is reported separately from bm25s's
+recomputed value and is never updated by validation. No parameter is tuned.
+
+**Owner pause before the paid V3 run.** The run pays for the split pass and
+query embeddings. It uses all answerable Dev items across all domains; items
+without article gold are counted as unanswerable and skipped by the shared
+week-4 scorer. Test items are never loaded.
+
+```powershell
+uv run --locked --project api python eval/tools/hybrid_gate.py run --rung V3 --date $DATE
+$V3_EXIT = $LASTEXITCODE
+```
+
+Inspect `runs/hybrid-gate-v3-<date>.json`, including failed ids, point count,
+source SHA and git commit. **Owner pause again before the paid V0 re-run.**
+V0 must run in this same session; do not reuse the week-4 artifact. The V0
+split pass adds approximately 470k DeepSeek tokens, plus query embeddings.
+
+```powershell
+uv run --locked --project api python eval/tools/hybrid_gate.py run --rung V0 --date $DATE
+$V0_EXIT = $LASTEXITCODE
+uv run --locked --project api python eval/tools/hybrid_gate.py compare --date $DATE
+```
+
+`run`/`compare`: exit **0** success, **2** invalid input/missing or incompatible
+artifacts, **4** unavailable. Failed requests are recorded separately; inspect
+`n_failed` even on exit 0. Each run sends `POST /v1/ask` with its named rung,
+`stop_after=retrieve`, `debug=true`, `stage_cache=false`, scope all, no domain
+narrowing. Article-mode `retrieval_metrics(k=5)` is the scorer. The report
+records Recall@5/MRR, point count and total sparse non-zeros from `chunk_terms`,
+and nearest-rank p50/p95 of `final.usage.timings_ms.qdrant` (includes the 3.4
+collection-existence check). Paired V3-minus-V0 deltas use shared successfully
+scored item ids and report mean ΔRecall@5/ΔMRR and win/loss/tie counts; unpaired
+ids remain visible. There is no significance test and no SM-4 gate.
+
+V3 bundles article_bc chunking, breadcrumb, BM25 sparse leg, RRF, word
+segmentation and the date window; no gain is attributed to any single
+component. Segmentation is not isolated (`V2_syl` removed 2026-10-30); rerank is
+not measured at `stop_after=retrieve`. Defaults k1=1.2, b=0.75, rrf_k=60 are
+recorded, with no tuning in this story.
+
+Review and commit `runs/bm25-validate-<date>.json` and
+`runs/hybrid-gate-<date>.{json,md}` with the real git commits and the same date
+(retain the two per-rung inputs for reproducibility). Record the live step exit
+codes in the implementation record. Only then may the week-4 “drop fixed” step
+run, with its own owner pause.

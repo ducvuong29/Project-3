@@ -170,6 +170,10 @@ def test_rung_config_is_frozen(registry):
             "layout=none requires",
         ),
         (
+            lambda data: data["V3"].update(rrf_k=0),
+            "is invalid",
+        ),
+        (
             lambda data: data["V3"].update(sparse="off"),
             "fusion=rrf requires",
         ),

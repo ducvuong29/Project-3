@@ -33,6 +33,7 @@ from rag.chunks import PostgresChunkStore
 from rag.config import config_hash
 from rag.domains import corpus_as_of
 from rag.pipeline import PipelineEnv, PipelinePorts
+from rag.query_terms import PostgresTermLookup
 from rag.tokens import TokenCounter
 
 logger = logging.getLogger(__name__)
@@ -92,6 +93,7 @@ def build_ask_services(
             generator=registry.resolve("generator", environ),
             chunks=PostgresChunkStore(conn),
             counter=counter,
+            terms=PostgresTermLookup(conn),
         )
     except Exception:
         conn.close()

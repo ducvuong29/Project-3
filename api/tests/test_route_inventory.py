@@ -31,6 +31,7 @@ from app.main import create_app
 from config.settings import load_settings
 from rag import upload
 from rag.chunks import InMemoryChunkStore
+from rag.query_terms import InMemoryTermLookup
 from rag.pipeline import PipelinePorts
 from test_auth_guards import ISSUER, SUPABASE_URL, StubKeys, with_role
 from test_pipeline import (
@@ -224,6 +225,7 @@ def _ask_probe() -> Probe:
         generator=ScriptedGenerator([SPLIT_ONE, EMPTY_CLAIMS]),
         chunks=InMemoryChunkStore(),
         counter=ConstantCounter(1),
+        terms=InMemoryTermLookup(),
     )
     return Probe(
         "POST",

@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable, Iterable, Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from typing import Any, Literal, Protocol
 from uuid import UUID, uuid4
@@ -67,6 +67,7 @@ from rag.ports import (
 )
 from rag.prompts import PromptDocument, build, document_block, load_prompt
 from rag.retrieval_filter import build_filter
+from rag.query_terms import TermLookup, sparse_query
 from rag.structured import ParseFailure, generate_structured
 from rag.text import nfc
 from rag.tokens import TokenCounter
@@ -134,6 +135,7 @@ class PipelinePorts:
     generator: Generator
     chunks: ChunkStore
     counter: TokenCounter
+    terms: TermLookup
 
 
 @dataclass(frozen=True)
@@ -685,9 +687,27 @@ class PipelineRun:
         stages.append("retrieve")
         if config.features.split_parts:
             yield status(Step.retrieve)
+        tokenize_start = clock()
+        try:
+            sparse_vectors = (
+                sparse_query([part.text for part in parts], config.tokenizer, ports.terms)
+                if config.sparse == "bm25" else [None] * len(parts)
+            )
+        except Exception:
+            marks["tokenize"] = _ms(clock() - tokenize_start)
+            compose_start = clock()
+            yield from finish(
+                compose_start,
+                error_event(ErrorCode.internal, MESSAGES_VI[ApiErrorCode.internal], retryable=True),
+                error_code=ErrorCode.internal,
+                failed_stage="retrieve",
+            )
+            return
+        if config.sparse == "bm25":
+            marks["tokenize"] = _ms(clock() - tokenize_start)
         embed_start = clock()
         try:
-            vectors = ports.embedder.embed([part.text for part in parts])
+            vectors = ports.embedder.embed([part.text for part in parts]) if config.dense else [None] * len(parts)
         except Exception:
             marks["embed"] = _ms(clock() - embed_start)
             compose_start = clock()
@@ -702,9 +722,10 @@ class PipelineRun:
                 failed_stage="retrieve",
             )
             return
-        marks["embed"] = _ms(clock() - embed_start)
+        if config.dense:
+            marks["embed"] = _ms(clock() - embed_start)
         try:
-            pairs = list(zip(parts, vectors, strict=True))
+            pairs = list(zip(parts, vectors, sparse_vectors, strict=True))
         except Exception:
             compose_start = clock()
             yield from finish(
@@ -721,12 +742,14 @@ class PipelineRun:
 
         union: dict[UUID, Hit] = {}
         qdrant_ms = marks["qdrant"]
-        for part, vector in pairs:
+        for part, vector, sparse_vector in pairs:
+            if vector is None and sparse_vector is None:
+                continue
             query = SearchQuery(
                 collection=collection,
                 dense_vec=vector,
-                sparse_vec=None,
-                fusion="none",
+                sparse_vec=sparse_vector,
+                fusion="rrf" if vector is not None and sparse_vector is not None else "none",
                 rrf_k=config.rrf_k,
                 filter=build_filter(config, ask.question_date, ask.domain),
                 limit_per_leg=config.retrieve_top_k,
@@ -766,7 +789,11 @@ class PipelineRun:
                 )
                 return
             qdrant_ms += _ms(clock() - search_start)
-            for hit in found:
+            for rank0, hit in enumerate(found):
+                # A missing leg still contributes one RRF rank score when the
+                # configured retrieval is hybrid; raw cosine is not comparable.
+                if config.fusion == "rrf" and query.fusion == "none":
+                    hit = replace(hit, score=1 / (config.rrf_k + rank0))
                 existing = union.get(hit.chunk_id)
                 if existing is None or hit.score > existing.score:
                     union[hit.chunk_id] = hit

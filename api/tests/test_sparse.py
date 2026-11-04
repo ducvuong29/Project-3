@@ -28,6 +28,7 @@ def test_average_length_document_reduces_to_the_textbook_form() -> None:
 def test_query_vector_is_unique_term_ids_at_one() -> None:
     assert query_vector([5, 5, 7]) == {5: 1.0, 7: 1.0}
     assert query_vector([]) == {}
+    assert list(query_vector([7, 3, 7]).items()) == [(3, 1.0), (7, 1.0)]
 
 
 def test_avgdl_zero_gives_zero_weights_and_empty_document_vector() -> None:

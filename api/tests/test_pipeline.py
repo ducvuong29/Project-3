@@ -28,6 +28,7 @@ from rag.contracts import (
 )
 from rag.messages_vi import MESSAGES_VI, PIPELINE_VI
 from rag.model_ports import GenerateResult
+from rag.query_terms import InMemoryTermLookup
 from rag.pipeline import PipelineEnv, PipelinePorts, run_pipeline
 from rag.prompts import PromptDocument, document_block
 from rag.ports import Hit, PointPayload
@@ -247,6 +248,7 @@ def run_case(
     stop_after: StopAfter | None = None,
     corpus_version: str = "live",
     index_version: str = "live",
+    terms=None,
 ):
     config = config or make_config("V0")
     chunks = chunks or []
@@ -273,6 +275,7 @@ def run_case(
         generator=generator,
         chunks=store,
         counter=counter,
+        terms=terms if terms is not None else InMemoryTermLookup(),
     )
     clock = _clock()
     run = run_pipeline(ask, ports, env, clock=lambda: next(clock))
@@ -1258,6 +1261,7 @@ def test_result_is_unavailable_until_the_stream_is_exhausted() -> None:
         ),
         chunks=InMemoryChunkStore([chunk]),
         counter=ConstantCounter(1),
+        terms=InMemoryTermLookup(),
     )
     clock = _clock()
     run = run_pipeline(ask, ports, ENV, clock=lambda: next(clock))
@@ -1336,7 +1340,7 @@ def test_pipeline_filters_highest_cosine_before_top_k(excluded):
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, idx, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([good, bad]), ConstantCounter(1)), ENV)
+            InMemoryChunkStore([good, bad]), ConstantCounter(1), InMemoryTermLookup()), ENV)
         events = list(run)
         validate_stream(events)
         assert [hit.chunk_id for hit in run.result.hits] == [good.chunk_id]
@@ -1457,7 +1461,7 @@ def test_first_status_precedes_slow_collection_readiness(split_parts):
         return False
     index.collection_exists = Mock(side_effect=slow_missing_collection)
     run = run_pipeline(make_ask(config), PipelinePorts(FakeEmbedder(4), index, generator,
-        InMemoryChunkStore(), ConstantCounter(1)), ENV, clock=lambda: elapsed[0])
+        InMemoryChunkStore(), ConstantCounter(1), InMemoryTermLookup()), ENV, clock=lambda: elapsed[0])
     meta = next(run)
     first_status = next(run)
     assert first_status.type == 'status'
@@ -1506,7 +1510,7 @@ def test_v3_retrieval_uses_historical_question_date_instead_of_env_today():
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, index, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([historical, current]), ConstantCounter(1)), ENV)
+            InMemoryChunkStore([historical, current]), ConstantCounter(1), InMemoryTermLookup()), ENV)
         events = list(run)
         validate_stream(events)
         assert events[0].question_date == historical_date
@@ -1540,12 +1544,148 @@ def test_v0_domain_filter_retains_expired_and_future_documents():
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, index, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([expired, future, other_domain]), ConstantCounter(1)), ENV)
+            InMemoryChunkStore([expired, future, other_domain]), ConstantCounter(1), InMemoryTermLookup()), ENV)
         events = list(run)
         validate_stream(events)
         expected = {expired.chunk_id, future.chunk_id}
         assert {hit.chunk_id for hit in run.result.hits} == expected
         assert {chunk.chunk_id for event in events if event.type == 'debug'
                 for chunk in event.chunks} == expected
+    finally:
+        index._client.close()
+
+
+@pytest.mark.parametrize("name", ["V0", "V3"])
+def test_hybrid_config_uses_one_query_api_call_per_part_on_its_collection(name):
+    from unittest.mock import Mock
+    from qdrant_client import models
+    from adapters.search_index.fake import FakeSearchIndex
+    from rag.ports import CollectionSpec, IndexPoint, SparseVector
+    from rag.text import tokenize
+
+    chunk = make_chunk()
+    vocab = {term: num for num, term in enumerate(sorted(set(
+        tokenize(VI_QUESTION, "word") + tokenize(VI_QUESTION_2, "word"))))}
+    terms = Mock(wraps=InMemoryTermLookup({"word": vocab}))
+    index = FakeSearchIndex()
+    try:
+        for layout in ("fixed", "article_bc"):
+            collection = f"live__{layout}__word"
+            index.ensure_collection(CollectionSpec(collection, 4))
+            index.upsert(collection, [IndexPoint(chunk.chunk_id, (1., 0., 0., 0.),
+                SparseVector(tuple(vocab.values()), (1.,) * len(vocab)), make_hit(chunk).payload)])
+        index.search = Mock(wraps=index.search)
+        index._client.query_points = Mock(wraps=index._client.query_points)
+        config = make_config(name)
+        # The request label intentionally differs from V3's config: legs use fields only.
+        ask = make_ask(config, stop_after=StopAfter.retrieve)
+        assert ask.rung is Rung.V0
+        run = run_pipeline(ask, PipelinePorts(FakeEmbedder(4), index,
+            ScriptedGenerator([SPLIT_TWO]), InMemoryChunkStore([chunk]), ConstantCounter(1), terms), ENV)
+        events = list(run)
+        validate_stream(events)
+        assert events[-1].type == "final"
+        assert index.search.call_count == index._client.query_points.call_count == 2
+        for call in index._client.query_points.call_args_list:
+            assert call.args == (f"live__{config.layout}__word",)
+            if name == "V3":
+                legs = call.kwargs["prefetch"]
+                assert [leg.using for leg in legs] == ["dense", "sparse_bm25"]
+                assert legs[0].filter == legs[1].filter == call.kwargs["query_filter"]
+                assert isinstance(call.kwargs["query"], models.RrfQuery)
+                assert call.kwargs["query"].rrf.k == 60
+            else:
+                assert "prefetch" not in call.kwargs
+                assert call.kwargs["using"] == "dense"
+        if name == "V3":
+            terms.lookup.assert_called_once_with("word", set(vocab))
+        else:
+            terms.lookup.assert_not_called()
+    finally:
+        index._client.close()
+
+
+def test_sparse_lookup_failure_is_internal_retrieve_before_any_search():
+    from unittest.mock import Mock
+    terms = Mock()
+    terms.lookup.side_effect = RuntimeError("database down")
+    case = run_case(config=make_config("V3"), generator=ScriptedGenerator([SPLIT_ONE]), terms=terms)
+    terminal = case.events[-1]
+    assert terminal.type == "error" and terminal.code is ErrorCode.internal and terminal.retryable
+    assert "claim" not in case.types
+    assert case.result.failed_stage == "retrieve"
+    assert case.result.timings.tokenize > 0
+    assert case.index.queries == []
+
+
+def test_all_oov_falls_back_to_dense_without_an_error_or_extra_frame():
+    case = run_case(config=make_config("V3"), generator=ScriptedGenerator([SPLIT_ONE]),
+                    stop_after=StopAfter.retrieve)
+    assert case.events[-1].type == "final" and "error" not in case.types
+    assert len(case.index.queries) == 1
+    query = case.index.queries[0]
+    assert query.dense_vec is not None and query.sparse_vec is None and query.fusion == "none"
+    assert case.result.timings.tokenize > 0
+
+
+def test_sparse_only_config_never_calls_embedder():
+    from unittest.mock import Mock
+    embedder = Mock()
+    terms = InMemoryTermLookup({"syllable": {"người": 7}})
+    case = run_case(config=make_config("V3", dense=False, fusion="none", tokenizer="syllable"),
+        generator=ScriptedGenerator([SPLIT_ONE]), terms=terms, embedder=embedder,
+        stop_after=StopAfter.retrieve)
+    embedder.embed.assert_not_called()
+    query = case.index.queries[0]
+    assert query.dense_vec is None and query.sparse_vec.indices == (7,) and query.fusion == "none"
+    assert case.result.timings.embed == 0
+
+
+@pytest.mark.parametrize("rrf_k", [10, 60])
+def test_mixed_known_and_oov_parts_merge_in_rrf_units(rrf_k):
+    known, other = make_chunk(), make_chunk()
+    index = RecordingIndex([
+        [make_hit(known, 2 / rrf_k)],
+        [make_hit(other, .99), make_hit(known, .8)],
+    ])
+    case = run_case(config=make_config("V3", tokenizer="syllable", rrf_k=rrf_k),
+        generator=ScriptedGenerator([split_json(("p1", "đã biết"), ("p2", "xa lạ"))]),
+        chunks=[known, other], index=index,
+        terms=InMemoryTermLookup({"syllable": {"đã": 7}}), stop_after=StopAfter.retrieve)
+    assert [query.fusion for query in index.queries] == ["rrf", "none"]
+    assert index.queries[1].sparse_vec is None
+    assert [hit.chunk_id for hit in case.result.hits] == [known.chunk_id, other.chunk_id]
+    assert [hit.score for hit in case.result.hits] == pytest.approx([2 / rrf_k, 1 / rrf_k])
+
+
+def test_each_parts_sparse_vector_recovers_distinct_evidence_outside_dense_pool():
+    from unittest.mock import Mock
+    from adapters.search_index.fake import FakeSearchIndex
+    from rag.ports import CollectionSpec, IndexPoint, SearchQuery, SparseVector
+
+    first, second, distractor, runner_up = [make_chunk() for _ in range(4)]
+    index = FakeSearchIndex()
+    collection = "live__article_bc__word"
+    vector = [1., 0., 0., 0.]
+    try:
+        index.ensure_collection(CollectionSpec(collection, 4))
+        index.upsert(collection, [
+            IndexPoint(first.chunk_id, (-1., 0., 0., 0.), SparseVector((7,), (1.,)), make_hit(first).payload),
+            IndexPoint(second.chunk_id, (-.9, .1, 0., 0.), SparseVector((3,), (1.,)), make_hit(second).payload),
+            IndexPoint(distractor.chunk_id, tuple(vector), None, make_hit(distractor).payload),
+            IndexPoint(runner_up.chunk_id, (.9, .1, 0., 0.), None, make_hit(runner_up).payload),
+        ])
+        dense = index.search(SearchQuery(collection, dense_vec=vector, fusion="none", limit=2))
+        assert {hit.chunk_id for hit in dense} == {distractor.chunk_id, runner_up.chunk_id}
+        embedder = Mock()
+        embedder.embed.return_value = [vector, vector]
+        ask = make_ask(make_config("V3", retrieve_top_k=2), stop_after=StopAfter.retrieve)
+        run = run_pipeline(ask, PipelinePorts(embedder, index,
+            ScriptedGenerator([split_json(("p1", "thuế"), ("p2", "lương"))]),
+            InMemoryChunkStore([first, second, distractor, runner_up]), ConstantCounter(1),
+            InMemoryTermLookup({"word": {"thuế": 7, "lương": 3}})), ENV)
+        events = list(run)
+        validate_stream(events)
+        assert {hit.chunk_id for hit in run.result.hits} == {first.chunk_id, second.chunk_id, distractor.chunk_id}
     finally:
         index._client.close()

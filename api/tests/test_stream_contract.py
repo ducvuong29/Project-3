@@ -45,6 +45,7 @@ from rag.contracts import (
     validate_stream,
 )
 from rag.messages_vi import PIPELINE_VI
+from rag.query_terms import InMemoryTermLookup
 from rag.pipeline import PipelinePorts
 from test_auth_guards import (
     FORBIDDEN,
@@ -506,6 +507,7 @@ def _harness(
                 generator=generator if generator is not None else ScriptedGenerator(),
                 chunks=InMemoryChunkStore(chunks),
                 counter=ConstantCounter(1),
+                terms=InMemoryTermLookup(),
             ),
             conn=corpus_conn,
         )

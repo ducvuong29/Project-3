@@ -257,10 +257,10 @@ def make_fixtures(
 # --------------------------------------------------------------------------- #
 # Request/response helpers
 # --------------------------------------------------------------------------- #
-def _body(item: Mapping[str, Any], *, debug: bool, stop_after: str | None = None) -> dict:
+def _body(item: Mapping[str, Any], *, debug: bool, stop_after: str | None = None, rung: str = "V0") -> dict:
     body: dict[str, Any] = {
         "question": item["question"],
-        "rung": "V0",
+        "rung": rung,
         "debug": debug,
         "stage_cache": False,
     }
@@ -406,6 +406,8 @@ def run_retrieval(
     date: str,
     mode: str,
     run_name: str,
+    rung: str = "V0",
+    include_per_query: bool = False,
 ) -> dict:
     run: dict[str, list] = {}
     failed: list[dict] = []
@@ -417,7 +419,7 @@ def run_retrieval(
         qid = _item_id(item)
         if qid not in gold:
             continue
-        outcome = call(_body(item, debug=True, stop_after="retrieve"))
+        outcome = call(_body(item, debug=True, stop_after="retrieve", rung=rung))
         outcomes.append(outcome)
         reason = _failure_reason(outcome, stopped_after="retrieve", require_debug=True)
         if reason is not None:
@@ -434,6 +436,8 @@ def run_retrieval(
                 "stopped_after": _enum_value(final.stopped_after),
             }
         )
+        if include_per_query:
+            item_rows[-1]["qdrant_ms"] = final.usage.timings_ms.qdrant
 
     block = _score_block(run, {qid: gold[qid] for qid in run}, qid_types, mode)
     artifact = {
@@ -455,6 +459,9 @@ def run_retrieval(
         "llm_tokens_total": sum(row["llm_tokens"] for row in item_rows),
         "metrics": {MODE_LABELS[mode]: block},
     }
+    if include_per_query:
+        artifact["per_query"] = _per_query(run, {qid: gold[qid] for qid in run}, mode)
+    artifact["rung"] = rung
     _write_json(out_path, artifact)
     return artifact
 

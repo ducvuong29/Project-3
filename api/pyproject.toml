@@ -25,7 +25,9 @@ dependencies = [
 dev = [
     "pytest==9.1.1",
     "jsonschema==4.26.0",
+    "bm25s==0.3.13",
 ]
+validation = ["bm25s==0.3.13"]
 
 [tool.uv]
 package = false
