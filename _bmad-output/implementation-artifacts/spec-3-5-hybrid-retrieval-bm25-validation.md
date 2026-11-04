@@ -58,6 +58,11 @@ context:
 - **Registered criterion (strict):** per query = share of positions 1–10 holding the same chunk id in Qdrant and bm25s; overall = mean over scored queries; pass iff overall ≥ 0.95. Diff rows flag positions whose bm25s scores tie within 1e-6 relative, but ties still count as disagreement. The criterion text is written into the artifact verbatim.
 - Spec size (~3,300 tokens) accepted; no split.
 
+**Decisions (owner, 2026-11-04, renegotiated in Phase B):**
+- **V0 stays re-run (2026-11-03 decision kept).** Reusing the 3.3c artifact was considered and rejected: `dev527-v0-2026-11-03.json` stores no per-query rankings, so paired deltas cannot be computed from it.
+- **Rebuild `live__article_bc__word` before validation.** Live validation 1 (agreement 0.414) showed stored sparse weights were built with avgdl ≈ 122.19 while `corpus_versions.avgdl` = 211.86; the collection was rebuilt from Supabase (`rebuild_index.py`, no embedding calls). The first failing artifact is kept as `eval/runs/bm25-validate-2026-11-04-pre-rebuild.json` (diagnostic record).
+- **Phase B blocked on the IDF-staleness fix.** After the rebuild, agreement was 0.922: Qdrant's IDF statistics count stale point versions (`indexed_vectors_count` 9640 vs 5176 points; implied N ≈ 5744); rescoring with true N/n gives ≈ 0.998. The owner ordered a separate spec to fix this product bug first; Phase B resumes (re-validate, then V3 and V0 paid runs) only after that fix lands. The criterion (≥ 0.95) is not changed. The 0.922 artifact is kept as `eval/runs/bm25-validate-2026-11-04-stale-idf.json`; the post-fix re-run writes `bm25-validate-<date>.json`.
+
 </frozen-after-approval>
 
 ## Code Map
