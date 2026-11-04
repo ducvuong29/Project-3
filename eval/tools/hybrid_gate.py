@@ -2,7 +2,8 @@
 """Descriptive paired V3/V0 Dev retrieval gate through POST /v1/ask.
 
 ``run`` pays for split calls; pause for the owner before each rung. ``compare``
-is offline. Exit codes: 0 success, 2 precondition/input, 4 unavailable.
+is offline. Exit codes: 0 success, 2 precondition/input, 4 unavailable (including a
+run aborted after 10 consecutive failed items).
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ BUNDLE_DISCLAIMER = (
 )
 LATENCY_NOTE = "final.usage.timings_ms.qdrant includes the Story 3.4 collection existence check; nearest-rank ceil(p*n)."
 REGISTERED_DEFAULTS = {"k1": 1.2, "b": 0.75, "rrf_k": 60}
+MAX_CONSECUTIVE_FAILURES = 10
 
 
 def index_size(conn, index, collection: str) -> dict:
@@ -70,7 +72,8 @@ def run_gate(*, rung: str, call, date: str, backend_url: str, size: dict,
 
     artifact = week4.run_retrieval(call=checked_call, items=items, gold=gold,
         out_path=path, backend_url=backend_url, collection=COLLECTIONS[rung], date=date,
-        mode="article", run_name=f"hybrid-gate-{rung.lower()}", rung=rung, include_per_query=True)
+        mode="article", run_name=f"hybrid-gate-{rung.lower()}", rung=rung, include_per_query=True,
+        max_consecutive_failures=MAX_CONSECUTIVE_FAILURES)
     values = [row["qdrant_ms"] for row in artifact["items"] if row["qdrant_ms"] is not None]
     artifact.update({"scope": "all", "index_size": size,
         "query_latency": {"n": len(values), "p50_ms": week4.nearest_rank(values, .5),
@@ -183,6 +186,9 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
             artifact = run_gate(rung=args.rung, date=date, backend_url=args.base_url, size=size,
                 call=lambda body: stream_ask(client, body, jwt=jwt, eval_key=key))
         print(f"hybrid_gate: {args.rung} scored={artifact['n_scored']} failed={artifact['n_failed']}")
+        if artifact["aborted"]:
+            print(f"hybrid_gate: unavailable: aborted after {artifact['aborted']}", file=sys.stderr)
+            return 4
         return 0
     except week4._CliError as exc:
         print(f"hybrid_gate: {exc.code}: {exc}", file=sys.stderr)

@@ -1,6 +1,6 @@
 """Paired hybrid gate uses HTTP, existing scoring, and descriptive deltas only."""
 import json
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 import httpx
 import pytest
@@ -8,7 +8,7 @@ import pytest
 import hybrid_gate as hybrid
 import week4_checkpoint as week4
 from ask_client import stream_ask
-from test_week4_checkpoint import _chunk, _sse, _stop_after_events, _three_items
+from test_week4_checkpoint import _chunk, _dev_item, _sse, _stop_after_events, _three_items, _write
 
 DATE = "2026-11-04"
 
@@ -137,3 +137,59 @@ def test_cli_compare_is_offline_and_invalid_input_is_two(monkeypatch):
     compare.assert_called_once_with(date=DATE)
     assert hybrid.main(["run", "--rung", "V3", "--date", DATE], environ={}) == 2
     assert hybrid.main(["run", "--rung", "V2"], environ={}) == 2
+
+
+def run_with_failures(tmp_path, fail_flags):
+    evidence = [{"law_id": "91/2015/QH13", "article_id": "429", "file": "a.pdf",
+                 "start_page": 10, "end_page": 11}]
+    dev = _write(tmp_path / "dev.json", [_dev_item(f"q{i}", f"Câu {i}", evidence=evidence)
+                                         for i in range(len(fail_flags))])
+    seen = []
+    def handler(request):
+        flag = fail_flags[len(seen)]
+        seen.append(json.loads(request.content))
+        if flag:
+            return httpx.Response(500, json={"error": "internal"})
+        events = _stop_after_events([_chunk(1)])
+        events[0]["rung"] = "V3"
+        return httpx.Response(200, text=_sse(events), headers={"content-type": "text/event-stream"})
+    client = httpx.Client(transport=httpx.MockTransport(handler), base_url="http://ask.test")
+    return client, dev, seen
+
+
+def test_run_aborts_after_ten_consecutive_failures_and_writes_the_artifact(tmp_path):
+    client, dev, seen = run_with_failures(tmp_path, [True] * 12)
+    with client:
+        artifact = hybrid.run_gate(rung="V3", date=DATE, backend_url="http://ask.test",
+            call=lambda body: stream_ask(client, body, jwt="jwt", eval_key="key"),
+            size={"points": 1, "sparse_nonzeros": 1}, runs_dir=tmp_path, dev_path=dev)
+    assert len(seen) == 10
+    assert artifact["aborted"] == "10 consecutive failures" and artifact["n_failed"] == 10
+    written = json.loads((tmp_path / f"hybrid-gate-v3-{DATE}.json").read_text(encoding="utf-8"))
+    assert written["aborted"] == "10 consecutive failures" and len(written["failed"]) == 10
+
+
+def test_nine_failures_then_a_success_does_not_abort(tmp_path):
+    client, dev, seen = run_with_failures(tmp_path, [True] * 9 + [False])
+    with client:
+        artifact = hybrid.run_gate(rung="V3", date=DATE, backend_url="http://ask.test",
+            call=lambda body: stream_ask(client, body, jwt="jwt", eval_key="key"),
+            size={"points": 1, "sparse_nonzeros": 1}, runs_dir=tmp_path, dev_path=dev)
+    assert len(seen) == 10 and artifact["aborted"] is None
+    assert artifact["n_failed"] == 9 and artifact["n_scored"] == 1
+
+
+def test_cli_run_exits_four_when_aborted_and_zero_otherwise(tmp_path, monkeypatch):
+    env = {"EVAL_JWT": "jwt", "EVAL_KEY": "key", "DATABASE_URL": "db", "QDRANT_URL": "q"}
+    codes = []
+    for flags in ([True] * 12, [True] * 9 + [False]):
+        client, dev, seen = run_with_failures(tmp_path, flags)
+        real = hybrid.run_gate
+        monkeypatch.setattr(hybrid, "run_gate",
+            lambda **kw: real(**kw, runs_dir=tmp_path, dev_path=dev))
+        monkeypatch.setattr(hybrid, "index_size", lambda *a: {"points": 1, "sparse_nonzeros": 1})
+        codes.append((hybrid.main(["run", "--rung", "V3", "--date", DATE], environ=env,
+            client_factory=lambda url: client, make_index=lambda url, key: Mock(),
+            open_db=lambda dsn: MagicMock()), len(seen)))
+        monkeypatch.undo()
+    assert codes == [(4, 10), (0, 10)]

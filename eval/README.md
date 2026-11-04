@@ -169,7 +169,9 @@ uv run --locked --project api python eval/tools/hybrid_gate.py compare --date $D
 
 `run`/`compare`: exit **0** success, **2** invalid input/missing or incompatible
 artifacts, **4** unavailable. Failed requests are recorded separately; inspect
-`n_failed` even on exit 0. Each run sends `POST /v1/ask` with its named rung,
+`n_failed` even on exit 0. A `run` stops after 10 consecutive failed items,
+still writes its artifact (`"aborted": "10 consecutive failures"`, otherwise
+`null`) and exits **4**; do not `compare` an aborted artifact. Each run sends `POST /v1/ask` with its named rung,
 `stop_after=retrieve`, `debug=true`, `stage_cache=false`, scope all, no domain
 narrowing. Article-mode `retrieval_metrics(k=5)` is the scorer. The report
 records Recall@5/MRR, point count and total sparse non-zeros from `chunk_terms`,

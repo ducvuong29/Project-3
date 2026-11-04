@@ -82,7 +82,7 @@ def build_ask_services(
     try:
         conn = psycopg.connect(settings.database_url, connect_timeout=5)
     except Exception:
-        logger.error("ask pipeline is not configured")
+        logger.exception("ask pipeline is not configured: database connect failed")
         raise misconfigured() from None
     try:
         ports = PipelinePorts(
@@ -97,7 +97,7 @@ def build_ask_services(
         )
     except Exception:
         conn.close()
-        logger.error("ask pipeline is not configured")
+        logger.exception("ask pipeline is not configured: port construction failed")
         raise misconfigured() from None
     return AskServices(ports=ports, conn=conn)
 

@@ -408,12 +408,15 @@ def run_retrieval(
     run_name: str,
     rung: str = "V0",
     include_per_query: bool = False,
+    max_consecutive_failures: int | None = None,
 ) -> dict:
     run: dict[str, list] = {}
     failed: list[dict] = []
     outcomes: list[AskOutcome] = []
     item_rows: list[dict] = []
     qid_types: dict[str, str] = {}
+    aborted: str | None = None
+    streak = 0
 
     for item in items:
         qid = _item_id(item)
@@ -424,7 +427,12 @@ def run_retrieval(
         reason = _failure_reason(outcome, stopped_after="retrieve", require_debug=True)
         if reason is not None:
             failed.append({"id": qid, "reason": reason})
+            streak += 1
+            if max_consecutive_failures is not None and streak >= max_consecutive_failures:
+                aborted = f"{max_consecutive_failures} consecutive failures"
+                break
             continue
+        streak = 0
         final = _first_event(outcome, "final")
         run[qid] = _retrieve_ranked(outcome)
         qid_types[qid] = str(item.get("question_type") or "unknown")
@@ -462,6 +470,8 @@ def run_retrieval(
     if include_per_query:
         artifact["per_query"] = _per_query(run, {qid: gold[qid] for qid in run}, mode)
     artifact["rung"] = rung
+    if max_consecutive_failures is not None:
+        artifact["aborted"] = aborted
     _write_json(out_path, artifact)
     return artifact
 

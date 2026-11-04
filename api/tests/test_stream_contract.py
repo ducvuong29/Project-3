@@ -918,7 +918,7 @@ def test_build_env_maps_a_corpus_query_failure_to_internal(caplog):
     assert "corpus version lookup failed" in caplog.text
 
 
-def test_build_ask_services_maps_a_connect_failure_to_internal(monkeypatch):
+def test_build_ask_services_maps_a_connect_failure_to_internal(monkeypatch, caplog):
     def fail(*args, **kwargs):
         raise OSError("db down")
 
@@ -927,9 +927,12 @@ def test_build_ask_services_maps_a_connect_failure_to_internal(monkeypatch):
         build_ask_services(_pipeline_settings(), {}, ConstantCounter(1))
     assert caught.value.status_code == 500
     assert caught.value.error.model_dump(mode="json") == MISCONFIGURED
+    assert "database connect failed" in caplog.text
+    assert "OSError: db down" in caplog.text
+    assert _pipeline_settings().database_url not in caplog.text
 
 
-def test_build_ask_services_closes_the_connection_when_a_port_fails(monkeypatch):
+def test_build_ask_services_closes_the_connection_when_a_port_fails(monkeypatch, caplog):
     conn = _FakeDbConn()
     monkeypatch.setattr(ask_deps.psycopg, "connect", lambda *args, **kwargs: conn)
 
@@ -942,6 +945,8 @@ def test_build_ask_services_closes_the_connection_when_a_port_fails(monkeypatch)
     assert conn.closed is True
     assert caught.value.status_code == 500
     assert caught.value.error.model_dump(mode="json") == MISCONFIGURED
+    assert "port construction failed" in caplog.text
+    assert "RuntimeError: cannot build" in caplog.text
 
 
 def test_build_ask_services_builds_ports_with_the_cached_counter(monkeypatch):
