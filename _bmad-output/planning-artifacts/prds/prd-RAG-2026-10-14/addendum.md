@@ -85,7 +85,7 @@ This design assumed Postgres as the search store, per-Notebook statistics and RL
 
 ### A2. BM25 on Qdrant (current design, 2026-10-16)
 
-**Correction, stated precisely.** Qdrant's sparse vector `modifier: idf` would apply **only** the IDF factor (and, since 2026-11-04, is not used; IDF is sent on the query side, see below). It does not compute term-frequency saturation or length normalization. The client must therefore compute the document-side weight:
+**Correction, stated precisely.** Qdrant's sparse vector `modifier: idf` only ever applies the IDF factor; it never does term-frequency saturation or length normalization. Since 2026-11-04 the collection uses no modifier and the client sends IDF on the query side (see Query side below). It does not compute term-frequency saturation or length normalization. The client must therefore compute the document-side weight:
 
 `tf · (k1 + 1) / (tf + k1 · (1 − b + b · dl / avgdl))`
 

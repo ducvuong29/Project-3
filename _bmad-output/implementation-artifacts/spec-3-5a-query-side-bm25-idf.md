@@ -15,7 +15,7 @@ context:
 
 ## Intent
 
-**Problem:** Qdrant's `Modifier.IDF` computes N and df from segment-level indexed vectors that still include soft-deleted point versions, so every rebuild, re-upsert, replace or delete inflates IDF until a segment rebuild that Qdrant neither guarantees nor exposes (upstream qdrant#6735, open). Live evidence 2026-11-04: `live__article_bc__word` 5176 points but `indexed_vectors_count` 9640, implied N ≈ 5744, BM25 rank agreement 0.922 vs the registered 0.95; rescoring the same stored weights with true N/df gives ≈ 0.998. Production BM25 drifts the same way.
+**Problem:** Qdrant's `Modifier.IDF` computes N and df from segment-level indexed vectors that still include soft-deleted point versions, so every rebuild, re-upsert, replace or delete inflates IDF until a segment rebuild that Qdrant neither guarantees nor exposes (upstream qdrant#6735, open). Live evidence 2026-11-04: `live__article_bc__word` 5176 points, implied N ≈ 5744 from single-term scores vs stored weights (`indexed_vectors_count` counts dense + sparse vectors and is not evidence; corrected 2026-11-04), BM25 rank agreement 0.922 vs the registered 0.95; rescoring the same stored weights with true N/df gives ≈ 0.998. Production BM25 drifts the same way.
 
 **Approach:** Move IDF to the query side: the collection's `sparse_bm25` is created with no modifier, and each unique query term id is sent with weight `ln(1 + (N − df + 0.5)/(df + 0.5))`, where N and df come from Supabase for the searched collection's ready chunks. Document weights (`bm25_weight`) and the BM25 formula are unchanged; only the statistics source moves from Qdrant's index to the source of truth.
 
@@ -52,6 +52,7 @@ context:
 - **df source = per-request SQL** over `chunk_terms.counts` jsonb keys filtered to the query's term ids, plus N for the same population, in one round trip. No migration, no index, no cache.
 - **Recreate via `rebuild_index.py --recreate`**: drops then rebuilds the named collection from Supabase (no embedding calls), refuses unless `--version/--layout/--tokenizer` resolve to one collection; exit codes as the existing script. Owner runs it for both live collections.
 - Spec size (~2,300 tokens) accepted; no split.
+- **Frozen population amended (owner, 2026-11-04, review finding Edge 1):** for a frozen version, N and df count every `corpus_version_docs` member's chunks of the layout/tokenizer with no `status`/`deleted_at` filter — exactly the points the frozen collection serves as `lifecycle="ready"` (`index_sync.py:465`). Live/dev/test keep the ready-and-not-deleted population. This supersedes the frozen clause of the first Always bullet. Fixed as a patch (SQL + real-Postgres subset-freeze and tombstoned-member test), not a story revert.
 
 </frozen-after-approval>
 
@@ -87,6 +88,11 @@ context:
 - Given the api, eval and root suites, when run, then they pass and `openapi.json`/`api-types.ts` are unchanged.
 
 ## Implementation Notes
+
+- Implemented 2026-11-04 (238e0f0): query-side Lucene IDF from one Supabase stats round trip; no sparse modifier; cached pre-search modifier guard; `rebuild_index.py --recreate`; AD-8 echoes updated.
+- Review patches (owner-approved, no revert): frozen N/df count every `corpus_version_docs` member (no status/deleted filter) with real-Postgres subset-freeze and tombstoned-member tests; spine condition 5 and addendum A2 reworded; evidence corrected (`indexed_vectors_count` counts dense + sparse vectors, so it is not stale-version evidence; implied N ≈ 5744 is).
+- Verification (local Docker Qdrant 1.19.2 + Postgres 16, CI=true): api+eval 2104 passed, 2 skipped (live model smokes, keys unset); root 127 passed; openapi/api-types unchanged; verify_freeze and verify_split OK. Server stale-version regression ran and passed.
+- Owner-run recreate 2026-11-04 (all exit 0, sync diff empty, modifier none): `live__article_bc__word` 5176, `live__fixed__word` 2611, `test__article_bc__word` 5182→5176 (6 orphan points without `chunks` rows dropped). No `dev__*` collections exist.
 
 ## Spec Change Log
 

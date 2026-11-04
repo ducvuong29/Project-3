@@ -534,13 +534,22 @@ def test_query_term_statistics_count_only_ready_undeleted_chunks_of_the_layout(c
     assert PostgresTermLookup(conn).stats(COLL, []).n == after.n
 
 
-def test_query_term_statistics_of_a_frozen_version_use_only_its_members(conn, world):
+def test_frozen_statistics_count_exactly_the_members(conn, world):
+    from rag.query_terms import PostgresTermLookup, TermStats
+    freeze_world(conn, world, members=("ready_a",))  # ready_b is a ready, undeleted non-member
+    members = world.chunk_ids("article_bc", "ready_a")
+    stats = PostgresTermLookup(conn).stats(FROZEN_COLL, [7, 900, 901])
+    assert stats == TermStats(len(members), {7: len(members), 900: 1, 901: 1})
+
+
+def test_frozen_statistics_still_count_a_tombstoned_member(conn, world):
     from rag.query_terms import PostgresTermLookup
-    freeze_world(conn, world)
-    members = conn.execute("SELECT count(*) FROM public.corpus_version_docs WHERE name = %s", (FROZEN,)).fetchone()[0]
+    freeze_world(conn, world, members=("ready_a", "tombstoned"))  # frozen collections serve it as ready
+    expected = len(world.chunk_ids("article_bc", "ready_a", "tombstoned"))
     stats = PostgresTermLookup(conn).stats(FROZEN_COLL, [7])
-    ready = world.chunk_ids("article_bc", "ready_a", "ready_b")
-    assert 0 < members and stats.n <= len(ready) and stats.df == {7: stats.n}
+    assert stats.n == expected and stats.df == {7: expected}
+    conn.execute("UPDATE public.documents SET deleted_at = now() WHERE doc_id = %s", (world.docs["ready_a"],))
+    assert PostgresTermLookup(conn).stats(FROZEN_COLL, [7]).n == expected
 
 
 def test_sync_check_still_rejects_a_frozen_version(conn, capsys):

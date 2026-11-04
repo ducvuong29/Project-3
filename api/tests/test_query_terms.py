@@ -55,12 +55,13 @@ def test_postgres_stats_is_one_select_over_ready_undeleted_chunks_of_the_collect
     assert params == ("syllable", "article_bc", ["3", "7"])
 
 
-def test_postgres_stats_of_a_frozen_version_is_restricted_to_its_members():
+def test_postgres_stats_of_a_frozen_version_counts_all_its_members_without_status_filter():
     conn = Mock()
     conn.execute.return_value.fetchall.return_value = []
     assert PostgresTermLookup(conn).stats("v1.0__fixed__word", [1]) == TermStats(0, {})
     sql, params = conn.execute.call_args.args
     assert "m.name = %s AND m.doc_id = c.doc_id" in sql
+    assert "status" not in sql and "deleted_at" not in sql
     assert params == ("word", "fixed", "v1.0", ["1"])
 
 

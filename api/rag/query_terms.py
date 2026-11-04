@@ -13,14 +13,17 @@ from rag.ports import LIVE_VERSION, NON_PROD_VERSIONS, SparseVector, parse_colle
 from rag.text import tokenize
 
 # N and df over exactly the population of scripts/validate_bm25.py CHUNKS_SQL: chunks of the
-# layout with chunk_terms of the tokenizer, ready and not tombstoned documents. Domain/date
+# layout with chunk_terms of the tokenizer, ready and not tombstoned documents (live/dev/test);
+# a frozen version counts all its members. Domain/date
 # filters never change IDF. One round trip: the first row (term NULL) is N, the rest are df.
 _STATS_HEAD = (
     "WITH pop AS (SELECT t.counts FROM public.chunks c "
     "JOIN public.documents d ON d.doc_id = c.doc_id "
     "JOIN public.chunk_terms t ON t.chunk_id = c.chunk_id AND t.tokenizer = %s "
-    "WHERE c.layout = %s AND d.status = 'ready' AND d.deleted_at IS NULL"
+    "WHERE c.layout = %s"
 )
+_STATS_LIVE = " AND d.status = 'ready' AND d.deleted_at IS NULL"
+# A frozen collection serves every member point as ready (index_sync), so no status filter.
 _STATS_MEMBERS = (
     " AND EXISTS (SELECT 1 FROM public.corpus_version_docs m WHERE m.name = %s AND m.doc_id = c.doc_id)"
 )
@@ -58,8 +61,10 @@ class PostgresTermLookup:
     def stats(self, collection: str, term_ids: Iterable[int]) -> TermStats:
         target = parse_collection_name(collection, "prod")
         sql, params = _STATS_HEAD, [target.tokenizer, target.layout]
-        if target.version != LIVE_VERSION and target.version not in NON_PROD_VERSIONS:
-            sql, params = sql + _STATS_MEMBERS, [*params, target.version]  # frozen: members only
+        if target.version == LIVE_VERSION or target.version in NON_PROD_VERSIONS:
+            sql += _STATS_LIVE
+        else:
+            sql, params = sql + _STATS_MEMBERS, [*params, target.version]  # frozen: all members
         ids = sorted({str(term_id) for term_id in term_ids})
         rows = self.conn.execute(sql + _STATS_TAIL, (*params, ids)).fetchall()
         n = next((int(count) for term, count in rows if term is None), 0)
