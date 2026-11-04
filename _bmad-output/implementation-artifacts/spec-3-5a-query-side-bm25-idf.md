@@ -2,7 +2,7 @@
 title: 'Story 3.5a — Query-side BM25 IDF from Supabase statistics'
 type: 'bugfix'
 created: '2026-11-04'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'bb080be1914ab204bc219faa4defffc6b6380c7e'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -79,7 +79,7 @@ context:
 - [x] `scripts/rebuild_index.py` -- `--recreate` flag + tests.
 - [x] Planning docs listed in Decisions -- IDF statements only, updated together.
 - [x] Tests -- every matrix row; server-only stale-version regression in `test_search_index.py`.
-- [ ] Owner-run: recreate both live collections, rerun `validate_bm25.py validate --date <date>` (expect ≥ 0.95), then resume Story 3.5 Phase B.
+- [x] Owner-run: recreate both live collections, rerun `validate_bm25.py validate --date <date>` (expect ≥ 0.95), then resume Story 3.5 Phase B.
 
 **Acceptance Criteria:**
 - Given a real Qdrant server and a toy corpus, when all points are re-upserted three times and two are deleted, then every top-10 score equals manual BM25 over the remaining points (1e-5 relative) and the order equals bm25s.
@@ -93,6 +93,7 @@ context:
 - Review patches (owner-approved, no revert): frozen N/df count every `corpus_version_docs` member (no status/deleted filter) with real-Postgres subset-freeze and tombstoned-member tests; spine condition 5 and addendum A2 reworded; evidence corrected (`indexed_vectors_count` counts dense + sparse vectors, so it is not stale-version evidence; implied N ≈ 5744 is).
 - Verification (local Docker Qdrant 1.19.2 + Postgres 16, CI=true): api+eval 2104 passed, 2 skipped (live model smokes, keys unset); root 127 passed; openapi/api-types unchanged; verify_freeze and verify_split OK. Server stale-version regression ran and passed.
 - Owner-run recreate 2026-11-04 (all exit 0, sync diff empty, modifier none): `live__article_bc__word` 5176, `live__fixed__word` 2611, `test__article_bc__word` 5182→5176 (6 orphan points without `chunks` rows dropped). No `dev__*` collections exist.
+- Live re-validation 2026-11-04 at ce8205f: `validate_bm25.py validate --collection live__article_bc__word` exit 0, agreement 1.0 (100/100 scored, 0 diff rows), counts 5176/5176/5176; Qdrant/bm25s rank-1 score ratio exactly k1+1 = 2.2 on three spot-checked queries. Artifact `eval/runs/bm25-validate-2026-11-04.json`.
 
 ## Spec Change Log
 

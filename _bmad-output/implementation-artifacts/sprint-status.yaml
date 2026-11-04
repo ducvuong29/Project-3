@@ -70,7 +70,7 @@ development_status:
   3-3-v0-pipeline-end-to-end-article-mode-scoring-week-4-checkpoin: review
   3-4-layout-selection-question-date-window-domain-filter: review
   3-5-hybrid-retrieval-bm25-validation: review
-  3-5a-query-side-bm25-idf: in-progress
+  3-5a-query-side-bm25-idf: done
   3-6-v3-rerank-degraded-mode-refusal-gate-status-compute: backlog
   3-7-grounding-check-v5a-observe: backlog
   3-8-v5b-compose-answer-status-citations-trust-summary-refusal: backlog
