@@ -1601,6 +1601,7 @@ def test_hybrid_config_uses_one_query_api_call_per_part_on_its_collection(name):
             terms.lookup.assert_called_once_with("word", set(vocab))
         else:
             terms.lookup.assert_not_called()
+            terms.stats.assert_not_called()
     finally:
         index._client.close()
 
@@ -1687,5 +1688,54 @@ def test_each_parts_sparse_vector_recovers_distinct_evidence_outside_dense_pool(
         events = list(run)
         validate_stream(events)
         assert {hit.chunk_id for hit in run.result.hits} == {first.chunk_id, second.chunk_id, distractor.chunk_id}
+    finally:
+        index._client.close()
+
+
+def test_query_weights_are_lucene_idf_from_the_searched_collections_statistics():
+    import math
+    from rag.query_terms import TermStats
+    terms = InMemoryTermLookup(
+        {"syllable": {"người": 7, "lao": 3}},
+        {"live__article_bc__syllable": TermStats(20, {7: 4, 3: 1}), "live__fixed__syllable": TermStats(99, {7: 99})})
+    case = run_case(config=make_config("V3", dense=False, fusion="none", tokenizer="syllable"),
+        generator=ScriptedGenerator([split_json(("p1", "người lao"))]), terms=terms,
+        stop_after=StopAfter.retrieve)
+    vector = case.index.queries[0].sparse_vec
+    assert vector.indices == (3, 7)
+    assert vector.values == pytest.approx((math.log(1 + 19.5 / 1.5), math.log(1 + 16.5 / 4.5)))
+
+
+def test_statistics_failure_is_internal_retrieve_before_any_search():
+    from unittest.mock import Mock
+    terms = Mock(wraps=InMemoryTermLookup({"word": {"người": 7}}))
+    terms.stats.side_effect = RuntimeError("database down")
+    case = run_case(config=make_config("V3", tokenizer="word"), generator=ScriptedGenerator([split_json(("p1", "người"))]),
+                    terms=terms)
+    terminal = case.events[-1]
+    assert terminal.type == "error" and terminal.code is ErrorCode.internal and terminal.retryable
+    assert "claim" not in case.types and case.result.failed_stage == "retrieve"
+    assert case.index.queries == []
+
+
+def test_collection_still_on_qdrant_idf_is_internal_retrieve_and_sends_no_search():
+    from unittest.mock import Mock
+    from qdrant_client import models
+    from adapters.search_index.fake import FakeSearchIndex
+    chunk = make_chunk()
+    index = FakeSearchIndex()
+    try:
+        index._client.create_collection(
+            "live__article_bc__word",
+            vectors_config={"dense": models.VectorParams(size=4, distance=models.Distance.COSINE)},
+            sparse_vectors_config={"sparse_bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)})
+        index._client.query_points = Mock(wraps=index._client.query_points)
+        ask = make_ask(make_config("V3"), stop_after=StopAfter.retrieve)
+        run = run_pipeline(ask, PipelinePorts(FakeEmbedder(4), index, ScriptedGenerator([split_json(("p1", "người"))]),
+            InMemoryChunkStore([chunk]), ConstantCounter(1), InMemoryTermLookup({"word": {"người": 7}})), ENV)
+        events = list(run)
+        assert events[-1].type == "error" and events[-1].code is ErrorCode.internal
+        assert run.result.failed_stage == "retrieve"
+        index._client.query_points.assert_not_called()
     finally:
         index._client.close()

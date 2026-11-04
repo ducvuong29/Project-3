@@ -18,9 +18,18 @@ import validate_bm25 as bm
 from adapters.search_index.fake import FakeSearchIndex
 from rag.ingest.chunk import Chunk
 from rag.ingest.stages import ChunkTerms, IngestDocument, run_index
-from rag.query_terms import InMemoryTermLookup
+from rag.query_terms import InMemoryTermLookup, TermStats
 
 COLLECTION = "live__article_bc__word"
+
+
+def lookup_for(rows, vocab):
+    """Vocabulary plus true N/df of the toy corpus, as Supabase would report them."""
+    df = {}
+    for _, _, counts in rows:
+        for term in counts:
+            df[int(term)] = df.get(int(term), 0) + 1
+    return InMemoryTermLookup({"word": vocab}, {COLLECTION: TermStats(len(rows), df)})
 
 
 class CorpusDB:
@@ -89,7 +98,7 @@ def run(corpus, tmp_path, **overrides):
     conn, index = corpus
     kwargs = dict(conn=conn, index=index, collection=COLLECTION, date="2026-11-04",
         items=[{"id": "q", "question": "a a"}, {"id": "oov", "question": "unknown"}],
-        lookup=InMemoryTermLookup({"word": {"a": 7}}), out_path=tmp_path / "report.json")
+        lookup=lookup_for(corpus[0].rows, {"a": 7}), out_path=tmp_path / "report.json")
     kwargs.update(overrides)
     return bm.validate(**kwargs)
 
@@ -117,7 +126,7 @@ def test_varied_lengths_multiterm_accumulation_and_stored_b_control_ranking(tmp_
         rows.append((UUID(int=n), sum(counts.values()), counts))
     items = [{"id": "a", "question": "a"}, {"id": "b", "question": "b"},
              {"id": "both", "question": "a b"}, {"id": "repeated", "question": "a a b b"}]
-    lookup = InMemoryTermLookup({"word": {"a": 7, "b": 3}})
+    lookup = lookup_for(rows, {"a": 7, "b": 3})
     with indexed_corpus(rows) as state:
         conn, index = state
         rankings = []

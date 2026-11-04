@@ -140,7 +140,8 @@ relative, but ties still count as disagreement. All-OOV queries are counted in
 cannot pass. Missing top-10 positions count as disagreements. The reference
 is real `bm25s==0.3.13`, `method="lucene"`, no stemming/stopword removal, over
 stored term counts expanded to integer token ids. Query terms are unique ids
-with weight 1.0 from the same tokenizer and SELECT-only lookup as the pipeline.
+weighted by Lucene IDF from Supabase ready-chunk statistics, built by the same code, tokenizer
+and SELECT-only lookups as the pipeline (the collection has no Qdrant IDF modifier).
 No domain or date filter is applied; the mandatory ready filter remains.
 Stored avgdl can drift after uploads; it is reported separately from bm25s's
 recomputed value and is never updated by validation. No parameter is tuned.

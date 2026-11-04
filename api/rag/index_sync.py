@@ -412,11 +412,15 @@ def _frozen_members(conn: psycopg.Connection, target: Target) -> set[UUID] | Non
     return {UUID(str(member["doc_id"])) for member in members}
 
 
-def rebuild(conn: psycopg.Connection, index: SearchIndex, target: Target, dimension: int) -> RebuildResult:
+def rebuild(
+    conn: psycopg.Connection, index: SearchIndex, target: Target, dimension: int, *, recreate: bool = False
+) -> RebuildResult:
     """Make the collection hold exactly the expected points; never drops it, never embeds."""
     member_ids = _frozen_members(conn, target)
     processing = processing_doc_ids(conn) if member_ids is None else set()
     params = _check_preconditions(conn, target, member_ids)
+    if recreate:  # after every DB-side gate, so a failed precondition never leaves the index dropped
+        index.drop_collection(target.collection)
     index.ensure_collection(CollectionSpec(name=target.collection, dimension=dimension))
 
     expected_ids: set[UUID] = set()

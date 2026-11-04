@@ -125,7 +125,7 @@ def validate(
     if recomputed_avgdl <= 0:
         raise _CliError("precondition", "corpus has no terms")
     vectors = sparse_query([item["question"] for item in items], target.tokenizer,
-                           lookup if lookup is not None else PostgresTermLookup(conn))
+                           lookup if lookup is not None else PostgresTermLookup(conn), collection)
     # Preserve the actual append-only term ids, including gaps. bm25s requires
     # its matrix width to cover every id, so unused slots have zero frequency.
     max_id = max(term for tokens in corpus for term in tokens)
@@ -179,7 +179,7 @@ def validate(
         "n_scored": len(scored), "n_skipped_oov": len(items) - len(scored),
         "overall_agreement": overall, "pass": overall is not None and overall >= 0.95,
         "per_query": per_query, "diffs": diffs,
-        "notes": "No domain/date filter; lifecycle=ready only. Unique query term ids at 1.0; client applies no IDF. Missing top-10 positions disagree; ties are not forgiven. bm25s recomputes avgdl; stored avgdl can drift.",
+        "notes": "No domain/date filter; lifecycle=ready only. Query vector = unique term ids weighted by Lucene IDF from Supabase ready-chunk statistics (same vector as the pipeline); the collection has no modifier. Missing top-10 positions disagree; ties are not forgiven. bm25s recomputes avgdl; stored avgdl can drift.",
     }
     _write_json(out_path, report)
     return report

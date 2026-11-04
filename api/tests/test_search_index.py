@@ -400,7 +400,7 @@ def test_creation_400_propagates() -> None:
 
 def _collection(client: QdrantClient, name: str, *, dense=None, sparse=None) -> None:
     dense = dense if dense is not None else {"dense": models.VectorParams(size=DIM, distance=models.Distance.COSINE)}
-    sparse = sparse if sparse is not None else {"sparse_bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)}
+    sparse = sparse if sparse is not None else {"sparse_bm25": models.SparseVectorParams()}
     client.create_collection(name, vectors_config=dense, sparse_vectors_config=sparse)
 
 
@@ -413,7 +413,7 @@ MISMATCHES = {
         "other": models.VectorParams(size=DIM, distance=models.Distance.COSINE),
     }),
     "sparse_name": dict(sparse={"bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)}),
-    "sparse_modifier": dict(sparse={"sparse_bm25": models.SparseVectorParams(modifier=models.Modifier.NONE)}),
+    "sparse_modifier": dict(sparse={"sparse_bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)}),
     "extra_sparse": dict(sparse={
         "sparse_bm25": models.SparseVectorParams(modifier=models.Modifier.IDF),
         "extra": models.SparseVectorParams(modifier=models.Modifier.IDF),
@@ -892,3 +892,88 @@ def test_local_search_other_value_error_propagates(index, monkeypatch):
     monkeypatch.setattr(index._client, 'query_points', fail)
     with pytest.raises(ValueError, match='bad query'):
         index.search(SearchQuery(SPEC.name, dense_vec=[1, 0, 0, 0]))
+
+
+# --------------------------------------------------------------------------- #
+# Query-side IDF (Story 3.5a): collections carry no sparse modifier
+# --------------------------------------------------------------------------- #
+def test_created_collection_has_no_sparse_modifier(index: FakeSearchIndex) -> None:
+    sparse = index._client.get_collection(SPEC.name).config.params.sparse_vectors
+    assert sparse["sparse_bm25"].modifier in (None, models.Modifier.NONE)
+
+
+def _idf_collection(client: QdrantClient, name: str) -> None:
+    _collection(client, name, sparse={"sparse_bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)})
+
+
+def test_sparse_search_on_a_collection_still_using_qdrant_idf_is_refused_before_any_query() -> None:
+    client = QdrantClient(":memory:")
+    _idf_collection(client, SPEC.name)
+    client.query_points = MagicMock(wraps=client.query_points)
+    idx = QdrantIndex(client)
+    with pytest.raises(CollectionConfigMismatch, match="expected none"):
+        idx.search(SearchQuery(SPEC.name, sparse_vec=sparse_query(), fusion="none"))
+    with pytest.raises(CollectionConfigMismatch):  # a failed check is not cached
+        idx.search(SearchQuery(SPEC.name, dense_vec=[1, 0, 0, 0], sparse_vec=sparse_query(), fusion="rrf"))
+    client.query_points.assert_not_called()
+    idx.search(SearchQuery(SPEC.name, dense_vec=[1, 0, 0, 0], fusion="none"))  # dense-only is unaffected
+    client.query_points.assert_called_once()
+
+
+def test_modifier_check_runs_once_per_collection_and_resets_on_drop(index: FakeSearchIndex) -> None:
+    index._client.get_collection = MagicMock(wraps=index._client.get_collection)
+    for _ in range(3):
+        index.search(SearchQuery(SPEC.name, sparse_vec=sparse_query(), fusion="none"))
+    assert index._client.get_collection.call_count == 1
+    index.drop_collection(SPEC.name)
+    assert SPEC.name not in index._sparse_checked
+
+
+def test_server_stale_point_versions_do_not_change_sparse_scores(server: QdrantIndex) -> None:
+    import math
+
+    import bm25s
+    from bm25s.tokenization import Tokenized
+
+    from rag.ingest.sparse import Bm25Params, document_vector, query_vector
+
+    name = server.name  # type: ignore[attr-defined]
+    server.ensure_collection(CollectionSpec(name, DIM))
+    rows = []  # (chunk_id, counts, dl)
+    for n in range(14):
+        counts = {1: n % 5 + 1, 2: (n * 3) % 7 + 1, 3: n + 1, 4 + n % 3: 2}
+        rows.append((uuid.uuid4(), counts, sum(counts.values())))
+    # avgdl over the two-fewer live rows, so the bm25s reference (which recomputes it) agrees
+    params = Bm25Params(k1=1.2, b=0.75, avgdl=sum(dl for _, _, dl in rows[2:]) / len(rows[2:]))
+    points = [
+        IndexPoint(cid, (1.0, 0.0, 0.0, 0.0),
+                   SparseVector(tuple(sorted(w := document_vector(c, dl, params))), tuple(w[t] for t in sorted(w))),
+                   payload(DOC_A))
+        for cid, c, dl in rows
+    ]
+    for _ in range(3):  # every re-upsert leaves a soft-deleted segment version behind
+        server.upsert(name, points)
+    gone = {rows[0][0], rows[1][0]}
+    server.delete(name, ids=sorted(gone, key=str))
+
+    live = [row for row in rows if row[0] not in gone]
+    n_live = len(live)
+    df = {t: sum(t in c for _, c, _ in live) for t in (1, 2, 3, 4, 5, 6)}
+    query = query_vector([1, 2, 3, 5], n_live, df)
+    weights = {cid: document_vector(c, dl, params) for cid, c, dl in live}
+    expected = {cid: sum(q * w.get(t, 0.0) for t, q in query.items()) for cid, w in weights.items()}
+    for t, q in query.items():
+        assert q == pytest.approx(math.log(1 + (n_live - df[t] + 0.5) / (df[t] + 0.5)))
+
+    hits = server.search(SearchQuery(
+        name, sparse_vec=SparseVector(tuple(query), tuple(query.values())), fusion="none", limit=10))
+    assert len(hits) == 10
+    for hit in hits:
+        assert hit.score == pytest.approx(expected[hit.chunk_id], rel=1e-5)
+
+    reference = bm25s.BM25(k1=params.k1, b=params.b, method="lucene")
+    corpus = [[t for t, tf in c.items() for _ in range(tf)] for _, c, _ in live]
+    vocab = {str(t): t for t in range(7)}
+    reference.index(Tokenized(corpus, vocab), create_empty_token=False, show_progress=False)
+    ranked, _ = reference.retrieve(Tokenized([list(query)], vocab), k=10, show_progress=False)
+    assert [hit.chunk_id for hit in hits] == [live[int(pos)][0] for pos in ranked[0]]

@@ -25,10 +25,20 @@ def test_average_length_document_reduces_to_the_textbook_form() -> None:
     assert bm25_weight(3, 8, PARAMS) == pytest.approx(3 * 2.2 / (3 + 1.2))
 
 
-def test_query_vector_is_unique_term_ids_at_one() -> None:
-    assert query_vector([5, 5, 7]) == {5: 1.0, 7: 1.0}
-    assert query_vector([]) == {}
-    assert list(query_vector([7, 3, 7]).items()) == [(3, 1.0), (7, 1.0)]
+def test_query_vector_is_unique_term_ids_weighted_by_lucene_idf() -> None:
+    df = {3: 4, 7: 1}
+    assert query_vector([7, 3, 7], 20, df) == {
+        3: pytest.approx(math.log(1 + 16.5 / 4.5)), 7: pytest.approx(math.log(1 + 19.5 / 1.5))}
+    assert list(query_vector([7, 3, 7], 20, df)) == [3, 7]
+    assert query_vector([], 20, df) == {}
+
+
+def test_idf_edges() -> None:
+    assert query_vector([1], 10, {1: 10})[1] == pytest.approx(math.log(1 + 0.5 / 10.5))
+    assert query_vector([1], 10, {1: 10})[1] > 0
+    assert query_vector([1], 10, {})[1] == pytest.approx(math.log(1 + 10.5 / 0.5))  # df 0
+    with pytest.raises(ValueError, match="df"):
+        query_vector([1], 3, {1: 4})
 
 
 def test_avgdl_zero_gives_zero_weights_and_empty_document_vector() -> None:
@@ -81,8 +91,8 @@ def test_bad_term_ids_are_rejected(bad: object) -> None:
     with pytest.raises(ValueError, match="term id"):
         document_vector({bad: 1}, 10, PARAMS)  # type: ignore[dict-item]
     with pytest.raises(ValueError, match="term id"):
-        query_vector([1, bad])  # type: ignore[list-item]
+        query_vector([1, bad], 5, {})  # type: ignore[list-item]
 
 
 def test_term_id_bounds_are_accepted() -> None:
-    assert set(query_vector([0, 2**32 - 1])) == {0, 2**32 - 1}
+    assert set(query_vector([0, 2**32 - 1], 5, {})) == {0, 2**32 - 1}

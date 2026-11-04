@@ -151,7 +151,7 @@ The ladder is **cumulative**. Each Rung adds one component to the previous Rung.
 | Rung | Adds | Phase |
 |---|---|---|
 | V0 | Fixed-size chunks, vector search only | Project 3 |
-| V3 | One Chunk per Article with hierarchy breadcrumb (long Articles split by Clause, tiny ones merged); hybrid search in Qdrant: dense vector + one BM25 sparse vector (client-side saturated TF with length normalization, Qdrant `idf` modifier, addendum §A2), fused by RRF; reranking. Replaces the former V1a, V1b, V2 (removed 2026-10-30) and V2a/V2b (merged 2026-10-16) | Project 3. **Reported comparison point** (advanced retrieval) |
+| V3 | One Chunk per Article with hierarchy breadcrumb (long Articles split by Clause, tiny ones merged); hybrid search in Qdrant: dense vector + one BM25 sparse vector (client-side saturated TF with length normalization, query-side IDF from Supabase statistics, no Qdrant modifier, addendum §A2), fused by RRF; reranking. Replaces the former V1a, V1b, V2 (removed 2026-10-30) and V2a/V2b (merged 2026-10-16) | Project 3. **Reported comparison point** (advanced retrieval) |
 | V4 | Query rewrite, including follow-ups | **Thesis phase** |
 | V5a | Grounding Check run on the same draft answers, observing only (nothing removed) | Project 3. **Never cut** |
 | V5b | Claim removal, Gap Statements, Answer Status, refusal | Project 3. **Never cut** |

@@ -2,9 +2,11 @@
 """Rebuild a Qdrant collection from Supabase (no embedding calls), then run the full sync check.
 
     uv run --project api python scripts/rebuild_index.py --version test [--layout article_bc]
-        [--tokenizer word]
+        [--tokenizer word] [--recreate]
 
-Creates the collection if missing (never drops it), upserts every expected point (`ready` and
+Creates the collection if missing (never drops it unless --recreate, which drops the one
+collection named by --version/--layout/--tokenizer after the DB-side checks pass, then rebuilds
+it; use it to move a collection to a new sparse config), upserts every expected point (`ready` and
 tombstone `retired`; in-flight `processing` documents are left alone) and deletes the points
 that should not exist. Dense vectors come from `chunks.dense`, sparse vectors from
 `chunk_terms` + the version's BM25 parameters. The sync diff JSON is printed to stdout.
@@ -50,6 +52,7 @@ def main(
     parser.add_argument("--version", required=True)
     parser.add_argument("--layout", default="article_bc", choices=LAYOUTS)
     parser.add_argument("--tokenizer", default="word", choices=TOKENIZERS)
+    parser.add_argument("--recreate", action="store_true", help="drop the named collection first")
     args = parser.parse_args(argv)
     env = os.environ if environ is None else environ
 
@@ -64,7 +67,7 @@ def main(
         dsn = index_sync.require_env(env, "DATABASE_URL")
         index = (make_index or (lambda u, k: QdrantIndex(connect(u, k))))(url, env.get("QDRANT_API_KEY"))
         with (open_db or index_sync.open_readonly)(dsn) as conn:
-            result = index_sync.rebuild(conn, index, target, dimension)
+            result = index_sync.rebuild(conn, index, target, dimension, recreate=args.recreate)
             print(
                 f"{SCRIPT}: rebuilt {target.collection}: upserted {result.upserted}, deleted {result.deleted}",
                 file=sys.stderr,

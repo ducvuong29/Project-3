@@ -690,7 +690,7 @@ class PipelineRun:
         tokenize_start = clock()
         try:
             sparse_vectors = (
-                sparse_query([part.text for part in parts], config.tokenizer, ports.terms)
+                sparse_query([part.text for part in parts], config.tokenizer, ports.terms, collection)
                 if config.sparse == "bm25" else [None] * len(parts)
             )
         except Exception:

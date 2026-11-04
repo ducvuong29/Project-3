@@ -2,8 +2,9 @@
 
 weight = tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / avgdl))
 
-The client never applies IDF: the collection's ``sparse_bm25`` vector has ``modifier: idf``
-and Qdrant multiplies it in at query time. The query vector is the unique term ids at 1.0.
+Documents carry no IDF: the collection's ``sparse_bm25`` vector has no modifier (Qdrant's own
+IDF counts stale point versions, qdrant#6735). The query vector is the unique term ids, each
+weighted by the Lucene IDF computed from Supabase ready-chunk statistics.
 
 ``avgdl == 0`` and ``tf == 0`` give 0.0 by design: callers index only after ``avgdl`` is
 computed over the version's chunks. NaN, infinite or negative inputs raise ``ValueError``
@@ -63,9 +64,18 @@ def document_vector(counts: Mapping[int, float], dl: float, params: Bm25Params) 
     return {term_id: w for term_id, w in weights if w > 0.0}
 
 
-def query_vector(term_ids: Iterable[int]) -> dict[int, float]:
-    """Unique term ids, each weight 1.0 (repeats in the query do not count twice)."""
+def idf(n: int, df: int) -> float:
+    """Lucene/Qdrant IDF ``ln(1 + (n - df + 0.5) / (df + 0.5))``; positive for ``0 <= df <= n``."""
+    if isinstance(n, bool) or isinstance(df, bool) or not (0 <= df <= n):
+        raise ValueError(f"need 0 <= df <= n, got df={df!r}, n={n!r}")
+    return math.log1p((n - df + 0.5) / (df + 0.5))
+
+
+def query_vector(term_ids: Iterable[int], n: int, df: Mapping[int, int]) -> dict[int, float]:
+    """Unique term ids weighted by their IDF over ``n`` chunks (repeats do not count twice).
+
+    A term missing from ``df`` occurs in no counted chunk (df 0)."""
     ids = list(term_ids)
     for term_id in ids:  # validated before de-duplication: True == 1 would otherwise collapse
         _check_term_id(term_id)
-    return {term_id: 1.0 for term_id in sorted(set(ids))}
+    return {term_id: idf(n, df.get(term_id, 0)) for term_id in sorted(set(ids))}

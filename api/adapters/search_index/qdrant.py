@@ -95,6 +95,10 @@ def _doc_filter(doc_id: UUID) -> models.Filter:
     return models.Filter(must=[_match("doc_id", str(doc_id))])
 
 
+def _no_modifier(params: models.SparseVectorParams) -> bool:
+    return params.modifier in (None, models.Modifier.NONE)
+
+
 def _sparse(vector: Any) -> models.SparseVector:
     return models.SparseVector(indices=list(vector.indices), values=list(vector.values))
 
@@ -104,6 +108,7 @@ class QdrantIndex:
         self._client = client
         self._url = url.rstrip("/") if url else None
         self._api_key = api_key or None
+        self._sparse_checked: set[str] = set()
 
     # -- collection ------------------------------------------------------- #
     def ensure_collection(self, spec: CollectionSpec) -> bool:
@@ -118,7 +123,7 @@ class QdrantIndex:
                     vectors_config={
                         DENSE_VECTOR: models.VectorParams(size=spec.dimension, distance=models.Distance.COSINE)
                     },
-                    sparse_vectors_config={SPARSE_VECTOR: models.SparseVectorParams(modifier=models.Modifier.IDF)},
+                    sparse_vectors_config={SPARSE_VECTOR: models.SparseVectorParams()},
                 )
             except UnexpectedResponse as exc:
                 if exc.status_code != 409:
@@ -135,6 +140,7 @@ class QdrantIndex:
             return sorted(collection.name for collection in self._client.get_collections().collections)
 
     def drop_collection(self, name: str) -> None:
+        self._sparse_checked.discard(name)
         with _mapped_errors():
             if not self._client.collection_exists(name):
                 return
@@ -171,10 +177,23 @@ class QdrantIndex:
         sparse = params.sparse_vectors
         if not sparse or set(sparse) != {SPARSE_VECTOR}:
             problems.append(f"sparse vector names are {sorted(sparse or [])}, expected ['{SPARSE_VECTOR}']")
-        elif sparse[SPARSE_VECTOR].modifier != models.Modifier.IDF:
-            problems.append(f"sparse modifier is {sparse[SPARSE_VECTOR].modifier}, expected idf")
+        elif not _no_modifier(sparse[SPARSE_VECTOR]):
+            problems.append(f"sparse modifier is {sparse[SPARSE_VECTOR].modifier}, expected none")
         if problems:
             raise CollectionConfigMismatch(f"collection {spec.name!r}: " + "; ".join(problems))
+
+    def _check_sparse_modifier(self, collection: str) -> None:
+        """Query-side IDF (AD-8): a collection that still applies Qdrant's IDF would score IDF²."""
+        if collection in self._sparse_checked:
+            return
+        sparse = self._client.get_collection(collection).config.params.sparse_vectors or {}
+        params = sparse.get(SPARSE_VECTOR)
+        if params is not None and not _no_modifier(params):
+            raise CollectionConfigMismatch(
+                f"collection {collection!r}: sparse modifier is {params.modifier}, expected none; "
+                "recreate it with scripts/rebuild_index.py --recreate"
+            )
+        self._sparse_checked.add(collection)
 
     # -- search ----------------------------------------------------------- #
     def search(self, query: SearchQuery) -> list[Hit]:
@@ -188,6 +207,8 @@ class QdrantIndex:
     def _search(self, query: SearchQuery) -> list[Hit]:
         flt = build_filter(query.filter)
         with _mapped_errors():
+            if query.sparse_vec is not None:
+                self._check_sparse_modifier(query.collection)
             if query.dense_vec is not None and query.sparse_vec is not None:
                 response = self._client.query_points(
                     query.collection,

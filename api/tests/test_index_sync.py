@@ -483,6 +483,66 @@ def test_syllable_tokenizer_without_its_chunk_terms_exits_2(conn, index, world, 
     assert not index._client.collection_exists("test__article_bc__syllable")
 
 
+def _idf_collection(index, dimension):
+    index._client.create_collection(
+        COLL,
+        vectors_config={"dense": models.VectorParams(size=dimension, distance=models.Distance.COSINE)},
+        sparse_vectors_config={"sparse_bm25": models.SparseVectorParams(modifier=models.Modifier.IDF)},
+    )
+
+
+def test_recreate_replaces_a_collection_that_still_uses_qdrant_idf(conn, index, world, dimension, capsys):
+    _idf_collection(index, dimension)
+    assert run_rebuild(conn, index) == 2  # without the flag the old config is refused
+    assert run_rebuild(conn, index, "--recreate") == 0
+    modifier = index._client.get_collection(COLL).config.params.sparse_vectors["sparse_bm25"].modifier
+    assert modifier in (None, models.Modifier.NONE)
+    assert diff(conn, index).is_clean()
+
+
+def test_recreate_is_a_plain_rebuild_when_the_collection_is_missing(conn, index, world):
+    assert run_rebuild(conn, index, "--recreate") == 0
+    assert diff(conn, index).is_clean()
+
+
+def test_recreate_never_drops_when_a_db_precondition_fails(conn, index, world, dimension, capsys):
+    rebuild(conn, index)
+    conn.execute("UPDATE public.corpus_versions SET avgdl = 0 WHERE name = 'test'")
+    before = index.count(COLL)
+    assert run_rebuild(conn, index, "--recreate") == 2
+    assert index.count(COLL) == before > 0
+
+
+def test_recreate_on_a_frozen_version_does_not_drop_before_the_fingerprint_gate(conn, index, world):
+    freeze_world(conn, world)
+    assert run_rebuild(conn, index, version=FROZEN, env=FROZEN_ENV) == 0
+    before = index.count(FROZEN_COLL)
+    conn.execute("UPDATE public.documents SET title_vi = 'changed' WHERE doc_id = %s", (world.docs["ready_a"],))
+    assert run_rebuild(conn, index, "--recreate", env=FROZEN_ENV, version=FROZEN) == 5
+    assert index.count(FROZEN_COLL) == before > 0
+
+
+def test_query_term_statistics_count_only_ready_undeleted_chunks_of_the_layout(conn, world):
+    from rag.query_terms import PostgresTermLookup, TermStats
+    ready = world.chunk_ids("article_bc", "ready_a", "ready_b")
+    stats = PostgresTermLookup(conn).stats(COLL, [7, 900, 901, 123456])
+    # tombstoned and processing documents' chunks (and the fixed layout) never count
+    assert stats == TermStats(len(ready), {7: len(ready), 900: len(ready) // 2, 901: len(ready) // 2})
+    conn.execute("UPDATE public.documents SET deleted_at = now() WHERE doc_id = %s", (world.docs["ready_b"],))
+    after = PostgresTermLookup(conn).stats(COLL, [7])
+    assert after == TermStats(len(ready) // 2, {7: len(ready) // 2})
+    assert PostgresTermLookup(conn).stats(COLL, []).n == after.n
+
+
+def test_query_term_statistics_of_a_frozen_version_use_only_its_members(conn, world):
+    from rag.query_terms import PostgresTermLookup
+    freeze_world(conn, world)
+    members = conn.execute("SELECT count(*) FROM public.corpus_version_docs WHERE name = %s", (FROZEN,)).fetchone()[0]
+    stats = PostgresTermLookup(conn).stats(FROZEN_COLL, [7])
+    ready = world.chunk_ids("article_bc", "ready_a", "ready_b")
+    assert 0 < members and stats.n <= len(ready) and stats.df == {7: stats.n}
+
+
 def test_sync_check_still_rejects_a_frozen_version(conn, capsys):
     called = []
     code = load_cli("sync_check").main(
