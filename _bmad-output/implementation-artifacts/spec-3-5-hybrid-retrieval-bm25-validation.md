@@ -2,7 +2,7 @@
 title: 'Story 3.5 — Hybrid Retrieval & BM25 Validation'
 type: 'feature'
 created: '2026-11-03'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'b82a67a43ed203f03800b7d4375f9fc911b76619'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -92,10 +92,10 @@ context:
 - [x] Tests: `api/tests/test_query_terms.py`, `test_validate_bm25.py` (new), `test_pipeline.py`, `test_rung_config.py`, `test_sparse.py`; `eval/tests/test_hybrid_gate.py` (new), `test_week4_checkpoint.py` -- every matrix row and AC.
 
 **Execution — Phase B (owner-run runbook; pause before each paid/live step):**
-- [ ] Preconditions as in the week-4 runbook (`.env` exported, local backend `APP_ENV=prod`, `live__article_bc__word` and `live__fixed__word` present) -- record collection point counts.
-- [ ] `scripts/validate_bm25.py validate --collection live__article_bc__word --date $DATE` -- exit 0/1 both write the artifact; record the exit code.
-- [ ] `eval/tools/hybrid_gate.py run --rung V3` then `run --rung V0` (paid split pass each) -- `GIT_COMMIT` set so provenance is not `unknown`.
-- [ ] `eval/tools/hybrid_gate.py compare --date $DATE` -- commit the three artifacts; only then the week-4 "drop fixed" step may run.
+- [x] Preconditions as in the week-4 runbook (`.env` exported, local backend `APP_ENV=prod`, `live__article_bc__word` and `live__fixed__word` present) -- record collection point counts.
+- [x] `scripts/validate_bm25.py validate --collection live__article_bc__word --date $DATE` -- exit 0/1 both write the artifact; record the exit code.
+- [x] `eval/tools/hybrid_gate.py run --rung V3` then `run --rung V0` (paid split pass each) -- `GIT_COMMIT` set so provenance is not `unknown`.
+- [x] `eval/tools/hybrid_gate.py compare --date $DATE` -- commit the three artifacts; only then the week-4 "drop fixed" step may run.
 
 **Acceptance Criteria:**
 - Given V0 and V3 over a `FakeSearchIndex` holding both collections, when each runs, then every V3 `search` names `live__article_bc__word` and every V0 `search` names `live__fixed__word`.
@@ -116,10 +116,13 @@ context:
 - Phase B is pending under the approved two-phase decision. No live validation or paid V3/V0 runs were executed. The story cannot be marked done until the owner-paused runbook produces and commits the required live artifacts.
 - Review patches completed: fallback merge scores now use the same RRF contribution units while V0/raw search behavior stays unchanged; gate rejects within-run provenance drift and cross-rung commit/corpus-date mismatches. Distinct per-Part sparse evidence and varied-length/multi-term BM25 regressions added. Targeted 111 tests passed; deliberately reusing the first sparse vector and forcing b=0 each failed the new regressions as expected.
 
-- Phase B live log 2026-11-04/05 (owner-approved V3 only; V0 not started):
+- Phase B live log 2026-11-04/05 (V3 owner-approved 2026-11-04; V0 + compare owner-approved 2026-11-05):
   - BM25 validation at ce8205f: exit 0, agreement 1.0 (`eval/runs/bm25-validate-2026-11-04.json`), after Story 3.5a.
   - V3 run 1 at d4e3c4d: exit 0 but 346/484 failed (1 `generation_failed`, then 345 `http 500: internal` = "ask pipeline is not configured", cause not logged); 138 alqac items scored (~100k DeepSeek tokens). Not reproducible offline (200 pooler connects, 400 service builds OK); likely a transient outage. Artifact kept outside the repo; not usable. Fix 75e552d: the cause is now logged and `hybrid_gate run` aborts after 10 consecutive failures (exit 4).
   - V3 run 2 at 75e552d: no failures in the backend log (~333 requests, all 200) but the orchestrator launched it under a 30-minute background-task limit, which killed it before the artifact was written. No artifact, no exit code; tokens for ~333 items spent. Next run must use a background timeout of at least 2 h and a fresh JWT (~1 h lifetime), and the run took ~5.4 s/item (vs ~2.2 s in run 1), so watch the JWT expiry.
+  - V3 run 3 at 4f64773 (resume support): exit 0, 484 scored, 0 failed; Recall@5 0.8783, MRR 0.8189; Qdrant p50/p95 929/1484 ms; 508,854 split tokens (`eval/runs/hybrid-gate-v3-2026-11-04.json`, 449bd53).
+  - V0 re-run 2026-11-05 with backend `GIT_COMMIT=4f64773` (HEAD 449bd53 differs only by the V3 artifact, so `compare`'s commit check pairs the rungs), `--date 2026-11-04`: one sitting (21:36–22:25), fresh JWT, exit 0, 484 scored, 0 failed, not aborted; Recall@5 0.7529, MRR 0.5268; Qdrant p50/p95 776/1248 ms; 499,610 split tokens (`eval/runs/hybrid-gate-v0-2026-11-04.json`).
+  - `compare --date 2026-11-04`: 484 paired ids, none unpaired; V3−V0 mean ΔRecall@5 +0.1253 (90 win / 24 loss / 370 tie), ΔMRR +0.2921 (244 / 44 / 196); points 5176 vs 2611, sparse non-zeros 464,923 vs 387,215. Descriptive only (`eval/runs/hybrid-gate-2026-11-04.{json,md}`). Phase B complete; the week-4 "drop fixed" step is now unblocked (owner pause before it).
 
 ## Spec Change Log
 
