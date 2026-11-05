@@ -193,3 +193,93 @@ def test_cli_run_exits_four_when_aborted_and_zero_otherwise(tmp_path, monkeypatc
             open_db=lambda dsn: MagicMock()), len(seen)))
         monkeypatch.undo()
     assert codes == [(4, 10), (0, 10)]
+
+
+# --- run --resume -----------------------------------------------------------
+def resume_setup(tmp_path, n=14):
+    evidence = [{"law_id": "91/2015/QH13", "article_id": "429", "file": "a.pdf",
+                 "start_page": 10, "end_page": 11}]
+    return _write(tmp_path / "dev.json", [_dev_item(f"q{i}", f"Câu {i}", evidence=evidence)
+                                          for i in range(n)])
+
+
+def sitting(tmp_path, dev, *, fail=lambda n, qid: False, resume=False, git_commit="a" * 40):
+    """One run_gate call; responses depend only on the question (odd ids miss), `fail` injects 500s."""
+    seen = []
+    def handler(request):
+        body = json.loads(request.content)
+        qid = "q" + body["question"].split()[-1]
+        seen.append(qid)
+        if fail(len(seen), qid):
+            return httpx.Response(500, json={"error": "internal"})
+        odd = int(qid[1:]) % 2
+        chunk = _chunk(1, law_id="15/2015/QH13", article_ids=("1",)) if odd else _chunk(1)
+        events = _stop_after_events([chunk])
+        events[0]["rung"] = "V3"
+        events[0]["git_commit"] = git_commit
+        events[-1]["usage"]["timings_ms"]["qdrant"] = int(qid[1:]) + 1
+        return httpx.Response(200, text=_sse(events), headers={"content-type": "text/event-stream"})
+    with httpx.Client(transport=httpx.MockTransport(handler), base_url="http://ask.test") as client:
+        artifact = hybrid.run_gate(rung="V3", date=DATE, backend_url="http://ask.test",
+            call=lambda body: stream_ask(client, body, jwt="jwt", eval_key="key"),
+            size={"points": 1, "sparse_nonzeros": 1}, runs_dir=tmp_path, dev_path=dev, resume=resume)
+    return artifact, seen
+
+
+def test_resume_requests_only_unscored_ids_and_matches_an_uninterrupted_run(tmp_path):
+    dev = resume_setup(tmp_path)
+    (tmp_path / "full").mkdir()
+    full, _ = sitting(tmp_path / "full", dev)
+    first, seen1 = sitting(tmp_path, dev, fail=lambda n, qid: n > 3)
+    assert first["aborted"] == "10 consecutive failures" and first["n_scored"] == 3 and len(seen1) == 13
+    merged, seen2 = sitting(tmp_path, dev, resume=True)
+    assert seen2 == [f"q{i}" for i in range(3, 14)]  # 10 failed + q13 never requested
+    assert merged["aborted"] is None and merged["n_failed"] == 0 and merged["sittings"] == 2
+    assert {k: v for k, v in merged.items() if k != "sittings"} == full
+    assert json.loads((tmp_path / f"hybrid-gate-v3-{DATE}.json").read_text(encoding="utf-8")) == merged
+
+
+def test_resume_never_resends_scored_ids_and_keeps_ids_that_fail_again(tmp_path):
+    dev = resume_setup(tmp_path, n=6)
+    sitting(tmp_path, dev, fail=lambda n, qid: qid in ("q1", "q4"))
+    second, seen = sitting(tmp_path, dev, resume=True, fail=lambda n, qid: qid == "q4")
+    assert seen == ["q1", "q4"]
+    assert second["failed"] == [{"id": "q4", "reason": second["failed"][0]["reason"]}]
+    assert second["n_scored"] == 5 and second["n_failed"] == 1
+    third, seen = sitting(tmp_path, dev, resume=True)
+    assert seen == ["q4"] and third["failed"] == [] and third["sittings"] == 3
+    assert len(third["items"]) == len(third["per_query"]) == 6
+    _, seen = sitting(tmp_path, dev, resume=True)
+    assert seen == []
+
+
+def test_resume_with_different_git_commit_is_refused_without_writing(tmp_path):
+    dev = resume_setup(tmp_path, n=4)
+    sitting(tmp_path, dev, fail=lambda n, qid: qid == "q3")
+    path = tmp_path / f"hybrid-gate-v3-{DATE}.json"
+    before = path.read_bytes()
+    with pytest.raises(week4._CliError, match="git_commit") as exc:
+        sitting(tmp_path, dev, resume=True, git_commit="b" * 40)
+    assert exc.value.exit_code == 2 and path.read_bytes() == before
+
+
+def test_resume_without_an_existing_artifact_exits_two(tmp_path, monkeypatch):
+    dev = resume_setup(tmp_path, n=2)
+    with pytest.raises(week4._CliError, match="missing") as exc:
+        sitting(tmp_path, dev, resume=True)
+    assert exc.value.exit_code == 2
+    env = {"EVAL_JWT": "jwt", "EVAL_KEY": "key", "DATABASE_URL": "db", "QDRANT_URL": "q"}
+    real = hybrid.run_gate
+    monkeypatch.setattr(hybrid, "run_gate", lambda **kw: real(**kw, runs_dir=tmp_path, dev_path=dev))
+    monkeypatch.setattr(hybrid, "index_size", lambda *a: {"points": 1, "sparse_nonzeros": 1})
+    assert hybrid.main(["run", "--rung", "V3", "--date", DATE, "--resume"], environ=env,
+        client_factory=lambda url: httpx.Client(), make_index=lambda url, key: Mock(),
+        open_db=lambda dsn: MagicMock()) == 2
+
+
+def test_resumed_sitting_also_aborts_after_ten_consecutive_failures(tmp_path):
+    dev = resume_setup(tmp_path, n=14)
+    sitting(tmp_path, dev, fail=lambda n, qid: n > 1)
+    second, seen = sitting(tmp_path, dev, resume=True, fail=lambda n, qid: True)
+    assert len(seen) == 10 and second["aborted"] == "10 consecutive failures"
+    assert second["n_scored"] == 1 and second["n_failed"] == 10

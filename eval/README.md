@@ -171,7 +171,12 @@ uv run --locked --project api python eval/tools/hybrid_gate.py compare --date $D
 artifacts, **4** unavailable. Failed requests are recorded separately; inspect
 `n_failed` even on exit 0. A `run` stops after 10 consecutive failed items,
 still writes its artifact (`"aborted": "10 consecutive failures"`, otherwise
-`null`) and exits **4**; do not `compare` an aborted artifact. Each run sends `POST /v1/ask` with its named rung,
+`null`) and exits **4**; do not `compare` an aborted artifact. On exit 4 mint a
+fresh JWT and rerun the same command with `--resume`: it requests only failed or
+never-requested ids, never re-sends scored ones, refuses (exit 2) if the backend
+`git_commit`/`config_hash`/`corpus_as_of` differ, and merges into the same
+artifact (`sittings` counts the sittings). Repeat until `n_failed` is 0 or the
+remaining failures are genuine. Each run sends `POST /v1/ask` with its named rung,
 `stop_after=retrieve`, `debug=true`, `stage_cache=false`, scope all, no domain
 narrowing. Article-mode `retrieval_metrics(k=5)` is the scorer. The report
 records Recall@5/MRR, point count and total sparse non-zeros from `chunk_terms`,

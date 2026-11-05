@@ -400,7 +400,7 @@ def run_retrieval(
     call: Callable[[dict], AskOutcome],
     items: Sequence[Mapping[str, Any]],
     gold: Mapping[str, list],
-    out_path: str | Path,
+    out_path: str | Path | None,
     backend_url: str,
     collection: str,
     date: str,
@@ -472,7 +472,8 @@ def run_retrieval(
     artifact["rung"] = rung
     if max_consecutive_failures is not None:
         artifact["aborted"] = aborted
-    _write_json(out_path, artifact)
+    if out_path is not None:
+        _write_json(out_path, artifact)
     return artifact
 
 

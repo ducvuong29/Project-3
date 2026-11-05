@@ -43,12 +43,50 @@ def index_size(conn, index, collection: str) -> dict:
             "sparse_nonzeros": sum(sum(value > 0 for value in row[0].values()) for row in rows)}
 
 
+def _merge_sitting(previous: dict, sitting: dict, items: list) -> dict:
+    """Fold a resumed sitting into the existing artifact; metrics use the shared scorer's means."""
+    order = {week4._item_id(item): n for n, item in enumerate(items)}
+    by_id = lambda rows: sorted(rows, key=lambda row: order[row["id"]])
+    rows = by_id(previous["items"] + sitting["items"])
+    per_query = {qid: {**previous["per_query"], **sitting["per_query"]}[qid]
+                 for qid in sorted(order, key=order.get)
+                 if qid in previous["per_query"] or qid in sitting["per_query"]}
+    types = {row["id"]: row["question_type"] for row in rows}
+    retried = {row["id"] for row in sitting["failed"]} | set(sitting["per_query"])
+    failed = [row for row in previous["failed"] if row["id"] not in retried] + sitting["failed"]
+    by_type = {name: {"n": len(subset), **week4.mean_metrics(subset)} for name in sorted(set(types.values()))
+               for subset in [{qid: m for qid, m in per_query.items() if types[qid] == name}]}
+    merged = {**previous, "n_scored": len(per_query), "n_failed": len(failed), "failed": failed,
+        "items": rows, "per_query": per_query,
+        "llm_tokens_total": sum(row["llm_tokens"] for row in rows),
+        "metrics": {week4.MODE_LABELS["article"]: {
+            "overall": {"n": len(per_query), **week4.mean_metrics(per_query)}, "by_question_type": by_type}},
+        "aborted": sitting["aborted"], "sittings": previous.get("sittings", 1) + 1}
+    for key in ("git_commit", "config_hash", "corpus_as_of"):
+        if merged.get(key) is None:
+            merged[key] = sitting.get(key)
+    return merged
+
+
 def run_gate(*, rung: str, call, date: str, backend_url: str, size: dict,
-             runs_dir: Path = week4.RUNS, dev_path: Path = week4.DEV_QUESTIONS) -> dict:
+             runs_dir: Path = week4.RUNS, dev_path: Path = week4.DEV_QUESTIONS,
+             resume: bool = False) -> dict:
     items = [item for item in week4._read_list(dev_path) if item.get("split") == "dev"]
     gold, _ = load_qrels(dev_path, split="dev", mode="article")
     path = runs_dir / f"hybrid-gate-{rung.lower()}-{date}.json"
     provenance = {}
+    previous, requested = None, items
+    if resume:
+        previous = week4._load_artifact(path)
+        for key, expected in (("rung", rung), ("date", date), ("collection", COLLECTIONS[rung]),
+                              ("backend_url", backend_url)):
+            if previous.get(key) != expected:
+                raise week4._CliError("precondition", f"{path}: {key} differs from this resume")
+        if "per_query" not in previous:
+            raise week4._CliError("invalid_artifact", f"{path}: not a hybrid-gate run")
+        provenance.update({key: previous[key] for key in ("git_commit", "config_hash", "corpus_as_of")
+                           if previous.get(key) is not None})
+        requested = [item for item in items if week4._item_id(item) not in previous["per_query"]]
 
     def checked_call(body):
         outcome = call(body)
@@ -70,10 +108,12 @@ def run_gate(*, rung: str, call, date: str, backend_url: str, size: dict,
             provenance[key] = value
         return outcome
 
-    artifact = week4.run_retrieval(call=checked_call, items=items, gold=gold,
-        out_path=path, backend_url=backend_url, collection=COLLECTIONS[rung], date=date,
+    artifact = week4.run_retrieval(call=checked_call, items=requested, gold=gold,
+        out_path=None if resume else path, backend_url=backend_url, collection=COLLECTIONS[rung], date=date,
         mode="article", run_name=f"hybrid-gate-{rung.lower()}", rung=rung, include_per_query=True,
         max_consecutive_failures=MAX_CONSECUTIVE_FAILURES)
+    if resume:
+        artifact = _merge_sitting(previous, artifact, items)
     values = [row["qdrant_ms"] for row in artifact["items"] if row["qdrant_ms"] is not None]
     artifact.update({"scope": "all", "index_size": size,
         "query_latency": {"n": len(values), "p50_ms": week4.nearest_rank(values, .5),
@@ -157,6 +197,8 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
     run.add_argument("--base-url", default="http://127.0.0.1:8000")
     run.add_argument("--jwt")
     run.add_argument("--eval-key")
+    run.add_argument("--resume", action="store_true",
+                     help="request only items not yet scored in the existing artifact")
     report = sub.add_parser("compare")
     report.add_argument("--date", default=Date.today().isoformat())
     env = os.environ if environ is None else environ
@@ -183,7 +225,7 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
         with open_db(env["DATABASE_URL"]) as conn:
             size = index_size(conn, index, COLLECTIONS[args.rung])
         with (client_factory or week4._default_client)(args.base_url) as client:
-            artifact = run_gate(rung=args.rung, date=date, backend_url=args.base_url, size=size,
+            artifact = run_gate(rung=args.rung, date=date, backend_url=args.base_url, size=size, resume=args.resume,
                 call=lambda body: stream_ask(client, body, jwt=jwt, eval_key=key))
         print(f"hybrid_gate: {args.rung} scored={artifact['n_scored']} failed={artifact['n_failed']}")
         if artifact["aborted"]:
