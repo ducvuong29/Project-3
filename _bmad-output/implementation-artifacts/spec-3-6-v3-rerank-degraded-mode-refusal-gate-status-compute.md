@@ -314,6 +314,40 @@ Phase B executed (agent, 2026-11-06/07, Dev only, live):
 - Rule outcome: quality held (MRR delta >= 0, Recall@5 delta >= -0.01) and degraded = 0, but p95 fails under both thresholds. Amended (<= 4,000 ms): **try_0.6b**. Original pre-registered (<= 3,000 ms): **try_0.6b**. Per the rule, this is the latency-only branch: run `Qwen/Qwen3-Reranker-0.6B` under the same rule, then the owner decides. Not run (needs a new owner decision). The result is descriptive; V3 bundles components.
 - Artifacts: `eval/runs/hybrid-gate-v3-rerank-smoke-2026-11-06.json`, `hybrid-gate-v3-rerank-2026-11-06.json`, `rerank-gate-2026-11-06.{json,md}`.
 
+Rerank latency breakdown (orchestrator, from the per-item `rerank_ms` in the full run; descriptive, for the owner's decision):
+- Distribution (nearest-rank): p50 2,676; p75 3,581; p90 5,231; p95 7,788; p99 10,384; max 16,370 ms. Items above 4,000 ms: 99/484. Items above 3,000 ms: 174/484.
+- By run position, in blocks of 100 items:
+
+  | Items | p50 (ms) | p95 (ms) |
+  |---|---:|---:|
+  | 0–299 | 2,547–2,601 | 4,149–4,322 |
+  | 300–399 | 2,869 | 7,739 |
+  | 400–483 | 4,381 | 9,493 |
+
+- By question type:
+
+  | Type | n | p50 (ms) | p95 (ms) |
+  |---|---:|---:|---:|
+  | alqac | 343 | 2,563 | 4,322 |
+  | version | 24 | 4,492 | 10,384 |
+  | partial | 25 | 7,474 | 10,155 |
+  | table | 5 | 6,516 | 13,134 |
+  | compare | 14 | 3,966 | 8,258 |
+  | everyday | 38 | 3,013 | 8,805 |
+  | exception | 19 | 2,941 | 9,197 |
+  | follow_up | 16 | 2,376 | 6,139 |
+
+- Reading:
+  - The tail comes mostly from non-ALQAC types, which are more often multi-Part, with one rerank call per Part. Even ALQAC alone has p95 4,322 ms.
+  - The late-run slowdown cannot be separated from question type, because Dev order appears grouped by type. Provider or network load over time, around 00:30–01:30 local, is also possible.
+  - Not tested: whether per-Part rerank calls run sequentially, and the network RTT to DeepInfra.
+- Owner options, not decided:
+  - (a) run the 0.6B fallback per the rule (~$0.30 or less);
+  - (b) keep 4B and accept the latency, given the large quality gain;
+  - (c) first diagnose the per-Part call pattern and RTT (a code change, outside the frozen Phase B rule).
+
+Workflow state: Phase B task is not complete. The rule routes to the owner (0.6B decision), so the build workflow stops before step-04 review. The story stays `in-progress`. Code reviewed in this phase: only `7b62a87` (threshold constant and dual-threshold report, 68 tests pass), which the orchestrator inspected.
+
 ## Spec Change Log
 
 - **2026-11-06 — Phase B latency criterion relaxed (owner decision, made after seeing the smoke).**
