@@ -207,6 +207,10 @@ def compare(*, date: str, runs_dir: Path = week4.RUNS) -> dict:
 
 
 
+RERANK_P95_ORIGINAL_MS = 3000
+RERANK_P95_AMENDED_MS = 4000  # owner amendment 2026-11-06 (post hoc, see spec Change Log)
+
+
 def compare_rerank(*, date: str, baseline: Path, runs_dir: Path = week4.RUNS) -> dict:
     """Apply the pre-registered rule to paired, complete V3 Dev runs."""
     before = week4._load_artifact(baseline)
@@ -257,21 +261,28 @@ def compare_rerank(*, date: str, baseline: Path, runs_dir: Path = week4.RUNS) ->
     p50, p95 = week4.nearest_rank(latency, .5), week4.nearest_rank(latency, .95)
     degraded = sum(row["degraded"] for row in rows)
     quality = paired["mrr"]["mean_delta"] >= 0 and paired["recall"]["mean_delta"] >= -.01
-    operations = degraded == 0 and p95 <= 3000
-    outcome = "keep_4b" if quality and operations else "try_0.6b" if quality else "owner_decision_quality"
+    def decide(limit_ms):
+        ops = degraded == 0 and p95 <= limit_ms
+        return ops, "keep_4b" if quality and ops else "try_0.6b" if quality else "owner_decision_quality"
+    operations, outcome = decide(RERANK_P95_AMENDED_MS)
+    operations_original, outcome_original = decide(RERANK_P95_ORIGINAL_MS)
     report = {"label": "descriptive", "date": date, "paired": paired,
         "baseline": str(baseline), "source": after["source"], "corpus_as_of": after["corpus_as_of"],
         "git_commits": {"baseline": before["git_commit"], "rerank": after["git_commit"]},
         "rerank_latency": {"n": len(latency), "p50_ms": p50, "p95_ms": p95},
         "degraded_count": degraded, "quality_held": quality, "operations_held": operations,
-        "rule_outcome": outcome, "bundle_disclaimer": after.get("bundle_disclaimer")}
+        "rule_outcome": outcome, "rerank_p95_threshold_ms": RERANK_P95_AMENDED_MS,
+        "original_pre_registered": {"rerank_p95_threshold_ms": RERANK_P95_ORIGINAL_MS,
+            "operations_held": operations_original, "rule_outcome": outcome_original}, "bundle_disclaimer": after.get("bundle_disclaimer")}
     week4._write_json(runs_dir / f"rerank-gate-{date}.json", report)
     lines = [f"# Rerank gate — {date}", "", "Descriptive paired V3 rerank minus V3 no-rerank Dev comparison.",
         "V3 bundles multiple components; no gain is attributed to any single component.", "",
-        "Rule: MRR delta >= 0; Recall@5 delta >= -0.01; degraded = 0; rerank p95 <= 3000 ms.",
+        "Rule: MRR delta >= 0; Recall@5 delta >= -0.01; degraded = 0; rerank p95 <= "
+        f"{RERANK_P95_AMENDED_MS} ms (amended 2026-11-06; original pre-registered: {RERANK_P95_ORIGINAL_MS} ms).",
         "Latency or degraded failure only: run 0.6B under the same rule; quality failure: owner decides.", "",
         f"Paired n={len(ids)}; degraded={degraded}; rerank p50={p50} ms; p95={p95} ms.",
-        f"Rule outcome: **{outcome}**", "", "| Metric | Mean delta | Wins | Losses | Ties |",
+        f"Rule outcome (amended 2026-11-06, p95 <= {RERANK_P95_AMENDED_MS} ms): **{outcome}**",
+        f"Rule outcome (original pre-registered, p95 <= {RERANK_P95_ORIGINAL_MS} ms): **{outcome_original}**", "", "| Metric | Mean delta | Wins | Losses | Ties |",
         "|---|---:|---:|---:|---:|"]
     for metric in ("recall", "mrr"):
         row = paired[metric]

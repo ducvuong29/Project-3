@@ -329,8 +329,8 @@ def test_rerank_run_stage_telemetry_resume_and_smoke_limit(tmp_path):
 
 
 @pytest.mark.parametrize("degraded,latency,quality,outcome", [
-    (False, 20, True, "keep_4b"), (True, 20, True, "try_0.6b"),
-    (False, 3001, True, "try_0.6b"), (False, 20, False, "owner_decision_quality"),
+    (False, 20, True, "keep_4b"), (False, 3500, True, "keep_4b"), (True, 20, True, "try_0.6b"),
+    (False, 4001, True, "try_0.6b"), (False, 20, False, "owner_decision_quality"),
 ])
 def test_compare_rerank_registered_rule_and_different_commit_allowed(tmp_path, degraded, latency, quality, outcome):
     run_rung(tmp_path, "V3")
@@ -341,6 +341,11 @@ def test_compare_rerank_registered_rule_and_different_commit_allowed(tmp_path, d
     report = hybrid.compare_rerank(date=DATE, baseline=tmp_path / f"hybrid-gate-v3-{DATE}.json", runs_dir=tmp_path)
     assert report["paired"]["n"] == 2 and report["rule_outcome"] == outcome
     assert report["git_commits"]["baseline"] != report["git_commits"]["rerank"]
+    assert report["original_pre_registered"]["rerank_p95_threshold_ms"] == 3000
+    assert report["original_pre_registered"]["rule_outcome"] == ("keep_4b" if latency <= 3000 and outcome == "keep_4b" else
+        outcome if outcome != "keep_4b" else "try_0.6b")
+    assert "original pre-registered" in (tmp_path / f"rerank-gate-{DATE}.md").read_text()
+    assert "amended 2026-11-06" in (tmp_path / f"rerank-gate-{DATE}.md").read_text()
     assert (tmp_path / f"rerank-gate-{DATE}.md").is_file()
 
 
