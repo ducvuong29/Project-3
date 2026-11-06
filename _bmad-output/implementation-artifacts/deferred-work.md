@@ -253,3 +253,18 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-6-v3-rerank-degraded-mode-refusal-gate-status-compute.md`
   summary: Reject resumed hybrid-gate runs when the Dev source path or canonical Git blob hash changes.
   evidence: The pre-existing run_gate resume checks only backend/rung provenance, then replaces source with the current Dev hash. Changed question text with unchanged IDs can therefore mix measurements from different sources. Validate source before making resumed calls and add a no-call/no-write regression.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-6-v3-rerank-degraded-mode-refusal-gate-status-compute.md`
+  summary: End-to-end answer latency is too slow for a chat product. Diagnose the generation stage first, then optimize. Week-4 V0 (`eval/runs/week4-latency-2026-11-03.json`, 30 requests) measured total p50 67 s and p95 188 s. Generate alone was p50 62.7 s and p95 178.8 s, with TTFT p50 20.8 s and p95 96 s. Split p95 was 14.7 s.
+  evidence: `deepseek-flash` is currently served by DeepSeek-V4.1-Flash-1017 (DeepSeek pricing page, read 2026-11-06). The adapter sends no `thinking` parameter. Dev runs average only ~1,000 tokens/item, so ~60 s per generation is abnormal. Candidate causes:
+    - hidden reasoning tokens;
+    - provider queueing or peak-hour throttling;
+    - long outputs.
+    Proposed order:
+    1. Measure first. When Story 3.9 creates `pipeline_log`, also record generate TTFT, tokens/s, output tokens and reasoning tokens. Compare peak against off-peak hours.
+    2. Then, by expected impact:
+       - disable thinking if it is on;
+       - stream claims as each one passes the check (AD-4 change; needs owner approval);
+       - re-run the generator bake-off with faster candidates (new selection record);
+       - skip split for single-part questions;
+       - parallel per-Part generation and `max_tokens`.
+    Planning-doc and model changes are owner-only (AGENTS.md).

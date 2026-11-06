@@ -264,6 +264,13 @@ context:
 
 Execution scope (owner request, 2026-11-06): implement and verify Phase A only. Phase B remains owner-run; prepare its commands without running live or paid calls. Keep the story in progress until Phase B evidence is available.
 
+Execution scope update (owner request, 2026-11-06, later): the owner authorizes the agent to run Phase B steps 1–4 live on Dev, using the prepared commands below. Constraints:
+- Be frugal with cloud rate limits: run sequentially (no extra concurrency), run the smoke first, and start the full run only if the smoke passes all its criteria. Use `--resume` after an interruption instead of restarting; never re-run a completed run.
+- On any failure (smoke criterion missed, failed/degraded items, HTTP 429/5xx, missing service or credential, script error), stop and report the exact symptom. Do not retry in a loop, do not change code or thresholds to make it pass, and do not run the 0.6B fallback — that needs a new owner decision.
+- Secrets: follow the AGENTS.md secret policy. Check credentials by name/presence only (`python .codex/hooks/protect_env.py --view .env`); never print, echo or log values.
+- Commit only the Phase B artifacts and this spec's notes on `develop`; do not stage the owner's unrelated working-tree edits (`AGENTS.md`, `epic-3-context.md`, `sprint-status.yaml`). No push.
+- Environment (owner instruction, 2026-11-06: "the agent starts the backend and prepares the environment itself"): use one launcher script in the session scratchpad directory, not in the repo. It reads the repo-root dotenv file inside its own process, merges it into a child environment, and never prints, logs or writes any value. It adds `APP_ENV=prod` and `GIT_COMMIT` from `git rev-parse HEAD`. It mints a fresh `EVAL_JWT` in memory, using the Supabase password grant with the anon key and `EVAL_EMAIL`/`EVAL_PASSWORD` as in the 3.3c notes, and does not rewrite the dotenv file. Then it either starts the backend (single uvicorn, background, `/healthz` must be ok) or runs one `hybrid_gate.py` command, and passes the child's exit code through. Re-mint the JWT before each run step. Optionally run `scripts/wake_services.py` first. The PreToolUse masker still filters all output. Stop the backend after the last step.
+
 
 Phase A implementation (2026-11-06):
 - Added per-Part rerank pools, best-score union, partial-result tiers, whole-request fused fallback, `top_k`, `stop_after=rerank` debug scores, stage timings and degraded/gate outcome state.
@@ -291,7 +298,31 @@ uv run --locked --project api python eval/tools/hybrid_gate.py compare-rerank --
 
 The owner must inspect `rerank-gate-2026-11-06.{json,md}`, apply its rule outcome and commit Phase B artifacts. No 0.6B switch, threshold tuning or Test retrieval was performed. The story remains in progress until that evidence is available.
 
+Phase B executed (agent, 2026-11-06/07, Dev only, live):
+- Environment: scratchpad launcher (outside the repo) loaded the dotenv in-process, set `APP_ENV=prod`, minted a fresh `EVAL_JWT` per run step, and started one uvicorn backend. No value was printed or written.
+- Step 1, smoke (`--limit 20`, backend `GIT_COMMIT` f236569): 20 scored, 0 failed, 0 degraded, rerank p50 2,726 ms, p95 3,480 ms. Fails the original 3,000 ms and passes the amended 4,000 ms (Spec Change Log, 2026-11-06). Not re-run.
+- `compare-rerank` was changed to the amended 4,000 ms threshold and now reports the outcome under both thresholds (commit 7b62a87).
+- Step 2, full run (`run --rung V3 --stop-after rerank --date 2026-11-06`, backend `GIT_COMMIT` 7b62a87): the first attempt aborted at 3/484 because the backend died (WinError 10054, then 10061): the launcher's detached console window was closed. The launcher was changed to CREATE_NO_WINDOW and the run resumed with `--resume` (date kept at 2026-11-06). It aborted again at 433/484 on HTTP 401 (JWT expiry, ~1 h); one re-mint and `--resume` finished it: 484 scored, 0 failed. Wall clock of the resumed runs about 82 min (about 4,922 s from relaunch to completion, including the idle 401 stop).
+- Step 3: `compare-rerank --date 2026-11-06 --baseline eval/runs/hybrid-gate-v3-2026-11-04.json` (baseline git 4f64773, rerank git 7b62a87).
+
+| Metric (n=484 paired) | V3 no rerank | V3 rerank | Delta | Wins/Losses/Ties |
+|---|---:|---:|---:|---|
+| Recall@5 | 0.8783 | 0.9413 | +0.0630 | 43 / 5 / 436 |
+| MRR | 0.8189 | 0.9356 | +0.1168 | 90 / 12 / 382 |
+
+- Degraded 0. Rerank p50 2,676 ms, p95 7,788 ms.
+- Rule outcome: quality held (MRR delta >= 0, Recall@5 delta >= -0.01) and degraded = 0, but p95 fails under both thresholds. Amended (<= 4,000 ms): **try_0.6b**. Original pre-registered (<= 3,000 ms): **try_0.6b**. Per the rule, this is the latency-only branch: run `Qwen/Qwen3-Reranker-0.6B` under the same rule, then the owner decides. Not run (needs a new owner decision). The result is descriptive; V3 bundles components.
+- Artifacts: `eval/runs/hybrid-gate-v3-rerank-smoke-2026-11-06.json`, `hybrid-gate-v3-rerank-2026-11-06.json`, `rerank-gate-2026-11-06.{json,md}`.
+
 ## Spec Change Log
+
+- **2026-11-06 — Phase B latency criterion relaxed (owner decision, made after seeing the smoke).**
+  - Trigger: the 20-item smoke (`eval/runs/hybrid-gate-v3-rerank-smoke-2026-11-06.json`, git `f236569`) had 0 failed and 0 degraded, but rerank p50 was 2,726 ms and p95 was 3,480 ms, above the pre-registered 3,000 ms.
+  - Decision: the owner attributes the latency to network round-trips from the local backend to the cloud reranker. The owner keeps quality first and accepts rerank p95 ≤ 4,000 ms. This threshold replaces 3,000 ms in both the smoke criterion and the step-4 "Keep 4B" rule. The quality criteria (MRR delta ≥ 0, Recall@5 delta ≥ −0.01) and degraded = 0 are unchanged.
+  - Transparency: this change was made post hoc. `rerank-gate-<date>.md` must report the outcome under both 3,000 ms (original) and 4,000 ms (amended).
+  - Frozen block: the pre-registered rule above is left as written; this entry amends it.
+  - Planning docs: no planning document carries the 3,000 ms rerank threshold, so none change. NFR-2's 3 s first-status budget is a different metric and is unaffected.
+  - Context: rerank is about 5% of end-to-end latency. Generation dominates, with week-4 V0 total p50 67 s and p95 188 s. That is deferred separately (`deferred-work.md`).
 
 ## Review Triage Log
 
