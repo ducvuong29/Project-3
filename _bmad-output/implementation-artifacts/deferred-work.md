@@ -250,3 +250,6 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-4-layout-selection-question-date-window-domain-filter.md`
   summary: Existing dev527 V0 run records unknown source revision and must not be used as reproducible confirmatory evidence without a provenance-valid rerun.
   evidence: Three-layer Story 3.4 review observed git_commit=unknown in the pre-existing eval/runs/dev527-v0-2026-11-03.json committed before this build; preserve the historical run and settle provenance by rerunning with a canonical Git revision.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-6-v3-rerank-degraded-mode-refusal-gate-status-compute.md`
+  summary: Reject resumed hybrid-gate runs when the Dev source path or canonical Git blob hash changes.
+  evidence: The pre-existing run_gate resume checks only backend/rung provenance, then replaces source with the current Dev hash. Changed question text with unchanged IDs can therefore mix measurements from different sources. Validate source before making resumed calls and add a no-call/no-write regression.

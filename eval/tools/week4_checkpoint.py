@@ -300,13 +300,13 @@ def _failure_reason(
     return None
 
 
-def _retrieve_ranked(outcome: AskOutcome) -> list[dict]:
+def _retrieve_ranked(outcome: AskOutcome, stage: str = "retrieve") -> list[dict]:
     """Run-line chunks at ``stage='retrieve'``, ranked by ``rank``."""
     debug = _first_event(outcome, "debug")
     if debug is None:
         return []
     chunks = sorted(
-        (chunk for chunk in debug.chunks if chunk.stage == "retrieve"),
+        (chunk for chunk in debug.chunks if chunk.stage == stage),
         key=lambda chunk: chunk.rank,
     )
     return [
@@ -409,6 +409,7 @@ def run_retrieval(
     rung: str = "V0",
     include_per_query: bool = False,
     max_consecutive_failures: int | None = None,
+    stop_after: str = "retrieve",
 ) -> dict:
     run: dict[str, list] = {}
     failed: list[dict] = []
@@ -422,9 +423,9 @@ def run_retrieval(
         qid = _item_id(item)
         if qid not in gold:
             continue
-        outcome = call(_body(item, debug=True, stop_after="retrieve", rung=rung))
+        outcome = call(_body(item, debug=True, stop_after=stop_after, rung=rung))
         outcomes.append(outcome)
-        reason = _failure_reason(outcome, stopped_after="retrieve", require_debug=True)
+        reason = _failure_reason(outcome, stopped_after=stop_after, require_debug=True)
         if reason is not None:
             failed.append({"id": qid, "reason": reason})
             streak += 1
@@ -434,7 +435,7 @@ def run_retrieval(
             continue
         streak = 0
         final = _first_event(outcome, "final")
-        run[qid] = _retrieve_ranked(outcome)
+        run[qid] = _retrieve_ranked(outcome, stop_after)
         qid_types[qid] = str(item.get("question_type") or "unknown")
         item_rows.append(
             {
@@ -442,6 +443,8 @@ def run_retrieval(
                 "question_type": qid_types[qid],
                 "llm_tokens": _llm_tokens(final),
                 "stopped_after": _enum_value(final.stopped_after),
+                "degraded": final.degraded,
+                "rerank_ms": final.usage.timings_ms.rerank,
             }
         )
         if include_per_query:
@@ -454,7 +457,7 @@ def run_retrieval(
         "date": date,
         "k": K,
         "mode": MODE_LABELS[mode],
-        "stop_after": "retrieve",
+        "stop_after": stop_after,
         "debug": True,
         **_provenance(outcomes, backend_url=backend_url, collection=collection),
         "n_dev_items": len(items),

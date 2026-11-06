@@ -121,6 +121,8 @@ class RungConfig(BaseModel):
             if self.refusal_threshold is not None:
                 raise ValueError("refusal_threshold must be null when refusal_gate=off")
         else:
+            if not self.rerank:
+                raise ValueError("refusal_gate=score_threshold requires rerank=true")
             if self.refusal_threshold is None:
                 raise ValueError(
                     "refusal_threshold is required when refusal_gate=score_threshold"

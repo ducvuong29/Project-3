@@ -283,3 +283,122 @@ def test_resumed_sitting_also_aborts_after_ten_consecutive_failures(tmp_path):
     second, seen = sitting(tmp_path, dev, resume=True, fail=lambda n, qid: True)
     assert len(seen) == 10 and second["aborted"] == "10 consecutive failures"
     assert second["n_scored"] == 1 and second["n_failed"] == 10
+
+
+def run_rerank(tmp_path, *, degraded=False, latency=20, resume=False, limit=None):
+    dev = _three_items(tmp_path / "dev.json")
+    seen = []
+    def handler(request):
+        body = json.loads(request.content)
+        seen.append(body)
+        chunks = [_chunk(1, law_id="91/2015/QH13" if body["question"] == "Câu hỏi một" else "15/2015/QH13",
+                         article_ids=("429",) if body["question"] == "Câu hỏi một" else ("1",))]
+        for chunk in chunks:
+            chunk["stage"] = "rerank"
+        events = _stop_after_events(chunks)
+        events[0].update(rung="V3", git_commit="b" * 40)
+        events[-1].update(stopped_after="rerank", degraded=degraded)
+        events[-1]["usage"]["timings_ms"]["rerank"] = latency
+        return httpx.Response(200, text=_sse(events), headers={"content-type": "text/event-stream"})
+    with httpx.Client(transport=httpx.MockTransport(handler), base_url="http://ask.test") as client:
+        artifact = hybrid.run_gate(rung="V3", date=DATE, backend_url="http://ask.test",
+            call=lambda body: stream_ask(client, body, jwt="jwt", eval_key="key"),
+            size={"points": 20, "sparse_nonzeros": 100}, runs_dir=tmp_path, dev_path=dev,
+            stop_after="rerank", resume=resume, limit=limit)
+    return artifact, seen
+
+
+def test_rerank_run_stage_telemetry_resume_and_smoke_limit(tmp_path):
+    artifact, seen = run_rerank(tmp_path, degraded=True, latency=40)
+    assert all(body["stop_after"] == "rerank" for body in seen)
+    assert artifact["stop_after"] == "rerank" and artifact["degraded_count"] == 2
+    assert artifact["rerank_latency"] == {"n": 2, "p50_ms": 40, "p95_ms": 40}
+    assert artifact["per_query"]["q1"]["mrr"] == 1
+    resumed, seen = run_rerank(tmp_path, resume=True)
+    assert seen == [] and resumed["degraded_count"] == 2
+    full_path = tmp_path / f"hybrid-gate-v3-rerank-{DATE}.json"
+    full_bytes = full_path.read_bytes()
+    smoke, seen = run_rerank(tmp_path, limit=1)
+    assert len(seen) == 1 and smoke["n_items"] == 1
+    smoke_path = tmp_path / f"hybrid-gate-v3-rerank-smoke-{DATE}.json"
+    assert json.loads(smoke_path.read_text()) == smoke
+    assert full_path.read_bytes() == full_bytes
+    resumed_smoke, seen = run_rerank(tmp_path, limit=1, resume=True)
+    assert seen == [] and resumed_smoke["n_scored"] == 1
+    assert full_path.read_bytes() == full_bytes
+
+
+@pytest.mark.parametrize("degraded,latency,quality,outcome", [
+    (False, 20, True, "keep_4b"), (True, 20, True, "try_0.6b"),
+    (False, 3001, True, "try_0.6b"), (False, 20, False, "owner_decision_quality"),
+])
+def test_compare_rerank_registered_rule_and_different_commit_allowed(tmp_path, degraded, latency, quality, outcome):
+    run_rung(tmp_path, "V3")
+    after, _ = run_rerank(tmp_path, degraded=degraded, latency=latency)
+    if not quality:
+        after["per_query"]["q1"]["mrr"] = 0
+        week4._write_json(tmp_path / f"hybrid-gate-v3-rerank-{DATE}.json", after)
+    report = hybrid.compare_rerank(date=DATE, baseline=tmp_path / f"hybrid-gate-v3-{DATE}.json", runs_dir=tmp_path)
+    assert report["paired"]["n"] == 2 and report["rule_outcome"] == outcome
+    assert report["git_commits"]["baseline"] != report["git_commits"]["rerank"]
+    assert (tmp_path / f"rerank-gate-{DATE}.md").is_file()
+
+
+@pytest.mark.parametrize("key,value", [("source", {"path": "wrong"}), ("corpus_as_of", "wrong"),
+    ("stop_after", "retrieve"), ("stage_cache", True), ("limit", 20), ("n_failed", 1),
+    ("git_commit", "unknown"), ("items", []), ("per_query", {})])
+def test_compare_rerank_rejects_invalid_artifacts(tmp_path, key, value):
+    run_rung(tmp_path, "V3")
+    after, _ = run_rerank(tmp_path)
+    after[key] = value
+    week4._write_json(tmp_path / f"hybrid-gate-v3-rerank-{DATE}.json", after)
+    with pytest.raises(week4._CliError) as caught:
+        hybrid.compare_rerank(date=DATE, baseline=tmp_path / f"hybrid-gate-v3-{DATE}.json", runs_dir=tmp_path)
+    assert caught.value.code == "invalid_artifact"
+
+
+def test_compare_rerank_cli_routes_offline(monkeypatch):
+    calls = []
+    monkeypatch.setattr(hybrid, "compare_rerank", lambda **kwargs: calls.append(kwargs))
+    assert hybrid.main(["compare-rerank", "--date", DATE, "--baseline", "before.json"], environ={}) == 0
+    assert calls[0]["baseline"].name == "before.json"
+
+
+
+def test_compare_rerank_rejects_identically_truncated_runs(tmp_path):
+    before, _ = run_rung(tmp_path, "V3")
+    after, _ = run_rerank(tmp_path)
+    for artifact, name in ((before, f"hybrid-gate-v3-{DATE}.json"),
+                           (after, f"hybrid-gate-v3-rerank-{DATE}.json")):
+        artifact["per_query"] = {"q1": artifact["per_query"]["q1"]}
+        artifact["items"] = [row for row in artifact["items"] if row["id"] == "q1"]
+        artifact["n_items"] = artifact["n_scored"] = 1
+        week4._write_json(tmp_path / name, artifact)
+    with pytest.raises(week4._CliError, match="complete Dev item set") as caught:
+        hybrid.compare_rerank(date=DATE, baseline=tmp_path / f"hybrid-gate-v3-{DATE}.json", runs_dir=tmp_path)
+    assert caught.value.code == "invalid_artifact"
+
+
+@pytest.mark.parametrize("bad_source", ["missing", "hash"])
+def test_compare_rerank_verifies_recorded_dev_source(tmp_path, bad_source):
+    before, _ = run_rung(tmp_path, "V3")
+    after, _ = run_rerank(tmp_path)
+    for artifact, name in ((before, f"hybrid-gate-v3-{DATE}.json"),
+                           (after, f"hybrid-gate-v3-rerank-{DATE}.json")):
+        if bad_source == "missing":
+            artifact["source"]["path"] = "missing-dev.json"
+        else:
+            artifact["source"]["git_blob_sha1"] = "0" * 40
+        week4._write_json(tmp_path / name, artifact)
+    with pytest.raises(week4._CliError, match="invalid Dev source") as caught:
+        hybrid.compare_rerank(date=DATE, baseline=tmp_path / f"hybrid-gate-v3-{DATE}.json", runs_dir=tmp_path)
+    assert caught.value.code == "invalid_artifact"
+
+
+def test_compare_rerank_accepts_canonical_lf_hash_for_crlf_dev_source(tmp_path):
+    run_rung(tmp_path, "V3")
+    run_rerank(tmp_path)
+    path = tmp_path / "dev.json"
+    path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    report = hybrid.compare_rerank(date=DATE, baseline=tmp_path / f"hybrid-gate-v3-{DATE}.json", runs_dir=tmp_path)
+    assert report["paired"]["n"] == 2

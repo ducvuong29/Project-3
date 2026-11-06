@@ -15,7 +15,7 @@ promoted copies of `work/tools/` (never duplicates) and `runner/` calls
 | `questions/` | Question sets and split manifests |
 
 Tests run with `uv run --locked --project api pytest -q eval/tests`. The
-Story 3.1 selection record is `eval/runs/model-selection-2026-11-01.md`; pin
+Story 3.1 selection record is `eval/runs/model-selection-2026-11-06.md`; pin
 `api/config/models.yaml` from it with `python scripts/bakeoff.py --pin`.
 
 ## Week-4 checkpoint runbook (Story 3.3c)
@@ -35,7 +35,7 @@ read `os.environ` and never source `.env`: export the values in the shell first
 (`set -a; source .env; set +a`) and export `EVAL_JWT` by hand because
 `.env.example` does not include it. The backend process also needs
 `APP_ENV=prod`, `SUPABASE_URL` and the model provider keys it reads
-(`OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `JINA_API_KEY`; see
+(`OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `DEEPINFRA_API_KEY`; see
 `api/config/models.yaml`).
 
 Run from the repository root with `PYTHONUTF8=1`. Choose one date and reuse it

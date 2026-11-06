@@ -25,6 +25,7 @@ import psycopg
 from fastapi import Request
 
 from adapters import registry
+from adapters.rerank.unavailable import UnavailableReranker
 from adapters.search_index import qdrant as qdrant_adapter
 from app.ask_gate import ResolvedAsk
 from app.errors import forbidden, misconfigured
@@ -85,6 +86,11 @@ def build_ask_services(
         logger.exception("ask pipeline is not configured: database connect failed")
         raise misconfigured() from None
     try:
+        try:
+            reranker = registry.resolve("reranker", environ)
+        except Exception:
+            logger.exception("ask reranker unavailable; continuing in degraded mode")
+            reranker = UnavailableReranker("reranker configuration unavailable")
         ports = PipelinePorts(
             embedder=registry.resolve("embedding", environ),
             search_index=qdrant_adapter.QdrantIndex(
@@ -94,6 +100,7 @@ def build_ask_services(
             chunks=PostgresChunkStore(conn),
             counter=counter,
             terms=PostgresTermLookup(conn),
+            reranker=reranker,
         )
     except Exception:
         conn.close()

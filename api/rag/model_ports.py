@@ -31,6 +31,10 @@ class RerankUnavailable(Exception):
 
     code = "rerank_unavailable"
 
+    def __init__(self, message: str, *, nonfinite: bool = False) -> None:
+        super().__init__(message)
+        self.nonfinite = nonfinite
+
 
 class _Model(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")

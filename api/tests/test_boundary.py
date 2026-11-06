@@ -5,7 +5,7 @@ Within ``api/``, only ``api/rag/text.py`` may import ``underthesea`` or
 under ``api/adapters/object_store/`` may import ``supabase`` or ``storage3``, and no
 ``api/`` product module may import the frozen ``work`` tooling. Provider HTTP calls
 (``httpx``) live under ``api/adapters/`` except the pre-existing ingestion trigger, and the
-provider SDK roots (``openai``, ``deepseek``, ``jina``) are adapter-only. The scan covers
+provider SDK roots (``openai``, ``deepseek``) are adapter-only. The scan covers
 ``api/**/*.py`` (skipping dot-directories and the ``tests/``/``integration_tests/`` roots),
 not other trees. It is AST-based, so
 comments and docstrings that mention these names are ignored, and it follows
@@ -38,7 +38,6 @@ ALLOWED_IMPORTERS = {
     "httpx": ("adapters/", "rag/ingest/trigger.py"),
     "openai": ("adapters/",),
     "deepseek": ("adapters/",),
-    "jina": ("adapters/",),
 }
 FORBIDDEN_ROOTS = tuple(ALLOWED_IMPORTERS)
 WORK_ROOT = "work"
@@ -279,7 +278,7 @@ def test_model_adapters_really_import_httpx() -> None:
     for relative in (
         "adapters/llm/deepseek.py",
         "adapters/llm/openai_checker.py",
-        "adapters/rerank/jina.py",
+        "adapters/rerank/deepinfra.py",
     ):
         modules = _imported_modules(API_ROOT / relative)
         assert "httpx" in {_root(module) for module in modules}, relative
@@ -302,16 +301,13 @@ def test_scan_allows_provider_sdks_only_under_adapters(tmp_path) -> None:
     (tmp_path / "adapters" / "llm" / "providers.py").write_text(
         "import openai\nimport deepseek\n", encoding="utf-8")
     (tmp_path / "adapters" / "rerank").mkdir()
-    (tmp_path / "adapters" / "rerank" / "jina.py").write_text("import jina\n", encoding="utf-8")
     assert _violations(tmp_path) == []
     (tmp_path / "rag").mkdir()
     (tmp_path / "rag" / "generate.py").write_text("import deepseek\n", encoding="utf-8")
     (tmp_path / "app.py").write_text("from openai import OpenAI\n", encoding="utf-8")
-    (tmp_path / "rag" / "rank.py").write_text("import jina\n", encoding="utf-8")
     assert _violations(tmp_path) == [
         ("app.py", "openai"),
         ("rag/generate.py", "deepseek"),
-        ("rag/rank.py", "jina"),
     ]
 
 

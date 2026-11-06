@@ -15,7 +15,7 @@ from adapters.llm.deepseek import DeepSeekGenerator
 from adapters.llm.fake import FakeChecker
 from adapters.llm.openai_checker import OpenAIChecker
 from adapters.rerank.fake import FakeReranker
-from adapters.rerank.jina import JinaReranker
+from adapters.rerank.deepinfra import DeepInfraReranker
 from config.models import (
     DEFAULT_MODELS_PATH,
     ROLE_NAMES,
@@ -28,7 +28,7 @@ from rag.model_ports import GenerateRequest, Message, RerankRequest, StructuredR
 ENV = {
     "OPENAI_API_KEY": "openai-key",
     "DEEPSEEK_API_KEY": "deepseek-key",
-    "JINA_API_KEY": "jina-key",
+    "DEEPINFRA_API_KEY": "deepinfra-key",
 }
 
 
@@ -37,14 +37,14 @@ def test_registry_connectors_cover_exactly_the_model_roles() -> None:
     assert registry._CONNECTORS["embedding"]["openai"] is registry.embed_openai.connect
     assert registry._CONNECTORS["generator"]["deepseek"] is registry.deepseek.connect
     assert registry._CONNECTORS["checker"]["openai"] is registry.openai_checker.connect
-    assert registry._CONNECTORS["reranker"]["jina"] is registry.jina.connect
+    assert registry._CONNECTORS["reranker"]["deepinfra"] is registry.deepinfra.connect
 
 
 def test_resolve_builds_each_shipped_role() -> None:
     assert isinstance(registry.resolve("embedding", ENV), OpenAIEmbedder)
     assert isinstance(registry.resolve("generator", ENV), DeepSeekGenerator)
     assert isinstance(registry.resolve("checker", ENV), OpenAIChecker)
-    assert isinstance(registry.resolve("reranker", ENV), JinaReranker)
+    assert isinstance(registry.resolve("reranker", ENV), DeepInfraReranker)
 
 
 def test_unknown_role_is_rejected_before_the_config_is_read(tmp_path: Path) -> None:
@@ -83,7 +83,7 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
     changed = (
         text.replace("  model: deepseek-flash", "  model: deepseek-flash-2027")
         .replace("  model: gpt-5.4-nano", "  model: gpt-5.4-nano-2027")
-        .replace("  model: jina-reranker-v2-base-multilingual", "  model: jina-reranker-v3")
+        .replace("  model: Qwen/Qwen3-Reranker-4B", "  model: Qwen/Qwen3-Reranker-0.6B")
     )
     path = tmp_path / "models.yaml"
     path.write_text(changed, encoding="utf-8")
@@ -113,9 +113,9 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
         )
 
     def reranker_handler(request: httpx.Request) -> httpx.Response:
-        payloads["reranker"].append(json.loads(request.content))
+        payloads["reranker"].append(str(request.url).split("/inference/")[1])
         return httpx.Response(
-            200, json={"results": [{"index": 0, "relevance_score": 0.9}]}
+            200, json={"scores": [0.9]}
         )
 
     def generator_connect(environ, config):
@@ -133,7 +133,7 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
         )
 
     def reranker_connect(environ, config):
-        return JinaReranker(
+        return DeepInfraReranker(
             config,
             "key",
             client=httpx.Client(transport=httpx.MockTransport(reranker_handler)),
@@ -141,7 +141,7 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
 
     monkeypatch.setitem(registry._CONNECTORS["generator"], "deepseek", generator_connect)
     monkeypatch.setitem(registry._CONNECTORS["checker"], "openai", checker_connect)
-    monkeypatch.setitem(registry._CONNECTORS["reranker"], "jina", reranker_connect)
+    monkeypatch.setitem(registry._CONNECTORS["reranker"], "deepinfra", reranker_connect)
 
     def run(roles):
         generator = registry.build("generator", roles.generator, ENV)
@@ -170,7 +170,7 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
         before.checker.model,
         after.checker.model,
     ]
-    assert [payload["model"] for payload in payloads["reranker"]] == [
+    assert payloads["reranker"] == [
         before.reranker.model,
         after.reranker.model,
     ]

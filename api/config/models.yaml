@@ -1,13 +1,13 @@
 # Model pins for the RAG pipeline. All keys are required. The dimension must equal the
 # halfvec(N) literal in db/migrations/0005_corpus_schema.sql (a test asserts it); changing it
 # is a re-migration: see db/migrations/README.md. The checker family must differ from the
-# generator family (grounding independence). Selection record: eval/runs/model-selection-2026-11-01.md.
+# generator family (grounding independence). Selection record: eval/runs/model-selection-2026-11-06.md.
 embedding:
   provider: openai
   model: text-embedding-3-large
   family: openai
   price_ref: "https://developers.openai.com/api/docs/pricing (accessed 2026-11-01)"
-  selection_id: model-selection-2026-11-01
+  selection_id: model-selection-2026-11-06
   dimension: 1024
   normalize: true
   batch_size: 64
@@ -17,18 +17,18 @@ generator:
   model: deepseek-flash
   family: deepseek
   price_ref: "https://api-docs.deepseek.com/quick_start/pricing (accessed 2026-11-01)"
-  selection_id: model-selection-2026-11-01
+  selection_id: model-selection-2026-11-06
 
 checker:
   provider: openai
   model: gpt-5.4-nano
   family: openai
   price_ref: "https://developers.openai.com/api/docs/models/gpt-5.4-nano (accessed 2026-11-01)"
-  selection_id: model-selection-2026-11-01
+  selection_id: model-selection-2026-11-06
 
 reranker:
-  provider: jina
-  model: jina-reranker-v2-base-multilingual
-  family: jina
-  price_ref: "https://jina.ai/reranker (accessed 2026-11-01; cost to be confirmed)"
-  selection_id: model-selection-2026-11-01
+  provider: deepinfra
+  model: Qwen/Qwen3-Reranker-4B
+  family: qwen
+  price_ref: "https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api (accessed 2026-11-06)"
+  selection_id: model-selection-2026-11-06

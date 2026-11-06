@@ -1,4 +1,4 @@
-"""The one ask pipeline: V0 and B0 (Story 3.3a; AD-1, AD-4, AD-7, AD-17).
+"""The one config-driven ask pipeline (AD-1, AD-4, AD-7, AD-17).
 
 ``run_pipeline`` turns a resolved ask plus injected ports into a stream of
 contract events and, once the stream is exhausted, a :class:`PipelineResult`.
@@ -6,8 +6,8 @@ Rungs are presets of the frozen ``RungConfig``, never code forks: V0 retrieves
 densely from ``{index_version}__{layout}__{tokenizer}`` and hydrates from
 Supabase; B0 (``layout="none"``) is closed book and never retrieves.
 
-The stage order is ``lang_check, split_parts, retrieve, hydrate, context,
-generate, compose, emit``. Skipped stages are absent from ``PipelineResult.stages``
+The stage order is ``lang_check, split_parts, retrieve, hydrate, rerank, gate,
+context, generate, compose, emit``. Skipped stages are absent from ``PipelineResult.stages``
 and their timings are 0. Every event sequence satisfies
 ``rag.contracts.validate_stream``; exactly one ``debug`` event is emitted
 immediately before the terminal event when ``ask.debug`` is set.
@@ -55,7 +55,10 @@ from rag.contracts import (
 from rag.effective import EffectiveStatus, effective_status_at
 from rag.lang import is_vietnamese
 from rag.messages_vi import MESSAGES_VI, PIPELINE_VI, trust_summary
-from rag.model_ports import Generator
+from rag.model_ports import Generator, Reranker
+from rag.status import compute
+from rag.stages.rerank import rerank_parts, RerankOutcome
+from rag.stages.gate import gate
 from rag.pipeline_schemas import ClaimDraft, ClaimsOutput, SplitOutput
 from rag.ports import (
     CollectionNotFound,
@@ -136,6 +139,7 @@ class PipelinePorts:
     chunks: ChunkStore
     counter: TokenCounter
     terms: TermLookup
+    reranker: Reranker
 
 
 @dataclass(frozen=True)
@@ -156,6 +160,8 @@ class PipelineResult:
     cited_effective_status: dict[UUID, EffectiveStatus] = field(default_factory=dict)
     error_code: ErrorCode | None = None
     failed_stage: str | None = None
+    degraded: bool = False
+    gate_outcome: str | None = None
 
 
 class _Emitter:
@@ -231,7 +237,7 @@ def _retrieved_articles(chunks: Iterable[HydratedChunk]) -> list[RetrievedArticl
     ]
 
 
-def _debug_chunks(hydrated_hits: Iterable[tuple[Hit, HydratedChunk]]) -> list[DebugChunk]:
+def _debug_chunks(hydrated_hits: Iterable[tuple[Hit, HydratedChunk]], stage: str = "retrieve") -> list[DebugChunk]:
     return [
         DebugChunk(
             chunk_id=chunk.chunk_id,
@@ -242,7 +248,7 @@ def _debug_chunks(hydrated_hits: Iterable[tuple[Hit, HydratedChunk]]) -> list[De
             end_page=chunk.end_page,
             rank=rank,
             score=hit.score,
-            stage="retrieve",
+            stage=stage,
         )
         for rank, (hit, chunk) in enumerate(hydrated_hits, start=1)
     ]
@@ -368,6 +374,8 @@ class PipelineRun:
         dropped_claims = 0
         cited_effective_status: dict[UUID, EffectiveStatus] = {}
         debug_chunks: list[DebugChunk] = []
+        degraded = False
+        gate_outcome = None
 
         def status(step: Step) -> AskEventStatus:
             nonlocal first_status
@@ -408,6 +416,8 @@ class PipelineRun:
                 stages=stages,
                 error_code=error_code,
                 failed_stage=failed_stage,
+                degraded=degraded,
+                gate_outcome=gate_outcome,
             )
             if ask.debug:
                 yield emitter.debug(debug_chunks)
@@ -427,7 +437,7 @@ class PipelineRun:
                     suggestions=[],
                     message_vi=message_vi,
                     corpus_as_of=env.corpus_as_of,
-                    degraded=False,
+                    degraded=degraded,
                     usage=usage,
                     stopped_after=ask.stop_after,
                 )
@@ -631,30 +641,32 @@ class PipelineRun:
                     except ValueError:
                         continue
             covered: set[str] = set()
+            emitted_claims = []
+            emitted_gaps = []
             for index, (draft, citations) in enumerate(resolved, start=1):
                 if draft.kind is ClaimKind.answer and (
                     config.layout == "none" or citations
                 ):
                     covered.add(draft.part_id)
-                yield emitter.claim(
+                claim = emitter.claim(
                     claim_id=f"c{index}",
                     part_id=draft.part_id,
                     text=draft.text,
                     kind=draft.kind,
                     citations=citations,
                 )
+                emitted_claims.append(claim)
+                yield claim
             uncovered = [part for part in parts if part.part_id not in covered]
             for part in uncovered:
-                yield emitter.gap(
+                gap_event = emitter.gap(
                     part_id=part.part_id,
                     kind=GapKind.part_not_found,
                     text=PIPELINE_VI["refusal"],
                 )
-            if not uncovered:
-                return AnswerStatus.fully
-            if covered:
-                return AnswerStatus.partial
-            return AnswerStatus.refused
+                emitted_gaps.append(gap_event)
+                yield gap_event
+            return compute(parts, emitted_claims, emitted_gaps)
 
         # closed book (B0): no retrieve/hydrate/context ------------------------
         if config.layout == "none":
@@ -741,6 +753,7 @@ class PipelineRun:
             return
 
         union: dict[UUID, Hit] = {}
+        part_hits: dict[str, list[Hit]] = {}
         qdrant_ms = marks["qdrant"]
         for part, vector, sparse_vector in pairs:
             if vector is None and sparse_vector is None:
@@ -789,11 +802,13 @@ class PipelineRun:
                 )
                 return
             qdrant_ms += _ms(clock() - search_start)
+            part_hits[part.part_id] = []
             for rank0, hit in enumerate(found):
                 # A missing leg still contributes one RRF rank score when the
                 # configured retrieval is hybrid; raw cosine is not comparable.
                 if config.fusion == "rrf" and query.fusion == "none":
                     hit = replace(hit, score=1 / (config.rrf_k + rank0))
+                part_hits[part.part_id].append(hit)
                 existing = union.get(hit.chunk_id)
                 if existing is None or hit.score > existing.score:
                     union[hit.chunk_id] = hit
@@ -827,11 +842,38 @@ class PipelineRun:
         ]
         debug_chunks = _debug_chunks(hydrated_hits)
 
-        if ask.stop_after in (StopAfter.retrieve, StopAfter.rerank):
+        if ask.stop_after == StopAfter.retrieve:
             compose_start = clock()
             yield emitter.retrieved(_retrieved_articles(chunk for _, chunk in hydrated_hits))
             yield from finish(compose_start, final_event(None))
             return
+
+        outcome = RerankOutcome(hydrated_hits)
+        if config.rerank:
+            stages.append("rerank")
+            rerank_start = clock()
+            outcome = rerank_parts(parts, part_hits, fetched, config, ports.reranker)
+            marks["rerank"] = _ms(clock() - rerank_start)
+            hydrated_hits = outcome.ranked
+            degraded = outcome.degraded
+            debug_chunks = _debug_chunks(hydrated_hits, "rerank")
+        if ask.stop_after == StopAfter.rerank:
+            compose_start = clock()
+            yield emitter.retrieved(_retrieved_articles(chunk for _, chunk in hydrated_hits))
+            yield from finish(compose_start, final_event(None))
+            return
+        if config.refusal_gate == "score_threshold":
+            stages.append("gate")
+            gate_start = clock()
+            gate_outcome = gate(config, outcome)
+            marks["gate"] = _ms(clock() - gate_start)
+            if gate_outcome == "refused":
+                compose_start = clock()
+                gaps = [emitter.gap(part_id=part.part_id, kind=GapKind.part_not_found,
+                                    text=PIPELINE_VI["refusal"]) for part in parts]
+                yield from gaps
+                yield from finish(compose_start, final_event(compute(parts, [], gaps)))
+                return
 
         # context --------------------------------------------------------------
         stages.append("context")
@@ -857,13 +899,10 @@ class PipelineRun:
 
         if not context_chunks:
             compose_start = clock()
-            for part in parts:
-                yield emitter.gap(
-                    part_id=part.part_id,
-                    kind=GapKind.part_not_found,
-                    text=PIPELINE_VI["refusal"],
-                )
-            yield from finish(compose_start, final_event(AnswerStatus.refused))
+            gaps = [emitter.gap(part_id=part.part_id, kind=GapKind.part_not_found,
+                                text=PIPELINE_VI["refusal"]) for part in parts]
+            yield from gaps
+            yield from finish(compose_start, final_event(compute(parts, [], gaps)))
             return
 
         # generate -------------------------------------------------------------

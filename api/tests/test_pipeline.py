@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from adapters.rerank.fake import FakeReranker
+
 import json
 from datetime import date, datetime, timezone
 from types import SimpleNamespace
@@ -249,6 +251,7 @@ def run_case(
     corpus_version: str = "live",
     index_version: str = "live",
     terms=None,
+    reranker=None,
 ):
     config = config or make_config("V0")
     chunks = chunks or []
@@ -276,6 +279,7 @@ def run_case(
         chunks=store,
         counter=counter,
         terms=terms if terms is not None else InMemoryTermLookup(),
+        reranker=reranker or FakeReranker(),
     )
     clock = _clock()
     run = run_pipeline(ask, ports, env, clock=lambda: next(clock))
@@ -1262,6 +1266,7 @@ def test_result_is_unavailable_until_the_stream_is_exhausted() -> None:
         chunks=InMemoryChunkStore([chunk]),
         counter=ConstantCounter(1),
         terms=InMemoryTermLookup(),
+        reranker=FakeReranker(),
     )
     clock = _clock()
     run = run_pipeline(ask, ports, ENV, clock=lambda: next(clock))
@@ -1340,7 +1345,7 @@ def test_pipeline_filters_highest_cosine_before_top_k(excluded):
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, idx, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([good, bad]), ConstantCounter(1), InMemoryTermLookup()), ENV)
+            InMemoryChunkStore([good, bad]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker()), ENV)
         events = list(run)
         validate_stream(events)
         assert [hit.chunk_id for hit in run.result.hits] == [good.chunk_id]
@@ -1461,7 +1466,7 @@ def test_first_status_precedes_slow_collection_readiness(split_parts):
         return False
     index.collection_exists = Mock(side_effect=slow_missing_collection)
     run = run_pipeline(make_ask(config), PipelinePorts(FakeEmbedder(4), index, generator,
-        InMemoryChunkStore(), ConstantCounter(1), InMemoryTermLookup()), ENV, clock=lambda: elapsed[0])
+        InMemoryChunkStore(), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker()), ENV, clock=lambda: elapsed[0])
     meta = next(run)
     first_status = next(run)
     assert first_status.type == 'status'
@@ -1510,7 +1515,7 @@ def test_v3_retrieval_uses_historical_question_date_instead_of_env_today():
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, index, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([historical, current]), ConstantCounter(1), InMemoryTermLookup()), ENV)
+            InMemoryChunkStore([historical, current]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker()), ENV)
         events = list(run)
         validate_stream(events)
         assert events[0].question_date == historical_date
@@ -1544,7 +1549,7 @@ def test_v0_domain_filter_retains_expired_and_future_documents():
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, index, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([expired, future, other_domain]), ConstantCounter(1), InMemoryTermLookup()), ENV)
+            InMemoryChunkStore([expired, future, other_domain]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker()), ENV)
         events = list(run)
         validate_stream(events)
         expected = {expired.chunk_id, future.chunk_id}
@@ -1581,7 +1586,7 @@ def test_hybrid_config_uses_one_query_api_call_per_part_on_its_collection(name):
         ask = make_ask(config, stop_after=StopAfter.retrieve)
         assert ask.rung is Rung.V0
         run = run_pipeline(ask, PipelinePorts(FakeEmbedder(4), index,
-            ScriptedGenerator([SPLIT_TWO]), InMemoryChunkStore([chunk]), ConstantCounter(1), terms), ENV)
+            ScriptedGenerator([SPLIT_TWO]), InMemoryChunkStore([chunk]), ConstantCounter(1), terms, reranker=FakeReranker()), ENV)
         events = list(run)
         validate_stream(events)
         assert events[-1].type == "final"
@@ -1684,7 +1689,7 @@ def test_each_parts_sparse_vector_recovers_distinct_evidence_outside_dense_pool(
         run = run_pipeline(ask, PipelinePorts(embedder, index,
             ScriptedGenerator([split_json(("p1", "thuế"), ("p2", "lương"))]),
             InMemoryChunkStore([first, second, distractor, runner_up]), ConstantCounter(1),
-            InMemoryTermLookup({"word": {"thuế": 7, "lương": 3}})), ENV)
+            InMemoryTermLookup({"word": {"thuế": 7, "lương": 3}}), reranker=FakeReranker()), ENV)
         events = list(run)
         validate_stream(events)
         assert {hit.chunk_id for hit in run.result.hits} == {first.chunk_id, second.chunk_id, distractor.chunk_id}
@@ -1732,10 +1737,139 @@ def test_collection_still_on_qdrant_idf_is_internal_retrieve_and_sends_no_search
         index._client.query_points = Mock(wraps=index._client.query_points)
         ask = make_ask(make_config("V3"), stop_after=StopAfter.retrieve)
         run = run_pipeline(ask, PipelinePorts(FakeEmbedder(4), index, ScriptedGenerator([split_json(("p1", "người"))]),
-            InMemoryChunkStore([chunk]), ConstantCounter(1), InMemoryTermLookup({"word": {"người": 7}})), ENV)
+            InMemoryChunkStore([chunk]), ConstantCounter(1), InMemoryTermLookup({"word": {"người": 7}}), reranker=FakeReranker()), ENV)
         events = list(run)
         assert events[-1].type == "error" and events[-1].code is ErrorCode.internal
         assert run.result.failed_stage == "retrieve"
         index._client.query_points.assert_not_called()
     finally:
         index._client.close()
+
+
+@pytest.mark.parametrize("reranker,expected,degraded", [
+    (FakeReranker([.3]), "refused", False),
+    (FakeReranker([.5]), "passed", False),
+    (FakeReranker(fail=True), "gate_skipped_degraded", True),
+    (FakeReranker(nan_at=0), "gate_skipped_nonfinite", True),
+])
+def test_score_gate_pipeline_matrix(reranker, expected, degraded):
+    chunk = make_chunk()
+    config = make_config("B_thr", refusal_threshold=.5)
+    config = config.model_copy(update={"features": config.features.model_copy(update={"split_parts": False})})
+    generator = ScriptedGenerator([claims_json(("p1", "answer", "claim", [chunk.chunk_id])), EMPTY_CLAIMS])
+    run = run_case(config=config, chunks=[chunk], reranker=reranker, generator=generator, debug=True)
+    assert run.result.degraded == degraded
+    assert final_of(run.events).degraded == degraded
+    assert run.result.gate_outcome == expected
+    assert run.result.timings.rerank > 0 and run.result.timings.gate > 0
+    assert not any("rerank" in key for key in run.result.tokens)
+    if expected == "refused":
+        assert generator.calls == 0
+        assert claims_of(run.events) == []
+        assert len(gaps_of(run.events)) == 1
+        assert final_of(run.events).answer_status == AnswerStatus.refused
+    else:
+        assert generator.calls > 0
+
+
+def test_rerank_stop_is_after_cut_with_reranked_debug_scores():
+    chunks = [make_chunk() for _ in range(8)]
+    reranker = FakeReranker([.1, .8, .2, .7, .3, .6, .4, .5])
+    run = run_case(config=make_config("V3", top_k=3), chunks=chunks,
+        index=RecordingIndex([[make_hit(chunk, 1 - i / 10) for i, chunk in enumerate(chunks)]]),
+        generator=ScriptedGenerator([SPLIT_ONE]), reranker=reranker,
+        debug=True, stop_after=StopAfter.rerank)
+    debug = next(event for event in run.events if event.type == "debug")
+    assert [chunk.score for chunk in debug.chunks] == [.8, .7, .6]
+    assert all(chunk.stage == "rerank" for chunk in debug.chunks)
+    assert run.result.timings.gate == 0
+    assert run.result.gate_outcome is None
+
+
+def test_b_thr_gate_off_matches_v3_stream():
+    chunk = make_chunk()
+    def execute(config):
+        return run_case(config=config, chunks=[chunk],
+            generator=ScriptedGenerator([SPLIT_ONE, claims_json(("p1", "answer", "claim", [chunk.chunk_id])), EMPTY_CLAIMS]))
+    v3 = execute(make_config("V3"))
+    baseline = execute(make_config("B_thr", refusal_gate="off", refusal_threshold=None))
+    def without_times(run):
+        events = [e.model_dump(mode="json") for e in run.events]
+        for event in events:
+            if event.get("usage"):
+                event["usage"]["timings_ms"] = {}
+        return events
+    assert without_times(v3) == without_times(baseline)
+    assert baseline.result.timings.gate == 0
+
+
+def test_v3_two_parts_reranks_own_fifty_chunk_pools_then_cuts_context():
+    chunks = [make_chunk(text=f"chunk {i}") for i in range(100)]
+    reranker = FakeReranker()
+    first = [make_hit(chunk) for chunk in chunks[:50]]
+    second = [make_hit(chunk) for chunk in chunks[50:]]
+    run = run_case(config=make_config("V3"), chunks=chunks,
+        index=RecordingIndex([first, second]), reranker=reranker,
+        generator=ScriptedGenerator([SPLIT_TWO, EMPTY_CLAIMS, EMPTY_CLAIMS]))
+    assert [request.query for request in reranker.requests] == [VI_QUESTION, VI_QUESTION_2]
+    assert [request.documents for request in reranker.requests] == [
+        [chunk.text for chunk in chunks[:50]], [chunk.text for chunk in chunks[50:]]]
+    assert all(request.top_n == 50 for request in reranker.requests)
+    assert len(run.result.context_chunk_ids) == 5
+    assert run.result.timings.rerank > 0
+    assert not run.result.degraded
+
+
+@pytest.mark.parametrize("error_type", ["unavailable", "timeout"])
+def test_second_part_rerank_failure_uses_whole_fused_union_and_finishes(error_type):
+    from rag.model_ports import RerankUnavailable
+
+    chunks = [make_chunk(text=f"chunk {i}") for i in range(6)]
+    hits = [make_hit(chunk, score) for chunk, score in zip(chunks, [.9, .6, .3, .8, .5, .2])]
+
+    class SecondPartFailure(FakeReranker):
+        def rerank(self, request):
+            result = super().rerank(request)
+            if self.calls == 2:
+                error = RerankUnavailable if error_type == "unavailable" else TimeoutError
+                raise error("second Part failed")
+            return result
+
+    # Part 1's successful ranking would put its lowest fused hit first.
+    reranker = SecondPartFailure([.1, .2, .99])
+    run = run_case(config=make_config("V3", sparse="off", fusion="none", top_k=3),
+        chunks=chunks, index=RecordingIndex([hits[:3], hits[3:]]), reranker=reranker,
+        generator=ScriptedGenerator([SPLIT_TWO, EMPTY_CLAIMS, EMPTY_CLAIMS]), debug=True)
+    expected = [hits[0], hits[3], hits[1]]
+    assert [request.query for request in reranker.requests] == [VI_QUESTION, VI_QUESTION_2]
+    assert run.result.context_chunk_ids == [hit.chunk_id for hit in expected]
+    debug = next(event for event in run.events if event.type == "debug")
+    assert [(chunk.chunk_id, chunk.score) for chunk in debug.chunks] == [
+        (hit.chunk_id, hit.score) for hit in expected]
+    assert run.result.degraded and final_of(run.events).degraded
+    assert run.events[-1].type == "final"
+    assert "error" not in run.types
+
+
+@pytest.mark.parametrize("reverse_parts", [False, True])
+def test_refusal_gate_uses_global_maximum_across_parts(reverse_parts):
+    from rag.model_ports import RerankHit, RerankResult
+    chunks = [make_chunk(), make_chunk()]
+    class PerPartScores(FakeReranker):
+        def rerank(self, request):
+            super().rerank(request)
+            score = .9 if request.query == VI_QUESTION else .2
+            return RerankResult(results=[RerankHit(index=0, relevance_score=score)])
+    pairs = [("p1", VI_QUESTION), ("p2", VI_QUESTION_2)]
+    if reverse_parts:
+        pairs.reverse()
+    reranker = PerPartScores()
+    generator = ScriptedGenerator([split_json(*pairs), EMPTY_CLAIMS, EMPTY_CLAIMS])
+    run = run_case(config=make_config("B_thr", refusal_threshold=.5), chunks=chunks,
+        index=RecordingIndex([[make_hit(chunk)] for chunk in chunks]),
+        reranker=reranker, generator=generator)
+    assert [request.query for request in reranker.requests] == [text for _, text in pairs]
+    assert run.result.gate_outcome == "passed"
+    assert not run.result.degraded
+    assert "generate" in run.result.stages and generator.calls == 3
+    assert run.events[-1].type == "final" and "error" not in run.types

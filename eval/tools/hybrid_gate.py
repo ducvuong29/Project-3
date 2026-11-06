@@ -8,6 +8,7 @@ run aborted after 10 consecutive failed items).
 from __future__ import annotations
 
 import os
+import math
 import re
 import sys
 from datetime import date as Date
@@ -70,16 +71,22 @@ def _merge_sitting(previous: dict, sitting: dict, items: list) -> dict:
 
 def run_gate(*, rung: str, call, date: str, backend_url: str, size: dict,
              runs_dir: Path = week4.RUNS, dev_path: Path = week4.DEV_QUESTIONS,
-             resume: bool = False) -> dict:
+             resume: bool = False, stop_after: str = "retrieve", limit: int | None = None) -> dict:
     items = [item for item in week4._read_list(dev_path) if item.get("split") == "dev"]
     gold, _ = load_qrels(dev_path, split="dev", mode="article")
-    path = runs_dir / f"hybrid-gate-{rung.lower()}-{date}.json"
+    suffix = "-rerank" if stop_after == "rerank" else ""
+    if stop_after == "rerank" and rung != "V3":
+        raise week4._CliError("invalid_input", "rerank gate runs require V3")
+    if limit is not None:
+        items = [item for item in items if week4._item_id(item) in gold][:limit]
+        suffix += "-smoke"
+    path = runs_dir / f"hybrid-gate-{rung.lower()}{suffix}-{date}.json"
     provenance = {}
     previous, requested = None, items
     if resume:
         previous = week4._load_artifact(path)
         for key, expected in (("rung", rung), ("date", date), ("collection", COLLECTIONS[rung]),
-                              ("backend_url", backend_url)):
+                              ("backend_url", backend_url), ("stop_after", stop_after), ("limit", limit)):
             if previous.get(key) != expected:
                 raise week4._CliError("precondition", f"{path}: {key} differs from this resume")
         if "per_query" not in previous:
@@ -110,7 +117,8 @@ def run_gate(*, rung: str, call, date: str, backend_url: str, size: dict,
 
     artifact = week4.run_retrieval(call=checked_call, items=requested, gold=gold,
         out_path=None if resume else path, backend_url=backend_url, collection=COLLECTIONS[rung], date=date,
-        mode="article", run_name=f"hybrid-gate-{rung.lower()}", rung=rung, include_per_query=True,
+        mode="article", run_name=f"hybrid-gate-{rung.lower()}{suffix}", rung=rung, include_per_query=True,
+        stop_after=stop_after,
         max_consecutive_failures=MAX_CONSECUTIVE_FAILURES)
     if resume:
         artifact = _merge_sitting(previous, artifact, items)
@@ -119,9 +127,19 @@ def run_gate(*, rung: str, call, date: str, backend_url: str, size: dict,
         "query_latency": {"n": len(values), "p50_ms": week4.nearest_rank(values, .5),
                           "p95_ms": week4.nearest_rank(values, .95), "note": LATENCY_NOTE},
         "bundle_disclaimer": BUNDLE_DISCLAIMER, "registered_defaults": REGISTERED_DEFAULTS,
+        "limit": limit,
         "source": {"path": dev_path.relative_to(week4.REPO_ROOT).as_posix()
                    if dev_path.is_relative_to(week4.REPO_ROOT) else str(dev_path),
                    "git_blob_sha1": week4.git_blob_sha1(dev_path)}})
+    if stop_after == "rerank":
+        latency = [row["rerank_ms"] for row in artifact["items"] if row.get("rerank_ms") is not None]
+        artifact["degraded_count"] = sum(bool(row.get("degraded")) for row in artifact["items"])
+        artifact["rerank_latency"] = {
+            "n": len(latency), "p50_ms": week4.nearest_rank(latency, .5),
+            "p95_ms": week4.nearest_rank(latency, .95),
+        }
+        artifact["bundle_disclaimer"] = BUNDLE_DISCLAIMER.replace(
+            "rerank is not measured at stop_after=retrieve", "rerank is measured at stop_after=rerank")
     week4._write_json(path, artifact)
     return artifact
 
@@ -188,6 +206,80 @@ def compare(*, date: str, runs_dir: Path = week4.RUNS) -> dict:
     return report
 
 
+
+def compare_rerank(*, date: str, baseline: Path, runs_dir: Path = week4.RUNS) -> dict:
+    """Apply the pre-registered rule to paired, complete V3 Dev runs."""
+    before = week4._load_artifact(baseline)
+    after = week4._load_artifact(runs_dir / f"hybrid-gate-v3-rerank-{date}.json")
+    for artifact, stage in ((before, "retrieve"), (after, "rerank")):
+        if (artifact.get("rung") != "V3" or artifact.get("collection") != COLLECTIONS["V3"]
+            or artifact.get("mode") != "article" or artifact.get("k") != 5
+            or artifact.get("stop_after") != stage or artifact.get("stage_cache") is not False
+            or artifact.get("debug") is not True or artifact.get("scope") != "all"
+            or artifact.get("n_failed") != 0 or artifact.get("aborted")
+            or artifact.get("limit") is not None):
+            raise week4._CliError("invalid_artifact", "incompatible or incomplete V3 Dev run")
+        if not re.fullmatch(r"[0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?", artifact.get("git_commit") or ""):
+            raise week4._CliError("invalid_artifact", "set GIT_COMMIT on the backend")
+    for key in ("source", "corpus_as_of"):
+        if not before.get(key) or before.get(key) != after.get(key):
+            raise week4._CliError("invalid_artifact", f"runs used different {key}")
+    source = before["source"]
+    try:
+        source_path = Path(source["path"])
+        if not source_path.is_absolute():
+            source_path = week4.REPO_ROOT / source_path
+        source_path = source_path.resolve()
+        if week4.git_blob_sha1(source_path) != source["git_blob_sha1"]:
+            raise ValueError("Dev source blob hash differs from the recorded hash")
+        gold, _ = load_qrels(source_path, split="dev", mode="article")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise week4._CliError("invalid_artifact", f"invalid Dev source: {exc}") from exc
+    expected_ids = set(gold)
+    a, b = before.get("per_query", {}), after.get("per_query", {})
+    if (not expected_ids or set(a) != expected_ids or set(b) != expected_ids
+        or len(b) != after.get("n_items") or len(a) != before.get("n_items")):
+        raise week4._CliError("invalid_artifact", "runs must score the same complete Dev item set")
+    ids = sorted(a)
+    paired = {"n": len(ids), "ids": ids}
+    for metric in ("recall", "mrr"):
+        deltas = [b[qid][metric] - a[qid][metric] for qid in ids]
+        paired[metric] = {"mean_delta": sum(deltas) / len(deltas),
+            "wins": sum(value > 0 for value in deltas), "losses": sum(value < 0 for value in deltas),
+            "ties": sum(value == 0 for value in deltas)}
+    rows = after.get("items", [])
+    if len(rows) != len(ids) or {row.get("id") for row in rows} != set(ids):
+        raise week4._CliError("invalid_artifact", "missing rerank item telemetry")
+    if any(not isinstance(row.get("degraded"), bool) or not isinstance(row.get("rerank_ms"), (int, float))
+           or not math.isfinite(row["rerank_ms"]) or row["rerank_ms"] < 0 for row in rows):
+        raise week4._CliError("invalid_artifact", "invalid rerank item telemetry")
+    latency = [row["rerank_ms"] for row in rows]
+    p50, p95 = week4.nearest_rank(latency, .5), week4.nearest_rank(latency, .95)
+    degraded = sum(row["degraded"] for row in rows)
+    quality = paired["mrr"]["mean_delta"] >= 0 and paired["recall"]["mean_delta"] >= -.01
+    operations = degraded == 0 and p95 <= 3000
+    outcome = "keep_4b" if quality and operations else "try_0.6b" if quality else "owner_decision_quality"
+    report = {"label": "descriptive", "date": date, "paired": paired,
+        "baseline": str(baseline), "source": after["source"], "corpus_as_of": after["corpus_as_of"],
+        "git_commits": {"baseline": before["git_commit"], "rerank": after["git_commit"]},
+        "rerank_latency": {"n": len(latency), "p50_ms": p50, "p95_ms": p95},
+        "degraded_count": degraded, "quality_held": quality, "operations_held": operations,
+        "rule_outcome": outcome, "bundle_disclaimer": after.get("bundle_disclaimer")}
+    week4._write_json(runs_dir / f"rerank-gate-{date}.json", report)
+    lines = [f"# Rerank gate — {date}", "", "Descriptive paired V3 rerank minus V3 no-rerank Dev comparison.",
+        "V3 bundles multiple components; no gain is attributed to any single component.", "",
+        "Rule: MRR delta >= 0; Recall@5 delta >= -0.01; degraded = 0; rerank p95 <= 3000 ms.",
+        "Latency or degraded failure only: run 0.6B under the same rule; quality failure: owner decides.", "",
+        f"Paired n={len(ids)}; degraded={degraded}; rerank p50={p50} ms; p95={p95} ms.",
+        f"Rule outcome: **{outcome}**", "", "| Metric | Mean delta | Wins | Losses | Ties |",
+        "|---|---:|---:|---:|---:|"]
+    for metric in ("recall", "mrr"):
+        row = paired[metric]
+        lines.append(f"| {metric} | {row['mean_delta']} | {row['wins']} | {row['losses']} | {row['ties']} |")
+    (runs_dir / f"rerank-gate-{date}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return report
+
+
 def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_db=None):
     parser = week4._Parser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -199,6 +291,11 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
     run.add_argument("--eval-key")
     run.add_argument("--resume", action="store_true",
                      help="request only items not yet scored in the existing artifact")
+    run.add_argument("--stop-after", choices=("retrieve", "rerank"), default="retrieve")
+    run.add_argument("--limit", type=int, help="limit answerable Dev items for the smoke run")
+    rerank_report = sub.add_parser("compare-rerank")
+    rerank_report.add_argument("--date", default=Date.today().isoformat())
+    rerank_report.add_argument("--baseline", type=Path, required=True)
     report = sub.add_parser("compare")
     report.add_argument("--date", default=Date.today().isoformat())
     env = os.environ if environ is None else environ
@@ -206,10 +303,16 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
     try:
         args = parser.parse_args(argv)
         date = week4._check_date(args.date)
+        if args.command == "compare-rerank":
+            compare_rerank(date=date, baseline=args.baseline)
+            print(f"hybrid_gate: wrote rerank-gate-{date}.{{json,md}}")
+            return 0
         if args.command == "compare":
             compare(date=date)
             print(f"hybrid_gate: wrote hybrid-gate-{date}.{{json,md}}")
             return 0
+        if args.limit is not None and args.limit <= 0:
+            raise week4._CliError("invalid_input", "--limit must be positive")
         jwt, key = args.jwt or env.get("EVAL_JWT"), args.eval_key or env.get("EVAL_KEY")
         if not jwt or not key or not env.get("DATABASE_URL") or not env.get("QDRANT_URL"):
             raise week4._CliError("invalid_input", "EVAL_JWT, EVAL_KEY, DATABASE_URL and QDRANT_URL are required")
@@ -226,6 +329,7 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
             size = index_size(conn, index, COLLECTIONS[args.rung])
         with (client_factory or week4._default_client)(args.base_url) as client:
             artifact = run_gate(rung=args.rung, date=date, backend_url=args.base_url, size=size, resume=args.resume,
+                stop_after=args.stop_after, limit=args.limit,
                 call=lambda body: stream_ask(client, body, jwt=jwt, eval_key=key))
         print(f"hybrid_gate: {args.rung} scored={artifact['n_scored']} failed={artifact['n_failed']}")
         if artifact["aborted"]:

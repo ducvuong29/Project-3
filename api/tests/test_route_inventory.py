@@ -11,6 +11,8 @@ so a read or a write to a neighbouring table cannot be mistaken for a corpus wri
 
 from __future__ import annotations
 
+from adapters.rerank.fake import FakeReranker
+
 import re
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -226,6 +228,7 @@ def _ask_probe() -> Probe:
         chunks=InMemoryChunkStore(),
         counter=ConstantCounter(1),
         terms=InMemoryTermLookup(),
+        reranker=FakeReranker(),
     )
     return Probe(
         "POST",

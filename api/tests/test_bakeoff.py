@@ -61,9 +61,12 @@ def _write_config(tmp_path, selection) -> Path:
     return path
 
 
-def test_default_selection_matches_the_shipped_models_yaml(cli) -> None:
+def test_default_selection_matches_the_historical_models_yaml(cli, tmp_path) -> None:
     cli.validate_selection(cli.DEFAULT_SELECTION)
-    roles = load_model_roles()
+    historical = json.loads((ROOT / "eval/runs/model-selection-2026-11-01.json").read_text(encoding="utf-8"))
+    path = tmp_path / "models.yaml"
+    path.write_text(historical["models_yaml"]["content"], encoding="utf-8")
+    roles = load_model_roles(path)
     for role in ROLE_NAMES:
         entry = cli.DEFAULT_SELECTION["roles"][role]
         assert getattr(roles, role).model == entry["model"]
@@ -559,7 +562,7 @@ def test_probe_candidate_drives_the_embedding_port(cli, monkeypatch) -> None:
 
 def test_checked_in_record_matches_the_checked_in_models_yaml(cli) -> None:
     record = json.loads(
-        (ROOT / "eval" / "runs" / "model-selection-2026-11-01.json").read_text(
+        (ROOT / "eval" / "runs" / "model-selection-2026-11-06.json").read_text(
             encoding="utf-8"
         )
     )

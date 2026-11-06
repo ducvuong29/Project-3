@@ -129,7 +129,7 @@ _WIRED_KNOBS: dict[str, frozenset[str]] = {
     "reranker": frozenset({"model", "top_n"}),
 }
 
-_SELECTION_KEYS = ("selection_id", "date", "roles", "trials")
+_SELECTION_KEYS = ("selection_id", "date", "roles", "trials", "trial_note")
 _ROLE_KEYS = ("provider", "model", "family", "source", "reason")
 
 Probe = Callable[..., list[dict]]
@@ -171,6 +171,8 @@ def validate_selection(selection: dict) -> None:
         raise SelectionError(
             "invalid_selection", f"unknown top-level key(s): {', '.join(unknown)}"
         )
+    if "trial_note" in selection and not isinstance(selection["trial_note"], str):
+        raise SelectionError("invalid_selection", "trial_note must be a string")
     _non_empty(selection.get("selection_id"), "selection_id")
     date = selection.get("date", DEFAULT_DATE)
     if not isinstance(date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
@@ -554,6 +556,8 @@ def build_report(
             "content": models_text,
         },
     }
+    if "trial_note" in selection:
+        report["trial_note"] = selection["trial_note"]
     report["complete"] = report_complete(report)
     return report
 
@@ -589,11 +593,11 @@ def render_note(report: dict) -> str:
         lines.append(f"- **{role}** — `{entry['model']}`{family}: {entry['reason']}")
     lines += ["", "## Dev trial", ""]
     if report["trial_status"] == "no Dev trial run":
-        lines.append(
+        lines.append(report.get("trial_note") or (
             "**No Dev trial run.** The owner decision of 2026-11-01 defers the one-knob "
             "trial until `JINA_API_KEY` exists; the trial code path and its tests are in "
             "place, and the selection must be re-pinned from the new note after that trial."
-        )
+        ))
     else:
         lines += [
             "Each arm runs the same sequential query list; the first query of each arm is "

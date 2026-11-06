@@ -1,0 +1,132 @@
+[
+  {
+    "name": "empty",
+    "parts": [],
+    "claims": [],
+    "gaps": [],
+    "expected": "refused"
+  },
+  {
+    "name": "answered",
+    "parts": [
+      "p1",
+      "p2"
+    ],
+    "claims": [
+      [
+        "p1",
+        "answer"
+      ],
+      [
+        "p2",
+        "answer"
+      ]
+    ],
+    "gaps": [],
+    "expected": "fully"
+  },
+  {
+    "name": "uncovered",
+    "parts": [
+      "p1",
+      "p2"
+    ],
+    "claims": [
+      [
+        "p1",
+        "answer"
+      ]
+    ],
+    "gaps": [
+      [
+        "p2",
+        "part_not_found"
+      ]
+    ],
+    "expected": "partial"
+  },
+  {
+    "name": "exception",
+    "parts": [
+      "p1"
+    ],
+    "claims": [
+      [
+        "p1",
+        "exception"
+      ]
+    ],
+    "gaps": [],
+    "expected": "refused"
+  },
+  {
+    "name": "noncounting",
+    "parts": [
+      "p1"
+    ],
+    "claims": [
+      [
+        "p1",
+        "answer"
+      ]
+    ],
+    "gaps": [
+      [
+        null,
+        "domain_limited"
+      ],
+      [
+        null,
+        "pages_unindexed"
+      ]
+    ],
+    "expected": "fully"
+  },
+  {
+    "name": "dropped",
+    "parts": [
+      "p1"
+    ],
+    "claims": [
+      [
+        "p1",
+        "answer"
+      ]
+    ],
+    "gaps": [
+      [
+        "p1",
+        "claim_dropped"
+      ]
+    ],
+    "expected": "partial"
+  },
+  {
+    "name": "uncited",
+    "parts": [
+      "p1"
+    ],
+    "claims": [
+      [
+        "p1",
+        "answer"
+      ]
+    ],
+    "gaps": [
+      [
+        "p1",
+        "part_not_found"
+      ]
+    ],
+    "expected": "refused"
+  },
+  {
+    "name": "no_claims",
+    "parts": [
+      "p1"
+    ],
+    "claims": [],
+    "gaps": [],
+    "expected": "refused"
+  }
+]

@@ -9,7 +9,7 @@ This file holds depth for downstream work: architecture, solution design, and ev
   - PDF parsing with PyMuPDF. Its AGPL licence is accepted because the project is private and non-commercial. Revisit before any commercial use.
   - Chunking by Điều/Khoản (PRD FR-2).
   - Vietnamese word segmentation with underthesea, through **one function** used at ingest and at query time, with NFC Unicode normalization everywhere.
-  - Embeddings via API, BM25 sparse vectors (§A2), hybrid search, rerank (Cohere or Jina), generation.
+  - Embeddings via API, BM25 sparse vectors (§A2), hybrid search, rerank (Qwen3-Reranker-4B via DeepInfra; selection 2026-11-06), generation.
   - The Grounding Check, with a model from a different family than the generator, and the labeling. It streams only Claims that passed the check.
   - No LangChain. All models are called via API and chosen by a bake-off in weeks 1–2 (§B).
 - **Supabase is the source of truth:**
@@ -122,7 +122,7 @@ All models are called via API and chosen by a bake-off in weeks 1–2. The table
 | Generator, query rewriter | `deepseek-flash`. Batch eval runs off-peak |
 | Grounding Check (runtime) | `gpt-5.4-nano` with Structured Outputs. It comes from a different model family than the generator |
 | Embedding | Bake-off: Qwen3-Embedding-8B vs BGE-M3, with OpenAI 3-large as the reference. 1024 vs 3072 dimensions (halfvec) is tested as a factor |
-| Rerank | Bake-off: Cohere or Jina rerank. RRF-only is the baseline |
+| Rerank | rerank (Qwen3-Reranker-4B via DeepInfra; selection 2026-11-06). RRF-only is the baseline |
 | Graders and eval judge | Two graders (PRD FR-28, changed 2026-10-30): the **AI judge**, which grades the whole sample of about 400 Claims, and **Vượng**, who grades a blind calibration sample of 50–100 Claims drawn from it. **Only Vượng's grades count as human grading.** The AI judge comes from a third model family, different from both the generator and the runtime Grounding Check (it may be a Claude model if the Grounding Check model is not Claude). It is chosen in the bake-off by a selection rule written before the run `[ASSUMPTION]`; its model id and rubric hash are logged with each verdict; it is reported with human–AI agreement (Cohen's kappa on the calibration sample); and it also grades long free-text answers and gives the second opinion in key-fact checks (§E2). Registered trust threshold: kappa ≥ 0.6 `[ASSUMPTION]`. RAGAS faithfulness also uses a model different from the Grounding Check |
 
 **Model risks and switch rules:**

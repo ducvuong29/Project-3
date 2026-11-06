@@ -326,3 +326,14 @@ def test_load_rejects_a_missing_or_unknown_preset(tmp_path):
     extra["V2"] = dict(extra["V3"])
     with pytest.raises(ConfigError, match="unknown preset"):
         load_rungs(_write_rungs(tmp_path, extra))
+
+
+@pytest.mark.parametrize("change,match", [
+    (lambda data: data["B_thr"].update(rerank=False), "rerank=true"),
+    (lambda data: data["prod"].update(alias_of="B_thr"), "must target"),
+])
+def test_score_gate_load_contracts(tmp_path, change, match):
+    data = _rungs_data()
+    change(data)
+    with pytest.raises(ConfigError, match=match):
+        load_rungs(_write_rungs(tmp_path, data))

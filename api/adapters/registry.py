@@ -11,7 +11,7 @@ from pathlib import Path
 
 from adapters.embed import openai as embed_openai
 from adapters.llm import deepseek, openai_checker
-from adapters.rerank import jina
+from adapters.rerank import deepinfra
 from config.models import (
     DEFAULT_MODELS_PATH,
     ROLE_NAMES,
@@ -26,7 +26,7 @@ _CONNECTORS: dict[str, dict[str, Callable[..., object]]] = {
     "embedding": {"openai": embed_openai.connect},
     "generator": {"deepseek": deepseek.connect},
     "checker": {"openai": openai_checker.connect},
-    "reranker": {"jina": jina.connect},
+    "reranker": {"deepinfra": deepinfra.connect},
 }
 
 

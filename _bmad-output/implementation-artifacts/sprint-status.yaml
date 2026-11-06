@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-21-2026 23:21
-last_updated: 11-05-2026
+last_updated: 11-06-2026
 project: RAG
 project_key: NOKEY
 tracking_system: file-system
@@ -71,7 +71,7 @@ development_status:
   3-4-layout-selection-question-date-window-domain-filter: review
   3-5-hybrid-retrieval-bm25-validation: done
   3-5a-query-side-bm25-idf: done
-  3-6-v3-rerank-degraded-mode-refusal-gate-status-compute: backlog
+  3-6-v3-rerank-degraded-mode-refusal-gate-status-compute: in-progress
   3-7-grounding-check-v5a-observe: backlog
   3-8-v5b-compose-answer-status-citations-trust-summary-refusal: backlog
   3-9-ask-endpoint-full-sse-contract-eval-switches-question-date-p: backlog

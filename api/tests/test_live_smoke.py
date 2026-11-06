@@ -1,7 +1,7 @@
 """Opt-in live provider smoke tests (owner decision 2026-11-01).
 
 They run only when the provider key is present; CI without keys skips them. The rerank
-smoke is deferred until the owner supplies ``JINA_API_KEY``.
+smoke uses DeepInfra when ``DEEPINFRA_API_KEY`` is available.
 """
 from __future__ import annotations
 
@@ -50,3 +50,13 @@ def test_openai_checker_live_structured_output_parses() -> None:
     )
     assert not isinstance(parsed, ParseFailure), parsed
     assert parsed.verdict == "ok"
+
+
+@pytest.mark.skipif(not os.environ.get("DEEPINFRA_API_KEY"), reason="DEEPINFRA_API_KEY is not set")
+def test_deepinfra_live_rerank():
+    from adapters.rerank.deepinfra import connect
+    from rag.model_ports import RerankRequest
+    result = connect(os.environ, load_model_roles().reranker).rerank(RerankRequest(
+        query="Điều kiện kết hôn?", documents=["Nam từ đủ 20 tuổi, nữ từ đủ 18 tuổi.", "Thuế thu nhập."], top_n=2))
+    assert len(result.results) == 2
+    assert all(0 <= hit.relevance_score <= 1 for hit in result.results)

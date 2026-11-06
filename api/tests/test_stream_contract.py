@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from adapters.rerank.fake import FakeReranker
+
 import importlib.util
 import json
 import logging
@@ -508,6 +510,7 @@ def _harness(
                 chunks=InMemoryChunkStore(chunks),
                 counter=ConstantCounter(1),
                 terms=InMemoryTermLookup(),
+                reranker=FakeReranker(),
             ),
             conn=corpus_conn,
         )
@@ -1033,3 +1036,29 @@ def test_closing_the_frame_generator_closes_the_connection():
     assert next(frames).startswith("event: meta\n")
     frames.close()
     assert conn.closed is True
+
+
+def test_missing_rerank_key_builds_services_and_degrades_v3(monkeypatch, caplog):
+    from adapters.rerank.unavailable import UnavailableReranker
+    from test_pipeline import (run_case, make_config, make_chunk, ScriptedGenerator,
+                              SPLIT_ONE, EMPTY_CLAIMS, final_of)
+    conn = _FakeDbConn()
+    monkeypatch.setattr(ask_deps.psycopg, "connect", lambda *a, **k: conn)
+    original = ask_deps.registry.resolve
+    def resolve(role, environ):
+        if role == "reranker":
+            return original(role, environ)
+        return object()
+    monkeypatch.setattr(ask_deps.registry, "resolve", resolve)
+    monkeypatch.setattr(ask_deps.qdrant_adapter, "connect", lambda *a: object())
+    monkeypatch.setattr(ask_deps.qdrant_adapter, "QdrantIndex", lambda client: object())
+    services = build_ask_services(_pipeline_settings(), {}, ConstantCounter(1))
+    assert isinstance(services.ports.reranker, UnavailableReranker)
+    assert caplog.text.count("ask reranker unavailable") == 1
+    chunk = make_chunk()
+    for name in ("V0", "V3"):
+        run = run_case(config=make_config(name), chunks=[chunk], reranker=services.ports.reranker,
+            generator=ScriptedGenerator([SPLIT_ONE, EMPTY_CLAIMS, EMPTY_CLAIMS]))
+        assert final_of(run.events).degraded == (name == "V3")
+        assert run.result.degraded == (name == "V3")
+    assert not conn.closed

@@ -1,0 +1,37 @@
+{
+  "selection_id": "model-selection-2026-11-06",
+  "date": "2026-11-06",
+  "roles": {
+    "embedding": {
+      "provider": "openai",
+      "model": "text-embedding-3-large",
+      "family": "openai",
+      "dimension": 1024,
+      "source": "https://developers.openai.com/api/docs/pricing (accessed 2026-11-01)",
+      "reason": "Reference embedder; 1024 dims match the halfvec(1024) column, and a later switch costs one full re-embed."
+    },
+    "generator": {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing (accessed 2026-11-01)",
+      "reason": "Cheapest 1M-context option for the token-heavy role; JSON is not strict, so every output is validated."
+    },
+    "checker": {
+      "provider": "openai",
+      "model": "gpt-5.4-nano",
+      "family": "openai",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-nano (accessed 2026-11-01)",
+      "reason": "Cross-family to the generator and the only pick with strict Structured Outputs; runner-up gpt-5-mini."
+    },
+    "reranker": {
+      "provider": "deepinfra",
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "family": "qwen",
+      "source": "https://huggingface.co/Qwen/Qwen3-Reranker-4B",
+      "reason": "Apache-2.0; public model-card MMTEB-R 72.74 vs 66.36 for 0.6B and 63.73 for Jina v2. DeepInfra pay-as-you-go input price is recorded in eval/prices.yaml (https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api). English instruction: Given a Vietnamese legal question, retrieve the provisions of Vietnamese law that answer it. Dev evidence: Story 3.6 Phase B (`rerank-gate-<date>.md`)."
+    }
+  },
+  "trials": [],
+  "trial_note": "**No Dev trial run.** Qwen3-Reranker-4B (Apache-2.0; MMTEB-R 72.74 vs 66.36 for 0.6B and 63.73 for Jina v2) is pinned using the public model card and DeepInfra API pricing (eval/prices.yaml). The English instruction is pinned in the adapter. Dev evidence: Story 3.6 Phase B (`rerank-gate-<date>.md`)."
+}

@@ -28,7 +28,7 @@ VALID_ROLES = """embedding:
   model: text-embedding-3-large
   family: openai
   price_ref: "https://example.test/embedding"
-  selection_id: model-selection-2026-11-01
+  selection_id: model-selection-2026-11-06
   dimension: 1024
   normalize: true
   batch_size: 64
@@ -38,21 +38,21 @@ generator:
   model: deepseek-flash
   family: deepseek
   price_ref: "https://example.test/generator"
-  selection_id: model-selection-2026-11-01
+  selection_id: model-selection-2026-11-06
 
 checker:
   provider: openai
   model: gpt-5.4-nano
   family: openai
   price_ref: "https://example.test/checker"
-  selection_id: model-selection-2026-11-01
+  selection_id: model-selection-2026-11-06
 
 reranker:
-  provider: jina
-  model: jina-reranker-v2-base-multilingual
-  family: jina
+  provider: deepinfra
+  model: Qwen/Qwen3-Reranker-4B
+  family: qwen
   price_ref: "https://example.test/reranker"
-  selection_id: model-selection-2026-11-01
+  selection_id: model-selection-2026-11-06
 """
 
 
@@ -81,9 +81,9 @@ def test_shipped_config_loads_all_four_roles_with_one_selection_id() -> None:
     assert roles.embedding.model == "text-embedding-3-large"
     assert roles.generator.provider == "deepseek"
     assert roles.checker.provider == "openai"
-    assert roles.reranker.provider == "jina"
+    assert roles.reranker.provider == "deepinfra"
     assert {getattr(roles, name).selection_id for name in ROLE_NAMES} == {
-        "model-selection-2026-11-01"
+        "model-selection-2026-11-06"
     }
 
 
@@ -139,7 +139,7 @@ def test_same_family_is_rejected_case_insensitively(tmp_path: Path) -> None:
 
 
 def test_missing_selection_id_is_rejected(tmp_path: Path) -> None:
-    text = VALID_ROLES.replace("  selection_id: model-selection-2026-11-01\n", "", 1)
+    text = VALID_ROLES.replace("  selection_id: model-selection-2026-11-06\n", "", 1)
     with pytest.raises(ConfigError, match="selection_id") as caught:
         load_model_roles(_write(tmp_path, text))
     assert "embedding" in str(caught.value)
@@ -147,7 +147,7 @@ def test_missing_selection_id_is_rejected(tmp_path: Path) -> None:
 
 def test_batch_size_on_a_non_embedding_role_is_rejected(tmp_path: Path) -> None:
     text = VALID_ROLES.replace(
-        "  family: jina\n", "  family: jina\n  batch_size: 8\n", 1
+        "  family: qwen\n", "  family: qwen\n  batch_size: 8\n", 1
     )
     with pytest.raises(ConfigError, match="batch_size") as caught:
         load_model_roles(_write(tmp_path, text))
