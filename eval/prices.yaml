@@ -22,7 +22,7 @@ gpt-5.4-nano:
   cached_input_per_1m: 0.02
   input_per_1m: 0.20
   output_per_1m: 1.25
-Qwen/Qwen3-Reranker-4B:
-  source: https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api
-  as_of: '2026-11-06'
-  input_per_1m: 0.025
+Qwen/Qwen3-Reranker-0.6B:
+  source: https://deepinfra.com/Qwen/Qwen3-Reranker-0.6B/api
+  as_of: '2026-11-07'
+  input_per_1m: 0.010

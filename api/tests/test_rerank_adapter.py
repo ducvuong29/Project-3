@@ -14,7 +14,7 @@ def adapter(handler):
 
 def test_broadcast_instruction_sorting_top_n_and_usage():
     def handler(request):
-        assert str(request.url) == "https://api.deepinfra.com/v1/inference/Qwen/Qwen3-Reranker-4B"
+        assert str(request.url) == "https://api.deepinfra.com/v1/inference/Qwen/Qwen3-Reranker-0.6B"
         assert request.headers["authorization"] == "bearer key"
         assert json.loads(request.content) == {
             "queries": [REQUEST.query], "documents": REQUEST.documents,

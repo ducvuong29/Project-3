@@ -83,7 +83,7 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
     changed = (
         text.replace("  model: deepseek-flash", "  model: deepseek-flash-2027")
         .replace("  model: gpt-5.4-nano", "  model: gpt-5.4-nano-2027")
-        .replace("  model: Qwen/Qwen3-Reranker-4B", "  model: Qwen/Qwen3-Reranker-0.6B")
+        .replace("  model: Qwen/Qwen3-Reranker-0.6B", "  model: Qwen/Qwen3-Reranker-4B")
     )
     path = tmp_path / "models.yaml"
     path.write_text(changed, encoding="utf-8")

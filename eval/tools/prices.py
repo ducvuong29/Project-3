@@ -14,7 +14,7 @@ _REQUIRED = {
     "deepseek-flash": ("input_per_1m", "cached_input_per_1m", "output_per_1m"),
     "text-embedding-3-large": ("input_per_1m",),
     "gpt-5.4-nano": ("input_per_1m", "cached_input_per_1m", "output_per_1m"),
-    "Qwen/Qwen3-Reranker-4B": ("input_per_1m",),
+    "Qwen/Qwen3-Reranker-0.6B": ("input_per_1m",),
 }
 
 
