@@ -2,7 +2,7 @@
 title: 'Story 3.6 — V3 Rerank, Degraded Mode, Refusal Gate & status.compute'
 type: 'feature'
 created: '2026-11-05'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '18e2ed0603b35ee228a5bae176bc69b58afea239'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -401,6 +401,21 @@ Phase A review (2026-11-06; blind hunter, edge-case hunter and verification-gap 
 The edge-case hunter returned no confirmed production-path defects. No intent or frozen-spec changes are needed.
 
 Review patches completed: smoke/full artifacts are distinct; comparison verifies the canonical Dev source and complete answerable ID set; rerank exceptions retain diagnostics. Added multipart global-max gate, invalid-index, multipart partial-tier, smoke-preservation and truncated-run regressions. Covering checks: 147 passed. B6 is recorded in deferred-work.md as pre-existing work. Phase A is complete; the story remains in progress for owner-run Phase B.
+
+Phase B review (2026-11-07; scope: code changed since the Phase A review, i.e. `d5bd7aa..HEAD` over api/eval/scripts/web, which nets to the dual-threshold `compare-rerank` change (the 0.6B pin was reverted); JSON data artifacts excluded; three Sonnet reviewers per owner's request):
+
+| Finding | Verdict | Evidence and route |
+|---|---|---|
+| P1: No test at p95 exactly 4000/3000 | medium | Parametrize rows are 20/3500/4001; a `<=`→`<` change passes. Patch: rows at 4000 and 3000. |
+| P2: Original-outcome oracle restates the rule | low | Nested conditional in the test mirrors the production decision. Patch (direct): explicit `expected_original` column. |
+| P3: Markdown assertions check labels only | low | Swapped outcome lines would pass; JSON fields cover values. Patch (direct): assert both full outcome lines. |
+| P4: JSON does not mark the amendment as post hoc | medium | Only the .md text says "amended"; a JSON consumer cannot tell. Patch: `threshold_amendment` field; regenerate the offline 2026-11-06 report. |
+| P5: `operations_held` changed meaning, no version | false | No rerank-gate artifact predates this code; the only report (2026-11-06) was produced by it, and no other reader exists (repo search). |
+| P6: p95 None / empty latency | false | `compare_rerank` rejects runs that do not score the complete hash-verified Dev ID set, so latency has 484 samples. |
+| P7: Original rule should be primary | false | Owner decision (Change Log 2026-11-06) makes 4000 ms the operative rule; the original is reported alongside. |
+| P8: Smoke criterion still 3000 in frozen text | false | The Change Log entry amends both criteria; the smoke check is a manual inspection, not code. |
+| P9: Planning docs not updated | false | Grep of compass/PRD/addendum/spine finds no 3,000 ms rerank threshold (Change Log 2026-11-06). |
+| P10: Closure style, long lines, date literal | low | Cosmetic; rejected (no user/developer harm, fix is restyling). |
 
 ## Design Notes
 
