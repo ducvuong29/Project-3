@@ -282,3 +282,45 @@ def test_compute_arms_reports_missing_vectors_as_exit_2():
     with pytest.raises(eb.CliError) as err:
         eb.compute_arms(snapshot, lambda arm: EmbedCache(), EmbedCache, {})
     assert err.value.exit_code == 2 and "embed --arm" in str(err.value)
+
+
+# ---- DB selection and read-only session ------------------------------------ #
+def test_connect_read_only_sets_server_option_and_driver_flag():
+    seen = {}
+
+    class Conn:
+        read_only = False
+
+    def fake_connect(dsn, **kwargs):
+        seen.update(dsn=dsn, **kwargs)
+        return Conn()
+
+    conn = eb.connect_read_only("dsn-value", fake_connect)
+    assert seen["options"] == "-c default_transaction_read_only=on" and conn.read_only is True
+
+
+def test_db_env_flag_defaults_to_dev_variable_and_default_dotenv_is_a_plain_repo_path(tmp_path):
+    base = ["--cache-dir", str(tmp_path), "prepare"]
+    assert eb.build_parser().parse_args(base).db_env == "DEV_DATABASE_URL"
+    assert eb.build_parser().parse_args([*base, "--db-env", "DATABASE_URL"]).db_env == "DATABASE_URL"
+    assert eb.DEFAULT_ENV_FILE.parent == eb._REPO_ROOT
+
+
+def test_prepare_missing_db_variable_exits_2_and_connection_failure_hides_value(tmp_path, capsys):
+    dev = tmp_path / "dev.json"
+    dev.write_text(json.dumps([{"id": "q1", "question": "Q", "question_type": "a", "question_date": "2025-06-01",
+                                "evidence": [{"law_id": "15/2015/QH13", "article_id": "1"}]}]), encoding="utf-8")
+    seed = EmbedCache()
+    seed.put("k", unit(1.0))
+    seed.save(tmp_path / "seed.json", provider="openai", model="text-embedding-3-large", dimension=eb.DIMENSION)
+    argv = ["--cache-dir", str(tmp_path), "--env-file", str(tmp_path / "none"), "--dev", str(dev),
+            "--seed-cache", str(tmp_path / "seed.json"), "prepare", "--db-env", "OTHER_DB"]
+    assert eb.main(argv, environ={}) == 2
+    assert "OTHER_DB is not set" in capsys.readouterr().err
+
+    def boom(dsn):
+        raise RuntimeError(f"cannot connect to {dsn}")
+
+    assert eb.main(argv, environ={"OTHER_DB": "postgres://user:pw@host/db"}, open_db=boom) == 4
+    err = capsys.readouterr().err
+    assert "pw" not in err and "host" not in err and "RuntimeError" in err

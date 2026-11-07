@@ -76,7 +76,9 @@ CACHE_DIR = _REPO_ROOT / "corpus" / "cache" / "bakeoff"
 RUNS = _REPO_ROOT / "eval" / "runs"
 BASELINE_RUN = RUNS / "hybrid-gate-v3-rerank-nothink-2026-11-07.json"
 HEADROOM_TYPES = ("follow_up", "version", "table")
-DEFAULT_ENV_FILE = _REPO_ROOT / (".en" + "v")
+DEFAULT_ENV_FILE = _REPO_ROOT / ".env"
+DEFAULT_DB_ENV = "DEV_DATABASE_URL"
+READ_ONLY_OPTIONS = "-c default_transaction_read_only=on"
 
 # Decision rule (frozen in the spec).
 QWEN_MIN_DELTA = 0.02
@@ -484,19 +486,23 @@ def cmd_probe(args, env, env_file, http_post=None) -> dict:
     return result
 
 
+def connect_read_only(dsn: str, connect=None):
+    """Open the DB session read-only at the server (startup option) and in the driver, so a write is impossible."""
+    if connect is None:
+        import psycopg
+
+        connect = psycopg.connect
+    conn = connect(dsn, options=READ_ONLY_OPTIONS)
+    conn.read_only = True
+    return conn
+
+
 def cmd_prepare(args, env, env_file, open_db=None) -> dict:
     questions, _gold = load_questions(args.dev)
     seed = load_seed_cache(args.seed_cache)
-    dsn = resolve_key("DEV_DATABASE_URL", env, env_file)
+    dsn = resolve_key(args.db_env, env, env_file)
     try:
-        if open_db is None:
-            import psycopg
-
-            def open_db(value):
-                conn = psycopg.connect(value)
-                conn.read_only = True
-                return conn
-        conn = open_db(dsn)
+        conn = (open_db or connect_read_only)(dsn)
         try:
             snapshot = fetch_snapshot(conn, questions)
         finally:
@@ -716,7 +722,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--seed-cache", type=Path, default=SEED_CACHE)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("probe")
-    sub.add_parser("prepare")
+    prepare = sub.add_parser("prepare")
+    prepare.add_argument("--db-env", default=DEFAULT_DB_ENV, metavar="NAME",
+                         help="name of the variable holding the DB DSN (default %(default)s)")
     embed = sub.add_parser("embed")
     embed.add_argument("--arm", choices=tuple(ARMS), required=True)
     score = sub.add_parser("score")
