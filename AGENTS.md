@@ -61,3 +61,19 @@ If a skill exists for the task and you skipped it, say why.
 - Corpus facts go stale: 49 documents (not 47); the 6 scanned PDFs now have text layers.
 
 <!-- /bmad:context -->
+
+<!-- codex:secret-access-policy -->
+## Secret access: names by default, values by explicit allowlist
+
+- OPENAI_API_KEY and DEEPSEEK_API_KEY values are NEVER allowed in model context, even if someone adds them to an allowlist. Show only their names and set/empty state; no prefix, suffix, length, hash or encoded representation.
+
+- Default: secret values must never enter model context, tool output, chat, logs, artifacts, diffs, or commits. This applies to .env/.env.*, process environments, shell profiles and backups, credential stores, connection strings, URLs containing credentials, authorization headers, and private keys.
+- Never open or dump a secret-bearing file with read_file, Get-Content, cat, type, rg/grep, a browser, an MCP tool, or any equivalent. Never dump process environments, shell profiles, request headers, or configuration objects that can contain credentials. Never read raw content into model context and redact it afterward.
+- It is permitted to run a local filtering operation that reads a file internally and returns ONLY variable names and present/missing booleans. The operation must discard values before writing stdout/stderr or artifacts, and must not print matching source lines, parse-error excerpts, prefixes, suffixes, hashes, lengths, or encoded versions of secrets. If safe filtering cannot be guaranteed, stop and ask for a sanitized schema/template.
+- A value may be returned only when the human explicitly approved that exact variable name for disclosure to the model AND it appears in the current project's .codex/env-value-allowlist.json under allowed_value_names. Missing file or empty list means no values may be disclosed. No wildcard, prefix, NEXT_PUBLIC_ assumption, or automatic approval is permitted. Do not edit the allowlist without an explicit human instruction naming the variables.
+- An ordinary request to debug, test, deploy, inspect configuration, or use a provider authorizes no secret disclosure. Permission for a local process to consume a credential does not authorize returning that credential to the model. Keep values inside the local process and report only sanitized success/failure metadata.
+- Names may be obtained from a sanitized variable inventory or from a template through a local name-only filter; templates are not automatically approved for value disclosure. For an approved value, filter locally to the exact approved names before any output; never output the rest of the file.
+- Do not bypass this policy using other tools, subprocesses, backups, alternate files, environment expansion, encoding, network requests, or sandbox escalation. If access is denied or a task requires exposing an unapproved value, stop that operation and request only the needed variable NAME approval, never ask the human to paste its value.
+- Before returning diagnostic output, ensure exceptions, tracebacks, verbose HTTP output and generated files cannot contain credentials. Do not send secrets to subagents or external services except the explicitly authorized provider call that consumes them locally.
+- In F:\RAG use only the sanitized viewer: python "F:/RAG/.codex/hooks/protect_env.py" --view ".env". The guard must be reviewed/trusted in Codex before relying on its blocking and output filtering. Do not disable or bypass it; unsupported dotenv syntax fails closed.
+<!-- /codex:secret-access-policy -->

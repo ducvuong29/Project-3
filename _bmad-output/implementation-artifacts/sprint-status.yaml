@@ -45,30 +45,30 @@ development_status:
   1-7-roles-guards-rls: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done
   2-1a-text-utilities-article-index-text-layer-gate: done
-  2-1b-legal-structure-chunker: review
-  2-2a-searchindex-port-qdrant-adapter-schema-embedder-foundation: review
-  2-2b-sync-check-rebuild: review
-  2-3a-ingest-worker-stages: review
-  2-3b-ingest-verify-ready-replacement-cleanup: review
-  2-4-seed-the-49-document-corpus: review
-  2-5-effective-status-from-dates: review
-  2-6a-documents-admin-api-upload-path: review
-  2-6b-documents-admin-api-list-detail-jobs-domains-delete: review
-  2-7-admin-shell-upload-surface-d: review
-  2-8-documents-table-e-ingest-status-delete: review
-  2-9a-corpus-version-freeze-fingerprint-members: review
-  2-9b-corpus-version-freeze-snapshot-restore-tombstones: review
-  2-10-week-6-capacity-measurement-epic-4-move-week-6-checkpoint: review
+  2-1b-legal-structure-chunker: done
+  2-2a-searchindex-port-qdrant-adapter-schema-embedder-foundation: done
+  2-2b-sync-check-rebuild: done
+  2-3a-ingest-worker-stages: done
+  2-3b-ingest-verify-ready-replacement-cleanup: done
+  2-4-seed-the-49-document-corpus: done
+  2-5-effective-status-from-dates: done
+  2-6a-documents-admin-api-upload-path: done
+  2-6b-documents-admin-api-list-detail-jobs-domains-delete: done
+  2-7-admin-shell-upload-surface-d: done
+  2-8-documents-table-e-ingest-status-delete: done
+  2-9a-corpus-version-freeze-fingerprint-members: done
+  2-9b-corpus-version-freeze-snapshot-restore-tombstones: done
+  2-10-week-6-capacity-measurement-epic-4-move-week-6-checkpoint: done
   epic-2-retrospective: optional
 
   epic-3: in-progress
-  3-1-model-ports-adapters-week-2-model-selection: review
-  3-2-rungconfig-presets-prompt-files-config-hash: review
+  3-1-model-ports-adapters-week-2-model-selection: done
+  3-2-rungconfig-presets-prompt-files-config-hash: done
   # 3-3c week-4 runbook done 2026-11-04 (latency 30, gate re-run with git_commit, report: eval/runs/week4-report-2026-11-03.md); only the fixed-collection drop + post-drop report remain, after 3.5 Phase B. Details in deferred-work.md and the 3.3c spec Design Notes.
   3-3-v0-pipeline-end-to-end-article-mode-scoring-week-4-checkpoin: review
-  3-4-layout-selection-question-date-window-domain-filter: review
+  3-4-layout-selection-question-date-window-domain-filter: done
   3-5-hybrid-retrieval-bm25-validation: done
   3-5a-query-side-bm25-idf: done
   3-6-v3-rerank-degraded-mode-refusal-gate-status-compute: done
