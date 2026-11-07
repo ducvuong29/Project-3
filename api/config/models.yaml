@@ -28,7 +28,7 @@ checker:
 
 reranker:
   provider: deepinfra
-  model: Qwen/Qwen3-Reranker-0.6B
+  model: Qwen/Qwen3-Reranker-4B
   family: qwen
-  price_ref: "https://deepinfra.com/Qwen/Qwen3-Reranker-0.6B/api (accessed 2026-11-07)"
+  price_ref: "https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api (accessed 2026-11-06)"
   selection_id: model-selection-2026-11-06
