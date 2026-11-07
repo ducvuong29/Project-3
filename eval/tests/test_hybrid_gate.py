@@ -438,10 +438,11 @@ def test_invalid_tag_is_rejected(tmp_path, tag):
     assert caught.value.code == "invalid_input"
 
 
-def paired_runs(tmp_path, *, degraded=False, mrr_drop=0.0):
+def paired_runs(tmp_path, *, degraded=False, mrr_drop=0.0, recall_drop=0.0):
     run_rerank(tmp_path)
     candidate, _ = run_rerank(tmp_path, tag="nothink", degraded=degraded)
     candidate["per_query"]["q1"]["mrr"] -= mrr_drop
+    candidate["per_query"]["q1"]["recall"] -= recall_drop
     week4._write_json(tmp_path / f"hybrid-gate-v3-rerank-nothink-{DATE}.json", candidate)
     return (tmp_path / f"hybrid-gate-v3-rerank-{DATE}.json",
             tmp_path / f"hybrid-gate-v3-rerank-nothink-{DATE}.json")
@@ -466,13 +467,29 @@ def test_compare_paired_applies_the_acceptance_rule(tmp_path, degraded, mrr_drop
     assert "keep_4b" not in md and "try_0.6b" not in md
 
 
+@pytest.mark.parametrize("recall_drop,outcome", [
+    (0.018, "accepted"),  # mean delta -0.009 is inside the -0.01 tolerance
+    (0.05, "owner_decision_quality"),  # mean delta -0.025, mrr unchanged
+])
+def test_compare_paired_recall_clause(tmp_path, recall_drop, outcome):
+    baseline, candidate = paired_runs(tmp_path, recall_drop=recall_drop)
+    report = hybrid.compare_paired(baseline=baseline, candidate=candidate, name="thinking-off", runs_dir=tmp_path)
+    assert report["paired"]["recall"]["mean_delta"] == pytest.approx(-recall_drop / 2)
+    assert report["paired"]["mrr"]["mean_delta"] == 0
+    assert report["outcome"] == outcome
+
+
+@pytest.mark.parametrize("target", ["candidate", "baseline"])
 @pytest.mark.parametrize("key,value", [("stop_after", "retrieve"), ("n_failed", 1), ("limit", 20),
-    ("source", {"path": "wrong"}), ("git_commit", "unknown"), ("per_query", {})])
-def test_compare_paired_rejects_invalid_artifacts(tmp_path, key, value):
+    ("source", {"path": "wrong"}), ("git_commit", "unknown"), ("per_query", {}),
+    ("stage_cache", True), ("debug", False), ("scope", "subset"), ("aborted", "10 consecutive failures"),
+    ("mode", "document"), ("k", 10), ("collection", "other"), ("corpus_as_of", "wrong")])
+def test_compare_paired_rejects_invalid_artifacts(tmp_path, key, value, target):
     baseline, candidate = paired_runs(tmp_path)
-    artifact = json.loads(candidate.read_text(encoding="utf-8"))
+    path = candidate if target == "candidate" else baseline
+    artifact = json.loads(path.read_text(encoding="utf-8"))
     artifact[key] = value
-    week4._write_json(candidate, artifact)
+    week4._write_json(path, artifact)
     with pytest.raises(week4._CliError) as caught:
         hybrid.compare_paired(baseline=baseline, candidate=candidate, name="thinking-off", runs_dir=tmp_path)
     assert caught.value.code == "invalid_artifact"

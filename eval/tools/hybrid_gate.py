@@ -31,7 +31,7 @@ LATENCY_NOTE = "final.usage.timings_ms.qdrant includes the Story 3.4 collection 
 REGISTERED_DEFAULTS = {"k1": 1.2, "b": 0.75, "rrf_k": 60}
 MAX_CONSECUTIVE_FAILURES = 10
 TAG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-PAIRED_TOLERANCE = .01  # owner decision 2026-11-07: a delta of -0.01 or worse is a clear drop
+PAIRED_TOLERANCE = .01  # owner decision 2026-11-07: a mean delta below -0.01 is a clear drop
 
 
 def index_size(conn, index, collection: str) -> dict:
