@@ -571,7 +571,7 @@ def cmd_embed(args, env, env_file, embedder_factory=None, sleep=time.sleep) -> d
                  "overlong_chunk_ids": sorted(by_key[k] for k, t in long_tokens.items() if t >= limit and k in by_key)})
     write_json(meta_path, meta)
     if failure is not None:
-        raise CliError(f"provider unavailable after {RETRIES} attempts ({failure}); partial cache kept, re-run resumes",
+        raise CliError(f"provider unavailable after {RETRIES} attempts ({str(failure).split(':')[0]}); partial cache kept, re-run resumes",
                        EXIT_UNAVAILABLE)
     print(f"embed {arm}: {stats['embedded']} text(s) in {stats['calls']} call(s), cache {len(cache)} vector(s), "
           f"overlong {len(meta['overlong_chunk_ids'])}")
