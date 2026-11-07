@@ -285,7 +285,7 @@ def test_resumed_sitting_also_aborts_after_ten_consecutive_failures(tmp_path):
     assert second["n_scored"] == 1 and second["n_failed"] == 10
 
 
-def run_rerank(tmp_path, *, degraded=False, latency=20, resume=False, limit=None):
+def run_rerank(tmp_path, *, degraded=False, latency=20, resume=False, limit=None, tag=None):
     dev = _three_items(tmp_path / "dev.json")
     seen = []
     def handler(request):
@@ -304,7 +304,7 @@ def run_rerank(tmp_path, *, degraded=False, latency=20, resume=False, limit=None
         artifact = hybrid.run_gate(rung="V3", date=DATE, backend_url="http://ask.test",
             call=lambda body: stream_ask(client, body, jwt="jwt", eval_key="key"),
             size={"points": 20, "sparse_nonzeros": 100}, runs_dir=tmp_path, dev_path=dev,
-            stop_after="rerank", resume=resume, limit=limit)
+            stop_after="rerank", resume=resume, limit=limit, tag=tag)
     return artifact, seen
 
 
@@ -415,3 +415,72 @@ def test_compare_rerank_accepts_canonical_lf_hash_for_crlf_dev_source(tmp_path):
     path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
     report = hybrid.compare_rerank(date=DATE, baseline=tmp_path / f"hybrid-gate-v3-{DATE}.json", runs_dir=tmp_path)
     assert report["paired"]["n"] == 2
+
+
+def test_tag_names_the_rerank_artifact_and_never_touches_the_untagged_one(tmp_path):
+    run_rerank(tmp_path)
+    plain = tmp_path / f"hybrid-gate-v3-rerank-{DATE}.json"
+    plain_bytes = plain.read_bytes()
+    tagged, _ = run_rerank(tmp_path, tag="nothink")
+    assert tagged["tag"] == "nothink"
+    assert json.loads((tmp_path / f"hybrid-gate-v3-rerank-nothink-{DATE}.json").read_text()) == tagged
+    run_rerank(tmp_path, tag="nothink", limit=1)
+    assert (tmp_path / f"hybrid-gate-v3-rerank-nothink-smoke-{DATE}.json").exists()
+    assert plain.read_bytes() == plain_bytes
+    resumed, seen = run_rerank(tmp_path, tag="nothink", resume=True)
+    assert seen == [] and resumed["tag"] == "nothink"
+
+
+@pytest.mark.parametrize("tag", ["", "Nothink", "no think", "-x", "a/b"])
+def test_invalid_tag_is_rejected(tmp_path, tag):
+    with pytest.raises(week4._CliError) as caught:
+        run_rerank(tmp_path, tag=tag)
+    assert caught.value.code == "invalid_input"
+
+
+def paired_runs(tmp_path, *, degraded=False, mrr_drop=0.0):
+    run_rerank(tmp_path)
+    candidate, _ = run_rerank(tmp_path, tag="nothink", degraded=degraded)
+    candidate["per_query"]["q1"]["mrr"] -= mrr_drop
+    week4._write_json(tmp_path / f"hybrid-gate-v3-rerank-nothink-{DATE}.json", candidate)
+    return (tmp_path / f"hybrid-gate-v3-rerank-{DATE}.json",
+            tmp_path / f"hybrid-gate-v3-rerank-nothink-{DATE}.json")
+
+
+@pytest.mark.parametrize("degraded,mrr_drop,outcome", [
+    (False, 0.0, "accepted"),
+    (False, 0.018, "accepted"),  # mean delta -0.009 is inside the -0.01 tolerance
+    (False, 0.05, "owner_decision_quality"),  # mean delta -0.025
+    (True, 0.0, "owner_decision_quality"),
+])
+def test_compare_paired_applies_the_acceptance_rule(tmp_path, degraded, mrr_drop, outcome):
+    baseline, candidate = paired_runs(tmp_path, degraded=degraded, mrr_drop=mrr_drop)
+    report = hybrid.compare_paired(baseline=baseline, candidate=candidate, name="thinking-off", runs_dir=tmp_path)
+    assert report["paired"]["n"] == 2 and report["outcome"] == outcome
+    assert report["paired"]["mrr"]["mean_delta"] == pytest.approx(-mrr_drop / 2)
+    assert set(report["telemetry"]["candidate"]) == {"rerank_ms", "llm_tokens", "degraded_count"}
+    assert report["telemetry"]["candidate"]["llm_tokens"]["p95"] is not None
+    assert json.loads((tmp_path / "thinking-off.json").read_text(encoding="utf-8")) == report
+    md = (tmp_path / "thinking-off.md").read_text(encoding="utf-8")
+    assert "Paired n=2" in md and f"Outcome: **{outcome}**" in md
+    assert "keep_4b" not in md and "try_0.6b" not in md
+
+
+@pytest.mark.parametrize("key,value", [("stop_after", "retrieve"), ("n_failed", 1), ("limit", 20),
+    ("source", {"path": "wrong"}), ("git_commit", "unknown"), ("per_query", {})])
+def test_compare_paired_rejects_invalid_artifacts(tmp_path, key, value):
+    baseline, candidate = paired_runs(tmp_path)
+    artifact = json.loads(candidate.read_text(encoding="utf-8"))
+    artifact[key] = value
+    week4._write_json(candidate, artifact)
+    with pytest.raises(week4._CliError) as caught:
+        hybrid.compare_paired(baseline=baseline, candidate=candidate, name="thinking-off", runs_dir=tmp_path)
+    assert caught.value.code == "invalid_artifact"
+
+
+def test_compare_paired_cli_routes_offline(monkeypatch):
+    calls = []
+    monkeypatch.setattr(hybrid, "compare_paired", lambda **kwargs: calls.append(kwargs))
+    assert hybrid.main(["compare-paired", "--baseline", "a.json", "--candidate", "b.json",
+                        "--name", "x-1"], environ={}) == 0
+    assert (calls[0]["baseline"].name, calls[0]["candidate"].name, calls[0]["name"]) == ("a.json", "b.json", "x-1")

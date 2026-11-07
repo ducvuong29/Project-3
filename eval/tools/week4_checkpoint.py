@@ -1034,6 +1034,7 @@ def main(
 
     latency = sub.add_parser("latency", help="100 sequential V0 requests, one warm-up excluded")
     _add_http_args(latency)
+    latency.add_argument("--tag", help="insert a tag into the artifact name (week4-latency-<tag>-<date>)")
 
     report = sub.add_parser("report", help="write week4-report-<date>.md")
     report.add_argument("--date", default=Date.today().isoformat())
@@ -1123,7 +1124,10 @@ def main(
             if args.command == "latency":
                 artifact = run_latency(
                     call=call,
-                    out_path=RUNS / f"week4-latency-{date}.json",
+                    out_path=RUNS / (
+                        f"week4-latency-{args.tag}-{date}.json" if args.tag
+                        else f"week4-latency-{date}.json"
+                    ),
                     backend_url=args.base_url,
                     collection=collection,
                     date=date,

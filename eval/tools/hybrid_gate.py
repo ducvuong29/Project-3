@@ -30,6 +30,8 @@ BUNDLE_DISCLAIMER = (
 LATENCY_NOTE = "final.usage.timings_ms.qdrant includes the Story 3.4 collection existence check; nearest-rank ceil(p*n)."
 REGISTERED_DEFAULTS = {"k1": 1.2, "b": 0.75, "rrf_k": 60}
 MAX_CONSECUTIVE_FAILURES = 10
+TAG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+PAIRED_TOLERANCE = .01  # owner decision 2026-11-07: a delta of -0.01 or worse is a clear drop
 
 
 def index_size(conn, index, collection: str) -> dict:
@@ -71,12 +73,17 @@ def _merge_sitting(previous: dict, sitting: dict, items: list) -> dict:
 
 def run_gate(*, rung: str, call, date: str, backend_url: str, size: dict,
              runs_dir: Path = week4.RUNS, dev_path: Path = week4.DEV_QUESTIONS,
-             resume: bool = False, stop_after: str = "retrieve", limit: int | None = None) -> dict:
+             resume: bool = False, stop_after: str = "retrieve", limit: int | None = None,
+             tag: str | None = None) -> dict:
     items = [item for item in week4._read_list(dev_path) if item.get("split") == "dev"]
     gold, _ = load_qrels(dev_path, split="dev", mode="article")
     suffix = "-rerank" if stop_after == "rerank" else ""
     if stop_after == "rerank" and rung != "V3":
         raise week4._CliError("invalid_input", "rerank gate runs require V3")
+    if tag is not None:
+        if not TAG_PATTERN.fullmatch(tag):
+            raise week4._CliError("invalid_input", "--tag must be lowercase letters, digits and hyphens")
+        suffix += f"-{tag}"
     if limit is not None:
         items = [item for item in items if week4._item_id(item) in gold][:limit]
         suffix += "-smoke"
@@ -127,7 +134,7 @@ def run_gate(*, rung: str, call, date: str, backend_url: str, size: dict,
         "query_latency": {"n": len(values), "p50_ms": week4.nearest_rank(values, .5),
                           "p95_ms": week4.nearest_rank(values, .95), "note": LATENCY_NOTE},
         "bundle_disclaimer": BUNDLE_DISCLAIMER, "registered_defaults": REGISTERED_DEFAULTS,
-        "limit": limit,
+        "limit": limit, "tag": tag,
         "source": {"path": dev_path.relative_to(week4.REPO_ROOT).as_posix()
                    if dev_path.is_relative_to(week4.REPO_ROOT) else str(dev_path),
                    "git_blob_sha1": week4.git_blob_sha1(dev_path)}})
@@ -292,6 +299,98 @@ def compare_rerank(*, date: str, baseline: Path, runs_dir: Path = week4.RUNS) ->
     return report
 
 
+def compare_paired(*, baseline: Path, candidate: Path, name: str, runs_dir: Path = week4.RUNS) -> dict:
+    """Paired Dev comparison of two complete V3 rerank runs under the thinking-off acceptance rule."""
+    if not TAG_PATTERN.fullmatch(name):
+        raise week4._CliError("invalid_input", "--name must be lowercase letters, digits and hyphens")
+    before, after = week4._load_artifact(baseline), week4._load_artifact(candidate)
+    for artifact in (before, after):
+        if (artifact.get("rung") != "V3" or artifact.get("collection") != COLLECTIONS["V3"]
+            or artifact.get("mode") != "article" or artifact.get("k") != 5
+            or artifact.get("stop_after") != "rerank" or artifact.get("stage_cache") is not False
+            or artifact.get("debug") is not True or artifact.get("scope") != "all"
+            or artifact.get("n_failed") != 0 or artifact.get("aborted")
+            or artifact.get("limit") is not None):
+            raise week4._CliError("invalid_artifact", "incompatible or incomplete V3 rerank Dev run")
+        if not re.fullmatch(r"[0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?", artifact.get("git_commit") or ""):
+            raise week4._CliError("invalid_artifact", "set GIT_COMMIT on the backend")
+    for key in ("source", "corpus_as_of"):
+        if not before.get(key) or before.get(key) != after.get(key):
+            raise week4._CliError("invalid_artifact", f"runs used different {key}")
+    source = before["source"]
+    try:
+        source_path = Path(source["path"])
+        if not source_path.is_absolute():
+            source_path = week4.REPO_ROOT / source_path
+        source_path = source_path.resolve()
+        if week4.git_blob_sha1(source_path) != source["git_blob_sha1"]:
+            raise ValueError("Dev source blob hash differs from the recorded hash")
+        gold, _ = load_qrels(source_path, split="dev", mode="article")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise week4._CliError("invalid_artifact", f"invalid Dev source: {exc}") from exc
+    expected_ids = set(gold)
+    a, b = before.get("per_query", {}), after.get("per_query", {})
+    if (not expected_ids or set(a) != expected_ids or set(b) != expected_ids
+        or len(b) != after.get("n_items") or len(a) != before.get("n_items")):
+        raise week4._CliError("invalid_artifact", "runs must score the same complete Dev item set")
+    ids = sorted(a)
+    paired = {"n": len(ids), "ids": ids}
+    for metric in ("recall", "mrr"):
+        deltas = [b[qid][metric] - a[qid][metric] for qid in ids]
+        paired[metric] = {"mean_delta": sum(deltas) / len(deltas),
+            "wins": sum(value > 0 for value in deltas), "losses": sum(value < 0 for value in deltas),
+            "ties": sum(value == 0 for value in deltas)}
+    telemetry = {}
+    for label, artifact in (("baseline", before), ("candidate", after)):
+        rows = artifact.get("items", [])
+        if len(rows) != len(ids) or {row.get("id") for row in rows} != set(ids):
+            raise week4._CliError("invalid_artifact", f"missing {label} item telemetry")
+        if any(not isinstance(row.get("degraded"), bool)
+               or not isinstance(row.get("rerank_ms"), (int, float)) or not math.isfinite(row["rerank_ms"])
+               or row["rerank_ms"] < 0 or isinstance(row.get("llm_tokens"), bool)
+               or not isinstance(row.get("llm_tokens"), int) for row in rows):
+            raise week4._CliError("invalid_artifact", f"invalid {label} item telemetry")
+        rerank, tokens = [row["rerank_ms"] for row in rows], [row["llm_tokens"] for row in rows]
+        telemetry[label] = {
+            "rerank_ms": {"p50": week4.nearest_rank(rerank, .5), "p95": week4.nearest_rank(rerank, .95)},
+            "llm_tokens": {"p50": week4.nearest_rank(tokens, .5), "p95": week4.nearest_rank(tokens, .95),
+                           "total": sum(tokens)},
+            "degraded_count": sum(row["degraded"] for row in rows)}
+    quality = (paired["mrr"]["mean_delta"] >= -PAIRED_TOLERANCE
+               and paired["recall"]["mean_delta"] >= -PAIRED_TOLERANCE)
+    clean = after["n_failed"] == 0 and telemetry["candidate"]["degraded_count"] == 0
+    outcome = "accepted" if quality and clean else "owner_decision_quality"
+    report = {"label": "descriptive", "name": name, "paired": paired,
+        "baseline": str(baseline), "candidate": str(candidate), "source": after["source"],
+        "corpus_as_of": after["corpus_as_of"],
+        "git_commits": {"baseline": before["git_commit"], "candidate": after["git_commit"]},
+        "config_hashes": {"baseline": before.get("config_hash"), "candidate": after.get("config_hash")},
+        "telemetry": telemetry, "tolerance": PAIRED_TOLERANCE, "quality_held": quality,
+        "failed_and_degraded_free": clean, "outcome": outcome,
+        "bundle_disclaimer": after.get("bundle_disclaimer")}
+    week4._write_json(runs_dir / f"{name}.json", report)
+    lines = [f"# {name}", "", "Descriptive paired candidate minus baseline V3 rerank Dev comparison.", "",
+        f"Rule: MRR and Recall@5 mean delta >= -{PAIRED_TOLERANCE}; 0 failed and 0 degraded candidate items.", "",
+        f"Paired n={len(ids)}; candidate failed={after['n_failed']}; "
+        f"candidate degraded={telemetry['candidate']['degraded_count']}.",
+        f"Outcome: **{outcome}**", "", "| Metric | Mean delta | Wins | Losses | Ties |",
+        "|---|---:|---:|---:|---:|"]
+    for metric in ("recall", "mrr"):
+        row = paired[metric]
+        lines.append(f"| {metric} | {row['mean_delta']} | {row['wins']} | {row['losses']} | {row['ties']} |")
+    lines += ["", "| Run | rerank_ms p50 | rerank_ms p95 | llm_tokens p50 | llm_tokens p95 | llm_tokens total |",
+        "|---|---:|---:|---:|---:|---:|"]
+    for label in ("baseline", "candidate"):
+        t = telemetry[label]
+        lines.append(f"| {label} | {t['rerank_ms']['p50']} | {t['rerank_ms']['p95']} | "
+                     f"{t['llm_tokens']['p50']} | {t['llm_tokens']['p95']} | {t['llm_tokens']['total']} |")
+    lines += ["", "| Run | git_commit | config_hash |", "|---|---|---|"]
+    for label, artifact in (("baseline", before), ("candidate", after)):
+        lines.append(f"| {label} | {artifact['git_commit']} | {artifact.get('config_hash')} |")
+    (runs_dir / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return report
+
+
 def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_db=None):
     parser = week4._Parser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -305,6 +404,11 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
                      help="request only items not yet scored in the existing artifact")
     run.add_argument("--stop-after", choices=("retrieve", "rerank"), default="retrieve")
     run.add_argument("--limit", type=int, help="limit answerable Dev items for the smoke run")
+    run.add_argument("--tag", help="insert a tag into the artifact name (hybrid-gate-v3-rerank-<tag>-<date>)")
+    paired_report = sub.add_parser("compare-paired")
+    paired_report.add_argument("--baseline", type=Path, required=True)
+    paired_report.add_argument("--candidate", type=Path, required=True)
+    paired_report.add_argument("--name", required=True)
     rerank_report = sub.add_parser("compare-rerank")
     rerank_report.add_argument("--date", default=Date.today().isoformat())
     rerank_report.add_argument("--baseline", type=Path, required=True)
@@ -314,6 +418,10 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
     index = None
     try:
         args = parser.parse_args(argv)
+        if args.command == "compare-paired":
+            compare_paired(baseline=args.baseline, candidate=args.candidate, name=args.name)
+            print(f"hybrid_gate: wrote {args.name}.{{json,md}}")
+            return 0
         date = week4._check_date(args.date)
         if args.command == "compare-rerank":
             compare_rerank(date=date, baseline=args.baseline)
@@ -341,7 +449,7 @@ def main(argv=None, *, environ=None, client_factory=None, make_index=None, open_
             size = index_size(conn, index, COLLECTIONS[args.rung])
         with (client_factory or week4._default_client)(args.base_url) as client:
             artifact = run_gate(rung=args.rung, date=date, backend_url=args.base_url, size=size, resume=args.resume,
-                stop_after=args.stop_after, limit=args.limit,
+                stop_after=args.stop_after, limit=args.limit, tag=args.tag,
                 call=lambda body: stream_ask(client, body, jwt=jwt, eval_key=key))
         print(f"hybrid_gate: {args.rung} scored={artifact['n_scored']} failed={artifact['n_failed']}")
         if artifact["aborted"]:

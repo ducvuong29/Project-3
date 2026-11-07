@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from typing import Literal
 
 import httpx
@@ -86,6 +87,28 @@ def test_deepseek_streams_text_usage_ttft_and_finish_reason() -> None:
     assert payload["stream"] is True
     assert payload["stream_options"] == {"include_usage": True}
     assert "max_tokens" not in payload
+
+
+@pytest.mark.parametrize(
+    "thinking, expected",
+    [("disabled", {"type": "disabled"}), ("enabled", {"type": "enabled"}), (None, None)],
+)
+def test_deepseek_sends_the_configured_thinking_field_only_when_set(thinking, expected) -> None:
+    seen: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, text=_sse({"choices": [{"delta": {}, "finish_reason": "stop"}]}))
+
+    config = replace(GENERATOR, thinking=thinking)
+    adapter = deepseek.DeepSeekGenerator(
+        config, "test-key", client=_client(handler)
+    )
+    adapter.generate_stream(REQUEST)
+    if expected is None:
+        assert "thinking" not in seen[0]
+    else:
+        assert seen[0]["thinking"] == expected
 
 
 def test_deepseek_sends_max_tokens_when_requested() -> None:

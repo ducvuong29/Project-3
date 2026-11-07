@@ -1,0 +1,48 @@
+{
+  "selection_id": "model-selection-2026-11-07",
+  "date": "2026-11-07",
+  "generated_at": "2026-11-07T12:24:48+00:00",
+  "roles": {
+    "embedding": {
+      "provider": "openai",
+      "model": "text-embedding-3-large",
+      "family": "openai",
+      "dimension": 1024,
+      "source": "https://developers.openai.com/api/docs/pricing (accessed 2026-11-01)",
+      "reason": "Reference embedder; 1024 dims match the halfvec(1024) column, and a later switch costs one full re-embed."
+    },
+    "generator": {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing (accessed 2026-11-01)",
+      "reason": "Cheapest 1M-context option for the token-heavy role; JSON is not strict, so every output is validated. Thinking mode pinned to disabled (generator.thinking in models.yaml): hidden reasoning was about 91% of completion tokens and ~57 s of model time per generate/split item (eval/runs/latency-diagnostic-2026-11-07.md); owner decision 2026-11-07, accepted on the retrieval quality rule in _bmad-output/implementation-artifacts/spec-deepseek-thinking-off.md.",
+      "dimension": null
+    },
+    "checker": {
+      "provider": "openai",
+      "model": "gpt-5.4-nano",
+      "family": "openai",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-nano (accessed 2026-11-01)",
+      "reason": "Cross-family to the generator and the only pick with strict Structured Outputs; runner-up gpt-5-mini.",
+      "dimension": null
+    },
+    "reranker": {
+      "provider": "deepinfra",
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "family": "qwen",
+      "source": "https://huggingface.co/Qwen/Qwen3-Reranker-4B",
+      "reason": "Apache-2.0; public model-card MMTEB-R 72.74 vs 66.36 for 0.6B and 63.73 for Jina v2. DeepInfra pay-as-you-go input price is recorded in eval/prices.yaml (https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api). English instruction: Given a Vietnamese legal question, retrieve the provisions of Vietnamese law that answer it. Dev evidence: Story 3.6 Phase B (`rerank-gate-<date>.md`).",
+      "dimension": null
+    }
+  },
+  "trials": [],
+  "trial_status": "no Dev trial run",
+  "models_yaml": {
+    "path": "api/config/models.yaml",
+    "sha256": "938fc8027ae6c5b4e4db962f96543b07052a2af3a5f3ad4cf9c91e3633392528",
+    "content": "# Model pins for the RAG pipeline. All keys are required. The dimension must equal the\n# halfvec(N) literal in db/migrations/0005_corpus_schema.sql (a test asserts it); changing it\n# is a re-migration: see db/migrations/README.md. The checker family must differ from the\n# generator family (grounding independence). Selection record: eval/runs/model-selection-2026-11-07.md.\nembedding:\n  provider: openai\n  model: text-embedding-3-large\n  family: openai\n  price_ref: \"https://developers.openai.com/api/docs/pricing (accessed 2026-11-01)\"\n  selection_id: model-selection-2026-11-07\n  dimension: 1024\n  normalize: true\n  batch_size: 64\n\ngenerator:\n  provider: deepseek\n  model: deepseek-flash\n  family: deepseek\n  price_ref: \"https://api-docs.deepseek.com/quick_start/pricing (accessed 2026-11-01)\"\n  selection_id: model-selection-2026-11-07\n  thinking: disabled\n\nchecker:\n  provider: openai\n  model: gpt-5.4-nano\n  family: openai\n  price_ref: \"https://developers.openai.com/api/docs/models/gpt-5.4-nano (accessed 2026-11-01)\"\n  selection_id: model-selection-2026-11-07\n\nreranker:\n  provider: deepinfra\n  model: Qwen/Qwen3-Reranker-4B\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api (accessed 2026-11-06)\"\n  selection_id: model-selection-2026-11-07\n"
+  },
+  "trial_note": "**No Dev trial run.** Qwen3-Reranker-4B (Apache-2.0; MMTEB-R 72.74 vs 66.36 for 0.6B and 63.73 for Jina v2) is pinned using the public model card and DeepInfra API pricing (eval/prices.yaml). The English instruction is pinned in the adapter. Dev evidence: Story 3.6 Phase B (`rerank-gate-<date>.md`). Model picks are unchanged from model-selection-2026-11-06; this record adds the generator thinking pin only.",
+  "complete": true
+}

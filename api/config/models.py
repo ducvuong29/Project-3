@@ -18,6 +18,7 @@ DEFAULT_MODELS_PATH = Path(__file__).resolve().parent / "models.yaml"
 ROLE_NAMES = ("embedding", "generator", "checker", "reranker")
 _SELECTION_KEYS = ("provider", "model", "family", "price_ref", "selection_id")
 _EMBEDDING_KEYS = ("dimension", "normalize", "batch_size")
+_THINKING_VALUES = ("enabled", "disabled")
 _LEGACY_EMBEDDING_KEYS = ("provider", "model", *_EMBEDDING_KEYS)
 
 
@@ -41,6 +42,7 @@ class RoleConfig:
     family: str
     price_ref: str
     selection_id: str
+    thinking: str | None = None  # generator only: "enabled" | "disabled"; None = send nothing
 
 
 @dataclass(frozen=True)
@@ -135,6 +137,8 @@ def load_model_roles(path: str | Path = DEFAULT_MODELS_PATH) -> ModelRoles:
                 f"{', '.join(missing)}"
             )
         allowed = (*_SELECTION_KEYS, *_EMBEDDING_KEYS) if role == "embedding" else _SELECTION_KEYS
+        if role == "generator":
+            allowed = (*allowed, "thinking")
         unknown = sorted(str(key) for key in section if key not in allowed)
         if unknown:
             raise ConfigError(
@@ -142,7 +146,15 @@ def load_model_roles(path: str | Path = DEFAULT_MODELS_PATH) -> ModelRoles:
                 f"{', '.join(unknown)}"
             )
         _check_strings(section, _SELECTION_KEYS, role)
-        roles[role] = RoleConfig(**{key: section[key] for key in _SELECTION_KEYS})
+        fields = {key: section[key] for key in _SELECTION_KEYS}
+        if "thinking" in section:
+            if section["thinking"] not in _THINKING_VALUES:
+                raise ConfigError(
+                    f"models config role {role!r} key 'thinking' must be one of "
+                    f"{', '.join(_THINKING_VALUES)}, got {section['thinking']!r}"
+                )
+            fields["thinking"] = section["thinking"]
+        roles[role] = RoleConfig(**fields)
     if (
         roles["checker"].family.strip().casefold()
         == roles["generator"].family.strip().casefold()

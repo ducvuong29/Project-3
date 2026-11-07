@@ -110,6 +110,8 @@ class DeepSeekGenerator:
             "stream": True,
             "stream_options": {"include_usage": True},
         }
+        if self._config.thinking is not None:
+            payload["thinking"] = {"type": self._config.thinking}
         if request.max_tokens is not None:
             payload["max_tokens"] = request.max_tokens
         headers = {

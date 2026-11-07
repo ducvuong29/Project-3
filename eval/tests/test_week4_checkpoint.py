@@ -1221,3 +1221,21 @@ def test_import_boundary_detects_every_import_form(tmp_path):
     )
     (tmp_path / "offender.py").write_text(source, encoding="utf-8")
     assert len(_import_offenders(tmp_path)) == 6
+
+
+def test_latency_tag_names_the_artifact(tmp_path, monkeypatch):
+    dev, _ = _latency_items(tmp_path, 2)
+    _write(tmp_path / "latency30.json", {"ids": ["q001", "q002"]})
+    runs = tmp_path / "runs"
+    monkeypatch.setattr(week4, "RUNS", runs)
+    monkeypatch.setattr(week4, "FIXTURES", tmp_path)
+    monkeypatch.setattr(week4, "DEV_QUESTIONS", dev)
+    monkeypatch.setattr(week4, "stream_ask", lambda client, body, *, jwt, eval_key: _outcome(
+        _full_events(debug=False), first_status_s=0.01))
+    factory = lambda base_url: httpx.Client(  # noqa: E731
+        transport=httpx.MockTransport(lambda request: httpx.Response(200)), base_url=base_url)
+    code = week4.main(["latency", "--jwt", "jwt", "--eval-key", "key", "--date", "2026-11-02",
+                       "--tag", "nothink"], client_factory=factory)
+    assert code == 0
+    assert (runs / "week4-latency-nothink-2026-11-02.json").exists()
+    assert not (runs / "week4-latency-2026-11-02.json").exists()

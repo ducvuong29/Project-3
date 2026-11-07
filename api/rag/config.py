@@ -71,6 +71,7 @@ class ModelIds(BaseModel):
     generator: str = Field(min_length=1)
     checker: str = Field(min_length=1)
     reranker: str = Field(min_length=1)
+    generator_thinking: Literal["enabled", "disabled"] | None = None
 
 
 class RungConfig(BaseModel):
@@ -331,6 +332,7 @@ def load_rungs(
         generator=roles.generator.model,
         checker=roles.checker.model,
         reranker=roles.reranker.model,
+        generator_thinking=roles.generator.thinking,
     )
 
     configs: dict[str, RungConfig] = {}

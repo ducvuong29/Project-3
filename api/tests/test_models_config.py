@@ -28,7 +28,7 @@ VALID_ROLES = """embedding:
   model: text-embedding-3-large
   family: openai
   price_ref: "https://example.test/embedding"
-  selection_id: model-selection-2026-11-06
+  selection_id: model-selection-2026-11-07
   dimension: 1024
   normalize: true
   batch_size: 64
@@ -38,21 +38,21 @@ generator:
   model: deepseek-flash
   family: deepseek
   price_ref: "https://example.test/generator"
-  selection_id: model-selection-2026-11-06
+  selection_id: model-selection-2026-11-07
 
 checker:
   provider: openai
   model: gpt-5.4-nano
   family: openai
   price_ref: "https://example.test/checker"
-  selection_id: model-selection-2026-11-06
+  selection_id: model-selection-2026-11-07
 
 reranker:
   provider: deepinfra
   model: Qwen/Qwen3-Reranker-4B
   family: qwen
   price_ref: "https://example.test/reranker"
-  selection_id: model-selection-2026-11-06
+  selection_id: model-selection-2026-11-07
 """
 
 
@@ -83,8 +83,12 @@ def test_shipped_config_loads_all_four_roles_with_one_selection_id() -> None:
     assert roles.checker.provider == "openai"
     assert roles.reranker.provider == "deepinfra"
     assert {getattr(roles, name).selection_id for name in ROLE_NAMES} == {
-        "model-selection-2026-11-06"
+        "model-selection-2026-11-07"
     }
+    assert roles.generator.thinking == "disabled"
+    assert roles.embedding.thinking is None
+    assert roles.checker.thinking is None
+    assert roles.reranker.thinking is None
 
 
 def test_shipped_checker_family_differs_from_the_generator_family() -> None:
@@ -139,7 +143,7 @@ def test_same_family_is_rejected_case_insensitively(tmp_path: Path) -> None:
 
 
 def test_missing_selection_id_is_rejected(tmp_path: Path) -> None:
-    text = VALID_ROLES.replace("  selection_id: model-selection-2026-11-06\n", "", 1)
+    text = VALID_ROLES.replace("  selection_id: model-selection-2026-11-07\n", "", 1)
     with pytest.raises(ConfigError, match="selection_id") as caught:
         load_model_roles(_write(tmp_path, text))
     assert "embedding" in str(caught.value)
@@ -209,3 +213,42 @@ def test_unreadable_file_is_a_value_error(tmp_path: Path) -> None:
 def test_default_path_points_at_the_shipped_file() -> None:
     assert DEFAULT_MODELS_PATH.is_file()
     assert DEFAULT_MODELS_PATH.name == "models.yaml"
+
+
+def _with_line(text: str, after: str, line: str) -> str:
+    assert after in text
+    return text.replace(after, after + line, 1)
+
+
+def test_generator_thinking_is_parsed_and_defaults_to_none(tmp_path: Path) -> None:
+    assert load_model_roles(_write(tmp_path, VALID_ROLES)).generator.thinking is None
+    for value in ("enabled", "disabled"):
+        text = _with_line(VALID_ROLES, "  family: deepseek\n", f"  thinking: {value}\n")
+        assert load_model_roles(_write(tmp_path, text)).generator.thinking == value
+
+
+@pytest.mark.parametrize("value", ["off", "'Enabled'", "true", "1", "null", "[]"])
+def test_generator_thinking_bad_value_is_rejected_naming_role_and_key(
+    tmp_path: Path, value: str
+) -> None:
+    text = _with_line(VALID_ROLES, "  family: deepseek\n", f"  thinking: {value}\n")
+    with pytest.raises(ConfigError, match="thinking") as caught:
+        load_model_roles(_write(tmp_path, text))
+    assert "generator" in str(caught.value)
+
+
+@pytest.mark.parametrize(
+    "role, after",
+    [
+        ("embedding", "  dimension: 1024\n"),
+        ("checker", "  family: openai\n  price_ref: \"https://example.test/checker\"\n"),
+        ("reranker", "  family: qwen\n"),
+    ],
+)
+def test_thinking_on_a_non_generator_role_is_rejected(
+    tmp_path: Path, role: str, after: str
+) -> None:
+    text = _with_line(VALID_ROLES, after, "  thinking: disabled\n")
+    with pytest.raises(ConfigError, match="thinking") as caught:
+        load_model_roles(_write(tmp_path, text))
+    assert role in str(caught.value)

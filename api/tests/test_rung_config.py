@@ -14,7 +14,7 @@ import yaml
 from pydantic import ValidationError
 
 from config.models import ConfigError, load_model_roles
-from rag.config import RungConfig, load_rungs
+from rag.config import RungConfig, config_hash, load_rungs
 from rag.contracts import Rung
 from rag.prompts import prompt_set_hash
 
@@ -145,6 +145,19 @@ def test_model_ids_come_from_every_role(registry):
     assert models.generator == roles.generator.model
     assert models.checker == roles.checker.model
     assert models.reranker == roles.reranker.model
+    assert models.generator_thinking == roles.generator.thinking == "disabled"
+
+
+def test_generator_thinking_is_part_of_config_hash(registry):
+    config = registry["V3"]
+    enabled = config.model_copy(
+        update={"models": config.models.model_copy(update={"generator_thinking": "enabled"})}
+    )
+    absent = config.model_copy(
+        update={"models": config.models.model_copy(update={"generator_thinking": None})}
+    )
+    hashes = {config_hash(config), config_hash(enabled), config_hash(absent)}
+    assert len(hashes) == 3
 
 
 def test_prod_is_an_alias_of_v5b(registry):
