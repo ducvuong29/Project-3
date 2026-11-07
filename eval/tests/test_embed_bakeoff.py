@@ -111,7 +111,11 @@ def test_cmd_embed_failure_exits_4_and_rerun_resumes(tmp_path):
 
     def no_call(*a):
         pytest.fail("API call on re-run")
-    assert eb.main(argv, environ=env, embedder_factory=lambda *a: FakeEmbedder()) == 0
+
+    class NoCallEmbedder:
+        embed = staticmethod(no_call)
+
+    assert eb.main(argv, environ=env, embedder_factory=lambda *a: NoCallEmbedder()) == 0
     meta = json.loads((tmp_path / "embed-bge.meta.json").read_text(encoding="utf-8"))
     assert meta["truncated_client_side"] is False and SECRET not in json.dumps(meta)
 
@@ -361,6 +365,95 @@ def test_unavailable_reference_arm_is_reported_not_fabricated():
                              reference_note="3-large arm unavailable (OpenAI 401)")
     d = report["decision"]
     assert d["reference_primary"] is None and d["outcome"] in {"adopt_bge", "adopt_qwen"}
+    assert d["provisional"] is True
+    assert "(provisional: 3-large check not evaluated)" in eb.render_markdown(report)
     assert d["reference_check"] == "not_evaluated: 3-large arm unavailable (OpenAI 401)"
     assert "unavailable" in report["arms"]["openai"]
     assert "not_evaluated" in eb.render_markdown(report)
+
+
+# ---- fetch_snapshot and the score command ----------------------------------- #
+class FakeConn:
+    def __init__(self, chunk_rows, bm25_row, vocab_rows):
+        self.chunk_rows, self.bm25_row, self.vocab_rows = chunk_rows, bm25_row, vocab_rows
+
+    def execute(self, sql, params=None):
+        rows = {"chunks": self.chunk_rows, "corpus_versions": [self.bm25_row] if self.bm25_row else [],
+                "vocab": self.vocab_rows}
+        key = next(k for k in rows if f"public.{k}" in sql)
+
+        class Result:
+            def fetchall(_):
+                return rows[key]
+
+            def fetchone(_):
+                return rows[key][0] if rows[key] else None
+        return Result()
+
+
+def test_fetch_snapshot_maps_rows_and_rejects_missing_or_empty_bm25_row():
+    from datetime import date
+
+    row = ("cid-1", "15/2015/QH13", ["1", "2"], date(2020, 1, 1), None, "body", 7, {"3": 2}, "Luật > Điều 1")
+    snap = eb.fetch_snapshot(FakeConn([row], (1.2, 0.75, 9.5), [("thuế", 3)]), [{"id": "q", "question": "zzz"}])
+    c = snap["chunks"][0]
+    assert (c["chunk_id"], c["law_id"], c["article_ids"]) == ("cid-1", "15/2015/QH13", ["1", "2"])
+    assert c["effective_date"] == "2020-01-01" and c["expiry_date"] is None
+    assert c["dl"] == 7 and c["counts"] == {"3": 2} and c["text"] == eb.embedded_text("Luật > Điều 1", "body")
+    assert snap["bm25"] == {"k1": 1.2, "b": 0.75, "avgdl": 9.5}
+    dated = (*row[:4], date(2021, 5, 31), *row[5:])
+    assert eb.fetch_snapshot(FakeConn([dated], (1.2, 0.75, 9.5), []), [])["chunks"][0]["expiry_date"] == "2021-05-31"
+    for bad in (None, (1.2, 0.75, 0)):
+        with pytest.raises(eb.CliError):
+            eb.fetch_snapshot(FakeConn([row], bad, []), [])
+
+
+def _score_workspace(tmp_path, snapshot_ids=("q1", "q2")):
+    law = "15/2015/QH13"
+    dev = tmp_path / "dev.json"
+    dev.write_text(json.dumps([
+        {"id": i, "question": f"Q{n}", "question_type": "alqac" if n == 1 else "self", "question_date": "2025-06-01",
+         "evidence": [{"law_id": law, "article_id": str(n)}]} for n, i in enumerate(("q1", "q2"), start=1)]),
+        encoding="utf-8")
+    chunks = [chunk("a", "ta", law=law, art=("1",), counts={"1": 1}), chunk("b", "tb", law=law, art=("2",))]
+    snapshot = {"chunks": chunks, "bm25": {"k1": 1.2, "b": 0.75, "avgdl": 3.0}, "suspect_long_chunk_ids": [],
+                "questions": [{"id": i, "sparse": {"indices": [1], "values": [1.0]} if i == "q1" else None}
+                              for i in snapshot_ids]}
+    (tmp_path / "prepare.json").write_text(json.dumps(snapshot), encoding="utf-8")
+    (tmp_path / "probe.json").write_text(json.dumps(
+        {a: {"native_dim": 1024, "dimensions_honoured": True} for a in eb.CANDIDATES}), encoding="utf-8")
+    for arm in eb.CANDIDATES:
+        cache, prefix = EmbedCache(), eb.ARMS[arm][5]
+        for text, v in (("ta", unit(1.0)), ("tb", unit(0.0, 1.0)), (prefix + "Q1", unit(1.0)),
+                        (prefix + "Q2", unit(0.0, 1.0))):
+            cache.put(_text_key(text), v)
+        eb.save_arm_cache(cache, tmp_path, arm)
+        (tmp_path / f"embed-{arm}.meta.json").write_text(json.dumps(
+            {"tokens": 10, "context_limit_tokens": 8192, "overlong_chunk_ids": []}), encoding="utf-8")
+    runs = tmp_path / "runs"
+    return ["--cache-dir", str(tmp_path), "--dev", str(dev), "score", "--date", "2026-11-08",
+            "--baseline", str(tmp_path / "none.json"), "--runs-dir", str(runs)], runs
+
+
+def test_cmd_score_writes_both_reports_and_merges_snapshot_sparse(tmp_path, monkeypatch):
+    argv, runs = _score_workspace(tmp_path)
+    captured = {}
+    original = eb.compute_arms
+
+    def spy(snapshot, *args):
+        captured["questions"] = snapshot["questions"]
+        return original(snapshot, *args)
+
+    monkeypatch.setattr(eb, "compute_arms", spy)
+    assert eb.main(argv, environ={}) == 0
+    assert (runs / "embed-bakeoff-2026-11-08.json").is_file() and (runs / "embed-bakeoff-2026-11-08.md").is_file()
+    by_id = {q["id"]: q for q in captured["questions"]}
+    assert by_id["q1"]["sparse"] == {"indices": [1], "values": [1.0]} and by_id["q2"]["sparse"] is None
+    assert by_id["q1"]["question"] == "Q1"  # Dev fields merged with the snapshot's sparse query
+    assert json.loads((runs / "embed-bakeoff-2026-11-08.json").read_text(encoding="utf-8"))["decision"]["provisional"]
+
+
+def test_cmd_score_exits_2_when_snapshot_and_dev_ids_differ(tmp_path, capsys):
+    argv, runs = _score_workspace(tmp_path, snapshot_ids=("q2", "q1"))
+    assert eb.main(argv, environ={}) == 2
+    assert "re-run prepare" in capsys.readouterr().err and not runs.exists()

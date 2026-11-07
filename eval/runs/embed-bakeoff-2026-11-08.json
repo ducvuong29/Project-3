@@ -1,0 +1,244 @@
+{
+  "label": "embedding-bakeoff",
+  "date": "2026-11-08",
+  "git_commit": "4a373b2ee3c074c5cc0177db30daa604c9e10fb1",
+  "n": 484,
+  "n_chunks": 5176,
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "avgdl": 211.864374034003
+  },
+  "rule": {
+    "primary": "hybrid Recall@50 (RRF k=60, legs top-100), article mode",
+    "qwen_min_delta": 0.02,
+    "reference_tolerance": 0.02
+  },
+  "note": "Every arm embeds the raw question (no LLM split); absolute numbers are not V3 numbers.",
+  "arms": {
+    "bge": {
+      "dense": {
+        "overall": {
+          "n": 484,
+          "recall5": 0.9104683195592287,
+          "mrr10": 0.8450142660369934,
+          "recall50": 0.9619490358126721
+        },
+        "alqac": {
+          "n": 343,
+          "recall5": 0.9669582118561711,
+          "mrr10": 0.8827780091628488,
+          "recall50": 0.9941690962099126
+        },
+        "self_written": {
+          "n": 141,
+          "recall5": 0.7730496453900709,
+          "mrr10": 0.7531492738939548,
+          "recall50": 0.8835697399527186
+        }
+      },
+      "hybrid": {
+        "overall": {
+          "n": 484,
+          "recall5": 0.8898071625344353,
+          "mrr10": 0.8435023940705758,
+          "recall50": 0.9583333333333333
+        },
+        "alqac": {
+          "n": 343,
+          "recall5": 0.9572400388726919,
+          "mrr10": 0.9097737054005275,
+          "recall50": 0.9941690962099126
+        },
+        "self_written": {
+          "n": 141,
+          "recall5": 0.7257683215130023,
+          "mrr10": 0.6822892040977148,
+          "recall50": 0.8711583924349882
+        }
+      }
+    },
+    "qwen": {
+      "dense": {
+        "overall": {
+          "n": 484,
+          "recall5": 0.9364669421487604,
+          "mrr10": 0.8940254820936638,
+          "recall50": 0.9740013774104683
+        },
+        "alqac": {
+          "n": 343,
+          "recall5": 0.9693877551020408,
+          "mrr10": 0.9041545189504373,
+          "recall50": 0.9912536443148688
+        },
+        "self_written": {
+          "n": 141,
+          "recall5": 0.8563829787234043,
+          "mrr10": 0.8693853427895981,
+          "recall50": 0.9320330969267139
+        }
+      },
+      "hybrid": {
+        "overall": {
+          "n": 484,
+          "recall5": 0.90633608815427,
+          "mrr10": 0.86742834186016,
+          "recall50": 0.9724517906336089
+        },
+        "alqac": {
+          "n": 343,
+          "recall5": 0.9630709426627794,
+          "mrr10": 0.921221481789995,
+          "recall50": 0.9956268221574344
+        },
+        "self_written": {
+          "n": 141,
+          "recall5": 0.7683215130023641,
+          "mrr10": 0.7365698525272993,
+          "recall50": 0.9160756501182032
+        }
+      }
+    },
+    "openai": {
+      "unavailable": "openai: missing query vector for alqac_0004; run embed --arm openai"
+    }
+  },
+  "decision": {
+    "picked": "bge",
+    "delta_qwen_minus_bge": {
+      "diff": 0.014118457300275482,
+      "ci_low": 0.006026170798898073,
+      "ci_high": 0.023588154269972454,
+      "p_value": 0.0002
+    },
+    "primary": {
+      "qwen": 0.9724517906336089,
+      "bge": 0.9583333333333333
+    },
+    "reference_primary": null,
+    "picked_minus_reference": null,
+    "outcome": "adopt_bge",
+    "reference_check": "not_evaluated: 3-large arm unavailable (OpenAI 401)",
+    "provisional": true
+  },
+  "mcnemar_hit50_hybrid_bge_vs_qwen": {
+    "a_only": 0,
+    "b_only": 4,
+    "p_value": 0.125
+  },
+  "paired_secondary": {
+    "recall5_dense": {
+      "diff": 0.025998622589531683,
+      "ci_low": 0.009469696969696968,
+      "ci_high": 0.04373278236914601,
+      "p_value": 0.0026
+    },
+    "mrr10_dense": {
+      "diff": 0.0490112160566706,
+      "ci_low": 0.025085268267086448,
+      "ci_high": 0.07322576413485504,
+      "p_value": 0.0
+    },
+    "recall50_dense": {
+      "diff": 0.012052341597796145,
+      "ci_low": 0.0024104683195592287,
+      "ci_high": 0.022727272727272728,
+      "p_value": 0.0152
+    },
+    "recall5_hybrid": {
+      "diff": 0.01652892561983471,
+      "ci_low": 0.005165289256198347,
+      "ci_high": 0.029958677685950414,
+      "p_value": 0.0054
+    },
+    "mrr10_hybrid": {
+      "diff": 0.023925947789584154,
+      "ci_low": 0.010131345926800471,
+      "ci_high": 0.03831250819887183,
+      "p_value": 0.0012
+    },
+    "recall50_hybrid": {
+      "diff": 0.014118457300275482,
+      "ci_low": 0.006026170798898073,
+      "ci_high": 0.023588154269972454,
+      "p_value": 0.0002
+    }
+  },
+  "overlong": {
+    "bge": {
+      "limit_tokens": 8192,
+      "count": 0,
+      "chunk_ids": []
+    },
+    "qwen": {
+      "limit_tokens": 32768,
+      "count": 0,
+      "chunk_ids": []
+    },
+    "openai": {
+      "limit_tokens": 8191,
+      "count": 0,
+      "chunk_ids": []
+    }
+  },
+  "suspect_long_chunks": 0,
+  "dimensions": {
+    "bge": {
+      "native_dim": 1024,
+      "honoured": true
+    },
+    "qwen": {
+      "native_dim": 4096,
+      "honoured": true
+    }
+  },
+  "cost": {
+    "bge": {
+      "tokens": 1657336
+    },
+    "qwen": {
+      "tokens": 2002421
+    },
+    "openai": {
+      "tokens": 0
+    }
+  },
+  "headroom": {
+    "ids": [
+      "civ-conv02#2",
+      "civ-conv02#3",
+      "civ-conv07#2",
+      "civ-conv08#2",
+      "civ-ver-013",
+      "civ-ver-014",
+      "civ-ver-015",
+      "sup-003",
+      "sup-004",
+      "sup-conv1#2",
+      "tbl-007",
+      "v2-ver-012",
+      "v2-ver-013",
+      "w3-ver-011",
+      "w3-ver-014",
+      "w3-ver-015",
+      "w3-ver-018"
+    ],
+    "n": 17,
+    "by_type": {
+      "follow_up": 5,
+      "version": 9,
+      "table": 3
+    },
+    "arms": {
+      "bge": {
+        "any_gold_in_top50": 0.47058823529411764,
+        "all_gold_in_top50": 0.11764705882352941
+      },
+      "qwen": {
+        "any_gold_in_top50": 0.47058823529411764,
+        "all_gold_in_top50": 0.17647058823529413
+      }
+    }
+  }
+}

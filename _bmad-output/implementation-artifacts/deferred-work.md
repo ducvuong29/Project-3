@@ -268,3 +268,13 @@
        - skip split for single-part questions;
        - parallel per-Part generation and `max_tokens`.
     Planning-doc and model changes are owner-only (AGENTS.md).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-embedding-bakeoff-bge-qwen.md`
+  summary: Add boundary tests for `embed_bakeoff.decide` at exactly +0.02 delta and -0.02 reference gap.
+  evidence: Review finding 7; current tests use deltas far from the edge, so a `>=`/`>` slip would pass.
+- source_spec: `_bmad-output/implementation-artifacts/spec-embedding-bakeoff-bge-qwen.md`
+  summary: Stop `api/adapters/embed/openai.py` `_error_message` from forwarding provider error bodies into `EmbedderUnavailable` (keep status only, or redact).
+  evidence: On 2026-11-08 an OpenAI 401 body echoed a masked key fragment into session output via this path; pre-existing production code.
+- source_spec: `_bmad-output/implementation-artifacts/spec-embedding-bakeoff-bge-qwen.md`
+  summary: Check the bake-off BM25 leg against production retrieval (hybrid trails dense on R@5 for both arms).
+  evidence: Unverified (medium if real). Settle by comparing `sparse_query` + BM25 top-100 for ~10 Dev questions against the live Qdrant sparse leg; the decision is unaffected because dense-only R@50 also selects BGE.

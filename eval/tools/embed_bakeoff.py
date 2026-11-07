@@ -89,7 +89,6 @@ BATCH_TEXTS, BATCH_CHARS = 32, 60_000
 SUSPECT_CHARS = 16_000     # such chunks are embedded alone so their token usage is measured
 SAVE_EVERY_BATCHES = 25
 RETRIES = 3
-PRICE_PER_M_TOKENS = {"bge": 0.01, "qwen": 0.01}  # spec estimate, USD; descriptive only
 
 
 class CliError(Exception):
@@ -398,6 +397,7 @@ def decide(qwen: list[float], bge: list[float], reference: list[float] | None, *
               "picked_minus_reference": None, "outcome": f"adopt_{picked}"}
     if not reference:
         result["reference_check"] = f"not_evaluated: {reference_note}"
+        result["provisional"] = True
     else:
         ref = sum(reference) / len(reference)
         gap = values[picked] - ref
@@ -574,7 +574,7 @@ def cmd_embed(args, env, env_file, embedder_factory=None, sleep=time.sleep) -> d
                  "overlong_chunk_ids": sorted(by_key[k] for k, t in long_tokens.items() if t >= limit and k in by_key)})
     write_json(meta_path, meta)
     if failure is not None:
-        raise CliError(f"provider unavailable after {RETRIES} attempts ({str(failure).split(':')[0]}); partial cache kept, re-run resumes",
+        raise CliError(f"provider unavailable after {RETRIES} attempts; partial cache kept, re-run resumes",
                        EXIT_UNAVAILABLE)
     print(f"embed {arm}: {stats['embedded']} text(s) in {stats['calls']} call(s), cache {len(cache)} vector(s), "
           f"overlong {len(meta['overlong_chunk_ids'])}")
@@ -654,7 +654,7 @@ def build_report(arms: dict, questions: list[dict], gold: dict, snapshot: dict, 
                            "chunk_ids": meta.get("overlong_chunk_ids", [])} for arm, meta in metas.items()},
         "suspect_long_chunks": len(snapshot.get("suspect_long_chunk_ids", [])),
         "dimensions": {arm: {"native_dim": p.get("native_dim"), "honoured": p.get("dimensions_honoured")} for arm, p in probe.items()},
-        "cost": {arm: {"tokens": meta.get("tokens"), "est_usd": (meta.get("tokens") or 0) / 1e6 * PRICE_PER_M_TOKENS.get(arm, 0.0)}
+        "cost": {arm: {"tokens": meta.get("tokens")}
                  for arm, meta in metas.items()},
     }
     if baseline is not None:
@@ -679,7 +679,7 @@ def render_markdown(report: dict) -> str:
     lines += [f"# Embedding bake-off: BGE-M3 vs Qwen3-Embedding-8B, 3-large reference - {report['date']}", "",
               f"n = {report['n']} answerable Dev questions, paired; {report['n_chunks']} article_bc chunks; "
               f"git {report['git_commit']}. {report['note']}", "",
-              f"Outcome: **{d['outcome']}** (picked {d['picked']}). Rule: {report['rule']['primary']}; Qwen iff delta >= "
+              f"Outcome: **{d['outcome']}**{' (provisional: 3-large check not evaluated)' if d.get('provisional') else ''} (picked {d['picked']}). Rule: {report['rule']['primary']}; Qwen iff delta >= "
               f"+{QWEN_MIN_DELTA} and the bootstrap 95% CI lower bound > 0; keep 3-large if the pick trails it by >= "
               f"{REFERENCE_TOLERANCE}.", "",
               "| Arm | Mode | Stratum | n | Recall@5 | MRR@10 | Recall@50 |", "|---|---|---|---:|---:|---:|---:|"]
@@ -705,7 +705,7 @@ def render_markdown(report: dict) -> str:
     lines.append(f"- chunks flagged for solo measurement (> {SUSPECT_CHARS} chars): {report['suspect_long_chunks']}")
     lines += ["", "Dimensions: " + "; ".join(f"{a}: native {v['native_dim']}, `dimensions` honoured {v['honoured']}"
                                              for a, v in report["dimensions"].items()),
-              "Cost: " + "; ".join(f"{a}: {v['tokens']} tokens (~${v['est_usd']:.3f})" for a, v in report["cost"].items())]
+              "Cost: " + "; ".join(f"{a}: {v['tokens']} tokens" for a, v in report["cost"].items())]
     h = report.get("headroom")
     if h:
         lines += ["", f"Headroom: follow_up/version/table misses (recall@5 < 1) of the 2026-11-07 V3 run, n = {h['n']} "
