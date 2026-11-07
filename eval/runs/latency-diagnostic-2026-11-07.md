@@ -46,7 +46,7 @@ Per item (mean of repetitions), and the V0 model path = split + claims + excepti
 | e1-001 | exception | 10731 / 11670 | 64.5 / 66.7 | 3.6 / 4.8 | 171.3 | 9.7 |
 | median | | | | | **57.0** | **4.6** |
 
-Cost: DeepSeek at the off-peak tier ($0.15 in / $0.60 out per 1M, `eval/prices.yaml`; cache hits not discounted, so an upper bound), gpt-5.4-nano $0.20 / $1.25. The 60 diagnostic calls cost **$0.1147**; the capture step (5 real split calls plus embeddings) under $0.002. Total about **$0.117**.
+Cost: priced from `eval/prices.yaml` (DeepSeek at the off-peak tier; cache hits not discounted, so an upper bound). The 60 diagnostic calls cost **0.1147 USD**; the capture step (5 real split calls plus embeddings) under 0.002 USD. Total about **0.117 USD**.
 
 ## Findings
 
@@ -79,7 +79,7 @@ Cost: DeepSeek at the off-peak tier ($0.15 in / $0.60 out per 1M, `eval/prices.y
 
 ## Appendix: reproduction
 
-Run from `F:\RAG` with the repo venv (`.venv\Scripts\python.exe`, `PYTHONUTF8=1`). The scripts read the repo dotenv file internally (file values override the process environment) and print only set/empty states. Order: `capture.py` (writes `requests.json`) then `diag.py` (writes `rows.jsonl`, about 12 min, about $0.12) then `analyze.py`. Keep all four files in one directory.
+Run from `F:\RAG` with the repo venv (`.venv\Scripts\python.exe`, `PYTHONUTF8=1`). The scripts read the repo dotenv file internally (file values override the process environment) and print only set/empty states. Order: `capture.py` (writes `requests.json`) then `diag.py` (writes `rows.jsonl`, about 12 min, about 0.12 USD) then `analyze.py`. Keep all four files in one directory.
 
 ### envload.py
 
