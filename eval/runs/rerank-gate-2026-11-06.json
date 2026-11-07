@@ -527,5 +527,10 @@
   "source": {
     "git_blob_sha1": "17f0a26307a777866c10e1bf893f785ca27526ef",
     "path": "work/questions/eval_v2/dev.json"
+  },
+  "threshold_amendment": {
+    "date": "2026-11-06",
+    "post_hoc": true,
+    "source": "spec Change Log"
   }
 }

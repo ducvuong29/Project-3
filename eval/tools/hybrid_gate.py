@@ -272,6 +272,7 @@ def compare_rerank(*, date: str, baseline: Path, runs_dir: Path = week4.RUNS) ->
         "rerank_latency": {"n": len(latency), "p50_ms": p50, "p95_ms": p95},
         "degraded_count": degraded, "quality_held": quality, "operations_held": operations,
         "rule_outcome": outcome, "rerank_p95_threshold_ms": RERANK_P95_AMENDED_MS,
+        "threshold_amendment": {"date": "2026-11-06", "post_hoc": True, "source": "spec Change Log"},
         "original_pre_registered": {"rerank_p95_threshold_ms": RERANK_P95_ORIGINAL_MS,
             "operations_held": operations_original, "rule_outcome": outcome_original}, "bundle_disclaimer": after.get("bundle_disclaimer")}
     week4._write_json(runs_dir / f"rerank-gate-{date}.json", report)
