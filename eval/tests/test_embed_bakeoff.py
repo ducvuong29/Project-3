@@ -333,3 +333,34 @@ def test_embedded_text_matches_production_chunk_property():
     for crumb in ("Luật A > Điều 1", ""):
         c = Chunk(uuid.uuid4(), uuid.uuid4(), "article_bc", 0, ["1"], [], crumb, "t", "body", 1, 1)
         assert eb.embedded_text(crumb, "body") == c.embedded_text
+
+
+def test_unavailable_reference_arm_is_reported_not_fabricated():
+    chunks = [chunk("a", "ta", art=("1",)), chunk("b", "tb", art=("2",))]
+    questions = [
+        {"id": "q1", "question": "Q1", "question_type": "alqac", "question_date": "2025-06-01", "sparse": None},
+        {"id": "q2", "question": "Q2", "question_type": "self", "question_date": "2025-06-01", "sparse": None}]
+    gold = {"q1": [{"law_id": "L1", "article_id": "1"}], "q2": [{"law_id": "L1", "article_id": "2"}]}
+    snapshot = {"chunks": chunks, "questions": questions, "bm25": {"k1": 1.2, "b": 0.75, "avgdl": 3.0},
+                "suspect_long_chunk_ids": []}
+
+    def cache_for(arm):
+        cache, prefix = EmbedCache(), eb.ARMS[arm][5]
+        cache.put(_text_key("ta"), unit(1.0))
+        cache.put(_text_key("tb"), unit(0.0, 1.0))
+        if arm != "openai":  # no question vectors for the reference arm
+            cache.put(_text_key(prefix + "Q1"), unit(1.0))
+            cache.put(_text_key(prefix + "Q2"), unit(0.0, 1.0))
+        return cache
+
+    arms = eb.compute_arms(snapshot, cache_for, lambda: cache_for("openai"), gold)
+    assert "unavailable" in arms["openai"] and "missing query vector" in arms["openai"]["unavailable"]
+    metas = {a: {"context_limit_tokens": 8192, "overlong_chunk_ids": [], "tokens": 1} for a in eb.CANDIDATES}
+    probe = {a: {"native_dim": 1024, "dimensions_honoured": True} for a in eb.CANDIDATES}
+    report = eb.build_report(arms, questions, gold, snapshot, metas, probe, None, "2026-11-08",
+                             reference_note="3-large arm unavailable (OpenAI 401)")
+    d = report["decision"]
+    assert d["reference_primary"] is None and d["outcome"] in {"adopt_bge", "adopt_qwen"}
+    assert d["reference_check"] == "not_evaluated: 3-large arm unavailable (OpenAI 401)"
+    assert "unavailable" in report["arms"]["openai"]
+    assert "not_evaluated" in eb.render_markdown(report)

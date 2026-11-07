@@ -387,7 +387,8 @@ def mean_of(per_query: dict, ids=None) -> dict:
                        for m in ("recall5", "mrr10", "recall50")}}
 
 
-def decide(qwen: list[float], bge: list[float], reference: list[float] | None, *, seed: int = 0) -> dict:
+def decide(qwen: list[float], bge: list[float], reference: list[float] | None, *, seed: int = 0,
+           reference_note: str = "3-large arm unavailable") -> dict:
     """Frozen rule: Qwen iff mean delta >= +0.02 and the paired-bootstrap 95% CI lower bound > 0, else BGE;
     ``owner_decision_keep`` when the pick trails the 3-large reference by >= 0.02. Inputs are per-query Recall@50."""
     boot = paired_bootstrap(bge, qwen, seed=seed)   # diff = mean(qwen) - mean(bge)
@@ -395,7 +396,9 @@ def decide(qwen: list[float], bge: list[float], reference: list[float] | None, *
     values = {"qwen": sum(qwen) / len(qwen), "bge": sum(bge) / len(bge)}
     result = {"picked": picked, "delta_qwen_minus_bge": boot, "primary": dict(values), "reference_primary": None,
               "picked_minus_reference": None, "outcome": f"adopt_{picked}"}
-    if reference:
+    if not reference:
+        result["reference_check"] = f"not_evaluated: {reference_note}"
+    else:
         ref = sum(reference) / len(reference)
         gap = values[picked] - ref
         result.update({"reference_primary": ref, "picked_minus_reference": gap})
@@ -609,21 +612,30 @@ def compute_arms(snapshot: dict, load_cache, load_seed, gold: dict) -> dict:
     arms = {}
     for arm in (*CANDIDATES, REFERENCE):
         cache = load_cache(arm)
+        try:
+            qvecs = _query_vectors(questions, arm, cache)
+        except CliError as exc:
+            if arm != REFERENCE:
+                raise
+            arms[arm] = {"unavailable": str(exc)}  # the reference arm is optional; candidates are not
+            continue
         matrix = _matrix(chunks, arm, load_seed() if arm == REFERENCE else cache)
-        ranked = retrieve_arm(chunks, matrix, _query_vectors(questions, arm, cache), questions, postings)
+        ranked = retrieve_arm(chunks, matrix, qvecs, questions, postings)
         arms[arm] = {mode: score_ranking(as_run(r, chunks), gold) for mode, r in ranked.items()}
         del cache, matrix
     return arms
 
 
 def build_report(arms: dict, questions: list[dict], gold: dict, snapshot: dict, metas: dict, probe: dict,
-                 baseline: dict | None, date: str, *, seed: int = 0) -> dict:
+                 baseline: dict | None, date: str, *, seed: int = 0, reference_note: str | None = None) -> dict:
     ids = [q["id"] for q in questions]
     types = {q["id"]: q["question_type"] for q in questions}
     strata = {"alqac": [i for i in ids if types[i] == "alqac"], "self_written": [i for i in ids if types[i] != "alqac"]}
-    primary = {arm: [arms[arm]["hybrid"][i]["recall50"] for i in ids] for arm in arms}
-    decision = decide(primary["qwen"], primary["bge"], primary[REFERENCE], seed=seed)
-    hits = {arm: [arms[arm]["hybrid"][i]["hit50"] for i in ids] for arm in arms}
+    live = {arm: v for arm, v in arms.items() if "unavailable" not in v}
+    primary = {arm: [live[arm]["hybrid"][i]["recall50"] for i in ids] for arm in live}
+    decision = decide(primary["qwen"], primary["bge"], primary.get(REFERENCE), seed=seed,
+                      reference_note=reference_note or "3-large arm unavailable")
+    hits = {arm: [live[arm]["hybrid"][i]["hit50"] for i in ids] for arm in live}
     report = {
         "label": "embedding-bakeoff", "date": date, "git_commit": _git_head(), "n": len(ids),
         "n_chunks": len(snapshot["chunks"]), "bm25": snapshot["bm25"],
@@ -632,7 +644,7 @@ def build_report(arms: dict, questions: list[dict], gold: dict, snapshot: dict, 
         "note": "Every arm embeds the raw question (no LLM split); absolute numbers are not V3 numbers.",
         "arms": {arm: {mode: {"overall": mean_of(arms[arm][mode]),
                               **{name: mean_of(arms[arm][mode], members) for name, members in strata.items()}}
-                       for mode in ("dense", "hybrid")} for arm in arms},
+                       for mode in ("dense", "hybrid")} if arm in live else dict(arms[arm]) for arm in arms},
         "decision": decision,
         "mcnemar_hit50_hybrid_bge_vs_qwen": mcnemar(hits["bge"], hits["qwen"]),
         "paired_secondary": {
@@ -646,7 +658,7 @@ def build_report(arms: dict, questions: list[dict], gold: dict, snapshot: dict, 
                  for arm, meta in metas.items()},
     }
     if baseline is not None:
-        report["headroom"] = headroom(baseline, {a: arms[a]["hybrid"] for a in arms}, types)
+        report["headroom"] = headroom(baseline, {a: live[a]["hybrid"] for a in live}, types)
     return report
 
 
@@ -672,13 +684,17 @@ def render_markdown(report: dict) -> str:
               f"{REFERENCE_TOLERANCE}.", "",
               "| Arm | Mode | Stratum | n | Recall@5 | MRR@10 | Recall@50 |", "|---|---|---|---:|---:|---:|---:|"]
     for arm, modes in report["arms"].items():
+        if "unavailable" in modes:
+            lines.append(f"| {arm} | unavailable | {modes['unavailable']} | | | | |")
+            continue
         for mode, strata in modes.items():
             for name, m in strata.items():
                 lines.append(f"| {arm} | {mode} | {name} | {m['n']} | {_fmt(m['recall5'])} | {_fmt(m['mrr10'])} | {_fmt(m['recall50'])} |")
     b = d["delta_qwen_minus_bge"]
     lines += ["", f"Primary (hybrid Recall@50): qwen {_fmt(d['primary']['qwen'])}, bge {_fmt(d['primary']['bge'])}, "
               f"3-large {_fmt(d['reference_primary'])}. Qwen - BGE delta {b['diff']:+.4f}, 95% CI [{b['ci_low']:+.4f}, "
-              f"{b['ci_high']:+.4f}], p {b['p_value']:.4f}. Picked minus 3-large: {_fmt(d['picked_minus_reference'])}.",
+              f"{b['ci_high']:+.4f}], p {b['p_value']:.4f}. Picked minus 3-large: {_fmt(d['picked_minus_reference'])}. "
+              f"3-large check: {d.get('reference_check', 'evaluated')}.",
               f"McNemar on hybrid hit@50 (BGE vs Qwen): {report['mcnemar_hit50_hybrid_bge_vs_qwen']}", "",
               "| Qwen - BGE | Delta | CI low | CI high | p |", "|---|---:|---:|---:|---:|"]
     for name, r in report["paired_secondary"].items():
@@ -710,9 +726,15 @@ def cmd_score(args, env, env_file) -> dict:
     snapshot["questions"] = questions
     arms = compute_arms(snapshot, lambda arm: load_arm_cache(args.cache_dir, arm),
                         lambda: load_seed_cache(args.seed_cache), gold)
-    metas = {arm: read_json(args.cache_dir / f"embed-{arm}.meta.json") for arm in (*CANDIDATES, REFERENCE)}
+    metas = {}
+    for arm in (*CANDIDATES, REFERENCE):
+        meta_path = args.cache_dir / f"embed-{arm}.meta.json"
+        if arm == REFERENCE and not meta_path.is_file():
+            continue
+        metas[arm] = read_json(meta_path)
     baseline = read_json(args.baseline) if args.baseline.is_file() else None
-    report = build_report(arms, questions, gold, snapshot, metas, read_probe(args.cache_dir), baseline, args.date)
+    report = build_report(arms, questions, gold, snapshot, metas, read_probe(args.cache_dir), baseline, args.date,
+                          reference_note=args.reference_note)
     write_json(args.runs_dir / f"embed-bakeoff-{args.date}.json", report)
     (args.runs_dir / f"embed-bakeoff-{args.date}.md").write_text(render_markdown(report), encoding="utf-8", newline="\n")
     print(f"score: outcome {report['decision']['outcome']} (picked {report['decision']['picked']}); "
@@ -736,6 +758,7 @@ def build_parser() -> argparse.ArgumentParser:
     score = sub.add_parser("score")
     score.add_argument("--date", default=Date.today().isoformat())
     score.add_argument("--baseline", type=Path, default=BASELINE_RUN)
+    score.add_argument("--reference-note", default=None, help="why the 3-large arm is unavailable, if it is")
     score.add_argument("--runs-dir", type=Path, default=RUNS)
     return parser
 
