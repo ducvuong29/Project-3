@@ -324,3 +324,12 @@ def test_prepare_missing_db_variable_exits_2_and_connection_failure_hides_value(
     assert eb.main(argv, environ={"OTHER_DB": "postgres://user:pw@host/db"}, open_db=boom) == 4
     err = capsys.readouterr().err
     assert "pw" not in err and "host" not in err and "RuntimeError" in err
+
+
+def test_embedded_text_matches_production_chunk_property():
+    import uuid
+    from rag.ingest.chunk import Chunk
+
+    for crumb in ("Luật A > Điều 1", ""):
+        c = Chunk(uuid.uuid4(), uuid.uuid4(), "article_bc", 0, ["1"], [], crumb, "t", "body", 1, 1)
+        assert eb.embedded_text(crumb, "body") == c.embedded_text

@@ -235,7 +235,7 @@ def suspect_long_ids(chunks: list[dict]) -> list[str]:
 
 _CHUNK_SQL = (
     "SELECT c.chunk_id::text, d.law_id, c.article_ids, d.effective_date, d.expiry_date, c.text, "
-    "t.dl, t.counts FROM public.chunks c JOIN public.documents d ON d.doc_id = c.doc_id "
+    "t.dl, t.counts, c.breadcrumb FROM public.chunks c JOIN public.documents d ON d.doc_id = c.doc_id "
     "JOIN public.chunk_terms t ON t.chunk_id = c.chunk_id AND t.tokenizer = %s "
     "WHERE c.layout = %s AND d.status = 'ready' AND d.deleted_at IS NULL ORDER BY d.law_id, c.ordinal, c.chunk_id"
 )
@@ -275,10 +275,16 @@ def attach_sparse(questions: list[dict], vocab: dict[str, int], chunks: list[dic
         q["sparse"] = None if vec is None else {"indices": list(vec.indices), "values": list(vec.values)}
 
 
+def embedded_text(breadcrumb: str, text: str) -> str:
+    """The production embed input (rag.ingest.chunk.Chunk.embedded_text): breadcrumb, newline, text."""
+    return f"{breadcrumb}\n{text}" if breadcrumb else text
+
+
 def fetch_snapshot(conn, questions: list[dict]) -> dict:
     """Read-only DB pull: chunk rows, stored BM25 params, vocab and each question's production sparse query."""
     chunks = [{"chunk_id": r[0], "law_id": r[1], "article_ids": list(r[2]), "effective_date": r[3].isoformat(),
-               "expiry_date": r[4].isoformat() if r[4] else None, "text": r[5], "dl": r[6], "counts": r[7]}
+               "expiry_date": r[4].isoformat() if r[4] else None, "text": embedded_text(r[8], r[5]), "dl": r[6],
+               "counts": r[7]}
               for r in conn.execute(_CHUNK_SQL, (TOKENIZER, LAYOUT)).fetchall()]
     row = conn.execute(_BM25_SQL, (SNAPSHOT_VERSION, LAYOUT, TOKENIZER)).fetchone()
     if row is None or not row[2]:
