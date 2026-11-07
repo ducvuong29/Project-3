@@ -346,6 +346,13 @@ Rerank latency breakdown (orchestrator, from the per-item `rerank_ms` in the ful
   - (b) keep 4B and accept the latency, given the large quality gain;
   - (c) first diagnose the per-Part call pattern and RTT (a code change, outside the frozen Phase B rule).
 
+Owner decision (2026-11-07): run the 0.6B fallback per the rule (option a).
+- Procedure: the same procedure as 4B. Smoke first, then the full run, then `compare-rerank` against the same V3 no-rerank baseline, all with `--date 2026-11-07` so no 2026-11-06 artifact is overwritten.
+- Pinning: the reranker is pinned to `Qwen/Qwen3-Reranker-0.6B` in a commit made before the run, so the recorded `git_commit` carries the config.
+- If 0.6B passes the rule, it stays pinned with a new selection record.
+- If 0.6B fails, the pin reverts to 4B and the owner decides.
+- Label: in `compare-rerank` output for this run, `keep_4b` means "keep the measured model (0.6B)".
+
 Workflow state: Phase B task is not complete. The rule routes to the owner (0.6B decision), so the build workflow stops before step-04 review. The story stays `in-progress`. Code reviewed in this phase: only `7b62a87` (threshold constant and dual-threshold report, 68 tests pass), which the orchestrator inspected.
 
 ## Spec Change Log
@@ -356,7 +363,22 @@ Workflow state: Phase B task is not complete. The rule routes to the owner (0.6B
   - Transparency: this change was made post hoc. `rerank-gate-<date>.md` must report the outcome under both 3,000 ms (original) and 4,000 ms (amended).
   - Frozen block: the pre-registered rule above is left as written; this entry amends it.
   - Planning docs: no planning document carries the 3,000 ms rerank threshold, so none change. NFR-2's 3 s first-status budget is a different metric and is unaffected.
-  - Context: rerank is about 5% of end-to-end latency. Generation dominates, with week-4 V0 total p50 67 s and p95 188 s. That is deferred separately (`deferred-work.md`).
+  - Context: rerank is about 5% of end-to-end latency.
+- **2026-11-07 — Final reranker locked: Qwen3-Reranker-4B (owner decision).**
+  - The 4B full run held quality but failed latency: p95 7,788 ms, against 4,000 ms. The rule therefore routed to 0.6B.
+  - The 0.6B fallback smoke passed (p50 1,746, p95 2,878 ms). Its full run aborted at 371/484 scored, with 24 failures: 9 HTTP 401 (JWT expiry), 1 ReadTimeout and 14 `generation_failed` in the split LLM call.
+  - On the 371 paired items, 4B ranked clearly better than 0.6B:
+
+    | Metric | 0.6B − 4B | 0.6B wins / losses / ties |
+    |---|---:|---|
+    | MRR | −0.041 | 8 / 34 / 329 |
+    | Recall@5 | −0.006 | 4 / 7 / 360 |
+
+  - On the same items, 0.6B was faster: rerank p50 1,755 vs 2,563 ms and p95 2,850 vs 4,616 ms. This subset is 343/371 ALQAC; the 113 missing items are the harder multi-Part types.
+  - Decision: the owner stops the 0.6B evaluation and keeps 4B. The reason is quality, and 4B has a complete full run. The owner accepts the 4B rerank latency as a documented exception to the latency criterion. The speed-vs-accuracy trade-off is deferred.
+  - The 0.6B pin commit `0b31efa` is reverted. The 0.6B artifacts (`*-2026-11-07.json`) are committed as an aborted, descriptive run, not rule evidence.
+  - The selection record stays `model-selection-2026-11-06` (4B), so no new record is needed.
+  - End-to-end latency is dominated by DeepSeek thinking mode (`eval/runs/latency-diagnostic-2026-11-07.md`). That is a separate future story (see `deferred-work.md`). Generation dominates, with week-4 V0 total p50 67 s and p95 188 s. That is deferred separately (`deferred-work.md`).
 
 ## Review Triage Log
 

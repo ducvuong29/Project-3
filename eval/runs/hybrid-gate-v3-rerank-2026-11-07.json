@@ -1,0 +1,5773 @@
+{
+  "aborted": "10 consecutive failures",
+  "backend_url": "http://127.0.0.1:8000",
+  "bundle_disclaimer": "V3 bundles article_bc chunking, breadcrumb, BM25 sparse leg, RRF, word segmentation and the date window; no gain is attributed to any single component. Segmentation is not isolated (V2_syl removed 2026-10-30); rerank is measured at stop_after=rerank. Paired deltas are descriptive only: no significance test and no SM-4 gate.",
+  "collection": "live__article_bc__word",
+  "config_hash": "6ac61e871afed1d7bc5660c48a7759b63298db969f9743a84efcdb65597aead2",
+  "corpus_as_of": "2026-11-03T00:00:00+07:00",
+  "date": "2026-11-07",
+  "debug": true,
+  "degraded_count": 0,
+  "failed": [
+    {
+      "id": "civ-conv07#2",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-conv07#4",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-ver-015",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-cmp-004",
+      "reason": "ReadTimeout: timed out"
+    },
+    {
+      "id": "civ-cmp-011",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-ev-003",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-ev-015",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-ev-039",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-conv02#1",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-conv02#2",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-conv06#1",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-conv06#2",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-conv08#2",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-conv10#1",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-ver-004",
+      "reason": "error event: generation_failed"
+    },
+    {
+      "id": "civ-ver-005",
+      "reason": "http 401: unauthorized"
+    },
+    {
+      "id": "civ-ver-006",
+      "reason": "http 401: unauthorized"
+    },
+    {
+      "id": "tbl-003",
+      "reason": "http 401: unauthorized"
+    },
+    {
+      "id": "tbl-004",
+      "reason": "http 401: unauthorized"
+    },
+    {
+      "id": "tbl-007",
+      "reason": "http 401: unauthorized"
+    },
+    {
+      "id": "v2-par-001",
+      "reason": "http 401: unauthorized"
+    },
+    {
+      "id": "v2-par-003",
+      "reason": "http 401: unauthorized"
+    },
+    {
+      "id": "v2-par-011",
+      "reason": "http 401: unauthorized"
+    },
+    {
+      "id": "v2-par-012",
+      "reason": "http 401: unauthorized"
+    }
+  ],
+  "git_commit": "0b31efaf9900177cb5fbf86068813fb70e7f0dfa",
+  "index_size": {
+    "points": 5176,
+    "sparse_nonzeros": 464911
+  },
+  "items": [
+    {
+      "degraded": false,
+      "id": "alqac_0004",
+      "llm_tokens": 471,
+      "qdrant_ms": 928,
+      "question_type": "alqac",
+      "rerank_ms": 2333,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0008",
+      "llm_tokens": 667,
+      "qdrant_ms": 955,
+      "question_type": "alqac",
+      "rerank_ms": 2587,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0014",
+      "llm_tokens": 780,
+      "qdrant_ms": 866,
+      "question_type": "alqac",
+      "rerank_ms": 1319,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0026",
+      "llm_tokens": 654,
+      "qdrant_ms": 926,
+      "question_type": "alqac",
+      "rerank_ms": 1713,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0027",
+      "llm_tokens": 555,
+      "qdrant_ms": 886,
+      "question_type": "alqac",
+      "rerank_ms": 2081,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0029",
+      "llm_tokens": 580,
+      "qdrant_ms": 868,
+      "question_type": "alqac",
+      "rerank_ms": 1613,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0033",
+      "llm_tokens": 525,
+      "qdrant_ms": 866,
+      "question_type": "alqac",
+      "rerank_ms": 2138,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0034",
+      "llm_tokens": 654,
+      "qdrant_ms": 922,
+      "question_type": "alqac",
+      "rerank_ms": 1708,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0036",
+      "llm_tokens": 709,
+      "qdrant_ms": 947,
+      "question_type": "alqac",
+      "rerank_ms": 1697,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0042",
+      "llm_tokens": 736,
+      "qdrant_ms": 914,
+      "question_type": "alqac",
+      "rerank_ms": 1743,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0045",
+      "llm_tokens": 1483,
+      "qdrant_ms": 1268,
+      "question_type": "alqac",
+      "rerank_ms": 1974,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0047",
+      "llm_tokens": 596,
+      "qdrant_ms": 936,
+      "question_type": "alqac",
+      "rerank_ms": 1680,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0048",
+      "llm_tokens": 622,
+      "qdrant_ms": 950,
+      "question_type": "alqac",
+      "rerank_ms": 1680,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0050",
+      "llm_tokens": 667,
+      "qdrant_ms": 920,
+      "question_type": "alqac",
+      "rerank_ms": 2576,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0051",
+      "llm_tokens": 563,
+      "qdrant_ms": 871,
+      "question_type": "alqac",
+      "rerank_ms": 1657,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0052",
+      "llm_tokens": 575,
+      "qdrant_ms": 859,
+      "question_type": "alqac",
+      "rerank_ms": 1780,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0056",
+      "llm_tokens": 462,
+      "qdrant_ms": 918,
+      "question_type": "alqac",
+      "rerank_ms": 2020,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0057",
+      "llm_tokens": 549,
+      "qdrant_ms": 868,
+      "question_type": "alqac",
+      "rerank_ms": 1769,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0065",
+      "llm_tokens": 613,
+      "qdrant_ms": 882,
+      "question_type": "alqac",
+      "rerank_ms": 1646,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0067",
+      "llm_tokens": 510,
+      "qdrant_ms": 912,
+      "question_type": "alqac",
+      "rerank_ms": 2092,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0071",
+      "llm_tokens": 622,
+      "qdrant_ms": 922,
+      "question_type": "alqac",
+      "rerank_ms": 1969,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0074",
+      "llm_tokens": 625,
+      "qdrant_ms": 960,
+      "question_type": "alqac",
+      "rerank_ms": 1846,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0076",
+      "llm_tokens": 506,
+      "qdrant_ms": 949,
+      "question_type": "alqac",
+      "rerank_ms": 1591,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0078",
+      "llm_tokens": 471,
+      "qdrant_ms": 864,
+      "question_type": "alqac",
+      "rerank_ms": 2287,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0079",
+      "llm_tokens": 594,
+      "qdrant_ms": 917,
+      "question_type": "alqac",
+      "rerank_ms": 1629,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0080",
+      "llm_tokens": 677,
+      "qdrant_ms": 852,
+      "question_type": "alqac",
+      "rerank_ms": 1691,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0084",
+      "llm_tokens": 421,
+      "qdrant_ms": 930,
+      "question_type": "alqac",
+      "rerank_ms": 1715,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0097",
+      "llm_tokens": 535,
+      "qdrant_ms": 929,
+      "question_type": "alqac",
+      "rerank_ms": 1669,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0105",
+      "llm_tokens": 491,
+      "qdrant_ms": 873,
+      "question_type": "alqac",
+      "rerank_ms": 1580,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0107",
+      "llm_tokens": 530,
+      "qdrant_ms": 886,
+      "question_type": "alqac",
+      "rerank_ms": 1269,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0112",
+      "llm_tokens": 1172,
+      "qdrant_ms": 1231,
+      "question_type": "alqac",
+      "rerank_ms": 1644,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0120",
+      "llm_tokens": 1186,
+      "qdrant_ms": 1423,
+      "question_type": "alqac",
+      "rerank_ms": 2886,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0121",
+      "llm_tokens": 477,
+      "qdrant_ms": 876,
+      "question_type": "alqac",
+      "rerank_ms": 2284,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0123",
+      "llm_tokens": 633,
+      "qdrant_ms": 928,
+      "question_type": "alqac",
+      "rerank_ms": 1612,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0130",
+      "llm_tokens": 939,
+      "qdrant_ms": 1184,
+      "question_type": "alqac",
+      "rerank_ms": 2137,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0132",
+      "llm_tokens": 595,
+      "qdrant_ms": 951,
+      "question_type": "alqac",
+      "rerank_ms": 1602,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0141",
+      "llm_tokens": 512,
+      "qdrant_ms": 868,
+      "question_type": "alqac",
+      "rerank_ms": 1678,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0145",
+      "llm_tokens": 630,
+      "qdrant_ms": 872,
+      "question_type": "alqac",
+      "rerank_ms": 1686,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0147",
+      "llm_tokens": 527,
+      "qdrant_ms": 890,
+      "question_type": "alqac",
+      "rerank_ms": 1700,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0149",
+      "llm_tokens": 668,
+      "qdrant_ms": 921,
+      "question_type": "alqac",
+      "rerank_ms": 1709,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0150",
+      "llm_tokens": 622,
+      "qdrant_ms": 979,
+      "question_type": "alqac",
+      "rerank_ms": 2017,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0154",
+      "llm_tokens": 813,
+      "qdrant_ms": 869,
+      "question_type": "alqac",
+      "rerank_ms": 1566,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0156",
+      "llm_tokens": 866,
+      "qdrant_ms": 879,
+      "question_type": "alqac",
+      "rerank_ms": 2051,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0163",
+      "llm_tokens": 499,
+      "qdrant_ms": 914,
+      "question_type": "alqac",
+      "rerank_ms": 1935,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0169",
+      "llm_tokens": 511,
+      "qdrant_ms": 864,
+      "question_type": "alqac",
+      "rerank_ms": 2850,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0170",
+      "llm_tokens": 605,
+      "qdrant_ms": 951,
+      "question_type": "alqac",
+      "rerank_ms": 2426,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0183",
+      "llm_tokens": 535,
+      "qdrant_ms": 884,
+      "question_type": "alqac",
+      "rerank_ms": 1967,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0184",
+      "llm_tokens": 781,
+      "qdrant_ms": 924,
+      "question_type": "alqac",
+      "rerank_ms": 1939,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0187",
+      "llm_tokens": 479,
+      "qdrant_ms": 929,
+      "question_type": "alqac",
+      "rerank_ms": 1681,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0189",
+      "llm_tokens": 507,
+      "qdrant_ms": 965,
+      "question_type": "alqac",
+      "rerank_ms": 2072,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0201",
+      "llm_tokens": 1419,
+      "qdrant_ms": 1239,
+      "question_type": "alqac",
+      "rerank_ms": 1348,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0203",
+      "llm_tokens": 662,
+      "qdrant_ms": 873,
+      "question_type": "alqac",
+      "rerank_ms": 2677,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0204",
+      "llm_tokens": 1045,
+      "qdrant_ms": 865,
+      "question_type": "alqac",
+      "rerank_ms": 1767,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0207",
+      "llm_tokens": 590,
+      "qdrant_ms": 872,
+      "question_type": "alqac",
+      "rerank_ms": 1961,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0209",
+      "llm_tokens": 462,
+      "qdrant_ms": 884,
+      "question_type": "alqac",
+      "rerank_ms": 1644,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0210",
+      "llm_tokens": 657,
+      "qdrant_ms": 911,
+      "question_type": "alqac",
+      "rerank_ms": 1839,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0214",
+      "llm_tokens": 644,
+      "qdrant_ms": 920,
+      "question_type": "alqac",
+      "rerank_ms": 2359,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0217",
+      "llm_tokens": 656,
+      "qdrant_ms": 902,
+      "question_type": "alqac",
+      "rerank_ms": 1515,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0220",
+      "llm_tokens": 1224,
+      "qdrant_ms": 1386,
+      "question_type": "alqac",
+      "rerank_ms": 3750,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0222",
+      "llm_tokens": 894,
+      "qdrant_ms": 893,
+      "question_type": "alqac",
+      "rerank_ms": 1662,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0223",
+      "llm_tokens": 680,
+      "qdrant_ms": 936,
+      "question_type": "alqac",
+      "rerank_ms": 1722,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0225",
+      "llm_tokens": 464,
+      "qdrant_ms": 958,
+      "question_type": "alqac",
+      "rerank_ms": 1949,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0233",
+      "llm_tokens": 980,
+      "qdrant_ms": 1177,
+      "question_type": "alqac",
+      "rerank_ms": 1975,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0235",
+      "llm_tokens": 593,
+      "qdrant_ms": 956,
+      "question_type": "alqac",
+      "rerank_ms": 1636,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0242",
+      "llm_tokens": 516,
+      "qdrant_ms": 942,
+      "question_type": "alqac",
+      "rerank_ms": 1691,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0243",
+      "llm_tokens": 778,
+      "qdrant_ms": 931,
+      "question_type": "alqac",
+      "rerank_ms": 2534,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0244",
+      "llm_tokens": 600,
+      "qdrant_ms": 921,
+      "question_type": "alqac",
+      "rerank_ms": 1633,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0245",
+      "llm_tokens": 612,
+      "qdrant_ms": 881,
+      "question_type": "alqac",
+      "rerank_ms": 1673,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0249",
+      "llm_tokens": 554,
+      "qdrant_ms": 882,
+      "question_type": "alqac",
+      "rerank_ms": 2318,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0250",
+      "llm_tokens": 500,
+      "qdrant_ms": 854,
+      "question_type": "alqac",
+      "rerank_ms": 1970,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0254",
+      "llm_tokens": 765,
+      "qdrant_ms": 935,
+      "question_type": "alqac",
+      "rerank_ms": 1617,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0257",
+      "llm_tokens": 680,
+      "qdrant_ms": 908,
+      "question_type": "alqac",
+      "rerank_ms": 1611,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0261",
+      "llm_tokens": 644,
+      "qdrant_ms": 889,
+      "question_type": "alqac",
+      "rerank_ms": 1625,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0263",
+      "llm_tokens": 661,
+      "qdrant_ms": 966,
+      "question_type": "alqac",
+      "rerank_ms": 1589,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0265",
+      "llm_tokens": 441,
+      "qdrant_ms": 931,
+      "question_type": "alqac",
+      "rerank_ms": 1616,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0266",
+      "llm_tokens": 621,
+      "qdrant_ms": 941,
+      "question_type": "alqac",
+      "rerank_ms": 2056,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0287",
+      "llm_tokens": 514,
+      "qdrant_ms": 886,
+      "question_type": "alqac",
+      "rerank_ms": 1648,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0291",
+      "llm_tokens": 497,
+      "qdrant_ms": 889,
+      "question_type": "alqac",
+      "rerank_ms": 1738,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0293",
+      "llm_tokens": 514,
+      "qdrant_ms": 926,
+      "question_type": "alqac",
+      "rerank_ms": 2313,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0297",
+      "llm_tokens": 1852,
+      "qdrant_ms": 1181,
+      "question_type": "alqac",
+      "rerank_ms": 2101,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0298",
+      "llm_tokens": 416,
+      "qdrant_ms": 920,
+      "question_type": "alqac",
+      "rerank_ms": 1963,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0301",
+      "llm_tokens": 572,
+      "qdrant_ms": 941,
+      "question_type": "alqac",
+      "rerank_ms": 1982,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0307",
+      "llm_tokens": 711,
+      "qdrant_ms": 928,
+      "question_type": "alqac",
+      "rerank_ms": 2219,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0313",
+      "llm_tokens": 598,
+      "qdrant_ms": 869,
+      "question_type": "alqac",
+      "rerank_ms": 1757,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0314",
+      "llm_tokens": 700,
+      "qdrant_ms": 931,
+      "question_type": "alqac",
+      "rerank_ms": 2018,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0316",
+      "llm_tokens": 1211,
+      "qdrant_ms": 1239,
+      "question_type": "alqac",
+      "rerank_ms": 2618,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0322",
+      "llm_tokens": 771,
+      "qdrant_ms": 872,
+      "question_type": "alqac",
+      "rerank_ms": 1714,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0332",
+      "llm_tokens": 894,
+      "qdrant_ms": 1082,
+      "question_type": "alqac",
+      "rerank_ms": 3303,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0335",
+      "llm_tokens": 699,
+      "qdrant_ms": 879,
+      "question_type": "alqac",
+      "rerank_ms": 1818,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0338",
+      "llm_tokens": 828,
+      "qdrant_ms": 861,
+      "question_type": "alqac",
+      "rerank_ms": 1570,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0346",
+      "llm_tokens": 1570,
+      "qdrant_ms": 1235,
+      "question_type": "alqac",
+      "rerank_ms": 1747,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0347",
+      "llm_tokens": 1057,
+      "qdrant_ms": 991,
+      "question_type": "alqac",
+      "rerank_ms": 2017,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0348",
+      "llm_tokens": 1002,
+      "qdrant_ms": 1044,
+      "question_type": "alqac",
+      "rerank_ms": 3269,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0352",
+      "llm_tokens": 712,
+      "qdrant_ms": 890,
+      "question_type": "alqac",
+      "rerank_ms": 1597,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0353",
+      "llm_tokens": 728,
+      "qdrant_ms": 921,
+      "question_type": "alqac",
+      "rerank_ms": 1995,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0361",
+      "llm_tokens": 513,
+      "qdrant_ms": 874,
+      "question_type": "alqac",
+      "rerank_ms": 1696,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0364",
+      "llm_tokens": 761,
+      "qdrant_ms": 939,
+      "question_type": "alqac",
+      "rerank_ms": 2116,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0370",
+      "llm_tokens": 592,
+      "qdrant_ms": 857,
+      "question_type": "alqac",
+      "rerank_ms": 1664,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0371",
+      "llm_tokens": 620,
+      "qdrant_ms": 988,
+      "question_type": "alqac",
+      "rerank_ms": 1840,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0372",
+      "llm_tokens": 383,
+      "qdrant_ms": 867,
+      "question_type": "alqac",
+      "rerank_ms": 1668,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0373",
+      "llm_tokens": 441,
+      "qdrant_ms": 919,
+      "question_type": "alqac",
+      "rerank_ms": 1939,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0376",
+      "llm_tokens": 512,
+      "qdrant_ms": 878,
+      "question_type": "alqac",
+      "rerank_ms": 1587,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0378",
+      "llm_tokens": 608,
+      "qdrant_ms": 881,
+      "question_type": "alqac",
+      "rerank_ms": 1927,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0379",
+      "llm_tokens": 506,
+      "qdrant_ms": 965,
+      "question_type": "alqac",
+      "rerank_ms": 1574,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0380",
+      "llm_tokens": 833,
+      "qdrant_ms": 924,
+      "question_type": "alqac",
+      "rerank_ms": 2050,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0381",
+      "llm_tokens": 828,
+      "qdrant_ms": 935,
+      "question_type": "alqac",
+      "rerank_ms": 1577,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0383",
+      "llm_tokens": 1201,
+      "qdrant_ms": 1194,
+      "question_type": "alqac",
+      "rerank_ms": 1691,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0393",
+      "llm_tokens": 670,
+      "qdrant_ms": 871,
+      "question_type": "alqac",
+      "rerank_ms": 1637,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0394",
+      "llm_tokens": 577,
+      "qdrant_ms": 935,
+      "question_type": "alqac",
+      "rerank_ms": 2607,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0398",
+      "llm_tokens": 581,
+      "qdrant_ms": 947,
+      "question_type": "alqac",
+      "rerank_ms": 1939,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0399",
+      "llm_tokens": 985,
+      "qdrant_ms": 884,
+      "question_type": "alqac",
+      "rerank_ms": 1944,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0402",
+      "llm_tokens": 583,
+      "qdrant_ms": 876,
+      "question_type": "alqac",
+      "rerank_ms": 1617,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0405",
+      "llm_tokens": 551,
+      "qdrant_ms": 945,
+      "question_type": "alqac",
+      "rerank_ms": 2549,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0406",
+      "llm_tokens": 636,
+      "qdrant_ms": 926,
+      "question_type": "alqac",
+      "rerank_ms": 1649,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0407",
+      "llm_tokens": 572,
+      "qdrant_ms": 908,
+      "question_type": "alqac",
+      "rerank_ms": 1914,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0421",
+      "llm_tokens": 577,
+      "qdrant_ms": 890,
+      "question_type": "alqac",
+      "rerank_ms": 1724,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0422",
+      "llm_tokens": 488,
+      "qdrant_ms": 919,
+      "question_type": "alqac",
+      "rerank_ms": 1964,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0425",
+      "llm_tokens": 505,
+      "qdrant_ms": 868,
+      "question_type": "alqac",
+      "rerank_ms": 2050,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0429",
+      "llm_tokens": 585,
+      "qdrant_ms": 850,
+      "question_type": "alqac",
+      "rerank_ms": 2077,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0433",
+      "llm_tokens": 558,
+      "qdrant_ms": 902,
+      "question_type": "alqac",
+      "rerank_ms": 1529,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0439",
+      "llm_tokens": 751,
+      "qdrant_ms": 929,
+      "question_type": "alqac",
+      "rerank_ms": 1574,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0440",
+      "llm_tokens": 562,
+      "qdrant_ms": 930,
+      "question_type": "alqac",
+      "rerank_ms": 1642,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0443",
+      "llm_tokens": 757,
+      "qdrant_ms": 925,
+      "question_type": "alqac",
+      "rerank_ms": 1617,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0444",
+      "llm_tokens": 573,
+      "qdrant_ms": 886,
+      "question_type": "alqac",
+      "rerank_ms": 1650,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0445",
+      "llm_tokens": 1749,
+      "qdrant_ms": 1189,
+      "question_type": "alqac",
+      "rerank_ms": 1497,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0446",
+      "llm_tokens": 478,
+      "qdrant_ms": 874,
+      "question_type": "alqac",
+      "rerank_ms": 1472,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0451",
+      "llm_tokens": 487,
+      "qdrant_ms": 928,
+      "question_type": "alqac",
+      "rerank_ms": 2023,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0455",
+      "llm_tokens": 704,
+      "qdrant_ms": 849,
+      "question_type": "alqac",
+      "rerank_ms": 1668,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0459",
+      "llm_tokens": 791,
+      "qdrant_ms": 960,
+      "question_type": "alqac",
+      "rerank_ms": 2030,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0460",
+      "llm_tokens": 676,
+      "qdrant_ms": 870,
+      "question_type": "alqac",
+      "rerank_ms": 1933,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0466",
+      "llm_tokens": 944,
+      "qdrant_ms": 865,
+      "question_type": "alqac",
+      "rerank_ms": 1958,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0467",
+      "llm_tokens": 989,
+      "qdrant_ms": 1197,
+      "question_type": "alqac",
+      "rerank_ms": 2605,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0468",
+      "llm_tokens": 444,
+      "qdrant_ms": 914,
+      "question_type": "alqac",
+      "rerank_ms": 1604,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0469",
+      "llm_tokens": 2061,
+      "qdrant_ms": 1176,
+      "question_type": "alqac",
+      "rerank_ms": 1927,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0472",
+      "llm_tokens": 1722,
+      "qdrant_ms": 1383,
+      "question_type": "alqac",
+      "rerank_ms": 3447,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0473",
+      "llm_tokens": 559,
+      "qdrant_ms": 876,
+      "question_type": "alqac",
+      "rerank_ms": 1677,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0481",
+      "llm_tokens": 646,
+      "qdrant_ms": 963,
+      "question_type": "alqac",
+      "rerank_ms": 2839,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0484",
+      "llm_tokens": 590,
+      "qdrant_ms": 907,
+      "question_type": "alqac",
+      "rerank_ms": 1494,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0485",
+      "llm_tokens": 572,
+      "qdrant_ms": 938,
+      "question_type": "alqac",
+      "rerank_ms": 1499,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0486",
+      "llm_tokens": 656,
+      "qdrant_ms": 897,
+      "question_type": "alqac",
+      "rerank_ms": 1572,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0487",
+      "llm_tokens": 567,
+      "qdrant_ms": 940,
+      "question_type": "alqac",
+      "rerank_ms": 1758,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0499",
+      "llm_tokens": 587,
+      "qdrant_ms": 858,
+      "question_type": "alqac",
+      "rerank_ms": 2311,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0501",
+      "llm_tokens": 437,
+      "qdrant_ms": 853,
+      "question_type": "alqac",
+      "rerank_ms": 1643,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0502",
+      "llm_tokens": 613,
+      "qdrant_ms": 915,
+      "question_type": "alqac",
+      "rerank_ms": 1974,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0505",
+      "llm_tokens": 534,
+      "qdrant_ms": 943,
+      "question_type": "alqac",
+      "rerank_ms": 1324,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0509",
+      "llm_tokens": 934,
+      "qdrant_ms": 936,
+      "question_type": "alqac",
+      "rerank_ms": 1520,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0510",
+      "llm_tokens": 5189,
+      "qdrant_ms": 1557,
+      "question_type": "alqac",
+      "rerank_ms": 4280,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0515",
+      "llm_tokens": 795,
+      "qdrant_ms": 923,
+      "question_type": "alqac",
+      "rerank_ms": 1599,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0516",
+      "llm_tokens": 1486,
+      "qdrant_ms": 1240,
+      "question_type": "alqac",
+      "rerank_ms": 1534,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0522",
+      "llm_tokens": 484,
+      "qdrant_ms": 888,
+      "question_type": "alqac",
+      "rerank_ms": 1495,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0524",
+      "llm_tokens": 566,
+      "qdrant_ms": 928,
+      "question_type": "alqac",
+      "rerank_ms": 1278,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0525",
+      "llm_tokens": 458,
+      "qdrant_ms": 940,
+      "question_type": "alqac",
+      "rerank_ms": 1545,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0526",
+      "llm_tokens": 695,
+      "qdrant_ms": 904,
+      "question_type": "alqac",
+      "rerank_ms": 1553,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0527",
+      "llm_tokens": 479,
+      "qdrant_ms": 930,
+      "question_type": "alqac",
+      "rerank_ms": 1293,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0528",
+      "llm_tokens": 541,
+      "qdrant_ms": 917,
+      "question_type": "alqac",
+      "rerank_ms": 1540,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0536",
+      "llm_tokens": 534,
+      "qdrant_ms": 864,
+      "question_type": "alqac",
+      "rerank_ms": 1463,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0538",
+      "llm_tokens": 585,
+      "qdrant_ms": 864,
+      "question_type": "alqac",
+      "rerank_ms": 1588,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0539",
+      "llm_tokens": 780,
+      "qdrant_ms": 978,
+      "question_type": "alqac",
+      "rerank_ms": 1487,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0541",
+      "llm_tokens": 614,
+      "qdrant_ms": 890,
+      "question_type": "alqac",
+      "rerank_ms": 1649,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0542",
+      "llm_tokens": 646,
+      "qdrant_ms": 869,
+      "question_type": "alqac",
+      "rerank_ms": 1643,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0760",
+      "llm_tokens": 692,
+      "qdrant_ms": 890,
+      "question_type": "alqac",
+      "rerank_ms": 1907,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0761",
+      "llm_tokens": 651,
+      "qdrant_ms": 865,
+      "question_type": "alqac",
+      "rerank_ms": 2124,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0762",
+      "llm_tokens": 470,
+      "qdrant_ms": 903,
+      "question_type": "alqac",
+      "rerank_ms": 1917,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0768",
+      "llm_tokens": 543,
+      "qdrant_ms": 923,
+      "question_type": "alqac",
+      "rerank_ms": 2307,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0769",
+      "llm_tokens": 1046,
+      "qdrant_ms": 895,
+      "question_type": "alqac",
+      "rerank_ms": 1738,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0771",
+      "llm_tokens": 787,
+      "qdrant_ms": 979,
+      "question_type": "alqac",
+      "rerank_ms": 1794,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0772",
+      "llm_tokens": 541,
+      "qdrant_ms": 875,
+      "question_type": "alqac",
+      "rerank_ms": 1872,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0773",
+      "llm_tokens": 463,
+      "qdrant_ms": 864,
+      "question_type": "alqac",
+      "rerank_ms": 1631,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0781",
+      "llm_tokens": 534,
+      "qdrant_ms": 916,
+      "question_type": "alqac",
+      "rerank_ms": 1986,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0782",
+      "llm_tokens": 597,
+      "qdrant_ms": 900,
+      "question_type": "alqac",
+      "rerank_ms": 1969,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0788",
+      "llm_tokens": 537,
+      "qdrant_ms": 883,
+      "question_type": "alqac",
+      "rerank_ms": 1924,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0791",
+      "llm_tokens": 699,
+      "qdrant_ms": 912,
+      "question_type": "alqac",
+      "rerank_ms": 1975,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0795",
+      "llm_tokens": 504,
+      "qdrant_ms": 932,
+      "question_type": "alqac",
+      "rerank_ms": 2001,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0804",
+      "llm_tokens": 534,
+      "qdrant_ms": 919,
+      "question_type": "alqac",
+      "rerank_ms": 1969,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0806",
+      "llm_tokens": 431,
+      "qdrant_ms": 861,
+      "question_type": "alqac",
+      "rerank_ms": 1999,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0912",
+      "llm_tokens": 468,
+      "qdrant_ms": 975,
+      "question_type": "alqac",
+      "rerank_ms": 2033,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0916",
+      "llm_tokens": 507,
+      "qdrant_ms": 883,
+      "question_type": "alqac",
+      "rerank_ms": 1642,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0920",
+      "llm_tokens": 751,
+      "qdrant_ms": 876,
+      "question_type": "alqac",
+      "rerank_ms": 1980,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0923",
+      "llm_tokens": 651,
+      "qdrant_ms": 888,
+      "question_type": "alqac",
+      "rerank_ms": 2131,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0927",
+      "llm_tokens": 549,
+      "qdrant_ms": 884,
+      "question_type": "alqac",
+      "rerank_ms": 1629,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0929",
+      "llm_tokens": 618,
+      "qdrant_ms": 922,
+      "question_type": "alqac",
+      "rerank_ms": 1692,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0930",
+      "llm_tokens": 527,
+      "qdrant_ms": 869,
+      "question_type": "alqac",
+      "rerank_ms": 2612,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0931",
+      "llm_tokens": 766,
+      "qdrant_ms": 888,
+      "question_type": "alqac",
+      "rerank_ms": 1949,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0932",
+      "llm_tokens": 721,
+      "qdrant_ms": 955,
+      "question_type": "alqac",
+      "rerank_ms": 1729,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0936",
+      "llm_tokens": 603,
+      "qdrant_ms": 933,
+      "question_type": "alqac",
+      "rerank_ms": 1696,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0937",
+      "llm_tokens": 747,
+      "qdrant_ms": 944,
+      "question_type": "alqac",
+      "rerank_ms": 1565,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0938",
+      "llm_tokens": 533,
+      "qdrant_ms": 915,
+      "question_type": "alqac",
+      "rerank_ms": 1695,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0941",
+      "llm_tokens": 570,
+      "qdrant_ms": 875,
+      "question_type": "alqac",
+      "rerank_ms": 1771,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0948",
+      "llm_tokens": 747,
+      "qdrant_ms": 953,
+      "question_type": "alqac",
+      "rerank_ms": 1977,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0950",
+      "llm_tokens": 455,
+      "qdrant_ms": 878,
+      "question_type": "alqac",
+      "rerank_ms": 2411,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0951",
+      "llm_tokens": 463,
+      "qdrant_ms": 865,
+      "question_type": "alqac",
+      "rerank_ms": 2518,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0952",
+      "llm_tokens": 547,
+      "qdrant_ms": 943,
+      "question_type": "alqac",
+      "rerank_ms": 2201,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0953",
+      "llm_tokens": 511,
+      "qdrant_ms": 925,
+      "question_type": "alqac",
+      "rerank_ms": 2194,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0978",
+      "llm_tokens": 402,
+      "qdrant_ms": 917,
+      "question_type": "alqac",
+      "rerank_ms": 1604,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0979",
+      "llm_tokens": 576,
+      "qdrant_ms": 874,
+      "question_type": "alqac",
+      "rerank_ms": 2575,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0980",
+      "llm_tokens": 508,
+      "qdrant_ms": 909,
+      "question_type": "alqac",
+      "rerank_ms": 1616,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0994",
+      "llm_tokens": 474,
+      "qdrant_ms": 944,
+      "question_type": "alqac",
+      "rerank_ms": 1527,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0997",
+      "llm_tokens": 520,
+      "qdrant_ms": 911,
+      "question_type": "alqac",
+      "rerank_ms": 1560,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0998",
+      "llm_tokens": 605,
+      "qdrant_ms": 938,
+      "question_type": "alqac",
+      "rerank_ms": 1580,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1006",
+      "llm_tokens": 462,
+      "qdrant_ms": 859,
+      "question_type": "alqac",
+      "rerank_ms": 1495,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1013",
+      "llm_tokens": 486,
+      "qdrant_ms": 928,
+      "question_type": "alqac",
+      "rerank_ms": 1496,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1016",
+      "llm_tokens": 688,
+      "qdrant_ms": 932,
+      "question_type": "alqac",
+      "rerank_ms": 1324,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1021",
+      "llm_tokens": 479,
+      "qdrant_ms": 886,
+      "question_type": "alqac",
+      "rerank_ms": 1497,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1022",
+      "llm_tokens": 542,
+      "qdrant_ms": 905,
+      "question_type": "alqac",
+      "rerank_ms": 2144,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1025",
+      "llm_tokens": 427,
+      "qdrant_ms": 869,
+      "question_type": "alqac",
+      "rerank_ms": 1576,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1027",
+      "llm_tokens": 710,
+      "qdrant_ms": 922,
+      "question_type": "alqac",
+      "rerank_ms": 1696,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1033",
+      "llm_tokens": 489,
+      "qdrant_ms": 854,
+      "question_type": "alqac",
+      "rerank_ms": 1928,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1034",
+      "llm_tokens": 565,
+      "qdrant_ms": 874,
+      "question_type": "alqac",
+      "rerank_ms": 1477,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1035",
+      "llm_tokens": 691,
+      "qdrant_ms": 863,
+      "question_type": "alqac",
+      "rerank_ms": 1616,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1036",
+      "llm_tokens": 586,
+      "qdrant_ms": 943,
+      "question_type": "alqac",
+      "rerank_ms": 1669,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1037",
+      "llm_tokens": 627,
+      "qdrant_ms": 866,
+      "question_type": "alqac",
+      "rerank_ms": 1920,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1038",
+      "llm_tokens": 399,
+      "qdrant_ms": 968,
+      "question_type": "alqac",
+      "rerank_ms": 1957,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1039",
+      "llm_tokens": 479,
+      "qdrant_ms": 870,
+      "question_type": "alqac",
+      "rerank_ms": 1604,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1040",
+      "llm_tokens": 448,
+      "qdrant_ms": 963,
+      "question_type": "alqac",
+      "rerank_ms": 1606,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1041",
+      "llm_tokens": 432,
+      "qdrant_ms": 908,
+      "question_type": "alqac",
+      "rerank_ms": 2102,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1058",
+      "llm_tokens": 1214,
+      "qdrant_ms": 1211,
+      "question_type": "alqac",
+      "rerank_ms": 1761,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1059",
+      "llm_tokens": 640,
+      "qdrant_ms": 920,
+      "question_type": "alqac",
+      "rerank_ms": 2002,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1068",
+      "llm_tokens": 509,
+      "qdrant_ms": 877,
+      "question_type": "alqac",
+      "rerank_ms": 2228,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1074",
+      "llm_tokens": 1368,
+      "qdrant_ms": 1229,
+      "question_type": "alqac",
+      "rerank_ms": 1678,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1075",
+      "llm_tokens": 537,
+      "qdrant_ms": 877,
+      "question_type": "alqac",
+      "rerank_ms": 1514,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1076",
+      "llm_tokens": 571,
+      "qdrant_ms": 876,
+      "question_type": "alqac",
+      "rerank_ms": 1879,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1078",
+      "llm_tokens": 1240,
+      "qdrant_ms": 1234,
+      "question_type": "alqac",
+      "rerank_ms": 1653,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1079",
+      "llm_tokens": 546,
+      "qdrant_ms": 908,
+      "question_type": "alqac",
+      "rerank_ms": 1530,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1080",
+      "llm_tokens": 645,
+      "qdrant_ms": 959,
+      "question_type": "alqac",
+      "rerank_ms": 1557,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1085",
+      "llm_tokens": 563,
+      "qdrant_ms": 877,
+      "question_type": "alqac",
+      "rerank_ms": 1635,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1086",
+      "llm_tokens": 566,
+      "qdrant_ms": 874,
+      "question_type": "alqac",
+      "rerank_ms": 1823,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1087",
+      "llm_tokens": 607,
+      "qdrant_ms": 932,
+      "question_type": "alqac",
+      "rerank_ms": 2030,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1088",
+      "llm_tokens": 580,
+      "qdrant_ms": 902,
+      "question_type": "alqac",
+      "rerank_ms": 1644,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1089",
+      "llm_tokens": 614,
+      "qdrant_ms": 852,
+      "question_type": "alqac",
+      "rerank_ms": 2225,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1090",
+      "llm_tokens": 629,
+      "qdrant_ms": 919,
+      "question_type": "alqac",
+      "rerank_ms": 1621,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1091",
+      "llm_tokens": 590,
+      "qdrant_ms": 932,
+      "question_type": "alqac",
+      "rerank_ms": 1703,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1092",
+      "llm_tokens": 602,
+      "qdrant_ms": 925,
+      "question_type": "alqac",
+      "rerank_ms": 1620,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1093",
+      "llm_tokens": 514,
+      "qdrant_ms": 928,
+      "question_type": "alqac",
+      "rerank_ms": 1582,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1109",
+      "llm_tokens": 787,
+      "qdrant_ms": 966,
+      "question_type": "alqac",
+      "rerank_ms": 2034,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1112",
+      "llm_tokens": 523,
+      "qdrant_ms": 923,
+      "question_type": "alqac",
+      "rerank_ms": 1515,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1113",
+      "llm_tokens": 642,
+      "qdrant_ms": 878,
+      "question_type": "alqac",
+      "rerank_ms": 1510,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1114",
+      "llm_tokens": 745,
+      "qdrant_ms": 863,
+      "question_type": "alqac",
+      "rerank_ms": 1529,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1127",
+      "llm_tokens": 587,
+      "qdrant_ms": 856,
+      "question_type": "alqac",
+      "rerank_ms": 1268,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1128",
+      "llm_tokens": 677,
+      "qdrant_ms": 888,
+      "question_type": "alqac",
+      "rerank_ms": 1417,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1129",
+      "llm_tokens": 506,
+      "qdrant_ms": 922,
+      "question_type": "alqac",
+      "rerank_ms": 1268,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1130",
+      "llm_tokens": 576,
+      "qdrant_ms": 920,
+      "question_type": "alqac",
+      "rerank_ms": 1372,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1142",
+      "llm_tokens": 465,
+      "qdrant_ms": 918,
+      "question_type": "alqac",
+      "rerank_ms": 1588,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1143",
+      "llm_tokens": 526,
+      "qdrant_ms": 970,
+      "question_type": "alqac",
+      "rerank_ms": 1513,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1144",
+      "llm_tokens": 689,
+      "qdrant_ms": 918,
+      "question_type": "alqac",
+      "rerank_ms": 1624,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1145",
+      "llm_tokens": 608,
+      "qdrant_ms": 857,
+      "question_type": "alqac",
+      "rerank_ms": 2062,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1146",
+      "llm_tokens": 558,
+      "qdrant_ms": 865,
+      "question_type": "alqac",
+      "rerank_ms": 1845,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1147",
+      "llm_tokens": 538,
+      "qdrant_ms": 958,
+      "question_type": "alqac",
+      "rerank_ms": 2710,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1153",
+      "llm_tokens": 574,
+      "qdrant_ms": 856,
+      "question_type": "alqac",
+      "rerank_ms": 1496,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1155",
+      "llm_tokens": 431,
+      "qdrant_ms": 846,
+      "question_type": "alqac",
+      "rerank_ms": 1699,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1168",
+      "llm_tokens": 1290,
+      "qdrant_ms": 1404,
+      "question_type": "alqac",
+      "rerank_ms": 3471,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1169",
+      "llm_tokens": 469,
+      "qdrant_ms": 934,
+      "question_type": "alqac",
+      "rerank_ms": 1884,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1170",
+      "llm_tokens": 461,
+      "qdrant_ms": 912,
+      "question_type": "alqac",
+      "rerank_ms": 1731,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1171",
+      "llm_tokens": 753,
+      "qdrant_ms": 881,
+      "question_type": "alqac",
+      "rerank_ms": 1987,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1172",
+      "llm_tokens": 655,
+      "qdrant_ms": 926,
+      "question_type": "alqac",
+      "rerank_ms": 1715,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1174",
+      "llm_tokens": 497,
+      "qdrant_ms": 946,
+      "question_type": "alqac",
+      "rerank_ms": 1686,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1175",
+      "llm_tokens": 433,
+      "qdrant_ms": 888,
+      "question_type": "alqac",
+      "rerank_ms": 1679,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1183",
+      "llm_tokens": 654,
+      "qdrant_ms": 925,
+      "question_type": "alqac",
+      "rerank_ms": 1792,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1184",
+      "llm_tokens": 1433,
+      "qdrant_ms": 1269,
+      "question_type": "alqac",
+      "rerank_ms": 1665,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1196",
+      "llm_tokens": 564,
+      "qdrant_ms": 918,
+      "question_type": "alqac",
+      "rerank_ms": 1639,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1197",
+      "llm_tokens": 534,
+      "qdrant_ms": 883,
+      "question_type": "alqac",
+      "rerank_ms": 2902,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1198",
+      "llm_tokens": 713,
+      "qdrant_ms": 897,
+      "question_type": "alqac",
+      "rerank_ms": 2109,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1203",
+      "llm_tokens": 498,
+      "qdrant_ms": 910,
+      "question_type": "alqac",
+      "rerank_ms": 2256,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1204",
+      "llm_tokens": 541,
+      "qdrant_ms": 939,
+      "question_type": "alqac",
+      "rerank_ms": 2164,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1205",
+      "llm_tokens": 407,
+      "qdrant_ms": 947,
+      "question_type": "alqac",
+      "rerank_ms": 2138,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1208",
+      "llm_tokens": 649,
+      "qdrant_ms": 867,
+      "question_type": "alqac",
+      "rerank_ms": 1701,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1215",
+      "llm_tokens": 544,
+      "qdrant_ms": 886,
+      "question_type": "alqac",
+      "rerank_ms": 2370,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1216",
+      "llm_tokens": 440,
+      "qdrant_ms": 908,
+      "question_type": "alqac",
+      "rerank_ms": 1576,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1218",
+      "llm_tokens": 655,
+      "qdrant_ms": 964,
+      "question_type": "alqac",
+      "rerank_ms": 2163,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1226",
+      "llm_tokens": 749,
+      "qdrant_ms": 918,
+      "question_type": "alqac",
+      "rerank_ms": 1692,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1227",
+      "llm_tokens": 637,
+      "qdrant_ms": 871,
+      "question_type": "alqac",
+      "rerank_ms": 1612,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1228",
+      "llm_tokens": 602,
+      "qdrant_ms": 924,
+      "question_type": "alqac",
+      "rerank_ms": 2325,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1229",
+      "llm_tokens": 528,
+      "qdrant_ms": 931,
+      "question_type": "alqac",
+      "rerank_ms": 1590,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1230",
+      "llm_tokens": 731,
+      "qdrant_ms": 920,
+      "question_type": "alqac",
+      "rerank_ms": 2189,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1231",
+      "llm_tokens": 597,
+      "qdrant_ms": 876,
+      "question_type": "alqac",
+      "rerank_ms": 2190,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1232",
+      "llm_tokens": 716,
+      "qdrant_ms": 877,
+      "question_type": "alqac",
+      "rerank_ms": 2180,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1233",
+      "llm_tokens": 651,
+      "qdrant_ms": 943,
+      "question_type": "alqac",
+      "rerank_ms": 2560,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1235",
+      "llm_tokens": 648,
+      "qdrant_ms": 935,
+      "question_type": "alqac",
+      "rerank_ms": 1939,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1236",
+      "llm_tokens": 678,
+      "qdrant_ms": 907,
+      "question_type": "alqac",
+      "rerank_ms": 2111,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1237",
+      "llm_tokens": 702,
+      "qdrant_ms": 867,
+      "question_type": "alqac",
+      "rerank_ms": 1540,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1238",
+      "llm_tokens": 700,
+      "qdrant_ms": 917,
+      "question_type": "alqac",
+      "rerank_ms": 1688,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1239",
+      "llm_tokens": 684,
+      "qdrant_ms": 982,
+      "question_type": "alqac",
+      "rerank_ms": 2330,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1240",
+      "llm_tokens": 986,
+      "qdrant_ms": 1151,
+      "question_type": "alqac",
+      "rerank_ms": 1626,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1253",
+      "llm_tokens": 723,
+      "qdrant_ms": 877,
+      "question_type": "alqac",
+      "rerank_ms": 2016,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1254",
+      "llm_tokens": 798,
+      "qdrant_ms": 955,
+      "question_type": "alqac",
+      "rerank_ms": 2022,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1255",
+      "llm_tokens": 865,
+      "qdrant_ms": 931,
+      "question_type": "alqac",
+      "rerank_ms": 2176,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1256",
+      "llm_tokens": 1044,
+      "qdrant_ms": 923,
+      "question_type": "alqac",
+      "rerank_ms": 2029,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1257",
+      "llm_tokens": 609,
+      "qdrant_ms": 928,
+      "question_type": "alqac",
+      "rerank_ms": 1968,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1263",
+      "llm_tokens": 791,
+      "qdrant_ms": 940,
+      "question_type": "alqac",
+      "rerank_ms": 2097,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1264",
+      "llm_tokens": 732,
+      "qdrant_ms": 983,
+      "question_type": "alqac",
+      "rerank_ms": 2001,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1265",
+      "llm_tokens": 996,
+      "qdrant_ms": 1214,
+      "question_type": "alqac",
+      "rerank_ms": 1676,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1266",
+      "llm_tokens": 2440,
+      "qdrant_ms": 1187,
+      "question_type": "alqac",
+      "rerank_ms": 2033,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1283",
+      "llm_tokens": 503,
+      "qdrant_ms": 882,
+      "question_type": "alqac",
+      "rerank_ms": 1666,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1284",
+      "llm_tokens": 960,
+      "qdrant_ms": 1244,
+      "question_type": "alqac",
+      "rerank_ms": 2338,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1285",
+      "llm_tokens": 512,
+      "qdrant_ms": 902,
+      "question_type": "alqac",
+      "rerank_ms": 1982,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1286",
+      "llm_tokens": 550,
+      "qdrant_ms": 929,
+      "question_type": "alqac",
+      "rerank_ms": 2019,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1287",
+      "llm_tokens": 622,
+      "qdrant_ms": 978,
+      "question_type": "alqac",
+      "rerank_ms": 2055,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1288",
+      "llm_tokens": 530,
+      "qdrant_ms": 873,
+      "question_type": "alqac",
+      "rerank_ms": 1974,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1289",
+      "llm_tokens": 652,
+      "qdrant_ms": 890,
+      "question_type": "alqac",
+      "rerank_ms": 2263,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1299",
+      "llm_tokens": 583,
+      "qdrant_ms": 887,
+      "question_type": "alqac",
+      "rerank_ms": 2074,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1300",
+      "llm_tokens": 632,
+      "qdrant_ms": 921,
+      "question_type": "alqac",
+      "rerank_ms": 2073,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1301",
+      "llm_tokens": 578,
+      "qdrant_ms": 879,
+      "question_type": "alqac",
+      "rerank_ms": 1935,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1302",
+      "llm_tokens": 726,
+      "qdrant_ms": 870,
+      "question_type": "alqac",
+      "rerank_ms": 1878,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1314",
+      "llm_tokens": 420,
+      "qdrant_ms": 883,
+      "question_type": "alqac",
+      "rerank_ms": 1923,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1323",
+      "llm_tokens": 446,
+      "qdrant_ms": 876,
+      "question_type": "alqac",
+      "rerank_ms": 2354,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1324",
+      "llm_tokens": 549,
+      "qdrant_ms": 916,
+      "question_type": "alqac",
+      "rerank_ms": 1956,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1325",
+      "llm_tokens": 525,
+      "qdrant_ms": 986,
+      "question_type": "alqac",
+      "rerank_ms": 1755,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1326",
+      "llm_tokens": 477,
+      "qdrant_ms": 941,
+      "question_type": "alqac",
+      "rerank_ms": 1935,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1331",
+      "llm_tokens": 417,
+      "qdrant_ms": 920,
+      "question_type": "alqac",
+      "rerank_ms": 2155,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1332",
+      "llm_tokens": 441,
+      "qdrant_ms": 875,
+      "question_type": "alqac",
+      "rerank_ms": 2861,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1333",
+      "llm_tokens": 449,
+      "qdrant_ms": 877,
+      "question_type": "alqac",
+      "rerank_ms": 1955,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1334",
+      "llm_tokens": 684,
+      "qdrant_ms": 940,
+      "question_type": "alqac",
+      "rerank_ms": 2104,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1335",
+      "llm_tokens": 482,
+      "qdrant_ms": 861,
+      "question_type": "alqac",
+      "rerank_ms": 2847,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1336",
+      "llm_tokens": 565,
+      "qdrant_ms": 891,
+      "question_type": "alqac",
+      "rerank_ms": 1964,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1341",
+      "llm_tokens": 630,
+      "qdrant_ms": 938,
+      "question_type": "alqac",
+      "rerank_ms": 2129,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1342",
+      "llm_tokens": 508,
+      "qdrant_ms": 934,
+      "question_type": "alqac",
+      "rerank_ms": 2008,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1356",
+      "llm_tokens": 520,
+      "qdrant_ms": 900,
+      "question_type": "alqac",
+      "rerank_ms": 1485,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1357",
+      "llm_tokens": 519,
+      "qdrant_ms": 903,
+      "question_type": "alqac",
+      "rerank_ms": 1734,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1360",
+      "llm_tokens": 670,
+      "qdrant_ms": 933,
+      "question_type": "alqac",
+      "rerank_ms": 1253,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1361",
+      "llm_tokens": 467,
+      "qdrant_ms": 927,
+      "question_type": "alqac",
+      "rerank_ms": 2009,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1362",
+      "llm_tokens": 520,
+      "qdrant_ms": 890,
+      "question_type": "alqac",
+      "rerank_ms": 1271,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1363",
+      "llm_tokens": 2641,
+      "qdrant_ms": 1207,
+      "question_type": "alqac",
+      "rerank_ms": 1501,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1364",
+      "llm_tokens": 694,
+      "qdrant_ms": 960,
+      "question_type": "alqac",
+      "rerank_ms": 1601,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1368",
+      "llm_tokens": 587,
+      "qdrant_ms": 954,
+      "question_type": "alqac",
+      "rerank_ms": 1748,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1369",
+      "llm_tokens": 947,
+      "qdrant_ms": 882,
+      "question_type": "alqac",
+      "rerank_ms": 1506,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1377",
+      "llm_tokens": 568,
+      "qdrant_ms": 893,
+      "question_type": "alqac",
+      "rerank_ms": 1254,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1385",
+      "llm_tokens": 560,
+      "qdrant_ms": 865,
+      "question_type": "alqac",
+      "rerank_ms": 1602,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1387",
+      "llm_tokens": 539,
+      "qdrant_ms": 946,
+      "question_type": "alqac",
+      "rerank_ms": 1523,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1388",
+      "llm_tokens": 484,
+      "qdrant_ms": 918,
+      "question_type": "alqac",
+      "rerank_ms": 1512,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1389",
+      "llm_tokens": 666,
+      "qdrant_ms": 856,
+      "question_type": "alqac",
+      "rerank_ms": 1573,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1391",
+      "llm_tokens": 577,
+      "qdrant_ms": 918,
+      "question_type": "alqac",
+      "rerank_ms": 1590,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1392",
+      "llm_tokens": 549,
+      "qdrant_ms": 873,
+      "question_type": "alqac",
+      "rerank_ms": 1777,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1393",
+      "llm_tokens": 566,
+      "qdrant_ms": 865,
+      "question_type": "alqac",
+      "rerank_ms": 1677,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1394",
+      "llm_tokens": 886,
+      "qdrant_ms": 1103,
+      "question_type": "alqac",
+      "rerank_ms": 3273,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1396",
+      "llm_tokens": 486,
+      "qdrant_ms": 877,
+      "question_type": "alqac",
+      "rerank_ms": 1538,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1397",
+      "llm_tokens": 570,
+      "qdrant_ms": 908,
+      "question_type": "alqac",
+      "rerank_ms": 1608,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1398",
+      "llm_tokens": 774,
+      "qdrant_ms": 867,
+      "question_type": "alqac",
+      "rerank_ms": 1814,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1400",
+      "llm_tokens": 541,
+      "qdrant_ms": 870,
+      "question_type": "alqac",
+      "rerank_ms": 1599,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1401",
+      "llm_tokens": 678,
+      "qdrant_ms": 871,
+      "question_type": "alqac",
+      "rerank_ms": 1688,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1402",
+      "llm_tokens": 567,
+      "qdrant_ms": 870,
+      "question_type": "alqac",
+      "rerank_ms": 1621,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1403",
+      "llm_tokens": 790,
+      "qdrant_ms": 1123,
+      "question_type": "alqac",
+      "rerank_ms": 3138,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1404",
+      "llm_tokens": 2185,
+      "qdrant_ms": 1199,
+      "question_type": "alqac",
+      "rerank_ms": 1567,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_1410",
+      "llm_tokens": 541,
+      "qdrant_ms": 914,
+      "question_type": "alqac",
+      "rerank_ms": 1680,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "sup-003",
+      "llm_tokens": 933,
+      "qdrant_ms": 1082,
+      "question_type": "table",
+      "rerank_ms": 4539,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "sup-004",
+      "llm_tokens": 1066,
+      "qdrant_ms": 1387,
+      "question_type": "table",
+      "rerank_ms": 4989,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "sup-conv1#2",
+      "llm_tokens": 806,
+      "qdrant_ms": 969,
+      "question_type": "follow_up",
+      "rerank_ms": 1854,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "sup-conv1#3",
+      "llm_tokens": 615,
+      "qdrant_ms": 927,
+      "question_type": "follow_up",
+      "rerank_ms": 1611,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "sup-016",
+      "llm_tokens": 659,
+      "qdrant_ms": 888,
+      "question_type": "compare",
+      "rerank_ms": 1708,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "sup-020",
+      "llm_tokens": 878,
+      "qdrant_ms": 1108,
+      "question_type": "compare",
+      "rerank_ms": 4442,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "sup-029",
+      "llm_tokens": 473,
+      "qdrant_ms": 870,
+      "question_type": "alqac",
+      "rerank_ms": 2376,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-cmp-008",
+      "llm_tokens": 752,
+      "qdrant_ms": 1170,
+      "question_type": "compare",
+      "rerank_ms": 2810,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-cmp-009",
+      "llm_tokens": 758,
+      "qdrant_ms": 1250,
+      "question_type": "compare",
+      "rerank_ms": 4546,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-cmp-014",
+      "llm_tokens": 1157,
+      "qdrant_ms": 1329,
+      "question_type": "compare",
+      "rerank_ms": 2793,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-010",
+      "llm_tokens": 2279,
+      "qdrant_ms": 1192,
+      "question_type": "everyday",
+      "rerank_ms": 2523,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-016",
+      "llm_tokens": 4294,
+      "qdrant_ms": 1280,
+      "question_type": "everyday",
+      "rerank_ms": 1666,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-017",
+      "llm_tokens": 1903,
+      "qdrant_ms": 1378,
+      "question_type": "everyday",
+      "rerank_ms": 3078,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-018",
+      "llm_tokens": 1260,
+      "qdrant_ms": 1346,
+      "question_type": "everyday",
+      "rerank_ms": 3694,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-020",
+      "llm_tokens": 1120,
+      "qdrant_ms": 1244,
+      "question_type": "everyday",
+      "rerank_ms": 1535,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-035",
+      "llm_tokens": 1535,
+      "qdrant_ms": 1186,
+      "question_type": "everyday",
+      "rerank_ms": 1498,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-conv07#1",
+      "llm_tokens": 1259,
+      "qdrant_ms": 1275,
+      "question_type": "follow_up",
+      "rerank_ms": 1519,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-conv07#3",
+      "llm_tokens": 2169,
+      "qdrant_ms": 1232,
+      "question_type": "follow_up",
+      "rerank_ms": 1853,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ver-013",
+      "llm_tokens": 617,
+      "qdrant_ms": 1320,
+      "question_type": "version",
+      "rerank_ms": 1805,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ver-014",
+      "llm_tokens": 558,
+      "qdrant_ms": 887,
+      "question_type": "version",
+      "rerank_ms": 1607,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-cmp-010",
+      "llm_tokens": 620,
+      "qdrant_ms": 1448,
+      "question_type": "compare",
+      "rerank_ms": 2721,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-013",
+      "llm_tokens": 1149,
+      "qdrant_ms": 1420,
+      "question_type": "everyday",
+      "rerank_ms": 3149,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-014",
+      "llm_tokens": 754,
+      "qdrant_ms": 1145,
+      "question_type": "everyday",
+      "rerank_ms": 1538,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-023",
+      "llm_tokens": 742,
+      "qdrant_ms": 906,
+      "question_type": "everyday",
+      "rerank_ms": 1771,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-ev-038",
+      "llm_tokens": 761,
+      "qdrant_ms": 1258,
+      "question_type": "everyday",
+      "rerank_ms": 1542,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-conv02#3",
+      "llm_tokens": 725,
+      "qdrant_ms": 1245,
+      "question_type": "follow_up",
+      "rerank_ms": 1603,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-conv08#1",
+      "llm_tokens": 1457,
+      "qdrant_ms": 1268,
+      "question_type": "follow_up",
+      "rerank_ms": 1735,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-conv08#3",
+      "llm_tokens": 957,
+      "qdrant_ms": 876,
+      "question_type": "follow_up",
+      "rerank_ms": 1513,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "civ-conv10#2",
+      "llm_tokens": 718,
+      "qdrant_ms": 893,
+      "question_type": "follow_up",
+      "rerank_ms": 1643,
+      "stopped_after": "rerank"
+    }
+  ],
+  "k": 5,
+  "label": "descriptive",
+  "limit": null,
+  "llm_tokens_total": 266718,
+  "metrics": {
+    "article": {
+      "by_question_type": {
+        "alqac": {
+          "hit": 0.9825072886297376,
+          "mrr": 0.9262390670553936,
+          "n": 343,
+          "ndcg": 0.9378383510327428,
+          "recall": 0.9791059280855199
+        },
+        "compare": {
+          "hit": 1.0,
+          "mrr": 1.0,
+          "n": 6,
+          "ndcg": 0.9372731463637204,
+          "recall": 0.9444444444444445
+        },
+        "everyday": {
+          "hit": 0.9,
+          "mrr": 0.8333333333333334,
+          "n": 10,
+          "ndcg": 0.85,
+          "recall": 0.9
+        },
+        "follow_up": {
+          "hit": 0.5,
+          "mrr": 0.4375,
+          "n": 8,
+          "ndcg": 0.4538662191964322,
+          "recall": 0.5
+        },
+        "table": {
+          "hit": 0.0,
+          "mrr": 0.0,
+          "n": 2,
+          "ndcg": 0.0,
+          "recall": 0.0
+        },
+        "version": {
+          "hit": 0.0,
+          "mrr": 0.0,
+          "n": 2,
+          "ndcg": 0.0,
+          "recall": 0.0
+        }
+      },
+      "overall": {
+        "hit": 0.9595687331536388,
+        "mrr": 0.9044025157232705,
+        "n": 371,
+        "ndcg": 0.9149140782641094,
+        "recall": 0.9555256064690026
+      }
+    }
+  },
+  "mode": "article",
+  "n_dev_items": 527,
+  "n_failed": 24,
+  "n_items": 484,
+  "n_scored": 371,
+  "n_unanswerable": 43,
+  "per_query": {
+    "alqac_0004": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0008": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0014": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "alqac_0026": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0027": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0029": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0033": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0034": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0036": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0042": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0045": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0047": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0048": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0050": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0051": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0052": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0056": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0057": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0065": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0067": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0071": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0074": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_0076": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0078": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0079": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0080": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0084": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0097": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0105": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0107": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0112": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0120": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0121": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0123": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0130": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0132": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0141": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0145": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0147": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0149": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0150": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0154": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0156": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0163": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0169": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_0170": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0183": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0184": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0187": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0189": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_0201": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0203": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0204": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0207": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_0209": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0210": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0214": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0217": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0220": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0222": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0223": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0225": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_0233": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0235": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0242": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0243": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0244": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0245": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0249": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0250": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0254": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0257": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0261": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0263": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0265": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0266": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0287": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0291": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0293": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0297": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0298": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0301": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0307": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0313": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0314": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0316": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.6131471927654584,
+      "recall": 0.5
+    },
+    "alqac_0322": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0332": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0335": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_0338": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0346": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0347": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "alqac_0348": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0352": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0353": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0361": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0364": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0370": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0371": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0372": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0373": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0376": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0378": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0379": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0380": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0381": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0383": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9674679834891693,
+      "recall": 1.0
+    },
+    "alqac_0393": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0394": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.46927872602275644,
+      "recall": 0.3333333333333333
+    },
+    "alqac_0398": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0399": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "alqac_0402": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0405": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0406": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0407": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0421": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0422": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0425": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0429": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0433": {
+      "hit": 1.0,
+      "mrr": 0.25,
+      "ndcg": 0.43067655807339306,
+      "recall": 1.0
+    },
+    "alqac_0439": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0440": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0443": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0444": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0445": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0446": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0451": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0455": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0459": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0460": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0466": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0467": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0468": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0469": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0472": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0473": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0481": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0484": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0485": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0486": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0487": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0499": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0501": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0502": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0505": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0509": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0510": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0515": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0516": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0522": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0524": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0525": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_0526": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0527": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0528": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0536": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0538": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0539": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0541": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0542": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0760": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0761": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0762": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0768": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0769": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0771": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0772": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0773": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0781": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0782": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0788": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0791": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0795": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0804": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0806": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0912": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0916": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0920": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0923": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0927": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0929": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0930": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0931": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0932": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0936": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0937": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0938": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0941": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0948": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0950": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0951": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0952": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0953": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0978": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0979": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0980": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0994": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_0997": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0998": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1006": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1013": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1016": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1021": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1022": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1025": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1027": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1033": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1034": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1035": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1036": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_1037": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1038": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1039": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1040": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1041": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1058": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1059": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1068": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1074": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1075": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1076": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1078": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1079": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1080": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1085": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1086": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1087": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1088": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1089": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1090": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1091": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1092": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1093": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1109": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1112": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1113": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1114": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1127": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1128": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1129": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1130": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1142": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1143": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1144": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1145": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1146": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1147": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1153": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1155": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1168": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1169": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1170": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1171": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1172": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1174": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1175": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1183": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_1184": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1196": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1197": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1198": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1203": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1204": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1205": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1208": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1215": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1216": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1218": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1226": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1227": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1228": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1229": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1230": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1231": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1232": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1233": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1235": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1236": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1237": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1238": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1239": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1240": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1253": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1254": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1255": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1256": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1257": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1263": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1264": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1265": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1266": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1283": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1284": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1285": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_1286": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_1287": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_1288": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1289": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "alqac_1299": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "alqac_1300": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1301": {
+      "hit": 1.0,
+      "mrr": 0.25,
+      "ndcg": 0.43067655807339306,
+      "recall": 1.0
+    },
+    "alqac_1302": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1314": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "alqac_1323": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1324": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1325": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1326": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1331": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1332": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1333": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1334": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1335": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    },
+    "alqac_1336": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "alqac_1341": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1342": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1356": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1357": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1360": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1361": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1362": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1363": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1364": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1368": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1369": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1377": {
+      "hit": 1.0,
+      "mrr": 0.2,
+      "ndcg": 0.38685280723454163,
+      "recall": 1.0
+    },
+    "alqac_1385": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1387": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1388": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1389": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1391": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1392": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1393": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1394": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1396": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1397": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1398": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1400": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1401": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1402": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1403": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1404": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_1410": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-cmp-008": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-cmp-009": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-cmp-010": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-cmp-014": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.7039180890341347,
+      "recall": 0.6666666666666666
+    },
+    "civ-conv02#3": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "civ-conv07#1": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-conv07#3": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "civ-conv08#1": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-conv08#3": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-conv10#2": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "civ-ev-010": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-ev-013": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-ev-014": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-ev-016": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-ev-017": {
+      "hit": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg": 0.5,
+      "recall": 1.0
+    },
+    "civ-ev-018": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "civ-ev-020": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-ev-023": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-ev-035": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-ev-038": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "civ-ver-013": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "civ-ver-014": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "sup-003": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "sup-004": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "sup-016": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 0.9197207891481876,
+      "recall": 1.0
+    },
+    "sup-020": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "sup-029": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "sup-conv1#2": {
+      "hit": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "recall": 0.0
+    },
+    "sup-conv1#3": {
+      "hit": 1.0,
+      "mrr": 0.5,
+      "ndcg": 0.6309297535714575,
+      "recall": 1.0
+    }
+  },
+  "query_latency": {
+    "n": 371,
+    "note": "final.usage.timings_ms.qdrant includes the Story 3.4 collection existence check; nearest-rank ceil(p*n).",
+    "p50_ms": 919,
+    "p95_ms": 1250
+  },
+  "registered_defaults": {
+    "b": 0.75,
+    "k1": 1.2,
+    "rrf_k": 60
+  },
+  "rerank_latency": {
+    "n": 371,
+    "p50_ms": 1755,
+    "p95_ms": 2850
+  },
+  "run": "hybrid-gate-v3-rerank",
+  "rung": "V3",
+  "scope": "all",
+  "source": {
+    "git_blob_sha1": "17f0a26307a777866c10e1bf893f785ca27526ef",
+    "path": "work/questions/eval_v2/dev.json"
+  },
+  "stage_cache": false,
+  "stop_after": "rerank"
+}
