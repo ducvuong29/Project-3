@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 import pytest
 import yaml
-from prices import DEFAULT_PRICES, cost_usd, load_prices
+from prices import DEFAULT_PRICES, _REQUIRED, cost_usd, load_prices
 
 @pytest.mark.parametrize("tier", ["peak", "off_peak"])
 def test_cost_uses_cache_miss_generator_rates_and_tracks_price_changes(tier):
@@ -25,11 +25,11 @@ def test_cost_uses_cache_miss_generator_rates_and_tracks_price_changes(tier):
 def test_ground_tokens_use_checker_rates(tier):
     prices = load_prices()
     tokens = {"ground_prompt": 100, "ground_completion": 20}
-    rates = prices["gpt-5.4-nano"]
+    rates = prices["Qwen/Qwen3-235B-A22B-Instruct-2507"]
     expected = (100 * rates["input_per_1m"] + 20 * rates["output_per_1m"]) / 1_000_000
     assert cost_usd(tokens, prices, tier=tier) == expected
     changed = copy.deepcopy(prices)
-    changed["gpt-5.4-nano"]["input_per_1m"] *= 2
+    changed["Qwen/Qwen3-235B-A22B-Instruct-2507"]["input_per_1m"] *= 2
     assert cost_usd(tokens, changed, tier=tier) > expected
 
 @pytest.mark.parametrize("value", [None, -1, True, "bad", float("nan"), float("inf")])
@@ -41,7 +41,7 @@ def test_missing_or_invalid_price_rejected(tmp_path, value):
     with pytest.raises(ValueError):
         load_prices(path)
 
-@pytest.mark.parametrize("model", list(load_prices()))
+@pytest.mark.parametrize("model", list(_REQUIRED))
 def test_missing_models_and_prices_are_rejected(tmp_path, model):
     prices = load_prices()
     del prices[model]

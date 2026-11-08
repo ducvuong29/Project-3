@@ -84,13 +84,12 @@ def test_shipped_config_loads_all_four_roles_with_one_selection_id() -> None:
     assert roles.embedding.provider == "deepinfra"
     assert roles.embedding.model == "Qwen/Qwen3-Embedding-8B"
     assert roles.generator.provider == "deepseek"
-    assert roles.checker.provider == "openai"
+    assert roles.checker.provider == "deepinfra"
+    assert roles.checker.model == "Qwen/Qwen3-235B-A22B-Instruct-2507"
     assert roles.reranker.provider == "deepinfra"
     assert {getattr(roles, name).selection_id for name in ROLE_NAMES} == {
-        "model-selection-2026-11-07",
-        "model-selection-2026-11-08",
+        "model-selection-2026-11-09"
     }
-    assert roles.embedding.selection_id == "model-selection-2026-11-08"
     assert roles.generator.thinking == "disabled"
     assert roles.embedding.thinking is None
     assert roles.checker.thinking is None

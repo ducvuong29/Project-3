@@ -28,7 +28,10 @@ _CONNECTORS: dict[str, dict[str, Callable[..., object]]] = {
         "deepinfra": embed_openai.connect_deepinfra,
     },
     "generator": {"deepseek": deepseek.connect},
-    "checker": {"openai": openai_checker.connect},
+    "checker": {
+        "openai": openai_checker.connect,
+        "deepinfra": openai_checker.connect_deepinfra,
+    },
     "reranker": {"deepinfra": deepinfra.connect},
 }
 

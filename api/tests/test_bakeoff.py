@@ -301,7 +301,7 @@ def test_pin_rewrites_model_and_selection_id_and_keeps_comments(cli, tmp_path, c
     models = tmp_path / "models.yaml"
     stale = MODELS.read_text(encoding="utf-8")
     stale = stale.replace("model: deepseek-flash", "model: old-generator")
-    stale = stale.replace("model: gpt-5.4-nano", "model: old-checker")
+    stale = stale.replace("model: Qwen/Qwen3-235B-A22B-Instruct-2507", "model: old-checker")
     stale = stale.replace(
         "selection_id: model-selection-2026-11-01", "selection_id: old-selection"
     )
@@ -561,7 +561,7 @@ def test_probe_candidate_drives_the_embedding_port(cli, monkeypatch) -> None:
 
 def test_checked_in_record_matches_the_checked_in_models_yaml(cli) -> None:
     record = json.loads(
-        (ROOT / "eval" / "runs" / "model-selection-2026-11-08.json").read_text(
+        (ROOT / "eval" / "runs" / "model-selection-2026-11-09.json").read_text(
             encoding="utf-8"
         )
     )

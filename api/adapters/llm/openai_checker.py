@@ -1,4 +1,7 @@
-"""OpenAI Structured Outputs checker adapter (httpx only; no OpenAI SDK).
+"""OpenAI-compatible Structured Outputs checker adapter (httpx only; no OpenAI SDK).
+
+Serves OpenAI and DeepInfra (same ``/chat/completions`` wire format); the provider only
+changes the API key variable and base URL.
 
 The provider schema is transformed for strict mode: every object gets
 ``additionalProperties: false`` and all of its properties in ``required``; keywords strict
@@ -22,6 +25,7 @@ from rag.model_ports import (
 )
 
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
+DEEPINFRA_BASE_URL = "https://api.deepinfra.com/v1/openai"
 DEFAULT_TIMEOUT_SECONDS = 120.0
 _CHAT_PATH = "/chat/completions"
 
@@ -52,6 +56,14 @@ def connect(environ: Mapping[str, str], config: RoleConfig) -> "OpenAIChecker":
         raise ValueError("OPENAI_API_KEY is not set")
     base_url = (environ.get("OPENAI_BASE_URL") or "").strip() or DEFAULT_BASE_URL
     return OpenAIChecker(config, api_key, base_url=base_url)
+
+
+def connect_deepinfra(environ: Mapping[str, str], config: RoleConfig) -> "OpenAIChecker":
+    """Same wire format at DeepInfra; key from ``DEEPINFRA_API_KEY``."""
+    api_key = (environ.get("DEEPINFRA_API_KEY") or "").strip()
+    if not api_key:
+        raise ValueError("DEEPINFRA_API_KEY is not set")
+    return OpenAIChecker(config, api_key, base_url=DEEPINFRA_BASE_URL)
 
 
 def _error_message(response: httpx.Response) -> str:

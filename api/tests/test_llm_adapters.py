@@ -485,3 +485,12 @@ def test_openai_checker_connect_reads_only_environment_keys() -> None:
         CHECKER,
     )
     assert adapter._base_url == "https://proxy.test/v1"
+
+
+def test_deepinfra_checker_connect_reads_only_its_own_key() -> None:
+    with pytest.raises(ValueError, match="DEEPINFRA_API_KEY"):
+        openai_checker.connect_deepinfra({"OPENAI_API_KEY": "key"}, CHECKER)
+    with pytest.raises(ValueError, match="DEEPINFRA_API_KEY"):
+        openai_checker.connect_deepinfra({"DEEPINFRA_API_KEY": "  "}, CHECKER)
+    adapter = openai_checker.connect_deepinfra({"DEEPINFRA_API_KEY": "key"}, CHECKER)
+    assert adapter._base_url == "https://api.deepinfra.com/v1/openai"

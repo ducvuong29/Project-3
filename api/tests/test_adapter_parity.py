@@ -38,6 +38,10 @@ def test_registry_connectors_cover_exactly_the_model_roles() -> None:
     assert registry._CONNECTORS["embedding"]["deepinfra"] is registry.embed_openai.connect_deepinfra
     assert registry._CONNECTORS["generator"]["deepseek"] is registry.deepseek.connect
     assert registry._CONNECTORS["checker"]["openai"] is registry.openai_checker.connect
+    assert (
+        registry._CONNECTORS["checker"]["deepinfra"]
+        is registry.openai_checker.connect_deepinfra
+    )
     assert registry._CONNECTORS["reranker"]["deepinfra"] is registry.deepinfra.connect
 
 
@@ -83,7 +87,7 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
     text = DEFAULT_MODELS_PATH.read_text(encoding="utf-8")
     changed = (
         text.replace("  model: deepseek-flash", "  model: deepseek-flash-2027")
-        .replace("  model: gpt-5.4-nano", "  model: gpt-5.4-nano-2027")
+        .replace("  model: Qwen/Qwen3-235B-A22B-Instruct-2507", "  model: Qwen/Qwen3-235B-A22B-Instruct-2507-2027")
         .replace("  model: Qwen/Qwen3-Reranker-4B", "  model: Qwen/Qwen3-Reranker-0.6B")
     )
     path = tmp_path / "models.yaml"
@@ -141,7 +145,7 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
         )
 
     monkeypatch.setitem(registry._CONNECTORS["generator"], "deepseek", generator_connect)
-    monkeypatch.setitem(registry._CONNECTORS["checker"], "openai", checker_connect)
+    monkeypatch.setitem(registry._CONNECTORS["checker"], "deepinfra", checker_connect)
     monkeypatch.setitem(registry._CONNECTORS["reranker"], "deepinfra", reranker_connect)
 
     def run(roles):

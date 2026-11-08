@@ -1,0 +1,48 @@
+{
+  "selection_id": "model-selection-2026-11-09",
+  "date": "2026-11-09",
+  "generated_at": "2026-11-08T17:20:08+00:00",
+  "roles": {
+    "embedding": {
+      "provider": "deepinfra",
+      "model": "Qwen/Qwen3-Embedding-8B",
+      "family": "qwen",
+      "dimension": 1024,
+      "source": "https://deepinfra.com/Qwen/Qwen3-Embedding-8B (accessed 2026-11-08)",
+      "reason": "Dev bake-off 2026-11-08 (eval/runs/embed-bakeoff-2026-11-08.md): Qwen3-Embedding-8B beat BGE-M3 on every paired metric (dense MRR@10 +4.9, R@5 +2.6, hybrid R@50 +1.4 with CI > 0, self-written hybrid R@50 +4.5) at about the same DeepInfra cost. Owner decision 2026-11-08: adopt it and retire text-embedding-3-large, overriding the bake-off rule's +0.02 hybrid R@50 threshold. Queries carry the instruction prefix from models.yaml (embedding.query_prefix); chunks do not. 1024 dims, so no migration; the corpus is re-embedded once (spec-embedding-switch-qwen3-8b.md)."
+    },
+    "generator": {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing (accessed 2026-11-01)",
+      "reason": "Cheapest 1M-context option for the token-heavy role; JSON is not strict, so every output is validated. Thinking mode pinned to disabled (generator.thinking in models.yaml): hidden reasoning was about 91% of completion tokens and ~57 s of model time per generate/split item (eval/runs/latency-diagnostic-2026-11-07.md); owner decision 2026-11-07, accepted on the retrieval quality rule in _bmad-output/implementation-artifacts/spec-deepseek-thinking-off.md.",
+      "dimension": null
+    },
+    "checker": {
+      "provider": "deepinfra",
+      "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "family": "qwen",
+      "source": "https://deepinfra.com/Qwen/Qwen3-235B-A22B-Instruct-2507 (accessed 2026-11-09)",
+      "reason": "Owner decision 2026-11-09: retire the OpenAI checker (the OpenAI key was rejected with 401 on the live smoke) and use Qwen3-235B-A22B-Instruct-2507 on DeepInfra: non-thinking, JSON-schema structured output, 262k context, priced in eval/prices.yaml. Family qwen differs from the deepseek generator, so grounding independence holds. Replaces gpt-5.4-nano; the Story 3.7 live evidence was produced by the old checker and the Dev20 comparison is rerun for the new one.",
+      "dimension": null
+    },
+    "reranker": {
+      "provider": "deepinfra",
+      "model": "Qwen/Qwen3-Reranker-4B",
+      "family": "qwen",
+      "source": "https://huggingface.co/Qwen/Qwen3-Reranker-4B",
+      "reason": "Apache-2.0; public model-card MMTEB-R 72.74 vs 66.36 for 0.6B and 63.73 for Jina v2. DeepInfra pay-as-you-go input price is recorded in eval/prices.yaml (https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api). English instruction: Given a Vietnamese legal question, retrieve the provisions of Vietnamese law that answer it. Dev evidence: Story 3.6 Phase B (`rerank-gate-<date>.md`).",
+      "dimension": null
+    }
+  },
+  "trials": [],
+  "trial_status": "no Dev trial run",
+  "models_yaml": {
+    "path": "api/config/models.yaml",
+    "sha256": "b2207f18689210581024098bc531b39dd4f569765ff99b45943355290195f345",
+    "content": "# Model pins for the RAG pipeline. All keys are required. The dimension must equal the\n# halfvec(N) literal in db/migrations/0005_corpus_schema.sql (a test asserts it); changing it\n# is a re-migration: see db/migrations/README.md. The checker family must differ from the\n# generator family (grounding independence). Selection record: eval/runs/model-selection-2026-11-09.md.\nembedding:\n  provider: deepinfra\n  model: Qwen/Qwen3-Embedding-8B\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-Embedding-8B (accessed 2026-11-08)\"\n  selection_id: model-selection-2026-11-09\n  dimension: 1024\n  normalize: true\n  batch_size: 64\n  # Query side only (never chunks); part of config_hash. Same string as the bake-off.\n  query_prefix: \"Instruct: Given a Vietnamese legal question, retrieve the law articles that answer it\\nQuery:\"\n\ngenerator:\n  provider: deepseek\n  model: deepseek-flash\n  family: deepseek\n  price_ref: \"https://api-docs.deepseek.com/quick_start/pricing (accessed 2026-11-01)\"\n  selection_id: model-selection-2026-11-09\n  thinking: disabled\n\nchecker:\n  provider: deepinfra\n  model: Qwen/Qwen3-235B-A22B-Instruct-2507\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-235B-A22B-Instruct-2507 (accessed 2026-11-09)\"\n  selection_id: model-selection-2026-11-09\n\nreranker:\n  provider: deepinfra\n  model: Qwen/Qwen3-Reranker-4B\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api (accessed 2026-11-06)\"\n  selection_id: model-selection-2026-11-09\n"
+  },
+  "trial_note": "**No latency trial run.** The checker pick is an owner decision on 2026-11-09 (see the checker reason); the Dev20 grounding rerun with the new checker is recorded separately. Embedding, generator and reranker picks are unchanged from model-selection-2026-11-08.",
+  "complete": true
+}

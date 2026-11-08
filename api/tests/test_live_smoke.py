@@ -37,11 +37,11 @@ def test_deepseek_live_generation_returns_text() -> None:
 
 
 @pytest.mark.skipif(
-    not os.environ.get("OPENAI_API_KEY"), reason="OPENAI_API_KEY is not set"
+    not os.environ.get("DEEPINFRA_API_KEY"), reason="DEEPINFRA_API_KEY is not set"
 )
-def test_openai_checker_live_structured_output_parses() -> None:
+def test_deepinfra_checker_live_structured_output_parses() -> None:
     roles = load_model_roles()
-    checker = openai_checker.connect(os.environ, roles.checker)
+    checker = openai_checker.connect_deepinfra(os.environ, roles.checker)
     parsed = call_structured(
         checker,
         _Verdict,
