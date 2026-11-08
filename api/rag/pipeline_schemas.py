@@ -6,9 +6,9 @@ models.
 """
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, ValidationInfo, model_validator
 
 from rag.contracts import ClaimKind
 from rag.text import nfc
@@ -45,3 +45,24 @@ class ClaimDraft(_Model):
 
 class ClaimsOutput(_Model):
     claims: list[ClaimDraft]
+
+
+class GroundVerdict(_Model):
+    claim_id: NfcStr = Field(min_length=1)
+    verdict: Literal["grounded", "unsupported", "contradicted"]
+    support_chunk_ids: list[str]
+    clause: NfcStr | None
+
+
+class GroundOutput(_Model):
+    verdicts: list[GroundVerdict]
+
+    @model_validator(mode="after")
+    def _exact_claim_ids(self, info: ValidationInfo) -> GroundOutput:
+        ids = [row.claim_id for row in self.verdicts]
+        if len(ids) != len(set(ids)):
+            raise ValueError("duplicate claim_id")
+        if info.context is not None and "claim_ids" in info.context:
+            if set(ids) != set(info.context["claim_ids"]):
+                raise ValueError("verdict claim_ids must exactly match the resolved drafts")
+        return self

@@ -472,8 +472,7 @@ def test_the_default_probe_runs_both_arms_and_builds_the_index_once(cli, monkeyp
 
 
 def _stub_probe_adapter(calls: list):
-    class Response:
-        raw = '{"verdict": "ok"}'
+    from rag.model_ports import StructuredResponse
 
     class Adapter:
         def generate_stream(self, request):
@@ -482,7 +481,7 @@ def _stub_probe_adapter(calls: list):
 
         def check_batch(self, request):
             calls.append(("check_batch", request))
-            return Response()
+            return StructuredResponse(raw='{"verdict": "ok"}')
 
         def embed(self, texts):
             calls.append(("embed", texts))

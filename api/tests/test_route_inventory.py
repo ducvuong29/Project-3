@@ -11,6 +11,8 @@ so a read or a write to a neighbouring table cannot be mistaken for a corpus wri
 
 from __future__ import annotations
 
+from adapters.llm.fake import FakeChecker
+
 from adapters.rerank.fake import FakeReranker
 
 import re
@@ -229,6 +231,7 @@ def _ask_probe() -> Probe:
         counter=ConstantCounter(1),
         terms=InMemoryTermLookup(),
         reranker=FakeReranker(),
+        checker=FakeChecker(),
     )
     return Probe(
         "POST",

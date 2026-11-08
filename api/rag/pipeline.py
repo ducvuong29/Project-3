@@ -7,7 +7,7 @@ densely from ``{index_version}__{layout}__{tokenizer}`` and hydrates from
 Supabase; B0 (``layout="none"``) is closed book and never retrieves.
 
 The stage order is ``lang_check, split_parts, retrieve, hydrate, rerank, gate,
-context, generate, compose, emit``. Skipped stages are absent from ``PipelineResult.stages``
+context, generate, ground, compose, emit``. Skipped stages are absent from ``PipelineResult.stages``
 and their timings are 0. Every event sequence satisfies
 ``rag.contracts.validate_stream``; exactly one ``debug`` event is emitted
 immediately before the terminal event when ``ask.debug`` is set.
@@ -56,10 +56,11 @@ from rag.contracts import (
 from rag.effective import EffectiveStatus, effective_status_at
 from rag.lang import is_vietnamese
 from rag.messages_vi import MESSAGES_VI, PIPELINE_VI, trust_summary
-from rag.model_ports import Generator, Reranker
+from rag.model_ports import Checker, Generator, Reranker
 from rag.status import compute
 from rag.stages.rerank import rerank_parts, RerankOutcome
 from rag.stages.gate import gate
+from rag.stages.ground import DroppedClaim, ResolvedClaim, ground
 from rag.pipeline_schemas import ClaimDraft, ClaimsOutput, SplitOutput
 from rag.ports import (
     CollectionNotFound,
@@ -93,7 +94,7 @@ _TIMING_FIELDS = (
     "compose",
     "total",
 )
-_TOKEN_KEYS = ("split_prompt", "split_completion", "generate_prompt", "generate_completion")
+_TOKEN_KEYS = ("split_prompt", "split_completion", "generate_prompt", "generate_completion", "ground_prompt", "ground_completion")
 
 
 def _ms(seconds: float) -> int:
@@ -141,6 +142,7 @@ class PipelinePorts:
     counter: TokenCounter
     terms: TermLookup
     reranker: Reranker
+    checker: Checker
 
 
 @dataclass(frozen=True)
@@ -163,6 +165,9 @@ class PipelineResult:
     failed_stage: str | None = None
     degraded: bool = False
     gate_outcome: str | None = None
+    support_out_of_context: int = 0
+    dropped_by_ground: list[DroppedClaim] = field(default_factory=list)
+    verdicts: dict[str, str] = field(default_factory=dict)
 
 
 class _Emitter:
@@ -201,6 +206,7 @@ class _Emitter:
         text: str,
         kind: ClaimKind,
         citations: list[Citation],
+        verdict: Verdict,
     ) -> AskEventClaim:
         return self._event(
             AskEventClaim,
@@ -209,7 +215,7 @@ class _Emitter:
             text=text,
             kind=kind,
             citations=citations,
-            verdict=Verdict.unchecked,
+            verdict=verdict,
         )
 
     def gap(self, *, part_id: str | None, kind: GapKind, text: str) -> AskEventGap:
@@ -255,7 +261,7 @@ def _debug_chunks(hydrated_hits: Iterable[tuple[Hit, HydratedChunk]], stage: str
     ]
 
 
-def _citation(chunk: HydratedChunk) -> Citation | None:
+def _citation(chunk: HydratedChunk, clause: str | None = None, source: CitationSource = CitationSource.generator) -> Citation | None:
     if not chunk.article_ids:
         return None
     article_id = chunk.article_ids[0]
@@ -268,7 +274,8 @@ def _citation(chunk: HydratedChunk) -> Citation | None:
         doc_number=chunk.law_id,
         effective_date=chunk.effective_date,
         display=format_citation(article_id, title, chunk.law_id),
-        source=CitationSource.generator,
+        clause=clause,
+        source=source,
     )
 
 
@@ -377,6 +384,9 @@ class PipelineRun:
         debug_chunks: list[DebugChunk] = []
         degraded = False
         gate_outcome = None
+        support_out_of_context = 0
+        dropped_by_ground: list[DroppedClaim] = []
+        verdicts: dict[str, str] = {}
 
         def status(step: Step) -> AskEventStatus:
             nonlocal first_status
@@ -419,6 +429,9 @@ class PipelineRun:
                 failed_stage=failed_stage,
                 degraded=degraded,
                 gate_outcome=gate_outcome,
+                support_out_of_context=support_out_of_context,
+                dropped_by_ground=list(dropped_by_ground),
+                verdicts=dict(verdicts),
             )
             if ask.debug:
                 yield emitter.debug(debug_chunks)
@@ -460,7 +473,7 @@ class PipelineRun:
             corpus_version=ask.corpus_version or "live",
             question_date=ask.question_date,
             question_date_source=ask.question_date_source,
-            observe_only=False,
+            observe_only=config.grounding == "observe",
         )
 
         # lang_check -----------------------------------------------------------
@@ -627,12 +640,10 @@ class PipelineRun:
         first_ttft: float | None = None
 
         def emit_claims(
-            drafts: list[ClaimDraft],
+            resolved: list[tuple[str, ClaimDraft, list[Citation], Verdict]],
             context: dict[UUID, HydratedChunk],
         ) -> Iterator[Any]:
-            nonlocal dropped_claims
-            resolved, dropped_claims = _resolve_claims(drafts, parts, context)
-            for _, citations in resolved:
+            for _, _, citations, _ in resolved:
                 for citation in citations:
                     chunk = context[citation.chunk_id]
                     try:
@@ -644,17 +655,18 @@ class PipelineRun:
             covered: set[str] = set()
             emitted_claims = []
             emitted_gaps = []
-            for index, (draft, citations) in enumerate(resolved, start=1):
+            for claim_id, draft, citations, verdict in resolved:
                 if draft.kind is ClaimKind.answer and (
                     config.layout == "none" or citations
                 ):
                     covered.add(draft.part_id)
                 claim = emitter.claim(
-                    claim_id=f"c{index}",
+                    claim_id=claim_id,
                     part_id=draft.part_id,
                     text=draft.text,
                     kind=draft.kind,
                     citations=citations,
+                    verdict=verdict,
                 )
                 emitted_claims.append(claim)
                 yield claim
@@ -692,7 +704,10 @@ class PipelineRun:
                 )
                 return
             compose_start = clock()
-            answer_status = yield from emit_claims(drafts, {})
+            resolved, dropped_claims = _resolve_claims(drafts, parts, {})
+            rows = [(f"c{index}", draft, citations, Verdict.unchecked)
+                    for index, (draft, citations) in enumerate(resolved, start=1)]
+            answer_status = yield from emit_claims(rows, {})
             yield from finish(compose_start, final_event(answer_status))
             return
 
@@ -929,9 +944,43 @@ class PipelineRun:
                 failed_stage="generate",
             )
             return
-        compose_start = clock()
         context = {chunk.chunk_id: chunk for chunk in context_chunks}
-        answer_status = yield from emit_claims(drafts, context)
+        resolved, dropped_claims = _resolve_claims(drafts, parts, context)
+        rows = [(f"c{index}", draft, citations, Verdict.unchecked)
+                for index, (draft, citations) in enumerate(resolved, start=1)]
+        if config.grounding != "off" and rows:
+            stages.append("ground")
+            yield status(Step.check)
+            ground_start = clock()
+            try:
+                checked = ground([ResolvedClaim(claim_id, draft) for claim_id, draft, _, _ in rows],
+                                 context, ports.checker, mode=config.grounding)
+            except Exception:
+                checked = None
+            marks["ground"] = _ms(clock() - ground_start)
+            if checked is not None:
+                tokens["ground_prompt"] += checked.usage.prompt_tokens
+                tokens["ground_completion"] += checked.usage.completion_tokens
+                if checked.parse_failure:
+                    parse_failures["ground"] = 1
+            if checked is None or checked.parse_failure:
+                yield from finish(
+                    clock(), error_event(ErrorCode.grounding_unavailable,
+                                         PIPELINE_VI["grounding_unavailable"], retryable=True),
+                    error_code=ErrorCode.grounding_unavailable, failed_stage="ground",
+                )
+                return
+            support_out_of_context = checked.support_out_of_context
+            dropped_by_ground = checked.dropped
+            verdicts = {row.claim.claim_id: row.verdict.value for row in checked.results}
+            selected = checked.results if config.grounding == "observe" else checked.grounded
+            rows = []
+            for row in selected:
+                citations = [citation for key in row.support_chunk_ids
+                             if (citation := _citation(context[key], row.clause, CitationSource.checker)) is not None]
+                rows.append((row.claim.claim_id, row.claim.draft, citations, row.verdict))
+        compose_start = clock()
+        answer_status = yield from emit_claims(rows, context)
         yield from finish(compose_start, final_event(answer_status))
 
 

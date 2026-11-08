@@ -72,6 +72,7 @@ def message(code: ApiErrorCode, **fields: str) -> str:
 PIPELINE_VI: dict[str, str] = {
     "non_vietnamese": "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.",
     "refusal": "Không tìm thấy quy định trong các văn bản đã tra cứu",
+    "grounding_unavailable": "Chưa trả lời được, thử lại",
     "generation_failed": "Không tạo được câu trả lời. Thử lại sau.",
     "layout_unavailable": "Cấu hình tra cứu này chưa sẵn sàng.",
     "corpus_mismatch": "Phiên bản dữ liệu này chưa được hỗ trợ.",

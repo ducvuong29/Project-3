@@ -1,0 +1,152 @@
+"""Grounding stream matrix and the offline V3/V5a draft-identity proof."""
+from dataclasses import replace
+from uuid import uuid4
+
+import pytest
+
+from adapters.llm.fake import FakeChecker
+from rag.contracts import CitationSource, ErrorCode, Step, Verdict
+from rag.model_ports import TokenUsage
+from test_ground_stage import batch
+from test_pipeline import (EMPTY_CLAIMS, SPLIT_TWO, ScriptedGenerator, claims_json,
+                           claims_of, final_of, gaps_of, make_chunk, make_config, run_case)
+
+
+def run_ground(mode="observe", checker=None, *, chunk=None, empty=False, preset=None):
+    chunk = chunk or make_chunk()
+    drafts = EMPTY_CLAIMS if empty else claims_json(
+        ("p1", "answer", "first", []), ("p2", "answer", "second", [chunk.chunk_id]),
+        ("p1", "exception", "third", []), ("p9", "answer", "unknown", []),
+        ("p1", "answer", "first", []))
+    checker = checker or FakeChecker([batch(("c1", "grounded", [chunk.chunk_id]),
+        ("c2", "unsupported", []), ("c3", "grounded", [chunk.chunk_id]))])
+    config = make_config(preset) if preset is not None else make_config("V3", grounding=mode)
+    case = run_case(config=config, chunks=[chunk], checker=checker,
+                    generator=ScriptedGenerator([SPLIT_TWO, drafts, EMPTY_CLAIMS]))
+    return case, checker
+
+
+@pytest.mark.parametrize("preset,observe,ids", [("V5a", True, ["c1", "c2", "c3"]),
+    ("V5b", False, ["c1", "c3"]), ("prod", False, ["c1", "c3"])])
+def test_actual_presets_apply_observe_or_enforce(preset, observe, ids):
+    case, checker = run_ground(preset=preset)
+    claims = claims_of(case.events)
+    assert checker.calls == 1 and case.events[0].observe_only is observe
+    assert [claim.claim_id for claim in claims] == ids
+    assert all(c.source == CitationSource.checker for claim in claims for c in claim.citations)
+    assert [claim.verdict for claim in claims] == ([Verdict.grounded, Verdict.unsupported, Verdict.grounded]
+                                                  if observe else [Verdict.grounded, Verdict.grounded])
+
+
+@pytest.mark.parametrize("mode,ids", [("observe", ["c1", "c2", "c3"]), ("enforce", ["c1", "c3"])])
+def test_mode_controls_grounding_and_stable_ids(mode, ids):
+    case, checker = run_ground(mode)
+    claims = claims_of(case.events)
+    assert [row.claim_id for row in claims] == ids
+    assert case.events[0].observe_only is (mode == "observe")
+    assert checker.calls == 1
+    assert case.result.dropped_claims == 1
+    assert case.result.verdicts == {"c1": "grounded", "c2": "unsupported", "c3": "grounded"}
+    assert all(c.source == CitationSource.checker and c.clause == "khoản 2" for row in claims for c in row.citations)
+    assert claims[0].citations  # Generator had no hint.
+    if mode == "observe":
+        assert claims[1].verdict == Verdict.unsupported and claims[1].citations == []
+    else:
+        assert all(row.verdict == Verdict.grounded for row in claims)
+        assert [(row.claim_id, row.reason) for row in case.result.dropped_by_ground] == [("c2", "unsupported")]
+    assert [gap.part_id for gap in gaps_of(case.events)] == ["p2"]
+    assert final_of(case.events).answer_status.value == "partial"
+    assert case.result.timings.ground > 0
+    assert case.result.stages.index("generate") < case.result.stages.index("ground") < case.result.stages.index("compose")
+    assert next(e for e in case.events if e.type == "status" and e.step == Step.check).seq < claims[0].seq
+
+
+def test_v3_and_v5a_same_drafts_have_identical_text_order_part_kind():
+    a, checker = run_ground("off")
+    b, _ = run_ground()
+    identity = lambda case: [(c.text, c.part_id, c.kind) for c in claims_of(case.events)]
+    assert identity(a) == identity(b)
+    assert checker.calls == 0 and a.result.verdicts == {}
+    assert a.result.tokens["ground_prompt"] == a.result.tokens["ground_completion"] == 0
+
+
+@pytest.mark.parametrize("kind", ["partial", "exception", "unavailable"])
+def test_checker_failure_is_terminal_without_claims_or_verdicts(kind):
+    if kind == "partial":
+        checker = FakeChecker([batch(("c1", "grounded", []))] * 2,
+            usage=[TokenUsage(prompt_tokens=2, completion_tokens=3)] * 2)
+    elif kind == "unavailable":
+        checker = FakeChecker(fail=True)
+    else:
+        class BrokenChecker:
+            def check_batch(self, request):
+                raise RuntimeError("failed")
+        checker = BrokenChecker()
+    case, _ = run_ground(checker=checker)
+    assert not claims_of(case.events) and case.result.verdicts == {}
+    assert case.events[-1].code == ErrorCode.grounding_unavailable and case.events[-1].retryable
+    assert case.result.failed_stage == "ground"
+    assert case.result.parse_failures == ({"ground": 1} if kind == "partial" else {})
+    if kind == "partial":
+        assert case.result.tokens["ground_prompt"] == 4
+        assert case.result.tokens["ground_completion"] == 6
+
+
+def test_bad_schema_then_good_records_retry_usage_without_parse_failure():
+    chunk = make_chunk()
+    raw = batch(("c1", "grounded", [chunk.chunk_id]), ("c2", "contradicted", []), ("c3", "grounded", [chunk.chunk_id]))
+    checker = FakeChecker(["bad", raw], usage=[TokenUsage(prompt_tokens=2)] * 2)
+    case, _ = run_ground(checker=checker, chunk=chunk)
+    assert checker.calls == 2 and case.result.parse_failures == {}
+    assert case.result.tokens["ground_prompt"] == 4
+    assert claims_of(case.events)[1].verdict == Verdict.contradicted
+
+
+def test_empty_drafts_skip_checker_timing_and_tokens():
+    case, checker = run_ground(empty=True)
+    assert checker.calls == 0 and case.result.timings.ground == 0
+    assert case.result.tokens["ground_prompt"] == case.result.tokens["ground_completion"] == 0
+
+
+def test_enforce_articleless_chunk_is_no_support_and_preserves_gap():
+    chunk = replace(make_chunk(), article_ids=[])
+    case, _ = run_ground("enforce", chunk=chunk)
+    assert not claims_of(case.events)
+    assert [row.reason for row in case.result.dropped_by_ground] == ["no_support", "unsupported", "no_support"]
+    assert all(gap.kind.value == "part_not_found" for gap in gaps_of(case.events))
+
+
+def test_foreign_support_is_counted_and_only_context_citation_is_emitted():
+    chunk = make_chunk()
+    checker = FakeChecker([batch(
+        ("c1", "grounded", [chunk.chunk_id, uuid4()]),
+        ("c2", "unsupported", []), ("c3", "grounded", [chunk.chunk_id]))])
+    case, _ = run_ground(checker=checker, chunk=chunk)
+    assert checker.calls == 1
+    assert case.result.support_out_of_context == 1
+    assert [citation.chunk_id for citation in claims_of(case.events)[0].citations] == [chunk.chunk_id]
+
+
+def test_enforce_all_foreign_grounded_support_drops_claim_as_no_support():
+    checker = FakeChecker([batch(
+        ("c1", "grounded", [uuid4()]),
+        ("c2", "unsupported", []), ("c3", "contradicted", []))])
+    case, _ = run_ground("enforce", checker=checker)
+    assert checker.calls == 1 and not claims_of(case.events)
+    assert case.result.support_out_of_context == 1
+    assert [(row.claim_id, row.reason) for row in case.result.dropped_by_ground] == [
+        ("c1", "no_support"), ("c2", "unsupported"), ("c3", "contradicted")]
+    assert final_of(case.events).answer_status.value == "refused"
+
+
+@pytest.mark.parametrize("rung", ["V0", "V3", "B_thr", "B_prompt"])
+def test_off_presets_never_call_checker(rung):
+    chunk = make_chunk()
+    checker = FakeChecker(fail=True)
+    case = run_case(config=make_config(rung), chunks=[chunk], checker=checker,
+        generator=ScriptedGenerator([SPLIT_TWO,
+            claims_json(("p1", "answer", "answer", [chunk.chunk_id])), EMPTY_CLAIMS]))
+    assert checker.calls == 0
+    assert claims_of(case.events) and all(claim.verdict == Verdict.unchecked for claim in claims_of(case.events))
+    assert case.result.verdicts == {} and case.result.timings.ground == 0
+    assert case.result.tokens["ground_prompt"] == case.result.tokens["ground_completion"] == 0

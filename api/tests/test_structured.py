@@ -35,8 +35,8 @@ GOOD = '{"grounded": true, "citations": [1, 2]}'
 def test_valid_first_answer_is_parsed_with_one_port_call() -> None:
     checker = FakeChecker([GOOD])
     result = call_structured(checker, Verdict, "judge this", stage="verify")
-    assert isinstance(result, Verdict)
-    assert result.grounded is True
+    assert isinstance(result, StructuredGeneration)
+    assert result.value.grounded is True
     assert checker.calls == 1
 
 
@@ -52,7 +52,7 @@ def test_request_carries_the_schema_name_and_pydantic_json_schema() -> None:
 def test_invalid_then_valid_retries_once_and_parses() -> None:
     checker = FakeChecker(['{"grounded": "maybe"}', GOOD])
     result = call_structured(checker, Verdict, "judge this", stage="verify")
-    assert isinstance(result, Verdict)
+    assert isinstance(result, StructuredGeneration)
     assert checker.calls == 2
 
 

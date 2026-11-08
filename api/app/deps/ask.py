@@ -97,6 +97,7 @@ def build_ask_services(
                 qdrant_adapter.connect(settings.qdrant_url, settings.qdrant_api_key)
             ),
             generator=registry.resolve("generator", environ),
+            checker=registry.resolve("checker", environ),
             chunks=PostgresChunkStore(conn),
             counter=counter,
             terms=PostgresTermLookup(conn),

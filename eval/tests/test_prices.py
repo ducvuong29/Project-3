@@ -20,6 +20,18 @@ def test_cost_uses_cache_miss_generator_rates_and_tracks_price_changes(tier):
     assert tokens == saved
     assert cost_usd({}, prices, tier=tier) == 0
 
+
+@pytest.mark.parametrize("tier", ["peak", "off_peak"])
+def test_ground_tokens_use_checker_rates(tier):
+    prices = load_prices()
+    tokens = {"ground_prompt": 100, "ground_completion": 20}
+    rates = prices["gpt-5.4-nano"]
+    expected = (100 * rates["input_per_1m"] + 20 * rates["output_per_1m"]) / 1_000_000
+    assert cost_usd(tokens, prices, tier=tier) == expected
+    changed = copy.deepcopy(prices)
+    changed["gpt-5.4-nano"]["input_per_1m"] *= 2
+    assert cost_usd(tokens, changed, tier=tier) > expected
+
 @pytest.mark.parametrize("value", [None, -1, True, "bad", float("nan"), float("inf")])
 def test_missing_or_invalid_price_rejected(tmp_path, value):
     prices = load_prices()

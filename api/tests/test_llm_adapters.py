@@ -324,6 +324,35 @@ def test_openai_checker_posts_a_strict_schema_and_returns_the_raw_answer() -> No
     assert schema["additionalProperties"] is False
 
 
+def test_openai_ground_output_round_trips_strict_nested_schema_and_usage():
+    from rag.pipeline_schemas import GroundOutput
+    from rag.structured import StructuredGeneration, call_structured
+
+    seen = []
+    verdict = {"claim_id": "c1", "verdict": "contradicted", "support_chunk_ids": [], "clause": None}
+    def handler(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json=_chat(json.dumps({"verdicts": [verdict]})))
+
+    result = call_structured(_checker(handler=handler), GroundOutput, "check the claim", stage="ground",
+                             context={"claim_ids": ["c1"]})
+    assert isinstance(result, StructuredGeneration)
+    assert result.value.model_dump() == {"verdicts": [verdict]}
+    assert result.usage.prompt_tokens == 10 and result.usage.completion_tokens == 4
+    assert result.usage.total_tokens == 14 and result.ttft_ms == 0
+    assert len(seen) == 1
+    format_ = seen[0]["response_format"]["json_schema"]
+    assert format_["name"] == "GroundOutput" and format_["strict"] is True
+    schema = format_["schema"]
+    assert schema["additionalProperties"] is False and schema["required"] == ["verdicts"]
+    assert schema["properties"]["verdicts"]["items"] == {"$ref": "#/$defs/GroundVerdict"}
+    nested = schema["$defs"]["GroundVerdict"]
+    assert nested["additionalProperties"] is False
+    assert nested["required"] == ["claim_id", "verdict", "support_chunk_ids", "clause"]
+    assert nested["properties"]["clause"]["anyOf"] == [{"type": "string"}, {"type": "null"}]
+    assert nested["properties"]["verdict"]["enum"] == ["grounded", "unsupported", "contradicted"]
+
+
 def test_openai_strict_schema_is_all_required_and_strips_unsupported_keywords() -> None:
     strict = openai_checker.strict_json_schema(Verdict.model_json_schema())
     assert strict["required"] == ["grounded", "citations"]

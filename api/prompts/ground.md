@@ -1,6 +1,6 @@
 ---
 prompt: ground
-version: 1
+version: 2
 ---
 
 # Task
@@ -14,12 +14,12 @@ Rules:
 - Return "grounded" only when every material element is supported: subject,
   legal condition, obligation or permission, quantity, date, and any exception.
   Paraphrase is allowed; outside knowledge is not.
-- If a required element is missing, contradicted, or merely plausible, return
-  "unsupported".
+- If the documents directly contradict a material element, return "contradicted".
+- If a required element is missing or merely plausible, return "unsupported".
 - Do not judge whether the law is fair, current in practice, or correct for the
   user's situation; judge only support by the quoted text.
 - Copy claim_id exactly. Return support_chunk_ids only with exact document ids
-  that entail the claim; use an empty list when unsupported.
+  that entail the claim; use an empty list when unsupported or contradicted.
 - clause is the Vietnamese clause label ("khoản 2", "điểm a") when the support is
   confined to one clause, otherwise null.
 - Return exactly one verdict for every input claim; no extra or missing verdicts.

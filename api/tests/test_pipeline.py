@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from adapters.llm.fake import FakeChecker
+
 from adapters.rerank.fake import FakeReranker
 
 import json
@@ -252,6 +254,7 @@ def run_case(
     index_version: str = "live",
     terms=None,
     reranker=None,
+    checker=None,
 ):
     config = config or make_config("V0")
     chunks = chunks or []
@@ -280,6 +283,7 @@ def run_case(
         counter=counter,
         terms=terms if terms is not None else InMemoryTermLookup(),
         reranker=reranker or FakeReranker(),
+        checker=checker or FakeChecker(),
     )
     clock = _clock()
     run = run_pipeline(ask, ports, env, clock=lambda: next(clock))
@@ -1205,6 +1209,8 @@ def test_every_path_has_integer_timings(path: str) -> None:
         "split_completion",
         "generate_prompt",
         "generate_completion",
+        "ground_prompt",
+        "ground_completion",
     }
 
 
@@ -1267,6 +1273,7 @@ def test_result_is_unavailable_until_the_stream_is_exhausted() -> None:
         counter=ConstantCounter(1),
         terms=InMemoryTermLookup(),
         reranker=FakeReranker(),
+        checker=FakeChecker(),
     )
     clock = _clock()
     run = run_pipeline(ask, ports, ENV, clock=lambda: next(clock))
@@ -1345,7 +1352,7 @@ def test_pipeline_filters_highest_cosine_before_top_k(excluded):
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, idx, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([good, bad]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker()), ENV)
+            InMemoryChunkStore([good, bad]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker(), checker=FakeChecker()), ENV)
         events = list(run)
         validate_stream(events)
         assert [hit.chunk_id for hit in run.result.hits] == [good.chunk_id]
@@ -1466,7 +1473,7 @@ def test_first_status_precedes_slow_collection_readiness(split_parts):
         return False
     index.collection_exists = Mock(side_effect=slow_missing_collection)
     run = run_pipeline(make_ask(config), PipelinePorts(FakeEmbedder(4), index, generator,
-        InMemoryChunkStore(), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker()), ENV, clock=lambda: elapsed[0])
+        InMemoryChunkStore(), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker(), checker=FakeChecker()), ENV, clock=lambda: elapsed[0])
     meta = next(run)
     first_status = next(run)
     assert first_status.type == 'status'
@@ -1515,7 +1522,7 @@ def test_v3_retrieval_uses_historical_question_date_instead_of_env_today():
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, index, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([historical, current]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker()), ENV)
+            InMemoryChunkStore([historical, current]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker(), checker=FakeChecker()), ENV)
         events = list(run)
         validate_stream(events)
         assert events[0].question_date == historical_date
@@ -1549,7 +1556,7 @@ def test_v0_domain_filter_retains_expired_and_future_documents():
         embedder = Mock()
         embedder.embed.return_value = [[1.0, 0.0, 0.0, 0.0]]
         run = run_pipeline(ask, PipelinePorts(embedder, index, ScriptedGenerator([SPLIT_ONE]),
-            InMemoryChunkStore([expired, future, other_domain]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker()), ENV)
+            InMemoryChunkStore([expired, future, other_domain]), ConstantCounter(1), InMemoryTermLookup(), reranker=FakeReranker(), checker=FakeChecker()), ENV)
         events = list(run)
         validate_stream(events)
         expected = {expired.chunk_id, future.chunk_id}
@@ -1586,7 +1593,7 @@ def test_hybrid_config_uses_one_query_api_call_per_part_on_its_collection(name):
         ask = make_ask(config, stop_after=StopAfter.retrieve)
         assert ask.rung is Rung.V0
         run = run_pipeline(ask, PipelinePorts(FakeEmbedder(4), index,
-            ScriptedGenerator([SPLIT_TWO]), InMemoryChunkStore([chunk]), ConstantCounter(1), terms, reranker=FakeReranker()), ENV)
+            ScriptedGenerator([SPLIT_TWO]), InMemoryChunkStore([chunk]), ConstantCounter(1), terms, reranker=FakeReranker(), checker=FakeChecker()), ENV)
         events = list(run)
         validate_stream(events)
         assert events[-1].type == "final"
@@ -1689,7 +1696,7 @@ def test_each_parts_sparse_vector_recovers_distinct_evidence_outside_dense_pool(
         run = run_pipeline(ask, PipelinePorts(embedder, index,
             ScriptedGenerator([split_json(("p1", "thuế"), ("p2", "lương"))]),
             InMemoryChunkStore([first, second, distractor, runner_up]), ConstantCounter(1),
-            InMemoryTermLookup({"word": {"thuế": 7, "lương": 3}}), reranker=FakeReranker()), ENV)
+            InMemoryTermLookup({"word": {"thuế": 7, "lương": 3}}), reranker=FakeReranker(), checker=FakeChecker()), ENV)
         events = list(run)
         validate_stream(events)
         assert {hit.chunk_id for hit in run.result.hits} == {first.chunk_id, second.chunk_id, distractor.chunk_id}
@@ -1737,7 +1744,7 @@ def test_collection_still_on_qdrant_idf_is_internal_retrieve_and_sends_no_search
         index._client.query_points = Mock(wraps=index._client.query_points)
         ask = make_ask(make_config("V3"), stop_after=StopAfter.retrieve)
         run = run_pipeline(ask, PipelinePorts(FakeEmbedder(4), index, ScriptedGenerator([split_json(("p1", "người"))]),
-            InMemoryChunkStore([chunk]), ConstantCounter(1), InMemoryTermLookup({"word": {"người": 7}}), reranker=FakeReranker()), ENV)
+            InMemoryChunkStore([chunk]), ConstantCounter(1), InMemoryTermLookup({"word": {"người": 7}}), reranker=FakeReranker(), checker=FakeChecker()), ENV)
         events = list(run)
         assert events[-1].type == "error" and events[-1].code is ErrorCode.internal
         assert run.result.failed_stage == "retrieve"

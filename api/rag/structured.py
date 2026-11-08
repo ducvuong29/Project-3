@@ -6,7 +6,7 @@ effects. A provider outage is not a parse failure and is never swallowed:
 """
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Generic, TypeVar
 
@@ -70,6 +70,7 @@ def _parse_with_retry(
     schema: type[SchemaT],
     *,
     stage: str,
+    context: Mapping | None = None,
 ) -> tuple[SchemaT | ParseFailure, list[_Attempt]]:
     """Make at most two attempts; return the parsed value or the second failure."""
     attempts: list[_Attempt] = []
@@ -78,7 +79,7 @@ def _parse_with_retry(
         attempt = produce()
         attempts.append(attempt)
         try:
-            return schema.model_validate_json(attempt.raw), attempts
+            return schema.model_validate_json(attempt.raw, context=context), attempts
         except ValidationError as exc:
             failure = ParseFailure(stage=stage, reason=_reason(exc), raw=attempt.raw)
     assert failure is not None
@@ -99,10 +100,11 @@ def call_structured(
     prompt: str,
     *,
     stage: str,
-) -> SchemaT | ParseFailure:
+    context: Mapping | None = None,
+) -> StructuredGeneration[SchemaT] | ParseFailure:
     """Ask ``port`` for ``schema`` as JSON; retry once on validation failure.
 
-    Returns the parsed model on the first success, otherwise a :class:`ParseFailure`
+    Returns the parsed model and provider usage on success, otherwise a :class:`ParseFailure`
     carrying the second answer's raw text. Provider unavailability is not caught.
     """
     request = StructuredRequest(
@@ -113,11 +115,13 @@ def call_structured(
 
     def produce() -> _Attempt:
         response = port.check_batch(request)
-        # The check path returns only the verdict; usage is not part of its contract.
-        return _Attempt(raw=response.raw, usage=TokenUsage(), ttft_ms=0.0)
+        return _Attempt(raw=response.raw, usage=response.usage, ttft_ms=0.0)
 
-    result, _ = _parse_with_retry(produce, schema, stage=stage)
-    return result
+    result, attempts = _parse_with_retry(produce, schema, stage=stage, context=context)
+    usage = _sum_usage(attempts)
+    if isinstance(result, ParseFailure):
+        return ParseFailure(stage=result.stage, reason=result.reason, raw=result.raw, usage=usage)
+    return StructuredGeneration(value=result, ttft_ms=0.0, usage=usage)
 
 
 def generate_structured(

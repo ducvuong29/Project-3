@@ -10,6 +10,7 @@ from rag.model_ports import (
     GeneratorUnavailable,
     StructuredRequest,
     StructuredResponse,
+    TokenUsage,
 )
 
 
@@ -43,8 +44,9 @@ class FakeGenerator:
 class FakeChecker:
     """Returns queued raw answers in order; the default answer is ``{}``."""
 
-    def __init__(self, raws: Sequence[str] | None = None, *, fail: bool = False) -> None:
+    def __init__(self, raws: Sequence[str] | None = None, *, fail: bool = False, usage: Sequence[TokenUsage] | None = None) -> None:
         self._raws = list(raws or [])
+        self._usage = list(usage or [])
         self.fail = fail
         self.calls = 0
         self.requests: list[StructuredRequest] = []
@@ -55,4 +57,4 @@ class FakeChecker:
         if self.fail:
             raise CheckerUnavailable("FakeChecker configured to fail")
         raw = self._raws.pop(0) if self._raws else "{}"
-        return StructuredResponse(raw=raw)
+        return StructuredResponse(raw=raw, usage=self._usage.pop(0) if self._usage else TokenUsage())

@@ -49,7 +49,7 @@ def test_openai_checker_live_structured_output_parses() -> None:
         stage="live_smoke",
     )
     assert not isinstance(parsed, ParseFailure), parsed
-    assert parsed.verdict == "ok"
+    assert parsed.value.verdict == "ok"
 
 
 @pytest.mark.skipif(not os.environ.get("DEEPINFRA_API_KEY"), reason="DEEPINFRA_API_KEY is not set")

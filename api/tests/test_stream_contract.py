@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from adapters.llm.fake import FakeChecker
+
 from adapters.rerank.fake import FakeReranker
 
 import importlib.util
@@ -511,6 +513,7 @@ def _harness(
                 counter=ConstantCounter(1),
                 terms=InMemoryTermLookup(),
                 reranker=FakeReranker(),
+                checker=FakeChecker(),
             ),
             conn=corpus_conn,
         )

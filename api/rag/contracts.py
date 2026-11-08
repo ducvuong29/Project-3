@@ -112,6 +112,7 @@ class StopAfter(StrEnum):
 class Verdict(StrEnum):
     grounded = "grounded"
     unsupported = "unsupported"
+    contradicted = "contradicted"
     unchecked = "unchecked"
 
 

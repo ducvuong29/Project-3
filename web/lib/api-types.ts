@@ -1057,7 +1057,7 @@ export interface components {
          * Verdict
          * @enum {string}
          */
-        Verdict: "grounded" | "unsupported" | "unchecked";
+        Verdict: "grounded" | "unsupported" | "contradicted" | "unchecked";
     };
     responses: never;
     parameters: never;

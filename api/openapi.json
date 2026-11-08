@@ -2160,6 +2160,7 @@
         "enum": [
           "grounded",
           "unsupported",
+          "contradicted",
           "unchecked"
         ],
         "title": "Verdict",

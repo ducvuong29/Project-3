@@ -1,7 +1,7 @@
 """Validated model prices and cache-miss upper-bound generator cost.
 
 Embedding and rerank tokens are absent from usage.tokens; Story 4.3 will account
-for them. This function prices only the measured split/generate token counters.
+for them. This function prices only the measured split/generate/ground token counters.
 """
 from datetime import date
 from math import isfinite
@@ -48,4 +48,7 @@ def cost_usd(tokens, prices, *, tier):
     rates = prices["deepseek-flash"]["tiers"][tier]
     inputs = sum(tokens.get(f"{stage}_prompt", 0) for stage in ("split", "generate"))
     outputs = sum(tokens.get(f"{stage}_completion", 0) for stage in ("split", "generate"))
-    return (inputs * rates["input_per_1m"] + outputs * rates["output_per_1m"]) / 1_000_000
+    checker = prices["gpt-5.4-nano"]
+    return (inputs * rates["input_per_1m"] + outputs * rates["output_per_1m"]
+            + tokens.get("ground_prompt", 0) * checker["input_per_1m"]
+            + tokens.get("ground_completion", 0) * checker["output_per_1m"]) / 1_000_000
