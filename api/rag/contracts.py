@@ -403,6 +403,7 @@ class Citation(_Model):
     doc_number: NfcStr
     effective_date: date
     display: NfcStr
+    display_accessible: NfcStr | None = None
     version_note: NfcStr | None = None
     source: CitationSource = CitationSource.checker
 

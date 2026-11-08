@@ -23,6 +23,7 @@ class _Model(BaseModel):
 class SplitPart(_Model):
     part_id: NfcStr = Field(min_length=1)
     text: NfcStr = Field(min_length=1)
+    topic: NfcStr | None = None
 
 
 class SplitOutput(_Model):
@@ -43,8 +44,21 @@ class ClaimDraft(_Model):
     cited_chunk_ids: list[NfcStr]
 
 
+class PartSufficiency(_Model):
+    part_id: NfcStr = Field(min_length=1)
+    insufficient: bool
+
+
 class ClaimsOutput(_Model):
     claims: list[ClaimDraft]
+    parts: list[PartSufficiency] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _unique_sufficiency_part_ids(self) -> ClaimsOutput:
+        ids = [part.part_id for part in self.parts]
+        if len(ids) != len(set(ids)):
+            raise ValueError("sufficiency part_id values must be unique")
+        return self
 
 
 class GroundVerdict(_Model):

@@ -1065,3 +1065,151 @@ def test_missing_rerank_key_builds_services_and_degrades_v3(monkeypatch, caplog)
         assert final_of(run.events).degraded == (name == "V3")
         assert run.result.degraded == (name == "V3")
     assert not conn.closed
+
+
+@pytest.mark.parametrize("preset", ["V5b", "prod"])
+def test_compose_stream_mixed_drops_window_notes_and_registry_payload(preset):
+    from dataclasses import replace
+    from rag.contracts import CitationSource, GapKind, Verdict
+    from rag.effective import EffectiveStatus, effective_status_at
+    from test_ground_stage import batch
+    from test_pipeline import SPLIT_TWO, claims_of, gaps_of, make_config, run_case
+
+    chunk = replace(make_chunk(), pages_unindexed=3)
+    drafts = claims_json(("p1", "answer", "Có căn cứ.", []),
+        ("p1", "answer", "Ý không được hỗ trợ.", []),
+        ("p2", "answer", "Ý mâu thuẫn.", []),
+        ("p2", "exception", "Ngoại lệ không có căn cứ.", []))
+    checker = FakeChecker([batch(("c1", "grounded", [chunk.chunk_id]),
+        ("c2", "unsupported", []), ("c3", "contradicted", []),
+        ("c4", "unsupported", []))])
+    case = run_case(config=make_config(preset), chunks=[chunk], checker=checker,
+        index=RecordingIndex([[make_hit(chunk)], [make_hit(chunk)]]),
+        generator=ScriptedGenerator([SPLIT_TWO, drafts, EMPTY_CLAIMS]))
+    validate_stream(case.events)
+    claims = claims_of(case.events)
+    assert [claim.claim_id for claim in claims] == ["c1"]
+    assert all(claim.verdict == Verdict.grounded and claim.citations for claim in claims)
+    for claim in claims:
+        for citation in claim.citations:
+            assert citation.source == CitationSource.checker and citation.version_note is None
+            assert citation.display_accessible.endswith(". Mở nguồn.")
+            assert effective_status_at(chunk.effective_date, chunk.expiry_date, case.events[0].question_date) == EffectiveStatus.in_force
+    assert [(gap.part_id, gap.kind) for gap in gaps_of(case.events)] == [
+        ("p1", GapKind.claim_dropped), ("p1", GapKind.pages_unindexed), ("p2", GapKind.claim_dropped)]
+    assert case.result.dropped_exceptions == 1
+    assert case.events[-1].answer_status.value == "partial"
+    payload = case.events[-1].model_dump_json()
+    assert "%" not in payload and "confidence" not in payload
+
+
+def test_compose_stream_empty_part_is_excluded_from_generate_payload():
+    from test_pipeline import SPLIT_TWO, claims_of, gaps_of, make_config, run_case
+    chunk = make_chunk()
+    generator = ScriptedGenerator([SPLIT_TWO,
+        claims_json(("p1", "answer", "Có căn cứ.", [chunk.chunk_id])), EMPTY_CLAIMS])
+    case = run_case(config=make_config("V3"), chunks=[chunk], generator=generator,
+                    index=RecordingIndex([[make_hit(chunk)], []]))
+    for request in generator.requests[1:]:
+        prompt = request.messages[0].content
+        assert '<part id="p1">' in prompt and '<part id="p2">' not in prompt
+    assert [claim.part_id for claim in claims_of(case.events)] == ["p1"]
+    assert [gap.part_id for gap in gaps_of(case.events)] == ["p2"]
+    validate_stream(case.events)
+
+
+def test_b_prompt_stream_uses_abstain_prompt_and_per_part_insufficient():
+    from test_pipeline import SPLIT_TWO, claims_of, gaps_of, make_config, run_case
+    chunk = make_chunk()
+    raw = json.loads(claims_json(("p1", "answer", "Có căn cứ.", [chunk.chunk_id])))
+    raw["parts"] = [{"part_id": "p1", "insufficient": False}, {"part_id": "p2", "insufficient": True}]
+    generator = ScriptedGenerator([SPLIT_TWO, json.dumps(raw), EMPTY_CLAIMS])
+    checker = FakeChecker(fail=True)
+    case = run_case(config=make_config("B_prompt"), chunks=[chunk], generator=generator, checker=checker,
+        index=RecordingIndex([[make_hit(chunk)], [make_hit(chunk)]]))
+    assert "Set insufficient=true" in generator.requests[1].messages[0].content
+    assert checker.calls == 0 and case.result.timings.ground == 0
+    assert all(claim.verdict.value == "unchecked" for claim in claims_of(case.events))
+    assert [(gap.part_id, gap.kind.value) for gap in gaps_of(case.events)] == [("p2", "part_not_found")]
+    validate_stream(case.events)
+
+
+def test_compose_stream_out_of_window_checker_citation_is_dropped():
+    from dataclasses import replace
+    from test_ground_stage import batch
+    from test_pipeline import SPLIT_ONE, claims_of, gaps_of, make_config, run_case
+    chunk = replace(make_chunk(), expiry_date=date(2021, 1, 1))
+    case = run_case(config=make_config("V5b"), chunks=[chunk],
+        generator=ScriptedGenerator([SPLIT_ONE, claims_json(("p1", "answer", "Ý cũ.", [])), EMPTY_CLAIMS]),
+        checker=FakeChecker([batch(("c1", "grounded", [chunk.chunk_id]))]))
+    assert not claims_of(case.events)
+    assert [gap.kind.value for gap in gaps_of(case.events)] == ["claim_dropped"]
+    assert case.events[-1].answer_status.value == "refused"
+    assert case.result.cited_effective_status == {}
+    validate_stream(case.events)
+
+
+def test_compose_stream_uses_structured_topics_in_gap_and_partial_summary():
+    from test_pipeline import claims_of, gaps_of, make_config, run_case
+    chunk = make_chunk()
+    split = json.dumps({"parts": [
+        {"part_id": "p1", "text": "Ai phải chịu án phí khi ly hôn?", "topic": "án phí ly hôn"},
+        {"part_id": "p2", "text": "Ai được nuôi con sau ly hôn?", "topic": "quyền nuôi con"},
+    ]}, ensure_ascii=False)
+    case = run_case(config=make_config("V3"), chunks=[chunk],
+        index=RecordingIndex([[make_hit(chunk)], []]),
+        generator=ScriptedGenerator([split,
+            claims_json(("p1", "answer", "Có căn cứ.", [chunk.chunk_id])), EMPTY_CLAIMS]))
+    validate_stream(case.events)
+    assert len(claims_of(case.events)) == 1
+    assert [gap.text for gap in gaps_of(case.events)] == [
+        "Không tìm thấy quy định trong các văn bản đã tra cứu về quyền nuôi con."]
+    assert case.events[-1].trust_summary.text == (
+        "Có căn cứ về án phí ly hôn. Chưa tìm thấy quy định về quyền nuôi con.")
+
+
+def test_claims_output_rejects_duplicate_sufficiency_ids_and_keeps_optional_parts():
+    from rag.pipeline_schemas import ClaimsOutput
+    assert ClaimsOutput.model_validate({"claims": []}).parts == []
+    assert ClaimsOutput.model_validate({"claims": [], "parts": []}).parts == []
+    with pytest.raises(ValidationError, match="sufficiency part_id values must be unique"):
+        ClaimsOutput.model_validate({"claims": [], "parts": [
+            {"part_id": "p1", "insufficient": False}, {"part_id": "p1", "insufficient": True}]})
+
+
+def test_b_prompt_retries_duplicate_sufficiency_ids_without_suppressing_answer():
+    from test_pipeline import claims_of, gaps_of, make_config, run_case
+    chunk = make_chunk()
+    valid = json.loads(claims_json(("p1", "answer", "Có căn cứ.", [chunk.chunk_id])))
+    valid["parts"] = [{"part_id": "p1", "insufficient": False}]
+    invalid = {**valid, "parts": valid["parts"] + [{"part_id": "p1", "insufficient": True}]}
+    generator = ScriptedGenerator([SPLIT_ONE, json.dumps(invalid), json.dumps(valid), EMPTY_CLAIMS])
+    checker = FakeChecker(fail=True)
+    case = run_case(config=make_config("B_prompt"), chunks=[chunk], generator=generator, checker=checker)
+    validate_stream(case.events)
+    assert generator.calls == 4 and checker.calls == 0
+    assert [claim.text for claim in claims_of(case.events)] == ["Có căn cứ."]
+    assert gaps_of(case.events) == []
+    assert case.events[-1].answer_status.value == "fully"
+
+
+def test_empty_retrieval_drafts_never_reach_checker_and_keep_eligible_ids():
+    from html import unescape
+    from test_ground_stage import batch
+    from test_pipeline import SPLIT_TWO, claims_of, gaps_of, make_config, run_case
+    chunk = make_chunk()
+    checker = FakeChecker([batch(("c1", "grounded", [chunk.chunk_id]),
+                                ("c3", "grounded", [chunk.chunk_id]))])
+    case = run_case(config=make_config("V5b"), chunks=[chunk], checker=checker,
+        index=RecordingIndex([[make_hit(chunk)], []]), generator=ScriptedGenerator([SPLIT_TWO,
+            claims_json(("p1", "answer", "Ý thứ nhất.", []),
+                        ("p2", "answer", "Ý không có nguồn riêng.", []),
+                        ("p1", "answer", "Ý thứ hai.", [])), EMPTY_CLAIMS]))
+    validate_stream(case.events)
+    assert checker.calls == 1
+    prompt = checker.requests[0].prompt
+    payload = json.loads(unescape(prompt.split("<question>\n", 1)[1].split("\n</question>", 1)[0]))
+    assert [(claim["claim_id"], claim["part_id"]) for claim in payload["claims"]] == [("c1", "p1"), ("c3", "p1")]
+    assert [claim.claim_id for claim in claims_of(case.events)] == ["c1", "c3"]
+    assert [(gap.part_id, gap.kind.value) for gap in gaps_of(case.events)] == [("p2", "part_not_found")]
+    assert case.events[-1].answer_status.value == "partial"

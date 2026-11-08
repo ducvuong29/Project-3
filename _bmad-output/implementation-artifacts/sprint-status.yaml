@@ -73,7 +73,7 @@ development_status:
   3-5a-query-side-bm25-idf: done
   3-6-v3-rerank-degraded-mode-refusal-gate-status-compute: done
   3-7-grounding-check-v5a-observe: review
-  3-8-v5b-compose-answer-status-citations-trust-summary-refusal: backlog
+  3-8-v5b-compose-answer-status-citations-trust-summary-refusal: review
   3-9-ask-endpoint-full-sse-contract-eval-switches-question-date-p: backlog
   3-10-citizen-shell-guest-home-header-composer-step-progress-domai: backlog
   3-11-answer-card-trust-states-gap-exception-neutral-turns: backlog

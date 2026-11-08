@@ -30,7 +30,8 @@ from rag.contracts import (
     Verdict,
     validate_stream,
 )
-from rag.messages_vi import MESSAGES_VI, PIPELINE_VI
+from rag.messages_vi import COMPOSE_VI, MESSAGES_VI, PIPELINE_VI
+from rag.stages.compose import topic_for
 from rag.model_ports import GenerateResult
 from rag.query_terms import InMemoryTermLookup
 from rag.pipeline import PipelineEnv, PipelinePorts, run_pipeline
@@ -384,7 +385,7 @@ def test_v0_stage_order_collection_and_event_grammar() -> None:
     citations = claims_of(case.events)[0].citations
     assert len(citations) == 1
     assert citations[0].source is CitationSource.generator
-    assert citations[0].display == "Điều 1, Phạm vi điều chỉnh (01/2020/QH14)"
+    assert citations[0].display == "Điều 1 · Luật TN 2020"
     assert not gaps_of(case.events)
 
 
@@ -526,7 +527,7 @@ def test_coverage_requires_an_answer_claim_with_a_context_citation(second_claim)
     assert final.answer_status is AnswerStatus.partial
     gaps = gaps_of(case.events)
     assert [(gap.part_id, gap.kind) for gap in gaps] == [("p2", GapKind.part_not_found)]
-    assert gaps[0].text == PIPELINE_VI["refusal"]
+    assert gaps[0].text == COMPOSE_VI["gap_about_topic"].format(topic=VI_QUESTION_2[:-1].lower())
 
 
 def test_zero_covered_parts_is_refused_with_a_gap_per_part() -> None:
@@ -569,7 +570,7 @@ def test_citations_to_budget_dropped_chunks_are_not_context_citations() -> None:
     assert case.result.context_chunk_ids == [small.chunk_id]
     assert case.result.context_overflow is True
     claims = claims_of(case.events)
-    assert claims[0].citations == []
+    assert claims == []
     assert final_of(case.events).answer_status is AnswerStatus.refused
     assert [gap.part_id for gap in gaps_of(case.events)] == ["p1"]
 
@@ -807,7 +808,7 @@ def test_empty_article_ids_do_not_break_retrieved_or_citations() -> None:
 
     retrieved = next(event for event in case.events if event.type == "retrieved")
     assert retrieved.articles[0].article_id == ""
-    assert claims_of(case.events)[0].citations == []
+    assert claims_of(case.events) == []
     debug = next(event for event in case.events if event.type == "debug")
     assert debug.chunks[0].article_ids == []
 
@@ -972,7 +973,8 @@ def test_zero_hits_refuses_without_calling_generate() -> None:
     retrieved = next(event for event in case.events if event.type == "retrieved")
     assert retrieved.articles == []
     assert [gap.part_id for gap in gaps_of(case.events)] == ["p1", "p2"]
-    assert all(gap.text == PIPELINE_VI["refusal"] for gap in gaps_of(case.events))
+    assert [gap.text for gap in gaps_of(case.events)] == [
+        COMPOSE_VI["gap_about_topic"].format(topic=topic_for(part, {})) for part in case.result.parts]
     assert generate_calls(generator) == 0
     assert "generate" not in case.result.stages
 
@@ -1097,7 +1099,7 @@ def test_final_trust_summary_mapping_is_pinned() -> None:
     fully = run_case(generator=generator, chunks=[chunk])
     assert final_of(fully.events).trust_summary.emoji == "✅"
     assert final_of(fully.events).trust_summary.label == "Đủ căn cứ"
-    assert "đã tra cứu" in final_of(fully.events).trust_summary.text
+    assert final_of(fully.events).trust_summary.text == "Mọi ý dưới đây đều có trong điều luật được trích."
 
     partial = run_case(
         generator=ScriptedGenerator(
@@ -1113,7 +1115,7 @@ def test_final_trust_summary_mapping_is_pinned() -> None:
     assert summary.emoji == "⚠️"
     assert summary.label == "Một phần"
     assert summary.text == (
-        "Một số phần của câu hỏi chưa tìm thấy căn cứ trong văn bản đã tra cứu."
+        f"Có căn cứ về {VI_QUESTION[:-1].lower()}. Chưa tìm thấy quy định về {VI_QUESTION_2[:-1].lower()}."
     )
 
     refused = run_case(
@@ -1405,7 +1407,8 @@ def test_cited_status_contains_only_surviving_claim_citations():
     ), EMPTY_CLAIMS])
     case = run_case(chunks=[expired, dropped],
         index=RecordingIndex([[make_hit(expired), make_hit(dropped)]]), generator=generator)
-    assert case.result.cited_effective_status == {expired.doc_id: EffectiveStatus.replaced_repealed}
+    assert case.result.cited_effective_status == {}
+    assert claims_of(case.events) == []
     assert case.result.dropped_claims == 1
 
 
@@ -1416,7 +1419,7 @@ def test_invalid_cited_dates_skip_status_without_aborting_stream():
         ('p1', 'answer', 'Được hưởng quyền.', [invalid.chunk_id])), EMPTY_CLAIMS])
     case = run_case(chunks=[invalid], generator=generator)
     assert case.result.cited_effective_status == {}
-    assert len(claims_of(case.events)) == 1
+    assert len(claims_of(case.events)) == 0
     assert case.events[-1].type == 'final'
 
 

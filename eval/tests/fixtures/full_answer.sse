@@ -17,7 +17,7 @@ event: status
 data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 6, "type": "status", "step": "check"}
 
 event: claim
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 7, "type": "claim", "claim_id": "c1", "part_id": "p1", "text": "Thời hiệu khởi kiện là ba năm.", "verdict": "grounded", "kind": "answer", "citations": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "doc_id": "00000000-0000-4000-8000-0000000000d1", "law_id": "91/2015/QH13", "article_id": "429", "clause": null, "doc_number": "91/2015/QH13", "effective_date": "2017-01-01", "display": "Điều 429 Bộ luật Dân sự 2015", "version_note": null, "source": "checker"}]}
+data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 7, "type": "claim", "claim_id": "c1", "part_id": "p1", "text": "Thời hiệu khởi kiện là ba năm.", "verdict": "grounded", "kind": "answer", "citations": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "doc_id": "00000000-0000-4000-8000-0000000000d1", "law_id": "91/2015/QH13", "article_id": "429", "clause": null, "doc_number": "91/2015/QH13", "effective_date": "2017-01-01", "display": "Điều 429 Bộ luật Dân sự 2015", "display_accessible": null, "version_note": null, "source": "checker"}]}
 
 event: gap
 data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 8, "type": "gap", "part_id": "p1", "kind": "domain_limited", "text": "Không tìm thấy quy định trong các văn bản đã tra cứu"}

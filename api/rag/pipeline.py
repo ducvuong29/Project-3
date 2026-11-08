@@ -57,10 +57,10 @@ from rag.effective import EffectiveStatus, effective_status_at
 from rag.lang import is_vietnamese
 from rag.messages_vi import MESSAGES_VI, PIPELINE_VI, trust_summary
 from rag.model_ports import Checker, Generator, Reranker
-from rag.status import compute
 from rag.stages.rerank import rerank_parts, RerankOutcome
 from rag.stages.gate import gate
 from rag.stages.ground import DroppedClaim, ResolvedClaim, ground
+from rag.stages.compose import ComposedClaim, compose
 from rag.pipeline_schemas import ClaimDraft, ClaimsOutput, SplitOutput
 from rag.ports import (
     CollectionNotFound,
@@ -168,6 +168,7 @@ class PipelineResult:
     support_out_of_context: int = 0
     dropped_by_ground: list[DroppedClaim] = field(default_factory=list)
     verdicts: dict[str, str] = field(default_factory=dict)
+    dropped_exceptions: int = 0
 
 
 class _Emitter:
@@ -265,7 +266,7 @@ def _citation(chunk: HydratedChunk, clause: str | None = None, source: CitationS
     if not chunk.article_ids:
         return None
     article_id = chunk.article_ids[0]
-    title = chunk.article_title or chunk.title_vi
+    short, accessible = format_citation(chunk, chunk, clause)
     return Citation(
         chunk_id=chunk.chunk_id,
         doc_id=chunk.doc_id,
@@ -273,7 +274,8 @@ def _citation(chunk: HydratedChunk, clause: str | None = None, source: CitationS
         article_id=article_id,
         doc_number=chunk.law_id,
         effective_date=chunk.effective_date,
-        display=format_citation(article_id, title, chunk.law_id),
+        display=short,
+        display_accessible=accessible,
         clause=clause,
         source=source,
     )
@@ -387,6 +389,11 @@ class PipelineRun:
         support_out_of_context = 0
         dropped_by_ground: list[DroppedClaim] = []
         verdicts: dict[str, str] = {}
+        dropped_exceptions = 0
+        composed = None
+        topics: dict[str, str] = {}
+        empty_parts: set[str] = set()
+        insufficient: set[str] = set()
 
         def status(step: Step) -> AskEventStatus:
             nonlocal first_status
@@ -432,6 +439,7 @@ class PipelineRun:
                 support_out_of_context=support_out_of_context,
                 dropped_by_ground=list(dropped_by_ground),
                 verdicts=dict(verdicts),
+                dropped_exceptions=dropped_exceptions,
             )
             if ask.debug:
                 yield emitter.debug(debug_chunks)
@@ -445,10 +453,10 @@ class PipelineRun:
             def build_event(usage: Usage) -> AskEventFinal:
                 return emitter.final(
                     answer_status=answer_status,
-                    trust_summary=trust_summary(
+                    trust_summary=(composed.trust_summary if composed is not None else trust_summary(
                         answer_status, closed_book=config.layout == "none"
-                    ),
-                    suggestions=[],
+                    )),
+                    suggestions=composed.suggestions if composed is not None else [],
                     message_vi=message_vi,
                     corpus_as_of=env.corpus_as_of,
                     degraded=degraded,
@@ -584,6 +592,7 @@ class PipelineRun:
                     Part(part_id=part.part_id, text=part.text)
                     for part in split.value.parts
                 ]
+                topics = {part.part_id: part.topic or "" for part in split.value.parts}
             yield emitter.parts(parts, split_fallback)
         else:
             parts = [Part(part_id="p1", text=ask.question)]
@@ -596,7 +605,7 @@ class PipelineRun:
             if config.layout == "none":
                 calls: list[tuple[str, ClaimKind | None]] = [("claims_closed_book", None)]
             else:
-                calls = [("claims", None)]
+                calls = [("abstain" if config.abstain_prompt else "claims", None)]
                 if config.features.exceptions_prompt:
                     calls.append(("exceptions", ClaimKind.exception))
             generate_start = clock()
@@ -606,7 +615,7 @@ class PipelineRun:
                     load_prompt(name),
                     question=ask.question,
                     documents=documents,
-                    parts=[(part.part_id, part.text) for part in parts],
+                    parts=[(part.part_id, part.text) for part in parts if part.part_id not in empty_parts],
                 )
                 try:
                     outcome = generate_structured(
@@ -627,6 +636,8 @@ class PipelineRun:
                     marks["generate"] = _ms(clock() - generate_start)
                     marks["generate_ttft"] = int(round(first_ttft))
                     return None
+                if config.abstain_prompt:
+                    insufficient.update(part.part_id for part in outcome.value.parts if part.insufficient)
                 drafts.extend(
                     claim
                     if forced_kind is None or claim.kind is forced_kind
@@ -643,43 +654,24 @@ class PipelineRun:
             resolved: list[tuple[str, ClaimDraft, list[Citation], Verdict]],
             context: dict[UUID, HydratedChunk],
         ) -> Iterator[Any]:
-            for _, _, citations, _ in resolved:
-                for citation in citations:
+            nonlocal composed, dropped_exceptions
+            composed = compose(parts, [ComposedClaim(*row) for row in resolved], context,
+                               question_date=ask.question_date, mode=config.grounding,
+                               dropped=dropped_by_ground, empty_parts=empty_parts,
+                               insufficient=insufficient, domain=ask.domain, topics=topics,
+                               closed_book=config.layout == "none")
+            dropped_exceptions = composed.dropped_exceptions
+            for row in composed.claims:
+                for citation in row.citations:
                     chunk = context[citation.chunk_id]
-                    try:
-                        cited_effective_status[chunk.doc_id] = effective_status_at(
-                            chunk.effective_date, chunk.expiry_date, ask.question_date
-                        )
-                    except ValueError:
-                        continue
-            covered: set[str] = set()
-            emitted_claims = []
-            emitted_gaps = []
-            for claim_id, draft, citations, verdict in resolved:
-                if draft.kind is ClaimKind.answer and (
-                    config.layout == "none" or citations
-                ):
-                    covered.add(draft.part_id)
-                claim = emitter.claim(
-                    claim_id=claim_id,
-                    part_id=draft.part_id,
-                    text=draft.text,
-                    kind=draft.kind,
-                    citations=citations,
-                    verdict=verdict,
-                )
-                emitted_claims.append(claim)
-                yield claim
-            uncovered = [part for part in parts if part.part_id not in covered]
-            for part in uncovered:
-                gap_event = emitter.gap(
-                    part_id=part.part_id,
-                    kind=GapKind.part_not_found,
-                    text=PIPELINE_VI["refusal"],
-                )
-                emitted_gaps.append(gap_event)
-                yield gap_event
-            return compute(parts, emitted_claims, emitted_gaps)
+                    cited_effective_status[chunk.doc_id] = effective_status_at(
+                        chunk.effective_date, chunk.expiry_date, ask.question_date)
+                yield emitter.claim(claim_id=row.claim_id, part_id=row.part_id,
+                                    text=row.draft.text, kind=row.kind,
+                                    citations=row.citations, verdict=row.verdict)
+            for gap in composed.gaps:
+                yield emitter.gap(part_id=gap.part_id, kind=gap.kind, text=gap.text)
+            return composed.answer_status
 
         # closed book (B0): no retrieve/hydrate/context ------------------------
         if config.layout == "none":
@@ -860,6 +852,9 @@ class PipelineRun:
         ]
         debug_chunks = _debug_chunks(hydrated_hits)
 
+        empty_parts = {part.part_id for part in parts
+                       if not any(hit.chunk_id in fetched for hit in part_hits.get(part.part_id, []))}
+
         if ask.stop_after == StopAfter.retrieve:
             compose_start = clock()
             yield emitter.retrieved(_retrieved_articles(chunk for _, chunk in hydrated_hits))
@@ -887,10 +882,8 @@ class PipelineRun:
             marks["gate"] = _ms(clock() - gate_start)
             if gate_outcome == "refused":
                 compose_start = clock()
-                gaps = [emitter.gap(part_id=part.part_id, kind=GapKind.part_not_found,
-                                    text=PIPELINE_VI["refusal"]) for part in parts]
-                yield from gaps
-                yield from finish(compose_start, final_event(compute(parts, [], gaps)))
+                answer_status = yield from emit_claims([], {})
+                yield from finish(compose_start, final_event(answer_status))
                 return
 
         # context --------------------------------------------------------------
@@ -917,10 +910,8 @@ class PipelineRun:
 
         if not context_chunks:
             compose_start = clock()
-            gaps = [emitter.gap(part_id=part.part_id, kind=GapKind.part_not_found,
-                                text=PIPELINE_VI["refusal"]) for part in parts]
-            yield from gaps
-            yield from finish(compose_start, final_event(compute(parts, [], gaps)))
+            answer_status = yield from emit_claims([], {})
+            yield from finish(compose_start, final_event(answer_status))
             return
 
         # generate -------------------------------------------------------------
@@ -948,6 +939,7 @@ class PipelineRun:
         resolved, dropped_claims = _resolve_claims(drafts, parts, context)
         rows = [(f"c{index}", draft, citations, Verdict.unchecked)
                 for index, (draft, citations) in enumerate(resolved, start=1)]
+        rows = [row for row in rows if row[1].part_id not in empty_parts]
         if config.grounding != "off" and rows:
             stages.append("ground")
             yield status(Step.check)
@@ -973,7 +965,7 @@ class PipelineRun:
             support_out_of_context = checked.support_out_of_context
             dropped_by_ground = checked.dropped
             verdicts = {row.claim.claim_id: row.verdict.value for row in checked.results}
-            selected = checked.results if config.grounding == "observe" else checked.grounded
+            selected = checked.results
             rows = []
             for row in selected:
                 citations = [citation for key in row.support_chunk_ids

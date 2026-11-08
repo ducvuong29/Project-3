@@ -78,16 +78,24 @@ PIPELINE_VI: dict[str, str] = {
     "corpus_mismatch": "Phiên bản dữ liệu này chưa được hỗ trợ.",
 }
 
+COMPOSE_VI: dict[str, str] = {
+    "domain_limited": "Câu trả lời chỉ dựa trên các văn bản trong lĩnh vực đã chọn.",
+    "pages_unindexed": "{N} trang của tài liệu này chưa được lập chỉ mục",
+    "gap_about_topic": "Không tìm thấy quy định trong các văn bản đã tra cứu về {topic}.",
+    "suggestion": "Nên hỏi: luật sư hoặc cơ quan nhà nước có thẩm quyền.",
+    "topic_separator": ", ",
+}
+
 _TRUST_VI: dict[AnswerStatus | None, tuple[str, str, str]] = {
     AnswerStatus.fully: (
         "✅",
         "Đủ căn cứ",
-        "Mọi phần của câu hỏi đều có căn cứ trong văn bản đã tra cứu.",
+        "Mọi ý dưới đây đều có trong điều luật được trích.",
     ),
     AnswerStatus.partial: (
         "⚠️",
         "Một phần",
-        "Một số phần của câu hỏi chưa tìm thấy căn cứ trong văn bản đã tra cứu.",
+        "Có căn cứ về {found}. Chưa tìm thấy quy định về {missing}.",
     ),
     AnswerStatus.refused: ("❌", "Không đủ căn cứ", PIPELINE_VI["refusal"]),
     None: ("ℹ️", "Chưa có kết quả", "Chưa có kết quả trả lời."),
@@ -117,7 +125,8 @@ _TRUST_CLOSED_BOOK_VI: dict[AnswerStatus | None, tuple[str, str, str]] = {
 
 
 def trust_summary(
-    status: AnswerStatus | None, *, closed_book: bool = False
+    status: AnswerStatus | None, *, closed_book: bool = False,
+    found: str = "", missing: str = ""
 ) -> TrustSummary:
     """The ✅/⚠️/❌ summary for an interim answer status (``None`` is neutral).
 
@@ -127,4 +136,4 @@ def trust_summary(
     emoji, label, text = (
         _TRUST_CLOSED_BOOK_VI if closed_book else _TRUST_VI
     )[status]
-    return TrustSummary(emoji=emoji, label=label, text=text)
+    return TrustSummary(emoji=emoji, label=label, text=text.format(found=found, missing=missing))

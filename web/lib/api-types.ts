@@ -516,6 +516,11 @@ export interface components {
             /** Display */
             display: string;
             /**
+             * Display Accessible
+             * @default null
+             */
+            display_accessible: string | null;
+            /**
              * Doc Id
              * Format: uuid
              */

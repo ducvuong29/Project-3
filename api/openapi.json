@@ -753,6 +753,18 @@
             "title": "Display",
             "type": "string"
           },
+          "display_accessible": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Display Accessible"
+          },
           "doc_id": {
             "format": "uuid",
             "title": "Doc Id",

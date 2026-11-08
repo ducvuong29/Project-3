@@ -9,19 +9,20 @@ from rag.contracts import CitationSource, ErrorCode, Step, Verdict
 from rag.model_ports import TokenUsage
 from test_ground_stage import batch
 from test_pipeline import (EMPTY_CLAIMS, SPLIT_TWO, ScriptedGenerator, claims_json,
-                           claims_of, final_of, gaps_of, make_chunk, make_config, run_case)
+                           claims_of, final_of, gaps_of, make_chunk, make_config, make_hit, RecordingIndex, run_case)
 
 
 def run_ground(mode="observe", checker=None, *, chunk=None, empty=False, preset=None):
     chunk = chunk or make_chunk()
     drafts = EMPTY_CLAIMS if empty else claims_json(
-        ("p1", "answer", "first", []), ("p2", "answer", "second", [chunk.chunk_id]),
-        ("p1", "exception", "third", []), ("p9", "answer", "unknown", []),
-        ("p1", "answer", "first", []))
+        ("p1", "answer", "first", [chunk.chunk_id]), ("p2", "answer", "second", [chunk.chunk_id]),
+        ("p1", "exception", "third", [chunk.chunk_id]), ("p9", "answer", "unknown", []),
+        ("p1", "answer", "first", [chunk.chunk_id]))
     checker = checker or FakeChecker([batch(("c1", "grounded", [chunk.chunk_id]),
-        ("c2", "unsupported", []), ("c3", "grounded", [chunk.chunk_id]))])
+        ("c2", "unsupported", [chunk.chunk_id]), ("c3", "grounded", [chunk.chunk_id]))])
     config = make_config(preset) if preset is not None else make_config("V3", grounding=mode)
     case = run_case(config=config, chunks=[chunk], checker=checker,
+                    index=RecordingIndex([[make_hit(chunk)], [make_hit(chunk)]]),
                     generator=ScriptedGenerator([SPLIT_TWO, drafts, EMPTY_CLAIMS]))
     return case, checker
 
@@ -48,14 +49,14 @@ def test_mode_controls_grounding_and_stable_ids(mode, ids):
     assert case.result.dropped_claims == 1
     assert case.result.verdicts == {"c1": "grounded", "c2": "unsupported", "c3": "grounded"}
     assert all(c.source == CitationSource.checker and c.clause == "khoản 2" for row in claims for c in row.citations)
-    assert claims[0].citations  # Generator had no hint.
+    assert claims[0].citations
     if mode == "observe":
-        assert claims[1].verdict == Verdict.unsupported and claims[1].citations == []
+        assert claims[1].verdict == Verdict.unsupported and claims[1].citations
     else:
         assert all(row.verdict == Verdict.grounded for row in claims)
         assert [(row.claim_id, row.reason) for row in case.result.dropped_by_ground] == [("c2", "unsupported")]
-    assert [gap.part_id for gap in gaps_of(case.events)] == ["p2"]
-    assert final_of(case.events).answer_status.value == "partial"
+    assert [gap.part_id for gap in gaps_of(case.events)] == ([] if mode == "observe" else ["p2"])
+    assert final_of(case.events).answer_status.value == ("fully" if mode == "observe" else "partial")
     assert case.result.timings.ground > 0
     assert case.result.stages.index("generate") < case.result.stages.index("ground") < case.result.stages.index("compose")
     assert next(e for e in case.events if e.type == "status" and e.step == Step.check).seq < claims[0].seq
@@ -94,7 +95,7 @@ def test_checker_failure_is_terminal_without_claims_or_verdicts(kind):
 
 def test_bad_schema_then_good_records_retry_usage_without_parse_failure():
     chunk = make_chunk()
-    raw = batch(("c1", "grounded", [chunk.chunk_id]), ("c2", "contradicted", []), ("c3", "grounded", [chunk.chunk_id]))
+    raw = batch(("c1", "grounded", [chunk.chunk_id]), ("c2", "contradicted", [chunk.chunk_id]), ("c3", "grounded", [chunk.chunk_id]))
     checker = FakeChecker(["bad", raw], usage=[TokenUsage(prompt_tokens=2)] * 2)
     case, _ = run_ground(checker=checker, chunk=chunk)
     assert checker.calls == 2 and case.result.parse_failures == {}
@@ -113,14 +114,15 @@ def test_enforce_articleless_chunk_is_no_support_and_preserves_gap():
     case, _ = run_ground("enforce", chunk=chunk)
     assert not claims_of(case.events)
     assert [row.reason for row in case.result.dropped_by_ground] == ["no_support", "unsupported", "no_support"]
-    assert all(gap.kind.value == "part_not_found" for gap in gaps_of(case.events))
+    assert [(gap.part_id, gap.kind.value) for gap in gaps_of(case.events)] == [("p1", "claim_dropped"), ("p2", "claim_dropped")]
+    assert case.result.dropped_exceptions == 1
 
 
 def test_foreign_support_is_counted_and_only_context_citation_is_emitted():
     chunk = make_chunk()
     checker = FakeChecker([batch(
         ("c1", "grounded", [chunk.chunk_id, uuid4()]),
-        ("c2", "unsupported", []), ("c3", "grounded", [chunk.chunk_id]))])
+        ("c2", "unsupported", [chunk.chunk_id]), ("c3", "grounded", [chunk.chunk_id]))])
     case, _ = run_ground(checker=checker, chunk=chunk)
     assert checker.calls == 1
     assert case.result.support_out_of_context == 1
