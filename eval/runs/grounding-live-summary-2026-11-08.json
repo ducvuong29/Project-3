@@ -1,0 +1,168 @@
+{
+  "requests": 40,
+  "complete": true,
+  "all_http_200": true,
+  "all_valid_final": true,
+  "degraded": 0,
+  "paired_outcomes": {
+    "matched": 8,
+    "draft_nondeterminism": 12
+  },
+  "matched_claims": 69,
+  "v5a_emitted_citations": 89,
+  "v5a_emitted_out_of_context": 0,
+  "by_rung": {
+    "V3": {
+      "n": 20,
+      "claims": 100,
+      "verdicts": {
+        "unchecked": 100
+      },
+      "answer_status": {
+        "fully": 17,
+        "partial": 3
+      },
+      "tokens": {
+        "split_prompt": 7227,
+        "split_completion": 2614,
+        "generate_prompt": 91508,
+        "generate_completion": 14487,
+        "ground_prompt": 0,
+        "ground_completion": 0
+      },
+      "parse_failures": {},
+      "ground_ms": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "total_ms": {
+        "p50": 11053,
+        "p95": 20983
+      }
+    },
+    "V5a": {
+      "n": 20,
+      "claims": 96,
+      "verdicts": {
+        "grounded": 89,
+        "unsupported": 7
+      },
+      "answer_status": {
+        "fully": 15,
+        "partial": 5
+      },
+      "tokens": {
+        "split_prompt": 7227,
+        "split_completion": 2234,
+        "generate_prompt": 89460,
+        "generate_completion": 14373,
+        "ground_prompt": 41295,
+        "ground_completion": 4849
+      },
+      "parse_failures": {},
+      "ground_ms": {
+        "p50": 2063,
+        "p95": 3474,
+        "max": 4633
+      },
+      "total_ms": {
+        "p50": 13124,
+        "p95": 22316
+      }
+    }
+  },
+  "date": "2026-11-08",
+  "git_commit": "ba49e5eb36a9a1f2049a7231bd781a49985b6086",
+  "source": {
+    "git_blob_sha1": "17f0a26307a777866c10e1bf893f785ca27526ef",
+    "path": "work/questions/eval_v2/dev.json"
+  },
+  "model": "gpt-5.4-nano",
+  "synthetic_smoke_passed": true,
+  "http_smoke_passed": true,
+  "qualitative_review": {
+    "method": "Targeted non-blinded agent inspection, not independent gold or an accuracy estimate.",
+    "items": [
+      {
+        "id": "civ-cmp-004",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "assessment": "grounded_consistent",
+        "basis": "Claims match canonical fulltext verbatim after NFC/whitespace normalization and cite matching articles."
+      },
+      {
+        "id": "e1-001",
+        "claim_ids": [
+          "c4"
+        ],
+        "assessment": "unsupported_consistent_with_strict_contract",
+        "basis": "Case facts/application absent from statute context."
+      },
+      {
+        "id": "v2-par-029",
+        "claim_ids": [
+          "c2"
+        ],
+        "assessment": "unsupported_consistent_with_strict_contract",
+        "basis": "Case-specific numeric facts absent from statute context."
+      },
+      {
+        "id": "civ-ev-013",
+        "claim_ids": [
+          "c1"
+        ],
+        "assessment": "unsupported_consistent_with_strict_contract",
+        "basis": "Case facts absent from statute context."
+      },
+      {
+        "id": "e1-002",
+        "claim_ids": [
+          "c5"
+        ],
+        "assessment": "candidate_false_negative_and_instability",
+        "basis": "Exception reference explicit in context; replay changed unsupported to grounded. Scope abbreviation needs adjudication."
+      },
+      {
+        "id": "civ-ev-013",
+        "claim_ids": [
+          "c5"
+        ],
+        "assessment": "repeatable_candidate_false_negative",
+        "basis": "Close restatement of explicit clause, omitting parallel conjunct; replay remained unsupported. Needs adjudication."
+      },
+      {
+        "id": "w1-un-os-06",
+        "claim_ids": [
+          "c4"
+        ],
+        "assessment": "scope_omission_or_false_negative",
+        "basis": "Abbreviation appears in context but omits task-specific purpose; needs adjudication."
+      }
+    ]
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "basis": "Measured tokens, repo prices.yaml snapshot, cache-miss upper bound, Sunday off_peak DeepSeek; not billed spend.",
+    "paired_llm_usd": 0.06385835,
+    "paired_checker_usd": 0.01432025,
+    "smokes_and_replays_llm_usd": 0.00317835,
+    "all_llm_usd": 0.06703669999999999,
+    "excludes": [
+      "embedding",
+      "rerank",
+      "infrastructure"
+    ]
+  },
+  "request_elapsed_seconds_sum": 567.622,
+  "backend_stopped": true,
+  "limitations": [
+    "No independent precision/recall or false-positive estimate.",
+    "No live V5b/prod ask; enforce covered offline only.",
+    "Raw foreign-ID predictions and exact retry counts not exposed in SSE.",
+    "Replay uses captured drafts/context IDs with current source chunks reconstructed.",
+    "Published artifacts exclude all question/claim/evidence text; ALQAC items ID-only."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-08",
+  "git_commit": "ba49e5eb36a9a1f2049a7231bd781a49985b6086",
+  "model": "gpt-5.4-nano",
+  "synthetic_evidence": true,
+  "verdicts": [
+    {
+      "claim_id": "c1",
+      "verdict": "grounded",
+      "support_chunk_ids": [
+        "13d55508-c0d0-4415-b734-60f34f698f46"
+      ],
+      "clause": null
+    },
+    {
+      "claim_id": "c2",
+      "verdict": "contradicted",
+      "support_chunk_ids": [],
+      "clause": null
+    },
+    {
+      "claim_id": "c3",
+      "verdict": "unsupported",
+      "support_chunk_ids": [],
+      "clause": null
+    }
+  ],
+  "expected_verdicts": {
+    "c1": "grounded",
+    "c2": "contradicted",
+    "c3": "unsupported"
+  },
+  "passed": true,
+  "usage": {
+    "prompt_tokens": 694,
+    "completion_tokens": 102,
+    "total_tokens": 796
+  },
+  "elapsed_s": 3.083
+}

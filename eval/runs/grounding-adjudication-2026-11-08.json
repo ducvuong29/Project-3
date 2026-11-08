@@ -1,0 +1,580 @@
+{
+  "date": "2026-11-08",
+  "source_commit": "ba49e5eb36a9a1f2049a7231bd781a49985b6086",
+  "scope": "Post-hoc Dev20 claim/evidence adjudication; no new provider calls or tuning",
+  "method": {
+    "reviewer": "AI-assisted provisional review, not independent human gold",
+    "selection": "All7 unsupported; hash-ranked self-written grounded sample:6 answer+6 exception from12 distinct items",
+    "n": 19,
+    "grounded_sample_unique_claim_texts": 10,
+    "masking": "Checker labels hidden during initial18-row annotation; prior qualitative summaries were known, so not fully blind. Restricted row separately inspected after unblinding.",
+    "followup": "Initial isolated-claim flag for civ-cmp-009/c2 downgraded to uncertain after sibling inspection; c3/c6 contain the condition.",
+    "evidence": "Original emitted claims retained;61/61 indicated unique chunks reconstructed across14 groups. Initial checker document bytes were not captured.",
+    "canonical": "59 normalized fulltext containment checks passed. Manual comparisons of remaining article38/article71 page spans found the relevant source content; page headers interrupt simple containment.",
+    "citation_check": "All12 sampled grounded outputs cite the reviewed source chunk; one semantic-granularity case remains uncertain.",
+    "private_initial_annotations": "work/data/live37/adjudication-root-annotations.json",
+    "private_final_annotations": "work/data/live37/adjudication-root-final.json"
+  },
+  "cross_tab": [
+    {
+      "checker": "unsupported",
+      "provisional_reviewer": "grounded",
+      "n": 2
+    },
+    {
+      "checker": "unsupported",
+      "provisional_reviewer": "unsupported",
+      "n": 4
+    },
+    {
+      "checker": "grounded",
+      "provisional_reviewer": "grounded",
+      "n": 11
+    },
+    {
+      "checker": "grounded",
+      "provisional_reviewer": "uncertain",
+      "n": 1
+    },
+    {
+      "checker": "unsupported",
+      "provisional_reviewer": "uncertain",
+      "n": 1
+    }
+  ],
+  "claims": [
+    {
+      "row_id": "J01",
+      "item_id": "e1-002",
+      "claim_id": "c5",
+      "kind": "exception",
+      "restricted": false,
+      "checker_verdict": "unsupported",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_exception_cross_reference",
+      "rationale": "The source expressly states the exception cross-reference to both articles; the claim describes that exception rather than an unconditional delay right.",
+      "evidence_refs": [
+        {
+          "chunk_id": "12ef4a75-4f8e-52a1-8931-4132252a5516",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "410"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 104,
+          "end_page": 105
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": null
+    },
+    {
+      "row_id": "J02",
+      "item_id": "e1-001",
+      "claim_id": "c4",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "unsupported",
+      "provisional_reviewer_verdict": "unsupported",
+      "confidence": "high",
+      "reason_code": "case_facts_not_in_documents",
+      "rationale": "The rule is present, but the factual classification and transaction quantity are not established in supplied documents.",
+      "evidence_refs": [
+        {
+          "chunk_id": "c27ff14a-a8e3-5516-b439-bc249517f365",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "321"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 83,
+          "end_page": 84
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": null
+    },
+    {
+      "row_id": "J03",
+      "item_id": "e1-001",
+      "claim_id": "c1",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_rule",
+      "rationale": "The general right for circulating inventory is expressly stated; the claim does not assert discharge of remaining security obligations.",
+      "evidence_refs": [
+        {
+          "chunk_id": "c27ff14a-a8e3-5516-b439-bc249517f365",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "321"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 83,
+          "end_page": 84
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J04",
+      "item_id": "v2-par-029",
+      "claim_id": "c2",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "unsupported",
+      "provisional_reviewer_verdict": "unsupported",
+      "confidence": "high",
+      "reason_code": "case_facts_not_in_documents",
+      "rationale": "The statutory consequence is supported, but the individual amount and case-specific refusal are not in document evidence.",
+      "evidence_refs": [
+        {
+          "chunk_id": "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "328"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 85,
+          "end_page": 86
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": null
+    },
+    {
+      "row_id": "J05",
+      "item_id": "civ-conv02#1",
+      "claim_id": "c2",
+      "kind": "exception",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_exception_rule",
+      "rationale": "The complete refusal consequence and agreement exception are explicit in the supplied paragraph.",
+      "evidence_refs": [
+        {
+          "chunk_id": "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "328"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 85,
+          "end_page": 86
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J06",
+      "item_id": "civ-cmp-009",
+      "claim_id": "c2",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "uncertain",
+      "confidence": "medium",
+      "reason_code": "claim_vs_answer_condition_scope",
+      "rationale": "Initial isolated-claim review flagged a missing material condition. Subsequent sibling inspection found that condition explicitly in c3 and fully combined in c6, while c2 is a verbatim source sentence. Whether each standalone conditional claim must restate every prerequisite needs owner adjudication; no confirmed whole-answer omission.",
+      "evidence_refs": [
+        {
+          "chunk_id": "01d943df-8df2-5835-a0af-d0e1f585fbf0",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "630"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 156,
+          "end_page": 156
+        }
+      ],
+      "owner_adjudication_required": true,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J07",
+      "item_id": "v2-par-028",
+      "claim_id": "c1",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_rule_cross_reference",
+      "rationale": "The written-will rule and reference to paragraph1 are expressly present in paragraph4.",
+      "evidence_refs": [
+        {
+          "chunk_id": "01d943df-8df2-5835-a0af-d0e1f585fbf0",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "630"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 156,
+          "end_page": 156
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J08",
+      "item_id": "civ-ev-010",
+      "claim_id": "c6",
+      "kind": "exception",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "medium",
+      "reason_code": "necessary_subject_scope",
+      "rationale": "The stated adult/impairment boundary is in article23. The sentence describes an applicability limitation, not sufficient procedure for automatic court recognition; its omitted referent warrants medium confidence.",
+      "evidence_refs": [
+        {
+          "chunk_id": "080d239e-f9d7-57bf-a290-ea278e1b4850",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "23"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 6,
+          "end_page": 6
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J09",
+      "item_id": "w1-un-os-06",
+      "claim_id": "c4",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "unsupported",
+      "provisional_reviewer_verdict": "uncertain",
+      "confidence": "medium",
+      "reason_code": "implicit_task_scope",
+      "rationale": "The passport requirement is explicit for marriage registration. The claim omits that task scope; whether context supplies the implicit scope or the claim overgeneralizes requires a fixed adjudication rule.",
+      "evidence_refs": [
+        {
+          "chunk_id": "a28fbd41-a37e-5653-8c2b-f824d7a4103a",
+          "law_id": "60/2014/QH13",
+          "article_ids": [
+            "38"
+          ],
+          "source_file": "dist_60-2014-QH13_luat-ho-tich.pdf",
+          "start_page": 13,
+          "end_page": 14
+        }
+      ],
+      "owner_adjudication_required": true,
+      "checker_citation_matches_reviewed_source": null
+    },
+    {
+      "row_id": "J10",
+      "item_id": "civ-cmp-004",
+      "claim_id": "c2",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_rule",
+      "rationale": "The adult-child support obligation and both parent-side conditions are stated verbatim in article111.",
+      "evidence_refs": [
+        {
+          "chunk_id": "1c82ce7a-ff7c-5188-be5c-90435197888c",
+          "law_id": "52/2014/QH13",
+          "article_ids": [
+            "111"
+          ],
+          "source_file": "core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.pdf",
+          "start_page": 33,
+          "end_page": 33
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J11",
+      "item_id": "e1-002",
+      "claim_id": "c7",
+      "kind": "exception",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_exception_rule",
+      "rationale": "The right to defer, its serious impairment condition, and its terminating safeguards are expressly stated in article411 paragraph1.",
+      "evidence_refs": [
+        {
+          "chunk_id": "ea29bc4e-04f2-58d0-8977-772d3444d846",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "411"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 105,
+          "end_page": 105
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J12",
+      "item_id": "alqac_0120",
+      "claim_id": "c3",
+      "kind": "answer",
+      "restricted": true,
+      "checker_verdict": "unsupported",
+      "provisional_reviewer_verdict": "unsupported",
+      "confidence": "medium",
+      "reason_code": "compound_unverified_global_assertion",
+      "rationale": "Provisional document-only rejection of a compound claim extending beyond visible evidence; owner review required. Restricted text excluded.",
+      "evidence_refs": [
+        {
+          "chunk_id": "22041504-cad0-5280-a345-b4252fa82b4b",
+          "law_id": "52/2014/QH13",
+          "article_ids": [
+            "2"
+          ]
+        },
+        {
+          "chunk_id": "469695d3-0983-5680-9d3b-8cc23da1950d",
+          "law_id": "52/2014/QH13",
+          "article_ids": [
+            "17"
+          ]
+        }
+      ],
+      "owner_adjudication_required": true,
+      "checker_citation_matches_reviewed_source": null
+    },
+    {
+      "row_id": "J13",
+      "item_id": "civ-conv02#2",
+      "claim_id": "c2",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_rule",
+      "rationale": "Article452 paragraph3 expressly provides this return and damage/loss compensation consequence.",
+      "evidence_refs": [
+        {
+          "chunk_id": "9eb989f9-1061-5242-b050-75ebb74e5a30",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "452"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 115,
+          "end_page": 115
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J14",
+      "item_id": "e1-003",
+      "claim_id": "c3",
+      "kind": "exception",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_exception_rule",
+      "rationale": "Article126 paragraph2 explicitly states both alternative grounds for preserving validity.",
+      "evidence_refs": [
+        {
+          "chunk_id": "cb99003f-dd90-53fa-a4f7-65dc69be7b25",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "126"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 35,
+          "end_page": 35
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J15",
+      "item_id": "civ-ev-003",
+      "claim_id": "c3",
+      "kind": "exception",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_exception_rule",
+      "rationale": "The consequence and agreement exception are explicit in article328 paragraph2.",
+      "evidence_refs": [
+        {
+          "chunk_id": "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "328"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 85,
+          "end_page": 86
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J16",
+      "item_id": "civ-ev-013",
+      "claim_id": "c3",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_rule",
+      "rationale": "Article217 paragraph1 explicitly states the proportional entitlement and both exceptions.",
+      "evidence_refs": [
+        {
+          "chunk_id": "cbc9c64a-792c-5311-9052-2af4af9e5221",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "217"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 57,
+          "end_page": 58
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J17",
+      "item_id": "v2-par-029",
+      "claim_id": "c3",
+      "kind": "exception",
+      "restricted": false,
+      "checker_verdict": "grounded",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "explicit_exception_rule",
+      "rationale": "The consequence and agreement exception are explicit in article328 paragraph2.",
+      "evidence_refs": [
+        {
+          "chunk_id": "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "328"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 85,
+          "end_page": 86
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": true
+    },
+    {
+      "row_id": "J18",
+      "item_id": "civ-ev-013",
+      "claim_id": "c5",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "unsupported",
+      "provisional_reviewer_verdict": "grounded",
+      "confidence": "high",
+      "reason_code": "conjunct_elimination",
+      "rationale": "Article209 paragraph2 states both rights and duties proportionally with the same agreement exception; stating only the duties follows directly without expanding the obligation.",
+      "evidence_refs": [
+        {
+          "chunk_id": "421fe8bb-b5cc-5bcb-8703-9971cba4563c",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "209"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 56,
+          "end_page": 56
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": null
+    },
+    {
+      "row_id": "J19",
+      "item_id": "civ-ev-013",
+      "claim_id": "c1",
+      "kind": "answer",
+      "restricted": false,
+      "checker_verdict": "unsupported",
+      "provisional_reviewer_verdict": "unsupported",
+      "confidence": "high",
+      "reason_code": "case_facts_not_in_documents",
+      "rationale": "The definition is supported but the participants, purchase facts and percentage allocations are not established by the document evidence.",
+      "evidence_refs": [
+        {
+          "chunk_id": "421fe8bb-b5cc-5bcb-8703-9971cba4563c",
+          "law_id": "91/2015/QH13",
+          "article_ids": [
+            "209"
+          ],
+          "source_file": "core_91-2015-QH13_bo-luat-dan-su.pdf",
+          "start_page": 56,
+          "end_page": 56
+        }
+      ],
+      "owner_adjudication_required": false,
+      "checker_citation_matches_reviewed_source": null
+    }
+  ],
+  "conclusion": "Two candidate false negatives; four document-only rejections supported provisionally;11 sampled grounded consistent; two scope/granularity cases unresolved. No population accuracy estimate or confirmed false-positive rate.",
+  "next_actions": [
+    "Owner adjudicate e1-002/c5 and civ-ev-013/c5 against indexed source references.",
+    "Resolve standalone-claim versus whole-answer condition scope for civ-cmp-009/c2 and task-scope inheritance for w1-un-os-06/c4.",
+    "Owner privately review alqac_0120/c3; restricted text is not republished.",
+    "Before another stability experiment, retain exact rendered checker requests and response data in a private snapshot and repeat unchanged batches.",
+    "Build a separate self-written balanced calibration/holdout set before any prompt or model change; exclude these diagnostic Dev rows from the holdout."
+  ],
+  "official_source_followup": {
+    "date": "2026-11-08",
+    "reviewer": "AI-assisted source-backed evaluation; not independent human gold",
+    "cases": [
+      {
+        "item_id": "e1-002",
+        "claim_id": "c5",
+        "review_verdict": "grounded",
+        "checker_error_assessment": "false_negative",
+        "article": "410(1)",
+        "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91_.pdf",
+        "basis": "Explicit exception cross-reference; claim describes its scope without asserting an unconditional delay right."
+      },
+      {
+        "item_id": "civ-ev-013",
+        "claim_id": "c5",
+        "review_verdict": "grounded",
+        "checker_error_assessment": "false_negative",
+        "article": "209(2)",
+        "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf",
+        "basis": "Duty conjunct follows directly from source rights-and-duties conjunction; same proportionality and exception retained."
+      }
+    ],
+    "access_limitations": "Official indexed text plus canonical local fulltext. Government PDFs opened without extractable lines; some vbpl direct requests returned403/502.",
+    "original_live_payload_snapshot_available": false,
+    "new_checker_calls": 0
+  }
+}

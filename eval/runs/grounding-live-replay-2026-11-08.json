@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-08",
+  "git_commit": "ba49e5eb36a9a1f2049a7231bd781a49985b6086",
+  "replays": [
+    {
+      "id": "e1-002",
+      "same_resolved_drafts": true,
+      "same_context_ids": true,
+      "parse_failure": false,
+      "before": {
+        "c1": "grounded",
+        "c2": "grounded",
+        "c3": "grounded",
+        "c4": "grounded",
+        "c5": "unsupported",
+        "c6": "grounded",
+        "c7": "grounded"
+      },
+      "after": {
+        "c1": "grounded",
+        "c2": "grounded",
+        "c3": "grounded",
+        "c4": "grounded",
+        "c5": "grounded",
+        "c6": "grounded",
+        "c7": "grounded"
+      },
+      "changed_claim_ids": [
+        "c5"
+      ],
+      "usage": {
+        "prompt_tokens": 2065,
+        "completion_tokens": 367,
+        "total_tokens": 2432
+      },
+      "elapsed_s": 3.205
+    },
+    {
+      "id": "civ-ev-013",
+      "same_resolved_drafts": true,
+      "same_context_ids": true,
+      "parse_failure": false,
+      "before": {
+        "c1": "unsupported",
+        "c2": "grounded",
+        "c3": "grounded",
+        "c4": "grounded",
+        "c5": "unsupported",
+        "c6": "grounded",
+        "c7": "grounded"
+      },
+      "after": {
+        "c1": "unsupported",
+        "c2": "grounded",
+        "c3": "grounded",
+        "c4": "grounded",
+        "c5": "unsupported",
+        "c6": "grounded",
+        "c7": "grounded"
+      },
+      "changed_claim_ids": [],
+      "usage": {
+        "prompt_tokens": 1967,
+        "completion_tokens": 300,
+        "total_tokens": 2267
+      },
+      "elapsed_s": 2.371
+    }
+  ],
+  "note": "Diagnostic replays only; excluded from Dev20 distribution and paired diff."
+}
