@@ -1,7 +1,8 @@
-"""OpenAI embeddings adapter for the ``Embedder`` port (httpx only; no OpenAI SDK).
+"""OpenAI-compatible embeddings adapter for the ``Embedder`` port (httpx only; no SDK).
 
 Calls ``{base_url}/embeddings`` with the configured ``model`` and ``dimensions``
-(``text-embedding-3-large`` at 1024 is the owner-pinned temporary model, 2026-10-26).
+(``Qwen/Qwen3-Embedding-8B`` at 1024 on DeepInfra is the pin since 2026-11-08; OpenAI and
+DeepInfra share this wire format, so each provider is one ``connect`` function).
 ``OPENAI_BASE_URL`` is env-only because the strict models config rejects unknown keys.
 Every transport, rate-limit and API failure is :class:`EmbedderUnavailable`, so
 ``run_embed``'s existing three-attempt contract turns it into ``embed_failed``.
@@ -29,6 +30,17 @@ def connect(environ: Mapping[str, str], config: EmbeddingConfig) -> "OpenAIEmbed
         raise ValueError("OPENAI_API_KEY is not set")
     base_url = (environ.get("OPENAI_BASE_URL") or "").strip() or DEFAULT_BASE_URL
     return OpenAIEmbedder(config, api_key, base_url=base_url)
+
+
+DEEPINFRA_BASE_URL = "https://api.deepinfra.com/v1/openai"
+
+
+def connect_deepinfra(environ: Mapping[str, str], config: EmbeddingConfig) -> "OpenAIEmbedder":
+    """Same OpenAI-compatible wire format at DeepInfra; key from ``DEEPINFRA_API_KEY``."""
+    api_key = (environ.get("DEEPINFRA_API_KEY") or "").strip()
+    if not api_key:
+        raise ValueError("DEEPINFRA_API_KEY is not set")
+    return OpenAIEmbedder(config, api_key, base_url=DEEPINFRA_BASE_URL)
 
 
 def _normalize(vector: Sequence[float]) -> list[float]:

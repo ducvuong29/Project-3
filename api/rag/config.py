@@ -28,7 +28,7 @@ import rfc8785
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from config.models import DEFAULT_MODELS_PATH, ConfigError, load_model_roles
+from config.models import DEFAULT_MODELS_PATH, ConfigError, load_model_roles, load_models_config
 from rag.contracts import Rung
 from rag.prompts import (
     DEFAULT_PROMPTS_DIR,
@@ -68,6 +68,8 @@ class ModelIds(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     embedding: str = Field(min_length=1)
+    embedding_provider: str = Field(min_length=1)
+    embedding_query_prefix: str = ""
     generator: str = Field(min_length=1)
     checker: str = Field(min_length=1)
     reranker: str = Field(min_length=1)
@@ -329,6 +331,8 @@ def load_rungs(
     roles = load_model_roles(models_path)
     models = ModelIds(
         embedding=roles.embedding.model,
+        embedding_provider=roles.embedding.provider,
+        embedding_query_prefix=load_models_config(models_path).query_prefix,
         generator=roles.generator.model,
         checker=roles.checker.model,
         reranker=roles.reranker.model,

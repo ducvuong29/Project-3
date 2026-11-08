@@ -562,7 +562,7 @@ def test_probe_candidate_drives_the_embedding_port(cli, monkeypatch) -> None:
 
 def test_checked_in_record_matches_the_checked_in_models_yaml(cli) -> None:
     record = json.loads(
-        (ROOT / "eval" / "runs" / "model-selection-2026-11-07.json").read_text(
+        (ROOT / "eval" / "runs" / "model-selection-2026-11-08.json").read_text(
             encoding="utf-8"
         )
     )

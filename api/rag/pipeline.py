@@ -21,6 +21,7 @@ from datetime import date, datetime
 from typing import Any, Literal, Protocol
 from uuid import UUID, uuid4
 
+from config.models import query_texts
 from rag.chunks import ChunkStore, HydratedChunk
 from rag.citations import format_citation
 from rag.config import RungConfig
@@ -719,7 +720,9 @@ class PipelineRun:
             marks["tokenize"] = _ms(clock() - tokenize_start)
         embed_start = clock()
         try:
-            vectors = ports.embedder.embed([part.text for part in parts]) if config.dense else [None] * len(parts)
+            vectors = ports.embedder.embed(
+                query_texts(config.models.embedding_query_prefix, [part.text for part in parts])
+            ) if config.dense else [None] * len(parts)
         except Exception:
             marks["embed"] = _ms(clock() - embed_start)
             compose_start = clock()

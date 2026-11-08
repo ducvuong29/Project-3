@@ -35,6 +35,7 @@ ENV = {
 def test_registry_connectors_cover_exactly_the_model_roles() -> None:
     assert set(registry._CONNECTORS) == set(ROLE_NAMES)
     assert registry._CONNECTORS["embedding"]["openai"] is registry.embed_openai.connect
+    assert registry._CONNECTORS["embedding"]["deepinfra"] is registry.embed_openai.connect_deepinfra
     assert registry._CONNECTORS["generator"]["deepseek"] is registry.deepseek.connect
     assert registry._CONNECTORS["checker"]["openai"] is registry.openai_checker.connect
     assert registry._CONNECTORS["reranker"]["deepinfra"] is registry.deepinfra.connect
@@ -191,3 +192,17 @@ def test_fakes_honour_their_ports_and_knobs() -> None:
     ]
     everything = reranker.rerank(RerankRequest(query="q", documents=["a", "b", "c"]))
     assert len(everything.results) == 3
+
+
+def test_deepinfra_embedding_connect_uses_its_own_key_and_base_url() -> None:
+    from adapters.embed.openai import DEEPINFRA_BASE_URL, connect_deepinfra
+
+    config = EmbeddingConfig(
+        provider="deepinfra", model="m", dimension=1024, normalize=True, batch_size=64
+    )
+    adapter = connect_deepinfra({"DEEPINFRA_API_KEY": "k"}, config)
+    assert isinstance(adapter, OpenAIEmbedder)
+    assert adapter._base_url == DEEPINFRA_BASE_URL
+    with pytest.raises(ValueError, match="DEEPINFRA_API_KEY") as caught:
+        connect_deepinfra({"OPENAI_API_KEY": "sk-x", "DEEPINFRA_API_KEY": " "}, config)
+    assert "sk-x" not in str(caught.value)

@@ -1873,3 +1873,25 @@ def test_refusal_gate_uses_global_maximum_across_parts(reverse_parts):
     assert not run.result.degraded
     assert "generate" in run.result.stages and generator.calls == 3
     assert run.events[-1].type == "final" and "error" not in run.types
+
+
+class _RecordingEmbedder(FakeEmbedder):
+    def __init__(self) -> None:
+        super().__init__(4)
+        self.texts: list[str] = []
+
+    def embed(self, texts):
+        self.texts.extend(texts)
+        return super().embed(texts)
+
+
+@pytest.mark.parametrize("prefix", ["Q:", ""])
+def test_query_embed_receives_the_configured_prefix(prefix):
+    config = make_config("V0")
+    config = config.model_copy(
+        update={"models": config.models.model_copy(update={"embedding_query_prefix": prefix})}
+    )
+    embedder = _RecordingEmbedder()
+    run_case(config=config, embedder=embedder, stop_after=StopAfter.retrieve)
+    assert embedder.texts == [prefix + VI_QUESTION]
+    assert all(text.startswith(prefix) for text in embedder.texts)

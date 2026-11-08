@@ -805,7 +805,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 6. **The 6 scanned files: resolved 2026-10-18.** Replaced by text-layer copies (FR-1); no OCR. The deferred questions (sup-008, sup-021…) and the Unanswerable Set are re-checked against the new texts before the freeze.
 7. **50 MB uploads vs request limits:** the Vercel request body limit (4.5 MB) and the Cloud Run request size limit both apply, so architecture must define a direct-to-storage upload and a background processing path (addendum §D). The limit may be lowered later. The largest seed file is about 25 MB.
 8. **BM25 in V3 (formerly V2b): superseded 2026-10-16.** The self-built SQL BM25 (addendum §A1) is replaced by client-side BM25 weighting in Qdrant (addendum §A2). It must be validated against `bm25s` on the Dev Set.
-9. **Model quality for Vietnamese:** to be decided by the bake-offs in weeks 1–2.
+9. **Model quality for Vietnamese:** decided by the bake-offs. Embedding: Qwen3-Embedding-8B at 1024 dimensions (owner decision 2026-11-08).
 10. **Token and cost model:** estimated per Rung per question in addendum §E5; the token assumptions are measured at the week-4 checkpoint and the table is then updated.
 11. **Freeze timing and eval Document set: partly resolved 2026-10-18.** The eval set describes the law as of 2025-06-01 and uses all 49 manifest Documents, including the repealed ones kept as version traps (FR-39). Still open: the freeze date itself, before the first V5 run. Owner: Vượng.
 12. **Cloud Run needs a billing account** even on the free tier. Owner: Vượng, before the first deploy.

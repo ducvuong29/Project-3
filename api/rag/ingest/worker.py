@@ -392,6 +392,7 @@ def run_job(
                 job.test_questions,
                 succeeds_law_id=job.succeeds_law_id,
                 succeeds_expiry_date=job.succeeds_expiry_date,
+                query_prefix=deps.models_config.query_prefix,
             )
             run_ready(
                 conn,

@@ -235,6 +235,6 @@ runs section 5 on the live environment.
 | Real seed not yet executed | The live corpus, the report totals and `sync_check` are unproven on the operator environment | Run sections 1-7; fill section 8 |
 | `reports/` is gitignored | `reports/seed_corpus.md` is local-only; a lost machine loses the seed record | Quote the evidence into section 8 and keep the local `reports/` backup |
 | `OPENAI_API_KEY` handling | A committed or shell-logged key is a leak; the adapter reads env only | Keep it in the operator secret store; rotate if exposed; never put it in `NEXT_PUBLIC_*` |
-| Embedding model pin | `text-embedding-3-large`/1024 is temporary until the week-2 OQ-2 bake-off | Changing it is a config swap plus an idempotent re-seed; the cache is config-keyed and will re-embed |
+| Embedding model pin | `Qwen/Qwen3-Embedding-8B`/1024 on DeepInfra (OQ-2 closed 2026-11-08) | Changing it is a config swap plus `scripts/reembed_corpus.py` and a rebuild of every collection; the cache is config-keyed and will re-embed |
 | Embed cost | About US$1 for the corpus, plus retries on failed batch calls | The cache persists after each non-skipped document; a re-run pays only the probe and the interrupted document's in-flight batches |
 | `httpx` is an API dev dependency | The OpenAI adapter imports it; the deployed API image uses `--no-dev` and does not run the seed | The seed is an operator-local CLI (`uv --project api`); no product import path needs `httpx` |

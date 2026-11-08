@@ -51,7 +51,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "api"))
 import psycopg  # noqa: E402
 import pymupdf  # noqa: E402
 
-from adapters.embed.openai import connect as connect_embedder  # noqa: E402
+from adapters import registry  # noqa: E402
 from adapters.object_store.supabase import connect as connect_store  # noqa: E402
 from adapters.search_index.qdrant import QdrantIndex, connect as connect_qdrant  # noqa: E402
 from config.ingest import IngestConfig, load_ingest_config  # noqa: E402
@@ -894,7 +894,7 @@ def main(
     make_store = make_store or (
         lambda url, key, bucket: connect_store(url, key, bucket)
     )
-    make_embedder = make_embedder or (lambda source, config: connect_embedder(source, config))
+    make_embedder = make_embedder or (lambda source, config: registry.resolve("embedding", source))
 
     try:
         index = make_index(settings["qdrant_url"], settings["qdrant_key"])

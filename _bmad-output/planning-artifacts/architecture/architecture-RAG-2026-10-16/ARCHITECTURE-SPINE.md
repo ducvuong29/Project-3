@@ -296,7 +296,7 @@ Seed, verified against PyPI and npm on 2026-10-16; pins updated and re-verified 
 | vite (vitest peer) | 8.3.5 |
 | @types/react / react-dom / node | 19.3.0 / 19.3.0 / 24.19.2 |
 | uv (Python env, workspace of `api/` and `eval/`) | current |
-| Model candidates (bake-off, weeks 1 to 2) | per addendum §B, behind adapters |
+| Model picks (selection record `eval/runs/model-selection-2026-11-08.md`) | per addendum §B, behind adapters |
 | Hosting | Vercel Hobby; Cloud Run service plus Cloud Run Job (one image); Supabase Free; Qdrant Cloud Free |
 
 ## Structural Seed
@@ -346,7 +346,7 @@ erDiagram
     text text
     int start_page
     int end_page
-    halfvec dense "dimension set by bake-off"
+    halfvec dense "dimension 1024 (OQ-2 closed 2026-11-08)"
   }
   conversations {
     uuid conversation_id PK
@@ -450,7 +450,7 @@ Result: the owner merged the pair into one Rung, later folded into V3. It is imp
 ### Open questions
 
 - **OQ-1** Freeze timing: open (PRD OQ11). The eval Document set and legal reference date were decided on 2026-10-18: all 49 manifest Documents, law as of 2025-06-01 (PRD FR-39). Owner: Vượng, before the first V5 run. The mechanism is fixed (AD-10).
-- **OQ-2** Embedding model and dimension (affects `halfvec` size and `dense` vector config); the bake-off ends week 2. NFR-4 budget to be recomputed then.
+- **OQ-2** Embedding model and dimension: **closed 2026-11-08** (owner): `Qwen/Qwen3-Embedding-8B` at 1024 via DeepInfra, so `halfvec(1024)` and the `dense` vector config are unchanged. Query-side instruction prefix lives in `models.yaml` and is part of `config_hash`.
 - **OQ-3** Snapshots on the free tier are supported (manual, via API). Still to confirm in week 2: one upload-restore round trip, that the snapshot file fits the 50 MB Supabase Storage limit (compress or split if not, AD-10), and that the free cluster runs Qdrant 1.16 or later (collection metadata). If metadata is unavailable, the fingerprint is stored in `corpus_versions` only.
 - **OQ-4 — resolved 2026-10-18 (one domain-value detail open).** `corpus/manifest.csv` now has `domain`, `expiry_date` and `replaced_by`; all 49 rows carry `domain` and `effective_date`, 17 carry `replaced_by`, and 32 have no expiry date (open-ended). The dates were audited on 2026-10-18 against official and secondary sources (`work/questions/v3_work/legal_verify/A1-summary.md`, `A2-summary.md`); the audit's corrections for the consolidated texts (`03/VBHN-VPQH`, `07/VBHN-VPQH`, `26/VBHN-VPQH`) and the successor of `60/2014/QH13` are applied. Two caveats are recorded rather than resolved: `100/2015/QH13` keeps the nominal text window 2016-07-01 to 2017-12-31 with `effective_status = superseded_text` (the audit found the original text never took effect; no evaluation item cites it), and the manifest uses 13 distinct `domain` values — the 12 legal domains plus `khac` (2 Documents) — so confirm that `khac` is seeded as a filter value or mapped `[ASSUMPTION]`. The manifest `effective_status` label remains a dated annotation that no code reads.
 - **OQ-5** Exact context token budget, pool sizes and `top_k`; set at the week-4 checkpoint and then fixed per AD-1.

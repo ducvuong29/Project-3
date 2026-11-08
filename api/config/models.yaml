@@ -1,16 +1,18 @@
 # Model pins for the RAG pipeline. All keys are required. The dimension must equal the
 # halfvec(N) literal in db/migrations/0005_corpus_schema.sql (a test asserts it); changing it
 # is a re-migration: see db/migrations/README.md. The checker family must differ from the
-# generator family (grounding independence). Selection record: eval/runs/model-selection-2026-11-07.md.
+# generator family (grounding independence). Selection record: eval/runs/model-selection-2026-11-08.md.
 embedding:
-  provider: openai
-  model: text-embedding-3-large
-  family: openai
-  price_ref: "https://developers.openai.com/api/docs/pricing (accessed 2026-11-01)"
-  selection_id: model-selection-2026-11-07
+  provider: deepinfra
+  model: Qwen/Qwen3-Embedding-8B
+  family: qwen
+  price_ref: "https://deepinfra.com/Qwen/Qwen3-Embedding-8B (accessed 2026-11-08)"
+  selection_id: model-selection-2026-11-08
   dimension: 1024
   normalize: true
   batch_size: 64
+  # Query side only (never chunks); part of config_hash. Same string as the bake-off.
+  query_prefix: "Instruct: Given a Vietnamese legal question, retrieve the law articles that answer it\nQuery:"
 
 generator:
   provider: deepseek

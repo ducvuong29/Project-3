@@ -26,3 +26,7 @@ Qwen/Qwen3-Reranker-4B:
   source: https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api
   as_of: '2026-11-06'
   input_per_1m: 0.025
+Qwen/Qwen3-Embedding-8B:
+  source: https://deepinfra.com/Qwen/Qwen3-Embedding-8B
+  as_of: '2026-11-08'
+  input_per_1m: 0.01

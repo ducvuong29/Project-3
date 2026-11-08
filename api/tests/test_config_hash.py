@@ -72,7 +72,9 @@ def test_prod_hash_equals_v5b(registry):
 def test_canonical_bytes_are_jcs_not_python_json(registry):
     canonical = canonical_config(registry["V3"])
     text = canonical.decode("utf-8")
-    assert b": " not in canonical and b", " not in canonical
+    # compact: no whitespace between tokens (the query prefix legitimately contains ": ")
+    compact = json.dumps(json.loads(text), separators=(",", ":"), sort_keys=True, ensure_ascii=False)
+    assert canonical == compact.encode("utf-8")
     assert b'"temperature":0' in canonical
     assert b'"temperature":0.0' not in canonical
     keys = list(json.loads(text))

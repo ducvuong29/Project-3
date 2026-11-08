@@ -127,7 +127,7 @@
 ## 7. Mốc kiểm tra (§7)
 | Cuối tuần | Phải có |
 |---|---|
-| 2 | Xong bake-off model (embedding, rerank, generator, model kiểm tra căn cứ) ⚠️. **Chia lại dev/test theo cụm Điều xong trước con số đầu tiên** |
+| 2 | Xong bake-off model (embedding ✅ Qwen3-Embedding-8B@1024, chốt 2026-11-08; rerank, generator, model kiểm tra căn cứ) ⚠️. **Chia lại dev/test theo cụm Điều xong trước con số đầu tiên** |
 | 4 | V0 chạy end-to-end trên Dev Set. Đo latency thật theo từng bước (p50, p95) và token/câu, đặt target latency và cập nhật bảng chi phí (NFR-2, addendum §E5) |
 | 5 | **V5 thô** (V5a + V5b) chạy end-to-end trên 20 câu dev, **làm trước UI** |
 | 6 | Có hybrid trong Qdrant (nằm trong V3); **BM25 kiểm chứng với `bm25s`**, ghi dung lượng chỉ mục và latency |

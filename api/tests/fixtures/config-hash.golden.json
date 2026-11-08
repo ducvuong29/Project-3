@@ -25,6 +25,8 @@
     "rrf_k": 60,
     "models": {
       "embedding": "embed-x",
+      "embedding_provider": "embed-p",
+      "embedding_query_prefix": "Q:\n",
       "generator": "gen-x",
       "checker": "chk-x",
       "reranker": "rerank-x",
@@ -33,6 +35,6 @@
     "temperature": 0,
     "prompt_set_hash": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
   },
-  "canonical": "{\"abstain_prompt\":false,\"context_token_budget\":6000,\"dense\":true,\"features\":{\"exceptions_prompt\":true,\"split_parts\":true,\"version_select\":false,\"xref\":true},\"fusion\":\"rrf\",\"grounding\":\"enforce\",\"layout\":\"article_bc\",\"models\":{\"checker\":\"chk-x\",\"embedding\":\"embed-x\",\"generator\":\"gen-x\",\"generator_thinking\":\"disabled\",\"reranker\":\"rerank-x\"},\"prompt_set_hash\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"refusal_gate\":\"off\",\"refusal_threshold\":null,\"rerank\":true,\"rerank_pool_size\":50,\"retrieve_top_k\":100,\"rewrite\":false,\"rrf_k\":60,\"sparse\":\"bm25\",\"temperature\":0,\"tokenizer\":\"word\",\"top_k\":5,\"xref_cap\":3}",
-  "sha256": "e424b9e01f310105299a6e5564f38ca55c9556be0c39a995efe98aa8a5bd206e"
+  "canonical": "{\"abstain_prompt\":false,\"context_token_budget\":6000,\"dense\":true,\"features\":{\"exceptions_prompt\":true,\"split_parts\":true,\"version_select\":false,\"xref\":true},\"fusion\":\"rrf\",\"grounding\":\"enforce\",\"layout\":\"article_bc\",\"models\":{\"checker\":\"chk-x\",\"embedding\":\"embed-x\",\"embedding_provider\":\"embed-p\",\"embedding_query_prefix\":\"Q:\\n\",\"generator\":\"gen-x\",\"generator_thinking\":\"disabled\",\"reranker\":\"rerank-x\"},\"prompt_set_hash\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"refusal_gate\":\"off\",\"refusal_threshold\":null,\"rerank\":true,\"rerank_pool_size\":50,\"retrieve_top_k\":100,\"rewrite\":false,\"rrf_k\":60,\"sparse\":\"bm25\",\"temperature\":0,\"tokenizer\":\"word\",\"top_k\":5,\"xref_cap\":3}",
+  "sha256": "3773dc258dcfb220247dd6015b76e610522f5579d69a9745d647c9b98601f446"
 }

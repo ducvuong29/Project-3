@@ -121,7 +121,7 @@ All models are called via API and chosen by a bake-off in weeks 1–2. The table
 |---|---|
 | Generator, query rewriter | `deepseek-flash`. Batch eval runs off-peak |
 | Grounding Check (runtime) | `gpt-5.4-nano` with Structured Outputs. It comes from a different model family than the generator |
-| Embedding | Bake-off: Qwen3-Embedding-8B vs BGE-M3, with OpenAI 3-large as the reference. 1024 vs 3072 dimensions (halfvec) is tested as a factor |
+| Embedding | **Decided 2026-11-08 (owner): `Qwen/Qwen3-Embedding-8B` at 1024 dimensions via DeepInfra**, with a query-only instruction prefix (`embedding.query_prefix` in `models.yaml`). Evidence: the Dev bake-off `eval/runs/embed-bakeoff-2026-11-08.md` (Qwen beat BGE-M3 on every paired metric); the owner adopted it and retired OpenAI 3-large, overriding the bake-off rule's +0.02 threshold. Selection record `eval/runs/model-selection-2026-11-08.md`. 3072 dimensions were not tested |
 | Rerank | rerank (Qwen3-Reranker-4B via DeepInfra; selection 2026-11-06). RRF-only is the baseline |
 | Graders and eval judge | Two graders (PRD FR-28, changed 2026-10-30): the **AI judge**, which grades the whole sample of about 400 Claims, and **Vượng**, who grades a blind calibration sample of 50–100 Claims drawn from it. **Only Vượng's grades count as human grading.** The AI judge comes from a third model family, different from both the generator and the runtime Grounding Check (it may be a Claude model if the Grounding Check model is not Claude). It is chosen in the bake-off by a selection rule written before the run `[ASSUMPTION]`; its model id and rubric hash are logged with each verdict; it is reported with human–AI agreement (Cohen's kappa on the calibration sample); and it also grades long free-text answers and gives the second opinion in key-fact checks (§E2). Registered trust threshold: kappa ≥ 0.6 `[ASSUMPTION]`. RAGAS faithfulness also uses a model different from the Grounding Check |
 
@@ -398,6 +398,8 @@ Savings, largest first: stage cache (≈ 11.7 USD), DeepSeek off-peak (≈ 10.6)
 - Set a spending alert on the provider dashboards. This is a runbook note only, not a product requirement and not a cost cap.
 
 ## Changelog
+
+- **2026-11-08 — embedding model decided** (owner decision; `spec-embedding-switch-qwen3-8b.md`). §B: embedding row changed from "bake-off pending" to Qwen3-Embedding-8B@1024 on DeepInfra with a query-only prefix; OQ-2 closed (ARCHITECTURE-SPINE, epics, PRD §13 item 9, compass updated together).
 
 - **2026-10-30 (c) — V1a, V1b and V2 removed** (owner decision; PRD §14, `sprint-change-proposal-2026-10-30-b.md`). §A1/A2: V2 wording points to V3. §C: reporting-protocol note, token-budget bullet (V0 and V3), feature switch-on (V3), feature-off run struck, ladder rows V1a/V1b/V2 removed and folded into the V3 row. §E4: cadence row. §E5: configuration note. This supersedes the "Dev retrieval-only diagnostic" wording of the entry below.
 

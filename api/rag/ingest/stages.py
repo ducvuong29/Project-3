@@ -27,6 +27,7 @@ from uuid import UUID
 import psycopg
 from psycopg.types.json import Jsonb
 
+from config.models import query_texts
 from rag.ports import (
     CollectionConfigMismatch,
     CollectionSpec,
@@ -729,13 +730,18 @@ def _embed_questions(
     embedder: Embedder,
     cache: EmbedCache,
     questions: Sequence[TestQuestion],
+    query_prefix: str = "",
 ) -> list[tuple[float, ...]]:
-    """Embed every not-yet-cached question in ONE batch and return the vectors in order."""
-    keys = [_text_key(question.question) for question in questions]
+    """Embed every not-yet-cached question in ONE batch and return the vectors in order.
+
+    The embed input is ``query_prefix + question``; the cache key hashes that same text.
+    """
+    texts = query_texts(query_prefix, [question.question for question in questions])
+    keys = [_text_key(text) for text in texts]
     pending: dict[str, str] = {}
-    for question, key in zip(questions, keys, strict=True):
+    for text, key in zip(texts, keys, strict=True):
         if cache.get(key) is None:
-            pending.setdefault(key, question.question)
+            pending.setdefault(key, text)
     if pending:
         try:
             vectors = list(embedder.embed(list(pending.values())))
@@ -836,11 +842,12 @@ def _search_checks(
     collection: str,
     document: IngestDocument,
     questions: Sequence[TestQuestion],
+    query_prefix: str = "",
 ) -> list[tuple]:
     """Run the before/after checks and return ready-to-insert ``doc_search_checks`` tuples."""
     if not questions:
         return []
-    vectors = _embed_questions(embedder, cache, questions)
+    vectors = _embed_questions(embedder, cache, questions, query_prefix)
     rows: list[tuple] = []
     for position, (question, vector) in enumerate(
         zip(questions, vectors, strict=True), start=1
@@ -934,6 +941,7 @@ def run_verify(
     *,
     succeeds_law_id: str | None = None,
     succeeds_expiry_date: date | None = None,
+    query_prefix: str = "",
 ) -> None:
     """Article-count + per-question search checks; write the event and check rows last.
 
@@ -990,7 +998,7 @@ def run_verify(
         )
 
     check_rows = _search_checks(
-        index, embedder, cache, collection, document, questions
+        index, embedder, cache, collection, document, questions, query_prefix
     )
     _write_verify(
         conn,

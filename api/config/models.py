@@ -8,6 +8,7 @@ so the five existing callers are unaffected. Every problem is a :class:`ConfigEr
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -18,6 +19,7 @@ DEFAULT_MODELS_PATH = Path(__file__).resolve().parent / "models.yaml"
 ROLE_NAMES = ("embedding", "generator", "checker", "reranker")
 _SELECTION_KEYS = ("provider", "model", "family", "price_ref", "selection_id")
 _EMBEDDING_KEYS = ("dimension", "normalize", "batch_size")
+_EMBEDDING_OPTIONAL_KEYS = ("query_prefix",)
 _THINKING_VALUES = ("enabled", "disabled")
 _LEGACY_EMBEDDING_KEYS = ("provider", "model", *_EMBEDDING_KEYS)
 
@@ -33,6 +35,7 @@ class EmbeddingConfig:
     dimension: int
     normalize: bool
     batch_size: int
+    query_prefix: str = ""  # prepended to query-side texts only; "" embeds queries raw
 
 
 @dataclass(frozen=True)
@@ -89,7 +92,7 @@ def _embedding_config(data: dict, path: str | Path) -> EmbeddingConfig:
             f"models config {str(path)!r} role 'embedding' is missing key(s): "
             f"{', '.join(missing)}"
         )
-    allowed = (*_SELECTION_KEYS, *_EMBEDDING_KEYS)
+    allowed = (*_SELECTION_KEYS, *_EMBEDDING_KEYS, *_EMBEDDING_OPTIONAL_KEYS)
     unknown = sorted(str(key) for key in section if key not in allowed)
     if unknown:
         raise ConfigError(
@@ -109,13 +112,25 @@ def _embedding_config(data: dict, path: str | Path) -> EmbeddingConfig:
             f"models config role 'embedding' key 'normalize' must be a boolean, "
             f"got {section['normalize']!r}"
         )
+    query_prefix = section.get("query_prefix", "")
+    if not isinstance(query_prefix, str):
+        raise ConfigError(
+            f"models config role 'embedding' key 'query_prefix' must be a string, "
+            f"got {query_prefix!r}"
+        )
     return EmbeddingConfig(
         provider=section["provider"],
         model=section["model"],
         dimension=section["dimension"],
         normalize=section["normalize"],
         batch_size=section["batch_size"],
+        query_prefix=query_prefix,
     )
+
+
+def query_texts(query_prefix: str, texts: Sequence[str]) -> list[str]:
+    """Query-side embed input: the configured prefix + each text. Never used for chunks."""
+    return [query_prefix + text for text in texts]
 
 
 def load_models_config(path: str | Path = DEFAULT_MODELS_PATH) -> EmbeddingConfig:
@@ -136,7 +151,11 @@ def load_model_roles(path: str | Path = DEFAULT_MODELS_PATH) -> ModelRoles:
                 f"models config {str(path)!r} role {role!r} is missing key(s): "
                 f"{', '.join(missing)}"
             )
-        allowed = (*_SELECTION_KEYS, *_EMBEDDING_KEYS) if role == "embedding" else _SELECTION_KEYS
+        allowed = (
+            (*_SELECTION_KEYS, *_EMBEDDING_KEYS, *_EMBEDDING_OPTIONAL_KEYS)
+            if role == "embedding"
+            else _SELECTION_KEYS
+        )
         if role == "generator":
             allowed = (*allowed, "thinking")
         unknown = sorted(str(key) for key in section if key not in allowed)

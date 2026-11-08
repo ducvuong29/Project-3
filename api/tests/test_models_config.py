@@ -71,20 +71,26 @@ def _drop_role(text: str, role: str) -> str:
 def test_shipped_config_loads_the_embedding_pin() -> None:
     cfg = load_models_config()
     assert (cfg.provider, cfg.model, cfg.dimension, cfg.normalize, cfg.batch_size) == (
-        "openai", "text-embedding-3-large", 1024, True, 64)
+        "deepinfra", "Qwen/Qwen3-Embedding-8B", 1024, True, 64)
+    assert cfg.query_prefix == (
+        "Instruct: Given a Vietnamese legal question, retrieve the law articles that "
+        "answer it\nQuery:"
+    )
 
 
 def test_shipped_config_loads_all_four_roles_with_one_selection_id() -> None:
     roles = load_model_roles()
     assert tuple(name for name in ROLE_NAMES if getattr(roles, name)) == ROLE_NAMES
-    assert roles.embedding.provider == "openai"
-    assert roles.embedding.model == "text-embedding-3-large"
+    assert roles.embedding.provider == "deepinfra"
+    assert roles.embedding.model == "Qwen/Qwen3-Embedding-8B"
     assert roles.generator.provider == "deepseek"
     assert roles.checker.provider == "openai"
     assert roles.reranker.provider == "deepinfra"
     assert {getattr(roles, name).selection_id for name in ROLE_NAMES} == {
-        "model-selection-2026-11-07"
+        "model-selection-2026-11-07",
+        "model-selection-2026-11-08",
     }
+    assert roles.embedding.selection_id == "model-selection-2026-11-08"
     assert roles.generator.thinking == "disabled"
     assert roles.embedding.thinking is None
     assert roles.checker.thinking is None
@@ -252,3 +258,28 @@ def test_thinking_on_a_non_generator_role_is_rejected(
     with pytest.raises(ConfigError, match="thinking") as caught:
         load_model_roles(_write(tmp_path, text))
     assert role in str(caught.value)
+
+
+def test_query_prefix_is_optional_and_defaults_to_raw_queries(tmp_path: Path) -> None:
+    assert load_models_config(_write(tmp_path, VALID)).query_prefix == ""
+    with_prefix = VALID_ROLES.replace(
+        "  batch_size: 64\n", '  batch_size: 64\n  query_prefix: "Q:"\n', 1
+    )
+    path = _write(tmp_path, with_prefix)
+    assert load_models_config(path).query_prefix == "Q:"
+    assert load_model_roles(path).embedding.model == "text-embedding-3-large"
+
+
+def test_non_string_query_prefix_names_role_and_key(tmp_path: Path) -> None:
+    bad = VALID_ROLES.replace("  batch_size: 64\n", "  batch_size: 64\n  query_prefix: 7\n", 1)
+    with pytest.raises(ConfigError, match="'embedding'.*'query_prefix'"):
+        load_model_roles(_write(tmp_path, bad))
+    with pytest.raises(ConfigError, match="'embedding'.*'query_prefix'"):
+        load_models_config(_write(tmp_path, bad))
+
+
+def test_query_texts_prepends_the_prefix_and_is_identity_when_empty() -> None:
+    from config.models import query_texts
+
+    assert query_texts("P:", ["a", "b"]) == ["P:a", "P:b"]
+    assert query_texts("", ["a"]) == ["a"]

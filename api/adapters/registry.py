@@ -23,7 +23,10 @@ from config.models import (
 )
 
 _CONNECTORS: dict[str, dict[str, Callable[..., object]]] = {
-    "embedding": {"openai": embed_openai.connect},
+    "embedding": {
+        "openai": embed_openai.connect,
+        "deepinfra": embed_openai.connect_deepinfra,
+    },
     "generator": {"deepseek": deepseek.connect},
     "checker": {"openai": openai_checker.connect},
     "reranker": {"deepinfra": deepinfra.connect},
