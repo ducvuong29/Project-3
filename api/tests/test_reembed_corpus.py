@@ -156,3 +156,20 @@ def test_seed_cache_with_matching_header_avoids_api_calls(tmp_path):
         make_embedder=lambda e: embedder,
     )
     assert code == 0 and embedder.texts == [] and len(conn.updates) == 3
+
+
+def test_value_error_detail_is_echoed_only_for_a_missing_variable(tmp_path, capsys):
+    def boom(dsn):
+        raise ValueError("postgresql://user:hunter2@host/db refused")
+
+    argv = ["--cache-file", str(tmp_path / "c.json"), "--seed-from", ""]
+    settings = {"DATABASE_URL": "postgresql://x"}
+    code = cli.main(argv, settings, open_db=boom, make_embedder=lambda e: CountingEmbedder())
+    err = capsys.readouterr().err
+    assert code == 2 and "hunter2" not in err and "ValueError" in err
+
+    def no_key(e):
+        raise ValueError("DEEPINFRA_API_KEY is not set")
+
+    code = cli.main(argv, settings, open_db=lambda dsn: FakeConn(ROWS), make_embedder=no_key)
+    assert code == 2 and "DEEPINFRA_API_KEY is not set" in capsys.readouterr().err

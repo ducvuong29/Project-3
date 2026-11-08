@@ -170,7 +170,7 @@ def _env() -> dict[str, str]:
         "SUPABASE_URL": "https://supabase.invalid",
         "SUPABASE_SERVICE_ROLE_KEY": "service-role-test",
         "STORAGE_BUCKET": "test-bucket",
-        "OPENAI_API_KEY": "sk-test",
+        "DEEPINFRA_API_KEY": "key-test",
     }
 
 
@@ -588,7 +588,7 @@ def test_valid_corpus_with_missing_env_fails_before_any_write(seed, tmp_path: Pa
         ({}, "app_env"),
         ({**_env(), "APP_ENV": "dev"}, "app_env"),
         ({key: value for key, value in _env().items() if key != "DATABASE_URL"}, "missing_env"),
-        ({key: value for key, value in _env().items() if key != "OPENAI_API_KEY"}, "missing_env"),
+        ({key: value for key, value in _env().items() if key != "DEEPINFRA_API_KEY"}, "missing_env"),
     ):
         rc = seed.main(
             argv,

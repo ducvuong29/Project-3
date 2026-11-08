@@ -175,8 +175,11 @@ def main(
     except IngestFailure as exc:
         print(f"{SCRIPT}: {exc.failure_code}: embedding provider unavailable (cache kept)", file=sys.stderr)
         return EXIT_UNAVAILABLE
-    except ValueError as exc:  # e.g. "DEEPINFRA_API_KEY is not set": names only
-        print(f"{SCRIPT}: invalid_input: {' '.join(str(exc).split())}", file=sys.stderr)
+    except ValueError as exc:
+        # Only a missing-variable message ("NAME is not set") may be echoed: names only.
+        message = " ".join(str(exc).split())
+        detail = message if message.endswith(" is not set") else type(exc).__name__
+        print(f"{SCRIPT}: invalid_input: {detail}", file=sys.stderr)
         return EXIT_PRECONDITION
     except Exception as exc:  # noqa: BLE001 - one line and an exit code, no traceback
         print(f"{SCRIPT}: error: {type(exc).__name__}", file=sys.stderr)

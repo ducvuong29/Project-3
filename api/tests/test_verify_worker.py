@@ -104,6 +104,36 @@ def test_a_two_question_job_reaches_ready_with_a_stable_badge(index, world) -> N
     ]
 
 
+def test_verify_questions_are_embedded_with_the_configured_query_prefix(index, world) -> None:
+    """run_job must hand models_config.query_prefix to run_verify (queries only, never chunks)."""
+    from adapters.embed.fake import FakeEmbedder
+    from config.models import load_models_config
+
+    config = load_models_config()
+    assert config.query_prefix  # the shipped pin carries the Qwen instruction prefix
+
+    class Recording(FakeEmbedder):
+        def __init__(self) -> None:
+            super().__init__(config.dimension)
+            self.texts: list[str] = []
+
+        def embed(self, texts):
+            self.texts.extend(texts)
+            return super().embed(texts)
+
+    pdf = make_pdf_bytes("verify-worker-prefix")
+    doc_id = world.document(pdf=pdf)
+    world.job(doc_id, test_questions=QUESTIONS)
+    embedder = Recording()
+
+    assert run_worker(doc_id, pdf, index=index, embedder=embedder) == 0
+
+    asked = [q["question"] for q in QUESTIONS]
+    prefixed = [t for t in embedder.texts if t.startswith(config.query_prefix)]
+    assert prefixed == [config.query_prefix + q for q in asked]
+    assert not any(t in asked for t in embedder.texts)
+
+
 def test_a_warn_badge_does_not_block_ready(index, world) -> None:
     pdf = make_pdf_bytes("verify-worker-warn")
     doc_id = world.document(pdf=pdf)

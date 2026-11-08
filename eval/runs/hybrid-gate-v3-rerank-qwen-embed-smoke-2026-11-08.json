@@ -1,0 +1,377 @@
+{
+  "aborted": null,
+  "backend_url": "http://127.0.0.1:8000",
+  "bundle_disclaimer": "V3 bundles article_bc chunking, breadcrumb, BM25 sparse leg, RRF, word segmentation and the date window; no gain is attributed to any single component. Segmentation is not isolated (V2_syl removed 2026-10-30); rerank is measured at stop_after=rerank. Paired deltas are descriptive only: no significance test and no SM-4 gate.",
+  "collection": "live__article_bc__word",
+  "config_hash": "90c3819437a3f51c55c553d269a5adcae5a36ee0acaa9c5fe8d9f6d55bc75105",
+  "corpus_as_of": "2026-11-03T00:00:00+07:00",
+  "date": "2026-11-08",
+  "debug": true,
+  "degraded_count": 0,
+  "failed": [],
+  "git_commit": "2f9276544cc039c1859e8c6f1c6b10502049281d",
+  "index_size": {
+    "points": 5176,
+    "sparse_nonzeros": 464911
+  },
+  "items": [
+    {
+      "degraded": false,
+      "id": "alqac_0004",
+      "llm_tokens": 358,
+      "qdrant_ms": 1298,
+      "question_type": "alqac",
+      "rerank_ms": 2014,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0008",
+      "llm_tokens": 408,
+      "qdrant_ms": 1223,
+      "question_type": "alqac",
+      "rerank_ms": 1596,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0014",
+      "llm_tokens": 400,
+      "qdrant_ms": 920,
+      "question_type": "alqac",
+      "rerank_ms": 1527,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0026",
+      "llm_tokens": 414,
+      "qdrant_ms": 943,
+      "question_type": "alqac",
+      "rerank_ms": 2215,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0027",
+      "llm_tokens": 386,
+      "qdrant_ms": 900,
+      "question_type": "alqac",
+      "rerank_ms": 1855,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0029",
+      "llm_tokens": 376,
+      "qdrant_ms": 906,
+      "question_type": "alqac",
+      "rerank_ms": 1967,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0033",
+      "llm_tokens": 414,
+      "qdrant_ms": 868,
+      "question_type": "alqac",
+      "rerank_ms": 2007,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0034",
+      "llm_tokens": 464,
+      "qdrant_ms": 959,
+      "question_type": "alqac",
+      "rerank_ms": 3413,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0036",
+      "llm_tokens": 418,
+      "qdrant_ms": 1209,
+      "question_type": "alqac",
+      "rerank_ms": 1877,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0042",
+      "llm_tokens": 466,
+      "qdrant_ms": 1283,
+      "question_type": "alqac",
+      "rerank_ms": 2875,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0045",
+      "llm_tokens": 417,
+      "qdrant_ms": 876,
+      "question_type": "alqac",
+      "rerank_ms": 2573,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0047",
+      "llm_tokens": 394,
+      "qdrant_ms": 908,
+      "question_type": "alqac",
+      "rerank_ms": 2265,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0048",
+      "llm_tokens": 386,
+      "qdrant_ms": 948,
+      "question_type": "alqac",
+      "rerank_ms": 1773,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0050",
+      "llm_tokens": 470,
+      "qdrant_ms": 1212,
+      "question_type": "alqac",
+      "rerank_ms": 1690,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0051",
+      "llm_tokens": 352,
+      "qdrant_ms": 867,
+      "question_type": "alqac",
+      "rerank_ms": 1831,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0052",
+      "llm_tokens": 368,
+      "qdrant_ms": 1317,
+      "question_type": "alqac",
+      "rerank_ms": 2601,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0056",
+      "llm_tokens": 346,
+      "qdrant_ms": 1246,
+      "question_type": "alqac",
+      "rerank_ms": 1970,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0057",
+      "llm_tokens": 336,
+      "qdrant_ms": 1172,
+      "question_type": "alqac",
+      "rerank_ms": 2285,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0065",
+      "llm_tokens": 340,
+      "qdrant_ms": 869,
+      "question_type": "alqac",
+      "rerank_ms": 1680,
+      "stopped_after": "rerank"
+    },
+    {
+      "degraded": false,
+      "id": "alqac_0067",
+      "llm_tokens": 336,
+      "qdrant_ms": 888,
+      "question_type": "alqac",
+      "rerank_ms": 2513,
+      "stopped_after": "rerank"
+    }
+  ],
+  "k": 5,
+  "label": "descriptive",
+  "limit": 20,
+  "llm_tokens_total": 7849,
+  "metrics": {
+    "article": {
+      "by_question_type": {
+        "alqac": {
+          "hit": 1.0,
+          "mrr": 1.0,
+          "n": 20,
+          "ndcg": 1.0,
+          "recall": 1.0
+        }
+      },
+      "overall": {
+        "hit": 1.0,
+        "mrr": 1.0,
+        "n": 20,
+        "ndcg": 1.0,
+        "recall": 1.0
+      }
+    }
+  },
+  "mode": "article",
+  "n_dev_items": 20,
+  "n_failed": 0,
+  "n_items": 20,
+  "n_scored": 20,
+  "n_unanswerable": 0,
+  "per_query": {
+    "alqac_0004": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0008": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0014": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0026": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0027": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0029": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0033": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0034": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0036": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0042": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0045": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0047": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0048": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0050": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0051": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0052": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0056": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0057": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0065": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    },
+    "alqac_0067": {
+      "hit": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "recall": 1.0
+    }
+  },
+  "query_latency": {
+    "n": 20,
+    "note": "final.usage.timings_ms.qdrant includes the Story 3.4 collection existence check; nearest-rank ceil(p*n).",
+    "p50_ms": 943,
+    "p95_ms": 1298
+  },
+  "registered_defaults": {
+    "b": 0.75,
+    "k1": 1.2,
+    "rrf_k": 60
+  },
+  "rerank_latency": {
+    "n": 20,
+    "p50_ms": 1970,
+    "p95_ms": 2875
+  },
+  "run": "hybrid-gate-v3-rerank-qwen-embed-smoke",
+  "rung": "V3",
+  "scope": "all",
+  "source": {
+    "git_blob_sha1": "17f0a26307a777866c10e1bf893f785ca27526ef",
+    "path": "work/questions/eval_v2/dev.json"
+  },
+  "stage_cache": false,
+  "stop_after": "rerank",
+  "tag": "qwen-embed"
+}

@@ -278,3 +278,12 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-embedding-bakeoff-bge-qwen.md`
   summary: Check the bake-off BM25 leg against production retrieval (hybrid trails dense on R@5 for both arms).
   evidence: Unverified (medium if real). Settle by comparing `sparse_query` + BM25 top-100 for ~10 Dev questions against the live Qdrant sparse leg; the decision is unaffected because dense-only R@50 also selects BGE.
+- source_spec: `_bmad-output/implementation-artifacts/spec-embedding-switch-qwen3-8b.md`
+  summary: Wire per-key model secrets (incl. `DEEPINFRA_API_KEY`) into the Cloud Run api deploy and re-embed + rebuild the deployed prod store before any deploy of the Qwen pin.
+  evidence: `ci.yml:451` mounts one combined `MODEL_API_KEYS` secret that no code reads; prod still holds 3-large vectors while `models.yaml` now pins Qwen3-8B.
+- source_spec: `_bmad-output/implementation-artifacts/spec-embedding-switch-qwen3-8b.md`
+  summary: Find why `test__article_bc__word` held 6 stale points (5182 before, 5176 after `--recreate`).
+  evidence: Unverified (medium if a sync/tombstone bug). Settle by diffing the old point ids against live `chunks` for the test version.
+- source_spec: `_bmad-output/implementation-artifacts/spec-embedding-switch-qwen3-8b.md`
+  summary: Record the embedding model in the frozen corpus-version fingerprint.
+  evidence: `api/rag/freeze.py:247-256` hashes content, metadata and chunking only, so a frozen version does not show which embedding built its vectors.

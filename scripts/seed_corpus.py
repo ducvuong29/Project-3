@@ -25,8 +25,9 @@ after its cleanup (exit 1), not the whole run with exit 4. Errors: one stderr li
 ``seed_corpus: <code>: <message>``.
 
 Environment: DATABASE_URL, QDRANT_URL, QDRANT_API_KEY (optional), SUPABASE_URL,
-SUPABASE_SERVICE_ROLE_KEY, STORAGE_BUCKET (default rag-corpus-store), OPENAI_API_KEY,
-OPENAI_BASE_URL (optional), APP_ENV=prod.
+SUPABASE_SERVICE_ROLE_KEY, STORAGE_BUCKET (default rag-corpus-store), the embedding provider's key from
+models.yaml (DEEPINFRA_API_KEY for deepinfra, OPENAI_API_KEY for openai; OPENAI_BASE_URL
+optional for openai), APP_ENV=prod.
 """
 
 from __future__ import annotations
@@ -403,6 +404,9 @@ def _require_env(env: Mapping[str, str], name: str) -> str:
     return value
 
 
+_EMBEDDING_KEY_VARS = {"deepinfra": "DEEPINFRA_API_KEY", "openai": "OPENAI_API_KEY"}
+
+
 def _check_env(env: Mapping[str, str]) -> dict[str, object]:
     if (env.get("APP_ENV") or "").strip().lower() != APP_ENV:
         raise SeedError(
@@ -416,7 +420,9 @@ def _check_env(env: Mapping[str, str]) -> dict[str, object]:
         "supabase_url": _require_env(env, "SUPABASE_URL"),
         "service_key": _require_env(env, "SUPABASE_SERVICE_ROLE_KEY"),
         "bucket": (env.get("STORAGE_BUCKET") or "").strip() or "rag-corpus-store",
-        "openai_key": _require_env(env, "OPENAI_API_KEY"),
+        "embedder_key": _require_env(
+            env, _EMBEDDING_KEY_VARS.get(load_models_config().provider, "OPENAI_API_KEY")
+        ),
     }
 
 
