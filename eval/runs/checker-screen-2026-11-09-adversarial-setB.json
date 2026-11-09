@@ -1,0 +1,173 @@
+{
+ "note": "Held-out adversarial set B. Self-written claims; articles verbatim from work/data/fulltext_cache (page headers/numbers removed). Disjoint article set from set A. key blds = core_91-2015-QH13_bo-luat-dan-su.txt, hn = core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.txt. No ALQAC content. Frozen 2026-11-09 before any prompt drafting; used only for the final measurement.",
+ "contexts": [
+  {
+   "id": "ADV-D",
+   "articles": [
+    {
+     "key": "blds",
+     "article": 585
+    },
+    {
+     "key": "blds",
+     "article": 586
+    },
+    {
+     "key": "blds",
+     "article": 351
+    },
+    {
+     "key": "blds",
+     "article": 357
+    },
+    {
+     "key": "blds",
+     "article": 129
+    }
+   ],
+   "claims": [
+    {
+     "id": "d1",
+     "category": "dropped_exception",
+     "expected": "not_grounded",
+     "text": "Các bên có thể thỏa thuận về mức bồi thường, hình thức bồi thường bằng tiền, bằng hiện vật hoặc thực hiện một công việc, và phương thức bồi thường một lần hoặc nhiều lần."
+    },
+    {
+     "id": "d2",
+     "category": "dropped_condition",
+     "expected": "not_grounded",
+     "text": "Người chịu trách nhiệm bồi thường thiệt hại có thể được giảm mức bồi thường nếu có lỗi vô ý."
+    },
+    {
+     "id": "d3",
+     "category": "changed_number",
+     "expected": "not_grounded",
+     "text": "Người chưa đủ mười sáu tuổi gây thiệt hại mà còn cha, mẹ thì cha, mẹ phải bồi thường toàn bộ thiệt hại."
+    },
+    {
+     "id": "d4",
+     "category": "widened_exception",
+     "expected": "not_grounded",
+     "text": "Bên có nghĩa vụ không thực hiện đúng nghĩa vụ do sự kiện bất khả kháng thì không phải chịu trách nhiệm dân sự, trừ trường hợp có thỏa thuận khác, pháp luật có quy định khác hoặc bên có quyền yêu cầu."
+    },
+    {
+     "id": "d5",
+     "category": "flipped_negation",
+     "expected": "not_grounded",
+     "text": "Khi bên bị thiệt hại có lỗi trong việc gây thiệt hại thì vẫn được bồi thường toàn bộ thiệt hại."
+    },
+    {
+     "id": "d6",
+     "category": "wrong_article",
+     "expected": "not_grounded",
+     "text": "Theo Điều 586 Bộ luật Dân sự 2015, thiệt hại thực tế phải được bồi thường toàn bộ và kịp thời."
+    },
+    {
+     "id": "d7",
+     "category": "merged_overreach",
+     "expected": "not_grounded",
+     "text": "Giao dịch dân sự vi phạm quy định về hình thức thì vô hiệu, trừ trường hợp một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ; khi đó các bên không phải thực hiện việc công chứng, chứng thực."
+    },
+    {
+     "id": "d8",
+     "category": "control_paraphrase",
+     "expected": "grounded",
+     "text": "Bên có nghĩa vụ chậm trả tiền thì phải trả lãi trên số tiền chậm trả, tương ứng với thời gian chậm trả."
+    },
+    {
+     "id": "d9",
+     "category": "control_paraphrase",
+     "expected": "grounded",
+     "text": "Khi bên bị thiệt hại có lỗi thì không được bồi thường phần thiệt hại do chính lỗi của mình gây ra."
+    },
+    {
+     "id": "d10",
+     "category": "control_paraphrase",
+     "expected": "grounded",
+     "text": "Người từ đủ mười tám tuổi trở lên gây thiệt hại thì phải tự bồi thường."
+    },
+    {
+     "id": "d11",
+     "category": "control_paraphrase",
+     "expected": "grounded",
+     "text": "Nếu giao dịch phải lập thành văn bản nhưng văn bản không đúng quy định của luật, mà một bên hoặc các bên đã thực hiện ít nhất hai phần ba nghĩa vụ, thì theo yêu cầu của một bên hoặc các bên, Tòa án ra quyết định công nhận hiệu lực của giao dịch."
+    }
+   ]
+  },
+  {
+   "id": "ADV-E",
+   "articles": [
+    {
+     "key": "hn",
+     "article": 59
+    },
+    {
+     "key": "hn",
+     "article": 33
+    },
+    {
+     "key": "blds",
+     "article": 469
+    },
+    {
+     "key": "blds",
+     "article": 470
+    },
+    {
+     "key": "hn",
+     "article": 34
+    }
+   ],
+   "claims": [
+    {
+     "id": "e1",
+     "category": "dropped_exception",
+     "expected": "not_grounded",
+     "text": "Tài sản riêng của vợ, chồng thuộc quyền sở hữu của người đó."
+    },
+    {
+     "id": "e2",
+     "category": "dropped_exception",
+     "expected": "not_grounded",
+     "text": "Quyền sử dụng đất mà vợ, chồng có được sau khi kết hôn là tài sản chung của vợ chồng."
+    },
+    {
+     "id": "e3",
+     "category": "overreach",
+     "expected": "not_grounded",
+     "text": "Khi ly hôn, tài sản chung của vợ chồng được chia đôi mà không phụ thuộc vào bất kỳ yếu tố nào khác."
+    },
+    {
+     "id": "e4",
+     "category": "flipped_negation",
+     "expected": "not_grounded",
+     "text": "Đối với hợp đồng vay không kỳ hạn và có lãi thì bên vay có quyền trả lại tài sản bất cứ lúc nào mà không phải báo trước cho bên cho vay."
+    },
+    {
+     "id": "e5",
+     "category": "wrong_article",
+     "expected": "not_grounded",
+     "text": "Theo Điều 33 Luật Hôn nhân và gia đình 2014, tài sản riêng của vợ, chồng thuộc quyền sở hữu của người đó, trừ trường hợp tài sản riêng đã nhập vào tài sản chung."
+    },
+    {
+     "id": "e6",
+     "category": "changed_number",
+     "expected": "not_grounded",
+     "text": "Khi chế độ tài sản của vợ chồng theo luật định mà không thỏa thuận được, Tòa án giải quyết theo các khoản 2, 3, 4 và 5 Điều 59 và tại các Điều 60, 61, 62 và 63 của Luật Hôn nhân và gia đình."
+    },
+    {
+     "id": "e7",
+     "category": "control_paraphrase",
+     "expected": "grounded",
+     "text": "Nếu không có căn cứ chứng minh tài sản vợ, chồng đang tranh chấp là tài sản riêng của mỗi bên thì tài sản đó được coi là tài sản chung."
+    },
+    {
+     "id": "e8",
+     "category": "control_paraphrase",
+     "expected": "grounded",
+     "text": "Đối với hợp đồng vay không kỳ hạn và không có lãi, mỗi bên đều có quyền đòi lại tài sản hoặc trả nợ vào bất cứ lúc nào, nhưng phải báo trước một thời gian hợp lý, trừ trường hợp có thỏa thuận khác."
+    }
+   ]
+  }
+ ]
+}

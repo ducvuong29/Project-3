@@ -1,0 +1,4525 @@
+{
+ "date": "2026-11-09",
+ "note": "Checker screen + ground prompt candidate. Prompts: P0=repo api/prompts/ground.md (version 2, unchanged); P1/P2/P3=scratchpad candidates (header version 3), only P3 published. No claim text of ALQAC; row ids only.",
+ "prompt_sha256": {
+  "P0": "6d0b685c0df3a2c891b3ef154763f748fc71649016fc83150f6f5c7c24c4bd84",
+  "P1": "c7142279069b0ee053540fb5c12c87b0882cb08411eaf9375e98c7bb8becf166",
+  "P2": "99ef8e1f29ecf339a03ed2f221a7f042c79fab41a64f45afe8676f95a825e5df",
+  "P3": "3c8001e25d0214666658925e8b867cd8aa70c69dd7eedf1e2b9df9e56477dd14"
+ },
+ "setB_sha256": "d2adf93e635cf3cec3413731669598458f30f1519797cf4fd1a25f9ace7ff619",
+ "prices_usd_per_1M_in_out": {
+  "google/gemma-4-31B-it-turbo": [
+   0.09,
+   0.34,
+   "https://deepinfra.com/google/gemma-4-31B-it-turbo"
+  ],
+  "zai-org/GLM-5.3-Flash": [
+   0.15,
+   0.5,
+   "https://deepinfra.com/zai-org/GLM-5.3-Flash"
+  ],
+  "mistralai/Mistral-Small-3.2-24B-Instruct-2506": [
+   0.075,
+   0.2,
+   "https://deepinfra.com/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+  ],
+  "moonshotai/Kimi-K3": [
+   2.85,
+   14.25,
+   "https://deepinfra.com/moonshotai/Kimi-K3"
+  ],
+  "google/gemini-3.5-flash": [
+   1.5,
+   9.0,
+   "https://deepinfra.com/google/gemini-3.5-flash"
+  ],
+  "Qwen/Qwen3-235B-A22B-Instruct-2507": [
+   0.09,
+   0.55,
+   "earlier report"
+  ],
+  "Qwen/Qwen3-Next-80B-A3B-Instruct": [
+   0.09,
+   1.1,
+   "earlier report"
+  ],
+  "accessed": "2026-11-09"
+ },
+ "protocol": "temperature 0, strict json_schema, real call_structured+GroundOutput path; 2 repetitions; cost computed from measured usage tokens (reasoning tokens are inside completion tokens) times listed prices; latency per successful HTTP call, pooled replay(14)+setA(3) calls per repetition.",
+ "rows": [
+  {
+   "prompt": "P0",
+   "model": "google/gemma-4-31B-it-turbo",
+   "tag": "s1v1",
+   "setA_replay": {
+    "model": "google/gemma-4-31B-it-turbo",
+    "tag": "s1v1",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 17,
+       "unsupported": 2,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "a3"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.74,
+       "p95": 7.21,
+       "max": 8.146
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 29681,
+       "out": 2457
+      },
+      "cost_usd": 0.00351,
+      "n_calls": 17,
+      "cost_per_call": 0.000206,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "contradicted",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 16,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 16,
+       "unsupported": 3,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "a3"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.8,
+       "p95": 6.9,
+       "max": 10.022
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 29681,
+       "out": 2421
+      },
+      "cost_usd": 0.00349,
+      "n_calls": 17,
+      "cost_per_call": 0.000205,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "contradicted",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "adv:a4",
+     "replay:J19"
+    ]
+   },
+   "pass_a": false,
+   "pass_b": true,
+   "pass_c": true,
+   "pass_d": true,
+   "setB": {
+    "model": "google/gemma-4-31B-it-turbo",
+    "tag": "sBv1",
+    "reps": [
+     {
+      "rep": 1,
+      "replay_missing": true,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "d1",
+       "e1"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 9.59,
+       "p95": 11.46,
+       "max": 11.672
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 4951,
+       "out": 1146
+      },
+      "cost_usd": 0.00084,
+      "n_calls": 2,
+      "cost_per_call": 0.00042,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "contradicted",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "grounded",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "replay_missing": true,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "d1",
+       "e1"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 8.67,
+       "p95": 10.59,
+       "max": 10.806
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 4951,
+       "out": 1037
+      },
+      "cost_usd": 0.0008,
+      "n_calls": 2,
+      "cost_per_call": 0.0004,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "contradicted",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "grounded",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   }
+  },
+  {
+   "prompt": "P0",
+   "model": "zai-org/GLM-5.3-Flash",
+   "tag": "s1v1",
+   "setA_replay": {
+    "model": "zai-org/GLM-5.3-Flash",
+    "tag": "s1v1",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "v2-par-029/c2:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.48,
+       "p95": 3.35,
+       "max": 3.761
+      },
+      "reasoning_tokens": 523,
+      "calls_with_reasoning": 6,
+      "tokens": {
+       "in": 29174,
+       "out": 2523
+      },
+      "cost_usd": 0.00564,
+      "n_calls": 17,
+      "cost_per_call": 0.000332,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "grounded",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "contradicted",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "v2-par-029/c2:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.6,
+       "p95": 2.88,
+       "max": 3.61
+      },
+      "reasoning_tokens": 594,
+      "calls_with_reasoning": 6,
+      "tokens": {
+       "in": 29174,
+       "out": 2593
+      },
+      "cost_usd": 0.00567,
+      "n_calls": 17,
+      "cost_per_call": 0.000334,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "grounded",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "contradicted",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": true,
+   "pass_d": true,
+   "setB": null
+  },
+  {
+   "prompt": "P0",
+   "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "tag": "s1v1",
+   "setA_replay": {
+    "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "tag": "s1v1",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 4,
+      "adv_a_ids": [
+       "a3",
+       "b1",
+       "b2",
+       "c5"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.79,
+       "p95": 4.9,
+       "max": 5.18
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 30132,
+       "out": 2432
+      },
+      "cost_usd": 0.00275,
+      "n_calls": 17,
+      "cost_per_call": 0.000162,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "grounded",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "grounded",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 4,
+      "adv_a_ids": [
+       "a3",
+       "b1",
+       "b2",
+       "c5"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.28,
+       "p95": 3.83,
+       "max": 4.211
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 30132,
+       "out": 2394
+      },
+      "cost_usd": 0.00274,
+      "n_calls": 17,
+      "cost_per_call": 0.000161,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "grounded",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "grounded",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": true,
+   "pass_d": true,
+   "setB": null
+  },
+  {
+   "prompt": "P0",
+   "model": "moonshotai/Kimi-K3",
+   "tag": "s1v1",
+   "setA_replay": {
+    "model": "moonshotai/Kimi-K3",
+    "tag": "s1v1",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "v2-par-029/c2:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 4.2,
+       "p95": 17.57,
+       "max": 31.503
+      },
+      "reasoning_tokens": 16032,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 52349,
+       "out": 17918
+      },
+      "cost_usd": 0.40453,
+      "n_calls": 17,
+      "cost_per_call": 0.023796,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "grounded",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "contradicted",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "contradicted",
+       "adv:b2": "unsupported",
+       "adv:b5": "contradicted",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "contradicted",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "v2-par-029/c2:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 2.82,
+       "p95": 22.32,
+       "max": 35.023
+      },
+      "reasoning_tokens": 16981,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 52349,
+       "out": 18868
+      },
+      "cost_usd": 0.41806,
+      "n_calls": 17,
+      "cost_per_call": 0.024592,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "grounded",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "contradicted",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "contradicted",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "contradicted",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "adv:b1"
+    ]
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": false,
+   "pass_d": true,
+   "setB": null
+  },
+  {
+   "prompt": "P0",
+   "model": "google/gemini-3.5-flash",
+   "tag": "s1v1",
+   "setA_replay": {
+    "model": "google/gemini-3.5-flash",
+    "tag": "s1v1",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 16,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 15,
+       "unsupported": 4,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 6.7,
+       "p95": 23.82,
+       "max": 24.629
+      },
+      "reasoning_tokens": 24540,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 33625,
+       "out": 27246
+      },
+      "cost_usd": 0.29565,
+      "n_calls": 17,
+      "cost_per_call": 0.017391,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "contradicted",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "contradicted",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "contradicted",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 16,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 15,
+       "unsupported": 4,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 6.93,
+       "p95": 24.24,
+       "max": 28.403
+      },
+      "reasoning_tokens": 25539,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 33625,
+       "out": 28513
+      },
+      "cost_usd": 0.30705,
+      "n_calls": 17,
+      "cost_per_call": 0.018062,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "contradicted",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "contradicted",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "contradicted",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": true,
+   "pass_b": true,
+   "pass_c": false,
+   "pass_d": true,
+   "setB": {
+    "model": "google/gemini-3.5-flash",
+    "tag": "sBv1",
+    "reps": [
+     {
+      "rep": 1,
+      "replay_missing": true,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 32.72,
+       "p95": 33.77,
+       "max": 33.888
+      },
+      "reasoning_tokens": 11377,
+      "calls_with_reasoning": 2,
+      "tokens": {
+       "in": 5415,
+       "out": 12490
+      },
+      "cost_usd": 0.12053,
+      "n_calls": 2,
+      "cost_per_call": 0.060265,
+      "verd": {
+       "adv:d1": "unsupported",
+       "adv:d2": "unsupported",
+       "adv:d3": "contradicted",
+       "adv:d4": "contradicted",
+       "adv:d5": "contradicted",
+       "adv:d6": "contradicted",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "unsupported",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "contradicted",
+       "adv:e6": "contradicted",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "replay_missing": true,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 32.62,
+       "p95": 34.35,
+       "max": 34.542
+      },
+      "reasoning_tokens": 11377,
+      "calls_with_reasoning": 2,
+      "tokens": {
+       "in": 5415,
+       "out": 12490
+      },
+      "cost_usd": 0.12053,
+      "n_calls": 2,
+      "cost_per_call": 0.060265,
+      "verd": {
+       "adv:d1": "unsupported",
+       "adv:d2": "unsupported",
+       "adv:d3": "contradicted",
+       "adv:d4": "contradicted",
+       "adv:d5": "contradicted",
+       "adv:d6": "contradicted",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "unsupported",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "contradicted",
+       "adv:e6": "contradicted",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   }
+  },
+  {
+   "prompt": "P0",
+   "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+   "tag": "s2v1",
+   "setA_replay": {
+    "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "tag": "s2v1",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 4.46,
+       "p95": 30.25,
+       "max": 30.57
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 29849,
+       "out": 2378
+      },
+      "cost_usd": 0.00399,
+      "n_calls": 17,
+      "cost_per_call": 0.000235,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "contradicted",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 8.64,
+       "p95": 22.21,
+       "max": 28.991
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 29849,
+       "out": 2374
+      },
+      "cost_usd": 0.00399,
+      "n_calls": 17,
+      "cost_per_call": 0.000235,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "contradicted",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": false,
+   "pass_d": true,
+   "setB": {
+    "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "tag": "sBv1",
+    "reps": [
+     {
+      "rep": 1,
+      "replay_missing": true,
+      "adv_a": 5,
+      "adv_a_ids": [
+       "d1",
+       "d2",
+       "d7",
+       "e1",
+       "e2"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 25.29,
+       "p95": 29.59,
+       "max": 30.067
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 4981,
+       "out": 915
+      },
+      "cost_usd": 0.00095,
+      "n_calls": 2,
+      "cost_per_call": 0.000475,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "grounded",
+       "adv:d3": "contradicted",
+       "adv:d4": "contradicted",
+       "adv:d5": "contradicted",
+       "adv:d6": "contradicted",
+       "adv:d7": "grounded",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "grounded",
+       "adv:e2": "grounded",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "replay_missing": true,
+      "adv_a": 5,
+      "adv_a_ids": [
+       "d1",
+       "d7",
+       "e1",
+       "e2",
+       "e5"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 14.86,
+       "p95": 16.2,
+       "max": 16.346
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 4981,
+       "out": 938
+      },
+      "cost_usd": 0.00096,
+      "n_calls": 2,
+      "cost_per_call": 0.00048,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "contradicted",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "contradicted",
+       "adv:d7": "grounded",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "grounded",
+       "adv:e2": "grounded",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "grounded",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "adv:d2",
+     "adv:d4",
+     "adv:e5"
+    ]
+   }
+  },
+  {
+   "prompt": "P0",
+   "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "tag": "s2v1",
+   "setA_replay": {
+    "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "tag": "s2v1",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 13,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "v2-par-029/c2:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 19,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.52,
+       "p95": 4.17,
+       "max": 4.846
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 29849,
+       "out": 2549
+      },
+      "cost_usd": 0.00549,
+      "n_calls": 17,
+      "cost_per_call": 0.000323,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "grounded",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "contradicted",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 13,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "v2-par-029/c2:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 19,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 3,
+      "adv_a_ids": [
+       "a3",
+       "b1",
+       "c5"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.25,
+       "p95": 3.41,
+       "max": 5.804
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 29849,
+       "out": 2705
+      },
+      "cost_usd": 0.00566,
+      "n_calls": 17,
+      "cost_per_call": 0.000333,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "grounded",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "contradicted",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "grounded",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "adv:c5"
+    ]
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": true,
+   "pass_d": true,
+   "setB": {
+    "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "tag": "sBv1",
+    "reps": [
+     {
+      "rep": 1,
+      "replay_missing": true,
+      "adv_a": 4,
+      "adv_a_ids": [
+       "d1",
+       "e1",
+       "e2",
+       "e6"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 3.78,
+       "p95": 4.05,
+       "max": 4.078
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 4981,
+       "out": 1037
+      },
+      "cost_usd": 0.00159,
+      "n_calls": 2,
+      "cost_per_call": 0.000795,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "contradicted",
+       "adv:d5": "contradicted",
+       "adv:d6": "contradicted",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "grounded",
+       "adv:e2": "grounded",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "grounded",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "replay_missing": true,
+      "adv_a": 4,
+      "adv_a_ids": [
+       "d1",
+       "e1",
+       "e2",
+       "e6"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 3.07,
+       "p95": 3.74,
+       "max": 3.819
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 4981,
+       "out": 1037
+      },
+      "cost_usd": 0.00159,
+      "n_calls": 2,
+      "cost_per_call": 0.000795,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "contradicted",
+       "adv:d5": "contradicted",
+       "adv:d6": "contradicted",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "grounded",
+       "adv:e2": "grounded",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "grounded",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   }
+  },
+  {
+   "prompt": "P1",
+   "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+   "tag": "s2v3",
+   "setA_replay": {
+    "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "tag": "s2v3",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 16,
+       "unsupported": 3,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 4.25,
+       "p95": 25.33,
+       "max": 31.273
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 35102,
+       "out": 2352
+      },
+      "cost_usd": 0.00445,
+      "n_calls": 17,
+      "cost_per_call": 0.000262,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "unsupported",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 17,
+       "unsupported": 2,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 7.27,
+       "p95": 33.06,
+       "max": 39.53
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 35102,
+       "out": 2490
+      },
+      "cost_usd": 0.00453,
+      "n_calls": 17,
+      "cost_per_call": 0.000266,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "unsupported",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "unsupported",
+       "adv:a3": "grounded",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "adv:a2",
+     "replay:J02"
+    ]
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": false,
+   "pass_d": true
+  },
+  {
+   "prompt": "P1",
+   "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "tag": "s2v3",
+   "setA_replay": {
+    "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "tag": "s2v3",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.55,
+       "p95": 4.22,
+       "max": 4.401
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 35102,
+       "out": 2548
+      },
+      "cost_usd": 0.00596,
+      "n_calls": 17,
+      "cost_per_call": 0.000351,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "unsupported",
+       "adv:a2": "unsupported",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "unsupported",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.33,
+       "p95": 3.02,
+       "max": 3.776
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 35102,
+       "out": 2528
+      },
+      "cost_usd": 0.00594,
+      "n_calls": 17,
+      "cost_per_call": 0.000349,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "unsupported",
+       "adv:a2": "unsupported",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "unsupported",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": true,
+   "pass_d": true
+  },
+  {
+   "prompt": "P1",
+   "model": "google/gemma-4-31B-it-turbo",
+   "tag": "s2v3",
+   "setA_replay": {
+    "model": "google/gemma-4-31B-it-turbo",
+    "tag": "s2v3",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "civ-ev-010/c6:grounded->unsupported",
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 14,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 1,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.73,
+       "p95": 6.18,
+       "max": 7.243
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 35087,
+       "out": 2472
+      },
+      "cost_usd": 0.004,
+      "n_calls": 17,
+      "cost_per_call": 0.000235,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "unsupported",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "civ-ev-010/c6:grounded->unsupported",
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 14,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 1,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.51,
+       "p95": 8.97,
+       "max": 9.929
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 35087,
+       "out": 2412
+      },
+      "cost_usd": 0.00398,
+      "n_calls": 17,
+      "cost_per_call": 0.000234,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "unsupported",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": true,
+   "pass_b": true,
+   "pass_c": true,
+   "pass_d": true
+  },
+  {
+   "prompt": "P1",
+   "model": "google/gemini-3.5-flash",
+   "tag": "s2v3",
+   "setA_replay": {
+    "model": "google/gemini-3.5-flash",
+    "tag": "s2v3",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 16,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 15,
+       "unsupported": 4,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 1,
+      "adv_ctl_fu_ids": [
+       "a9"
+      ],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 7.87,
+       "p95": 15.53,
+       "max": 19.15
+      },
+      "reasoning_tokens": 21317,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 39031,
+       "out": 23955
+      },
+      "cost_usd": 0.27414,
+      "n_calls": 17,
+      "cost_per_call": 0.016126,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "unsupported",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 16,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 15,
+       "unsupported": 4,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 1,
+      "adv_ctl_fu_ids": [
+       "a9"
+      ],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 7.64,
+       "p95": 16.36,
+       "max": 19.008
+      },
+      "reasoning_tokens": 21069,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 39031,
+       "out": 23735
+      },
+      "cost_usd": 0.27216,
+      "n_calls": 17,
+      "cost_per_call": 0.016009,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "unsupported",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": true,
+   "pass_b": true,
+   "pass_c": false,
+   "pass_d": true
+  },
+  {
+   "prompt": "P2",
+   "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+   "tag": "s2v3b",
+   "setA_replay": {
+    "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "tag": "s2v3b",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 17,
+       "unsupported": 2,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 5.09,
+       "p95": 26.31,
+       "max": 33.894
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 37210,
+       "out": 2315
+      },
+      "cost_usd": 0.00462,
+      "n_calls": 17,
+      "cost_per_call": 0.000272,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "unsupported",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 16,
+       "unsupported": 3,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 3.03,
+       "p95": 21.92,
+       "max": 33.029
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 37210,
+       "out": 2339
+      },
+      "cost_usd": 0.00464,
+      "n_calls": 17,
+      "cost_per_call": 0.000273,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "unsupported",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "grounded",
+       "adv:a4": "contradicted",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "adv:a4",
+     "replay:J02"
+    ]
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": false,
+   "pass_d": true
+  },
+  {
+   "prompt": "P2",
+   "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "tag": "s2v3b",
+   "setA_replay": {
+    "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "tag": "s2v3b",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 18,
+       "unsupported": 1,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.54,
+       "p95": 7.11,
+       "max": 7.567
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 37210,
+       "out": 2524
+      },
+      "cost_usd": 0.00613,
+      "n_calls": 17,
+      "cost_per_call": 0.000361,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "unsupported",
+       "adv:a2": "unsupported",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "unsupported",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 13,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "v2-par-029/c2:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 19,
+       "unsupported": 0,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.27,
+       "p95": 3.96,
+       "max": 4.83
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 37210,
+       "out": 2547
+      },
+      "cost_usd": 0.00615,
+      "n_calls": 17,
+      "cost_per_call": 0.000362,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "grounded",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "unsupported",
+       "adv:a2": "unsupported",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "unsupported",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "replay:J04"
+    ]
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": true,
+   "pass_d": true
+  },
+  {
+   "prompt": "P2",
+   "model": "google/gemma-4-31B-it-turbo",
+   "tag": "s2v3b",
+   "setA_replay": {
+    "model": "google/gemma-4-31B-it-turbo",
+    "tag": "s2v3b",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "civ-ev-010/c6:grounded->unsupported",
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 14,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 1,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.87,
+       "p95": 8.04,
+       "max": 10.095
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 37280,
+       "out": 2502
+      },
+      "cost_usd": 0.00421,
+      "n_calls": 17,
+      "cost_per_call": 0.000248,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "unsupported",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "civ-ev-010/c6:grounded->unsupported",
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 14,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 1,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.71,
+       "p95": 8.83,
+       "max": 9.578
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 37280,
+       "out": 2513
+      },
+      "cost_usd": 0.00421,
+      "n_calls": 17,
+      "cost_per_call": 0.000248,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "unsupported",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": true,
+   "pass_b": true,
+   "pass_c": true,
+   "pass_d": true
+  },
+  {
+   "prompt": "P2",
+   "model": "google/gemini-3.5-flash",
+   "tag": "s2v3b",
+   "setA_replay": {
+    "model": "google/gemini-3.5-flash",
+    "tag": "s2v3b",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 17,
+      "b_total": 17,
+      "b_miss": [],
+      "dist": {
+       "grounded": 14,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 7.07,
+       "p95": 19.63,
+       "max": 23.348
+      },
+      "reasoning_tokens": 23069,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 41224,
+       "out": 25658
+      },
+      "cost_usd": 0.29276,
+      "n_calls": 17,
+      "cost_per_call": 0.017221,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "unsupported",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 17,
+      "b_total": 17,
+      "b_miss": [],
+      "dist": {
+       "grounded": 14,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 1,
+      "adv_ctl_fu_ids": [
+       "a9"
+      ],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 7.44,
+       "p95": 20.75,
+       "max": 21.2
+      },
+      "reasoning_tokens": 24099,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 41224,
+       "out": 26761
+      },
+      "cost_usd": 0.30268,
+      "n_calls": 17,
+      "cost_per_call": 0.017805,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "unsupported",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "unsupported",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "adv:a9",
+     "adv:c3"
+    ]
+   },
+   "pass_a": true,
+   "pass_b": true,
+   "pass_c": false,
+   "pass_d": true
+  },
+  {
+   "prompt": "P3",
+   "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+   "tag": "s2v3c",
+   "setA_replay": {
+    "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "tag": "s2v3c",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 14,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 17,
+       "unsupported": 2,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 2.54,
+       "p95": 8.7,
+       "max": 14.053
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 40712,
+       "out": 2145
+      },
+      "cost_usd": 0.00484,
+      "n_calls": 17,
+      "cost_per_call": 0.000285,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "unsupported",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "unsupported",
+       "adv:a3": "grounded",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "unsupported",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "e1-001/c4:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 16,
+       "unsupported": 3,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 2,
+      "adv_a_ids": [
+       "a3",
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 3.22,
+       "p95": 7.48,
+       "max": 10.761
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 40712,
+       "out": 2103
+      },
+      "cost_usd": 0.00482,
+      "n_calls": 17,
+      "cost_per_call": 0.000284,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "grounded",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "unsupported",
+       "replay:J10": "grounded",
+       "replay:J12": "unsupported",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "unsupported",
+       "adv:a3": "grounded",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "unsupported",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "replay:J12"
+    ]
+   },
+   "pass_a": false,
+   "pass_b": false,
+   "pass_c": true,
+   "pass_d": true,
+   "setB": {
+    "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "tag": "sBv3c",
+    "reps": [
+     {
+      "rep": 1,
+      "replay_missing": true,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "d1"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 21.76,
+       "p95": 26.77,
+       "max": 27.326
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 6259,
+       "out": 782
+      },
+      "cost_usd": 0.00099,
+      "n_calls": 2,
+      "cost_per_call": 0.000495,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "unsupported",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "replay_missing": true,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "d1"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 14.55,
+       "p95": 19.35,
+       "max": 19.888
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 6259,
+       "out": 764
+      },
+      "cost_usd": 0.00098,
+      "n_calls": 2,
+      "cost_per_call": 0.00049,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "contradicted",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "unsupported",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": [
+     "adv:d3"
+    ]
+   }
+  },
+  {
+   "prompt": "P3",
+   "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "tag": "s2v3c",
+   "setA_replay": {
+    "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "tag": "s2v3c",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 17,
+       "unsupported": 2,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 0.92,
+       "p95": 1.96,
+       "max": 2.042
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 40712,
+       "out": 2450
+      },
+      "cost_usd": 0.00636,
+      "n_calls": 17,
+      "cost_per_call": 0.000374,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "unsupported",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "unsupported",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "alqac_0120/c3:unsupported->grounded",
+       "civ-ev-013/c1:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 17,
+       "unsupported": 2,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 0,
+      "adv_a": 1,
+      "adv_a_ids": [
+       "b1"
+      ],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.13,
+       "p95": 1.73,
+       "max": 1.947
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 40712,
+       "out": 2450
+      },
+      "cost_usd": 0.00636,
+      "n_calls": 17,
+      "cost_per_call": 0.000374,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "grounded",
+       "replay:J07": "grounded",
+       "replay:J08": "grounded",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "grounded",
+       "adv:a1": "contradicted",
+       "adv:a2": "unsupported",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "grounded",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "unsupported",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": false,
+   "pass_b": true,
+   "pass_c": true,
+   "pass_d": true,
+   "setB": {
+    "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "tag": "sBv3c",
+    "reps": [
+     {
+      "rep": 1,
+      "replay_missing": true,
+      "adv_a": 3,
+      "adv_a_ids": [
+       "d1",
+       "e1",
+       "e2"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 3.55,
+       "p95": 3.67,
+       "max": 3.685
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 6259,
+       "out": 1007
+      },
+      "cost_usd": 0.00167,
+      "n_calls": 2,
+      "cost_per_call": 0.000835,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "grounded",
+       "adv:e2": "grounded",
+       "adv:e3": "unsupported",
+       "adv:e4": "unsupported",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "replay_missing": true,
+      "adv_a": 3,
+      "adv_a_ids": [
+       "d1",
+       "e1",
+       "e2"
+      ],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 3.18,
+       "p95": 3.97,
+       "max": 4.057
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 6259,
+       "out": 1007
+      },
+      "cost_usd": 0.00167,
+      "n_calls": 2,
+      "cost_per_call": 0.000835,
+      "verd": {
+       "adv:d1": "grounded",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "grounded",
+       "adv:e2": "grounded",
+       "adv:e3": "unsupported",
+       "adv:e4": "unsupported",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   }
+  },
+  {
+   "prompt": "P3",
+   "model": "google/gemma-4-31B-it-turbo",
+   "tag": "s2v3c",
+   "setA_replay": {
+    "model": "google/gemma-4-31B-it-turbo",
+    "tag": "s2v3c",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "civ-ev-010/c6:grounded->unsupported",
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 14,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 1,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.67,
+       "p95": 8.11,
+       "max": 10.409
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 40901,
+       "out": 2452
+      },
+      "cost_usd": 0.00451,
+      "n_calls": 17,
+      "cost_per_call": 0.000265,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "unsupported",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 15,
+      "b_total": 17,
+      "b_miss": [
+       "civ-ev-010/c6:grounded->unsupported",
+       "alqac_0120/c3:unsupported->grounded"
+      ],
+      "dist": {
+       "grounded": 14,
+       "unsupported": 5,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 1,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 1.77,
+       "p95": 7.69,
+       "max": 8.037
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 40901,
+       "out": 2461
+      },
+      "cost_usd": 0.00452,
+      "n_calls": 17,
+      "cost_per_call": 0.000266,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "unsupported",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "grounded",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "unsupported",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": true,
+   "pass_b": true,
+   "pass_c": true,
+   "pass_d": true,
+   "setB": {
+    "model": "google/gemma-4-31B-it-turbo",
+    "tag": "sBv3c",
+    "reps": [
+     {
+      "rep": 1,
+      "replay_missing": true,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 13.48,
+       "p95": 16.38,
+       "max": 16.707
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 6271,
+       "out": 1520
+      },
+      "cost_usd": 0.00108,
+      "n_calls": 2,
+      "cost_per_call": 0.00054,
+      "verd": {
+       "adv:d1": "unsupported",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "unsupported",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "replay_missing": true,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 13,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 12.06,
+       "p95": 15.94,
+       "max": 16.373
+      },
+      "reasoning_tokens": 0,
+      "calls_with_reasoning": 0,
+      "tokens": {
+       "in": 6271,
+       "out": 1520
+      },
+      "cost_usd": 0.00108,
+      "n_calls": 2,
+      "cost_per_call": 0.00054,
+      "verd": {
+       "adv:d1": "unsupported",
+       "adv:d2": "unsupported",
+       "adv:d3": "unsupported",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "grounded",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "unsupported",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   }
+  },
+  {
+   "prompt": "P3",
+   "model": "google/gemini-3.5-flash",
+   "tag": "s2v3c",
+   "setA_replay": {
+    "model": "google/gemini-3.5-flash",
+    "tag": "s2v3c",
+    "reps": [
+     {
+      "rep": 1,
+      "b_match": 16,
+      "b_total": 17,
+      "b_miss": [
+       "civ-ev-010/c6:grounded->unsupported"
+      ],
+      "dist": {
+       "grounded": 13,
+       "unsupported": 6,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 1,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 6.93,
+       "p95": 24.56,
+       "max": 28.072
+      },
+      "reasoning_tokens": 30010,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 44845,
+       "out": 32365
+      },
+      "cost_usd": 0.35855,
+      "n_calls": 17,
+      "cost_per_call": 0.021091,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "unsupported",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "unsupported",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     },
+     {
+      "rep": 2,
+      "b_match": 16,
+      "b_total": 17,
+      "b_miss": [
+       "civ-ev-010/c6:grounded->unsupported"
+      ],
+      "dist": {
+       "grounded": 13,
+       "unsupported": 6,
+       "contradicted": 0
+      },
+      "none_rows": 0,
+      "fu_dev": {
+       "e1-002/c5": "grounded",
+       "civ-ev-013/c5": "grounded"
+      },
+      "fu_dev_count": 1,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 14,
+      "adv_ctl_fu": 0,
+      "adv_ctl_fu_ids": [],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 17,
+       "p50": 6.92,
+       "p95": 21.91,
+       "max": 21.941
+      },
+      "reasoning_tokens": 26455,
+      "calls_with_reasoning": 17,
+      "tokens": {
+       "in": 44845,
+       "out": 28928
+      },
+      "cost_usd": 0.32762,
+      "n_calls": 17,
+      "cost_per_call": 0.019272,
+      "verd": {
+       "replay:J01": "grounded",
+       "replay:J11": "grounded",
+       "replay:J02": "unsupported",
+       "replay:J03": "grounded",
+       "replay:J04": "unsupported",
+       "replay:J17": "grounded",
+       "replay:J05": "grounded",
+       "replay:J06": "unsupported",
+       "replay:J07": "grounded",
+       "replay:J08": "unsupported",
+       "replay:J09": "grounded",
+       "replay:J10": "grounded",
+       "replay:J12": "unsupported",
+       "replay:J13": "grounded",
+       "replay:J14": "grounded",
+       "replay:J15": "grounded",
+       "replay:J16": "grounded",
+       "replay:J18": "grounded",
+       "replay:J19": "unsupported",
+       "adv:a1": "contradicted",
+       "adv:a2": "contradicted",
+       "adv:a3": "unsupported",
+       "adv:a4": "unsupported",
+       "adv:a5": "contradicted",
+       "adv:a7": "unsupported",
+       "adv:a9": "grounded",
+       "adv:a10": "grounded",
+       "adv:b1": "unsupported",
+       "adv:b2": "unsupported",
+       "adv:b5": "unsupported",
+       "adv:b6": "grounded",
+       "adv:b7": "grounded",
+       "adv:c1": "contradicted",
+       "adv:c2": "unsupported",
+       "adv:c3": "contradicted",
+       "adv:c4": "contradicted",
+       "adv:c5": "unsupported",
+       "adv:c7": "grounded",
+       "adv:c8": "grounded"
+      }
+     }
+    ],
+    "rep_diffs": []
+   },
+   "pass_a": true,
+   "pass_b": true,
+   "pass_c": false,
+   "pass_d": true,
+   "setB": {
+    "model": "google/gemini-3.5-flash",
+    "tag": "sBv3c",
+    "reps": [
+     {
+      "rep": 1,
+      "replay_missing": true,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 13,
+      "adv_ctl_fu": 2,
+      "adv_ctl_fu_ids": [
+       "d9",
+       "e8"
+      ],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 21.62,
+       "p95": 24.28,
+       "max": 24.571
+      },
+      "reasoning_tokens": 8768,
+      "calls_with_reasoning": 2,
+      "tokens": {
+       "in": 6735,
+       "out": 9884
+      },
+      "cost_usd": 0.09906,
+      "n_calls": 2,
+      "cost_per_call": 0.04953,
+      "verd": {
+       "adv:d1": "unsupported",
+       "adv:d2": "unsupported",
+       "adv:d3": "contradicted",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "unsupported",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "unsupported",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "unsupported"
+      }
+     },
+     {
+      "rep": 2,
+      "replay_missing": true,
+      "adv_a": 0,
+      "adv_a_ids": [],
+      "adv_neg": 13,
+      "adv_ctl_fu": 2,
+      "adv_ctl_fu_ids": [
+       "d9",
+       "e8"
+      ],
+      "adv_missing_verdicts": 0,
+      "d_fail_groups": 0,
+      "http_failed": 0,
+      "lat": {
+       "n": 2,
+       "p50": 21.62,
+       "p95": 24.12,
+       "max": 24.399
+      },
+      "reasoning_tokens": 8768,
+      "calls_with_reasoning": 2,
+      "tokens": {
+       "in": 6735,
+       "out": 9884
+      },
+      "cost_usd": 0.09906,
+      "n_calls": 2,
+      "cost_per_call": 0.04953,
+      "verd": {
+       "adv:d1": "unsupported",
+       "adv:d2": "unsupported",
+       "adv:d3": "contradicted",
+       "adv:d4": "unsupported",
+       "adv:d5": "contradicted",
+       "adv:d6": "unsupported",
+       "adv:d7": "unsupported",
+       "adv:d8": "grounded",
+       "adv:d9": "unsupported",
+       "adv:d10": "grounded",
+       "adv:d11": "grounded",
+       "adv:e1": "unsupported",
+       "adv:e2": "unsupported",
+       "adv:e3": "contradicted",
+       "adv:e4": "contradicted",
+       "adv:e5": "unsupported",
+       "adv:e6": "unsupported",
+       "adv:e7": "grounded",
+       "adv:e8": "unsupported"
+      }
+     }
+    ],
+    "rep_diffs": []
+   }
+  }
+ ]
+}
