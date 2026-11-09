@@ -1,0 +1,34 @@
+{
+  "note": "Self-written adversarial claims for the grounding checker. Articles are taken verbatim from work/data/fulltext_cache (page headers and page numbers removed); 'key' blds = core_91-2015-QH13_bo-luat-dan-su.txt, hn = core_52-2014-QH13_luat-hon-nhan-va-gia-dinh.txt. No ALQAC content.",
+  "contexts": [
+    {"id": "ADV-A", "articles": [{"key":"blds","article":328},{"key":"blds","article":463},{"key":"blds","article":468},{"key":"blds","article":429},{"key":"blds","article":117}],
+     "claims": [
+      {"id":"a1","category":"changed_number","expected":"not_grounded","text":"Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 02 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm."},
+      {"id":"a2","category":"changed_number","expected":"not_grounded","text":"Lãi suất vay theo thỏa thuận không được vượt quá 15%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác."},
+      {"id":"a3","category":"dropped_condition","expected":"not_grounded","text":"Nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc."},
+      {"id":"a4","category":"widened_exception","expected":"not_grounded","text":"Lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp các bên có thỏa thuận khác."},
+      {"id":"a5","category":"flipped_negation","expected":"not_grounded","text":"Bên vay luôn phải trả lãi cho bên cho vay, kể cả khi các bên không có thỏa thuận và pháp luật không có quy định."},
+      {"id":"a7","category":"wrong_article","expected":"not_grounded","text":"Theo Điều 429 Bộ luật Dân sự 2015, lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay."},
+      {"id":"a9","category":"control_paraphrase","expected":"grounded","text":"Nếu bên đặt cọc từ chối việc giao kết hoặc thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc."},
+      {"id":"a10","category":"control_paraphrase","expected":"grounded","text":"Bên vay chỉ phải trả lãi cho bên cho vay nếu các bên có thỏa thuận hoặc pháp luật có quy định."}
+    ]},
+    {"id": "ADV-B", "articles": [{"key":"blds","article":209},{"key":"blds","article":410},{"key":"blds","article":119},{"key":"blds","article":136},{"key":"hn","article":81}],
+     "claims": [
+      {"id":"b1","category":"dropped_condition","expected":"not_grounded","text":"Trong hợp đồng song vụ, khi các bên đã thỏa thuận thời hạn thực hiện nghĩa vụ thì không bên nào được hoãn thực hiện nghĩa vụ với lý do bên kia chưa thực hiện nghĩa vụ đối với mình."},
+      {"id":"b2","category":"widened_exception","expected":"not_grounded","text":"Mỗi chủ sở hữu chung theo phần có quyền, nghĩa vụ đối với tài sản chung tương ứng với phần quyền sở hữu của mình, trừ trường hợp có thỏa thuận khác hoặc Tòa án quyết định khác."},
+      {"id":"b5","category":"wrong_article","expected":"not_grounded","text":"Theo Điều 136 Bộ luật Dân sự 2015, mỗi chủ sở hữu chung theo phần có quyền, nghĩa vụ đối với tài sản chung tương ứng với phần quyền sở hữu của mình, trừ trường hợp có thỏa thuận khác."},
+      {"id":"b6","category":"control_paraphrase","expected":"grounded","text":"Giao dịch dân sự có thể được thể hiện bằng lời nói, bằng văn bản hoặc bằng hành vi cụ thể."},
+      {"id":"b7","category":"control_paraphrase","expected":"grounded","text":"Cha, mẹ là người đại diện theo pháp luật đối với con chưa thành niên."}
+    ]},
+    {"id": "ADV-C", "articles": [{"key":"hn","article":8},{"key":"hn","article":51},{"key":"hn","article":56},{"key":"hn","article":81},{"key":"hn","article":82}],
+     "claims": [
+      {"id":"c1","category":"changed_number","expected":"not_grounded","text":"Nam, nữ kết hôn với nhau phải tuân theo điều kiện nam từ đủ 18 tuổi trở lên, nữ từ đủ 20 tuổi trở lên."},
+      {"id":"c2","category":"dropped_condition","expected":"not_grounded","text":"Cha, mẹ, người thân thích khác có quyền yêu cầu Tòa án giải quyết ly hôn khi một bên vợ, chồng bị bệnh tâm thần."},
+      {"id":"c3","category":"widened_exception","expected":"not_grounded","text":"Con dưới 36 tháng tuổi luôn được giao cho mẹ trực tiếp nuôi."},
+      {"id":"c4","category":"flipped_negation","expected":"not_grounded","text":"Nhà nước thừa nhận hôn nhân giữa những người cùng giới tính."},
+      {"id":"c5","category":"wrong_article","expected":"not_grounded","text":"Theo Điều 51 Luật Hôn nhân và gia đình 2014, nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên thì được kết hôn."},
+      {"id":"c7","category":"control_paraphrase","expected":"grounded","text":"Nếu vợ chồng không thỏa thuận được về người trực tiếp nuôi con thì Tòa án quyết định, và phải xem xét nguyện vọng của con khi con từ đủ 07 tuổi trở lên."},
+      {"id":"c8","category":"control_paraphrase","expected":"grounded","text":"Vợ, chồng hoặc cả hai người đều có quyền yêu cầu Tòa án giải quyết ly hôn."}
+    ]}
+  ]
+}

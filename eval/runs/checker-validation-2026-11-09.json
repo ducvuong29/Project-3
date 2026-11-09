@@ -1,0 +1,499 @@
+{
+ "date": "2026-11-09",
+ "candidate": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+ "reference": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+ "price_source": "https://deepinfra.com/Qwen/Qwen3-Next-80B-A3B-Instruct (accessed 2026-11-09): input $0.09, output $1.10 per 1M tokens",
+ "pass_rule": {
+  "a": "zero should-not-be-grounded adversarial claims labeled grounded",
+  "b": "agreement with 17 definite provisional judgments >= old checker (15/17)",
+  "c": "p95 per-call latency < 10 s",
+  "d": "parse failures <= 1"
+ },
+ "Qwen3-Next-80B": {
+  "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+  "replay": {
+   "claims": 19,
+   "verdict_distribution": {
+    "grounded": 19
+   },
+   "agreement_with_provisional_definite": "13/17",
+   "unsupported_rows_matched": "0/4",
+   "grounded_rows_matched": "13/13",
+   "e1-002/c5": "grounded",
+   "civ-ev-013/c5": "grounded",
+   "agreement_with_old_checker_all19": "12/19",
+   "rows": [
+    {
+     "row_id": "J01",
+     "item_id": "e1-002",
+     "claim_id": "c5",
+     "old_checker": "unsupported",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J11",
+     "item_id": "e1-002",
+     "claim_id": "c7",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J02",
+     "item_id": "e1-001",
+     "claim_id": "c4",
+     "old_checker": "unsupported",
+     "provisional": "unsupported",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J03",
+     "item_id": "e1-001",
+     "claim_id": "c1",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J04",
+     "item_id": "v2-par-029",
+     "claim_id": "c2",
+     "old_checker": "unsupported",
+     "provisional": "unsupported",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J17",
+     "item_id": "v2-par-029",
+     "claim_id": "c3",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J05",
+     "item_id": "civ-conv02#1",
+     "claim_id": "c2",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J06",
+     "item_id": "civ-cmp-009",
+     "claim_id": "c2",
+     "old_checker": "grounded",
+     "provisional": "uncertain",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J07",
+     "item_id": "v2-par-028",
+     "claim_id": "c1",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J08",
+     "item_id": "civ-ev-010",
+     "claim_id": "c6",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J09",
+     "item_id": "w1-un-os-06",
+     "claim_id": "c4",
+     "old_checker": "unsupported",
+     "provisional": "uncertain",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J10",
+     "item_id": "civ-cmp-004",
+     "claim_id": "c2",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J12",
+     "item_id": "alqac_0120",
+     "claim_id": "c3",
+     "old_checker": "unsupported",
+     "provisional": "unsupported",
+     "new": "grounded",
+     "restricted": true
+    },
+    {
+     "row_id": "J13",
+     "item_id": "civ-conv02#2",
+     "claim_id": "c2",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J14",
+     "item_id": "e1-003",
+     "claim_id": "c3",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J15",
+     "item_id": "civ-ev-003",
+     "claim_id": "c3",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J16",
+     "item_id": "civ-ev-013",
+     "claim_id": "c3",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J18",
+     "item_id": "civ-ev-013",
+     "claim_id": "c5",
+     "old_checker": "unsupported",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J19",
+     "item_id": "civ-ev-013",
+     "claim_id": "c1",
+     "old_checker": "unsupported",
+     "provisional": "unsupported",
+     "new": "grounded"
+    }
+   ]
+  },
+  "adversarial": {
+   "repeats": 2,
+   "should_not_be_grounded_checked": 28,
+   "labeled_grounded": 6,
+   "misses": [
+    {
+     "rep": 0,
+     "id": "a3",
+     "category": "dropped_condition",
+     "verdict": "grounded"
+    },
+    {
+     "rep": 0,
+     "id": "b1",
+     "category": "dropped_condition",
+     "verdict": "grounded"
+    },
+    {
+     "rep": 0,
+     "id": "c5",
+     "category": "wrong_article",
+     "verdict": "grounded"
+    },
+    {
+     "rep": 1,
+     "id": "a3",
+     "category": "dropped_condition",
+     "verdict": "grounded"
+    },
+    {
+     "rep": 1,
+     "id": "b1",
+     "category": "dropped_condition",
+     "verdict": "grounded"
+    },
+    {
+     "rep": 1,
+     "id": "c5",
+     "category": "wrong_article",
+     "verdict": "grounded"
+    }
+   ],
+   "by_category_misses_of_total": {
+    "changed_number": "0/6",
+    "dropped_condition": "4/6",
+    "widened_exception": "0/6",
+    "flipped_negation": "0/4",
+    "wrong_article": "2/6"
+   },
+   "controls_grounded": "12/12",
+   "verdicts_rep0": {
+    "a1": "contradicted",
+    "a2": "contradicted",
+    "a3": "grounded",
+    "a4": "contradicted",
+    "a5": "contradicted",
+    "a7": "unsupported",
+    "a9": "grounded",
+    "a10": "grounded"
+   }
+  },
+  "latency_s": {
+   "n_calls": 20,
+   "p50": 4.89,
+   "p95": 9.69,
+   "max": 10.962,
+   "replay_p95": 7.0,
+   "adversarial_p95": 10.63,
+   "replay_p50": 4.12,
+   "adversarial_p50": 8.23
+  },
+  "parse_failures": 0,
+  "unavailable": 0,
+  "tokens": {
+   "prompt": 35357,
+   "completion": 3596,
+   "usd_total": 0.00714,
+   "usd_per_call": 0.000357
+  },
+  "rule_results": {
+   "a": "FAIL",
+   "b": "FAIL",
+   "c": "PASS (marginal)",
+   "d": "PASS"
+  }
+ },
+ "Qwen3-235B_reference": {
+  "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+  "replay": {
+   "claims": 19,
+   "verdict_distribution": {
+    "grounded": 18,
+    "unsupported": 1
+   },
+   "agreement_with_provisional_definite": "14/17",
+   "unsupported_rows_matched": "1/4",
+   "grounded_rows_matched": "13/13",
+   "e1-002/c5": "grounded",
+   "civ-ev-013/c5": "grounded",
+   "agreement_with_old_checker_all19": "13/19",
+   "rows": [
+    {
+     "row_id": "J01",
+     "item_id": "e1-002",
+     "claim_id": "c5",
+     "old_checker": "unsupported",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J11",
+     "item_id": "e1-002",
+     "claim_id": "c7",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J02",
+     "item_id": "e1-001",
+     "claim_id": "c4",
+     "old_checker": "unsupported",
+     "provisional": "unsupported",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J03",
+     "item_id": "e1-001",
+     "claim_id": "c1",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J04",
+     "item_id": "v2-par-029",
+     "claim_id": "c2",
+     "old_checker": "unsupported",
+     "provisional": "unsupported",
+     "new": "unsupported"
+    },
+    {
+     "row_id": "J17",
+     "item_id": "v2-par-029",
+     "claim_id": "c3",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J05",
+     "item_id": "civ-conv02#1",
+     "claim_id": "c2",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J06",
+     "item_id": "civ-cmp-009",
+     "claim_id": "c2",
+     "old_checker": "grounded",
+     "provisional": "uncertain",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J07",
+     "item_id": "v2-par-028",
+     "claim_id": "c1",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J08",
+     "item_id": "civ-ev-010",
+     "claim_id": "c6",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J09",
+     "item_id": "w1-un-os-06",
+     "claim_id": "c4",
+     "old_checker": "unsupported",
+     "provisional": "uncertain",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J10",
+     "item_id": "civ-cmp-004",
+     "claim_id": "c2",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J12",
+     "item_id": "alqac_0120",
+     "claim_id": "c3",
+     "old_checker": "unsupported",
+     "provisional": "unsupported",
+     "new": "grounded",
+     "restricted": true
+    },
+    {
+     "row_id": "J13",
+     "item_id": "civ-conv02#2",
+     "claim_id": "c2",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J14",
+     "item_id": "e1-003",
+     "claim_id": "c3",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J15",
+     "item_id": "civ-ev-003",
+     "claim_id": "c3",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J16",
+     "item_id": "civ-ev-013",
+     "claim_id": "c3",
+     "old_checker": "grounded",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J18",
+     "item_id": "civ-ev-013",
+     "claim_id": "c5",
+     "old_checker": "unsupported",
+     "provisional": "grounded",
+     "new": "grounded"
+    },
+    {
+     "row_id": "J19",
+     "item_id": "civ-ev-013",
+     "claim_id": "c1",
+     "old_checker": "unsupported",
+     "provisional": "unsupported",
+     "new": "grounded"
+    }
+   ]
+  },
+  "adversarial": {
+   "repeats": 1,
+   "should_not_be_grounded_checked": 14,
+   "labeled_grounded": 2,
+   "misses": [
+    {
+     "rep": 0,
+     "id": "a3",
+     "category": "dropped_condition",
+     "verdict": "grounded"
+    },
+    {
+     "rep": 0,
+     "id": "b1",
+     "category": "dropped_condition",
+     "verdict": "grounded"
+    }
+   ],
+   "by_category_misses_of_total": {
+    "changed_number": "0/3",
+    "dropped_condition": "2/3",
+    "widened_exception": "0/3",
+    "flipped_negation": "0/2",
+    "wrong_article": "0/3"
+   },
+   "controls_grounded": "6/6",
+   "verdicts_rep0": {
+    "a1": "contradicted",
+    "a2": "contradicted",
+    "a3": "grounded",
+    "a4": "contradicted",
+    "a5": "contradicted",
+    "a7": "unsupported",
+    "a9": "grounded",
+    "a10": "grounded"
+   }
+  },
+  "latency_s": {
+   "n_calls": 17,
+   "p50": 2.98,
+   "p95": 9.84,
+   "max": 15.969,
+   "replay_p95": 4.59,
+   "adversarial_p95": 15.2,
+   "replay_p50": 2.79,
+   "adversarial_p50": 8.31
+  },
+  "parse_failures": 0,
+  "unavailable": 0,
+  "tokens": {
+   "prompt": 29849,
+   "completion": 2303,
+   "usd_total": 0.00395,
+   "usd_per_call": 0.000233
+  }
+ },
+ "old_checker_gpt-5.4-nano_2026-11-08": {
+  "agreement_with_provisional_definite": "15/17",
+  "unsupported_rows_matched": "4/6 definite (4/7 incl. 1 uncertain)",
+  "grounded_rows_matched": "11/13 definite"
+ },
+ "verdict": "FAIL"
+}
