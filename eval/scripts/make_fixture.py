@@ -50,6 +50,7 @@ from rag.messages_vi import PIPELINE_VI
 
 FIXTURES = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
 REQUEST_ID = UUID("00000000-0000-4000-8000-000000000001")
+CONVERSATION_ID = UUID("00000000-0000-4000-8000-000000000002")
 CHUNK_ID = UUID("00000000-0000-4000-8000-0000000000c1")
 DOC_ID = UUID("00000000-0000-4000-8000-0000000000d1")
 CORPUS_AS_OF = datetime(2026, 10, 1, tzinfo=UTC)
@@ -70,6 +71,7 @@ def _meta(seq: int, rung: Rung) -> AskEventMeta:
         question_date=date(2025, 6, 1),
         question_date_source=QuestionDateSource.today,
         observe_only=False,
+        conversation_id=CONVERSATION_ID,
     )
 
 

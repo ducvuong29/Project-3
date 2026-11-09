@@ -195,6 +195,8 @@ class ApiErrorCode(StrEnum):
     invalid_question = "invalid_question"
     eval_mode_unavailable = "eval_mode_unavailable"
     corpus_mismatch = "corpus_mismatch"
+    # Story 3.9b conversation lock (additive; SCHEMA_VERSION stays 3).
+    conversation_busy = "conversation_busy"
 
 
 class ApiError(_Model):
@@ -365,6 +367,9 @@ class EvalMode(_Model):
 class AskRequest(_Model):
     question: Annotated[NonBlankStr, Field(max_length=MAX_QUESTION_CHARS)]
     history: list[Turn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
+    # Story 3.9b: server-generated when absent; echoed in ``meta``. Optional so the
+    # additive field does not bump SCHEMA_VERSION (scripts/check_contract.py).
+    conversation_id: UUID | None = None
     domain: NfcStr | None = None
     rung: Rung = Rung.prod
     corpus_version: NfcStr = "live"
@@ -497,6 +502,7 @@ class AskEventMeta(_Event):
     question_date: date
     question_date_source: QuestionDateSource
     observe_only: bool
+    conversation_id: UUID | None = None
 
 
 class AskEventStatus(_Event):

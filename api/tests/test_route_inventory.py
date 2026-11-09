@@ -126,6 +126,8 @@ class _AuditConn:
         for prefix, rows in self.rows:
             if statement.startswith(prefix):
                 return _Result(rows)
+        if statement.startswith("SELECT pg_try_advisory_lock"):
+            return _Result([(not self.busy,)])
         if statement.startswith("SELECT 1 FROM public.documents WHERE doc_id"):
             return _Result([(1,)] if self.doc_exists else [])
         if statement.startswith("SELECT 1 FROM public.ingest_jobs"):
@@ -388,6 +390,10 @@ def test_the_audit_probes_every_served_route(audit: dict[tuple[str, str], list[s
     )
     check_sql = "SELECT doc_id, title_vi, status FROM public.documents WHERE law_id"
     assert any(statement.startswith(check_sql) for statement in audit[("GET", "/v1/documents/check")])
+    assert any(
+        statement.startswith("SELECT max(built_at) FROM public.corpus_versions")
+        for statement in audit[("POST", "/v1/ask")]
+    )
 
 
 def test_only_document_create_and_delete_write_the_corpus_tables(

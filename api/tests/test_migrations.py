@@ -5,14 +5,17 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import time
 import json
 import uuid
 from collections.abc import Iterator
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import psycopg
 import pytest
 from psycopg import errors
+from psycopg.types.json import Jsonb
 
 from testing import rls_matrix
 
@@ -39,7 +42,7 @@ BAD_FIXTURES_DIR = ROOT / "api" / "tests" / "fixtures"
 ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profiles.sql",
     "0004_hook_fail_closed_ledger_rls.sql", "0005_corpus_schema.sql",
     "0006_ingest_jobs_doc_events.sql", "0007_doc_search_checks.sql",
-    "0008_domains.sql", "0009_upload_urls.sql",
+    "0008_domains.sql", "0009_upload_urls.sql", "0010_pipeline_log.sql",
 ]
 
 
@@ -116,7 +119,8 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0007_doc_search_checks.sql" in first.stdout
     assert "applied 0008_domains.sql" in first.stdout
     assert "applied 0009_upload_urls.sql" in first.stdout
-    assert "applied 9 migration(s)" in first.stdout
+    assert "applied 0010_pipeline_log.sql" in first.stdout
+    assert "applied 10 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)
@@ -422,3 +426,179 @@ def test_rls_matrix_predicates_name_planted_offenders(migrated: str, conn: psyco
         assert len(leaks) == 2 and all("leaky" in leak for leak in leaks)
     finally:
         conn.execute("ROLLBACK")
+
+
+# --- 0010_pipeline_log: durable ask log ----------------------------------------------------
+
+
+PIPELINE_LOG_COLUMNS = [
+    ("request_id", "uuid", "NO", None),
+    ("user_id", "uuid", "YES", None),
+    ("conversation_id", "uuid", "NO", None),
+    ("message_id", "uuid", "YES", None),
+    ("question", "text", "NO", None),
+    ("rung", "text", "NO", None),
+    ("config_hash", "text", "NO", None),
+    ("git_commit", "text", "NO", None),
+    ("corpus_version", "text", "NO", None),
+    ("corpus_as_of", "timestamp with time zone", "NO", None),
+    ("question_date", "date", "NO", None),
+    ("question_date_source", "text", "NO", None),
+    ("domain", "text", "YES", None),
+    ("parts", "jsonb", "YES", None),
+    ("claims", "jsonb", "YES", None),
+    ("gaps", "jsonb", "YES", None),
+    ("answer_status", "text", "YES", None),
+    ("degraded", "boolean", "NO", None),
+    ("observe_only", "boolean", "NO", None),
+    ("split_fallback", "boolean", "NO", None),
+    ("retrieval", "jsonb", "YES", None),
+    ("usage", "jsonb", "NO", "'{}'::jsonb"),
+    ("error_code", "text", "YES", None),
+    ("stopped_after", "text", "YES", None),
+    ("schema_version", "integer", "NO", None),
+    ("ignored_fields", "ARRAY", "NO", "'{}'::text[]"),
+    ("support_out_of_context", "integer", "NO", "0"),
+    ("dropped_exceptions", "integer", "NO", "0"),
+    ("gate_outcome", "text", "YES", None),
+    ("cited_effective_status", "jsonb", "NO", "'{}'::jsonb"),
+    ("created_at", "timestamp with time zone", "NO", "now()"),
+]
+
+
+def test_pipeline_log_has_the_frozen_columns_types_and_defaults(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    rows = conn.execute(
+        "SELECT column_name, data_type, is_nullable, column_default "
+        "FROM information_schema.columns "
+        "WHERE table_schema = 'public' AND table_name = 'pipeline_log' "
+        "ORDER BY ordinal_position"
+    ).fetchall()
+    # Exact list equality also proves BH-9: question_date_ignored is absent.
+    assert rows == PIPELINE_LOG_COLUMNS
+    assert len(rows) == 31
+
+
+def test_pipeline_log_request_id_is_the_primary_key_and_created_at_is_indexed(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    primary = conn.execute(
+        "SELECT a.attname FROM pg_index i "
+        "JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) "
+        "WHERE i.indrelid = 'public.pipeline_log'::regclass AND i.indisprimary"
+    ).fetchall()
+    assert [row[0] for row in primary] == ["request_id"]
+    index = conn.execute(
+        "SELECT indexdef FROM pg_indexes "
+        "WHERE schemaname = 'public' AND tablename = 'pipeline_log' "
+        "AND indexname = 'pipeline_log_created_at_idx'"
+    ).fetchone()
+    assert index is not None and "(created_at)" in index[0]
+    # The frozen AC: deliberately no FK to conversations/messages (Story 3.13).
+    foreign_keys = conn.execute(
+        "SELECT count(*) FROM pg_constraint "
+        "WHERE conrelid = 'public.pipeline_log'::regclass AND contype = 'f'"
+    ).fetchone()
+    assert foreign_keys == (0,)
+
+
+def test_pipeline_log_has_rls_and_client_roles_are_revoked(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    row = conn.execute(
+        "SELECT relrowsecurity FROM pg_class WHERE oid = 'public.pipeline_log'::regclass"
+    ).fetchone()
+    assert row == (True,)
+    for role in ("anon", "authenticated"):
+        conn.execute(f"SET ROLE {role}")
+        try:
+            with pytest.raises(errors.InsufficientPrivilege):
+                conn.execute("SELECT * FROM public.pipeline_log")
+            with pytest.raises(errors.InsufficientPrivilege):
+                conn.execute(
+                    "INSERT INTO public.pipeline_log (request_id, conversation_id) "
+                    "VALUES (gen_random_uuid(), gen_random_uuid())"
+                )
+        finally:
+            conn.execute("RESET ROLE")
+
+
+def test_insert_sql_round_trips_against_postgres(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    from app.ask_log import _INSERT_SQL
+    from rag.contracts import SCHEMA_VERSION
+
+    request_id, user_id, conversation_id = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    corpus_as_of = datetime(2026, 11, 1, tzinfo=timezone.utc)
+    usage = {"timings_ms": {"total": 1}, "tokens": {"generate_prompt": 2},
+             "parse_failures": {}, "cache_hits": {}}
+    parts = {"type": "parts", "parts": [{"part_id": "p1"}]}
+    retrieval = {"type": "retrieved", "articles": []}
+    params = (
+        request_id, user_id, conversation_id, None, "Thời hiệu khởi kiện là bao lâu?",
+        "V0", "cfg0", "abc1234", "live", corpus_as_of, date(2025, 6, 1), "today",
+        None, Jsonb(parts), Jsonb([]), Jsonb([]), "fully", False, False, False,
+        Jsonb(retrieval), Jsonb(usage), None, None, SCHEMA_VERSION,
+        ["debug", "rung"], 0, 0, None, Jsonb({}),
+    )
+    assert len(params) == 30
+    try:
+        conn.execute(_INSERT_SQL, params)
+        row = conn.execute(
+            "SELECT user_id, conversation_id, message_id, question, rung, config_hash, "
+            "git_commit, corpus_version, corpus_as_of, question_date, "
+            "question_date_source, domain, parts, claims, gaps, answer_status, degraded, "
+            "observe_only, split_fallback, retrieval, usage, error_code, stopped_after, "
+            "schema_version, ignored_fields, support_out_of_context, dropped_exceptions, "
+            "gate_outcome, cited_effective_status, created_at IS NOT NULL "
+            "FROM public.pipeline_log WHERE request_id = %s",
+            (request_id,),
+        ).fetchone()
+        assert row is not None
+        assert row[0] == user_id and row[1] == conversation_id and row[2] is None
+        assert row[3] == "Thời hiệu khởi kiện là bao lâu?" and row[4] == "V0"
+        assert row[5] == "cfg0" and row[6] == "abc1234" and row[7] == "live"
+        assert row[8] == corpus_as_of and row[9] == date(2025, 6, 1)
+        assert row[10] == "today" and row[11] is None
+        assert row[12] == parts and row[13] == [] and row[14] == []
+        assert row[15] == "fully" and row[16:] == (
+            False, False, False, retrieval, usage, None, None, SCHEMA_VERSION,
+            ["debug", "rung"], 0, 0, None, {}, True,
+        )
+    finally:
+        conn.execute("DELETE FROM public.pipeline_log WHERE request_id = %s", (request_id,))
+
+
+def test_the_conversation_lock_round_trips_on_two_connections(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    from app.routes.ask import _LOCK_SQL
+
+    conversation_id = uuid.uuid4()
+    other_id = uuid.uuid4()
+    first = psycopg.connect(DATABASE_URL, autocommit=True)
+    second = psycopg.connect(DATABASE_URL, autocommit=True)
+    try:
+        assert first.execute(_LOCK_SQL, (conversation_id,)).fetchone() == (True,)
+        # BH-7/VG-1: a second connection for the same conversation is refused...
+        assert second.execute(_LOCK_SQL, (conversation_id,)).fetchone() == (False,)
+        # ...while another conversation is independent.
+        assert second.execute(_LOCK_SQL, (other_id,)).fetchone() == (True,)
+        # BH-12: closing the holder releases the session advisory lock. Postgres
+        # releases it when the backend exits, so poll briefly instead of assuming
+        # the release is synchronous.
+        first.close()
+        deadline = time.monotonic() + 5
+        while second.execute(_LOCK_SQL, (conversation_id,)).fetchone() != (True,):
+            assert time.monotonic() < deadline, "lock was not released after close()"
+            time.sleep(0.05)
+        second.close()
+        with pytest.raises(psycopg.OperationalError):
+            second.execute(_LOCK_SQL, (conversation_id,))
+    finally:
+        if not first.closed:
+            first.close()
+        if not second.closed:
+            second.close()

@@ -29,3 +29,8 @@ def test_batch_three_nine_registry_copy_is_pinned():
     assert MESSAGES_VI[ApiErrorCode.eval_mode_unavailable] == "Chế độ đánh giá chưa khả dụng."
     assert MESSAGES_VI[ApiErrorCode.corpus_mismatch] == PIPELINE_VI["corpus_mismatch"]
     assert PIPELINE_VI["interpretation_intro"] == "Hiểu câu hỏi là:"
+
+
+def test_batch_three_nine_b_busy_copy_is_pinned():
+    """Story 3.9b: the 409 conversation-busy copy is frozen."""
+    assert MESSAGES_VI[ApiErrorCode.conversation_busy] == "Đang xử lý câu trả lời trước"

@@ -234,6 +234,7 @@ def make_ask(
     return SimpleNamespace(
         question=question,
         history=history,
+        conversation_id=uuid4(),
         rung=Rung(config.layout == "none" and "B0" or "V0"),
         config=config,
         corpus_version=corpus_version,
@@ -301,6 +302,7 @@ def run_case(
     validate_stream(events)
     return SimpleNamespace(
         events=events,
+        ask=ask,
         result=run.result,
         generator=generator,
         index=index,
@@ -1284,7 +1286,7 @@ def test_embed_count_mismatch_is_an_internal_error_not_a_partial_search() -> Non
     assert case.index.queries == []
 
 
-def test_result_is_unavailable_until_the_stream_is_exhausted() -> None:
+def test_result_is_available_once_the_terminal_is_produced() -> None:
     chunk = make_chunk()
     ask = make_ask(make_config("V0"))
     ports = PipelinePorts(
@@ -1305,11 +1307,30 @@ def test_result_is_unavailable_until_the_stream_is_exhausted() -> None:
     )
     clock = _clock()
     run = run_pipeline(ask, ports, ENV, clock=lambda: next(clock))
-    next(run)
-    with pytest.raises(RuntimeError, match="exhausted"):
+    events = [next(run)]  # meta
+    with pytest.raises(RuntimeError, match="terminal event"):
         run.result
-    list(run)
+    while events[-1].type != "final":
+        events.append(next(run))
+    # finish() assigns the result before yielding the terminal, so the writer can
+    # read it without exhausting the stream.
     assert run.result.parts[0].part_id == "p1"
+
+
+def test_meta_echoes_the_ask_conversation_id() -> None:
+    chunk = make_chunk()
+    case = run_case(
+        generator=ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        ),
+        chunks=[chunk],
+    )
+    assert case.events[0].type == "meta"
+    assert case.events[0].conversation_id == case.ask.conversation_id
 
 
 def test_claim_text_is_nfc_normalized_from_the_model() -> None:
@@ -1837,6 +1858,7 @@ def test_b_thr_gate_off_matches_v3_stream():
         for event in events:
             if event.get("usage"):
                 event["usage"]["timings_ms"] = {}
+            event.pop("conversation_id", None)  # server-generated per ask
         return events
     assert without_times(v3) == without_times(baseline)
     assert baseline.result.timings.gate == 0
@@ -2105,6 +2127,7 @@ def test_stage_cache_is_a_pass_through_with_zero_hits_per_stage() -> None:
             data = event.model_dump(mode="json")
             if event.type == "final":
                 data["usage"] = {**data["usage"], "cache_hits": {}}
+            data.pop("conversation_id", None)  # server-generated per ask
             dumped.append(data)
         return dumped
 

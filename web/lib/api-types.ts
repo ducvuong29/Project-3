@@ -369,6 +369,11 @@ export interface components {
             /** Config Hash */
             config_hash: string;
             /**
+             * Conversation Id
+             * @default null
+             */
+            conversation_id: string | null;
+            /**
              * Corpus As Of
              * Format: date-time
              */
@@ -476,6 +481,8 @@ export interface components {
         };
         /** AskRequest */
         AskRequest: {
+            /** Conversation Id */
+            conversation_id?: string | null;
             /**
              * Corpus Version
              * @default live

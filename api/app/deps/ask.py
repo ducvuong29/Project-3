@@ -5,8 +5,11 @@ then calls the factory returned by :func:`get_ask_services`. Building the pipeli
 ports is therefore after every auth/privilege error, and missing pipeline settings
 surface as the ``misconfigured`` 500 envelope instead of an import-time crash.
 
-The request's psycopg connection stays open for the corpus version lookup and the
-stream; the frame generator closes it in its ``finally`` (see ``app/routes/ask.py``).
+The request's psycopg connection stays open for the corpus version lookup, the
+conversation advisory lock and the stream; ``AskLogWriter.finalize`` closes it
+(see ``app/routes/ask.py``). The connection is autocommit: each read commits, so a
+failed read cannot abort the later log INSERT, and the row commits on ``close()``
+without an explicit ``commit()``. Session advisory locks are unaffected.
 """
 
 from __future__ import annotations
@@ -88,6 +91,7 @@ def build_ask_services(
     except Exception:
         logger.exception("ask pipeline is not configured: database connect failed")
         raise misconfigured() from None
+    conn.autocommit = True
     try:
         try:
             reranker = registry.resolve("reranker", environ)

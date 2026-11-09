@@ -119,7 +119,7 @@ def _error_after_claim() -> list[dict]:
     final = events.pop()
     events.append({**events[0], "type": "error", "code": "internal", "message_vi": "x", "retryable": False})
     for key in ("rung", "config_hash", "git_commit", "corpus_version", "corpus_as_of",
-                "question_date", "question_date_source", "observe_only"):
+                "question_date", "question_date_source", "observe_only", "conversation_id"):
         events[-1].pop(key)
     assert final["type"] == "final"
     return _reseq(events)

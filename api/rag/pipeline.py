@@ -111,6 +111,7 @@ class AskInput(Protocol):
 
     question: str
     history: Sequence[Turn]
+    conversation_id: UUID
     rung: Rung
     config: RungConfig
     corpus_version: str
@@ -154,7 +155,11 @@ class PipelinePorts:
 
 @dataclass(frozen=True)
 class PipelineResult:
-    """The end state 3.3b streams and 3.9 logs, available after the stream ends."""
+    """The end state 3.3b streams and 3.9 logs.
+
+    ``finish()`` assigns the result before yielding the terminal event, so the log
+    writer can read it exactly when the terminal is produced.
+    """
 
     parts: list[Part]
     split_fallback: bool
@@ -176,6 +181,7 @@ class PipelineResult:
     dropped_by_ground: list[DroppedClaim] = field(default_factory=list)
     verdicts: dict[str, str] = field(default_factory=dict)
     dropped_exceptions: int = 0
+    cache_hits: dict[str, int] = field(default_factory=dict)
 
 
 class _Emitter:
@@ -373,7 +379,7 @@ def _resolve_claims(
 
 
 class PipelineRun:
-    """The event iterator plus the result that becomes readable once it is exhausted."""
+    """The event iterator plus the result that becomes readable once the terminal event is produced."""
 
     def __init__(
         self,
@@ -387,23 +393,20 @@ class PipelineRun:
         self._env = env
         self._clock = clock
         self._events = self._run()
-        self._exhausted = False
         self._result: PipelineResult | None = None
 
     def __iter__(self) -> PipelineRun:
         return self
 
     def __next__(self) -> Any:
-        try:
-            return next(self._events)
-        except StopIteration:
-            self._exhausted = True
-            raise
+        return next(self._events)
 
     @property
     def result(self) -> PipelineResult:
-        if not self._exhausted or self._result is None:
-            raise RuntimeError("PipelineResult is available only after the stream is exhausted")
+        if self._result is None:
+            raise RuntimeError(
+                "PipelineResult is available only after the terminal event is produced"
+            )
         return self._result
 
     def _run(self) -> Iterator[Any]:
@@ -491,6 +494,7 @@ class PipelineRun:
                 dropped_by_ground=list(dropped_by_ground),
                 verdicts=dict(verdicts),
                 dropped_exceptions=dropped_exceptions,
+                cache_hits=dict(cache.hits),
             )
             if ask.debug:
                 yield emitter.debug(debug_chunks)
@@ -550,6 +554,7 @@ class PipelineRun:
             question_date=ask.question_date,
             question_date_source=ask.question_date_source,
             observe_only=config.grounding == "observe",
+            conversation_id=ask.conversation_id,
         )
 
         # lang_check -----------------------------------------------------------

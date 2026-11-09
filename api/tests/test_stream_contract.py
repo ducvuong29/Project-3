@@ -6,15 +6,17 @@ from adapters.llm.fake import FakeChecker
 
 from adapters.rerank.fake import FakeReranker
 
+import asyncio
 import importlib.util
 import json
 import logging
+import threading
 import unicodedata
 from datetime import date, datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -24,6 +26,7 @@ from pydantic import ValidationError
 
 from adapters.embed.fake import FakeEmbedder
 from app.ask_gate import Privilege, resolve_ask
+from app.ask_log import AskLogWriter, _user_uuid, logged_frames
 from app.deps import ask as ask_deps
 from app.deps.ask import AskServices, build_ask_services, build_env, get_ask_services
 from app.deps.auth import JwtVerifier
@@ -51,12 +54,13 @@ from rag.contracts import (
 from rag.effective import today_ict
 from rag.messages_vi import PIPELINE_VI
 from rag.query_terms import InMemoryTermLookup
-from rag.pipeline import PipelinePorts
+from rag.pipeline import PipelineEnv, PipelinePorts, run_pipeline
 from rag.ports import CollectionNotFound
 from test_auth_guards import (
     FORBIDDEN,
     ISSUER,
     MISCONFIGURED,
+    SUB,
     SUPABASE_URL,
     StubKeys,
     UNAUTHORIZED,
@@ -96,6 +100,7 @@ def envelope(seq: int = 1, **extra):
 def test_minimal_body_applies_defaults():
     request = AskRequest.model_validate({"question": "Thời hiệu khởi kiện?"})
     assert request.history == []
+    assert request.conversation_id is None  # optional: the gate generates the id
     assert request.rung == "prod"
     assert request.corpus_version == "live"
     assert request.domain is None and request.question_date is None
@@ -127,6 +132,7 @@ def test_minimal_body_applies_defaults():
         {"question": "x", "history": [{"role": "user"}]},
         {"question": "x", "history": [{"role": "user", "content": "q", "extra": 1}]},
         {"question": "x", "eval_mode": {"options": ["a"], "other": 1}},
+        {"question": "x", "conversation_id": "not-a-uuid"},
     ],
 )
 def test_bad_bodies_are_rejected(body):
@@ -458,8 +464,31 @@ BUILT_AT = datetime(2026, 10, 1, tzinfo=timezone.utc)
 _UNSET = object()
 
 
+class _ConversationLocks:
+    """The conversation advisory locks one fake Postgres connection set shares."""
+
+    def __init__(self) -> None:
+        self._held: set[object] = set()
+        self._mutex = threading.Lock()
+
+    def acquire(self, key: object) -> bool:
+        with self._mutex:
+            if key in self._held:
+                return False
+            self._held.add(key)
+            return True
+
+    def release(self, key: object) -> None:
+        with self._mutex:
+            self._held.discard(key)
+
+    def held(self) -> set[object]:
+        with self._mutex:
+            return set(self._held)
+
+
 class _CorpusConn:
-    """The connection the corpus-version lookups read and the frame generator closes."""
+    """The connection the corpus lookups, the log row and the lock read, then close."""
 
     def __init__(
         self,
@@ -467,16 +496,36 @@ class _CorpusConn:
         version_row: object = _UNSET,
         *,
         fail: bool = False,
+        fail_insert: bool = False,
+        locks: _ConversationLocks | None = None,
     ) -> None:
         self.built_at = built_at
         self.version_row = version_row
         self.fail = fail
+        self.fail_insert = fail_insert
+        self.locks = locks
+        self._held: list[object] = []
         self.closed = False
+        self.lock_keys: list[object] = []
         self.statements: list[str] = []
         self.params: list[tuple] = []
+        self.writes: list[tuple] = []
 
     def execute(self, sql: str, params: tuple = ()) -> SimpleNamespace:
-        self.statements.append(" ".join(sql.split()))
+        statement = " ".join(sql.split())
+        if statement.startswith("SELECT pg_try_advisory_lock"):
+            key = params[0]
+            locked = True if self.locks is None else self.locks.acquire(key)
+            if locked:
+                self._held.append(key)
+                self.lock_keys.append(key)
+            return SimpleNamespace(fetchone=lambda: (locked,))
+        if statement.startswith("INSERT INTO public.pipeline_log"):
+            if self.fail_insert:
+                raise RuntimeError("insert failed")
+            self.writes.append(params)
+            return SimpleNamespace(rowcount=1)
+        self.statements.append(statement)
         self.params.append(params)
         if self.fail:
             raise RuntimeError("db down")
@@ -484,6 +533,10 @@ class _CorpusConn:
         return SimpleNamespace(fetchone=lambda: row)
 
     def close(self) -> None:
+        if self.locks is not None:
+            for key in self._held:
+                self.locks.release(key)
+            self._held.clear()
         self.closed = True
 
 
@@ -498,6 +551,7 @@ class _FakeDbConn:
     """The minimal connection surface ``build_ask_services`` opens and closes."""
 
     def __init__(self) -> None:
+        self.autocommit = False
         self.closed = False
 
     def close(self) -> None:
@@ -1309,6 +1363,7 @@ def test_stage_cache_on_is_a_pass_through_with_zero_hits():
         for event in events:
             data = event.model_dump(mode="json")
             data.pop("request_id")
+            data.pop("conversation_id", None)  # server-generated per request
             if event.type == "final":
                 # Timings are wall-clock reads; the cache count is checked above.
                 data["usage"]["timings_ms"] = {}
@@ -1446,6 +1501,7 @@ def test_admin_v0_honours_debug_but_ignores_stop_after():
         {"question": VI_QUESTION, "rung": "V0",
          "history": [{"role": "user", "content": "q"}] * 4},
         {"question": VI_QUESTION, "rung": "V0", "unknown": 1},
+        {"question": VI_QUESTION, "rung": "V0", "conversation_id": "not-a-uuid"},
     ],
 )
 def test_an_invalid_field_is_a_standard_422(body):
@@ -1602,6 +1658,7 @@ def test_build_ask_services_builds_ports_with_the_cached_counter(monkeypatch):
     counter = ConstantCounter(7)
     services = build_ask_services(_pipeline_settings(), {}, counter)
     assert services.conn is conn and conn.closed is False
+    assert conn.autocommit is True
     assert services.ports.embedder == "adapter:embedding"
     assert services.ports.generator == "adapter:generator"
     assert services.ports.search_index == ("index", client)
@@ -1839,3 +1896,644 @@ def test_empty_retrieval_drafts_never_reach_checker_and_keep_eligible_ids():
     assert [claim.claim_id for claim in claims_of(case.events)] == ["c1", "c3"]
     assert [(gap.part_id, gap.kind.value) for gap in gaps_of(case.events)] == [("p2", "part_not_found")]
     assert case.events[-1].answer_status.value == "partial"
+
+
+# --------------------------------------------------- story 3.9b: pipeline_log
+
+# The 30 INSERT columns, in ``app.ask_log._INSERT_SQL`` order (created_at is the
+# table's server default and is not sent).
+_PIPELINE_LOG_COLUMNS = [
+    "request_id", "user_id", "conversation_id", "message_id", "question", "rung",
+    "config_hash", "git_commit", "corpus_version", "corpus_as_of", "question_date",
+    "question_date_source", "domain", "parts", "claims", "gaps", "answer_status",
+    "degraded", "observe_only", "split_fallback", "retrieval", "usage",
+    "error_code", "stopped_after", "schema_version", "ignored_fields",
+    "support_out_of_context", "dropped_exceptions", "gate_outcome",
+    "cited_effective_status",
+]
+_ROW = {name: index for index, name in enumerate(_PIPELINE_LOG_COLUMNS)}
+
+
+def _json(value: Any) -> Any:
+    """Unwrap a ``Jsonb`` param into the Python object it will serialise."""
+    return value.obj if hasattr(value, "obj") else value
+
+
+def _row(conn: _CorpusConn) -> dict[str, Any]:
+    assert len(conn.writes) == 1
+    assert len(conn.writes[0]) == len(_PIPELINE_LOG_COLUMNS)
+    return dict(zip(_PIPELINE_LOG_COLUMNS, conn.writes[0]))
+
+
+def _v0_results(chunk: HydratedChunk) -> list[object]:
+    return [
+        SPLIT_ONE,
+        claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+        EMPTY_CLAIMS,
+    ]
+
+
+def _writer_run(
+    *,
+    generator: ScriptedGenerator | None = None,
+    index: Any = None,
+    chunks: tuple[HydratedChunk, ...] = (),
+    checker: Any = None,
+    conn: _CorpusConn | None = None,
+) -> SimpleNamespace:
+    """Resolve a V0 ask and build its run/log writer directly (no HTTP)."""
+    resolved = resolve_ask(_body(rung="V0"), Privilege.eval, load_rungs())
+    services = _services(
+        generator=generator, index=index, chunks=chunks, checker=checker, conn=conn
+    )
+    env = PipelineEnv(
+        config_hash="config-hash",
+        git_commit="abc1234",
+        today=date(2026, 11, 2),
+        corpus_as_of=datetime(2026, 11, 1, tzinfo=timezone.utc),
+    )
+    return SimpleNamespace(
+        ask=resolved,
+        env=env,
+        conn=services.conn,
+        writer=AskLogWriter(services.conn, resolved, env, SUB),
+        run=run_pipeline(resolved, services.ports, env),
+    )
+
+
+def _completed_case() -> SimpleNamespace:
+    chunk = make_chunk()
+    return _writer_run(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+    )
+
+
+def test_user_uuid_returns_a_uuid_and_leaves_non_uuids_null():
+    value = uuid4()
+    assert _user_uuid(str(value)) == value
+    assert _user_uuid("not-a-user-id") is None
+
+
+def test_logged_frames_writes_the_row_before_the_terminal_and_the_claims():
+    case = _completed_case()
+    frames = []
+    for event in logged_frames(case.run, case.writer, case.env):
+        frames.append(event)
+        if event.type in {"claim", "gap", "final"}:
+            assert len(case.conn.writes) == 1, "the row must precede every claim and terminal"
+    validate_stream(frames)
+    writer = case.writer
+    writer.finalize()
+    assert writer._settled is True
+    assert len(case.conn.writes) == 1
+    row = _row(case.conn)
+    assert _json(row["claims"]) == [
+        event.model_dump(mode="json") for event in frames if event.type == "claim"
+    ]
+    assert _json(row["claims"]), "the V0 case must stream one claim"
+    assert frames[-1].type == "final"
+    assert row["answer_status"] == frames[-1].answer_status.value
+    assert case.conn.closed is True
+
+
+def test_a_completed_stream_writes_one_row_with_the_terminal_fields():
+    case = _completed_case()
+    frames = list(logged_frames(case.run, case.writer, case.env))
+    validate_stream(frames)
+    case.writer.finalize()
+    row = _row(case.conn)
+    result = case.run.result
+    assert set(row) == set(_PIPELINE_LOG_COLUMNS)
+
+    # Provenance (BH-13/VG-3/VG-5): ids and run values, not defaults.
+    assert row["request_id"] == case.env.request_id
+    assert row["user_id"] == UUID(SUB)
+    assert row["conversation_id"] == case.ask.conversation_id
+    assert row["message_id"] is None
+    assert row["question"] == VI_QUESTION
+    assert row["rung"] == "V0"
+    assert row["config_hash"] == "config-hash"
+    assert row["git_commit"] == "abc1234"
+    assert row["corpus_version"] == "live"
+    assert row["corpus_as_of"] == case.env.corpus_as_of
+    assert row["question_date"] == case.ask.question_date
+    assert row["question_date_source"] == "today"
+    assert row["domain"] is None
+
+    parts = next(event for event in frames if event.type == "parts")
+    retrieved = next(event for event in frames if event.type == "retrieved")
+    assert _json(row["parts"]) == parts.model_dump(mode="json")
+    assert _json(row["retrieval"]) == retrieved.model_dump(mode="json")
+    assert _json(row["claims"]) == [
+        event.model_dump(mode="json") for event in frames if event.type == "claim"
+    ]
+    assert _json(row["gaps"]) == [
+        event.model_dump(mode="json") for event in frames if event.type == "gap"
+    ]
+
+    final = frames[-1]
+    assert final.type == "final"
+    assert row["answer_status"] == final.answer_status.value == "fully"
+    assert row["stopped_after"] is None
+    assert row["degraded"] is False
+    assert row["observe_only"] is False
+    assert row["split_fallback"] == parts.split_fallback is False
+    assert row["schema_version"] == SCHEMA_VERSION == 3
+    assert row["ignored_fields"] == []
+    assert row["support_out_of_context"] == result.support_out_of_context == 0
+    assert row["dropped_exceptions"] == result.dropped_exceptions == 0
+    assert row["gate_outcome"] is None
+
+    # VG-2: the row usage is the PipelineResult's own usage, cache hits included.
+    assert _json(row["usage"]) == {
+        "timings_ms": result.timings.model_dump(mode="json"),
+        "tokens": result.tokens,
+        "parse_failures": result.parse_failures,
+        "cache_hits": result.cache_hits,
+    }
+    assert _json(row["cited_effective_status"]) == {
+        str(chunk_id): status.value
+        for chunk_id, status in result.cited_effective_status.items()
+    }
+    assert _json(row["cited_effective_status"]) != {}
+
+
+def test_a_failed_log_insert_ends_with_internal_and_never_a_claim():
+    chunk = make_chunk()
+    case = _writer_run(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+        conn=_CorpusConn(fail_insert=True),
+    )
+    frames = list(logged_frames(case.run, case.writer, case.env))
+    validate_stream(frames)
+    assert "claim" not in _types(frames) and "gap" not in _types(frames)
+    error = frames[-1]
+    assert error.type == "error"
+    assert error.code == "internal" and error.retryable is True
+    assert case.conn.writes == []
+    case.writer.finalize()  # BH-4: a failed INSERT is not retried
+    assert case.conn.writes == []
+    assert case.conn.closed is True
+
+
+def test_finalize_after_a_disconnect_logs_the_computed_claims():
+    chunk = make_chunk()
+    case = _writer_run(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+    )
+    observed = []
+    while True:
+        event = next(case.run)
+        if event.type in {"final", "clarify", "error"}:
+            break
+        case.writer.observe(event)
+        observed.append(event)
+    # The pipeline computed claims/gaps; the client vanished before the terminal.
+    assert any(event.type == "claim" for event in observed)
+    assert case.conn.writes == []
+    case.writer.finalize()
+    row = _row(case.conn)
+    assert row["error_code"] == "client_disconnected"
+    assert row["answer_status"] is None and row["stopped_after"] is None
+    assert _json(row["claims"]) == [
+        event.model_dump(mode="json") for event in observed if event.type == "claim"
+    ]
+    assert _json(row["gaps"]) == [
+        event.model_dump(mode="json") for event in observed if event.type == "gap"
+    ]
+    case.writer.finalize()  # idempotent: no second row, still closed
+    assert len(case.conn.writes) == 1
+    assert case.conn.closed is True
+
+
+def test_mark_internal_writes_an_internal_row():
+    case = _completed_case()
+    assert next(case.run).type == "meta"
+    case.writer.mark_internal()
+    case.writer.finalize()
+    row = _row(case.conn)
+    assert row["error_code"] == "internal"
+    assert row["answer_status"] is None
+    assert _json(row["claims"]) == [] and _json(row["gaps"]) == []
+    case.writer.finalize()
+    assert len(case.conn.writes) == 1
+
+
+def test_logged_frames_marks_an_internal_row_when_the_event_iterator_raises():
+    case = _completed_case()
+    first, second = next(case.run), next(case.run)
+    assert first.type == "meta"
+
+    def raising_events():
+        yield first
+        yield second
+        raise RuntimeError("iterator failed")
+
+    frames = []
+    with pytest.raises(RuntimeError, match="iterator failed"):
+        for frame in logged_frames(raising_events(), case.writer, case.env):
+            frames.append(frame)
+    assert [frame.type for frame in frames] == [first.type, second.type]
+    assert not any(frame.type in {"final", "clarify", "error"} for frame in frames)
+    case.writer.finalize()
+    row = _row(case.conn)
+    assert row["error_code"] == "internal"
+    assert row["answer_status"] is None
+    assert _json(row["claims"]) == [] and _json(row["gaps"]) == []
+
+
+def test_the_row_usage_carries_the_pipeline_cache_hits():
+    chunk = make_chunk()
+    resolved = resolve_ask(
+        _body(rung="V0", stage_cache=True), Privilege.eval, load_rungs()
+    )
+    services = _services(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+    )
+    env = PipelineEnv(
+        config_hash="config-hash",
+        git_commit="abc1234",
+        today=date(2026, 11, 2),
+        corpus_as_of=datetime(2026, 11, 1, tzinfo=timezone.utc),
+    )
+    writer = AskLogWriter(services.conn, resolved, env, SUB)
+    run = run_pipeline(resolved, services.ports, env)
+    frames = list(logged_frames(run, writer, env))
+    writer.finalize()
+    usage = _json(_row(services.conn)["usage"])
+    final = frames[-1]
+    assert final.type == "final"
+    # The row must carry the pipeline's recorded hits, not an empty default:
+    # the event and the result are built from the same StageCache.
+    assert usage["cache_hits"] == final.usage.cache_hits
+    assert usage["cache_hits"]  # stage_cache=True records every stage that ran
+
+
+# ------------------------------------------------- story 3.9b: route wiring
+
+
+def _app_with_factory(factory: Any) -> FastAPI:
+    """An app whose ask services factory is called once per request."""
+    app = create_app(_settings())
+    app.state.verifier = JwtVerifier(ISSUER, "authenticated", StubKeys())
+    app.dependency_overrides[get_ask_services] = lambda: factory
+    return app
+
+
+class _PerRequestFactory:
+    """Builds fresh services and connections per ask, sharing the conversation locks."""
+
+    def __init__(
+        self,
+        chunk: HydratedChunk,
+        *,
+        locks: _ConversationLocks,
+        fail_insert: bool = False,
+        blocking: tuple[threading.Event, threading.Event] | None = None,
+    ) -> None:
+        self._chunk = chunk
+        self._locks = locks
+        self._fail_insert = fail_insert
+        self._blocking = blocking
+        self.conns: list[_CorpusConn] = []
+        self.generators: list[Any] = []
+
+    def __call__(self) -> AskServices:
+        conn = _CorpusConn(locks=self._locks, fail_insert=self._fail_insert)
+        self.conns.append(conn)
+        if self._blocking is not None and not self.generators:
+            entered, release = self._blocking
+            generator: Any = _BlockingScriptedGenerator(
+                _v0_results(self._chunk), entered=entered, release=release
+            )
+        else:
+            generator = ScriptedGenerator(_v0_results(self._chunk))
+        self.generators.append(generator)
+        return AskServices(
+            ports=PipelinePorts(
+                embedder=FakeEmbedder(8),
+                search_index=RecordingIndex([[make_hit(self._chunk)]]),
+                generator=generator,
+                chunks=InMemoryChunkStore((self._chunk,)),
+                counter=ConstantCounter(1),
+                terms=InMemoryTermLookup(),
+                reranker=FakeReranker(),
+                checker=FakeChecker(),
+            ),
+            conn=conn,
+        )
+
+
+class _BlockingScriptedGenerator(ScriptedGenerator):
+    """Parks the first pipeline call so another ask can race the conversation lock."""
+
+    def __init__(
+        self,
+        results: list[object],
+        *,
+        entered: threading.Event,
+        release: threading.Event,
+    ) -> None:
+        super().__init__(results)
+        self._entered = entered
+        self._release = release
+        self._parked = False
+
+    def generate_stream(self, request: Any) -> Any:
+        if not self._parked:
+            self._parked = True
+            self._entered.set()
+            assert self._release.wait(timeout=10), "the test never released the generator"
+        return super().generate_stream(request)
+
+
+def _stream_in_thread(
+    client: TestClient,
+    body: dict[str, Any],
+    headers: dict[str, str],
+    out: dict[str, Any],
+) -> None:
+    try:
+        out["events"], _ = _read_stream(client, body, headers)
+    except BaseException as exc:  # noqa: BLE001 - surfaced by the test thread
+        out["error"] = exc
+
+
+def _start_threaded_stream(
+    client: TestClient, body: dict[str, Any], headers: dict[str, str]
+) -> tuple[threading.Thread, dict[str, Any]]:
+    out: dict[str, Any] = {}
+    worker = threading.Thread(
+        target=_stream_in_thread, args=(client, body, headers, out), daemon=True
+    )
+    worker.start()
+    return worker, out
+
+
+def test_a_supplied_conversation_id_is_locked_row_logged_and_echoed():
+    chunk = make_chunk()
+    conversation_id = uuid4()
+    locks = _ConversationLocks()
+    app, conn = _harness(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+        conn=_CorpusConn(locks=locks),
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(
+            client,
+            _body(rung="V0", conversation_id=str(conversation_id)),
+            _eval_headers(),
+        )
+    assert events[0].conversation_id == conversation_id
+    assert conn.lock_keys == [conversation_id]
+    assert locks.held() == set()
+    row = _row(conn)
+    assert row["conversation_id"] == conversation_id
+    assert row["request_id"] == events[0].request_id
+    assert row["user_id"] == UUID(SUB)
+
+
+def test_an_absent_conversation_id_is_generated_logged_and_echoed():
+    chunk = make_chunk()
+    locks = _ConversationLocks()
+    app, conn = _harness(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+        conn=_CorpusConn(locks=locks),
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="V0"), _eval_headers())
+    generated = events[0].conversation_id
+    assert isinstance(generated, UUID)
+    assert conn.lock_keys == [generated]
+    assert _row(conn)["conversation_id"] == generated
+
+
+def test_a_failed_log_insert_streams_internal_error_after_no_claim():
+    chunk = make_chunk()
+    app, conn = _harness(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+        conn=_CorpusConn(fail_insert=True),
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="V0"), _eval_headers())
+    assert "claim" not in _types(events) and "gap" not in _types(events)
+    error = events[-1]
+    assert error.type == "error"
+    assert error.code == "internal" and error.retryable is True
+    assert conn.writes == []
+    assert conn.closed is True
+
+
+def test_a_busy_conversation_is_409_and_the_first_stream_completes():
+    chunk = make_chunk()
+    conversation_id = uuid4()
+    locks = _ConversationLocks()
+    entered, release = threading.Event(), threading.Event()
+    factory = _PerRequestFactory(chunk, locks=locks, blocking=(entered, release))
+    app = _app_with_factory(factory)
+    body = _body(rung="V0", conversation_id=str(conversation_id))
+    with TestClient(app) as client:
+        worker, out = _start_threaded_stream(client, body, _eval_headers())
+        assert entered.wait(timeout=10), "the first ask never reached the generator"
+        busy = client.post("/v1/ask", json=body, headers=_eval_headers())
+        release.set()
+        worker.join(timeout=20)
+    assert not worker.is_alive()
+    assert "error" not in out, out.get("error")
+    validate_stream(out["events"])
+    assert out["events"][-1].type == "final"
+    assert busy.status_code == 409
+    assert busy.json()["code"] == "conversation_busy"
+    assert busy.json()["message_vi"] == "Đang xử lý câu trả lời trước"
+    assert busy.json()["retryable"] is False
+    logged = [conn for conn in factory.conns if conn.writes]
+    assert len(logged) == 1 and len(logged[0].writes) == 1
+    assert logged[0].writes[0][_ROW["conversation_id"]] == conversation_id
+    assert logged[0].writes[0][_ROW["error_code"]] is None
+    assert all(conn.closed for conn in factory.conns)
+    assert locks.held() == set()
+
+
+def test_two_conversations_stream_concurrently():
+    chunk = make_chunk()
+    first_id, second_id = uuid4(), uuid4()
+    locks = _ConversationLocks()
+    entered, release = threading.Event(), threading.Event()
+    factory = _PerRequestFactory(chunk, locks=locks, blocking=(entered, release))
+    app = _app_with_factory(factory)
+    with TestClient(app) as client:
+        worker, out = _start_threaded_stream(
+            client, _body(rung="V0", conversation_id=str(first_id)), _eval_headers()
+        )
+        assert entered.wait(timeout=10), "the first ask never reached the generator"
+        # A different conversation is not blocked by the first one.
+        second, _ = _read_stream(
+            client, _body(rung="V0", conversation_id=str(second_id)), _eval_headers()
+        )
+        assert second[-1].type == "final"
+        assert second[0].conversation_id == second_id
+        release.set()
+        worker.join(timeout=20)
+    assert not worker.is_alive()
+    assert "error" not in out, out.get("error")
+    validate_stream(out["events"])
+    assert out["events"][0].conversation_id == first_id
+    assert out["events"][-1].type == "final"
+    logged = {conn.writes[0][_ROW["conversation_id"]] for conn in factory.conns if conn.writes}
+    assert logged == {first_id, second_id}
+    assert locks.held() == set()
+
+
+class _DisconnectingReceive:
+    """ASGI receive that serves the body once, then reports a disconnect."""
+
+    def __init__(self, body: bytes) -> None:
+        self._body = body
+        self._calls = 0
+
+    async def __call__(self) -> dict[str, Any]:
+        self._calls += 1
+        if self._calls == 1:
+            return {"type": "http.request", "body": self._body, "more_body": False}
+        return {"type": "http.disconnect"}
+
+
+class _BlockingSend:
+    """ASGI send that records the start and blocks on the first body frame."""
+
+    def __init__(self) -> None:
+        self.frames: list[dict[str, Any]] = []
+        self.cancelled = False
+
+    async def __call__(self, message: dict[str, Any]) -> None:
+        if message["type"] == "http.response.start":
+            self.frames.append(message)
+            return
+        if not any(frame["type"] == "http.response.body" for frame in self.frames):
+            self.frames.append(message)
+            try:
+                await asyncio.Event().wait()
+            except asyncio.CancelledError:
+                self.cancelled = True
+                raise
+        self.frames.append(message)
+
+
+def _scope(body: dict[str, Any]) -> dict[str, Any]:
+    payload = json.dumps(body).encode("utf-8")
+    return {
+        "type": "http",
+        "asgi": {"version": "3.0", "spec_version": "2.3"},
+        "http_version": "1.1",
+        "method": "POST",
+        "scheme": "http",
+        "path": "/v1/ask",
+        "raw_path": b"/v1/ask",
+        "query_string": b"",
+        "root_path": "",
+        "headers": [
+            (b"host", b"testserver"),
+            (b"content-type", b"application/json"),
+            (b"content-length", str(len(payload)).encode("ascii")),
+            (b"authorization", f"Bearer {USER_TOKEN}".encode("ascii")),
+        ],
+        "client": ("127.0.0.1", 12345),
+        "server": ("testserver", 80),
+    }
+
+
+def test_a_client_disconnect_writes_one_client_disconnected_row_and_no_final():
+    chunk = make_chunk()
+    app, conn = _harness(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+    )
+    send = _BlockingSend()
+    body = _body(rung="V0")
+    asyncio.run(
+        app(_scope(body), _DisconnectingReceive(json.dumps(body).encode("utf-8")), send)
+    )
+    assert conn.closed is True
+    delivered = [
+        json.loads(frame["body"].decode("utf-8").split("data: ", 1)[1])
+        for frame in send.frames
+        if frame["type"] == "http.response.body"
+    ]
+    assert not any(event["type"] == "final" for event in delivered)
+    row = _row(conn)
+    assert row["error_code"] == "client_disconnected"
+    assert row["answer_status"] is None
+    assert _json(row["claims"]) == [] and _json(row["gaps"]) == []
+    assert row["user_id"] == UUID(SUB)
+
+
+def test_a_stopped_run_logs_null_answer_status_and_stopped_after():
+    chunk = make_chunk()
+    app, conn = _harness(
+        generator=ScriptedGenerator([SPLIT_ONE]),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(
+            client, _body(rung="V0", stop_after="retrieve", debug=True), _eval_headers()
+        )
+    assert events[-1].stopped_after == "retrieve"
+    row = _row(conn)
+    assert row["answer_status"] is None
+    assert row["stopped_after"] == "retrieve"
+    assert _json(row["claims"]) == [] and _json(row["gaps"]) == []
+    assert row["error_code"] is None
+    assert row["degraded"] is False
+
+
+def test_an_error_run_logs_its_error_code_and_no_terminal_fields():
+    chunk = make_chunk()
+    app, conn = _harness(
+        generator=ScriptedGenerator([SPLIT_ONE, RuntimeError("provider down")]),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(
+            client, _body(rung="V0", debug=True), _eval_headers()
+        )
+    assert events[-1].type == "error"
+    assert events[-1].code == "generation_failed"
+    row = _row(conn)
+    assert row["error_code"] == "generation_failed"
+    assert row["answer_status"] is None and row["stopped_after"] is None
+    assert _json(row["claims"]) == [] and _json(row["gaps"]) == []
+    assert row["degraded"] is False
+
+
+def test_an_unprivileged_row_logs_only_the_sorted_ignored_field_names():
+    app, conn, _, _ = _prod_case()
+    with TestClient(app) as client:
+        events, _ = _read_stream(
+            client,
+            _body(rung="V0", question_date="2020-01-01", debug=True),
+            _auth(),
+        )
+    assert events[0].rung == "prod"
+    row = _row(conn)
+    assert row["rung"] == "prod"
+    assert row["ignored_fields"] == ["debug", "question_date", "rung"]
+    assert row["question_date"] == today_ict()
+    assert row["question_date_source"] == "today"
+    assert "2020-01-01" not in json.dumps(_json(row["parts"]), ensure_ascii=False)

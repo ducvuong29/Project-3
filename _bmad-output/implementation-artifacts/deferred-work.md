@@ -299,3 +299,6 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-9a-ask-endpoint-product-path-contract-eval-switches.md`
   summary: The Epic 4 eval harness must convert frozen question history `{question, answer}` (work/tools/schema.py) to the API's `{role, content}` Turn shape before replaying.
   evidence: Verified `work/tools/schema.py` stores history as `{"question", "answer"}`; the API contract now requires `{role: user|assistant, content}`. The mapping (question → `role=user`) is trivial but currently undocumented anywhere the harness author would look.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-9b-pipeline-log-conversation-busy-disconnect-terminals.md`
+  summary: Define a retention/purge mechanism for `pipeline_log`, which stores the raw question, full `parts`/`claims`/`retrieval` JSONB and `user_id` with no cleanup.
+  evidence: Review BH-11/BH2-15; the spine's policy is purge after the thesis defense and on request (`ARCHITECTURE-SPINE.md:393`), with anonymization in Story 3.13, and the mechanism is project/ops-level (already deferred for `ingest_jobs` and `upload_urls`).

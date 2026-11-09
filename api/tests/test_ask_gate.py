@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from uuid import UUID, uuid4
+
 import pytest
 from pydantic import ValidationError
 
@@ -247,6 +249,7 @@ def test_resolved_ask_keeps_only_honoured_fields(registry):
     assert set(ResolvedAsk.model_fields) == {
         "question",
         "history",
+        "conversation_id",
         "domain",
         "rung",
         "config",
@@ -267,6 +270,28 @@ def test_resolved_ask_keeps_only_honoured_fields(registry):
     assert resolved.model_fields_set == set(ResolvedAsk.model_fields)
     with pytest.raises(ValidationError):
         resolved.debug = True
+
+
+@pytest.mark.parametrize("privilege", list(Privilege))
+def test_an_absent_conversation_id_is_generated(registry, privilege):
+    resolved = resolve_ask(_body(), privilege, registry)
+    assert isinstance(resolved.conversation_id, UUID)
+    assert "conversation_id" not in resolved.ignored_fields
+
+
+@pytest.mark.parametrize("privilege", list(Privilege))
+def test_conversation_id_is_honoured_for_every_privilege(registry, privilege):
+    supplied = uuid4()
+    resolved = resolve_ask(
+        _body(conversation_id=str(supplied)), privilege, registry
+    )
+    assert resolved.conversation_id == supplied
+    assert "conversation_id" not in resolved.ignored_fields
+
+
+def test_a_non_uuid_conversation_id_is_a_validation_error(registry):
+    with pytest.raises(ValidationError):
+        resolve_ask(_body(conversation_id="not-a-uuid"), Privilege.none, registry)
 
 
 @pytest.mark.parametrize("question", ["", "   "])

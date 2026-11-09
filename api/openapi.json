@@ -455,6 +455,19 @@
             "title": "Config Hash",
             "type": "string"
           },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Conversation Id"
+          },
           "corpus_as_of": {
             "format": "date-time",
             "title": "Corpus As Of",
@@ -648,6 +661,18 @@
       "AskRequest": {
         "additionalProperties": false,
         "properties": {
+          "conversation_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
           "corpus_version": {
             "default": "live",
             "title": "Corpus Version",

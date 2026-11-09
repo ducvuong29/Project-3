@@ -65,6 +65,8 @@ MESSAGES_VI: dict[ApiErrorCode, str] = {
     ApiErrorCode.eval_mode_unavailable: "Chế độ đánh giá chưa khả dụng.",
     # The HTTP 409 reuses the SSE ``corpus_mismatch`` copy (same condition).
     ApiErrorCode.corpus_mismatch: "Phiên bản dữ liệu này chưa được hỗ trợ.",
+    # Story 3.9b: exact copy pinned by the frozen Always clause; do not reword.
+    ApiErrorCode.conversation_busy: "Đang xử lý câu trả lời trước",
 }
 
 

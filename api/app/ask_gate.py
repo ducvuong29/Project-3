@@ -18,6 +18,13 @@ every caller before any privilege logic or field validation. It then validates
 400 ``eval_mode_unavailable`` (Epic 4 builds the real thing). A blank or over-long
 ``question`` is 422 ``invalid_question`` instead of Pydantic's envelope.
 
+``conversation_id`` (Story 3.9b) is orthogonal to the matrix: an optional
+client-supplied UUID, else a server ``uuid4()``; it is honoured for every
+privilege and never appears in ``ignored_fields``. The trust boundary: the id is
+client-chosen, not owner-bound; ownership and any history read are Story 3.13.
+It reaches the pipeline, ``meta``, the conversation advisory-lock key and the
+``pipeline_log`` row only.
+
 ``B0``/``B_thr``/``B_prompt`` are reachable only with the eval key (AD-19). The thesis
 presets (V4, V5a_v4, V5b_v4) are rejected for admin and eval until Epic 5 with
 409 ``rung_not_available``; unprivileged requests never reach them because they
@@ -31,6 +38,7 @@ from collections.abc import Mapping
 from datetime import date, datetime
 from enum import StrEnum
 from typing import Any
+from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
@@ -82,6 +90,7 @@ class ResolvedAsk(BaseModel):
 
     question: NonBlankStr
     history: list[Turn]
+    conversation_id: UUID
     domain: NfcStr | None
     rung: Rung
     config: RungConfig
@@ -219,6 +228,7 @@ def resolve_ask(
     return ResolvedAsk(
         question=request.question,
         history=request.history,
+        conversation_id=request.conversation_id or uuid4(),
         domain=request.domain,
         config=registry[values["rung"].value],
         question_date_source=resolved_date.source,
