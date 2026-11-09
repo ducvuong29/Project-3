@@ -1,7 +1,7 @@
 {
   "selection_id": "model-selection-2026-11-09",
   "date": "2026-11-09",
-  "generated_at": "2026-11-08T17:20:08+00:00",
+  "generated_at": "2026-11-09T06:31:33+00:00",
   "roles": {
     "embedding": {
       "provider": "deepinfra",
@@ -21,10 +21,10 @@
     },
     "checker": {
       "provider": "deepinfra",
-      "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
-      "family": "qwen",
-      "source": "https://deepinfra.com/Qwen/Qwen3-235B-A22B-Instruct-2507 (accessed 2026-11-09)",
-      "reason": "Owner decision 2026-11-09: retire the OpenAI checker (the OpenAI key was rejected with 401 on the live smoke) and use Qwen3-235B-A22B-Instruct-2507 on DeepInfra: non-thinking, JSON-schema structured output, 262k context, priced in eval/prices.yaml. Family qwen differs from the deepseek generator, so grounding independence holds. Replaces gpt-5.4-nano; the Story 3.7 live evidence was produced by the old checker and the Dev20 comparison is rerun for the new one.",
+      "model": "google/gemma-4-31B-it-turbo",
+      "family": "google",
+      "source": "https://deepinfra.com/google/gemma-4-31B-it-turbo (accessed 2026-11-09)",
+      "reason": "Owner decision 2026-11-09: replace Qwen3-235B-A22B-Instruct-2507 on DeepInfra (slow deployment; missed dropped-exception claims in the screen) with google/gemma-4-31B-it-turbo on DeepInfra plus ground prompt v3. In the checker screen (eval/runs/checker-screen-2026-11-09.md) Gemma with ground prompt P3 was the only combination passing all rules: 0/14 leaks on set A, 0/13 on held-out set B, 15/17 provisional judgments, p95 about 8 s, strict json_schema output, priced in eval/prices.yaml. Family google differs from the deepseek generator, so grounding independence holds. Known risks: flips the correct Dev claim civ-ev-010/c6 to unsupported; p95 reached 16 s on 11-claim calls. Replaces Qwen3-235B-A22B-Instruct-2507; the Story 3.7 Dev20 grounding evidence is rerun for this checker (the 2026-11-08 gpt-5.4-nano evidence is superseded).",
       "dimension": null
     },
     "reranker": {
@@ -40,9 +40,9 @@
   "trial_status": "no Dev trial run",
   "models_yaml": {
     "path": "api/config/models.yaml",
-    "sha256": "b2207f18689210581024098bc531b39dd4f569765ff99b45943355290195f345",
-    "content": "# Model pins for the RAG pipeline. All keys are required. The dimension must equal the\n# halfvec(N) literal in db/migrations/0005_corpus_schema.sql (a test asserts it); changing it\n# is a re-migration: see db/migrations/README.md. The checker family must differ from the\n# generator family (grounding independence). Selection record: eval/runs/model-selection-2026-11-09.md.\nembedding:\n  provider: deepinfra\n  model: Qwen/Qwen3-Embedding-8B\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-Embedding-8B (accessed 2026-11-08)\"\n  selection_id: model-selection-2026-11-09\n  dimension: 1024\n  normalize: true\n  batch_size: 64\n  # Query side only (never chunks); part of config_hash. Same string as the bake-off.\n  query_prefix: \"Instruct: Given a Vietnamese legal question, retrieve the law articles that answer it\\nQuery:\"\n\ngenerator:\n  provider: deepseek\n  model: deepseek-flash\n  family: deepseek\n  price_ref: \"https://api-docs.deepseek.com/quick_start/pricing (accessed 2026-11-01)\"\n  selection_id: model-selection-2026-11-09\n  thinking: disabled\n\nchecker:\n  provider: deepinfra\n  model: Qwen/Qwen3-235B-A22B-Instruct-2507\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-235B-A22B-Instruct-2507 (accessed 2026-11-09)\"\n  selection_id: model-selection-2026-11-09\n\nreranker:\n  provider: deepinfra\n  model: Qwen/Qwen3-Reranker-4B\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api (accessed 2026-11-06)\"\n  selection_id: model-selection-2026-11-09\n"
+    "sha256": "02b4a0b853524b98e4d7fcb3f6a795925be52f57fc0c13403246462feb0cf61b",
+    "content": "# Model pins for the RAG pipeline. All keys are required. The dimension must equal the\n# halfvec(N) literal in db/migrations/0005_corpus_schema.sql (a test asserts it); changing it\n# is a re-migration: see db/migrations/README.md. The checker family must differ from the\n# generator family (grounding independence). Selection record: eval/runs/model-selection-2026-11-09.md.\nembedding:\n  provider: deepinfra\n  model: Qwen/Qwen3-Embedding-8B\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-Embedding-8B (accessed 2026-11-08)\"\n  selection_id: model-selection-2026-11-09\n  dimension: 1024\n  normalize: true\n  batch_size: 64\n  # Query side only (never chunks); part of config_hash. Same string as the bake-off.\n  query_prefix: \"Instruct: Given a Vietnamese legal question, retrieve the law articles that answer it\\nQuery:\"\n\ngenerator:\n  provider: deepseek\n  model: deepseek-flash\n  family: deepseek\n  price_ref: \"https://api-docs.deepseek.com/quick_start/pricing (accessed 2026-11-01)\"\n  selection_id: model-selection-2026-11-09\n  thinking: disabled\n\nchecker:\n  provider: deepinfra\n  model: google/gemma-4-31B-it-turbo\n  family: google\n  price_ref: \"https://deepinfra.com/google/gemma-4-31B-it-turbo (accessed 2026-11-09)\"\n  selection_id: model-selection-2026-11-09\n\nreranker:\n  provider: deepinfra\n  model: Qwen/Qwen3-Reranker-4B\n  family: qwen\n  price_ref: \"https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api (accessed 2026-11-06)\"\n  selection_id: model-selection-2026-11-09\n"
   },
-  "trial_note": "**No latency trial run.** The checker pick is an owner decision on 2026-11-09 (see the checker reason); the Dev20 grounding rerun with the new checker is recorded separately. Embedding, generator and reranker picks are unchanged from model-selection-2026-11-08.",
+  "trial_note": "**No latency trial run.** The checker pick is an owner decision on 2026-11-09 (see the checker reason); the Dev20 grounding rerun with Gemma and ground prompt v3 is recorded separately. Embedding, generator and reranker picks are unchanged from model-selection-2026-11-08.",
   "complete": true
 }

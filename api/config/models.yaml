@@ -24,9 +24,9 @@ generator:
 
 checker:
   provider: deepinfra
-  model: Qwen/Qwen3-235B-A22B-Instruct-2507
-  family: qwen
-  price_ref: "https://deepinfra.com/Qwen/Qwen3-235B-A22B-Instruct-2507 (accessed 2026-11-09)"
+  model: google/gemma-4-31B-it-turbo
+  family: google
+  price_ref: "https://deepinfra.com/google/gemma-4-31B-it-turbo (accessed 2026-11-09)"
   selection_id: model-selection-2026-11-09
 
 reranker:

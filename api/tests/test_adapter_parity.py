@@ -87,7 +87,7 @@ def test_model_id_change_through_the_registry_keeps_outputs_identical(
     text = DEFAULT_MODELS_PATH.read_text(encoding="utf-8")
     changed = (
         text.replace("  model: deepseek-flash", "  model: deepseek-flash-2027")
-        .replace("  model: Qwen/Qwen3-235B-A22B-Instruct-2507", "  model: Qwen/Qwen3-235B-A22B-Instruct-2507-2027")
+        .replace("  model: google/gemma-4-31B-it-turbo", "  model: google/gemma-4-31B-it-turbo-2027")
         .replace("  model: Qwen/Qwen3-Reranker-4B", "  model: Qwen/Qwen3-Reranker-0.6B")
     )
     path = tmp_path / "models.yaml"

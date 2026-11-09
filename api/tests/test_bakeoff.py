@@ -301,7 +301,7 @@ def test_pin_rewrites_model_and_selection_id_and_keeps_comments(cli, tmp_path, c
     models = tmp_path / "models.yaml"
     stale = MODELS.read_text(encoding="utf-8")
     stale = stale.replace("model: deepseek-flash", "model: old-generator")
-    stale = stale.replace("model: Qwen/Qwen3-235B-A22B-Instruct-2507", "model: old-checker")
+    stale = stale.replace("model: google/gemma-4-31B-it-turbo", "model: old-checker")
     stale = stale.replace(
         "selection_id: model-selection-2026-11-01", "selection_id: old-selection"
     )

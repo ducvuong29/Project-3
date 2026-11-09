@@ -85,7 +85,7 @@ def test_shipped_config_loads_all_four_roles_with_one_selection_id() -> None:
     assert roles.embedding.model == "Qwen/Qwen3-Embedding-8B"
     assert roles.generator.provider == "deepseek"
     assert roles.checker.provider == "deepinfra"
-    assert roles.checker.model == "Qwen/Qwen3-235B-A22B-Instruct-2507"
+    assert roles.checker.model == "google/gemma-4-31B-it-turbo"
     assert roles.reranker.provider == "deepinfra"
     assert {getattr(roles, name).selection_id for name in ROLE_NAMES} == {
         "model-selection-2026-11-09"

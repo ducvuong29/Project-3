@@ -27,6 +27,11 @@ Qwen/Qwen3-235B-A22B-Instruct-2507:
   as_of: '2026-11-09'
   input_per_1m: 0.09
   output_per_1m: 0.55
+google/gemma-4-31B-it-turbo:
+  source: https://deepinfra.com/google/gemma-4-31B-it-turbo
+  as_of: '2026-11-09'
+  input_per_1m: 0.09
+  output_per_1m: 0.34
 Qwen/Qwen3-Reranker-4B:
   source: https://deepinfra.com/Qwen/Qwen3-Reranker-4B/api
   as_of: '2026-11-06'
