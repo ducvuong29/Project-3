@@ -25,11 +25,11 @@ def test_cost_uses_cache_miss_generator_rates_and_tracks_price_changes(tier):
 def test_ground_tokens_use_checker_rates(tier):
     prices = load_prices()
     tokens = {"ground_prompt": 100, "ground_completion": 20}
-    rates = prices["Qwen/Qwen3-235B-A22B-Instruct-2507"]
+    rates = prices["google/gemma-4-31B-it-turbo"]
     expected = (100 * rates["input_per_1m"] + 20 * rates["output_per_1m"]) / 1_000_000
     assert cost_usd(tokens, prices, tier=tier) == expected
     changed = copy.deepcopy(prices)
-    changed["Qwen/Qwen3-235B-A22B-Instruct-2507"]["input_per_1m"] *= 2
+    changed["google/gemma-4-31B-it-turbo"]["input_per_1m"] *= 2
     assert cost_usd(tokens, changed, tier=tier) > expected
 
 @pytest.mark.parametrize("value", [None, -1, True, "bad", float("nan"), float("inf")])
