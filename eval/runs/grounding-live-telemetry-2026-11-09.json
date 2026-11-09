@@ -1,0 +1,3703 @@
+{
+  "date": "2026-11-09",
+  "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9",
+  "source": {
+    "git_blob_sha1": "17f0a26307a777866c10e1bf893f785ca27526ef",
+    "path": "work/questions/eval_v2/dev.json"
+  },
+  "requests": [
+    {
+      "id": "alqac_0014",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "unchecked": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 858,
+          "tokenize": 321,
+          "embed": 14001,
+          "qdrant": 1431,
+          "hydrate": 235,
+          "xref": 0,
+          "rerank": 1802,
+          "gate": 0,
+          "context": 8,
+          "generate_ttft": 772,
+          "generate": 2619,
+          "ground": 0,
+          "compose": 1,
+          "total": 21286,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 357,
+          "split_completion": 106,
+          "generate_prompt": 3868,
+          "generate_completion": 224,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 21.816,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "9b520a58-2b77-51d5-a8c7-debed96c65ee"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "f22fb481-6c91-58bb-9ae2-626511812995"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alqac_0014",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "grounded": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1060,
+          "tokenize": 360,
+          "embed": 9594,
+          "qdrant": 1249,
+          "hydrate": 230,
+          "xref": 0,
+          "rerank": 2126,
+          "gate": 0,
+          "context": 7,
+          "generate_ttft": 777,
+          "generate": 2340,
+          "ground": 3235,
+          "compose": 2,
+          "total": 20213,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 357,
+          "split_completion": 106,
+          "generate_prompt": 3868,
+          "generate_completion": 224,
+          "ground_prompt": 2243,
+          "ground_completion": 135
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 20.779,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "9b520a58-2b77-51d5-a8c7-debed96c65ee"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "f22fb481-6c91-58bb-9ae2-626511812995"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-cmp-004",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "unchecked": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1098,
+          "tokenize": 256,
+          "embed": 12566,
+          "qdrant": 1385,
+          "hydrate": 219,
+          "xref": 0,
+          "rerank": 5541,
+          "gate": 0,
+          "context": 5,
+          "generate_ttft": 422,
+          "generate": 2878,
+          "ground": 0,
+          "compose": 2,
+          "total": 23959,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 348,
+          "split_completion": 136,
+          "generate_prompt": 3048,
+          "generate_completion": 524,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 24.515,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "ba98844a-0d14-507a-ab30-23344bdbc88c"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "1c82ce7a-ff7c-5188-be5c-90435197888c"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-cmp-004",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "grounded": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1106,
+          "tokenize": 262,
+          "embed": 13900,
+          "qdrant": 1354,
+          "hydrate": 235,
+          "xref": 0,
+          "rerank": 3640,
+          "gate": 0,
+          "context": 4,
+          "generate_ttft": 781,
+          "generate": 3774,
+          "ground": 2960,
+          "compose": 2,
+          "total": 27245,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 348,
+          "split_completion": 136,
+          "generate_prompt": 3048,
+          "generate_completion": 524,
+          "ground_prompt": 1993,
+          "ground_completion": 132
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 27.811,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "ba98844a-0d14-507a-ab30-23344bdbc88c"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "1c82ce7a-ff7c-5188-be5c-90435197888c"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ev-003",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "unchecked": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1609,
+          "tokenize": 346,
+          "embed": 7466,
+          "qdrant": 1532,
+          "hydrate": 236,
+          "xref": 0,
+          "rerank": 2186,
+          "gate": 0,
+          "context": 23,
+          "generate_ttft": 771,
+          "generate": 3074,
+          "ground": 0,
+          "compose": 3,
+          "total": 16483,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 343,
+          "split_completion": 99,
+          "generate_prompt": 4176,
+          "generate_completion": 397,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 17.036,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ev-003",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "grounded": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1368,
+          "tokenize": 303,
+          "embed": 8164,
+          "qdrant": 1243,
+          "hydrate": 237,
+          "xref": 0,
+          "rerank": 2525,
+          "gate": 0,
+          "context": 5,
+          "generate_ttft": 914,
+          "generate": 3400,
+          "ground": 4757,
+          "compose": 2,
+          "total": 22012,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 343,
+          "split_completion": 99,
+          "generate_prompt": 4176,
+          "generate_completion": 397,
+          "ground_prompt": 2536,
+          "ground_completion": 198
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 22.537,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1-001",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 8,
+      "verdict_counts": {
+        "unchecked": 8
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 2321,
+          "tokenize": 695,
+          "embed": 16353,
+          "qdrant": 1528,
+          "hydrate": 309,
+          "xref": 0,
+          "rerank": 9224,
+          "gate": 0,
+          "context": 22,
+          "generate_ttft": 893,
+          "generate": 6386,
+          "ground": 0,
+          "compose": 3,
+          "total": 36848,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 604,
+          "split_completion": 372,
+          "generate_prompt": 5244,
+          "generate_completion": 1018,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 37.407,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "d09b7346-0179-5742-9090-85e8d045d175"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "d09b7346-0179-5742-9090-85e8d045d175"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "c22737cc-8255-5ea5-a94d-d684672cfeb5"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "c22737cc-8255-5ea5-a94d-d684672cfeb5"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "c22737cc-8255-5ea5-a94d-d684672cfeb5"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "c22737cc-8255-5ea5-a94d-d684672cfeb5"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c7",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "d09b7346-0179-5742-9090-85e8d045d175"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c8",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "c22737cc-8255-5ea5-a94d-d684672cfeb5"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1-001",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "grounded": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 2495,
+          "tokenize": 655,
+          "embed": 8881,
+          "qdrant": 1455,
+          "hydrate": 307,
+          "xref": 0,
+          "rerank": 12876,
+          "gate": 0,
+          "context": 3,
+          "generate_ttft": 601,
+          "generate": 4713,
+          "ground": 4402,
+          "compose": 1,
+          "total": 35795,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 604,
+          "split_completion": 372,
+          "generate_prompt": 5244,
+          "generate_completion": 722,
+          "ground_prompt": 2540,
+          "ground_completion": 241
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 36.317,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "d09b7346-0179-5742-9090-85e8d045d175"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 8"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "c22737cc-8255-5ea5-a94d-d684672cfeb5"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "c22737cc-8255-5ea5-a94d-d684672cfeb5"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-conv02#1",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "unchecked": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1140,
+          "tokenize": 366,
+          "embed": 9242,
+          "qdrant": 1275,
+          "hydrate": 223,
+          "xref": 0,
+          "rerank": 2701,
+          "gate": 0,
+          "context": 4,
+          "generate_ttft": 956,
+          "generate": 2840,
+          "ground": 0,
+          "compose": 1,
+          "total": 17797,
+          "time_to_first_status_ms": 0
+        },
+        "tokens": {
+          "split_prompt": 353,
+          "split_completion": 99,
+          "generate_prompt": 3334,
+          "generate_completion": 245,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 18.297,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-conv02#1",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "grounded": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1137,
+          "tokenize": 368,
+          "embed": 6331,
+          "qdrant": 1286,
+          "hydrate": 244,
+          "xref": 0,
+          "rerank": 2403,
+          "gate": 0,
+          "context": 2,
+          "generate_ttft": 371,
+          "generate": 2741,
+          "ground": 4302,
+          "compose": 1,
+          "total": 18822,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 353,
+          "split_completion": 99,
+          "generate_prompt": 3334,
+          "generate_completion": 369,
+          "ground_prompt": 2216,
+          "ground_completion": 198
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 19.384,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-par-028",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 6,
+      "verdict_counts": {
+        "unchecked": 6
+      },
+      "answer_status": "partial",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1275,
+          "tokenize": 273,
+          "embed": 12478,
+          "qdrant": 1803,
+          "hydrate": 296,
+          "xref": 0,
+          "rerank": 9365,
+          "gate": 0,
+          "context": 4,
+          "generate_ttft": 928,
+          "generate": 3807,
+          "ground": 0,
+          "compose": 20,
+          "total": 29327,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 369,
+          "split_completion": 156,
+          "generate_prompt": 4030,
+          "generate_completion": 607,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 29.839,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "5bec2981-8cb8-5005-bfd2-9714acc0bcde"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-par-028",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 6,
+      "verdict_counts": {
+        "grounded": 6
+      },
+      "answer_status": "partial",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1420,
+          "tokenize": 257,
+          "embed": 17796,
+          "qdrant": 1712,
+          "hydrate": 294,
+          "xref": 0,
+          "rerank": 7988,
+          "gate": 0,
+          "context": 3,
+          "generate_ttft": 702,
+          "generate": 3623,
+          "ground": 7787,
+          "compose": 3,
+          "total": 40891,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 369,
+          "split_completion": 156,
+          "generate_prompt": 4030,
+          "generate_completion": 627,
+          "ground_prompt": 2546,
+          "ground_completion": 404
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 41.825,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 4"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "điểm a khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "điểm b khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "5bec2981-8cb8-5005-bfd2-9714acc0bcde"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 4"
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ver-004",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "unchecked": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1035,
+          "tokenize": 253,
+          "embed": 7253,
+          "qdrant": 1359,
+          "hydrate": 225,
+          "xref": 0,
+          "rerank": 3401,
+          "gate": 0,
+          "context": 6,
+          "generate_ttft": 621,
+          "generate": 3582,
+          "ground": 0,
+          "compose": 2,
+          "total": 17122,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 344,
+          "split_completion": 91,
+          "generate_prompt": 3408,
+          "generate_completion": 544,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 17.637,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "d6f79327-47eb-5ba7-af5c-4ae8dd7f05ed"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "6fb51e95-327e-55a8-92a2-7eb468991e55"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ver-004",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "grounded": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1303,
+          "tokenize": 253,
+          "embed": 13550,
+          "qdrant": 1200,
+          "hydrate": 226,
+          "xref": 0,
+          "rerank": 10603,
+          "gate": 0,
+          "context": 3,
+          "generate_ttft": 858,
+          "generate": 3629,
+          "ground": 3883,
+          "compose": 2,
+          "total": 34660,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 344,
+          "split_completion": 91,
+          "generate_prompt": 3408,
+          "generate_completion": 544,
+          "ground_prompt": 2165,
+          "ground_completion": 203
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 35.201,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "d6f79327-47eb-5ba7-af5c-4ae8dd7f05ed"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "6fb51e95-327e-55a8-92a2-7eb468991e55"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alqac_0107",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "unchecked": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 1,
+          "split": 1173,
+          "tokenize": 267,
+          "embed": 16603,
+          "qdrant": 1401,
+          "hydrate": 218,
+          "xref": 0,
+          "rerank": 1920,
+          "gate": 0,
+          "context": 4,
+          "generate_ttft": 1009,
+          "generate": 3234,
+          "ground": 0,
+          "compose": 1,
+          "total": 24827,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 331,
+          "split_completion": 70,
+          "generate_prompt": 3772,
+          "generate_completion": 347,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 25.341,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "469695d3-0983-5680-9d3b-8cc23da1950d"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "22041504-cad0-5280-a345-b4252fa82b4b"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "0d1fc3a0-ae11-5fb3-83fe-0333cf3fd241"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alqac_0107",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "grounded": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1041,
+          "tokenize": 269,
+          "embed": 15103,
+          "qdrant": 1241,
+          "hydrate": 225,
+          "xref": 0,
+          "rerank": 1624,
+          "gate": 0,
+          "context": 4,
+          "generate_ttft": 615,
+          "generate": 2711,
+          "ground": 3766,
+          "compose": 1,
+          "total": 25990,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 331,
+          "split_completion": 67,
+          "generate_prompt": 3772,
+          "generate_completion": 347,
+          "ground_prompt": 2286,
+          "ground_completion": 204
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 26.5,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "469695d3-0983-5680-9d3b-8cc23da1950d"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "22041504-cad0-5280-a345-b4252fa82b4b"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "0d1fc3a0-ae11-5fb3-83fe-0333cf3fd241"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-cmp-008",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "unchecked": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1191,
+          "tokenize": 358,
+          "embed": 11718,
+          "qdrant": 1467,
+          "hydrate": 236,
+          "xref": 0,
+          "rerank": 5269,
+          "gate": 0,
+          "context": 3,
+          "generate_ttft": 488,
+          "generate": 2739,
+          "ground": 0,
+          "compose": 1,
+          "total": 22987,
+          "time_to_first_status_ms": 0
+        },
+        "tokens": {
+          "split_prompt": 369,
+          "split_completion": 161,
+          "generate_prompt": 4008,
+          "generate_completion": 357,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 23.532,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "8e9c770d-aad3-5bf3-9297-8411c42e87ea"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-cmp-008",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "grounded": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1329,
+          "tokenize": 348,
+          "embed": 10876,
+          "qdrant": 1416,
+          "hydrate": 216,
+          "xref": 0,
+          "rerank": 8568,
+          "gate": 0,
+          "context": 4,
+          "generate_ttft": 775,
+          "generate": 2585,
+          "ground": 2457,
+          "compose": 2,
+          "total": 27808,
+          "time_to_first_status_ms": 0
+        },
+        "tokens": {
+          "split_prompt": 369,
+          "split_completion": 161,
+          "generate_prompt": 4008,
+          "generate_completion": 357,
+          "ground_prompt": 2301,
+          "ground_completion": 137
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 28.287,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "8e9c770d-aad3-5bf3-9297-8411c42e87ea"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ev-010",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 7,
+      "verdict_counts": {
+        "unchecked": 7
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1309,
+          "tokenize": 389,
+          "embed": 11328,
+          "qdrant": 1234,
+          "hydrate": 221,
+          "xref": 0,
+          "rerank": 5318,
+          "gate": 0,
+          "context": 11,
+          "generate_ttft": 405,
+          "generate": 5756,
+          "ground": 0,
+          "compose": 5,
+          "total": 25579,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 372,
+          "split_completion": 126,
+          "generate_prompt": 4390,
+          "generate_completion": 1254,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 26.123,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "6f6ce69d-0ca2-5b37-b221-aeceeb35a97a"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "07347625-e8ed-567f-92ed-4e80e7236abd"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "90ff58cd-1a5e-577b-b0f7-70225dedd6af"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c7",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "07347625-e8ed-567f-92ed-4e80e7236abd"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ev-010",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 8,
+      "verdict_counts": {
+        "grounded": 8
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1393,
+          "tokenize": 387,
+          "embed": 11102,
+          "qdrant": 1214,
+          "hydrate": 227,
+          "xref": 0,
+          "rerank": 2802,
+          "gate": 0,
+          "context": 8,
+          "generate_ttft": 814,
+          "generate": 6738,
+          "ground": 9136,
+          "compose": 5,
+          "total": 33022,
+          "time_to_first_status_ms": 0
+        },
+        "tokens": {
+          "split_prompt": 372,
+          "split_completion": 126,
+          "generate_prompt": 4390,
+          "generate_completion": 1304,
+          "ground_prompt": 2952,
+          "ground_completion": 548
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 33.555,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "6f6ce69d-0ca2-5b37-b221-aeceeb35a97a"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "07347625-e8ed-567f-92ed-4e80e7236abd"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "90ff58cd-1a5e-577b-b0f7-70225dedd6af"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c7",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c8",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "07347625-e8ed-567f-92ed-4e80e7236abd"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1-002",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 6,
+      "verdict_counts": {
+        "unchecked": 6
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1674,
+          "tokenize": 651,
+          "embed": 14493,
+          "qdrant": 1403,
+          "hydrate": 546,
+          "xref": 0,
+          "rerank": 5557,
+          "gate": 0,
+          "context": 16,
+          "generate_ttft": 752,
+          "generate": 5863,
+          "ground": 0,
+          "compose": 5,
+          "total": 30219,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 567,
+          "split_completion": 193,
+          "generate_prompt": 3730,
+          "generate_completion": 1104,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 30.831,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "ea29bc4e-04f2-58d0-8977-772d3444d846"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "12ef4a75-4f8e-52a1-8931-4132252a5516"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "12ef4a75-4f8e-52a1-8931-4132252a5516"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "ea29bc4e-04f2-58d0-8977-772d3444d846"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "ea29bc4e-04f2-58d0-8977-772d3444d846"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "12ef4a75-4f8e-52a1-8931-4132252a5516"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1-002",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 4,
+      "verdict_counts": {
+        "grounded": 4
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1991,
+          "tokenize": 1463,
+          "embed": 14186,
+          "qdrant": 1482,
+          "hydrate": 300,
+          "xref": 0,
+          "rerank": 10218,
+          "gate": 0,
+          "context": 6,
+          "generate_ttft": 431,
+          "generate": 4922,
+          "ground": 4837,
+          "compose": 2,
+          "total": 39420,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 567,
+          "split_completion": 207,
+          "generate_prompt": 4134,
+          "generate_completion": 1069,
+          "ground_prompt": 2408,
+          "ground_completion": 284
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 40.011,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "ea29bc4e-04f2-58d0-8977-772d3444d846"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "12ef4a75-4f8e-52a1-8931-4132252a5516"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "12ef4a75-4f8e-52a1-8931-4132252a5516"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "ea29bc4e-04f2-58d0-8977-772d3444d846"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-conv02#2",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 4,
+      "verdict_counts": {
+        "unchecked": 4
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1197,
+          "tokenize": 223,
+          "embed": 8757,
+          "qdrant": 1235,
+          "hydrate": 233,
+          "xref": 0,
+          "rerank": 2662,
+          "gate": 0,
+          "context": 18,
+          "generate_ttft": 855,
+          "generate": 3242,
+          "ground": 0,
+          "compose": 3,
+          "total": 17579,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 317,
+          "split_completion": 59,
+          "generate_prompt": 5110,
+          "generate_completion": 481,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 18.435,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-conv02#2",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 4,
+      "verdict_counts": {
+        "grounded": 4
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1140,
+          "tokenize": 227,
+          "embed": 13962,
+          "qdrant": 1308,
+          "hydrate": 250,
+          "xref": 0,
+          "rerank": 2293,
+          "gate": 0,
+          "context": 11,
+          "generate_ttft": 1155,
+          "generate": 3882,
+          "ground": 4334,
+          "compose": 3,
+          "total": 27419,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 317,
+          "split_completion": 59,
+          "generate_prompt": 5110,
+          "generate_completion": 481,
+          "ground_prompt": 2806,
+          "ground_completion": 278
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 28.039,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 3"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 3"
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-par-029",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "unchecked": 3
+      },
+      "answer_status": "partial",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1585,
+          "tokenize": 434,
+          "embed": 16672,
+          "qdrant": 1427,
+          "hydrate": 323,
+          "xref": 0,
+          "rerank": 5339,
+          "gate": 0,
+          "context": 5,
+          "generate_ttft": 779,
+          "generate": 3112,
+          "ground": 0,
+          "compose": 3,
+          "total": 28908,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 383,
+          "split_completion": 177,
+          "generate_prompt": 4180,
+          "generate_completion": 403,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 29.492,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2-par-029",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "grounded": 2
+      },
+      "answer_status": "partial",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1651,
+          "tokenize": 412,
+          "embed": 18117,
+          "qdrant": 1438,
+          "hydrate": 295,
+          "xref": 0,
+          "rerank": 4228,
+          "gate": 0,
+          "context": 6,
+          "generate_ttft": 457,
+          "generate": 3164,
+          "ground": 4131,
+          "compose": 2,
+          "total": 33454,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 383,
+          "split_completion": 172,
+          "generate_prompt": 4180,
+          "generate_completion": 419,
+          "ground_prompt": 2474,
+          "ground_completion": 164
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 34.006,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ver-005",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "unchecked": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1283,
+          "tokenize": 342,
+          "embed": 14898,
+          "qdrant": 1322,
+          "hydrate": 224,
+          "xref": 0,
+          "rerank": 2852,
+          "gate": 0,
+          "context": 16,
+          "generate_ttft": 587,
+          "generate": 2499,
+          "ground": 0,
+          "compose": 2,
+          "total": 23443,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 362,
+          "split_completion": 110,
+          "generate_prompt": 5190,
+          "generate_completion": 290,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 24.002,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "af0d1dac-0e0a-56cf-b594-2c369862d018"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "af0d1dac-0e0a-56cf-b594-2c369862d018"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ver-005",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 2,
+      "verdict_counts": {
+        "grounded": 2
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1223,
+          "tokenize": 354,
+          "embed": 15017,
+          "qdrant": 1204,
+          "hydrate": 244,
+          "xref": 0,
+          "rerank": 8431,
+          "gate": 0,
+          "context": 7,
+          "generate_ttft": 901,
+          "generate": 3098,
+          "ground": 2455,
+          "compose": 1,
+          "total": 32042,
+          "time_to_first_status_ms": 0
+        },
+        "tokens": {
+          "split_prompt": 362,
+          "split_completion": 110,
+          "generate_prompt": 5190,
+          "generate_completion": 301,
+          "ground_prompt": 2690,
+          "ground_completion": 140
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 32.603,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "af0d1dac-0e0a-56cf-b594-2c369862d018"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "af0d1dac-0e0a-56cf-b594-2c369862d018"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alqac_0120",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "unchecked": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 912,
+          "tokenize": 268,
+          "embed": 14022,
+          "qdrant": 1354,
+          "hydrate": 232,
+          "xref": 0,
+          "rerank": 14302,
+          "gate": 0,
+          "context": 10,
+          "generate_ttft": 923,
+          "generate": 3345,
+          "ground": 0,
+          "compose": 2,
+          "total": 34453,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 344,
+          "split_completion": 122,
+          "generate_prompt": 4304,
+          "generate_completion": 330,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 35.437,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "22041504-cad0-5280-a345-b4252fa82b4b"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "469695d3-0983-5680-9d3b-8cc23da1950d"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "6169449e-3ae9-539e-ad07-d837880d5ddf"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alqac_0120",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 3,
+      "verdict_counts": {
+        "grounded": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1929,
+          "tokenize": 264,
+          "embed": 7147,
+          "qdrant": 1314,
+          "hydrate": 226,
+          "xref": 0,
+          "rerank": 8185,
+          "gate": 0,
+          "context": 5,
+          "generate_ttft": 640,
+          "generate": 3289,
+          "ground": 3615,
+          "compose": 2,
+          "total": 25985,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 344,
+          "split_completion": 122,
+          "generate_prompt": 4304,
+          "generate_completion": 376,
+          "ground_prompt": 2433,
+          "ground_completion": 201
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 26.501,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "22041504-cad0-5280-a345-b4252fa82b4b"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "469695d3-0983-5680-9d3b-8cc23da1950d"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "6169449e-3ae9-539e-ad07-d837880d5ddf"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-cmp-009",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 7,
+      "verdict_counts": {
+        "unchecked": 7
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1248,
+          "tokenize": 289,
+          "embed": 7420,
+          "qdrant": 1621,
+          "hydrate": 280,
+          "xref": 0,
+          "rerank": 8084,
+          "gate": 0,
+          "context": 10,
+          "generate_ttft": 755,
+          "generate": 5183,
+          "ground": 0,
+          "compose": 5,
+          "total": 24163,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 341,
+          "split_completion": 147,
+          "generate_prompt": 3946,
+          "generate_completion": 990,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 24.708,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "b646df26-2eae-51bf-80ec-ec4aeef74be5"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p3",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c7",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-cmp-009",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 6,
+      "verdict_counts": {
+        "grounded": 3,
+        "unsupported": 3
+      },
+      "answer_status": "fully",
+      "degraded": false,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1683,
+          "tokenize": 283,
+          "embed": 18253,
+          "qdrant": 1555,
+          "hydrate": 289,
+          "xref": 0,
+          "rerank": 6145,
+          "gate": 0,
+          "context": 5,
+          "generate_ttft": 900,
+          "generate": 5165,
+          "ground": 7768,
+          "compose": 4,
+          "total": 41161,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 341,
+          "split_completion": 147,
+          "generate_prompt": 3946,
+          "generate_completion": 906,
+          "ground_prompt": 2710,
+          "ground_completion": 411
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": true,
+      "elapsed_s": 41.701,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unsupported",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 5"
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unsupported",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 5"
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p3",
+          "kind": "answer",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 2"
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unsupported",
+          "support_chunk_ids": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 1"
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "grounded",
+          "support_chunk_ids": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "citation_sources": [
+            "checker"
+          ],
+          "clauses": [
+            "khoản 5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ev-013",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "final",
+      "error_code": null,
+      "claim_count": 14,
+      "verdict_counts": {
+        "unchecked": 14
+      },
+      "answer_status": "fully",
+      "degraded": true,
+      "usage": {
+        "timings_ms": {
+          "lang_check": 0,
+          "split": 1484,
+          "tokenize": 384,
+          "embed": 13386,
+          "qdrant": 1484,
+          "hydrate": 220,
+          "xref": 0,
+          "rerank": 966,
+          "gate": 0,
+          "context": 17,
+          "generate_ttft": 708,
+          "generate": 8956,
+          "ground": 0,
+          "compose": 9,
+          "total": 26912,
+          "time_to_first_status_ms": 1
+        },
+        "tokens": {
+          "split_prompt": 370,
+          "split_completion": 201,
+          "generate_prompt": 6802,
+          "generate_completion": 2092,
+          "ground_prompt": 0,
+          "ground_completion": 0
+        },
+        "parse_failures": {},
+        "cache_hits": {}
+      },
+      "observe_only": false,
+      "elapsed_s": 27.423,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "b4b91430-587b-5226-b830-ad9dc6043f62"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "b4b91430-587b-5226-b830-ad9dc6043f62"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "b4b91430-587b-5226-b830-ad9dc6043f62"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c4",
+          "part_id": "p1",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "1c6425ce-3abf-5344-bf86-323c650f6e56"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c5",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "1c6425ce-3abf-5344-bf86-323c650f6e56"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c6",
+          "part_id": "p2",
+          "kind": "answer",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "b4b91430-587b-5226-b830-ad9dc6043f62"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c7",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "b4b91430-587b-5226-b830-ad9dc6043f62"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c8",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "b4b91430-587b-5226-b830-ad9dc6043f62"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c9",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "b4b91430-587b-5226-b830-ad9dc6043f62"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c10",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "1c6425ce-3abf-5344-bf86-323c650f6e56"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c11",
+          "part_id": "p1",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "1c6425ce-3abf-5344-bf86-323c650f6e56"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c12",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "e4545d6a-2862-5044-a23c-25f46f578ff6"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c13",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "e4545d6a-2862-5044-a23c-25f46f578ff6"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        },
+        {
+          "claim_id": "c14",
+          "part_id": "p2",
+          "kind": "exception",
+          "verdict": "unchecked",
+          "support_chunk_ids": [
+            "e4545d6a-2862-5044-a23c-25f46f578ff6"
+          ],
+          "citation_sources": [
+            "generator"
+          ],
+          "clauses": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "civ-ev-013",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "error",
+      "error_code": "internal",
+      "claim_count": 0,
+      "verdict_counts": {},
+      "answer_status": null,
+      "degraded": null,
+      "usage": null,
+      "observe_only": true,
+      "elapsed_s": 4.189,
+      "claims": []
+    },
+    {
+      "id": "e1-003",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "error",
+      "error_code": "internal",
+      "claim_count": 0,
+      "verdict_counts": {},
+      "answer_status": null,
+      "degraded": null,
+      "usage": null,
+      "observe_only": false,
+      "elapsed_s": 5.241,
+      "claims": []
+    },
+    {
+      "id": "e1-003",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "error",
+      "error_code": "internal",
+      "claim_count": 0,
+      "verdict_counts": {},
+      "answer_status": null,
+      "degraded": null,
+      "usage": null,
+      "observe_only": true,
+      "elapsed_s": 4.089,
+      "claims": []
+    },
+    {
+      "id": "civ-conv02#3",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "error",
+      "error_code": "internal",
+      "claim_count": 0,
+      "verdict_counts": {},
+      "answer_status": null,
+      "degraded": null,
+      "usage": null,
+      "observe_only": false,
+      "elapsed_s": 3.26,
+      "claims": []
+    },
+    {
+      "id": "civ-conv02#3",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "error",
+      "error_code": "internal",
+      "claim_count": 0,
+      "verdict_counts": {},
+      "answer_status": null,
+      "degraded": null,
+      "usage": null,
+      "observe_only": true,
+      "elapsed_s": 3.121,
+      "claims": []
+    },
+    {
+      "id": "w1-un-os-06",
+      "rung": "V3",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "error",
+      "error_code": "internal",
+      "claim_count": 0,
+      "verdict_counts": {},
+      "answer_status": null,
+      "degraded": null,
+      "usage": null,
+      "observe_only": false,
+      "elapsed_s": 4.111,
+      "claims": []
+    },
+    {
+      "id": "w1-un-os-06",
+      "rung": "V5a",
+      "http_status": 200,
+      "stream_valid": true,
+      "terminal": "error",
+      "error_code": "internal",
+      "claim_count": 0,
+      "verdict_counts": {},
+      "answer_status": null,
+      "degraded": null,
+      "usage": null,
+      "observe_only": true,
+      "elapsed_s": 4.078,
+      "claims": []
+    }
+  ],
+  "complete": true
+}

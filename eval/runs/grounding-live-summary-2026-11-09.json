@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-09",
+  "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9",
+  "model": "google/gemma-4-31B-it-turbo",
+  "ground_prompt_version": 3,
+  "complete": false,
+  "incomplete_reason": "DeepInfra returned 402 (no balance) on the embedding call from request 34 onward; requests 34-40 ended in a terminal internal error before retrieval. The telemetry file's complete=true only means the runner finished iterating. Not a checker failure.",
+  "requests": 40,
+  "valid_final": 33,
+  "terminal_error_internal": 7,
+  "all_valid_final": false,
+  "pairs_complete": 16,
+  "pairs_total": 20,
+  "failed_items": [
+    "civ-ev-013 (V3 final degraded=true, V5a error)",
+    "e1-003",
+    "civ-conv02#3",
+    "w1-un-os-06"
+  ],
+  "grounding_unavailable": 0,
+  "checker_parse_failures": 0,
+  "checker_http_errors": 0,
+  "v5a": {
+    "n": 16,
+    "claims": 56,
+    "verdicts": {
+      "grounded": 53,
+      "unsupported": 3
+    },
+    "answer_status": {
+      "fully": 14,
+      "partial": 2
+    }
+  },
+  "checker_call_latency_s": {
+    "n_live": 16,
+    "p50": 4.21,
+    "p95": 8.12,
+    "max": 9.13,
+    "n_incl_smoke": 17,
+    "p50_incl_smoke": 4.13,
+    "p95_incl_smoke": 8.05,
+    "by_claims_per_call": {
+      "2": {
+        "n": 5,
+        "median": 2.95,
+        "max": 3.85
+      },
+      "3": {
+        "n": 6,
+        "median": 4.0,
+        "max": 4.75
+      },
+      "4": {
+        "n": 3,
+        "median": 4.4,
+        "max": 4.83
+      },
+      "6": {
+        "n": 2,
+        "median": 7.77,
+        "max": 7.78
+      },
+      "8": {
+        "n": 1,
+        "median": 9.13,
+        "max": 9.13
+      }
+    }
+  },
+  "gate_checker_p95_lt_10s": true,
+  "end_to_end_ms": {
+    "V3": {
+      "n": 17,
+      "p50": 24163,
+      "p95": 34932
+    },
+    "V5a": {
+      "n": 16,
+      "p50": 29925,
+      "p95": 40958
+    },
+    "V3_paired16": {
+      "p50": 24061,
+      "p95": 35052
+    },
+    "stage_median_ms_V3": {
+      "embed": 12566,
+      "rerank": 5269,
+      "generate": 3242,
+      "qdrant": 1403,
+      "split": 1248
+    },
+    "stage_median_ms_V5a": {
+      "embed": 13725,
+      "rerank": 5186,
+      "generate": 3512,
+      "qdrant": 1311,
+      "split": 1348,
+      "ground": 4216
+    }
+  },
+  "tokens_ground": {
+    "prompt": 39299,
+    "completion": 3878
+  },
+  "cost_usd_per_v5a_request": {
+    "checker": 0.000303,
+    "split_generate_peak_tier": 0.002194,
+    "split_generate_off_peak_tier": 0.001097,
+    "note": "embedding and rerank not metered"
+  },
+  "adjudication_provisional_ai_assisted": {
+    "unsupported": [
+      {
+        "id": "civ-cmp-009/c2",
+        "assessment": "uncertain",
+        "note": "verbatim first sentence of Dieu 630 khoan 5, omits the 05-working-day notarisation sentence; consistent with the strict rule, same open question as 2026-11-08"
+      },
+      {
+        "id": "civ-cmp-009/c3",
+        "assessment": "likely_false_unsupported",
+        "note": "verbatim second sentence of Dieu 630 khoan 5; combined claim c6 with both sentences was grounded"
+      },
+      {
+        "id": "civ-cmp-009/c5",
+        "assessment": "plausible_correct",
+        "note": "adds 'chi ... moi' exclusivity that Dieu 629 khoan 1 does not state"
+      }
+    ],
+    "grounded_sample_12": {
+      "claims": [
+        "civ-cmp-009/c4",
+        "civ-ev-003/c1",
+        "v2-par-029/c1",
+        "e1-002/c3",
+        "v2-par-028/c2",
+        "civ-conv02#2/c1",
+        "v2-par-028/c5",
+        "civ-ver-004/c3",
+        "e1-002/c4",
+        "alqac_0107/c3",
+        "v2-par-028/c6",
+        "civ-cmp-009/c6"
+      ],
+      "correct": 12,
+      "missed_condition": 0,
+      "distinct_contents": 11
+    },
+    "recurring_2026_11_08_flags": "civ-ev-013, w1-un-os-06 not reached (402). e1-002 and e1-001 present with different draft claims, all grounded (e1-002/c5 not generated; e1-001/c4 now quotes Dieu 297 khoan 2). v2-par-029/c2 and alqac_0120/c3 not regenerated as before (alqac_0120 all 3 claims grounded). civ-ev-010/c6 grounded (no flip)."
+  }
+}

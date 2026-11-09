@@ -1,0 +1,78 @@
+{
+  "id": "civ-cmp-004",
+  "rung": "V5a",
+  "http_status": 200,
+  "stream_valid": true,
+  "terminal": "final",
+  "error_code": null,
+  "claim_count": 2,
+  "verdict_counts": {
+    "grounded": 2
+  },
+  "answer_status": "fully",
+  "degraded": false,
+  "usage": {
+    "timings_ms": {
+      "lang_check": 0,
+      "split": 1216,
+      "tokenize": 3203,
+      "embed": 12093,
+      "qdrant": 2172,
+      "hydrate": 272,
+      "xref": 0,
+      "rerank": 4945,
+      "gate": 0,
+      "context": 15,
+      "generate_ttft": 768,
+      "generate": 3620,
+      "ground": 3857,
+      "compose": 3,
+      "total": 31419,
+      "time_to_first_status_ms": 1
+    },
+    "tokens": {
+      "split_prompt": 348,
+      "split_completion": 136,
+      "generate_prompt": 3048,
+      "generate_completion": 524,
+      "ground_prompt": 1993,
+      "ground_completion": 132
+    },
+    "parse_failures": {},
+    "cache_hits": {}
+  },
+  "observe_only": true,
+  "elapsed_s": 33.224,
+  "claims": [
+    {
+      "claim_id": "c1",
+      "part_id": "p1",
+      "kind": "answer",
+      "verdict": "grounded",
+      "support_chunk_ids": [
+        "ba98844a-0d14-507a-ab30-23344bdbc88c"
+      ],
+      "citation_sources": [
+        "checker"
+      ],
+      "clauses": [
+        null
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "part_id": "p2",
+      "kind": "answer",
+      "verdict": "grounded",
+      "support_chunk_ids": [
+        "1c82ce7a-ff7c-5188-be5c-90435197888c"
+      ],
+      "citation_sources": [
+        "checker"
+      ],
+      "clauses": [
+        null
+      ]
+    }
+  ]
+}

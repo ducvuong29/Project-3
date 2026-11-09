@@ -1,0 +1,1159 @@
+{
+  "date": "2026-11-09",
+  "backend_url": "http://127.0.0.1:8017",
+  "source": {
+    "git_blob_sha1": "17f0a26307a777866c10e1bf893f785ca27526ef",
+    "path": "work/questions/eval_v2/dev.json"
+  },
+  "ids": [
+    "alqac_0014",
+    "civ-cmp-004",
+    "civ-ev-003",
+    "e1-001",
+    "civ-conv02#1",
+    "v2-par-028",
+    "civ-ver-004",
+    "alqac_0107",
+    "civ-cmp-008",
+    "civ-ev-010",
+    "e1-002",
+    "civ-conv02#2",
+    "v2-par-029",
+    "civ-ver-005",
+    "alqac_0120",
+    "civ-cmp-009",
+    "civ-ev-013",
+    "e1-003",
+    "civ-conv02#3",
+    "w1-un-os-06"
+  ],
+  "items": [
+    {
+      "id": "alqac_0014",
+      "outcome": "matched",
+      "draft_nondeterminism": false,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 2,
+        "V5a": 2
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "9b520a58-2b77-51d5-a8c7-debed96c65ee"
+          ],
+          "v5a_support": [
+            "9b520a58-2b77-51d5-a8c7-debed96c65ee"
+          ],
+          "v5a_clauses": [
+            "1"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "f22fb481-6c91-58bb-9ae2-626511812995"
+          ],
+          "v5a_support": [
+            "f22fb481-6c91-58bb-9ae2-626511812995"
+          ],
+          "v5a_clauses": [
+            "2"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-cmp-004",
+      "outcome": "matched",
+      "draft_nondeterminism": false,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 2,
+        "V5a": 2
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "ba98844a-0d14-507a-ab30-23344bdbc88c"
+          ],
+          "v5a_support": [
+            "ba98844a-0d14-507a-ab30-23344bdbc88c"
+          ],
+          "v5a_clauses": [
+            null
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "1c82ce7a-ff7c-5188-be5c-90435197888c"
+          ],
+          "v5a_support": [
+            "1c82ce7a-ff7c-5188-be5c-90435197888c"
+          ],
+          "v5a_clauses": [
+            null
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-ev-003",
+      "outcome": "matched",
+      "draft_nondeterminism": false,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 3,
+        "V5a": 3
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c3",
+          "v5a_claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "e1-001",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 8,
+        "V5a": 3
+      },
+      "matched_claims": [],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-conv02#1",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 2,
+        "V5a": 3
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "v2-par-028",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 6,
+        "V5a": 6
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c5",
+          "v5a_claim_id": "c5",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_clauses": [
+            "khoản 4"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c6",
+          "v5a_claim_id": "c6",
+          "part_id": "p2",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_clauses": [
+            "khoản 4"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-ver-004",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 3,
+        "V5a": 3
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "d6f79327-47eb-5ba7-af5c-4ae8dd7f05ed"
+          ],
+          "v5a_support": [
+            "d6f79327-47eb-5ba7-af5c-4ae8dd7f05ed"
+          ],
+          "v5a_clauses": [
+            null
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+          ],
+          "v5a_support": [
+            "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+          ],
+          "v5a_clauses": [
+            "khoản 1"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "alqac_0107",
+      "outcome": "matched",
+      "draft_nondeterminism": false,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 3,
+        "V5a": 3
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "469695d3-0983-5680-9d3b-8cc23da1950d"
+          ],
+          "v5a_support": [
+            "469695d3-0983-5680-9d3b-8cc23da1950d"
+          ],
+          "v5a_clauses": [
+            null
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "22041504-cad0-5280-a345-b4252fa82b4b"
+          ],
+          "v5a_support": [
+            "22041504-cad0-5280-a345-b4252fa82b4b"
+          ],
+          "v5a_clauses": [
+            "khoản 1"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c3",
+          "v5a_claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "0d1fc3a0-ae11-5fb3-83fe-0333cf3fd241"
+          ],
+          "v5a_support": [
+            "0d1fc3a0-ae11-5fb3-83fe-0333cf3fd241"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-cmp-008",
+      "outcome": "matched",
+      "draft_nondeterminism": false,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 2,
+        "V5a": 2
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "8e9c770d-aad3-5bf3-9297-8411c42e87ea"
+          ],
+          "v5a_support": [
+            "8e9c770d-aad3-5bf3-9297-8411c42e87ea"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-ev-010",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 7,
+        "V5a": 8
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "v5a_support": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "v5a_clauses": [
+            "khoản 1"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "6f6ce69d-0ca2-5b37-b221-aeceeb35a97a"
+          ],
+          "v5a_support": [
+            "6f6ce69d-0ca2-5b37-b221-aeceeb35a97a"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c4",
+          "v5a_claim_id": "c4",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "90ff58cd-1a5e-577b-b0f7-70225dedd6af"
+          ],
+          "v5a_support": [
+            "90ff58cd-1a5e-577b-b0f7-70225dedd6af"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c5",
+          "v5a_claim_id": "c5",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "v5a_support": [
+            "080d239e-f9d7-57bf-a290-ea278e1b4850"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "e1-002",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 6,
+        "V5a": 4
+      },
+      "matched_claims": [],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-conv02#2",
+      "outcome": "matched",
+      "draft_nondeterminism": false,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 4,
+        "V5a": 4
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "v5a_support": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "v5a_clauses": [
+            "khoản 1"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "v5a_support": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "v5a_clauses": [
+            "khoản 3"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c3",
+          "v5a_claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "v5a_support": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "v5a_clauses": [
+            "khoản 3"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c4",
+          "v5a_claim_id": "c4",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "v5a_support": [
+            "9eb989f9-1061-5242-b050-75ebb74e5a30"
+          ],
+          "v5a_clauses": [
+            "khoản 3"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "v2-par-029",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 3,
+        "V5a": 2
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c3",
+          "v5a_claim_id": "c3",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_support": [
+            "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-ver-005",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 2,
+        "V5a": 2
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c2",
+          "v5a_claim_id": "c2",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "af0d1dac-0e0a-56cf-b594-2c369862d018"
+          ],
+          "v5a_support": [
+            "af0d1dac-0e0a-56cf-b594-2c369862d018"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "alqac_0120",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 3,
+        "V5a": 3
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "22041504-cad0-5280-a345-b4252fa82b4b"
+          ],
+          "v5a_support": [
+            "22041504-cad0-5280-a345-b4252fa82b4b"
+          ],
+          "v5a_clauses": [
+            "1"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c3",
+          "v5a_claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "6169449e-3ae9-539e-ad07-d837880d5ddf"
+          ],
+          "v5a_support": [
+            "6169449e-3ae9-539e-ad07-d837880d5ddf"
+          ],
+          "v5a_clauses": [
+            "1"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-cmp-009",
+      "outcome": "draft_nondeterminism",
+      "draft_nondeterminism": true,
+      "checker_failure": false,
+      "draft_counts": {
+        "V3": 7,
+        "V5a": 6
+      },
+      "matched_claims": [
+        {
+          "v3_claim_id": "c1",
+          "v5a_claim_id": "c1",
+          "part_id": "p1",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "v5a_support": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "v5a_clauses": [
+            "khoản 1"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c3",
+          "v5a_claim_id": "c2",
+          "part_id": "p2",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "unsupported",
+          "v3_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_clauses": [
+            "khoản 5"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c4",
+          "v5a_claim_id": "c3",
+          "part_id": "p2",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "unsupported",
+          "v3_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_clauses": [
+            "khoản 5"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c5",
+          "v5a_claim_id": "c4",
+          "part_id": "p3",
+          "kind": "answer",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "v5a_support": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "v5a_clauses": [
+            "khoản 2"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c6",
+          "v5a_claim_id": "c5",
+          "part_id": "p1",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "unsupported",
+          "v3_support": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "v5a_support": [
+            "5d11ddf1-cf88-5152-900a-183e994cf45b"
+          ],
+          "v5a_clauses": [
+            "khoản 1"
+          ],
+          "checker_sources_only": true
+        },
+        {
+          "v3_claim_id": "c7",
+          "v5a_claim_id": "c6",
+          "part_id": "p2",
+          "kind": "exception",
+          "v3_verdict": "unchecked",
+          "v5a_verdict": "grounded",
+          "v3_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_support": [
+            "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+          ],
+          "v5a_clauses": [
+            "khoản 5"
+          ],
+          "checker_sources_only": true
+        }
+      ],
+      "metadata": {
+        "V3": {
+          "observe_only": false,
+          "rung": "V3",
+          "config_hash": "8125936620695a1f32cdf87c358f9d355ab874129b50d989d8d8ce458def61ea",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        },
+        "V5a": {
+          "observe_only": true,
+          "rung": "V5a",
+          "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+          "git_commit": "e31d34c65a5b5c93c8056c99770688f59d2f20b9"
+        }
+      }
+    },
+    {
+      "id": "civ-ev-013",
+      "outcome": "request_failure",
+      "failures": {
+        "V5a": "internal"
+      },
+      "http_status": {
+        "V3": 200,
+        "V5a": 200
+      }
+    },
+    {
+      "id": "e1-003",
+      "outcome": "request_failure",
+      "failures": {
+        "V3": "internal",
+        "V5a": "internal"
+      },
+      "http_status": {
+        "V3": 200,
+        "V5a": 200
+      }
+    },
+    {
+      "id": "civ-conv02#3",
+      "outcome": "request_failure",
+      "failures": {
+        "V3": "internal",
+        "V5a": "internal"
+      },
+      "http_status": {
+        "V3": 200,
+        "V5a": 200
+      }
+    },
+    {
+      "id": "w1-un-os-06",
+      "outcome": "request_failure",
+      "failures": {
+        "V3": "internal",
+        "V5a": "internal"
+      },
+      "http_status": {
+        "V3": 200,
+        "V5a": 200
+      }
+    }
+  ]
+}
