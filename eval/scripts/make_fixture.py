@@ -38,6 +38,7 @@ from rag.contracts import (
     QuestionDateSource,
     RetrievedArticle,
     Rung,
+    StatusCounts,
     Step,
     StopAfter,
     Timings,
@@ -45,6 +46,7 @@ from rag.contracts import (
     Usage,
     Verdict,
 )
+from rag.messages_vi import PIPELINE_VI
 
 FIXTURES = Path(__file__).resolve().parents[1] / "tests" / "fixtures"
 REQUEST_ID = UUID("00000000-0000-4000-8000-000000000001")
@@ -64,6 +66,7 @@ def _meta(seq: int, rung: Rung) -> AskEventMeta:
         config_hash="cfg0",
         git_commit="nogit:0",
         corpus_version="live",
+        corpus_as_of=CORPUS_AS_OF,
         question_date=date(2025, 6, 1),
         question_date_source=QuestionDateSource.today,
         observe_only=False,
@@ -121,6 +124,13 @@ def build_streams() -> dict[str, list]:
             answer_status=AnswerStatus.fully,
             trust_summary=_trust("✅", "Đủ căn cứ", "Mọi nội dung đều có căn cứ."),
             suggestions=[],
+            status_counts=StatusCounts(
+                articles_checked=1,
+                claims_checked=1,
+                segments_retrieved=1,
+                docs_retrieved=1,
+            ),
+            documents_searched=["Bộ luật Dân sự 2015"],
             corpus_as_of=CORPUS_AS_OF,
             degraded=False,
             usage=_usage(),
@@ -167,7 +177,7 @@ def build_streams() -> dict[str, list]:
         AskEventError(
             **_envelope(2),
             code=ErrorCode.corpus_mismatch,
-            message_vi="Phiên bản dữ liệu không khớp.",
+            message_vi=PIPELINE_VI["corpus_mismatch"],
             retryable=False,
         ),
     ]

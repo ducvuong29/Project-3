@@ -10,9 +10,13 @@ every caller before any privilege logic or field validation. It then validates
   supplied value that had to be overridden is reported in ``ignored_fields``
   (names only, sorted).
 - ``admin`` (JWT role ``editor`` or ``admin``): ``rung``, ``corpus_version``,
-  ``question_date``, ``debug`` and ``eval_mode`` are honoured; ``stop_after`` and
-  ``stage_cache`` are eval-key-only (AD-16).
-- ``eval`` (``X-Eval-Key``, dominates): every field is honoured.
+  ``question_date`` and ``debug`` are honoured; ``stop_after`` and ``stage_cache``
+  are eval-key-only (AD-16).
+- ``eval`` (``X-Eval-Key``, dominates): every field except ``eval_mode`` is honoured.
+
+``eval_mode`` is never honoured in Epic 3: any privileged caller that sends it gets
+400 ``eval_mode_unavailable`` (Epic 4 builds the real thing). A blank or over-long
+``question`` is 422 ``invalid_question`` instead of Pydantic's envelope.
 
 ``B0``/``B_thr``/``B_prompt`` are reachable only with the eval key (AD-19). The thesis
 presets (V4, V5a_v4, V5b_v4) are rejected for admin and eval until Epic 5 with
@@ -28,7 +32,7 @@ from datetime import date, datetime
 from enum import StrEnum
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from app.deps.auth import ADMIN_ROLES
 from app.errors import ApiErrorResponse
@@ -36,7 +40,6 @@ from rag.config import PresetMeta, RungConfig
 from rag.contracts import (
     ApiErrorCode,
     AskRequest,
-    EvalMode,
     NfcStr,
     NonBlankStr,
     QuestionDateSource,
@@ -86,7 +89,6 @@ class ResolvedAsk(BaseModel):
     question_date: date
     question_date_source: QuestionDateSource
     debug: bool
-    eval_mode: EvalMode | None
     stop_after: StopAfter | None
     stage_cache: bool
     ignored: bool
@@ -103,6 +105,18 @@ def _preset_meta(
         return getter(name)
     except KeyError:
         return None
+
+
+_QUESTION_LENGTH_ERRORS = frozenset({"too_short", "too_long"})
+
+
+def _invalid_question(exc: ValidationError) -> bool:
+    """Whether the failure is the ``question`` blank or over-long rule."""
+    return any(
+        tuple(error.get("loc", ())) == ("question",)
+        and error.get("type") in _QUESTION_LENGTH_ERRORS
+        for error in exc.errors()
+    )
 
 
 def _ignored_fields(privilege: Privilege, request: AskRequest) -> tuple[str, ...]:
@@ -149,7 +163,12 @@ def resolve_ask(
         raise ApiErrorResponse(422, ApiErrorCode.unknown_rung)
 
     privilege = Privilege(privilege)
-    request = AskRequest.model_validate(body)
+    try:
+        request = AskRequest.model_validate(body)
+    except ValidationError as exc:
+        if _invalid_question(exc):
+            raise ApiErrorResponse(422, ApiErrorCode.invalid_question) from None
+        raise
 
     if privilege is not Privilege.none:
         meta = _preset_meta(registry, request.rung.value)
@@ -161,6 +180,8 @@ def resolve_ask(
         )
         if thesis or baseline_for_admin:
             raise ApiErrorResponse(409, ApiErrorCode.rung_not_available)
+        if "eval_mode" in request.model_fields_set:
+            raise ApiErrorResponse(400, ApiErrorCode.eval_mode_unavailable)
 
     if privilege is Privilege.eval:
         values: dict[str, Any] = {
@@ -168,7 +189,6 @@ def resolve_ask(
             "corpus_version": request.corpus_version,
             "question_date": request.question_date,
             "debug": request.debug,
-            "eval_mode": request.eval_mode,
             "stop_after": request.stop_after,
             "stage_cache": request.stage_cache,
         }
@@ -178,7 +198,6 @@ def resolve_ask(
             "corpus_version": request.corpus_version,
             "question_date": request.question_date,
             "debug": request.debug,
-            "eval_mode": request.eval_mode,
             "stop_after": None,
             "stage_cache": False,
         }
@@ -188,7 +207,6 @@ def resolve_ask(
             "corpus_version": "live",
             "question_date": None,
             "debug": False,
-            "eval_mode": None,
             "stop_after": None,
             "stage_cache": False,
         }

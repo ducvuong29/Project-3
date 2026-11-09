@@ -1,6 +1,6 @@
 """Pin every batch-3 registry string used by composition."""
-from rag.contracts import AnswerStatus
-from rag.messages_vi import COMPOSE_VI, PIPELINE_VI, trust_summary
+from rag.contracts import AnswerStatus, ApiErrorCode
+from rag.messages_vi import COMPOSE_VI, MESSAGES_VI, PIPELINE_VI, trust_summary
 
 
 def test_batch_three_registry_copy_is_pinned():
@@ -19,3 +19,13 @@ def test_batch_three_registry_copy_is_pinned():
         assert trust_summary(status, found="án phí", missing="nuôi con").model_dump() == {
             "emoji": emoji, "label": label, "text": text}
     assert PIPELINE_VI["refusal"] == "Không tìm thấy quy định trong các văn bản đã tra cứu"
+
+
+def test_batch_three_nine_registry_copy_is_pinned():
+    """Story 3.9a (owner decision OQ1/OQ2)."""
+    assert MESSAGES_VI[ApiErrorCode.invalid_question] == (
+        "Câu hỏi cần có từ 1 đến 4.000 ký tự."
+    )
+    assert MESSAGES_VI[ApiErrorCode.eval_mode_unavailable] == "Chế độ đánh giá chưa khả dụng."
+    assert MESSAGES_VI[ApiErrorCode.corpus_mismatch] == PIPELINE_VI["corpus_mismatch"]
+    assert PIPELINE_VI["interpretation_intro"] == "Hiểu câu hỏi là:"

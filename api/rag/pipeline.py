@@ -15,15 +15,15 @@ immediately before the terminal event when ``ask.debug`` is set.
 from __future__ import annotations
 
 import time
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime
-from typing import Any, Literal, Protocol
+from typing import Any, Protocol
 from uuid import UUID, uuid4
 
 from config.models import query_texts
 from rag.chunks import ChunkStore, HydratedChunk
-from rag.citations import format_citation
+from rag.citations import format_citation, short_name
 from rag.config import RungConfig
 from rag.contracts import (
     AnswerStatus,
@@ -43,13 +43,17 @@ from rag.contracts import (
     DebugChunk,
     ErrorCode,
     GapKind,
+    Interpretation,
+    MAX_HISTORY_TURNS,
     Part,
     RetrievedArticle,
     Rung,
     SCHEMA_VERSION,
+    StatusCounts,
     Step,
     StopAfter,
     Timings,
+    Turn,
     Usage,
     Verdict,
 )
@@ -73,6 +77,7 @@ from rag.ports import (
 from rag.prompts import PromptDocument, build, document_block, load_prompt
 from rag.retrieval_filter import build_filter
 from rag.query_terms import TermLookup, sparse_query
+from rag.stage_cache import StageCache
 from rag.structured import ParseFailure, generate_structured
 from rag.text import nfc
 from rag.tokens import TokenCounter
@@ -105,6 +110,7 @@ class AskInput(Protocol):
     """What the pipeline reads from ``app.ask_gate.ResolvedAsk`` (never imported here)."""
 
     question: str
+    history: Sequence[Turn]
     rung: Rung
     config: RungConfig
     corpus_version: str
@@ -113,6 +119,7 @@ class AskInput(Protocol):
     question_date_source: Any
     debug: bool
     stop_after: StopAfter | None
+    stage_cache: bool
 
 
 @dataclass(frozen=True)
@@ -123,7 +130,7 @@ class PipelineEnv:
     git_commit: str
     today: date
     corpus_as_of: datetime
-    index_version: Literal["live", "dev", "test"] = "live"
+    index_version: str = "live"
     request_id: UUID = field(default_factory=uuid4)
 
     def __post_init__(self) -> None:
@@ -230,6 +237,45 @@ class _Emitter:
 
     def error(self, **fields: Any) -> AskEventError:
         return self._event(AskEventError, **fields)
+
+
+def retrieval_texts(history: Iterable[Turn], parts: Iterable[Part]) -> list[str]:
+    """Per-Part retrieval text: the previous ``role=user`` contents then the Part.
+
+    Assistant content is never read. The prefix applies only to the retrieval
+    query (dense and BM25); split, generate and ground never see history (FR-19).
+    """
+    prefix = [turn.content for turn in history if turn.role == "user"][-MAX_HISTORY_TURNS:]
+    return ["\n".join([*prefix, part.text]) for part in parts]
+
+
+_STOP_STAGES = {
+    StopAfter.retrieve.value: StopAfter.retrieve,
+    StopAfter.rerank.value: StopAfter.rerank,
+    StopAfter.context.value: StopAfter.context,
+}
+
+
+def stopped_after(stages: Iterable[str], requested: StopAfter | None) -> StopAfter | None:
+    """The last of retrieve/rerank/context that actually ran (``None`` if none did)."""
+    if requested is None:
+        return None
+    for stage in reversed(list(stages)):
+        if stage in _STOP_STAGES:
+            return _STOP_STAGES[stage]
+    return None
+
+
+def documents_searched(chunks: Iterable[HydratedChunk]) -> list[str]:
+    """Distinct Documents of the final context, in rank order, by short name."""
+    seen: set[UUID] = set()
+    names: list[str] = []
+    for chunk in chunks:
+        if chunk.doc_id in seen:
+            continue
+        seen.add(chunk.doc_id)
+        names.append(short_name(chunk))
+    return names
 
 
 def _retrieved_articles(chunks: Iterable[HydratedChunk]) -> list[RetrievedArticle]:
@@ -394,6 +440,10 @@ class PipelineRun:
         topics: dict[str, str] = {}
         empty_parts: set[str] = set()
         insufficient: set[str] = set()
+        context_chunks: list[HydratedChunk] = []
+        retrieved_chunks: list[HydratedChunk] = []
+        claims_checked = 0
+        cache = StageCache(ask.stage_cache)
 
         def status(step: Step) -> AskEventStatus:
             nonlocal first_status
@@ -418,6 +468,7 @@ class PipelineRun:
                 timings_ms=timings,
                 tokens=dict(tokens),
                 parse_failures=dict(parse_failures),
+                cache_hits=dict(cache.hits),
             )
             self._result = PipelineResult(
                 parts=parts,
@@ -451,6 +502,7 @@ class PipelineRun:
             message_vi: str | None = None,
         ) -> Callable[[Usage], AskEventFinal]:
             def build_event(usage: Usage) -> AskEventFinal:
+                counted = answer_status is not None
                 return emitter.final(
                     answer_status=answer_status,
                     trust_summary=(composed.trust_summary if composed is not None else trust_summary(
@@ -458,10 +510,25 @@ class PipelineRun:
                     )),
                     suggestions=composed.suggestions if composed is not None else [],
                     message_vi=message_vi,
+                    status_counts=StatusCounts(
+                        articles_checked=len({
+                            (chunk.law_id, article_id)
+                            for chunk in context_chunks
+                            for article_id in chunk.article_ids
+                        }),
+                        claims_checked=claims_checked,
+                        segments_retrieved=len({chunk.chunk_id for chunk in retrieved_chunks}),
+                        docs_retrieved=len({chunk.doc_id for chunk in retrieved_chunks}),
+                    ) if counted else None,
+                    interpretation=Interpretation(
+                        intro=PIPELINE_VI["interpretation_intro"],
+                        items=[part.text for part in parts],
+                    ) if counted and len(parts) >= 2 else None,
+                    documents_searched=documents_searched(context_chunks) if counted else None,
                     corpus_as_of=env.corpus_as_of,
                     degraded=degraded,
                     usage=usage,
-                    stopped_after=ask.stop_after,
+                    stopped_after=stopped_after(stages, ask.stop_after),
                 )
 
             return build_event
@@ -479,6 +546,7 @@ class PipelineRun:
             config_hash=env.config_hash,
             git_commit=env.git_commit,
             corpus_version=ask.corpus_version or "live",
+            corpus_as_of=env.corpus_as_of,
             question_date=ask.question_date,
             question_date_source=ask.question_date_source,
             observe_only=config.grounding == "observe",
@@ -487,28 +555,13 @@ class PipelineRun:
         # lang_check -----------------------------------------------------------
         stages.append("lang_check")
         lang_start = clock()
-        vietnamese = is_vietnamese(ask.question)
+        vietnamese = cache.run("lang_check", lambda: is_vietnamese(ask.question))
         marks["lang_check"] = _ms(clock() - lang_start)
         if not vietnamese:
             compose_start = clock()
             yield from finish(
                 compose_start,
                 final_event(None, message_vi=PIPELINE_VI["non_vietnamese"]),
-            )
-            return
-
-        # corpus_version is served only as "live" in 3.3a ----------------------
-        corpus_version = ask.corpus_version or "live"
-        if corpus_version != "live":
-            compose_start = clock()
-            yield from finish(
-                compose_start,
-                error_event(
-                    ErrorCode.corpus_mismatch,
-                    PIPELINE_VI["corpus_mismatch"],
-                    retryable=False,
-                ),
-                error_code=ErrorCode.corpus_mismatch,
             )
             return
 
@@ -563,8 +616,11 @@ class PipelineRun:
                 documents=[],
             )
             try:
-                split = generate_structured(
-                    ports.generator, SplitOutput, split_prompt, stage="split"
+                split = cache.run(
+                    "split_parts",
+                    lambda: generate_structured(
+                        ports.generator, SplitOutput, split_prompt, stage="split"
+                    ),
                 )
             except Exception:
                 marks["split"] = _ms(clock() - split_start)
@@ -655,11 +711,12 @@ class PipelineRun:
             context: dict[UUID, HydratedChunk],
         ) -> Iterator[Any]:
             nonlocal composed, dropped_exceptions
-            composed = compose(parts, [ComposedClaim(*row) for row in resolved], context,
-                               question_date=ask.question_date, mode=config.grounding,
-                               dropped=dropped_by_ground, empty_parts=empty_parts,
-                               insufficient=insufficient, domain=ask.domain, topics=topics,
-                               closed_book=config.layout == "none")
+            composed = cache.run("compose", lambda: compose(
+                parts, [ComposedClaim(*row) for row in resolved], context,
+                question_date=ask.question_date, mode=config.grounding,
+                dropped=dropped_by_ground, empty_parts=empty_parts,
+                insufficient=insufficient, domain=ask.domain, topics=topics,
+                closed_book=config.layout == "none"))
             dropped_exceptions = composed.dropped_exceptions
             for row in composed.claims:
                 for citation in row.citations:
@@ -681,7 +738,7 @@ class PipelineRun:
                 return
             stages.append("generate")
             yield status(Step.generate)
-            drafts = generate_drafts([])
+            drafts = cache.run("generate", lambda: generate_drafts([]))
             if drafts is None:
                 compose_start = clock()
                 yield from finish(
@@ -707,10 +764,13 @@ class PipelineRun:
         stages.append("retrieve")
         if config.features.split_parts:
             yield status(Step.retrieve)
+        texts = retrieval_texts(ask.history, parts)
         tokenize_start = clock()
         try:
             sparse_vectors = (
-                sparse_query([part.text for part in parts], config.tokenizer, ports.terms, collection)
+                cache.run("retrieve", lambda: sparse_query(
+                    texts, config.tokenizer, ports.terms, collection
+                ))
                 if config.sparse == "bm25" else [None] * len(parts)
             )
         except Exception:
@@ -727,9 +787,9 @@ class PipelineRun:
             marks["tokenize"] = _ms(clock() - tokenize_start)
         embed_start = clock()
         try:
-            vectors = ports.embedder.embed(
-                query_texts(config.models.embedding_query_prefix, [part.text for part in parts])
-            ) if config.dense else [None] * len(parts)
+            vectors = cache.run("retrieve", lambda: ports.embedder.embed(
+                query_texts(config.models.embedding_query_prefix, texts)
+            )) if config.dense else [None] * len(parts)
         except Exception:
             marks["embed"] = _ms(clock() - embed_start)
             compose_start = clock()
@@ -780,7 +840,7 @@ class PipelineRun:
             )
             search_start = clock()
             try:
-                found = ports.search_index.search(query)
+                found = cache.run("retrieve", lambda: ports.search_index.search(query))
             except CollectionNotFound:
                 qdrant_ms += _ms(clock() - search_start)
                 marks["qdrant"] = qdrant_ms
@@ -830,7 +890,7 @@ class PipelineRun:
         hydrate_start = clock()
         wanted = list(dict.fromkeys(hit.chunk_id for hit in hits))
         try:
-            fetched = ports.chunks.fetch(wanted)
+            fetched = cache.run("hydrate", lambda: ports.chunks.fetch(wanted))
         except Exception:
             marks["hydrate"] = _ms(clock() - hydrate_start)
             compose_start = clock()
@@ -847,6 +907,7 @@ class PipelineRun:
             return
         marks["hydrate"] = _ms(clock() - hydrate_start)
         sync_faults = [chunk_id for chunk_id in wanted if chunk_id not in fetched]
+        retrieved_chunks = list(fetched.values())
         hydrated_hits = [
             (hit, fetched[hit.chunk_id]) for hit in hits if hit.chunk_id in fetched
         ]
@@ -865,7 +926,9 @@ class PipelineRun:
         if config.rerank:
             stages.append("rerank")
             rerank_start = clock()
-            outcome = rerank_parts(parts, part_hits, fetched, config, ports.reranker)
+            outcome = cache.run(
+                "rerank", lambda: rerank_parts(parts, part_hits, fetched, config, ports.reranker)
+            )
             marks["rerank"] = _ms(clock() - rerank_start)
             hydrated_hits = outcome.ranked
             degraded = outcome.degraded
@@ -878,7 +941,7 @@ class PipelineRun:
         if config.refusal_gate == "score_threshold":
             stages.append("gate")
             gate_start = clock()
-            gate_outcome = gate(config, outcome)
+            gate_outcome = cache.run("gate", lambda: gate(config, outcome))
             marks["gate"] = _ms(clock() - gate_start)
             if gate_outcome == "refused":
                 compose_start = clock()
@@ -889,16 +952,22 @@ class PipelineRun:
         # context --------------------------------------------------------------
         stages.append("context")
         context_start = clock()
-        context_chunks: list[HydratedChunk] = []
-        used = 0
-        for _, chunk in hydrated_hits:
-            block = document_block(PromptDocument(id=str(chunk.chunk_id), text=chunk.text))
-            count = ports.counter.count(block)
-            if used + count <= config.context_token_budget:
-                context_chunks.append(chunk)
-                used += count
-            else:
-                context_overflow = True
+
+        def select_context() -> tuple[list[HydratedChunk], bool]:
+            selected: list[HydratedChunk] = []
+            used = 0
+            overflow = False
+            for _, chunk in hydrated_hits:
+                block = document_block(PromptDocument(id=str(chunk.chunk_id), text=chunk.text))
+                count = ports.counter.count(block)
+                if used + count <= config.context_token_budget:
+                    selected.append(chunk)
+                    used += count
+                else:
+                    overflow = True
+            return selected, overflow
+
+        context_chunks, context_overflow = cache.run("context", select_context)
         marks["context"] = _ms(clock() - context_start)
         context_ids = [chunk.chunk_id for chunk in context_chunks]
         yield emitter.retrieved(_retrieved_articles(context_chunks))
@@ -921,7 +990,7 @@ class PipelineRun:
             PromptDocument(id=str(chunk.chunk_id), text=chunk.text)
             for chunk in context_chunks
         ]
-        drafts = generate_drafts(documents)
+        drafts = cache.run("generate", lambda: generate_drafts(documents))
         if drafts is None:
             compose_start = clock()
             yield from finish(
@@ -944,9 +1013,12 @@ class PipelineRun:
             stages.append("ground")
             yield status(Step.check)
             ground_start = clock()
+            claims_checked = len(rows)
             try:
-                checked = ground([ResolvedClaim(claim_id, draft) for claim_id, draft, _, _ in rows],
-                                 context, ports.checker, mode=config.grounding)
+                checked = cache.run("ground", lambda: ground(
+                    [ResolvedClaim(claim_id, draft) for claim_id, draft, _, _ in rows],
+                    context, ports.checker, mode=config.grounding,
+                ))
             except Exception:
                 checked = None
             marks["ground"] = _ms(clock() - ground_start)

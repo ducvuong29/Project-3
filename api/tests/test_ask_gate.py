@@ -50,7 +50,6 @@ def test_unprivileged_eval_fields_are_overridden_and_reported(registry):
     assert resolved.question_date == today_ict()
     assert resolved.question_date_source is QuestionDateSource.today
     assert resolved.debug is False
-    assert resolved.eval_mode is None
     assert resolved.stop_after is None
     assert resolved.stage_cache is False
     assert resolved.ignored is True
@@ -70,7 +69,6 @@ def test_unprivileged_eval_mode_and_corpus_version_are_ignored(registry):
         registry,
     )
     assert resolved.corpus_version == "live"
-    assert resolved.eval_mode is None
     assert resolved.stage_cache is False
     assert resolved.ignored_fields == (
         "corpus_version",
@@ -122,7 +120,6 @@ def test_admin_honours_ask_fields_but_not_eval_only_fields(registry):
             corpus_version="v2",
             question_date="2020-01-01",
             debug=True,
-            eval_mode={"options": ["A"]},
             stop_after="rerank",
             stage_cache=True,
         ),
@@ -134,12 +131,19 @@ def test_admin_honours_ask_fields_but_not_eval_only_fields(registry):
     assert resolved.question_date.isoformat() == "2020-01-01"
     assert resolved.question_date_source is QuestionDateSource.request
     assert resolved.debug is True
-    assert resolved.eval_mode is not None
-    assert resolved.eval_mode.options == ["A"]
     assert resolved.stop_after is None
     assert resolved.stage_cache is False
     assert resolved.ignored is True
     assert resolved.ignored_fields == ("stage_cache", "stop_after")
+
+
+@pytest.mark.parametrize("eval_mode", [{"options": ["A"]}, None])
+@pytest.mark.parametrize("privilege", [Privilege.admin, Privilege.eval])
+def test_a_privileged_caller_sending_eval_mode_is_refused(registry, privilege, eval_mode):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(eval_mode=eval_mode), privilege, registry)
+    assert caught.value.status_code == 400
+    assert caught.value.error.code is ApiErrorCode.eval_mode_unavailable
 
 
 def test_admin_falsey_eval_only_fields_are_not_reported_ignored(registry):
@@ -159,7 +163,6 @@ def test_eval_key_honours_every_field(registry):
             corpus_version="v2",
             question_date="2020-01-01",
             debug=True,
-            eval_mode={"options": ["A"]},
             stop_after="rerank",
             stage_cache=True,
         ),
@@ -171,7 +174,6 @@ def test_eval_key_honours_every_field(registry):
     assert resolved.question_date.isoformat() == "2020-01-01"
     assert resolved.question_date_source is QuestionDateSource.request
     assert resolved.debug is True
-    assert resolved.eval_mode.options == ["A"]
     assert resolved.stop_after == "rerank"
     assert resolved.stage_cache is True
     assert resolved.ignored is False
@@ -252,16 +254,61 @@ def test_resolved_ask_keeps_only_honoured_fields(registry):
         "question_date",
         "question_date_source",
         "debug",
-        "eval_mode",
         "stop_after",
         "stage_cache",
         "ignored",
         "ignored_fields",
     }
-    resolved = resolve_ask(_body(history=[{"question": "Trước?"}]), Privilege.none, registry)
+    resolved = resolve_ask(
+        _body(history=[{"role": "user", "content": "Trước?"}]),
+        Privilege.none,
+        registry,
+    )
     assert resolved.model_fields_set == set(ResolvedAsk.model_fields)
     with pytest.raises(ValidationError):
         resolved.debug = True
+
+
+@pytest.mark.parametrize("question", ["", "   "])
+def test_a_blank_question_is_422_invalid_question(registry, question):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(question=question), Privilege.none, registry)
+    assert caught.value.status_code == 422
+    assert caught.value.error.code is ApiErrorCode.invalid_question
+
+
+def test_a_4001_character_question_is_422_invalid_question(registry):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(question="x" * 4001), Privilege.none, registry)
+    assert caught.value.status_code == 422
+    assert caught.value.error.code is ApiErrorCode.invalid_question
+
+
+def test_a_4000_character_question_is_accepted(registry):
+    resolved = resolve_ask(_body(question="x" * 4000), Privilege.none, registry)
+    assert len(resolved.question) == 4000
+
+
+def test_unknown_rung_still_wins_over_an_invalid_question(registry):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(rung="V2", question="x" * 4001), Privilege.none, registry)
+    assert caught.value.error.code is ApiErrorCode.unknown_rung
+
+
+@pytest.mark.parametrize(
+    "history",
+    [
+        [{"role": "user", "content": "A"}] * 4,
+        [{"question": "A"}],
+        [{"question": "A", "answer": "B"}],
+        [{"role": "system", "content": "A"}],
+        [{"role": "user", "content": ""}],
+    ],
+)
+def test_bad_history_is_a_validation_error(registry, history):
+    with pytest.raises(ValidationError):
+        resolve_ask(_body(history=history), Privilege.none, registry)
+
 
 @pytest.mark.parametrize('privilege', [Privilege.none, Privilege.admin, Privilege.eval])
 def test_gate_passes_shared_clock_to_question_date_resolver(registry, privilege):

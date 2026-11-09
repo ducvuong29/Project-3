@@ -1,27 +1,27 @@
 event: meta
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "prod", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "prod", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "corpus_as_of": "2026-10-01T00:00:00Z", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false}
 
 event: status
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "status", "step": "split"}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "status", "step": "split"}
 
 event: parts
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 3, "type": "parts", "parts": [{"part_id": "p1", "text": "Thời hiệu khởi kiện là bao lâu?"}], "split_fallback": false}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 3, "type": "parts", "parts": [{"part_id": "p1", "text": "Thời hiệu khởi kiện là bao lâu?"}], "split_fallback": false}
 
 event: status
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 4, "type": "status", "step": "retrieve"}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 4, "type": "status", "step": "retrieve"}
 
 event: retrieved
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 5, "type": "retrieved", "articles": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "law_id": "91/2015/QH13", "article_id": "429", "title": "Thời hiệu khởi kiện", "doc_number": "91/2015/QH13"}]}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 5, "type": "retrieved", "articles": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "law_id": "91/2015/QH13", "article_id": "429", "title": "Thời hiệu khởi kiện", "doc_number": "91/2015/QH13"}]}
 
 event: status
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 6, "type": "status", "step": "check"}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 6, "type": "status", "step": "check"}
 
 event: claim
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 7, "type": "claim", "claim_id": "c1", "part_id": "p1", "text": "Thời hiệu khởi kiện là ba năm.", "verdict": "grounded", "kind": "answer", "citations": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "doc_id": "00000000-0000-4000-8000-0000000000d1", "law_id": "91/2015/QH13", "article_id": "429", "clause": null, "doc_number": "91/2015/QH13", "effective_date": "2017-01-01", "display": "Điều 429 Bộ luật Dân sự 2015", "display_accessible": null, "version_note": null, "source": "checker"}]}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 7, "type": "claim", "claim_id": "c1", "part_id": "p1", "text": "Thời hiệu khởi kiện là ba năm.", "verdict": "grounded", "kind": "answer", "citations": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "doc_id": "00000000-0000-4000-8000-0000000000d1", "law_id": "91/2015/QH13", "article_id": "429", "clause": null, "doc_number": "91/2015/QH13", "effective_date": "2017-01-01", "display": "Điều 429 Bộ luật Dân sự 2015", "display_accessible": null, "version_note": null, "source": "checker"}]}
 
 event: gap
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 8, "type": "gap", "part_id": "p1", "kind": "domain_limited", "text": "Không tìm thấy quy định trong các văn bản đã tra cứu"}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 8, "type": "gap", "part_id": "p1", "kind": "domain_limited", "text": "Không tìm thấy quy định trong các văn bản đã tra cứu"}
 
 event: final
-data: {"schema_version": 2, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 9, "type": "final", "answer_status": "fully", "trust_summary": {"emoji": "✅", "label": "Đủ căn cứ", "text": "Mọi nội dung đều có căn cứ."}, "suggestions": [], "message_vi": null, "status_counts": null, "interpretation": null, "documents_searched": null, "corpus_as_of": "2026-10-01T00:00:00Z", "degraded": false, "usage": {"timings_ms": {"lang_check": null, "split": null, "tokenize": null, "embed": null, "qdrant": null, "hydrate": null, "xref": null, "rerank": null, "gate": null, "context": null, "generate_ttft": null, "generate": null, "ground": null, "compose": null, "total": 1200, "time_to_first_status_ms": 40}, "tokens": {}, "parse_failures": {}, "cache_hits": {}}, "stopped_after": null, "eval": null}
+data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 9, "type": "final", "answer_status": "fully", "trust_summary": {"emoji": "✅", "label": "Đủ căn cứ", "text": "Mọi nội dung đều có căn cứ."}, "suggestions": [], "message_vi": null, "status_counts": {"articles_checked": 1, "claims_checked": 1, "segments_retrieved": 1, "docs_retrieved": 1}, "interpretation": null, "documents_searched": ["Bộ luật Dân sự 2015"], "corpus_as_of": "2026-10-01T00:00:00Z", "degraded": false, "usage": {"timings_ms": {"lang_check": null, "split": null, "tokenize": null, "embed": null, "qdrant": null, "hydrate": null, "xref": null, "rerank": null, "gate": null, "context": null, "generate_ttft": null, "generate": null, "ground": null, "compose": null, "total": 1200, "time_to_first_status_ms": 40}, "tokens": {}, "parse_failures": {}, "cache_hits": {}}, "stopped_after": null, "eval": null}
 

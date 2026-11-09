@@ -1,12 +1,12 @@
-"""Dependencies for the eval-only ``/v1/ask`` stream (Story 3.3b).
+"""Dependencies for the ``/v1/ask`` stream (Story 3.3b; product path in 3.9a).
 
 The route verifies the eval key itself, then resolves the request gate, and only
 then calls the factory returned by :func:`get_ask_services`. Building the pipeline
 ports is therefore after every auth/privilege error, and missing pipeline settings
 surface as the ``misconfigured`` 500 envelope instead of an import-time crash.
 
-The request's psycopg connection stays open for ``corpus_as_of`` and the stream;
-the frame generator closes it in its ``finally`` (see ``app/routes/ask.py``).
+The request's psycopg connection stays open for the corpus version lookup and the
+stream; the frame generator closes it in its ``finally`` (see ``app/routes/ask.py``).
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import partial
-from typing import Any, Literal, cast
+from typing import Any
 from zoneinfo import ZoneInfo
 
 import psycopg
@@ -28,12 +28,15 @@ from adapters import registry
 from adapters.rerank.unavailable import UnavailableReranker
 from adapters.search_index import qdrant as qdrant_adapter
 from app.ask_gate import ResolvedAsk
-from app.errors import forbidden, misconfigured
+from app.errors import ApiErrorResponse, forbidden, misconfigured
+from app.provenance import git_commit
 from config.settings import Settings
 from rag.chunks import PostgresChunkStore
 from rag.config import config_hash
+from rag.contracts import ApiErrorCode
 from rag.domains import corpus_as_of
 from rag.pipeline import PipelineEnv, PipelinePorts
+from rag.ports import CollectionNotFound, SearchIndex, collection_name
 from rag.query_terms import PostgresTermLookup
 from rag.tokens import TokenCounter
 
@@ -120,23 +123,96 @@ def get_ask_services(request: Request) -> AskServicesFactory:
     )
 
 
-def build_env(
-    settings: Settings, ask: ResolvedAsk, conn: Any, today: date
-) -> PipelineEnv:
-    """Build the run-level values; no live corpus build is a 500 before streaming."""
+_VERSION_SQL = (
+    "SELECT fingerprint, built_at FROM public.corpus_versions "
+    "WHERE name = %s AND layout = %s AND tokenizer = %s"
+)
+_VERSION_LATEST_SQL = (
+    "SELECT fingerprint, built_at FROM public.corpus_versions "
+    "WHERE name = %s ORDER BY built_at DESC LIMIT 1"
+)
+
+
+def _named_version(conn: Any, ask: ResolvedAsk) -> tuple[str | None, datetime]:
+    """The ``(fingerprint, built_at)`` row for a named version, or 409 ``corpus_mismatch``.
+
+    A rung with no layout needs no collection, so any row of the name supplies
+    ``built_at``; every other rung needs its own ``(layout, tokenizer)`` row.
+    """
+    config = ask.config
     try:
-        built = corpus_as_of(conn)
+        if config.layout == "none":
+            row = conn.execute(_VERSION_LATEST_SQL, (ask.corpus_version,)).fetchone()
+        else:
+            row = conn.execute(
+                _VERSION_SQL, (ask.corpus_version, config.layout, config.tokenizer)
+            ).fetchone()
     except Exception as exc:
         logger.error("corpus version lookup failed: %s", type(exc).__name__)
         raise misconfigured() from None
-    if built is None:
-        logger.error("no corpus version built")
-        raise misconfigured()
-    index_version = "live" if settings.app_env == "prod" else settings.app_env
+    if row is None:
+        raise ApiErrorResponse(409, ApiErrorCode.corpus_mismatch)
+    return row[0], row[1]
+
+
+def _verify_fingerprint(
+    search_index: SearchIndex, ask: ResolvedAsk, expected: str | None
+) -> None:
+    """409 ``corpus_mismatch`` unless the rung's collection carries the version fingerprint.
+
+    Runs before streaming starts. A missing layout collection is left to the
+    pipeline's terminal ``error{layout_unavailable}`` path, and a request never
+    restores a version.
+    """
+    config = ask.config
+    if config.layout == "none":
+        return
+    try:
+        collection = collection_name(ask.corpus_version, config.layout, config.tokenizer)
+    except ValueError:
+        raise ApiErrorResponse(409, ApiErrorCode.corpus_mismatch) from None
+    try:
+        exists = search_index.collection_exists(collection)
+    except Exception:
+        logger.exception("corpus fingerprint check failed: collection lookup error")
+        raise misconfigured() from None
+    if not exists:
+        return
+    try:
+        metadata = search_index.collection_metadata(collection)
+    except CollectionNotFound:
+        return
+    except Exception:
+        logger.exception("corpus fingerprint check failed: metadata lookup error")
+        raise misconfigured() from None
+    if expected is None or metadata.get("fingerprint") != expected:
+        raise ApiErrorResponse(409, ApiErrorCode.corpus_mismatch)
+
+
+def build_env(
+    settings: Settings, ask: ResolvedAsk, services: AskServices, today: date
+) -> PipelineEnv:
+    """Build the run-level values; no live build is a 500 and a bad version a 409."""
+    if ask.corpus_version == "live":
+        try:
+            built = corpus_as_of(services.conn)
+        except Exception as exc:
+            logger.error("corpus version lookup failed: %s", type(exc).__name__)
+            raise misconfigured() from None
+        if built is None:
+            logger.error("no corpus version built")
+            raise misconfigured()
+        corpus_built_at = datetime(built.year, built.month, built.day, tzinfo=_ICT)
+        index_version = "live" if settings.app_env == "prod" else settings.app_env
+    else:
+        fingerprint, built_at = _named_version(services.conn, ask)
+        _verify_fingerprint(services.ports.search_index, ask, fingerprint)
+        corpus_built_at = built_at.astimezone(_ICT)
+        index_version = ask.corpus_version
     return PipelineEnv(
         config_hash=config_hash(ask.config),
-        git_commit=os.environ.get("GIT_COMMIT") or "unknown",
+        git_commit=git_commit(os.environ),
         today=today,
-        corpus_as_of=datetime(built.year, built.month, built.day, tzinfo=_ICT),
-        index_version=cast(Literal["live", "dev", "test"], index_version),
+        corpus_as_of=corpus_built_at,
+        index_version=index_version,
     )

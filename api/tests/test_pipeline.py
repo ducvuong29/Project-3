@@ -7,6 +7,7 @@ from adapters.llm.fake import FakeChecker
 from adapters.rerank.fake import FakeReranker
 
 import json
+from dataclasses import replace
 from datetime import date, datetime, timezone
 from types import SimpleNamespace
 from uuid import UUID, uuid4
@@ -27,6 +28,7 @@ from rag.contracts import (
     Rung,
     Step,
     StopAfter,
+    Turn,
     Verdict,
     validate_stream,
 )
@@ -37,6 +39,7 @@ from rag.query_terms import InMemoryTermLookup
 from rag.pipeline import PipelineEnv, PipelinePorts, run_pipeline
 from rag.prompts import PromptDocument, document_block
 from rag.ports import Hit, PointPayload
+from rag.stage_cache import StageCache
 from rag.text import nfc
 
 REGISTRY = load_rungs()
@@ -225,9 +228,12 @@ def make_ask(
     debug: bool = False,
     stop_after: StopAfter | None = None,
     corpus_version: str = "live",
+    history=(),
+    stage_cache: bool = False,
 ):
     return SimpleNamespace(
         question=question,
+        history=history,
         rung=Rung(config.layout == "none" and "B0" or "V0"),
         config=config,
         corpus_version=corpus_version,
@@ -236,6 +242,7 @@ def make_ask(
         question_date_source=QuestionDateSource.today,
         debug=debug,
         stop_after=stop_after,
+        stage_cache=stage_cache,
     )
 
 
@@ -256,6 +263,8 @@ def run_case(
     terms=None,
     reranker=None,
     checker=None,
+    history=(),
+    stage_cache: bool = False,
 ):
     config = config or make_config("V0")
     chunks = chunks or []
@@ -266,7 +275,7 @@ def run_case(
     embedder = embedder or FakeEmbedder(4)
     ask = make_ask(
         config, question=question, debug=debug, stop_after=stop_after,
-        corpus_version=corpus_version,
+        corpus_version=corpus_version, history=history, stage_cache=stage_cache,
     )
     env = PipelineEnv(
         config_hash=ENV.config_hash,
@@ -598,7 +607,11 @@ def test_budget_skips_an_oversized_first_chunk_and_keeps_the_next() -> None:
     assert [article.chunk_id for article in retrieved.articles] == [small.chunk_id]
     assert case.result.context_chunk_ids == [small.chunk_id]
     assert case.result.context_overflow is True
-    assert final_of(case.events).answer_status is AnswerStatus.fully
+    final = final_of(case.events)
+    assert final.answer_status is AnswerStatus.fully
+    # Both chunks were hydrated before the budget dropped the first one.
+    assert final.status_counts.segments_retrieved == 2
+    assert final.status_counts.docs_retrieved == 2
     assert counter.inputs == [
         document_block(PromptDocument(id=str(big.chunk_id), text="BIG")),
         document_block(PromptDocument(id=str(small.chunk_id), text="SMALL")),
@@ -814,9 +827,15 @@ def test_empty_article_ids_do_not_break_retrieved_or_citations() -> None:
 
 
 @pytest.mark.parametrize(
-    "stop_after", [StopAfter.retrieve, StopAfter.rerank, StopAfter.context]
+    "stop_after, expected",
+    [
+        (StopAfter.retrieve, StopAfter.retrieve),
+        # V0 has no rerank stage, so it stops right after hydration.
+        (StopAfter.rerank, StopAfter.retrieve),
+        (StopAfter.context, StopAfter.context),
+    ],
 )
-def test_stop_after_on_a_retrieved_rung_ends_before_generate(stop_after) -> None:
+def test_stop_after_on_a_retrieved_rung_ends_before_generate(stop_after, expected) -> None:
     chunk = make_chunk()
     generator = ScriptedGenerator([SPLIT_ONE])
     case = run_case(
@@ -828,7 +847,7 @@ def test_stop_after_on_a_retrieved_rung_ends_before_generate(stop_after) -> None
 
     assert case.types == ["meta", "status", "parts", "status", "retrieved", "debug", "final"]
     final = final_of(case.events)
-    assert final.stopped_after is stop_after
+    assert final.stopped_after is expected
     assert final.answer_status is None
     assert final.trust_summary.label == "Chưa có kết quả"
     assert claims_of(case.events) == []
@@ -854,7 +873,7 @@ def test_stop_after_on_b0_ends_right_after_split(stop_after) -> None:
 
     assert case.types == ["meta", "status", "parts", "debug", "final"]
     final = final_of(case.events)
-    assert final.stopped_after is stop_after
+    assert final.stopped_after is None
     assert final.answer_status is None
     assert claims_of(case.events) == []
     assert gaps_of(case.events) == []
@@ -876,18 +895,25 @@ def test_non_vietnamese_turn_ends_after_meta_with_a_fixed_message() -> None:
     assert generator.calls == 0
 
 
-def test_corpus_mismatch_ends_before_split_with_a_fixed_error() -> None:
-    generator = ScriptedGenerator([SPLIT_ONE])
-    case = run_case(generator=generator, corpus_version="dev")
+def test_a_named_corpus_version_reaches_meta_and_selects_its_collection() -> None:
+    chunk = make_chunk()
+    case = run_case(
+        generator=ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        ),
+        chunks=[chunk],
+        corpus_version="v1.0",
+        index_version="v1.0",
+    )
 
-    assert case.types == ["meta", "error"]
-    error = error_of(case.events)
-    assert error.code is ErrorCode.corpus_mismatch
-    assert error.message_vi == PIPELINE_VI["corpus_mismatch"]
-    assert error.retryable is False
-    assert case.result.error_code is ErrorCode.corpus_mismatch
-    assert generator.calls == 0
-    assert case.result.stages == ["lang_check", "compose", "emit"]
+    meta = case.events[0]
+    assert meta.corpus_version == "v1.0"
+    assert {query.collection for query in case.index.queries} == {"v1.0__fixed__word"}
+    assert case.result.error_code is None
 
 
 @pytest.mark.parametrize(
@@ -1794,6 +1820,9 @@ def test_rerank_stop_is_after_cut_with_reranked_debug_scores():
     assert all(chunk.stage == "rerank" for chunk in debug.chunks)
     assert run.result.timings.gate == 0
     assert run.result.gate_outcome is None
+    final = final_of(run.events)
+    assert final.stopped_after is StopAfter.rerank
+    assert final.answer_status is None
 
 
 def test_b_thr_gate_off_matches_v3_stream():
@@ -1905,3 +1934,211 @@ def test_query_embed_receives_the_configured_prefix(prefix):
     run_case(config=config, embedder=embedder, stop_after=StopAfter.retrieve)
     assert embedder.texts == [prefix + VI_QUESTION]
     assert all(text.startswith(prefix) for text in embedder.texts)
+
+
+class _RecordingTerms(InMemoryTermLookup):
+    def __init__(self) -> None:
+        super().__init__()
+        self.looked_up: set[str] = set()
+
+    def lookup(self, tokenizer, terms):
+        self.looked_up |= set(terms)
+        return super().lookup(tokenizer, terms)
+
+
+def test_history_user_prefix_feeds_only_the_retrieval_query() -> None:
+    chunk = make_chunk()
+    embedder = _RecordingEmbedder()
+    terms = _RecordingTerms()
+    reranker = FakeReranker()
+    generator = ScriptedGenerator(
+        [
+            SPLIT_ONE,
+            claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+            EMPTY_CLAIMS,
+        ]
+    )
+    history = (
+        Turn(role="user", content="xyzhistoryfirst"),
+        Turn(role="assistant", content="xyzassistantreply"),
+        Turn(role="user", content="xyzhistorysecond"),
+    )
+    config = make_config("V3")
+    case = run_case(
+        config=config,
+        generator=generator,
+        chunks=[chunk],
+        embedder=embedder,
+        terms=terms,
+        reranker=reranker,
+        history=history,
+    )
+
+    expected = "xyzhistoryfirst\nxyzhistorysecond\n" + VI_QUESTION
+    assert embedder.texts == [config.models.embedding_query_prefix + expected]
+    assert {"xyzhistoryfirst", "xyzhistorysecond"} <= terms.looked_up
+    assert "xyzassistantreply" not in terms.looked_up
+    assert "xyzassistantreply" not in "".join(embedder.texts)
+    assert all(
+        "xyzassistantreply" not in "".join(message.content for message in request.messages)
+        and "xyzhistoryfirst" not in "".join(message.content for message in request.messages)
+        for request in generator.requests
+    )
+    assert all("xyzassistantreply" not in request.query for request in reranker.requests)
+    assert case.result.error_code is None
+
+
+def test_history_is_capped_at_three_user_turns_oldest_first() -> None:
+    chunk = make_chunk()
+    embedder = _RecordingEmbedder()
+    history = tuple(Turn(role="user", content=f"turn{index}") for index in range(1, 5))
+    run_case(chunks=[chunk], embedder=embedder, history=history, stop_after=StopAfter.retrieve)
+    prefix = make_config("V0").models.embedding_query_prefix
+    assert embedder.texts == [f"{prefix}turn2\nturn3\nturn4\n{VI_QUESTION}"]
+
+
+def test_final_carries_status_counts_documents_searched_and_interpretation() -> None:
+    first = make_chunk(
+        text="Điều 81. Nội dung.",
+        law_id="52/2014/QH13",
+        title_vi="Luật Hôn nhân và gia đình",
+        article_ids=("81",),
+    )
+    second = make_chunk(
+        text="Điều 1. Phạm vi.",
+        law_id="01/2020/QH14",
+        title_vi="Luật thử nghiệm",
+        article_ids=("1", "2"),
+    )
+    third = replace(first, chunk_id=uuid4(), text="Điều 82. Nội dung khác.")
+    generator = ScriptedGenerator(
+        [
+            SPLIT_TWO,
+            claims_json(
+                ("p1", "answer", "Ý thứ nhất.", [first.chunk_id]),
+                ("p2", "answer", "Ý thứ hai.", [second.chunk_id]),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    checker = FakeChecker([
+        json.dumps({"verdicts": [
+            {"claim_id": "c1", "verdict": "grounded",
+             "support_chunk_ids": [str(first.chunk_id)], "clause": None},
+            {"claim_id": "c2", "verdict": "grounded",
+             "support_chunk_ids": [str(second.chunk_id)], "clause": None},
+        ]})
+    ])
+    case = run_case(
+        config=make_config("V3", grounding="enforce"),
+        generator=generator,
+        chunks=[first, second, third],
+        index=RecordingIndex([[make_hit(first), make_hit(third)], [make_hit(second)]]),
+        checker=checker,
+    )
+
+    final = final_of(case.events)
+    assert final.answer_status is AnswerStatus.fully
+    assert final.status_counts.model_dump() == {
+        "articles_checked": 3,  # (52/2014, 81) + (01/2020, 1) + (01/2020, 2)
+        "claims_checked": 2,
+        "segments_retrieved": 3,
+        "docs_retrieved": 2,
+    }
+    # The third chunk shares the first document: it is reported once, first.
+    assert final.documents_searched == ["Luật HNGĐ 2014", "Luật TN 2020"]
+    assert final.documents_searched.count("Luật HNGĐ 2014") == 1
+    assert final.interpretation.model_dump() == {
+        "intro": "Hiểu câu hỏi là:",
+        "items": [VI_QUESTION, VI_QUESTION_2],
+    }
+
+
+def test_single_part_final_has_no_interpretation() -> None:
+    chunk = make_chunk()
+    case = run_case(
+        generator=ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        ),
+        chunks=[chunk],
+    )
+    final = final_of(case.events)
+    assert final.answer_status is not None
+    assert final.interpretation is None
+    assert final.status_counts.claims_checked == 0  # V0 grounding is off
+    assert final.documents_searched == ["Luật TN 2020"]
+
+
+def test_stage_cache_is_a_pass_through_with_zero_hits_per_stage() -> None:
+    chunk = make_chunk()
+
+    def scripted() -> ScriptedGenerator:
+        return ScriptedGenerator(
+            [
+                SPLIT_ONE,
+                claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
+                EMPTY_CLAIMS,
+            ]
+        )
+
+    off = run_case(generator=scripted(), chunks=[chunk])
+    on = run_case(generator=scripted(), chunks=[chunk], stage_cache=True)
+
+    assert final_of(off.events).usage.cache_hits == {}
+    assert final_of(on.events).usage.cache_hits == {
+        "lang_check": 0,
+        "split_parts": 0,
+        "retrieve": 0,
+        "hydrate": 0,
+        "context": 0,
+        "generate": 0,
+        "compose": 0,
+    }
+
+    def normalized(case):
+        dumped = []
+        for event in case.events:
+            data = event.model_dump(mode="json")
+            if event.type == "final":
+                data["usage"] = {**data["usage"], "cache_hits": {}}
+            dumped.append(data)
+        return dumped
+
+    assert normalized(off) == normalized(on)
+
+    def cache_hits(config, *, checker=None):
+        case = run_case(
+            config=config,
+            generator=scripted(),
+            chunks=[chunk],
+            checker=checker,
+            stage_cache=True,
+        )
+        return final_of(case.events).usage.cache_hits
+
+    assert cache_hits(make_config("V3"))["rerank"] == 0
+    gate_hits = cache_hits(make_config("B_thr"))
+    assert gate_hits["rerank"] == 0 and gate_hits["gate"] == 0
+    checker = FakeChecker([
+        json.dumps({"verdicts": [
+            {"claim_id": "c1", "verdict": "grounded",
+             "support_chunk_ids": [str(chunk.chunk_id)], "clause": None},
+        ]})
+    ])
+    grounded = cache_hits(make_config("V3", grounding="enforce"), checker=checker)
+    assert grounded["ground"] == 0
+
+
+def test_stage_cache_records_a_stage_whose_call_raises() -> None:
+    cache = StageCache(True)
+
+    def explode():
+        raise RuntimeError("boom")
+
+    with pytest.raises(RuntimeError, match="boom"):
+        cache.run("ground", explode)
+    assert cache.hits == {"ground": 0}

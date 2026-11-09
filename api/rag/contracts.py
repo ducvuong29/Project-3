@@ -22,8 +22,9 @@ SSE parser rule (implemented in Epic 3): a client that receives an event whose
 ``schema_version`` differs from the version it was generated against must reject
 the stream instead of guessing; it shows the generic failure state.
 
-History: ``AskRequest.history`` is client-sent and authoritative (FR-19). A turn's
-``answer`` is display/rewrite context only and is never a grounding source.
+History: ``AskRequest.history`` is client-sent and authoritative (FR-19). Each turn
+is ``{role: user|assistant, content}``; only ``role=user`` contents feed the retrieval
+query, and no turn is ever a grounding source.
 
 Stream grammar (AD-3, AD-4): ``meta``; then ``status``/``parts``; then
 ``retrieved``; then ``claim``/``gap``; then exactly one terminal event
@@ -55,10 +56,10 @@ from pydantic import (
 from .effective import EffectiveStatus
 from .text import nfc
 
-SCHEMA_VERSION: Final = 2
+SCHEMA_VERSION: Final = 3
 
 MAX_HISTORY_TURNS: Final = 3
-MAX_QUESTION_CHARS: Final = 2000
+MAX_QUESTION_CHARS: Final = 4000
 MAX_ANSWER_CHARS: Final = 8000
 
 _ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
@@ -190,6 +191,10 @@ class ApiErrorCode(StrEnum):
     # Story 3.2b ask gate (additive; SCHEMA_VERSION stays 2).
     unknown_rung = "unknown_rung"
     rung_not_available = "rung_not_available"
+    # Story 3.9a ask gate (additive; SCHEMA_VERSION goes 3 for the history shape).
+    invalid_question = "invalid_question"
+    eval_mode_unavailable = "eval_mode_unavailable"
+    corpus_mismatch = "corpus_mismatch"
 
 
 class ApiError(_Model):
@@ -343,11 +348,14 @@ class DomainsResponse(_Model):
 
 
 class Turn(_Model):
-    """One earlier exchange, sent by the client."""
+    """One earlier message, sent by the client (FR-19).
 
-    question: Annotated[NonBlankStr, Field(max_length=MAX_QUESTION_CHARS)]
-    answer: Annotated[NfcStr, Field(max_length=MAX_ANSWER_CHARS)] | None = None
-    """Display/rewrite context only; never a grounding source."""
+    Only ``role=user`` contents feed the retrieval query; assistant content is
+    never read by any stage or port, and no turn is a grounding source.
+    """
+
+    role: Literal["user", "assistant"]
+    content: Annotated[NonBlankStr, Field(max_length=MAX_ANSWER_CHARS)]
 
 
 class EvalMode(_Model):
@@ -485,6 +493,7 @@ class AskEventMeta(_Event):
     config_hash: NfcStr
     git_commit: NfcStr
     corpus_version: NfcStr
+    corpus_as_of: AwareDatetime
     question_date: date
     question_date_source: QuestionDateSource
     observe_only: bool

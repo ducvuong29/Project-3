@@ -1,8 +1,8 @@
-"""Served eval-only ``POST /v1/ask`` SSE transport (Story 3.3b).
+"""``POST /v1/ask`` SSE transport (Story 3.3b; product path in 3.9a).
 
 The route never edits pipeline events: each ``AskEvent`` becomes exactly one
-``event:``/``data:`` frame. ``prod`` is rejected until Story 3.9 serves the
-product path on this same route.
+``event:``/``data:`` frame. Both the citizen ``prod`` path and the eval rungs are
+served here; the gate decides which values reach the pipeline.
 """
 
 from __future__ import annotations
@@ -27,8 +27,7 @@ from app.deps.ask import (
     verify_eval_key,
 )
 from app.deps.auth import Caller, require_user
-from app.errors import ApiErrorResponse, misconfigured
-from rag.contracts import ApiErrorCode, Rung
+from app.errors import misconfigured
 from rag.effective import today_ict
 from rag.pipeline import run_pipeline
 
@@ -100,13 +99,10 @@ async def ask(
     except ValidationError as exc:
         raise RequestValidationError(exc.errors(), body=body) from exc
 
-    if resolved.rung is Rung.prod:
-        raise ApiErrorResponse(409, ApiErrorCode.rung_not_available)
-
     services = await run_in_threadpool(services_factory)
     try:
         env = await run_in_threadpool(
-            build_env, settings, resolved, services.conn, today_ict(now)
+            build_env, settings, resolved, services, today_ict(now)
         )
         events = run_pipeline(resolved, services.ports, env)
     except BaseException:

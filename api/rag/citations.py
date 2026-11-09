@@ -48,6 +48,11 @@ def _title_with_year(doc: CitationDocument) -> tuple[str, str]:
     return short + suffix, bare + suffix
 
 
+def short_name(doc: CitationDocument) -> str:
+    """The short visible document name, e.g. ``"Luật HNGĐ 2014"``."""
+    return _title_with_year(doc)[0]
+
+
 def format_citation(chunk: CitationChunk, doc: CitationDocument, clause: str | None) -> tuple[str, str]:
     clause_label = normalize_clause(clause)
     article = f"Điều {chunk.article_ids[0]}" + (f" {clause_label}" if clause_label else "")

@@ -202,7 +202,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /** Text */
@@ -230,7 +230,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /**
@@ -252,7 +252,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /**
@@ -277,7 +277,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /**
@@ -319,7 +319,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /** @default null */
@@ -353,7 +353,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /** Text */
@@ -368,6 +368,11 @@ export interface components {
         AskEventMeta: {
             /** Config Hash */
             config_hash: string;
+            /**
+             * Corpus As Of
+             * Format: date-time
+             */
+            corpus_as_of: string;
             /** Corpus Version */
             corpus_version: string;
             /** Git Commit */
@@ -390,7 +395,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /**
@@ -412,7 +417,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /**
@@ -439,7 +444,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             /**
@@ -459,7 +464,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 2;
+            schema_version: 3;
             /** Seq */
             seq: number;
             step: components["schemas"]["Step"];
@@ -991,13 +996,19 @@ export interface components {
         };
         /**
          * Turn
-         * @description One earlier exchange, sent by the client.
+         * @description One earlier message, sent by the client (FR-19).
+         *
+         *     Only ``role=user`` contents feed the retrieval query; assistant content is
+         *     never read by any stage or port, and no turn is a grounding source.
          */
         Turn: {
-            /** Answer */
-            answer?: string | null;
-            /** Question */
-            question: string;
+            /** Content */
+            content: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "user" | "assistant";
         };
         /**
          * UploadUrlRequest

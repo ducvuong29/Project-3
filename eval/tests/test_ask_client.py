@@ -19,7 +19,7 @@ from ask_client import (
     parse_sse_text,
     stream_ask,
 )
-from rag.contracts import AskEvent
+from rag.contracts import SCHEMA_VERSION, AskEvent
 
 EVAL = Path(__file__).resolve().parents[1]
 FIXTURES = EVAL / "tests" / "fixtures"
@@ -43,7 +43,7 @@ def _sse(frames: list[dict]) -> bytes:
 
 def _meta(seq: int = 1) -> dict:
     return {
-        "schema_version": 2,
+        "schema_version": SCHEMA_VERSION,
         "request_id": "00000000-0000-4000-8000-000000000001",
         "seq": seq,
         "type": "meta",
@@ -51,6 +51,7 @@ def _meta(seq: int = 1) -> dict:
         "config_hash": "cfg-test",
         "git_commit": "abc123",
         "corpus_version": "live",
+        "corpus_as_of": "2026-10-01T00:00:00Z",
         "question_date": "2025-06-01",
         "question_date_source": "request",
         "observe_only": False,
@@ -151,7 +152,7 @@ def test_stream_ask_flags_a_missing_terminal_without_scoring_it():
 
 def test_stream_ask_flags_a_grammar_break():
     status = {
-        "schema_version": 2,
+        "schema_version": SCHEMA_VERSION,
         "request_id": "00000000-0000-4000-8000-000000000001",
         "seq": 2,
         "type": "status",
@@ -203,7 +204,7 @@ def test_stream_ask_measures_a_slow_time_to_first_status():
 
 def test_stream_ask_keeps_first_status_time_when_the_stream_breaks():
     status = {
-        "schema_version": 2,
+        "schema_version": SCHEMA_VERSION,
         "request_id": "00000000-0000-4000-8000-000000000001",
         "seq": 2,
         "type": "status",

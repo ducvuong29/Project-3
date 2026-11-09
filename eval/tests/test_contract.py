@@ -68,6 +68,17 @@ def test_fixture_passes_contract_and_openapi_schema(name, event_validator):
         assert not errors, errors[0].message
 
 
+def test_an_answered_final_carries_counts_and_documents():
+    answered = 0
+    for name in FIXTURE_NAMES:
+        final = load(name)[-1]
+        if final["type"] == "final" and final["answer_status"] is not None:
+            answered += 1
+            assert final["status_counts"] is not None, name
+            assert final["documents_searched"] is not None, name
+    assert answered >= 1
+
+
 def test_validate_accepts_models_and_dicts_alike():
     models = make_fixture.build_streams()["full_answer"]
     assert [event.seq for event in validate_stream(models)] == list(range(1, 10))
@@ -107,8 +118,8 @@ def _error_after_claim() -> list[dict]:
     events = _full()
     final = events.pop()
     events.append({**events[0], "type": "error", "code": "internal", "message_vi": "x", "retryable": False})
-    for key in ("rung", "config_hash", "git_commit", "corpus_version", "question_date",
-                "question_date_source", "observe_only"):
+    for key in ("rung", "config_hash", "git_commit", "corpus_version", "corpus_as_of",
+                "question_date", "question_date_source", "observe_only"):
         events[-1].pop(key)
     assert final["type"] == "final"
     return _reseq(events)

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import httpx
 import pytest
-from rag.contracts import AskEvent, validate_stream
+from rag.contracts import SCHEMA_VERSION, AskEvent, validate_stream
 from rag.text import strip_diacritics
 
 import ask_client
@@ -30,7 +30,7 @@ REQ = "00000000-0000-4000-8000-000000000001"
 # --------------------------------------------------------------------------- #
 def _event(kind: str, seq: int, **fields) -> dict:
     return {
-        "schema_version": 2,
+        "schema_version": SCHEMA_VERSION,
         "request_id": REQ,
         "seq": seq,
         "type": kind,
@@ -76,6 +76,7 @@ def _meta() -> dict:
         config_hash="cfg-test",
         git_commit="abc123",
         corpus_version="live",
+        corpus_as_of=NOW,
         question_date="2025-06-01",
         question_date_source="request",
         observe_only=False,

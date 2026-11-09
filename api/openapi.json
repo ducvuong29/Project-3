@@ -89,7 +89,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -139,7 +139,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -180,7 +180,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -225,7 +225,7 @@
             "type": "boolean"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -329,7 +329,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -418,7 +418,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -455,6 +455,11 @@
             "title": "Config Hash",
             "type": "string"
           },
+          "corpus_as_of": {
+            "format": "date-time",
+            "title": "Corpus As Of",
+            "type": "string"
+          },
           "corpus_version": {
             "title": "Corpus Version",
             "type": "string"
@@ -484,7 +489,7 @@
             "$ref": "#/components/schemas/Rung"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -508,6 +513,7 @@
           "config_hash",
           "git_commit",
           "corpus_version",
+          "corpus_as_of",
           "question_date",
           "question_date_source",
           "observe_only"
@@ -531,7 +537,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -577,7 +583,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -611,7 +617,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 2,
+            "const": 3,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -682,7 +688,7 @@
             "type": "array"
           },
           "question": {
-            "maxLength": 2000,
+            "maxLength": 4000,
             "minLength": 1,
             "title": "Question",
             "type": "string"
@@ -2000,29 +2006,26 @@
       },
       "Turn": {
         "additionalProperties": false,
-        "description": "One earlier exchange, sent by the client.",
+        "description": "One earlier message, sent by the client (FR-19).\n\nOnly ``role=user`` contents feed the retrieval query; assistant content is\nnever read by any stage or port, and no turn is a grounding source.",
         "properties": {
-          "answer": {
-            "anyOf": [
-              {
-                "maxLength": 8000,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Answer"
-          },
-          "question": {
-            "maxLength": 2000,
+          "content": {
+            "maxLength": 8000,
             "minLength": 1,
-            "title": "Question",
+            "title": "Content",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
             "type": "string"
           }
         },
         "required": [
-          "question"
+          "role",
+          "content"
         ],
         "title": "Turn",
         "type": "object"
@@ -2182,7 +2185,7 @@
   },
   "info": {
     "title": "Vietnamese Legal RAG API",
-    "version": "2"
+    "version": "3"
   },
   "openapi": "3.1.0",
   "paths": {
