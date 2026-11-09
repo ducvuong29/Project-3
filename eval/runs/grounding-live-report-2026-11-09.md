@@ -109,3 +109,9 @@ Nhận xét: phân bố verdict gần nhau nhưng hai lượt có draft khác nh
 - Độ trễ từng lượt gọi lấy từ wrapper bao quanh adapter checker, ghép với request theo mốc thời gian (các request chạy tuần tự).
 - Lượt chạy không sửa timeout, prompt hay model; ngoài ra `eval/tools/prices.py` được cập nhật để tính chi phí checker theo giá Gemma thay vì Qwen3-235B.
 - `eval/tests/test_prices.py::test_no_price_literals_outside_price_file` đang đỏ từ trước lượt này vì `eval/runs/checker-validation-2026-11-09.json` chứa ký tự "$"; chưa sửa vì không thuộc phạm vi.
+
+## Quyết định đóng story (chủ dự án, 2026-11-09)
+
+- Story 3.7 được đóng (`done`). Bốn tiêu chí nghiệm thu trong spec 3.7 đều là kiểm thử offline; các bộ test chạy theo lệnh CI đều đạt trên commit đóng story: api 1741 passed / 383 skipped, eval 262 passed, root 127 passed, work/tools 180 passed. Spec ghi rõ lượt diff Dev20 chạy thật là bằng chứng do chủ dự án chạy sau, không phải điều kiện nghiệm thu.
+- 33/40 request đã chạy với checker Gemma được giữ làm bằng chứng; không chạy lại toàn bộ Dev20. Sau khi nạp tiền DeepInfra, chỉ chạy bổ sung 4 cặp còn thiếu (civ-ev-013, e1-003, civ-conv02#3, w1-un-os-06) vào file có tên mới. Mục "Việc còn lại" ở trên được thay bằng quyết định này.
+- Lỗi `test_no_price_literals_outside_price_file` nêu ở trên đã được sửa ở commit c168a08.
