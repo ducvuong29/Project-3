@@ -215,9 +215,12 @@ export const CITIZEN_COMPOSER = {
   disclaimer: "Thông tin pháp luật, không phải tư vấn pháp lý.",
 } as const;
 
-// Surface A ask flow (Story 3.10b): the two waiting phases, the retrieved list
-// and the single persistent announcement channel. The answer card and failure
-// turn copy belong to Story 3.11.
+// Surface A ask flow: the two waiting phases, the retrieved list, the single
+// persistent announcement channel and the neutral failure turn (EXPERIENCE.md
+// "Analysis error"). Backend `error.message_vi` is never shown in the failure
+// turn; the optional cause line comes only from `causes`, keyed by error code.
+const FAILURE_HEADING = "Chưa trả lời được, thử lại";
+
 export const CITIZEN_ASK = {
   phases: {
     research: "Đang tra cứu",
@@ -227,7 +230,14 @@ export const CITIZEN_ASK = {
   // Same locked copy as api/rag/messages_vi.py's conversation_busy.
   busy: "Đang xử lý câu trả lời trước",
   announceReady: (label: string) => `Đã có câu trả lời. Nhãn: ${label}.`,
-  announceFailure: "Chưa trả lời được, thử lại",
+  failureHeading: FAILURE_HEADING,
+  announceFailure: FAILURE_HEADING,
+  retry: "Thử lại",
+  causes: {
+    grounding_unavailable: "Chưa kiểm tra được căn cứ của câu trả lời.",
+    generation_failed: "Không tạo được câu trả lời.",
+    corpus_mismatch: "Kho văn bản vừa thay đổi trong lúc trả lời.",
+  },
   sendFailed: "Chưa gửi được câu hỏi. Thử lại.",
   offline: UPLOAD_ALERTS.network,
   userBubbleLabel: "Câu hỏi của bạn",

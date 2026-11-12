@@ -9,7 +9,8 @@ import {
 import { BACKEND_ORIGIN, signInAs } from "./admin-fixtures";
 
 // Story 3.10b surface A: a signed-in question streams through the wait block
-// into the neutral terminal placeholder at the 320px reflow floor and desktop.
+// into the answer card, and failures and non-Vietnamese turns stay neutral, at the
+// 320px reflow floor and desktop.
 
 const QUESTION =
   "Tôi muốn đơn phương chấm dứt hợp đồng lao động thì cần báo trước bao lâu?";
@@ -67,7 +68,7 @@ test("reduced motion swaps the spinner for the static glyph", async ({
 });
 
 for (const width of [320, 1280]) {
-  test(`signed-in ask streams to a grounded placeholder at ${width}px`, async ({
+  test(`signed-in ask streams to an answer card at ${width}px`, async ({
     context,
     page,
     request,
@@ -157,6 +158,69 @@ for (const width of [320, 1280]) {
     await expect(dialog).toBeHidden();
     await expect(help).toBeFocused();
 
+    await expectNoHorizontalScroll(page);
+    await expectNoSeriousAxe(page);
+  });
+}
+
+for (const width of [320, 1280]) {
+  test(`failure turn retries into the same slot at ${width}px`, async ({
+    context,
+    page,
+    request,
+  }) => {
+    await reset(request, "ask-error-then-ok");
+    await signInAs(context, "user");
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+
+    const textarea = page.getByLabel("Câu hỏi của bạn");
+    await textarea.fill(QUESTION);
+    await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
+
+    const failure = page.getByRole("main").getByRole("alert");
+    await expect(
+      failure.getByRole("heading", { level: 2, name: "Chưa trả lời được, thử lại" }),
+    ).toBeVisible();
+    await expect(
+      failure.getByText("Chưa kiểm tra được căn cứ của câu trả lời."),
+    ).toBeVisible();
+    await expect(page.getByText("Thông báo lỗi từ máy chủ")).toHaveCount(0);
+    await expectNoHorizontalScroll(page);
+    await expectNoSeriousAxe(page);
+
+    await textarea.fill("Bản nháp giữ nguyên");
+    await failure.getByRole("button", { name: "Thử lại" }).click();
+
+    await expect(page.getByText(FINAL_TEXT)).toBeVisible();
+    await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+    await expect(page.getByText(QUESTION, { exact: true })).toHaveCount(1);
+    await expect(textarea).toHaveValue("Bản nháp giữ nguyên");
+    await expect(textarea).toBeFocused();
+    await expectNoHorizontalScroll(page);
+    await expectNoSeriousAxe(page);
+  });
+
+  test(`non-Vietnamese turn shows the message as plain text at ${width}px`, async ({
+    context,
+    page,
+    request,
+  }) => {
+    await reset(request, "ask-non-vi");
+    await signInAs(context, "user");
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+
+    await page.getByLabel("Câu hỏi của bạn").fill("How do I divorce?");
+    await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
+
+    await expect(
+      page
+        .getByRole("main")
+        .getByText("Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt."),
+    ).toBeVisible();
+    await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+    await expect(page.getByRole("article")).toHaveCount(0);
     await expectNoHorizontalScroll(page);
     await expectNoSeriousAxe(page);
   });

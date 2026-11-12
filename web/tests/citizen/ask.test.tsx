@@ -404,7 +404,7 @@ describe("signed-in ask", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders an error terminal verbatim and announces the failure", async () => {
+  it("renders an error terminal as the failure turn with a cause line, not backend text", async () => {
     const stream = controlledStream();
     const open = deferredFetch();
     const { textarea } = await renderSignedIn();
@@ -419,14 +419,23 @@ describe("signed-in ask", () => {
 
     await stream.push(
       frame("error", 2, {
-        code: "internal",
+        code: "grounding_unavailable",
         message_vi: ERROR_MESSAGE,
         retryable: true,
       }),
     );
     await stream.close();
 
-    expect(await screen.findByText(ERROR_MESSAGE)).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        level: 2,
+        name: CITIZEN_ASK.failureHeading,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(CITIZEN_ASK.causes.grounding_unavailable),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(ERROR_MESSAGE)).toBeNull();
     expect(screen.queryByText(CITIZEN_ASK.phases.research)).toBeNull();
     expect(textarea).toHaveFocus();
     await waitFor(() =>
@@ -632,7 +641,7 @@ describe("signed-in ask", () => {
     expect(textarea).toHaveValue("Câu hỏi");
   });
 
-  it("replaces the wait block when the stream drops mid-turn", async () => {
+  it("replaces the wait block with a failure turn when the stream drops mid-turn", async () => {
     const stream = controlledStream();
     const open = deferredFetch();
     const { textarea } = await renderSignedIn();
@@ -648,7 +657,13 @@ describe("signed-in ask", () => {
 
     await stream.fail(new Error("connection reset"));
 
-    expect(await screen.findByText(OFFLINE)).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        level: 2,
+        name: CITIZEN_ASK.failureHeading,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(OFFLINE)).toBeNull();
     expect(screen.queryByText(CITIZEN_ASK.phases.research)).toBeNull();
     expect(textarea).toHaveFocus();
     await waitFor(() =>
@@ -701,7 +716,7 @@ describe("signed-in ask", () => {
     expect(screen.queryByText("Câu hỏi được giữ", { selector: "span" })).toBeNull();
   });
 
-  it("turns a contract break into the neutral failure placeholder", async () => {
+  it("turns a contract break into the neutral failure turn", async () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     const stream = controlledStream();
     const open = deferredFetch();
@@ -720,7 +735,10 @@ describe("signed-in ask", () => {
     await stream.close();
 
     expect(
-      await screen.findByText(CITIZEN_ASK.announceFailure, { selector: "p" }),
+      await screen.findByRole("heading", {
+        level: 2,
+        name: CITIZEN_ASK.failureHeading,
+      }),
     ).toBeInTheDocument();
     expect(screen.queryByText(CITIZEN_ASK.phases.research)).toBeNull();
     expect(spy).toHaveBeenCalledWith(
@@ -892,25 +910,43 @@ describe("answer card terminal", () => {
     );
   });
 
-  it("keeps the placeholder for a null status without logging", async () => {
+  it("renders a null-status final as a plain text turn without logging", async () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     await runToFinal({
       ...FINAL,
       answer_status: null,
-      trust_summary: { emoji: "ℹ️", label: "Chưa hỗ trợ", text: "Văn bản" },
+      message_vi: "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.",
+      trust_summary: { emoji: "ℹ️", label: "Chưa hỗ trợ", text: "Tóm tắt" },
     });
-    expect(await screen.findByText("Văn bản")).toBeInTheDocument();
+    expect(
+      await within(screen.getByRole("main")).findByText(
+        "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Tóm tắt")).toBeNull();
     expect(screen.queryByRole("article")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
     expect(spy).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(announcer().textContent).toBe(
+        "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.",
+      ),
+    );
   });
 
-  it("keeps the placeholder and logs a contract error for an unknown label", async () => {
+  it("renders a failure turn and logs a contract error for an unknown label", async () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     await runToFinal({
       ...FINAL,
       trust_summary: { emoji: "?", label: "Nhãn lạ", text: "Văn bản lạ" },
     });
-    expect(await screen.findByText("Văn bản lạ")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        level: 2,
+        name: CITIZEN_ASK.failureHeading,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Văn bản lạ")).toBeNull();
     expect(screen.queryByRole("article")).toBeNull();
     expect(spy).toHaveBeenCalled();
   });

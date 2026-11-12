@@ -7,9 +7,10 @@ import { PermissionNotice } from "@/components/admin/permission-notice";
 import { AskAnnouncer } from "@/components/citizen/ask-announcer";
 import { AnswerCard } from "@/components/citizen/answer-card";
 import { EmptyState } from "@/components/citizen/empty-state";
+import { FailureTurn } from "@/components/citizen/failure-turn";
 import { LegendDialog } from "@/components/citizen/legend-dialog";
-import { OutcomePlaceholder } from "@/components/citizen/outcome-placeholder";
 import { PageHeader } from "@/components/citizen/page-header";
+import { PlainTurn } from "@/components/citizen/plain-turn";
 import { QuestionComposer } from "@/components/citizen/question-composer";
 import { StepProgress } from "@/components/citizen/step-progress";
 import { UserBubble } from "@/components/citizen/user-bubble";
@@ -32,12 +33,16 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
   const [domain, setDomain] = useState<string | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const [helpTrigger, setHelpTrigger] = useState<HTMLElement | null>(null);
+  const [retryOpened, setRetryOpened] = useState(0);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const ask = useAsk({
-    onUnauthorized: (sentQuestion, sentDomain) => {
+    onUnauthorized: (sentQuestion, sentDomain, isRetry) => {
+      // A retry keeps the composer draft; if it is empty the retried question
+      // is what the citizen would otherwise lose.
+      const useDraft = isRetry && question.trim() !== "";
       writeDraft({
-        question: sentQuestion,
-        domain: sentDomain,
+        question: useDraft ? clampQuestion(question) : sentQuestion,
+        domain: useDraft ? domain : sentDomain,
         returnTo: ROUTES.home,
       });
       router.push(`${ROUTES.login}?reason=expired`);
@@ -56,6 +61,14 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     // PermissionNotice owns focus (main h1) when the notice is shown.
     if (!forbidden) textareaRef.current?.focus();
   }, [signedIn, forbidden]);
+
+  // The pressed retry button unmounts when the retry opens; if focus was on
+  // it, it falls to body and moves to the composer. Terminals never move focus.
+  useEffect(() => {
+    if (retryOpened === 0) return;
+    const active = document.activeElement;
+    if (!active || active === document.body) textareaRef.current?.focus();
+  }, [retryOpened]);
 
   function openHelp(trigger: HTMLElement) {
     setHelpTrigger(trigger);
@@ -107,6 +120,10 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     });
   }
 
+  function handleRetry() {
+    ask.retry(() => setRetryOpened((count) => count + 1));
+  }
+
   return (
     <div className="flex min-h-svh flex-col">
       <PageHeader
@@ -134,21 +151,21 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
               {CITIZEN_HOME.heading}
             </h1>
             <div className="flex flex-col gap-4">
-              {ask.turns.map((turn) => (
+              {ask.turns.map((turn, index) => (
                 <div key={turn.id}>
                   {turn.kind === "user" ? (
                     <UserBubble text={turn.text} />
                   ) : turn.kind === "answer" ? (
                     <AnswerCard turnId={turn.id} data={turn} onHelp={openHelp} />
-                  ) : turn.kind === "final" ? (
-                    <OutcomePlaceholder
-                      kind="final"
-                      emoji={turn.emoji}
-                      label={turn.label}
-                      text={turn.text}
-                    />
+                  ) : turn.kind === "text" ? (
+                    <PlainTurn text={turn.text} />
                   ) : (
-                    <OutcomePlaceholder kind="message" text={turn.text} />
+                    <FailureTurn
+                      cause={turn.cause}
+                      canRetry={index === ask.turns.length - 1}
+                      busy={ask.busy}
+                      onRetry={handleRetry}
+                    />
                   )}
                 </div>
               ))}

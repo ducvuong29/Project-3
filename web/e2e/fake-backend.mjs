@@ -25,6 +25,7 @@ const ASK_ARTICLE = {
 };
 
 let scenario = "success";
+let askCount = 0;
 let docSeq = 0;
 let jobSeq = 0;
 let documents = [];
@@ -32,6 +33,7 @@ const jobs = new Map();
 
 function reset(nextScenario) {
   scenario = typeof nextScenario === "string" ? nextScenario : "success";
+  askCount = 0;
   docSeq = 0;
   jobSeq = 0;
   jobs.clear();
@@ -203,6 +205,32 @@ function askEvents() {
       message_vi: null,
     }),
   ];
+  askCount += 1;
+  if (scenario === "ask-error-then-ok" && askCount === 1) {
+    return [
+      events[0],
+      events[1],
+      base(3, {
+        type: "error",
+        code: "grounding_unavailable",
+        message_vi: "Thông báo lỗi từ máy chủ không được hiển thị.",
+        retryable: true,
+      }),
+    ];
+  }
+  if (scenario === "ask-non-vi") {
+    return [
+      events[0],
+      events[1],
+      {
+        ...events.at(-1),
+        seq: 3,
+        answer_status: null,
+        trust_summary: { emoji: "ℹ️", label: "Chưa hỗ trợ", text: "Tóm tắt" },
+        message_vi: "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.",
+      },
+    ];
+  }
   if (scenario !== "ask-partial") return events;
   const claim = (seq, id, partId, kind, text) =>
     base(seq, {

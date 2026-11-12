@@ -8,6 +8,7 @@ import type {
   AskEventFinal,
   AskEventGap,
   AskEventParts,
+  ErrorCode,
   RetrievedArticle,
 } from "@/lib/api-types";
 import { ApiEnvelopeError, ApiNetworkError } from "@/lib/api";
@@ -26,18 +27,29 @@ export type AnswerData = {
 };
 
 // A terminal replaces the wait block in the thread. A valid final becomes an
-// answer card; error, clarify, null status and invalid labels stay neutral
-// placeholders until Story 3.11b.
+// answer card; a non-Vietnamese final (or clarify) becomes a plain text turn;
+// every failure source becomes a neutral failure turn that remembers its
+// question and domain so "Thử lại" can re-ask into the same slot.
 export type AskTurn =
   | { id: number; kind: "user"; text: string }
   | ({ id: number; kind: "answer" } & AnswerData)
-  | { id: number; kind: "final"; emoji: string; label: string; text: string }
-  | { id: number; kind: "message"; text: string };
+  | { id: number; kind: "text"; text: string }
+  | {
+      id: number;
+      kind: "failure";
+      cause: ErrorCode | null;
+      question: string;
+      domain: string | null;
+    };
 
 export type AskAnnouncement = { id: number; text: string };
 
 type UseAskOptions = {
-  onUnauthorized: (question: string, domain: string | null) => void;
+  onUnauthorized: (
+    question: string,
+    domain: string | null,
+    isRetry: boolean,
+  ) => void;
 };
 
 export type AskController = {
@@ -53,6 +65,8 @@ export type AskController = {
     domain: string | null,
     onOpen: () => void,
   ) => void;
+  // Re-asks the question stored on the last turn when it is a failure turn.
+  retry: (onOpen: () => void) => void;
 };
 
 function isAbort(error: unknown, signal: AbortSignal): boolean {
@@ -85,6 +99,10 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
   const claimsRef = useRef<AskEventClaim[]>([]);
   const gapsRef = useRef<AskEventGap[]>([]);
   const announcementRef = useRef(0);
+  const askRef = useRef<{ question: string; domain: string | null }>({
+    question: "",
+    domain: null,
+  });
   const unauthorizedRef = useRef(onUnauthorized);
   unauthorizedRef.current = onUnauthorized;
 
@@ -115,6 +133,17 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     setBusy(false);
   }
 
+  function failTurn(cause: ErrorCode | null) {
+    const id = nextId();
+    const { question, domain } = askRef.current;
+    setTurns((previous) => [
+      ...previous,
+      { id, kind: "failure", cause, question, domain },
+    ]);
+    finishTurn();
+    announce(CITIZEN_ASK.announceFailure);
+  }
+
   function handleEvent(event: AskEvent) {
     switch (event.type) {
       case "status":
@@ -133,62 +162,55 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
         gapsRef.current = [...gapsRef.current, event];
         return;
       case "final": {
-        const id = nextId();
-        const matched =
-          event.answer_status === null
-            ? null
-            : trustVariant(event.trust_summary.label);
-        if (event.answer_status !== null && !matched) {
+        if (event.answer_status === null) {
+          // Non-Vietnamese (or otherwise unsupported) question: the backend's
+          // message is the whole answer.
+          if (event.message_vi?.trim()) {
+            const id = nextId();
+            const text = event.message_vi;
+            setTurns((previous) => [...previous, { id, kind: "text", text }]);
+            finishTurn();
+            announce(text);
+            return;
+          }
+          console.error("ask contract: null-status final has no message_vi");
+          failTurn(null);
+          return;
+        }
+        const matched = trustVariant(event.trust_summary.label);
+        if (!matched) {
           console.error(
             "ask contract: final label is not a registry trust label",
           );
-        }
-        if (matched) {
-          const answer: AskTurn = {
-            id,
-            kind: "answer",
-            variant: matched.variant,
-            label: matched.label,
-            text: event.trust_summary.text,
-            claims: claimsRef.current,
-            gaps: gapsRef.current,
-            parts: partsRef.current,
-            final: event,
-          };
-          setTurns((previous) => [...previous, answer]);
-          finishTurn();
-          announce(CITIZEN_ASK.announceReady(matched.label));
+          failTurn(null);
           return;
         }
-        setTurns((previous) => [
-          ...previous,
-          {
-            id,
-            kind: "final",
-            emoji: event.trust_summary.emoji,
-            label: event.trust_summary.label,
-            text: event.trust_summary.text,
-          },
-        ]);
-        finishTurn();
-        announce(CITIZEN_ASK.announceReady(event.trust_summary.label));
-        return;
-      }
-      case "error": {
         const id = nextId();
-        setTurns((previous) => [
-          ...previous,
-          { id, kind: "message", text: event.message_vi },
-        ]);
+        const answer: AskTurn = {
+          id,
+          kind: "answer",
+          variant: matched.variant,
+          label: matched.label,
+          text: event.trust_summary.text,
+          claims: claimsRef.current,
+          gaps: gapsRef.current,
+          parts: partsRef.current,
+          final: event,
+        };
+        setTurns((previous) => [...previous, answer]);
         finishTurn();
-        announce(CITIZEN_ASK.announceFailure);
+        announce(CITIZEN_ASK.announceReady(matched.label));
         return;
       }
+      case "error":
+        // Only the code is used; backend text and `retryable` are ignored.
+        failTurn(event.code);
+        return;
       case "clarify": {
         const id = nextId();
         setTurns((previous) => [
           ...previous,
-          { id, kind: "message", text: event.question_vi },
+          { id, kind: "text", text: event.question_vi },
         ]);
         finishTurn();
         return;
@@ -199,10 +221,13 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     }
   }
 
-  function submit(
+  // `retryOf` is the failure turn being re-asked: no new user bubble, and the
+  // failure turn is removed when the stream opens.
+  function run(
     question: string,
     domain: string | null,
     onOpen: () => void,
+    retryOf: number | null,
   ) {
     if (busyRef.current) {
       announce(CITIZEN_ASK.busy);
@@ -216,6 +241,7 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     partsRef.current = [];
     claimsRef.current = [];
     gapsRef.current = [];
+    askRef.current = { question, domain };
     const controller = new AbortController();
     abortRef.current = controller;
     let opened = false;
@@ -229,11 +255,17 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
             onOpen: () => {
               opened = true;
               if (!mountedRef.current) return;
-              const id = nextId();
-              setTurns((previous) => [
-                ...previous,
-                { id, kind: "user", text: question },
-              ]);
+              if (retryOf === null) {
+                const id = nextId();
+                setTurns((previous) => [
+                  ...previous,
+                  { id, kind: "user", text: question },
+                ]);
+              } else {
+                setTurns((previous) =>
+                  previous.filter((turn) => turn.id !== retryOf),
+                );
+              }
               onOpen();
             },
             onEvent: (event) => {
@@ -245,22 +277,13 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
       } catch (error) {
         if (!mountedRef.current || isAbort(error, controller.signal)) return;
         if (error instanceof AskUnauthorizedError) {
-          unauthorizedRef.current(question, domain);
+          unauthorizedRef.current(question, domain, retryOf !== null);
           return;
         }
         if (opened) {
           // The stream was open: the turn exists, so its wait block becomes a
-          // failure placeholder.
-          const text =
-            error instanceof ApiNetworkError
-              ? CITIZEN_ASK.offline
-              : CITIZEN_ASK.announceFailure;
-          const id = nextId();
-          setTurns((previous) => [
-            ...previous,
-            { id, kind: "message", text },
-          ]);
-          announce(CITIZEN_ASK.announceFailure);
+          // failure turn (no cause line, status line unchanged).
+          failTurn(null);
           return;
         }
         if (error instanceof ApiNetworkError) {
@@ -280,6 +303,24 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     })();
   }
 
+  function submit(
+    question: string,
+    domain: string | null,
+    onOpen: () => void,
+  ) {
+    run(question, domain, onOpen, null);
+  }
+
+  function retry(onOpen: () => void) {
+    if (busyRef.current) {
+      announce(CITIZEN_ASK.busy);
+      return;
+    }
+    const last = turns.at(-1);
+    if (!last || last.kind !== "failure") return;
+    run(last.question, last.domain, onOpen, last.id);
+  }
+
   return {
     turns,
     busy,
@@ -289,5 +330,6 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     announcement,
     announceBusy,
     submit,
+    retry,
   };
 }
