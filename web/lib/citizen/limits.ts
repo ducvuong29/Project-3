@@ -3,9 +3,9 @@
 export const MAX_QUESTION_CHARS = 2000;
 export const COUNTER_FROM = 1800;
 
-// Story 3.10b flips this and wires the send path; 3.10a renders no signed-in
-// send control while it is false.
-export const ASK_ENABLED = false;
+// Story 3.10b wires the signed-in send path and flips this. It stays the guard
+// the composer uses to render the send control.
+export const ASK_ENABLED = true;
 
 // Counts Unicode code points, matching the API's maxLength. JS `.length`
 // counts UTF-16 units, so astral characters would otherwise count twice.

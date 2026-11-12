@@ -46,7 +46,7 @@ type Envelope = {
   retryable?: unknown;
 };
 
-async function accessToken(): Promise<string | null> {
+export async function accessToken(): Promise<string | null> {
   try {
     const { data } = await getSupabase().auth.getSession();
     return data.session?.access_token ?? null;
@@ -57,7 +57,9 @@ async function accessToken(): Promise<string | null> {
   }
 }
 
-async function envelopeError(response: Response): Promise<ApiEnvelopeError> {
+export async function envelopeError(
+  response: Response,
+): Promise<ApiEnvelopeError> {
   let body: Envelope | null = null;
   try {
     body = (await response.json()) as Envelope;

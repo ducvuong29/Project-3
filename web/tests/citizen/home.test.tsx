@@ -19,7 +19,10 @@ const { apiFetch, push } = vi.hoisted(() => ({
   push: vi.fn(),
 }));
 
-vi.mock("@/lib/api", () => ({ apiFetch }));
+vi.mock("@/lib/api", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api")>();
+  return { ...actual, apiFetch };
+});
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push, replace: vi.fn(), refresh: vi.fn() }),
 }));

@@ -17,6 +17,8 @@ type QuestionComposerProps = {
   value: string;
   onChange: (value: string) => void;
   onGuestIntent: () => void;
+  onSubmit: () => void;
+  busy: boolean;
   textareaRef: RefObject<HTMLTextAreaElement | null>;
 };
 
@@ -35,6 +37,8 @@ export function QuestionComposer({
   value,
   onChange,
   onGuestIntent,
+  onSubmit,
+  busy,
   textareaRef,
 }: QuestionComposerProps) {
   const length = questionLength(value);
@@ -50,6 +54,7 @@ export function QuestionComposer({
       (event.metaKey || event.ctrlKey)
     ) {
       event.preventDefault();
+      onSubmit();
     }
   }
 
@@ -85,7 +90,13 @@ export function QuestionComposer({
                 <button
                   type="button"
                   aria-label={CITIZEN_COMPOSER.sendLabel}
+                  aria-disabled={busy ? "true" : undefined}
                   className={SEND_BUTTON}
+                  onClick={() => {
+                    onSubmit();
+                    // The in-flight send must not take focus from the textarea.
+                    textareaRef.current?.focus();
+                  }}
                 >
                   <SendIcon />
                 </button>

@@ -21,7 +21,10 @@ const { apiFetch, push, replace, refresh, signOut } = vi.hoisted(() => ({
   signOut: vi.fn(),
 }));
 
-vi.mock("@/lib/api", () => ({ apiFetch }));
+vi.mock("@/lib/api", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api")>();
+  return { ...actual, apiFetch };
+});
 vi.mock("@/lib/supabase/client", () => ({
   getSupabase: () => ({ auth: { signOut } }),
 }));
@@ -74,9 +77,11 @@ describe("signed-in home", () => {
       screen.getByRole("button", { name: CITIZEN_HEADER.accountMenu })
         .className,
     ).toContain("min-h-touch-target");
-    expect(
-      screen.queryByRole("button", { name: CITIZEN_COMPOSER.sendLabel }),
-    ).toBeNull();
+    const send = screen.getByRole("button", {
+      name: CITIZEN_COMPOSER.sendLabel,
+    });
+    expect(send).toBeInTheDocument();
+    expect(send).not.toHaveAttribute("aria-disabled", "true");
 
     expect(
       screen.getByRole("heading", { level: 1, name: CITIZEN_HOME.heading }),

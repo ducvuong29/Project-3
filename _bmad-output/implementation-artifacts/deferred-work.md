@@ -308,3 +308,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-10a-citizen-shell-guest-home-header-domain-filter.md`
   summary: Update the planning `epics.md` AskRequest text from "1–4000 ký tự" to the shipped 1–2000 limit (owner approval required).
   evidence: Story 3.10a (owner decision 2026-11-10) changed `MAX_QUESTION_CHARS` to 2000 and bumped the contract to v4; `epics.md:2773` still says 1–4000, and AGENTS.md forbids editing planning docs without the owner's approval.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-10b-signed-in-ask-flow-sse-step-progress.md`
+  summary: Add a client-side stall/timeout path (or a cancel control) for an ask stream that opens and then stops sending.
+  evidence: Review BH-3, unverified (medium if real). Settle by pointing the client at a server that accepts `/v1/ask`, sends headers, then never writes or closes: if `reader.read()` stays pending indefinitely the busy state never ends. The product API always terminates streams (generation/check timeouts emit an error terminal), so reproduction needs a stalling middlebox.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-10b-signed-in-ask-flow-sse-step-progress.md`
+  summary: Decide provenance for the untracked `eval/runs/bm25-validate-2026-11-09.json` — commit it with its run command/corpus version or discard it.
+  evidence: Review BH-23; the file predates this story's baseline and is field-identical to the 2026-11-04 run except `date`, so as an untracked artifact it adds no evidence.

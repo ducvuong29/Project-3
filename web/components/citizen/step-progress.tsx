@@ -1,0 +1,91 @@
+import { Check, Circle, Clock, LoaderCircle } from "lucide-react";
+
+import type { RetrievedArticle } from "@/lib/api-types";
+import { CITIZEN_ASK } from "@/lib/strings";
+
+type StepProgressProps = {
+  phase: 0 | 1;
+  retrieved: RetrievedArticle[];
+};
+
+type StepState = "active" | "done" | "pending";
+
+const TEXT_CLASS: Record<StepState, string> = {
+  active: "text-body-sm font-semibold text-primary",
+  done: "text-body-sm text-foreground",
+  pending: "text-body-sm text-muted-foreground",
+};
+
+function StepIcon({ state }: { state: StepState }) {
+  if (state === "active") {
+    return (
+      <>
+        <LoaderCircle
+          aria-hidden="true"
+          className="size-4 animate-spin motion-reduce:hidden"
+        />
+        <Clock
+          aria-hidden="true"
+          className="hidden size-4 text-muted-foreground motion-reduce:block"
+        />
+      </>
+    );
+  }
+  if (state === "done") {
+    return <Check aria-hidden="true" className="size-4 text-ok" />;
+  }
+  return <Circle aria-hidden="true" className="size-4 text-muted-foreground" />;
+}
+
+// The waiting state of surface A. Only the two phase strings live in the live
+// region; retrieved chips and the neutral skeleton announce nothing.
+export function StepProgress({ phase, retrieved }: StepProgressProps) {
+  const steps: { label: string; state: StepState }[] = [
+    {
+      label: CITIZEN_ASK.phases.research,
+      state: phase === 0 ? "active" : "done",
+    },
+    {
+      label: CITIZEN_ASK.phases.check,
+      state: phase === 1 ? "active" : "pending",
+    },
+  ];
+
+  return (
+    <div className="rounded-lg border border-border bg-surface px-4 py-3">
+      <div role="status" aria-live="polite" className="flex flex-col gap-2">
+        {steps.map((step) => (
+          <p
+            key={step.label}
+            data-state={step.state}
+            className="flex items-center gap-2"
+          >
+            <StepIcon state={step.state} />
+            <span className={TEXT_CLASS[step.state]}>{step.label}</span>
+          </p>
+        ))}
+      </div>
+      {retrieved.length > 0 ? (
+        <div aria-live="off" className="mt-3">
+          <p className="text-caption text-muted-foreground">
+            {CITIZEN_ASK.retrievedHeading}
+          </p>
+          <ul className="mt-1 flex flex-wrap gap-2">
+            {retrieved.map((article) => (
+              <li
+                key={article.chunk_id}
+                className="rounded-sm bg-primary-tint px-2 py-1 text-caption-strong text-primary"
+              >
+                {article.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      <div aria-hidden="true" className="mt-3 flex flex-col gap-2">
+        <div className="h-3 w-2/3 animate-pulse rounded-sm bg-surface-muted motion-reduce:animate-none" />
+        <div className="h-3 w-1/2 animate-pulse rounded-sm bg-surface-muted motion-reduce:animate-none" />
+      </div>
+    </div>
+  );
+}

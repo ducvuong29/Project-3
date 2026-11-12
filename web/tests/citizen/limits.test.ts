@@ -32,7 +32,7 @@ describe("composer limits", () => {
     );
     expect(MAX_QUESTION_CHARS).toBe(2000);
     expect(COUNTER_FROM).toBe(1800);
-    expect(ASK_ENABLED).toBe(false);
+    expect(ASK_ENABLED).toBe(true);
   });
 
   it("normalizes to NFC before clamping", () => {

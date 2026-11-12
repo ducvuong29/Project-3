@@ -4,13 +4,19 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { PermissionNotice } from "@/components/admin/permission-notice";
+import { AskAnnouncer } from "@/components/citizen/ask-announcer";
 import { EmptyState } from "@/components/citizen/empty-state";
+import { OutcomePlaceholder } from "@/components/citizen/outcome-placeholder";
 import { PageHeader } from "@/components/citizen/page-header";
 import { QuestionComposer } from "@/components/citizen/question-composer";
+import { StepProgress } from "@/components/citizen/step-progress";
+import { UserBubble } from "@/components/citizen/user-bubble";
+import { useAsk } from "@/lib/citizen/use-ask";
 import { useDomains } from "@/lib/citizen/domains";
 import { clampQuestion } from "@/lib/citizen/limits";
 import { clearDraft, readDraft, writeDraft } from "@/lib/auth/draft";
 import { ROUTES } from "@/lib/auth/strings";
+import { CITIZEN_HOME } from "@/lib/strings";
 
 type CitizenHomeProps = {
   signedIn: boolean;
@@ -23,9 +29,19 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
   const [question, setQuestion] = useState("");
   const [domain, setDomain] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const ask = useAsk({
+    onUnauthorized: (sentQuestion, sentDomain) => {
+      writeDraft({
+        question: sentQuestion,
+        domain: sentDomain,
+        returnTo: ROUTES.home,
+      });
+      router.push(`${ROUTES.login}?reason=expired`);
+    },
+  });
 
   // Returning from login restores the held question exactly once; nothing is
-  // sent automatically (Story 3.10b owns submit).
+  // sent automatically.
   useEffect(() => {
     if (!signedIn) return;
     const draft = readDraft();
@@ -55,6 +71,33 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     textareaRef.current?.focus();
   }
 
+  // Read the domain at submit time and validate it against the loaded options;
+  // an unknown value sends null and re-selects the all-options chip.
+  function selectedDomain(): string | null {
+    if (domain === null) return null;
+    const known =
+      domains.status === "ready" &&
+      domains.domains.some((option) => option.value === domain);
+    if (known) return domain;
+    setDomain(null);
+    return null;
+  }
+
+  function handleSubmit() {
+    const sent = clampQuestion(question).trim();
+    if (!sent) {
+      // An empty press never sends, but a busy turn still re-announces.
+      if (ask.busy) ask.announceBusy();
+      return;
+    }
+    const domainValue = selectedDomain();
+    ask.submit(sent, domainValue, () => {
+      setQuestion((current) =>
+        clampQuestion(current).trim() === sent ? "" : current,
+      );
+    });
+  }
+
   return (
     <div className="flex min-h-svh flex-col">
       <PageHeader
@@ -65,15 +108,55 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
       />
       <main className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6">
         {forbidden ? <PermissionNotice /> : null}
-        <EmptyState forbidden={forbidden} onSample={handleSample} />
+        {ask.status ? (
+          <p role="status" className="text-body-sm text-muted-foreground">
+            {ask.status}
+          </p>
+        ) : null}
+        {ask.turns.length === 0 ? (
+          <EmptyState forbidden={forbidden} onSample={handleSample} />
+        ) : (
+          <section className="flex flex-col gap-4">
+            <h1
+              className="text-display text-foreground"
+              tabIndex={forbidden ? -1 : undefined}
+            >
+              {CITIZEN_HOME.heading}
+            </h1>
+            <div className="flex flex-col gap-4">
+              {ask.turns.map((turn) => (
+                <div key={turn.id}>
+                  {turn.kind === "user" ? (
+                    <UserBubble text={turn.text} />
+                  ) : turn.kind === "final" ? (
+                    <OutcomePlaceholder
+                      kind="final"
+                      emoji={turn.emoji}
+                      label={turn.label}
+                      text={turn.text}
+                    />
+                  ) : (
+                    <OutcomePlaceholder kind="message" text={turn.text} />
+                  )}
+                </div>
+              ))}
+              {ask.busy ? (
+                <StepProgress phase={ask.phase} retrieved={ask.retrieved} />
+              ) : null}
+            </div>
+          </section>
+        )}
       </main>
       <QuestionComposer
         signedIn={signedIn}
         value={question}
         onChange={setQuestion}
         onGuestIntent={() => startGuestIntent("")}
+        onSubmit={handleSubmit}
+        busy={ask.busy}
         textareaRef={textareaRef}
       />
+      <AskAnnouncer announcement={ask.announcement} />
     </div>
   );
 }

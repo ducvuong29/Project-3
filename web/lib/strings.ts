@@ -215,6 +215,24 @@ export const CITIZEN_COMPOSER = {
   disclaimer: "Thông tin pháp luật, không phải tư vấn pháp lý.",
 } as const;
 
+// Surface A ask flow (Story 3.10b): the two waiting phases, the retrieved list
+// and the single persistent announcement channel. The answer card and failure
+// turn copy belong to Story 3.11.
+export const CITIZEN_ASK = {
+  phases: {
+    research: "Đang tra cứu",
+    check: "Đang kiểm tra căn cứ",
+  },
+  retrievedHeading: "Điều luật đang được xem xét",
+  // Same locked copy as api/rag/messages_vi.py's conversation_busy.
+  busy: "Đang xử lý câu trả lời trước",
+  announceReady: (label: string) => `Đã có câu trả lời. Nhãn: ${label}.`,
+  announceFailure: "Chưa trả lời được, thử lại",
+  sendFailed: "Chưa gửi được câu hỏi. Thử lại.",
+  offline: UPLOAD_ALERTS.network,
+  userBubbleLabel: "Câu hỏi của bạn",
+} as const;
+
 export const TRUST_LEGEND = {
   heading: "Cách đọc nhãn ở đầu mỗi câu trả lời",
   close: "Đóng",

@@ -15,6 +15,14 @@ const DOMAINS = [
 const EXISTING_DOC_ID = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const DUPLICATE_DOC_ID = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
 const STORAGE_FULL = "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.";
+const ASK_REQUEST_ID = "30000000-0000-4000-8000-000000000001";
+const ASK_ARTICLE = {
+  article_id: "dieu-36-bo-luat-lao-dong-2019",
+  chunk_id: "40000000-0000-4000-8000-000000000001",
+  doc_number: "45/2019/QH14",
+  law_id: "45/2019/QH14",
+  title: "Điều 36. Quyền đơn phương chấm dứt hợp đồng lao động",
+};
 
 let scenario = "success";
 let docSeq = 0;
@@ -127,6 +135,80 @@ async function readJson(req) {
   }
 }
 
+function askEvents() {
+  const base = (seq, event) => ({
+    schema_version: 4,
+    request_id: ASK_REQUEST_ID,
+    seq,
+    ...event,
+  });
+  const citation = {
+    article_id: ASK_ARTICLE.article_id,
+    chunk_id: ASK_ARTICLE.chunk_id,
+    clause: null,
+    display: ASK_ARTICLE.title,
+    display_accessible: null,
+    doc_id: "10000000-0000-4000-8000-000000000001",
+    doc_number: ASK_ARTICLE.doc_number,
+    effective_date: "2020-01-01",
+    law_id: ASK_ARTICLE.law_id,
+    source: "checker",
+    version_note: null,
+  };
+  return [
+    base(1, {
+      type: "meta",
+      rung: "prod",
+      config_hash: "fake",
+      conversation_id: null,
+      corpus_as_of: "2026-10-01T00:00:00Z",
+      corpus_version: "v1",
+      git_commit: "fake",
+      observe_only: false,
+      question_date: "2025-06-01",
+      question_date_source: "today",
+    }),
+    base(2, { type: "status", step: "split" }),
+    base(3, { type: "status", step: "retrieve" }),
+    base(4, { type: "retrieved", articles: [ASK_ARTICLE] }),
+    base(5, { type: "status", step: "rerank" }),
+    base(6, { type: "status", step: "generate" }),
+    base(7, { type: "status", step: "check" }),
+    base(8, {
+      type: "claim",
+      claim_id: "claim-1",
+      part_id: "part-1",
+      kind: "answer",
+      text: "Người lao động được đơn phương chấm dứt hợp đồng lao động khi đáp ứng điều kiện luật định.",
+      citations: [citation],
+      verdict: "grounded",
+    }),
+    base(9, {
+      type: "final",
+      answer_status: "fully",
+      trust_summary: {
+        emoji: "✅",
+        label: "Đủ căn cứ",
+        text: "Mọi ý dưới đây đều có trong điều luật được trích.",
+      },
+      suggestions: [],
+      corpus_as_of: "2026-10-01T00:00:00Z",
+      degraded: false,
+      usage: { timings_ms: { total: 420 } },
+      status_counts: null,
+      stopped_after: null,
+      documents_searched: null,
+      eval: null,
+      interpretation: null,
+      message_vi: null,
+    }),
+  ];
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function claimsFrom(req) {
   const auth = req.headers.authorization ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice("Bearer ".length) : "";
@@ -199,6 +281,37 @@ const server = createServer(async (req, res) => {
 
     if (req.method === "GET" && path === "/v1/domains") {
       return send(res, 200, { domains: DOMAINS, corpus_as_of: "2026-10-01" });
+    }
+
+    if (req.method === "POST" && path === "/v1/ask") {
+      await readJson(req);
+      if (scenario === "ask-unauthorized") {
+        return send(res, 401, {
+          code: "unauthorized",
+          message_vi: "Phiên đăng nhập đã hết hạn.",
+          retryable: false,
+        });
+      }
+      res.writeHead(200, {
+        "Content-Type": "text/event-stream",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+      });
+      res.flushHeaders();
+      for (const event of askEvents()) {
+        if (res.destroyed || res.writableEnded) return;
+        try {
+          res.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`);
+        } catch {
+          return;
+        }
+        // Keep the retrieved chips and the two-phase wait block on screen long
+        // enough for the e2e assertions before the terminal replaces them.
+        await sleep(event.type === "final" ? 0 : 120);
+        if (event.type === "claim") await sleep(700);
+      }
+      if (!res.destroyed && !res.writableEnded) res.end();
+      return;
     }
 
     if (req.method === "GET" && path === "/v1/documents") {
