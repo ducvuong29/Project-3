@@ -56,10 +56,10 @@ from pydantic import (
 from .effective import EffectiveStatus
 from .text import nfc
 
-SCHEMA_VERSION: Final = 3
+SCHEMA_VERSION: Final = 4
 
 MAX_HISTORY_TURNS: Final = 3
-MAX_QUESTION_CHARS: Final = 4000
+MAX_QUESTION_CHARS: Final = 2000
 MAX_ANSWER_CHARS: Final = 8000
 
 _ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")

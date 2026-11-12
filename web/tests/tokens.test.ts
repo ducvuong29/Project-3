@@ -145,6 +145,10 @@ describe("spacing and radius", () => {
     expect(themeInline["--container-reading"]).toBe("var(--cc-space-reading-max)");
   });
 
+  it("pins the 480px compact-header breakpoint", () => {
+    expect(theme["--breakpoint-compact-header-max"]).toBe("480px");
+  });
+
   it.each(Object.entries(RADIUS))("--cc-radius-%s is %ipx", (key, px) => {
     expect(root[`--cc-radius-${key}`], `--cc-radius-${key}`).toBe(`${px}px`);
     expect(themeInline[`--radius-${key}`], `--radius-${key}`).toBe(`var(--cc-radius-${key})`);

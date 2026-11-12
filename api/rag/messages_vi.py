@@ -61,7 +61,7 @@ MESSAGES_VI: dict[ApiErrorCode, str] = {
     ApiErrorCode.rung_not_available: (
         "Cấu hình rung này không khả dụng cho yêu cầu hiện tại."
     ),
-    ApiErrorCode.invalid_question: "Câu hỏi cần có từ 1 đến 4.000 ký tự.",
+    ApiErrorCode.invalid_question: "Câu hỏi cần có từ 1 đến 2.000 ký tự.",
     ApiErrorCode.eval_mode_unavailable: "Chế độ đánh giá chưa khả dụng.",
     # The HTTP 409 reuses the SSE ``corpus_mismatch`` copy (same condition).
     ApiErrorCode.corpus_mismatch: "Phiên bản dữ liệu này chưa được hỗ trợ.",

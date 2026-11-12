@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -6,17 +6,23 @@ import { describe, expect, it } from "vitest";
 
 // Any Latin letter carrying a Vietnamese diacritic, or a detached combining
 // mark. The copy registry (lib/strings.ts) is the only place allowed to hold
-// Vietnamese text; admin source files must reference it instead.
+// Vietnamese text; admin and citizen source files must reference it instead.
 const VIETNAMESE = /[À-ưẠ-ỹ̀-ͯ]/;
 
 const WEB_ROOT = fileURLToPath(new URL("../../", import.meta.url));
-const SOURCE_DIRS = ["app/admin", "components/admin"];
+const SOURCE_DIRS = [
+  "app/page.tsx",
+  "app/admin",
+  "components/admin",
+  "components/citizen",
+];
 
-function sourceFiles(dir: string): string[] {
-  const entries = readdirSync(dir, { withFileTypes: true });
+function sourceFiles(target: string): string[] {
+  if (!statSync(target).isDirectory()) return [target];
+  const entries = readdirSync(target, { withFileTypes: true });
   const files: string[] = [];
   for (const entry of entries) {
-    const path = join(dir, entry.name);
+    const path = join(target, entry.name);
     if (entry.isDirectory()) files.push(...sourceFiles(path));
     else if (/\.tsx?$/.test(entry.name)) files.push(path);
   }
@@ -40,8 +46,8 @@ function violations(): string[] {
   return found;
 }
 
-describe("admin copy lint", () => {
-  it("keeps every Vietnamese literal out of app/admin and components/admin", () => {
+describe("copy lint", () => {
+  it("keeps every Vietnamese literal out of admin and citizen source", () => {
     expect(violations()).toEqual([]);
   });
 });

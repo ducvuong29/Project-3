@@ -302,21 +302,21 @@ def test_a_blank_question_is_422_invalid_question(registry, question):
     assert caught.value.error.code is ApiErrorCode.invalid_question
 
 
-def test_a_4001_character_question_is_422_invalid_question(registry):
+def test_a_2001_character_question_is_422_invalid_question(registry):
     with pytest.raises(ApiErrorResponse) as caught:
-        resolve_ask(_body(question="x" * 4001), Privilege.none, registry)
+        resolve_ask(_body(question="x" * 2001), Privilege.none, registry)
     assert caught.value.status_code == 422
     assert caught.value.error.code is ApiErrorCode.invalid_question
 
 
-def test_a_4000_character_question_is_accepted(registry):
-    resolved = resolve_ask(_body(question="x" * 4000), Privilege.none, registry)
-    assert len(resolved.question) == 4000
+def test_a_2000_character_question_is_accepted(registry):
+    resolved = resolve_ask(_body(question="x" * 2000), Privilege.none, registry)
+    assert len(resolved.question) == 2000
 
 
 def test_unknown_rung_still_wins_over_an_invalid_question(registry):
     with pytest.raises(ApiErrorResponse) as caught:
-        resolve_ask(_body(rung="V2", question="x" * 4001), Privilege.none, registry)
+        resolve_ask(_body(rung="V2", question="x" * 2001), Privilege.none, registry)
     assert caught.value.error.code is ApiErrorCode.unknown_rung
 
 

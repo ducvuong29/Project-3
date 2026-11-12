@@ -202,7 +202,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /** Text */
@@ -230,7 +230,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /**
@@ -252,7 +252,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /**
@@ -277,7 +277,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /**
@@ -319,7 +319,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /** @default null */
@@ -353,7 +353,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /** Text */
@@ -400,7 +400,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /**
@@ -422,7 +422,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /**
@@ -449,7 +449,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             /**
@@ -469,7 +469,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 3;
+            schema_version: 4;
             /** Seq */
             seq: number;
             step: components["schemas"]["Step"];

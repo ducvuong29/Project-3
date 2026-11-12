@@ -22,9 +22,9 @@ def test_batch_three_registry_copy_is_pinned():
 
 
 def test_batch_three_nine_registry_copy_is_pinned():
-    """Story 3.9a (owner decision OQ1/OQ2)."""
+    """Story 3.9a (owner decision OQ1/OQ2); invalid_question copy from 3.10a."""
     assert MESSAGES_VI[ApiErrorCode.invalid_question] == (
-        "Câu hỏi cần có từ 1 đến 4.000 ký tự."
+        "Câu hỏi cần có từ 1 đến 2.000 ký tự."
     )
     assert MESSAGES_VI[ApiErrorCode.eval_mode_unavailable] == "Chế độ đánh giá chưa khả dụng."
     assert MESSAGES_VI[ApiErrorCode.corpus_mismatch] == PIPELINE_VI["corpus_mismatch"]

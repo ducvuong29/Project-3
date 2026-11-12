@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { BACKEND_ORIGIN } from "./admin-fixtures";
 import { crossOriginRequests, googleFontRequests } from "./requests";
 
 // UX-DR17 platform constraints, proven at runtime against `next start`.
@@ -27,10 +28,17 @@ test("no request reaches Google Fonts", async ({ page }) => {
 });
 
 for (const route of ROUTES) {
-  test(`every request is same-origin on ${route}`, async ({ page, baseURL }) => {
+  test(`every non-API request is same-origin on ${route}`, async ({
+    page,
+    baseURL,
+  }) => {
     const urls = await collectRequests(page, route);
     const origin = new URL(baseURL!).origin;
-    const offenders = crossOriginRequests(urls, origin);
+    // The FastAPI service is a first-party origin by architecture (AD-3); this
+    // guard is about fonts, assets and third-party hosts.
+    const offenders = crossOriginRequests(urls, origin).filter(
+      (url) => new URL(url).origin !== BACKEND_ORIGIN,
+    );
     expect(offenders, `cross-origin requests: ${offenders.join(", ")}`).toEqual([]);
   });
 }

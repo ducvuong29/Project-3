@@ -172,7 +172,6 @@ REQUIRED_FILES = (
     "web/lib/auth/landing.ts",
     "web/lib/auth/use-resend-countdown.ts",
     "web/components/auth/sign-out-button.tsx",
-    "web/components/auth/session-controls.tsx",
     "web/app/auth/confirm/route.ts",
     "web/app/auth/login/page.tsx",
     "web/app/auth/login/login-form.tsx",
@@ -390,7 +389,7 @@ def test_web_shell_serves_the_root_route() -> None:
     page = _read_text("web/app/page.tsx")
     layout = _read_text("web/app/layout.tsx")
     assert re.search(r"export default (?:async )?function", page)
-    assert "APP_NAME" in page
+    assert "CitizenHome" in page
     assert "<html lang=\"vi\">" in layout
     assert '@import "tailwindcss";' in _read_text("web/app/globals.css")
 

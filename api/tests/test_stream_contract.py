@@ -118,7 +118,7 @@ def test_minimal_body_applies_defaults():
         {},
         {"question": ""},
         {"question": "   "},
-        {"question": "x" * 4001},
+        {"question": "x" * 2001},
         {"question": "x", "unknown": 1},
         {"question": "x", "question_date": "01/06/2025"},
         {"question": "x", "question_date": "20250601"},
@@ -148,7 +148,7 @@ def test_python_date_is_accepted_but_datetime_is_not():
 
 def test_length_boundaries_pass():
     AskRequest.model_validate(
-        {"question": "x" * 4000, "history": [{"role": "user", "content": "q" * 8000}] * 3}
+        {"question": "x" * 2000, "history": [{"role": "user", "content": "q" * 8000}] * 3}
     )
 
 
@@ -983,7 +983,7 @@ def test_any_privileged_caller_with_eval_mode_is_400_eval_mode_unavailable(
 
 
 @pytest.mark.parametrize("headers", ["eval", "admin", "none"])
-@pytest.mark.parametrize("question", ["", "   ", "x" * 4001])
+@pytest.mark.parametrize("question", ["", "   ", "x" * 2001])
 def test_a_blank_or_overlong_question_is_422_invalid_question(headers, question):
     app, _ = _harness()
     request_headers = {
@@ -998,16 +998,16 @@ def test_a_blank_or_overlong_question_is_422_invalid_question(headers, question)
     assert response.status_code == 422
     assert response.json() == {
         "code": "invalid_question",
-        "message_vi": "Câu hỏi cần có từ 1 đến 4.000 ký tự.",
+        "message_vi": "Câu hỏi cần có từ 1 đến 2.000 ký tự.",
         "retryable": False,
     }
 
 
-def test_a_four_thousand_character_question_is_accepted():
+def test_a_two_thousand_character_question_is_accepted():
     app, _ = _harness()
     with TestClient(app) as client:
         events, _ = _read_stream(
-            client, {"question": "x" * 4000, "rung": "V0"}, _eval_headers()
+            client, {"question": "x" * 2000, "rung": "V0"}, _eval_headers()
         )
     assert events[-1].type == "final"
     assert events[-1].message_vi == PIPELINE_VI["non_vietnamese"]
@@ -2040,7 +2040,7 @@ def test_a_completed_stream_writes_one_row_with_the_terminal_fields():
     assert row["degraded"] is False
     assert row["observe_only"] is False
     assert row["split_fallback"] == parts.split_fallback is False
-    assert row["schema_version"] == SCHEMA_VERSION == 3
+    assert row["schema_version"] == SCHEMA_VERSION == 4
     assert row["ignored_fields"] == []
     assert row["support_out_of_context"] == result.support_out_of_context == 0
     assert row["dropped_exceptions"] == result.dropped_exceptions == 0

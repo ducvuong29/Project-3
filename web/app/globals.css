@@ -145,6 +145,9 @@
   --text-overline--line-height: 1.4;
   --text-overline--font-weight: 600;
   --text-overline--letter-spacing: 0.04em;
+
+  /* Header switches to the compact mobile arrangement below 480px. */
+  --breakpoint-compact-header-max: 480px;
 }
 
 @theme inline {
@@ -259,6 +262,13 @@
 @layer base {
   * {
     @apply border-border;
+  }
+
+  /* Keep a just-focused control from scrolling under the sticky composer. */
+  html {
+    scroll-padding-bottom: calc(
+      var(--cc-space-composer-min) + var(--cc-space-16) + env(safe-area-inset-bottom, 0px)
+    );
   }
 
   body {

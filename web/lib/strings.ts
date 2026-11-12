@@ -164,3 +164,88 @@ export const UPLOAD_ALERTS = {
     "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.",
   generic: "Chưa gửi được văn bản. Thử lại.",
 } as const;
+
+// Citizen shell (surface A): header, empty state, composer and trust legend.
+// EXPERIENCE.md's Voice and Tone string registry is the source of this copy.
+export const CITIZEN_HEADER = {
+  brand: "Căn Cứ",
+  tagline: "Hỏi luật, biết rõ phần nào có căn cứ",
+  helpGlyph: "?",
+  helpLabel: "Giải thích các nhãn tin cậy",
+  dataDate: (date: string) => `Dữ liệu pháp luật cập nhật đến ${date}`,
+  // OD-2 placeholder kept in the registry until the owner fixes the demo date.
+  // It is never rendered: the header only formats the API's corpus_as_of.
+  dataDatePlaceholder: "01/10/2026",
+  domainsError: "Chưa tải được danh sách lĩnh vực.",
+  retry: "Thử lại",
+  accountMenu: "Tài khoản",
+  signOut: "Đăng xuất",
+} as const;
+
+export const CITIZEN_HOME = {
+  heading: "Bạn đang gặp chuyện gì?",
+  subline:
+    "Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra.",
+  samplesLabel: "Câu hỏi thường gặp",
+} as const;
+
+// EXPERIENCE.md 186-189, verbatim.
+export const SAMPLE_QUESTIONS = [
+  "Ly hôn thì con 5 tuổi ở với ai?",
+  "Nhà mua trước khi cưới có phải chia khi ly hôn không?",
+  "Cho bạn vay tiền không có giấy tờ thì có đòi được không?",
+  "Bố mất không để lại di chúc thì tài sản chia thế nào?",
+] as const;
+
+export const CITIZEN_DOMAINS = {
+  overline: "Lĩnh vực",
+  groupLabel: "Lĩnh vực pháp luật",
+  all: "Tất cả",
+} as const;
+
+export const CITIZEN_COMPOSER = {
+  label: "Câu hỏi của bạn",
+  placeholder: "Nhập câu hỏi, ví dụ: Tôi muốn ly hôn thì cần làm gì?",
+  guestEntry: "Đăng nhập để đặt câu hỏi",
+  sendLabel: "Gửi câu hỏi",
+  counter: (count: number) => `${count}/2000`,
+  // FR-23a; inline and persistent above the composer while signed in.
+  dataNotice:
+    "Câu hỏi được xử lý qua một số dịch vụ bên thứ ba ngoài Việt Nam và được lưu lại để đánh giá chất lượng. Đừng nhập thông tin cá nhân của người khác.",
+  disclaimer: "Thông tin pháp luật, không phải tư vấn pháp lý.",
+} as const;
+
+export const TRUST_LEGEND = {
+  heading: "Cách đọc nhãn ở đầu mỗi câu trả lời",
+  close: "Đóng",
+  rows: [
+    {
+      tone: "ok",
+      glyph: "✅",
+      label: "Đủ căn cứ",
+      text: "mọi ý đều có trong điều luật được trích.",
+    },
+    {
+      tone: "warn",
+      glyph: "⚠️",
+      label: "Một phần",
+      text: "có phần chưa tìm thấy căn cứ, được nêu rõ.",
+    },
+    {
+      tone: "refuse",
+      glyph: "❌",
+      label: "Không đủ căn cứ",
+      text: "hệ thống không đoán, chỉ gợi ý nên hỏi ở đâu.",
+    },
+  ],
+} as const;
+
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})/;
+
+// dd/mm/yyyy from a backend date string; split the ISO parts rather than
+// routing a date-only value through Date, which would shift it by timezone.
+export function formatDataDate(value: string): string {
+  const match = ISO_DATE.exec(value);
+  if (!match) return "";
+  return `${match[3]}/${match[2]}/${match[1]}`;
+}

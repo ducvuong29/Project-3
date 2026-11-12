@@ -1,6 +1,6 @@
 event: meta
-data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "prod", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "corpus_as_of": "2026-10-01T00:00:00Z", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false, "conversation_id": "00000000-0000-4000-8000-000000000002"}
+data: {"schema_version": 4, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "prod", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "corpus_as_of": "2026-10-01T00:00:00Z", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false, "conversation_id": "00000000-0000-4000-8000-000000000002"}
 
 event: error
-data: {"schema_version": 3, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "error", "code": "corpus_mismatch", "message_vi": "Phiên bản dữ liệu này chưa được hỗ trợ.", "retryable": false}
+data: {"schema_version": 4, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "error", "code": "corpus_mismatch", "message_vi": "Phiên bản dữ liệu này chưa được hỗ trợ.", "retryable": false}
 

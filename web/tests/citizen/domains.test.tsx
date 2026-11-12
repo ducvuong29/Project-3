@@ -1,0 +1,57 @@
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { CitizenHome } from "@/components/citizen/citizen-home";
+import { CITIZEN_DOMAINS, CITIZEN_HEADER } from "@/lib/strings";
+
+import { DOMAINS } from "./fixtures";
+
+const { apiFetch } = vi.hoisted(() => ({ apiFetch: vi.fn() }));
+
+vi.mock("@/lib/api", () => ({ apiFetch }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
+}));
+
+beforeEach(() => {
+  apiFetch.mockReset();
+  window.sessionStorage.clear();
+});
+
+describe("domains loading", () => {
+  it("shows an error and a retry that restores the filter and the date", async () => {
+    apiFetch.mockRejectedValueOnce(new Error("offline"));
+    apiFetch.mockResolvedValue(DOMAINS);
+    const user = userEvent.setup();
+    render(<CitizenHome signedIn={false} forbidden={false} />);
+
+    expect(
+      await screen.findByText(CITIZEN_HEADER.domainsError),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("group", { name: CITIZEN_DOMAINS.groupLabel }),
+    ).toBeNull();
+    expect(screen.queryByText(/Dữ liệu pháp luật cập nhật/)).toBeNull();
+
+    await user.click(
+      screen.getByRole("button", { name: CITIZEN_HEADER.retry }),
+    );
+
+    expect(
+      await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Dữ liệu pháp luật cập nhật đến 15/09/2026"),
+    ).toBeInTheDocument();
+  });
+
+  it("omits the date when corpus_as_of is null", async () => {
+    apiFetch.mockResolvedValue({ ...DOMAINS, corpus_as_of: null });
+    render(<CitizenHome signedIn={false} forbidden={false} />);
+
+    await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel });
+    expect(screen.queryByText(/Dữ liệu pháp luật cập nhật/)).toBeNull();
+  });
+});

@@ -1,0 +1,140 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+// Story 3.10a surface A: the guest home must work at the 320px reflow floor
+// and at desktop width without horizontal page scroll.
+
+async function expectNoSeriousAxe(page: Page) {
+  const results = await new AxeBuilder({ page }).analyze();
+  const serious = results.violations.filter(
+    (violation) =>
+      violation.impact === "serious" || violation.impact === "critical",
+  );
+  const summary = serious.map(({ id, impact, nodes }) => ({
+    id,
+    impact,
+    targets: nodes.map((node) => node.target),
+  }));
+  expect(summary, JSON.stringify(summary, null, 2)).toEqual([]);
+}
+
+async function expectNoHorizontalScroll(page: Page) {
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+}
+
+async function gotoGuestHome(page: Page) {
+  await page.goto("/");
+  await expect(
+    page.getByRole("group", { name: "Lĩnh vực pháp luật" }),
+  ).toBeVisible();
+}
+
+for (const width of [320, 1280]) {
+  test(`guest home is complete, axe-clean and unscrolled at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await gotoGuestHome(page);
+
+    await expect(
+      page.getByText("Căn Cứ", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "Bạn đang gặp chuyện gì?",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Dữ liệu pháp luật cập nhật đến 01/10/2026"),
+    ).toBeVisible();
+    for (const question of [
+      "Ly hôn thì con 5 tuổi ở với ai?",
+      "Nhà mua trước khi cưới có phải chia khi ly hôn không?",
+      "Cho bạn vay tiền không có giấy tờ thì có đòi được không?",
+      "Bố mất không để lại di chúc thì tài sản chia thế nào?",
+    ]) {
+      await expect(page.getByRole("button", { name: question })).toBeVisible();
+    }
+    await expect(
+      page.getByRole("region", { name: "Cách đọc nhãn ở đầu mỗi câu trả lời" }),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Tất cả" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(
+      page.getByRole("button", { name: "Đăng nhập để đặt câu hỏi" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Gửi câu hỏi" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Tài khoản" }),
+    ).toHaveCount(0);
+    await expect(page.getByText("☰")).toHaveCount(0);
+
+    await expectNoHorizontalScroll(page);
+    await expectNoSeriousAxe(page);
+  });
+}
+
+test("the help button opens the legend dialog; Escape and Đóng close it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoGuestHome(page);
+
+  const help = page.getByRole("button", {
+    name: "Giải thích các nhãn tin cậy",
+  });
+  const dialog = page.getByRole("dialog");
+
+  await help.click();
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole("heading", {
+      name: "Cách đọc nhãn ở đầu mỗi câu trả lời",
+    }),
+  ).toBeVisible();
+  for (const label of ["Đủ căn cứ", "Một phần", "Không đủ căn cứ"]) {
+    await expect(dialog.getByText(label, { exact: true })).toBeVisible();
+  }
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+
+  await help.click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Đóng" }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test("the header compacts below 480px and shares one row on desktop", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await gotoGuestHome(page);
+  const tagline = page.getByText("Hỏi luật, biết rõ phần nào có căn cứ");
+  await expect(tagline).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "Giải thích các nhãn tin cậy" }),
+  ).toBeVisible();
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(tagline).toBeVisible();
+  const brand = await page.getByText("Căn Cứ", { exact: true }).boundingBox();
+  const date = await page
+    .getByText("Dữ liệu pháp luật cập nhật đến 01/10/2026")
+    .boundingBox();
+  expect(brand).not.toBeNull();
+  expect(date).not.toBeNull();
+  const brandCenter = brand!.y + brand!.height / 2;
+  const dateCenter = date!.y + date!.height / 2;
+  expect(Math.abs(brandCenter - dateCenter)).toBeLessThan(10);
+});

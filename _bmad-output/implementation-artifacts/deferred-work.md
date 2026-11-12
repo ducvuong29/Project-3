@@ -302,3 +302,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-9b-pipeline-log-conversation-busy-disconnect-terminals.md`
   summary: Define a retention/purge mechanism for `pipeline_log`, which stores the raw question, full `parts`/`claims`/`retrieval` JSONB and `user_id` with no cleanup.
   evidence: Review BH-11/BH2-15; the spine's policy is purge after the thesis defense and on request (`ARCHITECTURE-SPINE.md:393`), with anonymization in Story 3.13, and the mechanism is project/ops-level (already deferred for `ingest_jobs` and `upload_urls`).
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-10a-citizen-shell-guest-home-header-domain-filter.md`
+  summary: Story 3.10b — signed-in ask flow: `web/lib/sse.ts` (parse/validate `AskEvent`), submit with Ctrl/Cmd+Enter (IME-safe), user bubble, two-phase step progress with retrieved chips, hidden answer/failure announcer, busy `aria-disabled` state, network-error draft keep, session-expired redirect with draft + domain, domain applied to the next question only; flips `ASK_ENABLED`.
+  evidence: Owner split Story 3.10 on 2026-11-10 (≈45 ACs, full spec ≈3000 tokens); 3.10a ships the shell and composer input with send gated off.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-10a-citizen-shell-guest-home-header-domain-filter.md`
+  summary: Update the planning `epics.md` AskRequest text from "1–4000 ký tự" to the shipped 1–2000 limit (owner approval required).
+  evidence: Story 3.10a (owner decision 2026-11-10) changed `MAX_QUESTION_CHARS` to 2000 and bumped the contract to v4; `epics.md:2773` still says 1–4000, and AGENTS.md forbids editing planning docs without the owner's approval.
