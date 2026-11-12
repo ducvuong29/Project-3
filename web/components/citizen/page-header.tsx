@@ -1,10 +1,7 @@
 "use client";
 
-import { useState } from "react";
-
 import { AvatarMenu } from "@/components/citizen/avatar-menu";
 import { DomainFilter } from "@/components/citizen/domain-filter";
-import { LegendDialog } from "@/components/citizen/legend-dialog";
 import type { DomainsState } from "@/lib/citizen/domains";
 import {
   CITIZEN_HEADER,
@@ -16,6 +13,7 @@ type PageHeaderProps = {
   domains: DomainsState;
   domain: string | null;
   onDomainChange: (value: string | null) => void;
+  onHelp: (trigger: HTMLElement) => void;
 };
 
 export function PageHeader({
@@ -23,8 +21,8 @@ export function PageHeader({
   domains,
   domain,
   onDomainChange,
+  onHelp,
 }: PageHeaderProps) {
-  const [legendOpen, setLegendOpen] = useState(false);
   const date =
     domains.status === "ready" && domains.corpusAsOf
       ? formatDataDate(domains.corpusAsOf)
@@ -51,7 +49,7 @@ export function PageHeader({
               aria-label={CITIZEN_HEADER.helpLabel}
               aria-haspopup="dialog"
               className="flex size-11 min-h-touch-target min-w-touch-target items-center justify-center rounded-full border border-border-strong bg-surface text-title-sm text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-              onClick={() => setLegendOpen(true)}
+              onClick={(event) => onHelp(event.currentTarget)}
             >
               {CITIZEN_HEADER.helpGlyph}
             </button>
@@ -64,7 +62,6 @@ export function PageHeader({
           onChange={onDomainChange}
         />
       </div>
-      <LegendDialog open={legendOpen} onClose={() => setLegendOpen(false)} />
     </header>
   );
 }

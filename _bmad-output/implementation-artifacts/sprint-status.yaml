@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-21-2026 23:21
-last_updated: 11-12-2026
+last_updated: 11-13-2026
 project: RAG
 project_key: NOKEY
 tracking_system: file-system
@@ -76,7 +76,7 @@ development_status:
   3-8-v5b-compose-answer-status-citations-trust-summary-refusal: done
   3-9-ask-endpoint-full-sse-contract-eval-switches-question-date-p: done
   3-10-citizen-shell-guest-home-header-composer-step-progress-domai: review
-  3-11-answer-card-trust-states-gap-exception-neutral-turns: backlog
+  3-11-answer-card-trust-states-gap-exception-neutral-turns: review
   3-12-citation-chips-source-viewer-article-route: backlog
   3-13-conversations-history-persistence-deletion-account-g6: backlog
   3-14-responsive-accessibility-copy-lint-pass: backlog

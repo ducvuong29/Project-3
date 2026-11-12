@@ -314,3 +314,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-10b-signed-in-ask-flow-sse-step-progress.md`
   summary: Decide provenance for the untracked `eval/runs/bm25-validate-2026-11-09.json` — commit it with its run command/corpus version or discard it.
   evidence: Review BH-23; the file predates this story's baseline and is field-identical to the 2026-11-04 run except `date`, so as an untracked artifact it adds no evidence.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11a-answer-card-trust-states-gap-exception.md`
+  summary: Story 3.11b — neutral turns: plain non-Vietnamese text turn (`final` with `answer_status=null` + `message_vi`), invalid/missing trust label → failure turn with contract-error log, and the inline failure turn (`role="alert"`, heading "Chưa trả lời được, thử lại", "Thử lại" retry in the same slot without a second user bubble, cause lines for `grounding_unavailable`/`generation_failed`/`corpus_mismatch`, none for `internal`/`layout_unavailable`, never ❌); removes `OutcomePlaceholder`.
+  evidence: Owner split Story 3.11 on 2026-11-13 (full spec ≈3500 tokens); 3.11a ships the answer card and keeps the 3.10b placeholder for error, non-Vietnamese and invalid-label terminals.
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-11a-answer-card-trust-states-gap-exception.md`
+  summary: Dedupe `dropped_parts` in `api/rag/stages/compose.py` so a Part with several dropped claims emits one `claim_dropped` gap, not one identical gap per dropped claim.
+  evidence: Spec review F3 (2026-11-13): `compose.py:91-92` appends the part id per dropped claim and `:100-101` emits a gap per entry; owner chose to render as received in 3.11a and fix the backend later.

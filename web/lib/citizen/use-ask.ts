@@ -2,15 +2,35 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import type { AskEvent, RetrievedArticle } from "@/lib/api-types";
+import type {
+  AskEvent,
+  AskEventClaim,
+  AskEventFinal,
+  AskEventGap,
+  AskEventParts,
+  RetrievedArticle,
+} from "@/lib/api-types";
 import { ApiEnvelopeError, ApiNetworkError } from "@/lib/api";
 import { ask, AskUnauthorizedError } from "@/lib/sse";
+import { trustVariant, type TrustVariant } from "@/lib/citizen/answer";
 import { CITIZEN_ASK } from "@/lib/strings";
 
-// A terminal replaces the wait block in the thread. Until Story 3.11 the
-// final outcome is a neutral placeholder: emoji + label + backend text.
+export type AnswerData = {
+  variant: TrustVariant;
+  label: string;
+  text: string;
+  claims: AskEventClaim[];
+  gaps: AskEventGap[];
+  parts: AskEventParts["parts"];
+  final: AskEventFinal;
+};
+
+// A terminal replaces the wait block in the thread. A valid final becomes an
+// answer card; error, clarify, null status and invalid labels stay neutral
+// placeholders until Story 3.11b.
 export type AskTurn =
   | { id: number; kind: "user"; text: string }
+  | ({ id: number; kind: "answer" } & AnswerData)
   | { id: number; kind: "final"; emoji: string; label: string; text: string }
   | { id: number; kind: "message"; text: string };
 
@@ -45,8 +65,8 @@ function isAbort(error: unknown, signal: AbortSignal): boolean {
   );
 }
 
-// One in-flight ask, an in-memory thread and the two visible phases. Claim and
-// gap events are validated by sse.ts and intentionally ignored until 3.11.
+// One in-flight ask, an in-memory thread and the two visible phases. Parts,
+// claim and gap events are buffered per turn and rendered at the final.
 export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
   const [turns, setTurns] = useState<AskTurn[]>([]);
   const [busy, setBusy] = useState(false);
@@ -61,6 +81,9 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
   const mountedRef = useRef(true);
   const abortRef = useRef<AbortController | null>(null);
   const idRef = useRef(0);
+  const partsRef = useRef<AskEventParts["parts"]>([]);
+  const claimsRef = useRef<AskEventClaim[]>([]);
+  const gapsRef = useRef<AskEventGap[]>([]);
   const announcementRef = useRef(0);
   const unauthorizedRef = useRef(onUnauthorized);
   unauthorizedRef.current = onUnauthorized;
@@ -100,8 +123,43 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
       case "retrieved":
         setRetrieved(event.articles);
         return;
+      case "parts":
+        partsRef.current = event.parts;
+        return;
+      case "claim":
+        claimsRef.current = [...claimsRef.current, event];
+        return;
+      case "gap":
+        gapsRef.current = [...gapsRef.current, event];
+        return;
       case "final": {
         const id = nextId();
+        const matched =
+          event.answer_status === null
+            ? null
+            : trustVariant(event.trust_summary.label);
+        if (event.answer_status !== null && !matched) {
+          console.error(
+            "ask contract: final label is not a registry trust label",
+          );
+        }
+        if (matched) {
+          const answer: AskTurn = {
+            id,
+            kind: "answer",
+            variant: matched.variant,
+            label: matched.label,
+            text: event.trust_summary.text,
+            claims: claimsRef.current,
+            gaps: gapsRef.current,
+            parts: partsRef.current,
+            final: event,
+          };
+          setTurns((previous) => [...previous, answer]);
+          finishTurn();
+          announce(CITIZEN_ASK.announceReady(matched.label));
+          return;
+        }
         setTurns((previous) => [
           ...previous,
           {
@@ -136,7 +194,7 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
         return;
       }
       default:
-        // meta, parts, claim, gap and debug were validated, then ignored.
+        // meta and debug were validated, then ignored.
         return;
     }
   }
@@ -155,6 +213,9 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     setStatus(null);
     setPhase(0);
     setRetrieved([]);
+    partsRef.current = [];
+    claimsRef.current = [];
+    gapsRef.current = [];
     const controller = new AbortController();
     abortRef.current = controller;
     let opened = false;

@@ -236,6 +236,8 @@ export const CITIZEN_ASK = {
 export const TRUST_LEGEND = {
   heading: "Cách đọc nhãn ở đầu mỗi câu trả lời",
   close: "Đóng",
+  meaning:
+    "Đủ căn cứ nghĩa là mọi ý trong câu trả lời đều có điều luật được trích làm căn cứ. Nhãn này không có nghĩa là câu trả lời đúng cho mọi trường hợp của bạn.",
   rows: [
     {
       tone: "ok",
@@ -267,3 +269,24 @@ export function formatDataDate(value: string): string {
   if (!match) return "";
   return `${match[3]}/${match[2]}/${match[1]}`;
 }
+
+// Story 3.11a answer card chrome (registry batch 3). Backend text is rendered
+// verbatim elsewhere; only these fixed strings live in the UI.
+export const ANSWER_CARD = {
+  helpLabel: "Nhãn này nghĩa là gì?",
+  exceptionHeading: "Ngoại lệ cần lưu ý",
+  gapHeading: "Chưa tìm thấy căn cứ",
+  corpusSummary: "Hệ thống đã tra những văn bản nào?",
+  statusLine: (articles: number, claims: number) =>
+    `Đã tra ${articles} điều luật · Đã kiểm tra căn cứ ${claims} ý`,
+  statusLineRefused: (segments: number, docs: number) =>
+    `Đã tra ${segments} đoạn trong ${docs} văn bản · Không tìm thấy quy định trong các văn bản đã tra cứu`,
+  statusLineEmpty: "Không tìm thấy văn bản nào liên quan trong kho đã tra cứu.",
+  disclaimerExtended:
+    "Thông tin pháp luật, không phải tư vấn pháp lý. Tình huống cụ thể có thể có ngoại lệ khác — nên hỏi luật sư trước khi quyết định.",
+  reminders: [
+    "Kết quả pháp lý có thể phụ thuộc vào ngoại lệ và các tình tiết chưa được cung cấp, nên với quyết định quan trọng, bạn nên kiểm tra với luật sư hoặc cơ quan có thẩm quyền.",
+    "Kho văn bản lưu văn bản pháp luật nguyên bản, không phải bản hợp nhất, nên các sửa đổi sau có thể chưa được phản ánh.",
+    "Sản phẩm giải thích quy định của pháp luật; sản phẩm không đánh giá hợp đồng hay thỏa thuận của bạn.",
+  ],
+} as const;

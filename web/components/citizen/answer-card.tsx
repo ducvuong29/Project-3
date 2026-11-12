@@ -1,0 +1,111 @@
+import { AnswerStatusLine } from "@/components/citizen/answer-status-line";
+import { ClaimText } from "@/components/citizen/claim-text";
+import { CorpusDisclosure } from "@/components/citizen/corpus-disclosure";
+import { ExceptionCallout } from "@/components/citizen/exception-callout";
+import { GapBlock } from "@/components/citizen/gap-block";
+import { InterpretationBox } from "@/components/citizen/interpretation-box";
+import { TrustLabel } from "@/components/citizen/trust-label";
+import {
+  groupRuns,
+  isCountingGap,
+  isNoteGap,
+  statusLine,
+} from "@/lib/citizen/answer";
+import type { AnswerData } from "@/lib/citizen/use-ask";
+import { ANSWER_CARD, CITIZEN_COMPOSER } from "@/lib/strings";
+
+type AnswerCardProps = {
+  turnId: number;
+  data: AnswerData;
+  onHelp: (trigger: HTMLElement) => void;
+};
+
+export function AnswerCard({ turnId, data, onHelp }: AnswerCardProps) {
+  const { variant, label, text, claims, gaps, parts, final } = data;
+  const headingId = `answer-${turnId}-label`;
+  const answerClaims = claims.filter((claim) => claim.kind !== "exception");
+  const exceptionClaims = claims.filter((claim) => claim.kind === "exception");
+  const runs = groupRuns(answerClaims, parts);
+  const line = statusLine(final.status_counts, variant);
+  const countingGaps = gaps.filter(isCountingGap).map((gap) => gap.text);
+  const notes = gaps.filter(isNoteGap);
+  const suggestions = variant === "fully" ? [] : final.suggestions;
+  const documents = final.documents_searched;
+
+  return (
+    <div className="flex flex-col gap-2">
+      {line ? <AnswerStatusLine text={line} /> : null}
+      <article
+        aria-labelledby={headingId}
+        className="overflow-hidden rounded-2xl border border-border bg-surface"
+      >
+        <TrustLabel
+          variant={variant}
+          label={label}
+          text={text}
+          headingId={headingId}
+          onHelp={onHelp}
+        />
+        <div className="flex flex-col gap-4 p-4">
+          {variant === "partial" && final.interpretation ? (
+            <InterpretationBox interpretation={final.interpretation} />
+          ) : null}
+          {runs ? (
+            <ol className="flex flex-col gap-4">
+              {runs.map((run, index) => (
+                <li
+                  key={`${run.partId}-${index}`}
+                  className="flex flex-col gap-2"
+                >
+                  {run.title ? (
+                    <h3 className="text-title-xs break-words text-foreground">
+                      {run.title}
+                    </h3>
+                  ) : null}
+                  {run.claims.map((claim) => (
+                    <ClaimText key={claim.claim_id} claim={claim} />
+                  ))}
+                </li>
+              ))}
+            </ol>
+          ) : (
+            answerClaims.map((claim) => (
+              <ClaimText key={claim.claim_id} claim={claim} />
+            ))
+          )}
+          {exceptionClaims.length > 0 ? (
+            <ExceptionCallout claims={exceptionClaims} />
+          ) : null}
+          <GapBlock
+            showHeading={variant === "partial"}
+            gaps={countingGaps}
+            suggestions={suggestions}
+          />
+          {notes.map((note, index) => (
+            <p
+              key={index}
+              className="text-caption break-words whitespace-pre-wrap text-muted-foreground"
+            >
+              {note.text}
+            </p>
+          ))}
+          {variant === "refused" && documents && documents.length > 0 ? (
+            <CorpusDisclosure documents={documents} />
+          ) : null}
+        </div>
+        <footer className="flex flex-col gap-1 border-t border-border px-4 py-3 text-caption text-muted-foreground">
+          <p>
+            {exceptionClaims.length > 0
+              ? ANSWER_CARD.disclaimerExtended
+              : CITIZEN_COMPOSER.disclaimer}
+          </p>
+          <ul className="list-disc pl-4">
+            {ANSWER_CARD.reminders.map((reminder) => (
+              <li key={reminder}>{reminder}</li>
+            ))}
+          </ul>
+        </footer>
+      </article>
+    </div>
+  );
+}

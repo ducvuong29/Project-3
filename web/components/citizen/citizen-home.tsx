@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 
 import { PermissionNotice } from "@/components/admin/permission-notice";
 import { AskAnnouncer } from "@/components/citizen/ask-announcer";
+import { AnswerCard } from "@/components/citizen/answer-card";
 import { EmptyState } from "@/components/citizen/empty-state";
+import { LegendDialog } from "@/components/citizen/legend-dialog";
 import { OutcomePlaceholder } from "@/components/citizen/outcome-placeholder";
 import { PageHeader } from "@/components/citizen/page-header";
 import { QuestionComposer } from "@/components/citizen/question-composer";
@@ -28,6 +30,8 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
   const domains = useDomains();
   const [question, setQuestion] = useState("");
   const [domain, setDomain] = useState<string | null>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [helpTrigger, setHelpTrigger] = useState<HTMLElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const ask = useAsk({
     onUnauthorized: (sentQuestion, sentDomain) => {
@@ -52,6 +56,11 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     // PermissionNotice owns focus (main h1) when the notice is shown.
     if (!forbidden) textareaRef.current?.focus();
   }, [signedIn, forbidden]);
+
+  function openHelp(trigger: HTMLElement) {
+    setHelpTrigger(trigger);
+    setHelpOpen(true);
+  }
 
   function startGuestIntent(questionText: string) {
     writeDraft({
@@ -105,6 +114,7 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
         domains={domains}
         domain={domain}
         onDomainChange={setDomain}
+        onHelp={openHelp}
       />
       <main className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6">
         {forbidden ? <PermissionNotice /> : null}
@@ -128,6 +138,8 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
                 <div key={turn.id}>
                   {turn.kind === "user" ? (
                     <UserBubble text={turn.text} />
+                  ) : turn.kind === "answer" ? (
+                    <AnswerCard turnId={turn.id} data={turn} onHelp={openHelp} />
                   ) : turn.kind === "final" ? (
                     <OutcomePlaceholder
                       kind="final"
@@ -157,6 +169,11 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
         textareaRef={textareaRef}
       />
       <AskAnnouncer announcement={ask.announcement} />
+      <LegendDialog
+        open={helpOpen}
+        onClose={() => setHelpOpen(false)}
+        returnFocusTo={helpTrigger}
+      />
     </div>
   );
 }

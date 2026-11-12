@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -47,5 +47,27 @@ describe("help legend dialog", () => {
 
     await user.click(scope.getByRole("button", { name: TRUST_LEGEND.close }));
     expect(dialog).not.toHaveAttribute("open");
+  });
+});
+
+describe("label help from the header", () => {
+  it("shows the FR-22 sentence and restores focus to the header trigger on cancel", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <CitizenHome signedIn={false} forbidden={false} />,
+    );
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    const trigger = screen.getByRole("button", {
+      name: CITIZEN_HEADER.helpLabel,
+    });
+    await user.click(trigger);
+    expect(
+      within(dialog).getByText(TRUST_LEGEND.meaning),
+    ).toBeInTheDocument();
+    expect(dialog).toHaveAttribute("open");
+
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    expect(trigger).toHaveFocus();
   });
 });

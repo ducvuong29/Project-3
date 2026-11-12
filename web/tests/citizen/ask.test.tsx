@@ -75,6 +75,17 @@ const FINAL = {
   message_vi: null,
 };
 
+function claimBody(text: string) {
+  return {
+    claim_id: "c1",
+    part_id: "part-1",
+    kind: "answer",
+    text,
+    verdict: "grounded",
+    citations: [],
+  };
+}
+
 const ERROR_MESSAGE = "Chưa tạo được câu trả lời. Thử lại sau.";
 const LABOR_QUESTION =
   "Tôi muốn đơn phương chấm dứt hợp đồng lao động thì cần báo trước bao lâu?";
@@ -312,39 +323,38 @@ describe("signed-in ask", () => {
     expect(chip).toHaveClass("bg-primary-tint");
     expect(chip.closest('[aria-live="off"]')).not.toBeNull();
 
-    // Parts, claim and gap content is buffered for Story 3.11, never rendered;
-    // debug is validated and ignored too.
+    // Parts, claim and gap content is buffered and never rendered before the
+    // final; debug is validated and ignored.
     await stream.push(
       frame("parts", 4, {
         parts: [{ part_id: "part-1", text: "SENTINEL_PART" }],
       }),
     );
-    await stream.push(
-      frame("claim", 5, { kind: "rule", text: "SENTINEL_CLAIM" }),
-    );
+    await stream.push(frame("claim", 5, claimBody("SENTINEL_CLAIM")));
     await stream.push(
       frame("gap", 6, {
-        kind: "unaddressed",
+        kind: "domain_limited",
         text: "SENTINEL_GAP",
         part_id: null,
       }),
     );
     await stream.push(frame("debug", 7, { chunks: [] }));
     expect(screen.queryByText("SENTINEL_PART")).toBeNull();
-    expect(screen.queryByText("SENTINEL_CLAIM")).toBeNull();
+    expect(screen.queryByText(/SENTINEL_CLAIM/)).toBeNull();
     expect(screen.queryByText("SENTINEL_GAP")).toBeNull();
 
     await stream.push(frame("final", 8, FINAL));
     await stream.close();
 
-    const outcome = await screen.findByText(FINAL_TRUST.text);
-    expect(outcome).toHaveClass("break-words", "whitespace-pre-wrap");
-    expect(within(outcome.parentElement as HTMLElement).getByText(
-      FINAL_TRUST.label,
-    )).toBeInTheDocument();
-    expect(within(outcome.parentElement as HTMLElement).getByText(
-      FINAL_TRUST.emoji,
-    )).toBeInTheDocument();
+    const heading = await screen.findByRole("heading", {
+      level: 2,
+      name: FINAL_TRUST.label,
+    });
+    const article = heading.closest("article") as HTMLElement;
+    expect(article).toHaveAttribute("aria-labelledby", heading.id);
+    expect(within(article).getByText(FINAL_TRUST.text)).toBeInTheDocument();
+    expect(within(article).getByText(/SENTINEL_CLAIM/)).toBeInTheDocument();
+    expect(within(article).getByText("SENTINEL_GAP")).toBeInTheDocument();
     expect(screen.queryByText(CITIZEN_ASK.phases.research)).toBeNull();
     expect(textarea).toHaveFocus();
     await waitFor(() =>
@@ -841,5 +851,113 @@ describe("signed-in ask", () => {
 
     await stream.push(frame("final", 3, FINAL));
     await stream.close();
+  });
+});
+
+describe("answer card terminal", () => {
+  async function runToFinal(finalBody: Record<string, unknown>) {
+    const stream = controlledStream();
+    const open = deferredFetch();
+    const { textarea } = await renderSignedIn();
+    textarea.focus();
+    fireEvent.change(textarea, { target: { value: "Câu hỏi" } });
+    submitWithKeyboard(textarea);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await open(stream.response);
+    await waitFor(() =>
+      expect(screen.getByText("Câu hỏi")).toBeInTheDocument(),
+    );
+    await stream.push(frame("claim", 2, claimBody("Ý một.")));
+    await stream.push(frame("final", 3, finalBody));
+    await stream.close();
+    return { textarea };
+  }
+
+  it("keeps one h1, leaves focus alone and announces the registry label for an NBSP label", async () => {
+    const { textarea } = await runToFinal({
+      ...FINAL,
+      trust_summary: { ...FINAL_TRUST, label: "Đủ căn cứ " },
+    });
+    const heading = await screen.findByRole("heading", {
+      level: 2,
+      name: "Đủ căn cứ",
+    });
+    expect(heading.closest("article")).not.toBeNull();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(textarea).toHaveFocus();
+    await waitFor(() =>
+      expect(announcer().textContent).toBe(
+        CITIZEN_ASK.announceReady("Đủ căn cứ"),
+      ),
+    );
+  });
+
+  it("keeps the placeholder for a null status without logging", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    await runToFinal({
+      ...FINAL,
+      answer_status: null,
+      trust_summary: { emoji: "ℹ️", label: "Chưa hỗ trợ", text: "Văn bản" },
+    });
+    expect(await screen.findByText("Văn bản")).toBeInTheDocument();
+    expect(screen.queryByRole("article")).toBeNull();
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it("keeps the placeholder and logs a contract error for an unknown label", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    await runToFinal({
+      ...FINAL,
+      trust_summary: { emoji: "?", label: "Nhãn lạ", text: "Văn bản lạ" },
+    });
+    expect(await screen.findByText("Văn bản lạ")).toBeInTheDocument();
+    expect(screen.queryByRole("article")).toBeNull();
+    expect(spy).toHaveBeenCalled();
+  });
+
+  it("resets the parts, claim and gap buffers between asks", async () => {
+    const first = controlledStream();
+    const second = controlledStream();
+    const { textarea } = await renderSignedIn();
+    fetchMock
+      .mockResolvedValueOnce(first.response)
+      .mockResolvedValueOnce(second.response);
+
+    fireEvent.change(textarea, { target: { value: "Câu một" } });
+    submitWithKeyboard(textarea);
+    await screen.findByText("Câu một");
+    await first.push(
+      frame("parts", 2, {
+        parts: [
+          { part_id: "p1", text: "PART_ONE" },
+          { part_id: "p2", text: "PART_TWO" },
+        ],
+      }),
+    );
+    await first.push(frame("claim", 3, claimBody("CLAIM_ONE")));
+    await first.push(
+      frame("gap", 4, { kind: "domain_limited", text: "GAP_ONE", part_id: null }),
+    );
+    await first.push(frame("final", 5, FINAL));
+    await first.close();
+    await screen.findByText(/CLAIM_ONE/);
+
+    fireEvent.change(textarea, { target: { value: "Câu hai" } });
+    submitWithKeyboard(textarea);
+    await screen.findByText("Câu hai");
+    await second.push(
+      frame("claim", 2, { ...claimBody("CLAIM_TWO"), claim_id: "c2" }),
+    );
+    await second.push(frame("final", 3, FINAL));
+    await second.close();
+    await screen.findByText(/CLAIM_TWO/);
+
+    const cards = screen.getAllByRole("article");
+    expect(cards).toHaveLength(2);
+    const text = cards[1].textContent ?? "";
+    expect(text).toContain("CLAIM_TWO");
+    for (const stale of ["CLAIM_ONE", "GAP_ONE", "PART_ONE", "PART_TWO"]) {
+      expect(text).not.toContain(stale);
+    }
   });
 });

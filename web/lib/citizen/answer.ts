@@ -1,0 +1,87 @@
+import type {
+  AskEventClaim,
+  AskEventGap,
+  AskEventParts,
+  StatusCounts,
+} from "@/lib/api-types";
+import { ANSWER_CARD, TRUST_LEGEND } from "@/lib/strings";
+
+export type TrustVariant = "fully" | "partial" | "refused";
+
+const TONE_VARIANT: Record<string, TrustVariant> = {
+  ok: "fully",
+  warn: "partial",
+  refuse: "refused",
+};
+
+function normalize(text: string): string {
+  return text.normalize("NFC").replace(/\s+/g, " ").trim();
+}
+
+// The variant comes only from the backend label matching a registry label;
+// anything else is a contract problem and returns null (never guessed).
+export function trustVariant(
+  label: string,
+): { variant: TrustVariant; label: string } | null {
+  const wanted = normalize(label);
+  for (const row of TRUST_LEGEND.rows) {
+    if (normalize(row.label) === wanted) {
+      return { variant: TONE_VARIANT[row.tone], label: row.label };
+    }
+  }
+  return null;
+}
+
+export function statusLine(
+  counts: StatusCounts | null,
+  variant: TrustVariant,
+): string | null {
+  if (!counts) return null;
+  if (variant === "refused") {
+    return counts.segments_retrieved === 0
+      ? ANSWER_CARD.statusLineEmpty
+      : ANSWER_CARD.statusLineRefused(
+          counts.segments_retrieved,
+          counts.docs_retrieved,
+        );
+  }
+  return ANSWER_CARD.statusLine(counts.articles_checked, counts.claims_checked);
+}
+
+export type ClaimRun = {
+  partId: string;
+  title: string | null;
+  claims: AskEventClaim[];
+};
+
+// Consecutive runs by part_id in stream order. Returns null unless at least
+// two distinct parts appear, in which case claims stay plain paragraphs.
+export function groupRuns(
+  claims: AskEventClaim[],
+  parts: AskEventParts["parts"],
+): ClaimRun[] | null {
+  if (new Set(claims.map((claim) => claim.part_id)).size < 2) return null;
+  const runs: ClaimRun[] = [];
+  for (const claim of claims) {
+    const last = runs.at(-1);
+    if (last && last.partId === claim.part_id) {
+      last.claims.push(claim);
+    } else {
+      const part = parts.find((item) => item.part_id === claim.part_id);
+      runs.push({
+        partId: claim.part_id,
+        title: part ? part.text : null,
+        claims: [claim],
+      });
+    }
+  }
+  return runs;
+}
+
+export function isCountingGap(gap: AskEventGap): boolean {
+  return gap.kind === "part_not_found" || gap.kind === "claim_dropped";
+}
+
+export function isNoteGap(gap: AskEventGap): boolean {
+  return gap.kind === "domain_limited" || gap.kind === "pages_unindexed";
+}

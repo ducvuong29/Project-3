@@ -9,12 +9,19 @@ import { TRUST_LEGEND } from "@/lib/strings";
 type LegendDialogProps = {
   open: boolean;
   onClose: () => void;
+  // The control that opened the dialog; focus returns here on close.
+  returnFocusTo?: HTMLElement | null;
 };
 
-// Static legend only (Story 3.11 owns the full help dialog). Native <dialog>
+// Shared label-help dialog: legend rows plus the FR-22 sentence. Native <dialog>
 // gives the focus trap and top layer; showModal/close are guarded for jsdom.
-export function LegendDialog({ open, onClose }: LegendDialogProps) {
+export function LegendDialog({
+  open,
+  onClose,
+  returnFocusTo,
+}: LegendDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -26,14 +33,19 @@ export function LegendDialog({ open, onClose }: LegendDialogProps) {
         dialog.setAttribute("open", "");
       }
       dialog.querySelector<HTMLButtonElement>("[data-autofocus]")?.focus();
+      wasOpen.current = true;
     } else {
       try {
         if (dialog.open) dialog.close();
       } catch {
         dialog.removeAttribute("open");
       }
+      if (wasOpen.current) {
+        wasOpen.current = false;
+        returnFocusTo?.focus();
+      }
     }
-  }, [open]);
+  }, [open, returnFocusTo]);
 
   return (
     <dialog
@@ -61,6 +73,7 @@ export function LegendDialog({ open, onClose }: LegendDialogProps) {
       <div className="mt-3">
         <LegendRows />
       </div>
+      <p className="mt-3 text-body-sm">{TRUST_LEGEND.meaning}</p>
       <div className="mt-5 flex justify-end">
         <Button
           type="button"

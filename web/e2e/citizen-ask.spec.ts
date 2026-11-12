@@ -16,9 +16,9 @@ const QUESTION =
 const FINAL_TEXT = "Mọi ý dưới đây đều có trong điều luật được trích.";
 const ANNOUNCEMENT = "Đã có câu trả lời. Nhãn: Đủ căn cứ.";
 
-async function reset(request: APIRequestContext) {
+async function reset(request: APIRequestContext, scenario = "success") {
   const response = await request.post(`${BACKEND_ORIGIN}/__reset`, {
-    data: { scenario: "success" },
+    data: { scenario },
   });
   expect(response.ok()).toBe(true);
 }
@@ -104,6 +104,58 @@ for (const width of [320, 1280]) {
       ANNOUNCEMENT,
     );
     await expect(textarea).toBeFocused();
+
+    await expectNoHorizontalScroll(page);
+    await expectNoSeriousAxe(page);
+  });
+}
+
+for (const width of [320, 1280]) {
+  test(`partial answer card renders parts, exception, gap and note at ${width}px`, async ({
+    context,
+    page,
+    request,
+  }) => {
+    await reset(request, "ask-partial");
+    await signInAs(context, "user");
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+
+    const textarea = page.getByLabel("Câu hỏi của bạn");
+    await textarea.fill(QUESTION);
+    await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
+
+    const card = page.getByRole("article");
+    await expect(
+      card.getByRole("heading", { level: 2, name: "Một phần" }),
+    ).toBeVisible();
+    await expect(
+      card.getByRole("heading", { level: 3, name: "Báo trước khi chấm dứt hợp đồng" }),
+    ).toBeVisible();
+    await expect(
+      card.getByRole("heading", { level: 3, name: "Ngoại lệ cần lưu ý" }),
+    ).toBeVisible();
+    await expect(
+      card.getByRole("heading", { level: 3, name: "Chưa tìm thấy căn cứ" }),
+    ).toBeVisible();
+    await expect(card.getByText("Hiểu câu hỏi là:")).toBeVisible();
+    await expect(
+      card.getByText("Câu trả lời chỉ dựa trên các văn bản trong lĩnh vực đã chọn."),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Đã tra 2 điều luật · Đã kiểm tra căn cứ 3 ý"),
+    ).toBeVisible();
+    await expect(textarea).toBeFocused();
+
+    // Real Esc closes the shared help dialog and returns focus to the card "?".
+    const help = card.getByRole("button", { name: "Nhãn này nghĩa là gì?" });
+    await help.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("Nhãn này không có nghĩa là câu trả lời đúng");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(help).toBeFocused();
 
     await expectNoHorizontalScroll(page);
     await expectNoSeriousAxe(page);

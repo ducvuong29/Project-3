@@ -155,7 +155,7 @@ function askEvents() {
     source: "checker",
     version_note: null,
   };
-  return [
+  const events = [
     base(1, {
       type: "meta",
       rung: "prod",
@@ -203,6 +203,72 @@ function askEvents() {
       message_vi: null,
     }),
   ];
+  if (scenario !== "ask-partial") return events;
+  const claim = (seq, id, partId, kind, text) =>
+    base(seq, {
+      type: "claim",
+      claim_id: id,
+      part_id: partId,
+      kind,
+      text,
+      citations: [citation],
+      verdict: "grounded",
+    });
+  const sequence = [
+    ...events.slice(0, 4),
+    base(0, {
+      type: "parts",
+      split_fallback: false,
+      parts: [
+        { part_id: "part-1", text: "Báo trước khi chấm dứt hợp đồng" },
+        { part_id: "part-2", text: "Trợ cấp thôi việc" },
+      ],
+    }),
+    ...events.slice(4, 7),
+    claim(8, "claim-1", "part-1", "answer", "Phải báo trước theo loại hợp đồng."),
+    claim(9, "claim-2", "part-2", "answer", "Trợ cấp tính theo thời gian làm việc."),
+    claim(10, "claim-3", "part-1", "exception", "Một số trường hợp không cần báo trước."),
+    base(11, {
+      type: "gap",
+      kind: "part_not_found",
+      part_id: "part-2",
+      text: "Chưa tìm thấy căn cứ về mức trợ cấp cụ thể.",
+    }),
+    base(12, {
+      type: "gap",
+      kind: "domain_limited",
+      part_id: null,
+      text: "Câu trả lời chỉ dựa trên các văn bản trong lĩnh vực đã chọn.",
+    }),
+    base(13, {
+      type: "final",
+      answer_status: "partial",
+      trust_summary: {
+        emoji: "⚠️",
+        label: "Một phần",
+        text: "Có căn cứ về báo trước. Chưa tìm thấy quy định về mức trợ cấp.",
+      },
+      suggestions: ["Nên hỏi: cơ quan lao động địa phương."],
+      corpus_as_of: "2026-10-01T00:00:00Z",
+      degraded: false,
+      usage: { timings_ms: { total: 420 } },
+      status_counts: {
+        articles_checked: 2,
+        claims_checked: 3,
+        docs_retrieved: 1,
+        segments_retrieved: 6,
+      },
+      stopped_after: null,
+      documents_searched: null,
+      eval: null,
+      interpretation: {
+        intro: "Hiểu câu hỏi là:",
+        items: ["Báo trước bao lâu", "Trợ cấp thôi việc"],
+      },
+      message_vi: null,
+    }),
+  ];
+  return sequence.map((event, index) => ({ ...event, seq: index + 1 }));
 }
 
 function sleep(ms) {
