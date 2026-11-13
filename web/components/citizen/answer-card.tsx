@@ -1,5 +1,5 @@
 import { AnswerStatusLine } from "@/components/citizen/answer-status-line";
-import { ClaimText } from "@/components/citizen/claim-text";
+import { ClaimText, type SourceBinding } from "@/components/citizen/claim-text";
 import { CorpusDisclosure } from "@/components/citizen/corpus-disclosure";
 import { ExceptionCallout } from "@/components/citizen/exception-callout";
 import { GapBlock } from "@/components/citizen/gap-block";
@@ -18,9 +18,10 @@ type AnswerCardProps = {
   turnId: number;
   data: AnswerData;
   onHelp: (trigger: HTMLElement) => void;
+  source: SourceBinding;
 };
 
-export function AnswerCard({ turnId, data, onHelp }: AnswerCardProps) {
+export function AnswerCard({ turnId, data, onHelp, source }: AnswerCardProps) {
   const { variant, label, text, claims, gaps, parts, final } = data;
   const headingId = `answer-${turnId}-label`;
   const answerClaims = claims.filter((claim) => claim.kind !== "exception");
@@ -63,18 +64,32 @@ export function AnswerCard({ turnId, data, onHelp }: AnswerCardProps) {
                     </h3>
                   ) : null}
                   {run.claims.map((claim) => (
-                    <ClaimText key={claim.claim_id} claim={claim} />
+                    <ClaimText
+                      key={claim.claim_id}
+                      claim={claim}
+                      source={source}
+                      turnId={turnId}
+                    />
                   ))}
                 </li>
               ))}
             </ol>
           ) : (
             answerClaims.map((claim) => (
-              <ClaimText key={claim.claim_id} claim={claim} />
+              <ClaimText
+                key={claim.claim_id}
+                claim={claim}
+                source={source}
+                turnId={turnId}
+              />
             ))
           )}
           {exceptionClaims.length > 0 ? (
-            <ExceptionCallout claims={exceptionClaims} />
+            <ExceptionCallout
+              claims={exceptionClaims}
+              source={source}
+              turnId={turnId}
+            />
           ) : null}
           <GapBlock
             showHeading={variant === "partial"}

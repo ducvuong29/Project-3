@@ -324,3 +324,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-12a-article-route-signed-pdf-clause-span.md`
   summary: Story 3.12b — web citation chips as controls plus source viewer (≥1280 source column, 1024–1279 overlay, <1024 bottom sheet), clause highlight, PDF 403 refetch, deleted/loading/error states, stale-request abort.
   evidence: Owner split Story 3.12 on 2026-11-13 into 3.12a (backend article route + contract) and 3.12b (web), following the 3.10/3.11 pattern; 3.12b consumes the 3.12a contract.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-12b-citation-chips-source-viewer.md`
+  summary: At >=1280px the sticky source aside (`sticky top-0 h-svh`) sits below the non-sticky page header, so at page top its bottom (PDF action) is header-height below the fold until the page scrolls.
+  evidence: Review R20 (3.12b); `web/components/citizen/source-column.tsx` uses `h-svh` while `page-header.tsx` is not sticky; a header-height token or `calc(100svh - header)` is needed — fold into 3.14 responsive pass.

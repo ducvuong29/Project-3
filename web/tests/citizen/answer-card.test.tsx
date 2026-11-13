@@ -40,9 +40,11 @@ function gap(kind: AskEventGap["kind"], text: string): AskEventGap {
   return { type: "gap", kind, text, part_id: null } as AskEventGap;
 }
 
-function data(over: Partial<Omit<AnswerData, "final">> & {
-  final?: Partial<AskEventFinal>;
-}): AnswerData {
+function data(
+  over: Partial<Omit<AnswerData, "final">> & {
+    final?: Partial<AskEventFinal>;
+  },
+): AnswerData {
   const { final, ...rest } = over;
   return {
     variant: "fully",
@@ -62,8 +64,16 @@ function data(over: Partial<Omit<AnswerData, "final">> & {
   };
 }
 
+const SOURCE = {
+  mode: "dialog" as const,
+  selectedKey: null,
+  onOpenSource: vi.fn(),
+};
+
 function renderCard(d: AnswerData, onHelp = vi.fn()) {
-  const view = render(<AnswerCard turnId={7} data={d} onHelp={onHelp} />);
+  const view = render(
+    <AnswerCard turnId={7} data={d} onHelp={onHelp} source={SOURCE} />,
+  );
   return { ...view, article: screen.getByRole("article") };
 }
 
@@ -111,8 +121,9 @@ describe("answer card", () => {
     ).not.toBeNull();
   });
 
-  it("hides display behind the accessible name when supplied", () => {
-    const accessible = "Điều 81 khoản 2, Luật Hôn nhân và gia đình 2014.";
+  it("names the chip button with the accessible form and keeps display visible", () => {
+    const accessible =
+      "Điều 81 khoản 2, Luật Hôn nhân và gia đình 2014. Mở nguồn.";
     const { article } = renderCard(
       data({
         claims: [
@@ -122,11 +133,9 @@ describe("answer card", () => {
         ],
       }),
     );
-    expect(within(article).getByText(CITATION.display)).toHaveAttribute(
-      "aria-hidden",
-      "true",
-    );
-    expect(within(article).getByText(accessible)).toHaveClass("sr-only");
+    const chip = within(article).getByRole("button", { name: accessible });
+    expect(chip).toHaveTextContent(CITATION.display);
+    expect(chip.getAttribute("aria-label")).toBe(accessible);
   });
 
   it("groups two or more parts into an ordered list with part titles", () => {
@@ -267,7 +276,9 @@ describe("answer card", () => {
     expect(within(article).getByText("Nên hỏi: cơ quan")).toBeInTheDocument();
     const details = article.querySelector("details") as HTMLDetailsElement;
     expect(details.open).toBe(false);
-    expect(within(details).getByText(ANSWER_CARD.corpusSummary)).toBeInTheDocument();
+    expect(
+      within(details).getByText(ANSWER_CARD.corpusSummary),
+    ).toBeInTheDocument();
     expect(details.querySelectorAll("li")).toHaveLength(2);
     expect(container.querySelector("[role=alert]")).toBeNull();
   });
@@ -319,5 +330,89 @@ describe("answer card", () => {
     const button = screen.getByRole("button", { name: ANSWER_CARD.helpLabel });
     button.click();
     expect(onHelp).toHaveBeenCalledWith(button);
+  });
+});
+
+describe("citation chip states", () => {
+  function renderMode(
+    mode: "column" | "dialog" | null,
+    selectedKey: string | null,
+    citation: Citation = CITATION,
+  ) {
+    const onOpenSource = vi.fn();
+    render(
+      <AnswerCard
+        turnId={1}
+        data={data({
+          claims: [
+            claim("c1", "Ý một.", { citations: [citation] }),
+            claim("c2", "Ý hai.", { citations: [citation] }),
+          ],
+        })}
+        onHelp={vi.fn()}
+        source={{ mode, selectedKey, onOpenSource }}
+      />,
+    );
+    return {
+      onOpenSource,
+      chips: screen.getAllByRole("button", { name: /Mở nguồn/ }),
+    };
+  }
+
+  it("marks only the selected chip pressed at the column width", () => {
+    const { chips } = renderMode("column", "1:c2:0");
+    expect(chips[0]).toHaveAttribute("aria-pressed", "false");
+    expect(chips[1]).toHaveAttribute("aria-pressed", "true");
+    expect(chips[0]).not.toHaveAttribute("aria-haspopup");
+  });
+
+  it("uses aria-haspopup and no pressed state below the column width", () => {
+    const { chips } = renderMode("dialog", "1:c2:0");
+    expect(chips[1]).toHaveAttribute("aria-haspopup", "dialog");
+    expect(chips[1]).not.toHaveAttribute("aria-pressed");
+  });
+
+  it("renders a plain button while the breakpoint is unknown", () => {
+    const { chips } = renderMode(null, null);
+    expect(chips[0]).not.toHaveAttribute("aria-pressed");
+    expect(chips[0]).not.toHaveAttribute("aria-haspopup");
+  });
+
+  it("opens with the citation, a claim-scoped key and the trigger", async () => {
+    const { onOpenSource, chips } = renderMode("dialog", null);
+    chips[1].click();
+    expect(onOpenSource).toHaveBeenCalledWith(CITATION, "1:c2:0", chips[1]);
+  });
+
+  it("shows the expired badge in the chip and its accessible name", () => {
+    renderMode("dialog", null, {
+      ...CITATION,
+      expiry_date: "2020-01-01",
+      display_accessible: "Điều 81, Luật. Mở nguồn.",
+    });
+    const chip = screen.getAllByRole("button", {
+      name: "Điều 81, Luật. Hết hiệu lực. Mở nguồn.",
+    })[0];
+    expect(chip).toHaveTextContent("Hết hiệu lực");
+  });
+
+  it("scopes the selection key to the answer turn", () => {
+    const cards = [1, 2].map((turnId) => (
+      <AnswerCard
+        key={turnId}
+        turnId={turnId}
+        data={data({ claims: [claim("c1", `Ý ${turnId}.`)] })}
+        onHelp={vi.fn()}
+        source={{
+          mode: "column",
+          selectedKey: "1:c1:0",
+          onOpenSource: vi.fn(),
+        }}
+      />
+    ));
+    render(<>{cards}</>);
+    const chips = screen.getAllByRole("button", { name: /Mở nguồn/ });
+    expect(chips[0]).toHaveAttribute("aria-pressed", "true");
+    expect(chips[1]).toHaveAttribute("aria-pressed", "false");
   });
 });

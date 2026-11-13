@@ -22,6 +22,28 @@ export const ADMIN_PAGES = {
   noticeForbidden: "forbidden",
 } as const;
 
+export const SOURCE_VIEWER = {
+  overline: "NGUỒN ĐANG XEM",
+  regionLabel: "Nguồn được trích",
+  empty: "Chọn một trích dẫn để xem nguồn.",
+  close: "Đóng",
+  viewport: "Nội dung điều luật",
+  leadIn: "Khoản được trích: ",
+  metadata: (docNumber: string, effectiveDate: string) =>
+    `Số hiệu ${docNumber} · Hiệu lực từ ${effectiveDate}`,
+  pdfAction: "Mở PDF gốc tại trang của điều này",
+  loading: "Đang tải…",
+  error: "Không tải được nguồn. Thử lại.",
+  retry: "Thử lại",
+  deleted: "Tài liệu đã bị xóa",
+  openSuffix: "Mở nguồn.",
+  effective: {
+    inForce: "Còn hiệu lực",
+    expired: "Hết hiệu lực",
+    notYet: "Chưa có hiệu lực",
+  },
+} as const;
+
 export const ADMIN_DOCUMENTS = {
   title: "Văn bản trong kho",
   subline: (corpusAsOf: string | null) =>
@@ -41,11 +63,7 @@ export const ADMIN_DOCUMENTS = {
     uploader: "Người tải lên",
     actions: "Thao tác",
   },
-  effective: {
-    inForce: "Còn hiệu lực",
-    expired: "Hết hiệu lực",
-    notYet: "Chưa có hiệu lực",
-  },
+  effective: SOURCE_VIEWER.effective,
   processing: "Đang xử lý…",
   ready: "Sẵn sàng",
   searchCheck: {

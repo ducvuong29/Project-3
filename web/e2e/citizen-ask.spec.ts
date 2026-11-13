@@ -93,9 +93,7 @@ for (const width of [320, 1280]) {
     await expect(wait).toContainText("Đang tra cứu");
     await expect(wait).toContainText("Đang kiểm tra căn cứ");
 
-    await expect(
-      page.getByText("Điều luật đang được xem xét"),
-    ).toBeVisible();
+    await expect(page.getByText("Điều luật đang được xem xét")).toBeVisible();
     await expect(page.getByText(FINAL_TEXT)).toBeVisible();
     await expect(
       page.getByRole("main").getByText("Đủ căn cứ", { exact: true }),
@@ -131,7 +129,10 @@ for (const width of [320, 1280]) {
       card.getByRole("heading", { level: 2, name: "Một phần" }),
     ).toBeVisible();
     await expect(
-      card.getByRole("heading", { level: 3, name: "Báo trước khi chấm dứt hợp đồng" }),
+      card.getByRole("heading", {
+        level: 3,
+        name: "Báo trước khi chấm dứt hợp đồng",
+      }),
     ).toBeVisible();
     await expect(
       card.getByRole("heading", { level: 3, name: "Ngoại lệ cần lưu ý" }),
@@ -141,7 +142,9 @@ for (const width of [320, 1280]) {
     ).toBeVisible();
     await expect(card.getByText("Hiểu câu hỏi là:")).toBeVisible();
     await expect(
-      card.getByText("Câu trả lời chỉ dựa trên các văn bản trong lĩnh vực đã chọn."),
+      card.getByText(
+        "Câu trả lời chỉ dựa trên các văn bản trong lĩnh vực đã chọn.",
+      ),
     ).toBeVisible();
     await expect(
       page.getByText("Đã tra 2 điều luật · Đã kiểm tra căn cứ 3 ý"),
@@ -153,7 +156,9 @@ for (const width of [320, 1280]) {
     await help.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(dialog).toContainText("Nhãn này không có nghĩa là câu trả lời đúng");
+    await expect(dialog).toContainText(
+      "Nhãn này không có nghĩa là câu trả lời đúng",
+    );
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(help).toBeFocused();
@@ -180,7 +185,10 @@ for (const width of [320, 1280]) {
 
     const failure = page.getByRole("main").getByRole("alert");
     await expect(
-      failure.getByRole("heading", { level: 2, name: "Chưa trả lời được, thử lại" }),
+      failure.getByRole("heading", {
+        level: 2,
+        name: "Chưa trả lời được, thử lại",
+      }),
     ).toBeVisible();
     await expect(
       failure.getByText("Chưa kiểm tra được căn cứ của câu trả lời."),
@@ -225,3 +233,231 @@ for (const width of [320, 1280]) {
     await expectNoSeriousAxe(page);
   });
 }
+
+// Story 3.12b: citation chips and the source viewer.
+
+async function askAndGetChip(
+  page: Page,
+  context: Parameters<typeof signInAs>[0],
+  request: APIRequestContext,
+  width: number,
+  scenario = "success",
+) {
+  await reset(request, scenario);
+  await signInAs(context, "user");
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto("/");
+  await page.getByLabel("Câu hỏi của bạn").fill(QUESTION);
+  await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
+  const chip = page.getByRole("button", { name: /Mở nguồn\.$/ }).first();
+  await expect(chip).toBeVisible();
+  return chip;
+}
+
+for (const width of [360, 1024, 1280]) {
+  test(`citation chip opens the source viewer at ${width}px`, async ({
+    context,
+    page,
+    request,
+  }) => {
+    const chip = await askAndGetChip(page, context, request, width);
+    const box = await chip.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(24);
+    expect(box!.height).toBeGreaterThanOrEqual(24);
+    await chip.focus();
+    await chip.click();
+    // Desktop select keeps focus on the chip (dialogs move it to the heading).
+    if (width >= 1280) await expect(chip).toBeFocused();
+
+    if (width < 1280) {
+      const opened = page.getByRole("dialog", { name: /Điều 36/ });
+      await expect(opened.getByRole("heading", { level: 2 })).toBeFocused();
+    }
+    const region = page.getByRole("region", { name: "Nội dung điều luật" });
+    await expect(region).toBeVisible();
+    await expect(region.locator(".bg-highlight")).toHaveCount(1);
+    await expect(page.getByText("Còn hiệu lực")).toBeVisible();
+
+    // Keyboard scrolling of the focusable region.
+    await region.focus();
+    await page.keyboard.press("PageDown");
+    await expect
+      .poll(() => region.evaluate((node) => node.scrollTop))
+      .toBeGreaterThan(0);
+
+    await expectNoHorizontalScroll(page);
+    await expectNoSeriousAxe(page);
+
+    if (width >= 1280) {
+      await expect(
+        page.getByRole("complementary", { name: "Nguồn được trích" }),
+      ).toBeVisible();
+      await expect(chip).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByText("NGUỒN ĐANG XEM")).toBeVisible();
+      await expect
+        .poll(() => region.evaluate((node) => node.scrollTop))
+        .toBeGreaterThan(0);
+      await chip.click();
+      await expect(chip).toBeFocused();
+      await expect
+        .poll(() => region.evaluate((node) => node.scrollTop))
+        .toBe(0);
+      // Composer -> source panel in tab order.
+      await page.getByRole("button", { name: "Gửi câu hỏi" }).focus();
+      await page.keyboard.press("Tab");
+      await expect(region).toBeFocused();
+    } else {
+      const dialog = page.getByRole("dialog", { name: /Điều 36/ });
+      await expect(dialog).toBeVisible();
+      await expect(chip).toHaveAttribute("aria-haspopup", "dialog");
+      // Tab never reaches page content behind the modal (the browser UI may
+      // take focus at the end of the cycle; the document then has no active
+      // element beyond body).
+      for (let i = 0; i < 8; i += 1) {
+        await page.keyboard.press("Tab");
+        expect(
+          await page.evaluate(() => {
+            const el = document.activeElement;
+            return !el || el === document.body || !!el.closest("dialog");
+          }),
+        ).toBe(true);
+      }
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(chip).toBeFocused();
+    }
+  });
+}
+
+test("chips keep at least 8px between each other", async ({
+  context,
+  page,
+  request,
+}) => {
+  await askAndGetChip(page, context, request, 360, "ask-partial");
+  const boxes = await page
+    .getByRole("button", { name: /Mở nguồn\.$/ })
+    .evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const r = node.getBoundingClientRect();
+        return { l: r.left, r: r.right, t: r.top, b: r.bottom };
+      }),
+    );
+  for (let i = 0; i < boxes.length; i += 1) {
+    for (let j = i + 1; j < boxes.length; j += 1) {
+      const a = boxes[i];
+      const b = boxes[j];
+      const gapX = Math.max(b.l - a.r, a.l - b.r);
+      const gapY = Math.max(b.t - a.b, a.t - b.b);
+      expect(Math.max(gapX, gapY)).toBeGreaterThanOrEqual(8);
+    }
+  }
+});
+
+test("source states: deleted, error with retry, expired", async ({
+  context,
+  page,
+  request,
+}) => {
+  let chip = await askAndGetChip(
+    page,
+    context,
+    request,
+    1280,
+    "source-deleted",
+  );
+  await chip.click();
+  await expect(page.getByText("Tài liệu đã bị xóa")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Mở PDF gốc/ })).toHaveCount(0);
+
+  chip = await askAndGetChip(page, context, request, 1280, "source-error");
+  await chip.click();
+  await expect(page.getByText("Không tải được nguồn. Thử lại.")).toBeVisible();
+  await reset(request);
+  await page.getByRole("button", { name: "Thử lại" }).click();
+  await expect(
+    page.getByRole("region", { name: "Nội dung điều luật" }),
+  ).toBeVisible();
+
+  chip = await askAndGetChip(page, context, request, 1280, "source-expired");
+  await chip.click();
+  await expect(page.getByText("Hết hiệu lực")).toBeVisible();
+  await expect(page.getByRole("link", { name: /Mở PDF gốc/ })).toBeVisible();
+});
+
+test("PDF action refetches the signed url once after a 403 probe", async ({
+  context,
+  page,
+  request,
+}) => {
+  const chip = await askAndGetChip(
+    page,
+    context,
+    request,
+    1280,
+    "pdf-403-once",
+  );
+  await chip.click();
+  const link = page.getByRole("link", { name: /Mở PDF gốc/ });
+  await expect(link).toBeVisible();
+  // Headless Chromium downloads PDFs instead of rendering them, so assert the
+  // tab's navigation request (not the Range probe) targets the fresh url.
+  const navigation = context.waitForEvent(
+    "request",
+    (req) =>
+      req.url().includes("/storage/doc.pdf?n=2") && !req.headers()["range"],
+  );
+  await link.click();
+  await navigation;
+});
+
+test("PDF action closes the tab and reports an error after two 403 probes", async ({
+  context,
+  page,
+  request,
+}) => {
+  const chip = await askAndGetChip(
+    page,
+    context,
+    request,
+    1280,
+    "pdf-403-always",
+  );
+  await chip.click();
+  const link = page.getByRole("link", { name: /Mở PDF gốc/ });
+  await expect(link).toBeVisible();
+  const popupPromise = context.waitForEvent("page");
+  await link.click();
+  const popup = await popupPromise;
+  await popup.waitForEvent("close");
+  await expect(page.locator("p[role=alert]")).toHaveText(
+    "Không tải được nguồn. Thử lại.",
+  );
+  await expect(
+    page.getByRole("region", { name: "Nội dung điều luật" }),
+  ).toBeVisible();
+});
+
+test("a breakpoint change closes the open dialog without moving focus", async ({
+  context,
+  page,
+  request,
+}) => {
+  const chip = await askAndGetChip(page, context, request, 1100);
+  await chip.click();
+  const dialog = page.getByRole("dialog", { name: /Điều 36/ });
+  await expect(dialog).toBeVisible();
+  await page.setViewportSize({ width: 900, height: 900 });
+  await expect(dialog).toBeHidden();
+  await expect(chip).not.toBeFocused();
+
+  await chip.click();
+  await expect(dialog).toBeVisible();
+  await page.setViewportSize({ width: 1300, height: 900 });
+  await expect(dialog).toBeHidden();
+  await expect(chip).not.toBeFocused();
+  await expect(
+    page.getByRole("complementary", { name: "Nguồn được trích" }),
+  ).toBeVisible();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+});

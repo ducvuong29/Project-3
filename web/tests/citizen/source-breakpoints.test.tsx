@@ -1,0 +1,148 @@
+// @vitest-environment jsdom
+import { act, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { CitizenHome } from "@/components/citizen/citizen-home";
+import type { AskController, AskTurn } from "@/lib/citizen/use-ask";
+import type {
+  ArticleResponse,
+  AskEventClaim,
+  AskEventFinal,
+  Citation,
+} from "@/lib/api-types";
+import { SOURCE_VIEWER } from "@/lib/strings";
+
+import { DOMAINS } from "./fixtures";
+import { mockViewport } from "../helpers/match-media";
+
+const { apiFetch, ask } = vi.hoisted(() => ({
+  apiFetch: vi.fn(),
+  ask: { current: null as unknown },
+}));
+
+vi.mock("@/lib/api", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api")>();
+  return { ...actual, apiFetch };
+});
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
+}));
+vi.mock("@/lib/citizen/use-ask", () => ({ useAsk: () => ask.current }));
+
+const CITATION = {
+  article_id: "a",
+  chunk_id: "00000000-0000-4000-8000-000000000001",
+  clause: null,
+  display: "Điều 81 k2 · Luật HNGĐ 2014",
+  display_accessible: null,
+  expiry_date: null,
+} as Citation;
+
+const ARTICLE = {
+  article_ids: ["a"],
+  article_title: "Điều 81. Tiêu đề",
+  chunk_id: CITATION.chunk_id,
+  clause_span: null,
+  doc_number: "52/2014/QH13",
+  effective_date: "2015-01-01",
+  effective_status: "in_force",
+  pdf_url: "https://s.test/a.pdf#page=1",
+  text: "Nội dung",
+  title_vi: "Luật",
+} as ArticleResponse;
+
+beforeEach(() => {
+  apiFetch.mockReset();
+  apiFetch.mockImplementation(async (path: string) =>
+    path.startsWith("/v1/articles/") ? ARTICLE : DOMAINS,
+  );
+  const turns: AskTurn[] = [
+    { id: 1, kind: "user", text: "Câu hỏi" },
+    {
+      id: 2,
+      kind: "answer",
+      variant: "fully",
+      label: "Đủ căn cứ",
+      text: "Mọi ý đều có căn cứ.",
+      claims: [
+        {
+          type: "claim",
+          claim_id: "c1",
+          part_id: "p1",
+          kind: "answer",
+          text: "Ý một.",
+          verdict: "grounded",
+          citations: [CITATION],
+        } as AskEventClaim,
+      ],
+      gaps: [],
+      parts: [],
+      final: {
+        suggestions: [],
+        status_counts: null,
+        interpretation: null,
+        documents_searched: null,
+      } as unknown as AskEventFinal,
+    },
+  ];
+  ask.current = {
+    turns,
+    busy: false,
+    phase: 0,
+    retrieved: [],
+    status: null,
+    announcement: null,
+    announceBusy: vi.fn(),
+    submit: vi.fn(),
+    retry: vi.fn(),
+  } as unknown as AskController;
+});
+
+async function openAt(width: number) {
+  const viewport = mockViewport(width);
+  const user = userEvent.setup();
+  const { container } = render(<CitizenHome signedIn forbidden={false} />);
+  const chip = await screen.findByRole("button", { name: /Mở nguồn\.$/ });
+  await user.click(chip);
+  const dialog = container.querySelectorAll("dialog")[1] as HTMLDialogElement;
+  await waitFor(() => expect(dialog).toHaveAttribute("open"));
+  return { viewport, chip, dialog };
+}
+
+describe("dialog and breakpoint changes", () => {
+  it("closes without moving focus when crossing 1024 (panel to sheet)", async () => {
+    const { viewport, chip, dialog } = await openAt(1100);
+    await screen.findByRole("region", { name: SOURCE_VIEWER.viewport });
+    act(() => viewport.resize(900));
+    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    expect(document.activeElement).not.toBe(chip);
+  });
+
+  it("closes without moving focus when crossing 1280 and shows the selection in the column", async () => {
+    const { viewport, chip, dialog } = await openAt(1100);
+    act(() => viewport.resize(1300));
+    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    expect(document.activeElement).not.toBe(chip);
+    const aside = await screen.findByRole("complementary", {
+      name: SOURCE_VIEWER.regionLabel,
+    });
+    expect(
+      await screen.findByRole("heading", { name: "Điều 81. Tiêu đề" }),
+    ).toBeInTheDocument();
+    expect(aside).toContainElement(
+      screen.getByRole("heading", { name: "Điều 81. Tiêu đề" }),
+    );
+    expect(chip).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("returns focus to the chip on a user dismissal", async () => {
+    const { chip, dialog } = await openAt(1100);
+    const user = userEvent.setup();
+    await user.click(
+      await screen.findByRole("button", { name: SOURCE_VIEWER.close }),
+    );
+    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    expect(document.activeElement).toBe(chip);
+  });
+});

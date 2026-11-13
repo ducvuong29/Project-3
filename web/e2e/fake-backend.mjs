@@ -24,6 +24,20 @@ const ASK_ARTICLE = {
   title: "Điều 36. Quyền đơn phương chấm dứt hợp đồng lao động",
 };
 
+const SOURCE_TEXT =
+  "Điều 36. Quyền đơn phương chấm dứt hợp đồng lao động 1. Người sử dụng lao động có quyền. " +
+  "2. Người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước. " +
+  "3. Các trường hợp khác. " +
+  "Nội dung bổ sung cho điều luật dài để vùng đọc có thể cuộn. ".repeat(40);
+const SOURCE_START = Array.from(
+  "Điều 36. Quyền đơn phương chấm dứt hợp đồng lao động 1. Người sử dụng lao động có quyền. ",
+).length;
+const SOURCE_END = SOURCE_START + Array.from(
+  "2. Người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước. ",
+).length;
+let pdfHits = 0;
+let pdfProbes = 0;
+
 let scenario = "success";
 let askCount = 0;
 let docSeq = 0;
@@ -34,6 +48,8 @@ const jobs = new Map();
 function reset(nextScenario) {
   scenario = typeof nextScenario === "string" ? nextScenario : "success";
   askCount = 0;
+  pdfHits = 0;
+  pdfProbes = 0;
   docSeq = 0;
   jobSeq = 0;
   jobs.clear();
@@ -147,12 +163,13 @@ function askEvents() {
   const citation = {
     article_id: ASK_ARTICLE.article_id,
     chunk_id: ASK_ARTICLE.chunk_id,
-    clause: null,
+    clause: "khoản 2",
     display: ASK_ARTICLE.title,
     display_accessible: null,
     doc_id: "10000000-0000-4000-8000-000000000001",
     doc_number: ASK_ARTICLE.doc_number,
     effective_date: "2020-01-01",
+    expiry_date: null,
     law_id: ASK_ARTICLE.law_id,
     source: "checker",
     version_note: null,
@@ -338,7 +355,7 @@ const server = createServer(async (req, res) => {
   );
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "authorization, apikey, accept, content-type, x-client-info",
+    "authorization, apikey, accept, content-type, x-client-info, range",
   );
   res.setHeader("Vary", "Origin");
 
@@ -375,6 +392,62 @@ const server = createServer(async (req, res) => {
 
     if (req.method === "GET" && path === "/v1/domains") {
       return send(res, 200, { domains: DOMAINS, corpus_as_of: "2026-10-01" });
+    }
+
+    if (req.method === "GET" && path.startsWith("/v1/articles/")) {
+      if (scenario === "source-deleted") {
+        return send(res, 404, {
+          code: "article_not_found",
+          message_vi: "Không tìm thấy.",
+          retryable: false,
+        });
+      }
+      if (scenario === "source-error") {
+        return send(res, 503, {
+          code: "unavailable",
+          message_vi: "Tạm thời không khả dụng.",
+          retryable: true,
+        });
+      }
+      if (scenario === "source-slow") await sleep(400);
+      return send(res, 200, {
+        article_ids: [ASK_ARTICLE.article_id],
+        article_title: ASK_ARTICLE.title,
+        chunk_id: path.slice("/v1/articles/".length),
+        clause_span: {
+          clause_id: "k2",
+          start_char: SOURCE_START,
+          end_char: SOURCE_END,
+        },
+        doc_id: "10000000-0000-4000-8000-000000000001",
+        doc_number: ASK_ARTICLE.doc_number,
+        effective_date: "2021-01-01",
+        effective_status:
+          scenario === "source-expired" ? "replaced_repealed" : "in_force",
+        expiry_date: null,
+        law_id: ASK_ARTICLE.law_id,
+        pdf_url: `${ORIGIN}/storage/doc.pdf?n=${++pdfHits}#page=2`,
+        text: SOURCE_TEXT,
+        title_vi: "Bộ luật Lao động",
+      });
+    }
+
+    if (req.method === "GET" && path.startsWith("/storage/")) {
+      pdfProbes += 1;
+      const denied =
+        scenario === "pdf-403-always" ||
+        (scenario === "pdf-403-once" && pdfProbes === 1);
+      if (denied) {
+        res.writeHead(403, { "Content-Type": "application/json" });
+        res.end("{}");
+        return;
+      }
+      res.writeHead(206, {
+        "Content-Type": "application/pdf",
+        "Content-Range": "bytes 0-0/9",
+      });
+      res.end("%");
+      return;
     }
 
     if (req.method === "POST" && path === "/v1/ask") {

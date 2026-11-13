@@ -12,8 +12,12 @@ import { LegendDialog } from "@/components/citizen/legend-dialog";
 import { PageHeader } from "@/components/citizen/page-header";
 import { PlainTurn } from "@/components/citizen/plain-turn";
 import { QuestionComposer } from "@/components/citizen/question-composer";
+import { SourceColumn } from "@/components/citizen/source-column";
+import { SourceDialog } from "@/components/citizen/source-dialog";
 import { StepProgress } from "@/components/citizen/step-progress";
 import { UserBubble } from "@/components/citizen/user-bubble";
+import type { Citation } from "@/lib/api-types";
+import { modeOf, useSourceLayout } from "@/lib/citizen/use-media";
 import { useAsk } from "@/lib/citizen/use-ask";
 import { useDomains } from "@/lib/citizen/domains";
 import { clampQuestion } from "@/lib/citizen/limits";
@@ -34,6 +38,16 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
   const [helpOpen, setHelpOpen] = useState(false);
   const [helpTrigger, setHelpTrigger] = useState<HTMLElement | null>(null);
   const [retryOpened, setRetryOpened] = useState(0);
+  const layout = useSourceLayout();
+  const mode = modeOf(layout);
+  const [source, setSource] = useState<{
+    citation: Citation;
+    key: string;
+  } | null>(null);
+  const [sourceTrigger, setSourceTrigger] = useState<HTMLElement | null>(null);
+  const [selection, setSelection] = useState(0);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const restoreSourceFocus = useRef(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const ask = useAsk({
     onUnauthorized: (sentQuestion, sentDomain, isRetry) => {
@@ -69,6 +83,44 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     const active = document.activeElement;
     if (!active || active === document.body) textareaRef.current?.focus();
   }, [retryOpened]);
+
+  // Crossing 1024 or 1280 closes an open dialog without moving focus; the
+  // selection then shows in the column when it is visible. The first
+  // resolution from unknown (null) is not a crossing.
+  const previousLayout = useRef(layout);
+  useEffect(() => {
+    if (previousLayout.current !== null && previousLayout.current !== layout) {
+      setDialogOpen(false);
+    }
+    previousLayout.current = layout;
+  }, [layout]);
+
+  const dialogVisible = dialogOpen && mode !== "column";
+  useEffect(() => {
+    if (dialogVisible || !restoreSourceFocus.current) return;
+    restoreSourceFocus.current = false;
+    sourceTrigger?.focus();
+  }, [dialogVisible, sourceTrigger]);
+
+  function openSource(citation: Citation, key: string, trigger: HTMLElement) {
+    setSource({ citation, key });
+    setSelection((count) => count + 1);
+    setSourceTrigger(trigger);
+    if (mode !== "column") setDialogOpen(true);
+  }
+
+  function closeSourceDialog() {
+    restoreSourceFocus.current = true;
+    setDialogOpen(false);
+  }
+
+  const sourceBinding = {
+    mode,
+    selectedKey: source?.key ?? null,
+    onOpenSource: openSource,
+  };
+  const showColumn =
+    mode === "column" && ask.turns.some((turn) => turn.kind === "answer");
 
   function openHelp(trigger: HTMLElement) {
     setHelpTrigger(trigger);
@@ -133,63 +185,89 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
         onDomainChange={setDomain}
         onHelp={openHelp}
       />
-      <main className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6">
-        {forbidden ? <PermissionNotice /> : null}
-        {ask.status ? (
-          <p role="status" className="text-body-sm text-muted-foreground">
-            {ask.status}
-          </p>
-        ) : null}
-        {ask.turns.length === 0 ? (
-          <EmptyState forbidden={forbidden} onSample={handleSample} />
-        ) : (
-          <section className="flex flex-col gap-4">
-            <h1
-              className="text-display text-foreground"
-              tabIndex={forbidden ? -1 : undefined}
-            >
-              {CITIZEN_HOME.heading}
-            </h1>
-            <div className="flex flex-col gap-4">
-              {ask.turns.map((turn, index) => (
-                <div key={turn.id}>
-                  {turn.kind === "user" ? (
-                    <UserBubble text={turn.text} />
-                  ) : turn.kind === "answer" ? (
-                    <AnswerCard turnId={turn.id} data={turn} onHelp={openHelp} />
-                  ) : turn.kind === "text" ? (
-                    <PlainTurn text={turn.text} />
-                  ) : (
-                    <FailureTurn
-                      cause={turn.cause}
-                      canRetry={index === ask.turns.length - 1}
-                      busy={ask.busy}
-                      onRetry={handleRetry}
-                    />
-                  )}
+      <div
+        className={`flex flex-1 flex-col ${
+          showColumn
+            ? "min-[1280px]:grid min-[1280px]:grid-cols-[minmax(0,720px)_minmax(380px,520px)] min-[1280px]:justify-center min-[1280px]:gap-x-6"
+            : ""
+        }`}
+      >
+        <div className="flex min-w-0 flex-1 flex-col">
+          <main className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6">
+            {forbidden ? <PermissionNotice /> : null}
+            {ask.status ? (
+              <p role="status" className="text-body-sm text-muted-foreground">
+                {ask.status}
+              </p>
+            ) : null}
+            {ask.turns.length === 0 ? (
+              <EmptyState forbidden={forbidden} onSample={handleSample} />
+            ) : (
+              <section className="flex flex-col gap-4">
+                <h1
+                  className="text-display text-foreground"
+                  tabIndex={forbidden ? -1 : undefined}
+                >
+                  {CITIZEN_HOME.heading}
+                </h1>
+                <div className="flex flex-col gap-4">
+                  {ask.turns.map((turn, index) => (
+                    <div key={turn.id}>
+                      {turn.kind === "user" ? (
+                        <UserBubble text={turn.text} />
+                      ) : turn.kind === "answer" ? (
+                        <AnswerCard
+                          turnId={turn.id}
+                          data={turn}
+                          onHelp={openHelp}
+                          source={sourceBinding}
+                        />
+                      ) : turn.kind === "text" ? (
+                        <PlainTurn text={turn.text} />
+                      ) : (
+                        <FailureTurn
+                          cause={turn.cause}
+                          canRetry={index === ask.turns.length - 1}
+                          busy={ask.busy}
+                          onRetry={handleRetry}
+                        />
+                      )}
+                    </div>
+                  ))}
+                  {ask.busy ? (
+                    <StepProgress phase={ask.phase} retrieved={ask.retrieved} />
+                  ) : null}
                 </div>
-              ))}
-              {ask.busy ? (
-                <StepProgress phase={ask.phase} retrieved={ask.retrieved} />
-              ) : null}
-            </div>
-          </section>
-        )}
-      </main>
-      <QuestionComposer
-        signedIn={signedIn}
-        value={question}
-        onChange={setQuestion}
-        onGuestIntent={() => startGuestIntent("")}
-        onSubmit={handleSubmit}
-        busy={ask.busy}
-        textareaRef={textareaRef}
-      />
+              </section>
+            )}
+          </main>
+          <QuestionComposer
+            signedIn={signedIn}
+            value={question}
+            onChange={setQuestion}
+            onGuestIntent={() => startGuestIntent("")}
+            onSubmit={handleSubmit}
+            busy={ask.busy}
+            textareaRef={textareaRef}
+          />
+        </div>
+        {showColumn ? (
+          <SourceColumn
+            citation={source?.citation ?? null}
+            selection={selection}
+          />
+        ) : null}
+      </div>
       <AskAnnouncer announcement={ask.announcement} />
       <LegendDialog
         open={helpOpen}
         onClose={() => setHelpOpen(false)}
         returnFocusTo={helpTrigger}
+      />
+      <SourceDialog
+        citation={source?.citation ?? null}
+        open={dialogVisible}
+        onClose={closeSourceDialog}
       />
     </div>
   );
