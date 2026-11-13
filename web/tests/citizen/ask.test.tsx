@@ -870,6 +870,48 @@ describe("signed-in ask", () => {
     await stream.push(frame("final", 3, FINAL));
     await stream.close();
   });
+
+  it("keeps the first meta conversation_id for follow-ups and clears it on conversation_not_found", async () => {
+    const CONVERSATION_ID = "33333333-3333-4333-8333-333333333333";
+    fetchMock
+      .mockResolvedValueOnce(
+        streamResponse(
+          frame("meta", 1, { conversation_id: CONVERSATION_ID }) +
+            frame("final", 2, FINAL),
+        ),
+      )
+      .mockResolvedValueOnce(
+        envelope(404, {
+          code: "conversation_not_found",
+          message_vi: "Cuộc trò chuyện không còn.",
+          retryable: false,
+        }),
+      )
+      .mockResolvedValueOnce(streamResponse(frame("final", 1, FINAL)));
+    const { textarea } = await renderSignedIn();
+    const send = async (text: string, calls: number) => {
+      textarea.focus();
+      fireEvent.change(textarea, { target: { value: text } });
+      submitWithKeyboard(textarea);
+      await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(calls));
+    };
+
+    await send("Câu một", 1);
+    expect(lastRequestBody()).not.toHaveProperty("conversation_id");
+    await screen.findByRole("heading", { level: 2, name: "Đủ căn cứ" });
+
+    await send("Câu hai", 2);
+    expect(lastRequestBody()).toMatchObject({
+      conversation_id: CONVERSATION_ID,
+      history: [],
+    });
+    expect(
+      await screen.findByText("Cuộc trò chuyện không còn."),
+    ).toBeInTheDocument();
+
+    await send("Câu hai", 3);
+    expect(lastRequestBody()).not.toHaveProperty("conversation_id");
+  });
 });
 
 describe("answer card terminal", () => {

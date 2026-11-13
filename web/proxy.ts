@@ -59,6 +59,7 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const inAuth = path === "/auth" || path.startsWith("/auth/");
   const inAdmin = path === "/admin" || path.startsWith("/admin/");
+  const inAccount = path === ROUTES.account || path.startsWith(`${ROUTES.account}/`);
 
   if (!claims) {
     if (hadSessionCookie && !inAuth) {
@@ -69,6 +70,7 @@ export async function proxy(request: NextRequest) {
       return res;
     }
     if (inAdmin) return redirect(ROUTES.login);
+    if (inAccount) return redirect(`${ROUTES.login}?next=${encodeURIComponent(ROUTES.account)}`);
     return response;
   }
 

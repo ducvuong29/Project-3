@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { Toaster } from "sonner";
+
+import { ChangePasswordForm } from "@/components/account/change-password-form";
+import { HistorySection } from "@/components/account/history-section";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+import { Card } from "@/components/ui/card";
+import { ROUTES } from "@/lib/auth/strings";
+import { getServerSupabase } from "@/lib/supabase/server";
+import { ACCOUNT } from "@/lib/strings";
+
+export const metadata: Metadata = { title: ACCOUNT.title };
+
+// Per-request even without env at build time, or the redirect would be baked in.
+export const dynamic = "force-dynamic";
+
+// proxy.ts redirects guests first; this re-checks the session claims.
+export default async function AccountPage() {
+  const supabase = await getServerSupabase();
+  if (!supabase) redirect(ROUTES.login);
+
+  let claims: { email?: unknown } | null = null;
+  try {
+    const { data } = await supabase.auth.getClaims();
+    claims = data?.claims ?? null;
+  } catch {
+    claims = null;
+  }
+  if (!claims) redirect(ROUTES.login);
+  const email = typeof claims.email === "string" ? claims.email : "";
+
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col gap-4 p-4">
+      <Link
+        href={ROUTES.home}
+        className="min-h-touch-target self-start py-2 text-body-sm underline underline-offset-4"
+      >
+        {ACCOUNT.back}
+      </Link>
+      <h1 className="text-display">{ACCOUNT.title}</h1>
+      <Card data-testid="account-panel" className="gap-8 rounded-2xl border-border bg-surface p-6">
+        <section aria-labelledby="email-heading" className="flex flex-col gap-2">
+          <h2 id="email-heading" className="text-lg font-semibold">
+            {ACCOUNT.emailHeading}
+          </h2>
+          <p className="text-body-sm break-all">{email}</p>
+          <p className="text-caption text-muted-foreground">{ACCOUNT.emailHelper}</p>
+        </section>
+        <section aria-labelledby="password-heading" className="flex flex-col gap-4">
+          <h2 id="password-heading" className="text-lg font-semibold">
+            {ACCOUNT.passwordHeading}
+          </h2>
+          <ChangePasswordForm email={email} />
+        </section>
+        <HistorySection />
+        <section aria-label={ACCOUNT.signOut} className="flex flex-col gap-4">
+          <SignOutButton />
+        </section>
+      </Card>
+      <Toaster />
+    </main>
+  );
+}

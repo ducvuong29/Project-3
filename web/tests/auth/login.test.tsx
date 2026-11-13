@@ -137,6 +137,13 @@ describe("G3 login outcomes", () => {
     expect(submit()).toHaveAttribute("aria-disabled", "true");
   });
 
+  it("a successful sign-in with next=/account goes to /account", async () => {
+    const { user } = await setup("next=%2Faccount");
+    getClaims.mockResolvedValue(claimsFor("user"));
+    await login(user);
+    expect(replace).toHaveBeenCalledWith("/account");
+  });
+
   it.each(["admin", "editor"])("%s without a draft goes to /admin", async (role) => {
     const { user } = await setup();
     getClaims.mockResolvedValue(claimsFor(role));
@@ -321,6 +328,11 @@ describe("G3 arrival", () => {
     expect(replace).toHaveBeenCalledTimes(1);
     expect(replace).toHaveBeenCalledWith("/");
     expect(status()).not.toHaveTextContent("Đăng nhập để tiếp tục câu hỏi của bạn.");
+  });
+
+  it("an existing session with next=/account goes to /account", async () => {
+    await setup("next=%2Faccount", { signedIn: "user" });
+    expect(replace).toHaveBeenCalledWith("/account");
   });
 
   it("a session without a notice or draft sends editors to /admin", async () => {

@@ -100,6 +100,7 @@ export const ADMIN = {
 
 export const ROUTES = {
   home: "/",
+  account: "/account",
   admin: "/admin",
   register: "/auth/register",
   verifyEmail: "/auth/verify-email",

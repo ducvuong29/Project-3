@@ -101,6 +101,17 @@ describe("proxy", () => {
     expect(location(res)).toBe("http://localhost:3000/auth/login");
   });
 
+  it("/account without a session redirects to login carrying the return path", async () => {
+    const res = await proxy(request("/account"));
+    expect(location(res)).toBe("http://localhost:3000/auth/login?next=%2Faccount");
+  });
+
+  it("/account with a session passes through", async () => {
+    getClaims.mockResolvedValue(claimsFor("user"));
+    const res = await proxy(request("/account", STALE));
+    expect(location(res)).toBeNull();
+  });
+
   it("role user on /admin redirects to /?notice=forbidden", async () => {
     getClaims.mockResolvedValue(claimsFor("user"));
     const res = await proxy(request("/admin/x", STALE));

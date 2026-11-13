@@ -52,7 +52,10 @@ export class AskContractError extends Error {
 // The product path sends only these fields. The contract's eval switches
 // (rung, eval_mode, question_date, debug, ...) are defaulted server-side and
 // are never sent from surface A.
-export type AskBody = Pick<AskRequest, "question" | "domain" | "history">;
+export type AskBody = Pick<
+  AskRequest,
+  "question" | "domain" | "history" | "conversation_id"
+>;
 
 export type AskOptions = {
   signal?: AbortSignal;

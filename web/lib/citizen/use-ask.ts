@@ -95,6 +95,9 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
   const mountedRef = useRef(true);
   const abortRef = useRef<AbortController | null>(null);
   const idRef = useRef(0);
+  // Server-minted id of this session's conversation; memory only, so a reload
+  // starts a new conversation.
+  const conversationIdRef = useRef<string | null>(null);
   const partsRef = useRef<AskEventParts["parts"]>([]);
   const claimsRef = useRef<AskEventClaim[]>([]);
   const gapsRef = useRef<AskEventGap[]>([]);
@@ -215,8 +218,13 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
         finishTurn();
         return;
       }
+      case "meta":
+        if (conversationIdRef.current === null && event.conversation_id) {
+          conversationIdRef.current = event.conversation_id;
+        }
+        return;
       default:
-        // meta and debug were validated, then ignored.
+        // debug was validated, then ignored.
         return;
     }
   }
@@ -249,7 +257,14 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     void (async () => {
       try {
         await ask(
-          { question, domain, history: [] },
+          {
+            question,
+            domain,
+            history: [],
+            ...(conversationIdRef.current
+              ? { conversation_id: conversationIdRef.current }
+              : {}),
+          },
           {
             signal: controller.signal,
             onOpen: () => {
@@ -289,6 +304,9 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
         if (error instanceof ApiNetworkError) {
           setStatus(CITIZEN_ASK.offline);
         } else if (error instanceof ApiEnvelopeError) {
+          if (error.code === "conversation_not_found") {
+            conversationIdRef.current = null;
+          }
           setStatus(error.message_vi);
         } else {
           setStatus(CITIZEN_ASK.sendFailed);

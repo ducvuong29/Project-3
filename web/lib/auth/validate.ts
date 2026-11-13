@@ -4,7 +4,7 @@ export type SignUpField = "email" | "password" | "confirm";
 export type SignUpIssue = { field: SignUpField; message: string };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MIN_PASSWORD_LENGTH = 8;
+export const MIN_PASSWORD_LENGTH = 8;
 
 export function normalizeEmail(value: string): string {
   return value.trim().toLowerCase();

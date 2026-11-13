@@ -15,6 +15,8 @@ const SOURCE_DIRS = [
   "app/admin",
   "components/admin",
   "components/citizen",
+  "app/account",
+  "components/account",
 ];
 
 function sourceFiles(target: string): string[] {

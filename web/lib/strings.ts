@@ -318,3 +318,42 @@ export const ANSWER_CARD = {
     "Sản phẩm giải thích quy định của pháp luật; sản phẩm không đánh giá hợp đồng hay thỏa thuận của bạn.",
   ],
 } as const;
+
+// Story 3.13b: G6 account panel, history deletion and password change.
+// Password field labels and errors reuse lib/auth/strings.ts.
+export const ACCOUNT = {
+  title: "Tài khoản",
+  back: "Quay lại hỏi đáp",
+  emailHeading: "Email",
+  emailHelper: "Email dùng để đăng nhập.",
+  passwordHeading: "Mật khẩu",
+  changePassword: "Đổi mật khẩu",
+  currentPassword: "Mật khẩu hiện tại",
+  newPassword: "Mật khẩu mới",
+  confirmPassword: "Nhập lại mật khẩu mới",
+  currentWrong: "Mật khẩu hiện tại không đúng",
+  savePassword: "Lưu mật khẩu",
+  passwordChanged: "Đã đổi mật khẩu.",
+  passwordFailed: "Chưa đổi được mật khẩu. Thử lại.",
+  historyHeading: "Lịch sử trò chuyện",
+  privacy: "Lịch sử của bạn chỉ bạn xem được. Bạn có thể xóa bất cứ lúc nào.",
+  logsNote:
+    "Khi bạn xóa lịch sử, nhật ký chấm điểm và gỡ lỗi liên quan cũng được xóa hoặc ẩn danh.",
+  deleteAll: "Xóa toàn bộ lịch sử trò chuyện",
+  deleteAllTitle: "Xóa toàn bộ lịch sử trò chuyện?",
+  deleteAllBody:
+    "Tất cả cuộc trò chuyện và câu trả lời sẽ bị xóa. Không thể hoàn tác.",
+  deleteAllConfirm: "Xóa toàn bộ",
+  deleteAllDone: "Đã xóa toàn bộ lịch sử trò chuyện.",
+  deleteAllFailed: "Chưa xóa được lịch sử. Thử lại.",
+  deleteOneTitle: "Xóa cuộc trò chuyện này?",
+  deleteOneBody: "Cuộc trò chuyện và các câu trả lời sẽ bị xóa. Không thể hoàn tác.",
+  deleteOneConfirm: "Xóa cuộc trò chuyện",
+  deleteOneDone: "Đã xóa cuộc trò chuyện.",
+  deleteOneLabel: (title: string) => `Xóa cuộc trò chuyện ${title}`,
+  empty: "Chưa có cuộc trò chuyện nào.",
+  loadFailed: "Không tải được lịch sử. Thử lại.",
+  retry: "Thử lại",
+  cancel: "Hủy",
+  signOut: "Đăng xuất",
+} as const;

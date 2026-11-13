@@ -182,7 +182,7 @@ describe("signed-in home", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("offers only sign-out in the avatar menu", async () => {
+  it("offers the account link and sign-out in the avatar menu", async () => {
     await renderSignedIn();
     const user = userEvent.setup();
     await user.click(
@@ -192,7 +192,10 @@ describe("signed-in home", () => {
     const item = await screen.findByRole("menuitem", {
       name: CITIZEN_HEADER.signOut,
     });
-    expect(screen.getAllByRole("menuitem")).toHaveLength(1);
+    expect(screen.getAllByRole("menuitem")).toHaveLength(2);
+    expect(
+      screen.getByRole("menuitem", { name: CITIZEN_HEADER.accountMenu }),
+    ).toHaveAttribute("href", "/account");
     await user.click(item);
 
     await waitFor(() =>

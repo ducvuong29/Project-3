@@ -27,7 +27,9 @@ export function safeReturnTo(value: unknown): string {
   return value;
 }
 
-export function landingFor(role: Role, draft: Draft | null): string {
+// `next` is the path a guard sent the visitor away from (?next= on the login URL).
+export function landingFor(role: Role, draft: Draft | null, next?: string | null): string {
   if (draft) return safeReturnTo(draft.returnTo);
+  if (next) return safeReturnTo(next);
   return role === "user" ? "/" : "/admin";
 }

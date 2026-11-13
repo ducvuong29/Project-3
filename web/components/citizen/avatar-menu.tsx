@@ -1,12 +1,13 @@
 "use client";
 
 import { LogOut, UserRound } from "lucide-react";
+import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
 
+import { ROUTES } from "@/lib/auth/strings";
 import { useSignOut } from "@/lib/auth/use-sign-out";
 import { CITIZEN_HEADER } from "@/lib/strings";
 
-// Story 3.13 adds the account item; 3.10a ships sign-out only.
 export function AvatarMenu() {
   const signOut = useSignOut();
 
@@ -27,6 +28,15 @@ export function AvatarMenu() {
           sideOffset={6}
           className="z-50 min-w-40 rounded-md border border-border bg-surface p-1 shadow-overlay"
         >
+          <DropdownMenu.Item
+            asChild
+            className="flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
+          >
+            <Link href={ROUTES.account}>
+              <UserRound aria-hidden="true" className="size-4" />
+              {CITIZEN_HEADER.accountMenu}
+            </Link>
+          </DropdownMenu.Item>
           <DropdownMenu.Item
             onSelect={() => void signOut()}
             className="flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"

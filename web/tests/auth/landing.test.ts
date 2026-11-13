@@ -64,3 +64,13 @@ describe("landingFor", () => {
     expect(landingFor("admin", null)).toBe("/admin");
   });
 });
+
+describe("landingFor next", () => {
+  it("uses a safe next path when there is no draft", () => {
+    expect(landingFor("user", null, "/account")).toBe("/account");
+  });
+  it("ignores an unsafe next and prefers the draft", () => {
+    expect(landingFor("user", null, "//evil.com")).toBe("/");
+    expect(landingFor("user", draft("/x"), "/account")).toBe("/x");
+  });
+});

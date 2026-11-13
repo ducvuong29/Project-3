@@ -34,6 +34,7 @@ export function LoginForm() {
     notices: params.getAll("notice"),
     error: params.get("error"),
     reason: params.get("reason"),
+    next: params.get("next"),
   });
 
   const [email, setEmail] = useState("");
@@ -70,7 +71,7 @@ export function LoginForm() {
 
   useEffect(() => {
     let cancelled = false;
-    const { notices, error, reason } = arrivalRef.current;
+    const { notices, error, reason, next } = arrivalRef.current;
     async function arrive() {
       let claims: unknown = null;
       try {
@@ -83,7 +84,7 @@ export function LoginForm() {
       const draft = readDraft();
       if (claims) {
         setSession("present");
-        const landing = landingFor(roleFromClaims(claims), draft);
+        const landing = landingFor(roleFromClaims(claims), draft, next);
         if (notices.includes("confirmed")) {
           timerRef.current = setTimeout(() => go(landing), CONFIRMED_REDIRECT_MS);
         } else {
@@ -146,7 +147,7 @@ export function LoginForm() {
         } catch {
           // No readable claims: the role defaults to user.
         }
-        go(landingFor(roleFromClaims(claims), readDraft()));
+        go(landingFor(roleFromClaims(claims), readDraft(), arrivalRef.current.next));
         return; // stay pending while navigating
       }
       if (error.code === "email_not_confirmed") setAlert("unconfirmed");
