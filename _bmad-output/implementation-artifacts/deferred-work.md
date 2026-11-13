@@ -320,3 +320,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-11a-answer-card-trust-states-gap-exception.md`
   summary: Dedupe `dropped_parts` in `api/rag/stages/compose.py` so a Part with several dropped claims emits one `claim_dropped` gap, not one identical gap per dropped claim.
   evidence: Spec review F3 (2026-11-13): `compose.py:91-92` appends the part id per dropped claim and `:100-101` emits a gap per entry; owner chose to render as received in 3.11a and fix the backend later.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-12a-article-route-signed-pdf-clause-span.md`
+  summary: Story 3.12b — web citation chips as controls plus source viewer (≥1280 source column, 1024–1279 overlay, <1024 bottom sheet), clause highlight, PDF 403 refetch, deleted/loading/error states, stale-request abort.
+  evidence: Owner split Story 3.12 on 2026-11-13 into 3.12a (backend article route + contract) and 3.12b (web), following the 3.10/3.11 pattern; 3.12b consumes the 3.12a contract.

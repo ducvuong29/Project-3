@@ -54,6 +54,7 @@ EVAL_KEY = "route-inventory-eval-key"
 EXPECTED_ROUTES = {
     ("GET", "/healthz"),
     ("GET", "/v1/domains"),
+    ("GET", "/v1/articles/{chunk_id}"),
     ("POST", "/v1/documents/upload-url"),
     ("POST", "/v1/documents"),
     ("GET", "/v1/documents/check"),
@@ -254,6 +255,7 @@ def _probes() -> list[Probe]:
         Probe("GET", "/v1/domains", _AuditConn([
             ("SELECT max(built_at) FROM public.corpus_versions", [(NOW,)]),
         ])),
+        Probe("GET", "/v1/articles/{chunk_id}", _AuditConn(), url=f"/v1/articles/{JOB_ID}"),
         Probe("POST", "/v1/documents/upload-url", _AuditConn(), body=UPLOAD_BODY),
         Probe("POST", "/v1/documents/upload-url", _AuditConn(), body=UPLOAD_BODY,
               quota=FakeStorageQuota(full=True)),

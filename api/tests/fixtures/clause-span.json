@@ -1,0 +1,34 @@
+[
+  {
+    "name": "valid",
+    "text": "Điều 81. Việc trông nom, chăm sóc, nuôi dưỡng, giáo dục con sau khi ly hôn 1. Sau khi ly hôn, cha mẹ vẫn có quyền. 2. Vợ, chồng thỏa thuận về con. 3. Con dưới 36 tháng tuổi được giao cho mẹ.",
+    "clause_id": "k2",
+    "start_char": 115,
+    "end_char": 147,
+    "valid": true
+  },
+  {
+    "name": "out_of_range",
+    "text": "Điều 81. Việc trông nom, chăm sóc, nuôi dưỡng, giáo dục con sau khi ly hôn 1. Sau khi ly hôn, cha mẹ vẫn có quyền. 2. Vợ, chồng thỏa thuận về con. 3. Con dưới 36 tháng tuổi được giao cho mẹ.",
+    "clause_id": "k3",
+    "start_char": 147,
+    "end_char": 200,
+    "valid": false
+  },
+  {
+    "name": "reversed",
+    "text": "Điều 81. Việc trông nom, chăm sóc, nuôi dưỡng, giáo dục con sau khi ly hôn 1. Sau khi ly hôn, cha mẹ vẫn có quyền. 2. Vợ, chồng thỏa thuận về con. 3. Con dưới 36 tháng tuổi được giao cho mẹ.",
+    "clause_id": "k2",
+    "start_char": 147,
+    "end_char": 115,
+    "valid": false
+  },
+  {
+    "name": "zero_length",
+    "text": "Điều 81. Việc trông nom, chăm sóc, nuôi dưỡng, giáo dục con sau khi ly hôn 1. Sau khi ly hôn, cha mẹ vẫn có quyền. 2. Vợ, chồng thỏa thuận về con. 3. Con dưới 36 tháng tuổi được giao cho mẹ.",
+    "clause_id": "k2",
+    "start_char": 5,
+    "end_char": 5,
+    "valid": false
+  }
+]

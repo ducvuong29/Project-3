@@ -93,3 +93,20 @@ class SupabaseObjectStore:
         if not url:
             raise ObjectStoreUnavailable("storage returned no signed upload url")
         return str(url)
+
+    def signed_download_url(self, path: str, *, expires_seconds: int) -> str:
+        with _mapped_errors():
+            result = self._bucket.create_signed_url(path, expires_seconds)
+        url = None
+        if isinstance(result, dict):
+            url = result.get("signedURL") or result.get("signedUrl") or result.get("signed_url")
+        if not url:
+            raise ObjectStoreUnavailable("storage returned no signed download url")
+        url = str(url)
+        if url.startswith("/"):
+            # storage3 normally returns an absolute URL; a relative one needs the storage base.
+            base = getattr(self._bucket, "_base_url", None)
+            if base is None:
+                raise ObjectStoreUnavailable("storage returned a relative signed url without a base")
+            url = str(base).rstrip("/") + url
+        return url

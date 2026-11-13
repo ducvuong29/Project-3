@@ -326,6 +326,7 @@ def _citation(chunk: HydratedChunk, clause: str | None = None, source: CitationS
         article_id=article_id,
         doc_number=chunk.law_id,
         effective_date=chunk.effective_date,
+        expiry_date=chunk.expiry_date,
         display=short,
         display_accessible=accessible,
         clause=clause,

@@ -309,6 +309,11 @@ class ObjectStore(Protocol):
         server-configured and cannot be shortened per request, so the caller must also
         enforce the window. Raises :class:`ObjectStoreUnavailable` on a store error."""
 
+    def signed_download_url(self, path: str, *, expires_seconds: int) -> str:
+        """A signed GET URL for the object, valid for ``expires_seconds`` (Story 3.12a).
+
+        Raises :class:`ObjectStoreUnavailable` on a store error."""
+
 
 class StorageQuota(Protocol):
     def is_full(self) -> bool:

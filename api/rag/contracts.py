@@ -51,6 +51,7 @@ from pydantic import (
     TypeAdapter,
     ValidationError,
     field_validator,
+    model_validator,
 )
 
 from .effective import EffectiveStatus
@@ -197,6 +198,8 @@ class ApiErrorCode(StrEnum):
     corpus_mismatch = "corpus_mismatch"
     # Story 3.9b conversation lock (additive; SCHEMA_VERSION stays 3).
     conversation_busy = "conversation_busy"
+    # Story 3.12a article route (additive; SCHEMA_VERSION unchanged).
+    article_not_found = "article_not_found"
 
 
 class ApiError(_Model):
@@ -415,10 +418,43 @@ class Citation(_Model):
     clause: NfcStr | None = None
     doc_number: NfcStr
     effective_date: date
+    expiry_date: date | None = None
     display: NfcStr
     display_accessible: NfcStr | None = None
     version_note: NfcStr | None = None
     source: CitationSource = CitationSource.checker
+
+
+class ClauseSpan(_Model):
+    """Where a Khoan sits in the returned Article ``text`` (Unicode code points, NFC)."""
+
+    clause_id: NfcStr
+    start_char: int = Field(ge=0)
+    end_char: int
+
+    @model_validator(mode="after")
+    def _non_empty(self) -> "ClauseSpan":
+        if self.end_char <= self.start_char:
+            raise ValueError("end_char must be greater than start_char")
+        return self
+
+
+class ArticleResponse(_Model):
+    """``GET /v1/articles/{chunk_id}``: the cited Article, its status today and the source PDF."""
+
+    chunk_id: UUID
+    doc_id: UUID
+    law_id: NfcStr
+    article_ids: list[NfcStr]
+    article_title: NfcStr
+    doc_number: NfcStr
+    title_vi: NfcStr
+    effective_date: date
+    expiry_date: date | None = None
+    effective_status: EffectiveStatus
+    text: NfcStr
+    clause_span: ClauseSpan | None = None
+    pdf_url: str
 
 
 class TrustSummary(_Model):

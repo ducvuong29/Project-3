@@ -399,6 +399,8 @@ EXPECTED_COMPONENTS = {
     # Story 2.6b read/delete routes and the public domain catalogue.
     "EffectiveStatus", "DocumentSummary", "DocumentListResponse", "DocumentDetail",
     "SearchCheckSummary", "JobStatusResponse", "DomainOption", "DomainsResponse",
+    # Story 3.12a article route.
+    "ClauseSpan", "ArticleResponse",
     "HTTPValidationError", "ValidationError",
 }
 

@@ -24,6 +24,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/articles/{chunk_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Article
+         * @description A cited Article with its status today, the highlighted Khoan span and a signed PDF URL.
+         */
+        get: operations["get_article_v1_articles__chunk_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ask": {
         parameters: {
             query?: never;
@@ -178,6 +198,45 @@ export interface components {
          * @enum {string}
          */
         AnswerStatus: "fully" | "partial" | "refused";
+        /**
+         * ArticleResponse
+         * @description ``GET /v1/articles/{chunk_id}``: the cited Article, its status today and the source PDF.
+         */
+        ArticleResponse: {
+            /** Article Ids */
+            article_ids: string[];
+            /** Article Title */
+            article_title: string;
+            /**
+             * Chunk Id
+             * Format: uuid
+             */
+            chunk_id: string;
+            clause_span?: components["schemas"]["ClauseSpan"] | null;
+            /**
+             * Doc Id
+             * Format: uuid
+             */
+            doc_id: string;
+            /** Doc Number */
+            doc_number: string;
+            /**
+             * Effective Date
+             * Format: date
+             */
+            effective_date: string;
+            effective_status: components["schemas"]["EffectiveStatus"];
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Law Id */
+            law_id: string;
+            /** Pdf Url */
+            pdf_url: string;
+            /** Text */
+            text: string;
+            /** Title Vi */
+            title_vi: string;
+        };
         /**
          * AskEvent
          * @description Any stream event, discriminated on ``type``.
@@ -544,6 +603,11 @@ export interface components {
              * Format: date
              */
             effective_date: string;
+            /**
+             * Expiry Date
+             * @default null
+             */
+            expiry_date: string | null;
             /** Law Id */
             law_id: string;
             /** @default checker */
@@ -564,6 +628,18 @@ export interface components {
          * @enum {string}
          */
         ClaimKind: "answer" | "exception";
+        /**
+         * ClauseSpan
+         * @description Where a Khoan sits in the returned Article ``text`` (Unicode code points, NFC).
+         */
+        ClauseSpan: {
+            /** Clause Id */
+            clause_id: string;
+            /** End Char */
+            end_char: number;
+            /** Start Char */
+            start_char: number;
+        };
         /** DebugChunk */
         DebugChunk: {
             /** Article Ids */
@@ -1089,6 +1165,7 @@ export interface components {
     pathItems: never;
 }
 export type AnswerStatus = components['schemas']['AnswerStatus'];
+export type ArticleResponse = components['schemas']['ArticleResponse'];
 export type AskEvent = components['schemas']['AskEvent'];
 export type AskEventClaim = components['schemas']['AskEventClaim'];
 export type AskEventClarify = components['schemas']['AskEventClarify'];
@@ -1104,6 +1181,7 @@ export type AskRequest = components['schemas']['AskRequest'];
 export type Citation = components['schemas']['Citation'];
 export type CitationSource = components['schemas']['CitationSource'];
 export type ClaimKind = components['schemas']['ClaimKind'];
+export type ClauseSpan = components['schemas']['ClauseSpan'];
 export type DebugChunk = components['schemas']['DebugChunk'];
 export type DocumentCreateRequest = components['schemas']['DocumentCreateRequest'];
 export type DocumentCreateResponse = components['schemas']['DocumentCreateResponse'];
@@ -1159,6 +1237,39 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+        };
+    };
+    get_article_v1_articles__chunk_id__get: {
+        parameters: {
+            query?: {
+                clause?: string | null;
+            };
+            header?: never;
+            path: {
+                chunk_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArticleResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

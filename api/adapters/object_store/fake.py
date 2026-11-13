@@ -17,6 +17,7 @@ class FakeObjectStore:
         self.contents: dict[str, bytes] = dict(contents or {})
         self.removed: list[str] = []
         self.signed_urls: list[tuple[str, int]] = []
+        self.signed_downloads: list[tuple[str, int]] = []
 
     def list(self, prefix: str) -> list[StoredObject]:
         folder = prefix.strip("/") + "/"
@@ -47,3 +48,7 @@ class FakeObjectStore:
     def signed_upload_url(self, path: str, *, expires_seconds: int) -> str:
         self.signed_urls.append((path, expires_seconds))
         return f"https://fake.storage/{path}?token=fake-{expires_seconds}"
+
+    def signed_download_url(self, path: str, *, expires_seconds: int) -> str:
+        self.signed_downloads.append((path, expires_seconds))
+        return f"https://fake.storage/sign/{path}?token=dl-{expires_seconds}"

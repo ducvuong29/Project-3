@@ -10,6 +10,98 @@
         "title": "AnswerStatus",
         "type": "string"
       },
+      "ArticleResponse": {
+        "additionalProperties": false,
+        "description": "``GET /v1/articles/{chunk_id}``: the cited Article, its status today and the source PDF.",
+        "properties": {
+          "article_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Article Ids",
+            "type": "array"
+          },
+          "article_title": {
+            "title": "Article Title",
+            "type": "string"
+          },
+          "chunk_id": {
+            "format": "uuid",
+            "title": "Chunk Id",
+            "type": "string"
+          },
+          "clause_span": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClauseSpan"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "format": "uuid",
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "doc_number": {
+            "title": "Doc Number",
+            "type": "string"
+          },
+          "effective_date": {
+            "format": "date",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "effective_status": {
+            "$ref": "#/components/schemas/EffectiveStatus"
+          },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Date"
+          },
+          "law_id": {
+            "title": "Law Id",
+            "type": "string"
+          },
+          "pdf_url": {
+            "title": "Pdf Url",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "title_vi": {
+            "title": "Title Vi",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chunk_id",
+          "doc_id",
+          "law_id",
+          "article_ids",
+          "article_title",
+          "doc_number",
+          "title_vi",
+          "effective_date",
+          "effective_status",
+          "text",
+          "pdf_url"
+        ],
+        "title": "ArticleResponse",
+        "type": "object"
+      },
       "AskEvent": {
         "description": "Any stream event, discriminated on ``type``.",
         "discriminator": {
@@ -810,6 +902,19 @@
             "title": "Effective Date",
             "type": "string"
           },
+          "expiry_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Expiry Date"
+          },
           "law_id": {
             "title": "Law Id",
             "type": "string"
@@ -858,6 +963,32 @@
         ],
         "title": "ClaimKind",
         "type": "string"
+      },
+      "ClauseSpan": {
+        "additionalProperties": false,
+        "description": "Where a Khoan sits in the returned Article ``text`` (Unicode code points, NFC).",
+        "properties": {
+          "clause_id": {
+            "title": "Clause Id",
+            "type": "string"
+          },
+          "end_char": {
+            "title": "End Char",
+            "type": "integer"
+          },
+          "start_char": {
+            "minimum": 0.0,
+            "title": "Start Char",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "clause_id",
+          "start_char",
+          "end_char"
+        ],
+        "title": "ClauseSpan",
+        "type": "object"
       },
       "DebugChunk": {
         "additionalProperties": false,
@@ -2237,6 +2368,66 @@
         "summary": "Healthz",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/v1/articles/{chunk_id}": {
+      "get": {
+        "description": "A cited Article with its status today, the highlighted Khoan span and a signed PDF URL.",
+        "operationId": "get_article_v1_articles__chunk_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "chunk_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Chunk Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "clause",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Clause"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArticleResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Article",
+        "tags": [
+          "articles"
         ]
       }
     },

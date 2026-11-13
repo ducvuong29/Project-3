@@ -67,6 +67,8 @@ MESSAGES_VI: dict[ApiErrorCode, str] = {
     ApiErrorCode.corpus_mismatch: "Phiên bản dữ liệu này chưa được hỗ trợ.",
     # Story 3.9b: exact copy pinned by the frozen Always clause; do not reword.
     ApiErrorCode.conversation_busy: "Đang xử lý câu trả lời trước",
+    # Story 3.12a: UX-approved copy (EXPERIENCE.md); shown for any article 404.
+    ApiErrorCode.article_not_found: "Tài liệu đã bị xóa.",
 }
 
 

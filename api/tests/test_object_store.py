@@ -185,3 +185,41 @@ def test_connect_builds_the_client_with_url_key_then_selects_the_bucket(monkeypa
     assert calls == [("create_client", "https://abc.supabase.co", "service-key"), ("from_", "my-bucket")]
     store.remove(["documents/a.pdf"])
     assert bucket.removed == [["documents/a.pdf"]]
+
+
+class SignedBucket:
+    """A bucket whose ``create_signed_url`` returns a chosen payload."""
+
+    def __init__(self, result):
+        self.result, self.calls = result, []
+
+    def create_signed_url(self, path, expires_in):
+        self.calls.append((path, expires_in))
+        return self.result
+
+
+@pytest.mark.parametrize("key", ["signedURL", "signedUrl", "signed_url"])
+def test_signed_download_url_reads_each_key_shape(key):
+    bucket = SignedBucket({key: "https://abc.supabase.co/storage/v1/object/sign/b/x.pdf?token=t"})
+    url = SupabaseObjectStore(bucket).signed_download_url("documents/x.pdf", expires_seconds=300)
+    assert url == "https://abc.supabase.co/storage/v1/object/sign/b/x.pdf?token=t"
+    assert bucket.calls == [("documents/x.pdf", 300)]
+
+
+def test_signed_download_url_prefixes_the_base_for_a_relative_path():
+    bucket = SignedBucket({"signedURL": "/object/sign/b/x.pdf?token=t"})
+    bucket._base_url = "https://abc.supabase.co/storage/v1/"
+    url = SupabaseObjectStore(bucket).signed_download_url("documents/x.pdf", expires_seconds=300)
+    assert url == "https://abc.supabase.co/storage/v1/object/sign/b/x.pdf?token=t"
+
+
+def test_signed_download_url_without_a_url_or_on_error_is_unavailable():
+    with pytest.raises(ObjectStoreUnavailable):
+        SupabaseObjectStore(SignedBucket({"signedURL": None})).signed_download_url("p", expires_seconds=300)
+
+    class Boom:
+        def create_signed_url(self, path, expires_in):
+            raise StorageApiError("down", "Unavailable", 503)
+
+    with pytest.raises(ObjectStoreUnavailable):
+        SupabaseObjectStore(Boom()).signed_download_url("p", expires_seconds=300)

@@ -36,3 +36,16 @@ def test_law_id_year_overrides_mismatched_title_year():
 def test_title_year_is_fallback_when_law_id_has_no_year():
     chunk = make_chunk(title_vi="Luật Hôn nhân và gia đình 2014", law_id="UNKNOWN")
     assert format_citation(chunk, chunk, None)[0] == "Điều 1 · Luật HNGĐ 2014"
+
+
+def test_pipeline_citation_carries_the_documents_expiry_date():
+    from datetime import date
+    from dataclasses import replace
+
+    from rag.pipeline import _citation
+    from test_pipeline import make_chunk
+
+    open_ended = make_chunk()
+    assert _citation(open_ended).expiry_date is None
+    expired = replace(open_ended, expiry_date=date(2025, 12, 31))
+    assert _citation(expired).expiry_date == date(2025, 12, 31)
