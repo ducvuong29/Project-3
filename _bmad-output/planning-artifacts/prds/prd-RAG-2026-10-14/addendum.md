@@ -403,6 +403,8 @@ Savings, largest first: stage cache (≈ 11.7 USD), DeepSeek off-peak (≈ 10.6)
 
 - **2026-10-30 (c) — V1a, V1b and V2 removed** (owner decision; PRD §14, `sprint-change-proposal-2026-10-30-b.md`). §A1/A2: V2 wording points to V3. §C: reporting-protocol note, token-budget bullet (V0 and V3), feature switch-on (V3), feature-off run struck, ladder rows V1a/V1b/V2 removed and folded into the V3 row. §E4: cadence row. §E5: configuration note. This supersedes the "Dev retrieval-only diagnostic" wording of the entry below.
 
+- **2026-11-13 — self-service account deletion cut** (owner decision, Story 3.13a; PRD §14). §A: the conversation routes are list, get one, page messages, delete one and delete all; asks create conversations (`ask` appends each completed turn), there is no `POST /conversations`, no account-deletion route and no Supabase Auth admin call from the API. Deleting history anonymizes the matching `pipeline_log` rows (`question`, `user_id` null; `request_id` kept).
+
 - **2026-10-30 (b) — grading by an AI judge calibrated by the author** (owner decision; PRD §14, `sprint-change-proposal-2026-10-30-grading.md`). §B: graders row rewritten (two graders, kappa threshold assumption). §E2: SM-1 denominator, key-fact disagreement rule, grading tool (calibration sample, `human:vuong`, no human–human kappa), sample-size rule. §E4: weekly regression row. The second human grader is removed.
 
 - **2026-10-30 — evaluation protocol reduced to four comparison points** (owner decision; PRD §14, `sprint-change-proposal-2026-10-30.md`). §A2: `V2_syl` and its comparison removed. §C: reporting-protocol note, V1a and V2 rows, comparison pairs. §E4: cadence row. §E5: configuration count superseded, budget not recomputed. Removed: B2, `V2_syl`, `V1a_nofeat`.

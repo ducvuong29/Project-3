@@ -16,9 +16,12 @@ from adapters.llm.fake import FakeChecker
 from adapters.rerank.fake import FakeReranker
 
 import re
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any
+from uuid import UUID
 
 import pytest
 from fastapi import FastAPI
@@ -30,6 +33,7 @@ from adapters.object_store.fake import FakeObjectStore
 from adapters.storage_quota.fake import FakeStorageQuota
 from app.deps.ask import AskServices, get_ask_services
 from app.deps.auth import JwtVerifier
+from app.deps.conversations import get_conversations_conn
 from app.deps.services import Services, get_services
 from app.main import create_app
 from config.settings import load_settings
@@ -49,6 +53,7 @@ from test_pipeline import (
 from test_upload import DATA, DOC_ID, HASH, JOB_ID, NOW, PATH, SIZE, make_row
 
 EVAL_KEY = "route-inventory-eval-key"
+CONVERSATION_ID = UUID("22222222-2222-2222-2222-222222222222")
 
 # The whole app the API actually serves: ``contract_docs`` is not mounted.
 EXPECTED_ROUTES = {
@@ -63,6 +68,11 @@ EXPECTED_ROUTES = {
     ("GET", "/v1/jobs/{job_id}"),
     ("DELETE", "/v1/documents/{doc_id}"),
     ("POST", "/v1/ask"),
+    ("GET", "/v1/conversations"),
+    ("DELETE", "/v1/conversations"),
+    ("GET", "/v1/conversations/{conversation_id}"),
+    ("GET", "/v1/conversations/{conversation_id}/messages"),
+    ("DELETE", "/v1/conversations/{conversation_id}"),
 }
 ALLOWED_CORPUS_WRITERS = {("POST", "/v1/documents"), ("DELETE", "/v1/documents/{doc_id}")}
 
@@ -141,11 +151,19 @@ class _AuditConn:
             return _Result([(params[1],)])
         if statement.startswith("DELETE FROM public.documents WHERE doc_id"):
             return _Result([(params[0],)])
+        if statement.startswith(
+            ("INSERT INTO public.conversations", "UPDATE public.conversations")
+        ):
+            return _Result([(params[0],)])
         if statement.startswith("INSERT INTO public.doc_events"):
             return _Result()
         if statement.startswith("INSERT INTO public.ingest_jobs"):
             return _Result([(JOB_ID,)])
         return _Result()
+
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        yield
 
     def commit(self) -> None:
         self.commits += 1
@@ -246,6 +264,32 @@ def _ask_probe() -> Probe:
     )
 
 
+def _conversation_probes() -> list[Probe]:
+    summary = (CONVERSATION_ID, "Thời hiệu khởi kiện là bao lâu?", NOW, NOW, "fully")
+    listing = "SELECT c.conversation_id"
+    owns = "SELECT 1 FROM public.conversations WHERE conversation_id"
+    one = f"/v1/conversations/{CONVERSATION_ID}"
+    return [
+        Probe("GET", "/v1/conversations", _AuditConn([(listing, [summary])])),
+        Probe("GET", "/v1/conversations", _AuditConn([(listing, [])])),
+        Probe("DELETE", "/v1/conversations", _AuditConn()),
+        Probe("GET", "/v1/conversations/{conversation_id}",
+              _AuditConn([(listing, [summary])]), url=one),
+        Probe("GET", "/v1/conversations/{conversation_id}",
+              _AuditConn([(listing, [])]), url=one),
+        Probe("GET", "/v1/conversations/{conversation_id}/messages",
+              _AuditConn([(owns, [(1,)]), ("SELECT message_id, role", [])]), url=one + "/messages"),
+        Probe("GET", "/v1/conversations/{conversation_id}/messages",
+              _AuditConn([(owns, [])]), url=one + "/messages"),
+        Probe("DELETE", "/v1/conversations/{conversation_id}",
+              _AuditConn([("DELETE FROM public.conversations WHERE conversation_id",
+                           [(CONVERSATION_ID,)])]), url=one),
+        Probe("DELETE", "/v1/conversations/{conversation_id}",
+              _AuditConn([("DELETE FROM public.conversations WHERE conversation_id", [])]),
+              url=one),
+    ]
+
+
 def _probes() -> list[Probe]:
     upload_row = make_row()
     mismatch_row = make_row(content_hash="0" * 64)
@@ -292,6 +336,7 @@ def _probes() -> list[Probe]:
         Probe("DELETE", "/v1/documents/{doc_id}", _AuditConn(frozen=True),
               url=f"/v1/documents/{DOC_ID}", index=_Index()),
         _ask_probe(),
+        *_conversation_probes(),
     ]
 
 
@@ -343,6 +388,7 @@ def audit() -> dict[tuple[str, str], list[str]]:
     app = _app()
     holder: dict[str, Any] = {}
     app.dependency_overrides[get_services] = lambda: holder["services"]
+    app.dependency_overrides[get_conversations_conn] = lambda: holder["conn"]
     app.dependency_overrides[get_ask_services] = lambda: holder["ask_factory"]
     token = with_role("admin")
     by_route: dict[tuple[str, str], list[str]] = {}
@@ -359,6 +405,7 @@ def audit() -> dict[tuple[str, str], list[str]]:
                 app_env="test",
             )
             holder["ask_factory"] = _ask_factory(probe.ask)
+            holder["conn"] = probe.conn
             response = _call(client, probe, token)
             assert response.status_code not in (401, 403), (probe.method, probe.route)
             by_route.setdefault((probe.method, probe.route), []).extend(probe.conn.executed)

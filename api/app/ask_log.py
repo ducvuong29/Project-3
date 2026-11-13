@@ -10,6 +10,9 @@ and writes exactly one row on the per-request psycopg connection:
   one row: ``error_code="client_disconnected"`` when the stream was abandoned
   before its terminal, or ``"internal"`` when the event iterator raised after
   buffering (``logged_frames`` calls :meth:`AskLogWriter.mark_internal`).
+- ``write_completed`` also appends the turn to ``conversations``/``messages`` and
+  backfills ``message_id`` (Story 3.13a), in one transaction with the INSERT; a vanished
+  conversation skips the append only, any other failure rolls the row back too.
 - A failed ``write_completed`` INSERT is terminal for the writer: the client
   already receives the synthetic ``error{internal,retryable:true}``, and
   ``finalize`` must not retry — it writes no row (the frozen "log write fails →
@@ -30,6 +33,7 @@ from uuid import UUID
 
 from psycopg.types.json import Jsonb
 
+from app.conversations import anonymize_request, append_turn, build_assistant_turn
 from rag.contracts import _TERMINALS, SCHEMA_VERSION, ApiErrorCode, AskEventError, ErrorCode
 from rag.messages_vi import MESSAGES_VI
 from rag.pipeline import PipelineEnv, PipelineResult, PipelineRun
@@ -128,12 +132,39 @@ class AskLogWriter:
     def write_completed(self, result: PipelineResult) -> None:
         """Insert the completed row; a failure settles the writer with no row."""
         try:
-            self._insert(result, usage=_usage(result))
+            with self._conn.transaction():
+                self._insert(result, usage=_usage(result))
+                self._append_turn()
         except BaseException:
             logger.exception("pipeline_log: insert failed; the ask is not logged")
             raise
         finally:
             self._settled = True
+
+    def _append_turn(self) -> None:
+        """Append the completed turn to the caller's history and backfill ``message_id``.
+
+        A conversation deleted mid-ask is skipped (logged, never surfaced); any other
+        failure propagates and fails the ask like a failed log write.
+        """
+        user_id = _user_uuid(self._user_id)
+        if user_id is None or self._terminal is None:
+            return
+        ask = self._ask
+        appended = append_turn(
+            self._conn,
+            user_id=user_id,
+            conversation_id=ask.conversation_id,
+            is_new=ask.conversation_is_new,
+            title=ask.question,
+            request_id=self._env.request_id,
+            question=ask.question,
+            assistant=build_assistant_turn(self._terminal, self._claims, self._gaps),
+        )
+        if not appended:
+            logger.warning("ask append skipped: conversation_not_found")
+            # The delete's anonymization already ran; this row was inserted after it.
+            anonymize_request(self._conn, self._env.request_id)
 
     def mark_internal(self) -> None:
         """Record that the event iterator raised after buffering (an internal row)."""
@@ -174,7 +205,7 @@ class AskLogWriter:
             env.request_id,
             _user_uuid(self._user_id),
             ask.conversation_id,
-            None,  # message_id: conversations/messages are Story 3.13
+            None,  # message_id: backfilled by the history append (Story 3.13a)
             ask.question,
             ask.rung.value,
             env.config_hash,

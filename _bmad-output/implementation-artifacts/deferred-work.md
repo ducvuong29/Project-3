@@ -328,3 +328,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-12b-citation-chips-source-viewer.md`
   summary: At >=1280px the sticky source aside (`sticky top-0 h-svh`) sits below the non-sticky page header, so at page top its bottom (PDF action) is header-height below the fold until the page scrolls.
   evidence: Review R20 (3.12b); `web/components/citizen/source-column.tsx` uses `h-svh` while `page-header.tsx` is not sticky; a header-height token or `calc(100svh - header)` is needed — fold into 3.14 responsive pass.
+
+- source_spec: none
+  summary: Story 3.13b — web G6 account panel (email read-only, change-password form, sign out, history privacy line, delete-conversation / delete-all-history confirm dialogs (account deletion cut by owner 2026-11-13), avatar enable) consuming the 3.13a conversation and account APIs.
+  evidence: Split from story 3.13 at bmad-build step 1 (owner choice 2026-11-13); 3.13a ships the backend persistence/RLS/deletion APIs first because the UI depends on them.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-13a-conversations-persistence-rls-deletion-api.md`
+  summary: History deletion anonymizes only `pipeline_log.question`/`user_id`; `parts` (sub-questions derived from the user's question), `claims` and `gaps` keep conversation-derived text — owner to decide whether anonymization should also null those columns.
+  evidence: Review R6 (3.13a); `0010_pipeline_log.sql` stores `parts/claims/gaps` jsonb; the frozen intent and epics AC define anonymization as question/user_id null with request_id kept, so widening it needs an owner decision (Epic 4 reads these columns).

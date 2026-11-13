@@ -43,6 +43,7 @@ ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profil
     "0004_hook_fail_closed_ledger_rls.sql", "0005_corpus_schema.sql",
     "0006_ingest_jobs_doc_events.sql", "0007_doc_search_checks.sql",
     "0008_domains.sql", "0009_upload_urls.sql", "0010_pipeline_log.sql",
+    "0011_conversations_messages.sql",
 ]
 
 
@@ -56,6 +57,10 @@ CREATE TABLE IF NOT EXISTS auth.users (
 DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN CREATE ROLE supabase_auth_admin NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
+$$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+GRANT USAGE ON SCHEMA auth TO authenticated, anon;
+GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated, anon;
 """
 
 
@@ -120,7 +125,8 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0008_domains.sql" in first.stdout
     assert "applied 0009_upload_urls.sql" in first.stdout
     assert "applied 0010_pipeline_log.sql" in first.stdout
-    assert "applied 10 migration(s)" in first.stdout
+    assert "applied 0011_conversations_messages.sql" in first.stdout
+    assert "applied 11 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)
@@ -436,7 +442,7 @@ PIPELINE_LOG_COLUMNS = [
     ("user_id", "uuid", "YES", None),
     ("conversation_id", "uuid", "NO", None),
     ("message_id", "uuid", "YES", None),
-    ("question", "text", "NO", None),
+    ("question", "text", "YES", None),
     ("rung", "text", "NO", None),
     ("config_hash", "text", "NO", None),
     ("git_commit", "text", "NO", None),
@@ -495,7 +501,7 @@ def test_pipeline_log_request_id_is_the_primary_key_and_created_at_is_indexed(
         "AND indexname = 'pipeline_log_created_at_idx'"
     ).fetchone()
     assert index is not None and "(created_at)" in index[0]
-    # The frozen AC: deliberately no FK to conversations/messages (Story 3.13).
+    # Still no FK in 0011: a log row outlives its message and is anonymized, not deleted.
     foreign_keys = conn.execute(
         "SELECT count(*) FROM pg_constraint "
         "WHERE conrelid = 'public.pipeline_log'::regclass AND contype = 'f'"
@@ -602,3 +608,165 @@ def test_the_conversation_lock_round_trips_on_two_connections(
             first.close()
         if not second.closed:
             second.close()
+
+
+# --- 0011_conversations_messages: history persistence + RLS ----------------------------------
+
+
+def _new_conversation(
+    conn: psycopg.Connection, user_id: uuid.UUID, *, messages: int = 0
+) -> uuid.UUID:
+    conversation_id = uuid.uuid4()
+    conn.execute(
+        "INSERT INTO public.conversations (conversation_id, user_id, title) VALUES (%s, %s, 't')",
+        (conversation_id, user_id),
+    )
+    for _ in range(messages):
+        conn.execute(
+            "INSERT INTO public.messages (message_id, conversation_id, user_id, role, content) "
+            "VALUES (%s, %s, %s, 'user', 'q')",
+            (uuid.uuid4(), conversation_id, user_id),
+        )
+    return conversation_id
+
+
+def _columns(conn: psycopg.Connection, table: str) -> list[tuple]:
+    return conn.execute(
+        "SELECT column_name, data_type, is_nullable FROM information_schema.columns "
+        "WHERE table_schema = 'public' AND table_name = %s ORDER BY ordinal_position",
+        (table,),
+    ).fetchall()
+
+
+def test_history_tables_have_the_frozen_columns(migrated: str, conn: psycopg.Connection) -> None:
+    assert _columns(conn, "conversations") == [
+        ("conversation_id", "uuid", "NO"),
+        ("user_id", "uuid", "NO"),
+        ("title", "text", "NO"),
+        ("created_at", "timestamp with time zone", "NO"),
+        ("updated_at", "timestamp with time zone", "NO"),
+    ]
+    assert _columns(conn, "messages") == [
+        ("message_id", "uuid", "NO"),
+        ("conversation_id", "uuid", "NO"),
+        ("user_id", "uuid", "NO"),
+        ("role", "text", "NO"),
+        ("content", "text", "NO"),
+        ("answer_status", "text", "YES"),
+        ("error_code", "text", "YES"),
+        ("citations", "jsonb", "NO"),
+        ("answer_payload", "jsonb", "YES"),
+        ("corpus_as_of", "date", "YES"),
+        ("created_at", "timestamp with time zone", "NO"),
+    ]
+
+
+def test_history_indexes_exist(migrated: str, conn: psycopg.Connection) -> None:
+    rows = dict(
+        conn.execute(
+            "SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public' "
+            "AND indexname IN ('conversations_user_updated_idx', 'messages_conversation_order_idx', "
+            "'pipeline_log_conversation_idx', 'pipeline_log_user_idx')"
+        ).fetchall()
+    )
+    assert "(user_id, updated_at DESC)" in rows["conversations_user_updated_idx"]
+    assert "(conversation_id, created_at, message_id)" in rows["messages_conversation_order_idx"]
+    assert "(conversation_id)" in rows["pipeline_log_conversation_idx"]
+    assert "(user_id)" in rows["pipeline_log_user_idx"]
+
+
+def test_deleting_a_conversation_or_user_cascades_to_messages(
+    migrated: str, conn: psycopg.Connection, user_ids: list[uuid.UUID]
+) -> None:
+    uid = _new_user(conn, user_ids)
+    first = _new_conversation(conn, uid, messages=2)
+    _new_conversation(conn, uid, messages=1)
+    conn.execute("DELETE FROM public.conversations WHERE conversation_id = %s", (first,))
+    assert conn.execute(
+        "SELECT count(*) FROM public.messages WHERE user_id = %s", (uid,)
+    ).fetchone() == (1,)
+    conn.execute("DELETE FROM auth.users WHERE id = %s", (uid,))
+    assert conn.execute(
+        "SELECT count(*) FROM public.messages WHERE user_id = %s", (uid,)
+    ).fetchone() == (0,)
+
+
+def test_message_role_and_answer_status_are_constrained(
+    migrated: str, conn: psycopg.Connection, user_ids: list[uuid.UUID]
+) -> None:
+    uid = _new_user(conn, user_ids)
+    conversation_id = _new_conversation(conn, uid)
+    for role, status in (("system", None), ("assistant", "maybe")):
+        with pytest.raises(errors.CheckViolation):
+            conn.execute(
+                "INSERT INTO public.messages (message_id, conversation_id, user_id, role, content, "
+                "answer_status) VALUES (%s, %s, %s, %s, 'x', %s)",
+                (uuid.uuid4(), conversation_id, uid, role, status),
+            )
+
+
+def test_pipeline_log_question_and_user_id_are_nullable(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    nullable = dict(
+        conn.execute(
+            "SELECT column_name, is_nullable FROM information_schema.columns "
+            "WHERE table_schema = 'public' AND table_name = 'pipeline_log' "
+            "AND column_name IN ('question', 'user_id')"
+        ).fetchall()
+    )
+    assert nullable == {"question": "YES", "user_id": "YES"}
+
+
+def test_history_rls_isolates_users_and_locks_out_anon(
+    migrated: str, conn: psycopg.Connection, user_ids: list[uuid.UUID]
+) -> None:
+    alice, bob = _new_user(conn, user_ids), _new_user(conn, user_ids)
+    alice_conversation = _new_conversation(conn, alice, messages=1)
+    bob_conversation = _new_conversation(conn, bob, messages=1)
+
+    def as_user(uid: uuid.UUID) -> None:
+        conn.execute("SELECT set_config('request.jwt.claim.sub', %s, false)", (str(uid),))
+        conn.execute("SET ROLE authenticated")
+
+    try:
+        as_user(alice)
+        seen = conn.execute("SELECT conversation_id FROM public.conversations").fetchall()
+        assert seen == [(alice_conversation,)]
+        assert conn.execute("SELECT count(*) FROM public.messages").fetchone() == (1,)
+        # The API is the only writer and deleter (deletes must anonymize pipeline_log).
+        with pytest.raises(errors.InsufficientPrivilege):
+            conn.execute(
+                "DELETE FROM public.conversations WHERE conversation_id = %s", (alice_conversation,)
+            )
+        with pytest.raises(errors.InsufficientPrivilege):
+            conn.execute(
+                "INSERT INTO public.conversations (conversation_id, user_id, title) "
+                "VALUES (%s, %s, 't')",
+                (uuid.uuid4(), alice),
+            )
+        conn.execute("RESET ROLE")
+        conn.execute("SET ROLE anon")
+        for table in ("conversations", "messages"):
+            with pytest.raises(errors.InsufficientPrivilege):
+                conn.execute(f"SELECT * FROM public.{table}")
+    finally:
+        conn.execute("RESET ROLE")
+    assert conn.execute(
+        "SELECT count(*) FROM public.conversations WHERE conversation_id = %s",
+        (bob_conversation,),
+    ).fetchone() == (1,)
+
+
+def test_history_tables_are_the_only_client_policy_tables(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    assert rls_matrix.tables_without_rls(conn, "public") == []
+    assert rls_matrix.client_policies_outside(
+        conn, "public", frozenset({"conversations", "messages"})
+    ) == []
+    for table in ("conversations", "messages"):
+        policies = conn.execute(
+            "SELECT roles FROM pg_policies WHERE schemaname = 'public' AND tablename = %s", (table,)
+        ).fetchall()
+        assert len(policies) == 1 and set(policies[0][0]) == {"authenticated"}

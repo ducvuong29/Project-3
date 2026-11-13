@@ -1,6 +1,78 @@
 {
   "components": {
     "schemas": {
+      "AnswerPayload": {
+        "additionalProperties": false,
+        "description": "What the answer card needs to re-render a stored assistant message.",
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/StoredClaim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "gaps": {
+            "items": {
+              "$ref": "#/components/schemas/StoredGap"
+            },
+            "title": "Gaps",
+            "type": "array"
+          },
+          "interpretation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Interpretation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "payload_version": {
+            "const": 1,
+            "default": 1,
+            "title": "Payload Version",
+            "type": "integer"
+          },
+          "reminders": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reminders",
+            "type": "array"
+          },
+          "status_counts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StatusCounts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suggestions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          },
+          "trust_summary": {
+            "$ref": "#/components/schemas/TrustSummary"
+          }
+        },
+        "required": [
+          "claims",
+          "gaps",
+          "trust_summary",
+          "suggestions",
+          "reminders"
+        ],
+        "title": "AnswerPayload",
+        "type": "object"
+      },
       "AnswerStatus": {
         "enum": [
           "fully",
@@ -990,6 +1062,66 @@
         "title": "ClauseSpan",
         "type": "object"
       },
+      "ConversationList": {
+        "additionalProperties": false,
+        "description": "``GET /v1/conversations``: the caller's conversations, newest ``updated_at`` first.",
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ConversationList",
+        "type": "object"
+      },
+      "ConversationSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "conversation_id": {
+            "format": "uuid",
+            "title": "Conversation Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "last_answer_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "conversation_id",
+          "title",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ConversationSummary",
+        "type": "object"
+      },
       "DebugChunk": {
         "additionalProperties": false,
         "properties": {
@@ -1752,6 +1884,129 @@
         "title": "LawCheckResponse",
         "type": "object"
       },
+      "MessageItem": {
+        "additionalProperties": false,
+        "properties": {
+          "answer_payload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "answer_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "corpus_as_of": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corpus As Of"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "message_id": {
+            "format": "uuid",
+            "title": "Message Id",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MessageRole"
+          }
+        },
+        "required": [
+          "message_id",
+          "role",
+          "content",
+          "citations",
+          "created_at"
+        ],
+        "title": "MessageItem",
+        "type": "object"
+      },
+      "MessagePage": {
+        "additionalProperties": false,
+        "description": "``GET /v1/conversations/{id}/messages``: one oldest-first page.\n\n``next_cursor`` is opaque (pass it back as ``cursor``) and set only when ``has_more``.",
+        "properties": {
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MessageItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "has_more"
+        ],
+        "title": "MessagePage",
+        "type": "object"
+      },
+      "MessageRole": {
+        "enum": [
+          "user",
+          "assistant"
+        ],
+        "title": "MessageRole",
+        "type": "string"
+      },
       "Part": {
         "additionalProperties": false,
         "properties": {
@@ -1914,6 +2169,76 @@
         ],
         "title": "StopAfter",
         "type": "string"
+      },
+      "StoredClaim": {
+        "additionalProperties": false,
+        "description": "A displayed Claim as stored with its assistant message (display-only snapshot).",
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ClaimKind",
+            "default": "answer"
+          },
+          "part_id": {
+            "title": "Part Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          }
+        },
+        "required": [
+          "claim_id",
+          "part_id",
+          "text",
+          "verdict",
+          "citations"
+        ],
+        "title": "StoredClaim",
+        "type": "object"
+      },
+      "StoredGap": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/GapKind"
+          },
+          "part_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part Id"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "StoredGap",
+        "type": "object"
       },
       "TestQuestion": {
         "additionalProperties": false,
@@ -2469,6 +2794,191 @@
         "summary": "Ask a question (server-sent events)",
         "tags": [
           "ask"
+        ]
+      }
+    },
+    "/v1/conversations": {
+      "delete": {
+        "description": "Delete all of the caller's history and anonymize its ask-log rows.",
+        "operationId": "delete_all_conversations_v1_conversations_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Delete All Conversations",
+        "tags": [
+          "conversations"
+        ]
+      },
+      "get": {
+        "description": "The caller's conversations, newest ``updated_at`` first.",
+        "operationId": "list_conversations_v1_conversations_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Conversations",
+        "tags": [
+          "conversations"
+        ]
+      }
+    },
+    "/v1/conversations/{conversation_id}": {
+      "delete": {
+        "description": "Delete one conversation and its messages; anonymize its ask-log rows.",
+        "operationId": "delete_conversation_v1_conversations__conversation_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Conversation",
+        "tags": [
+          "conversations"
+        ]
+      },
+      "get": {
+        "operationId": "get_conversation_v1_conversations__conversation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationSummary"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Conversation",
+        "tags": [
+          "conversations"
+        ]
+      }
+    },
+    "/v1/conversations/{conversation_id}/messages": {
+      "get": {
+        "description": "One oldest-first page of messages; pass ``next_cursor`` back as ``cursor``.",
+        "operationId": "list_messages_v1_conversations__conversation_id__messages_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessagePage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Messages",
+        "tags": [
+          "conversations"
         ]
       }
     },

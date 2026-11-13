@@ -69,6 +69,8 @@ MESSAGES_VI: dict[ApiErrorCode, str] = {
     ApiErrorCode.conversation_busy: "Đang xử lý câu trả lời trước",
     # Story 3.12a: UX-approved copy (EXPERIENCE.md); shown for any article 404.
     ApiErrorCode.article_not_found: "Tài liệu đã bị xóa.",
+    # Story 3.13a: owner-approved copy (2026-11-13); also the 404 for another user's id.
+    ApiErrorCode.conversation_not_found: "Không tìm thấy cuộc trò chuyện.",
 }
 
 
@@ -76,6 +78,17 @@ def message(code: ApiErrorCode, **fields: str) -> str:
     """The catalog string for ``code``; ``{field}``-style placeholders are filled."""
     return MESSAGES_VI[code].format(**fields)
 
+
+# FR-15 reminders stored verbatim in ``messages.answer_payload.reminders`` (Story 3.13a);
+# identical to ``web/lib/strings.ts`` ``reminders`` (owner-approved batch, 2026-11-13).
+FR15_REMINDERS: tuple[str, str, str] = (
+    "Kết quả pháp lý có thể phụ thuộc vào ngoại lệ và các tình tiết chưa được cung cấp, "
+    "nên với quyết định quan trọng, bạn nên kiểm tra với luật sư hoặc cơ quan có thẩm quyền.",
+    "Kho văn bản lưu văn bản pháp luật nguyên bản, không phải bản hợp nhất, "
+    "nên các sửa đổi sau có thể chưa được phản ánh.",
+    "Sản phẩm giải thích quy định của pháp luật; sản phẩm không đánh giá hợp đồng "
+    "hay thỏa thuận của bạn.",
+)
 
 PIPELINE_VI: dict[str, str] = {
     "non_vietnamese": "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.",

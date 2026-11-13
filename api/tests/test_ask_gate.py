@@ -250,6 +250,7 @@ def test_resolved_ask_keeps_only_honoured_fields(registry):
         "question",
         "history",
         "conversation_id",
+        "conversation_is_new",
         "domain",
         "rung",
         "config",

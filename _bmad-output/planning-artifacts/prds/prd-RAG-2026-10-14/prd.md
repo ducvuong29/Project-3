@@ -407,7 +407,7 @@ A signed-in User can see and reopen their past conversations from any device. Hi
 **Consequences (testable):**
 - **Stored per message:** every user Question and every answer message stores the Answer Status (the ✅/⚠️/❌ label), the displayed Citations and `corpus_as_of` (the legal data date, FR-39).
 - **Old answers are not re-run:** opening an old conversation displays the stored answer and never re-runs retrieval or generation. An old answer shows "Trả lời ngày … · dữ liệu đến …" and a "Hỏi lại với dữ liệu mới" button; the button starts a new Question.
-- **Deletion:** a User can delete one conversation, all history, or their account. Account deletion uses the Supabase Auth service-role flow: an authenticated API call mediated with the service role deletes the auth user, the profile and the conversations/messages, and the client is then signed out and redirected to the guest home (decided 2026-10-20). Deletion also removes or anonymizes the corresponding debug log rows (`pipeline_log`), so a deleted conversation cannot be read back from logs.
+- **Deletion:** a User can delete one conversation or all history. Self-service account deletion is cut from Project 3 (owner decision 2026-11-13; it replaces the 2026-10-20 service-role flow): there is no account-deletion route, no `deletion_in_progress` code and no Supabase Auth admin call. Deleting a conversation or all history also removes or anonymizes the corresponding debug log rows (`pipeline_log`), so a deleted conversation cannot be read back from logs.
 - **Access control:** RLS is enabled on every table. `conversations` and `messages` have per-user policies for the `authenticated` role (`auth.uid() = user_id`); all other tables keep no policy for `anon` or `authenticated` (deny-by-default). The API's service-role key mediates all access, and the web app never holds it. The Storage bucket stays private with signed URLs.
 - **Privacy:** there is no Admin screen for reading user conversations. Admin tooling reads Documents, jobs and evaluation data only.
 - **Isolation test:** an automated test shows that user A cannot read, list or delete user B's conversations or messages.
@@ -654,7 +654,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
     | 2 | Admin extras: replace-on-duplicate prompt, deletion UI, the Documents page polish | Minimal admin: sign-in and PDF upload with the mandatory metadata. Seed ingest by script |
     | 3 | FR-18 version switching on time signals | No *repealed/replaced* Document is cited, so SM-6 still holds. "Ask about old law, get old law" is not built |
     | 4 | FR-13 Cross-reference following | Per-Article Chunks keep exceptions together. SM-7 is reported at baseline |
-    | 5 | FR-20 history list and old-answer replay UI | Only the current conversation is kept (server-side, per-user); RLS and account/conversation deletion stay |
+    | 5 | FR-20 history list and old-answer replay UI | Only the current conversation is kept (server-side, per-user); RLS and conversation/all-history deletion stay (self-service account deletion is cut, 2026-11-13) |
     | 6 | "Polished" UI | A functional UI on default shadcn components that still works on a phone |
     | 7 | RAGAS and calibration volume | The calibration sample shrinks to the floor of 50 Claims; the AI judge still grades the whole sample (SM-1 ≤ 5% is then reported with its CI but not claimed, §11). RAGAS moves to the thesis phase |
     | 8 | B-thr and B-prompt (FR-38). They are not cut first: they are built after V5 runs, and cut only after items 1 to 7 | V5b is compared with V3 and B0 only. The report states that the cheap refusal baselines were not run |
@@ -674,10 +674,10 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - **Personal data:** Documents are public normative texts uploaded by Admins. Questions may contain personal data, such as names and family circumstances. Handling follows **Nghị định 13/2023/NĐ-CP** on personal data protection, as far as applies to a non-commercial academic prototype:
   - notice before the first Question (FR-23a);
   - purpose limited to answering the Question and evaluating the system;
-  - a User can delete one conversation, all history or their account (FR-20); the matching debug log rows are removed or anonymized; an Admin has no screen to read user chats; a person may also ask the Operator to delete a logged Question `[ASSUMPTION]`.
+  - a User can delete one conversation or all history (FR-20; self-service account deletion is cut, 2026-11-13); the matching debug log rows are removed or anonymized; an Admin has no screen to read user chats; a person may also ask the Operator to delete a logged Question `[ASSUMPTION]`.
 - **Cross-border processing:** Questions and retrieved text are sent to third-party model APIs outside Vietnam. The notice says so. No content is used for any other purpose.
 - **Accounts:** User, Editor and Admin accounts hold an email address in Supabase Auth, and each Document records its uploader (FR-5).
-- **Retention:** `[ASSUMPTION: the pipeline log is kept until after the thesis defense, then purged]`. Account or conversation deletion removes or anonymizes the corresponding rows earlier (FR-20).
+- **Retention:** `[ASSUMPTION: the pipeline log is kept until after the thesis defense, then purged]`. Conversation or all-history deletion removes or anonymizes the corresponding rows earlier (FR-20).
 - **Legal positioning:** see §7. The product is legal information, not legal advice.
 - `[NOTE FOR PM: a public launch beyond the academic prototype needs a proper legal review of Nghị định 13/2023 obligations, a hosting plan that allows commercial use, and a review of the PyMuPDF AGPL licence, which is accepted now only because the project is private and non-commercial.]`
 
@@ -834,7 +834,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - FR-16 — the Grounding Check gets one retry before failing honestly.
 - FR-18 — how a *not yet in force* Document is cited.
 - FR-19 — before V4, retrieval concatenates the previous User Questions.
-- FR-20 — history is stored server-side per user; account/conversation deletion removes or anonymizes debug logs; Admins have no screen to read user chats.
+- FR-20 — history is stored server-side per user; conversation/all-history deletion removes or anonymizes debug logs (account deletion cut 2026-11-13); Admins have no screen to read user chats.
 - FR-27 — the short/long free-text threshold is set after V0.
 - FR-30 — the near-duplicate threshold (token Jaccard ≥ 0.85), merging of repeated topics, and **63** unanswerable items on the Test side (**24** in the Civil–Family LLM slice); FR-36 — the target counts (paraphrase target ≈ 60; frozen **58** whole-set, **32** in the Civil–Family slice).
 - FR-33 — smoke is 24 Dev questions; tier counts are 527 Dev / 1,039 Test (Civil–Family LLM slice 231 / 441).
@@ -851,6 +851,8 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Removal of Basic Mode (non-legal upload handling) — it existed only for end-user uploads, and Admin uploads require a document number.
 
 ## 14. Changelog
+
+- **2026-11-13 — self-service account deletion cut from Project 3** (owner decision, Story 3.13a). FR-20 deletion bullet, the slip-table row for FR-20, the data-handling and retention bullets and the FR-20 summary line now cover one conversation and all history only; there is no account-deletion route, no `deletion_in_progress` code and no Supabase Auth admin call. Single and all-history deletion still anonymize the matching `pipeline_log` rows (`question` and `user_id` set to null, `request_id` kept). Synced with the addendum, `epics.md` Story 3.13, `ARCHITECTURE-SPINE.md`, `EXPERIENCE.md` G6 and the compass.
 
 - **2026-10-30 (c) — V1a, V1b and V2 removed** (owner decision; `sprint-change-proposal-2026-10-30-b.md`). The ladder is V0, V3, V4 (thesis phase), V5a, V5b. V3 now carries per-Article chunking with breadcrumb, hybrid + RRF and reranking. Presets 17 → 11. The seed Corpus builds two chunk sets (`fixed`, `article_bc`). FR-13/FR-18 (`version_select`) are on from V3. Updated: §1 evidence, UJ-3, §4 (protocol note, ladder table, features per Rung, V2 bullets, pairs), §9.1, §7 week 6 and BM25 validation, §9.2 scope, §12 item 8, §13. This supersedes the "Dev retrieval-only diagnostic" wording of the entry below.
 

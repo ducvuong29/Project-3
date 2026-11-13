@@ -12,6 +12,8 @@ import json
 import logging
 import threading
 import unicodedata
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -401,6 +403,9 @@ EXPECTED_COMPONENTS = {
     "SearchCheckSummary", "JobStatusResponse", "DomainOption", "DomainsResponse",
     # Story 3.12a article route.
     "ClauseSpan", "ArticleResponse",
+    # Story 3.13a conversation routes.
+    "MessageRole", "StoredClaim", "StoredGap", "AnswerPayload", "ConversationSummary",
+    "ConversationList", "MessageItem", "MessagePage",
     "HTTPValidationError", "ValidationError",
 }
 
@@ -499,9 +504,17 @@ class _CorpusConn:
         *,
         fail: bool = False,
         fail_insert: bool = False,
+        fail_append: bool = False,
+        owned: bool = True,
+        vanished: bool = False,
         locks: _ConversationLocks | None = None,
     ) -> None:
         self.built_at = built_at
+        self.fail_append = fail_append
+        self.owned = owned
+        self.vanished = vanished
+        self.appends: list[tuple[str, tuple]] = []
+        self.transactions = 0
         self.version_row = version_row
         self.fail = fail
         self.fail_insert = fail_insert
@@ -527,12 +540,30 @@ class _CorpusConn:
                 raise RuntimeError("insert failed")
             self.writes.append(params)
             return SimpleNamespace(rowcount=1)
+        if statement.startswith("SELECT 1 FROM public.conversations"):
+            row = (1,) if self.owned else None
+            return SimpleNamespace(fetchone=lambda: row)
+        if " public.conversations" in statement or " public.messages" in statement or (
+            statement.startswith(
+                ("UPDATE public.pipeline_log SET message_id", "UPDATE public.pipeline_log SET question")
+            )
+        ):
+            if self.fail_append:
+                raise RuntimeError("append failed")
+            self.appends.append((statement, params))
+            row = None if self.vanished else (params[0],)
+            return SimpleNamespace(fetchone=lambda: row)
         self.statements.append(statement)
         self.params.append(params)
         if self.fail:
             raise RuntimeError("db down")
         row = (self.built_at,) if self.version_row is _UNSET else self.version_row
         return SimpleNamespace(fetchone=lambda: row)
+
+    @contextmanager
+    def transaction(self) -> Iterator[None]:
+        self.transactions += 1
+        yield
 
     def close(self) -> None:
         if self.locks is not None:
@@ -2539,3 +2570,105 @@ def test_an_unprivileged_row_logs_only_the_sorted_ignored_field_names():
     assert row["question_date"] == today_ict()
     assert row["question_date_source"] == "today"
     assert "2020-01-01" not in json.dumps(_json(row["parts"]), ensure_ascii=False)
+
+
+# ------------------------------------------------ story 3.13a: history append
+
+
+def _append_statements(conn: _CorpusConn, prefix: str) -> list[tuple[str, tuple]]:
+    return [(sql, params) for sql, params in conn.appends if sql.startswith(prefix)]
+
+
+def _stream_with(conn: _CorpusConn, **body: Any) -> list[Any]:
+    chunk = make_chunk()
+    app, _ = _harness(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+        conn=conn,
+    )
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="V0", **body), _eval_headers())
+    return events
+
+
+def test_a_first_turn_creates_the_conversation_and_both_messages_and_backfills_the_log():
+    conn = _CorpusConn()
+    events = _stream_with(conn)
+    assert events[-1].type == "final"
+    created = _append_statements(conn, "INSERT INTO public.conversations")
+    assert len(created) == 1
+    conversation_id, user_id, title = created[0][1][:3]
+    assert conversation_id == events[0].conversation_id
+    assert user_id == UUID(SUB) and title == VI_QUESTION
+    messages = _append_statements(conn, "INSERT INTO public.messages")
+    assert [params[3] for _, params in messages] == ["user", "assistant"]
+    assistant = messages[1][1]
+    assert assistant[5] == "fully" and assistant[6] is None
+    backfill = _append_statements(conn, "UPDATE public.pipeline_log SET message_id")
+    assert backfill[0][1] == (assistant[0], events[0].request_id)
+    assert conn.transactions >= 2, "insert + append share one transaction"
+
+
+def test_a_follow_up_bumps_the_conversation_instead_of_creating_it():
+    conn = _CorpusConn()
+    conversation_id = uuid4()
+    _stream_with(conn, conversation_id=str(conversation_id))
+    assert _append_statements(conn, "INSERT INTO public.conversations") == []
+    bump = _append_statements(conn, "UPDATE public.conversations")
+    assert bump[0][1][1:] == (conversation_id, UUID(SUB))
+    assert len(_append_statements(conn, "INSERT INTO public.messages")) == 2
+
+
+def test_a_conversation_the_caller_does_not_own_is_404_with_no_stream_and_no_log_row():
+    conn = _CorpusConn(owned=False)
+    chunk = make_chunk()
+    app, _ = _harness(
+        generator=ScriptedGenerator(_v0_results(chunk)),
+        index=RecordingIndex([[make_hit(chunk)]]),
+        chunks=(chunk,),
+        conn=conn,
+    )
+    with TestClient(app) as client:
+        response = client.post(
+            "/v1/ask",
+            json=_body(rung="V0", conversation_id=str(uuid4())),
+            headers=_eval_headers(),
+        )
+    assert response.status_code == 404
+    assert response.json() == {
+        "code": "conversation_not_found",
+        "message_vi": "Không tìm thấy cuộc trò chuyện.",
+        "retryable": False,
+    }
+    assert conn.writes == [] and conn.appends == [] and conn.closed is True
+
+
+def test_a_conversation_deleted_mid_ask_still_streams_the_terminal_and_writes_no_messages():
+    conn = _CorpusConn(vanished=True)
+    events = _stream_with(conn, conversation_id=str(uuid4()))
+    assert events[-1].type == "final"
+    assert _append_statements(conn, "INSERT INTO public.messages") == []
+    assert _append_statements(conn, "UPDATE public.pipeline_log SET message_id") == []
+    anonymize = _append_statements(conn, "UPDATE public.pipeline_log SET question = NULL")
+    assert anonymize == [(
+        "UPDATE public.pipeline_log SET question = NULL, user_id = NULL WHERE request_id = %s",
+        (events[0].request_id,),
+    )]
+    assert len(conn.writes) == 1 and conn.writes[0][_ROW["message_id"]] is None
+
+
+def test_a_failed_append_streams_internal_error_like_a_failed_log_write():
+    conn = _CorpusConn(fail_append=True)
+    events = _stream_with(conn)
+    assert "claim" not in _types(events)
+    assert events[-1].type == "error" and events[-1].code == "internal"
+
+
+def test_an_unfinished_ask_is_never_appended():
+    case = _completed_case()
+    stream = logged_frames(case.run, case.writer, case.env)
+    next(stream)
+    stream.close()
+    case.writer.finalize()
+    assert case.conn.appends == []

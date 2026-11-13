@@ -200,6 +200,8 @@ class ApiErrorCode(StrEnum):
     conversation_busy = "conversation_busy"
     # Story 3.12a article route (additive; SCHEMA_VERSION unchanged).
     article_not_found = "article_not_found"
+    # Story 3.13a conversation routes (additive; SCHEMA_VERSION unchanged).
+    conversation_not_found = "conversation_not_found"
 
 
 class ApiError(_Model):
@@ -473,6 +475,80 @@ class StatusCounts(_Model):
 class Interpretation(_Model):
     intro: NfcStr
     items: list[NfcStr]
+
+
+# ------------------------------------------------------- conversations (Story 3.13a)
+
+
+class MessageRole(StrEnum):
+    user = "user"
+    assistant = "assistant"
+
+
+class StoredClaim(_Model):
+    """A displayed Claim as stored with its assistant message (display-only snapshot)."""
+
+    claim_id: NfcStr
+    part_id: NfcStr
+    text: NfcStr
+    verdict: Verdict
+    kind: ClaimKind = ClaimKind.answer
+    citations: list[Citation]
+
+
+class StoredGap(_Model):
+    part_id: NfcStr | None = None
+    kind: GapKind
+    text: NfcStr
+
+
+class AnswerPayload(_Model):
+    """What the answer card needs to re-render a stored assistant message."""
+
+    payload_version: Literal[1] = 1
+    claims: list[StoredClaim]
+    gaps: list[StoredGap]
+    trust_summary: TrustSummary
+    suggestions: list[NfcStr]
+    status_counts: StatusCounts | None = None
+    interpretation: Interpretation | None = None
+    reminders: list[NfcStr]
+
+
+class ConversationSummary(_Model):
+    conversation_id: UUID
+    title: NfcStr
+    created_at: AwareDatetime
+    updated_at: AwareDatetime
+    last_answer_status: AnswerStatus | None = None
+
+
+class ConversationList(_Model):
+    """``GET /v1/conversations``: the caller's conversations, newest ``updated_at`` first."""
+
+    items: list[ConversationSummary]
+
+
+class MessageItem(_Model):
+    message_id: UUID
+    role: MessageRole
+    content: NfcStr
+    answer_status: AnswerStatus | None = None
+    error_code: NfcStr | None = None
+    citations: list[Citation]
+    answer_payload: AnswerPayload | None = None
+    corpus_as_of: date | None = None
+    created_at: AwareDatetime
+
+
+class MessagePage(_Model):
+    """``GET /v1/conversations/{id}/messages``: one oldest-first page.
+
+    ``next_cursor`` is opaque (pass it back as ``cursor``) and set only when ``has_more``."""
+
+    items: list[MessageItem]
+    has_more: bool
+    next_cursor: str | None = None
 
 
 class Timings(_Model):

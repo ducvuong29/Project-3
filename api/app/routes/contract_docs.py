@@ -35,13 +35,28 @@ async def ask_docs(body: AskRequest) -> None:  # pragma: no cover - never served
     raise NotImplementedError("documentation-only route")
 
 
+def _without_null_defaults(node: Any) -> Any:
+    """FastAPI drops ``"default": null`` from component schemas that Pydantic keeps."""
+    if isinstance(node, dict):
+        return {
+            key: _without_null_defaults(value)
+            for key, value in node.items()
+            if not (key == "default" and value is None)
+        }
+    if isinstance(node, list):
+        return [_without_null_defaults(value) for value in node]
+    return node
+
+
 def hoist_event_schemas(openapi: dict[str, Any]) -> dict[str, Any]:
     """Add ``AskEvent`` and its ``$defs`` to ``components.schemas``."""
     schema = AskEvent.model_json_schema(ref_template=COMPONENT_REF)
     defs = schema.pop("$defs", {})
     components = openapi.setdefault("components", {}).setdefault("schemas", {})
     for name, definition in {**defs, "AskEvent": schema}.items():
-        if name in components and components[name] != definition:
+        if name in components and _without_null_defaults(
+            components[name]
+        ) != _without_null_defaults(definition):
             raise ValueError(f"components.schemas.{name} collides with a different schema")
         components[name] = definition
     # FastAPI adds an empty application/json entry next to the declared stream.

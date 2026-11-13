@@ -13,7 +13,7 @@ import pytest
 from conftest import DevEnv, FixtureUser
 from testing import rls_matrix
 
-CLIENT_POLICY_TABLES: frozenset[str] = frozenset()
+CLIENT_POLICY_TABLES: frozenset[str] = frozenset({"conversations", "messages"})
 
 
 @pytest.fixture(scope="module")
@@ -38,6 +38,31 @@ def test_profiles_has_exactly_the_auth_admin_select_policy(conn: psycopg.Connect
     assert [(n, c, set(r)) for n, c, r in rows] == [
         ("profiles_auth_admin_select", "SELECT", {"supabase_auth_admin"})
     ]
+
+
+@pytest.mark.parametrize("table", ["conversations", "messages"])
+def test_history_tables_have_one_authenticated_only_owner_policy(
+    conn: psycopg.Connection, table: str
+) -> None:
+    rows = conn.execute(
+        "SELECT cmd, roles, qual, with_check FROM pg_policies "
+        "WHERE schemaname = 'public' AND tablename = %s",
+        (table,),
+    ).fetchall()
+    assert len(rows) == 1
+    cmd, roles, qual, with_check = rows[0]
+    assert cmd == "ALL" and set(roles) == {"authenticated"}
+    assert "auth.uid()" in qual and "user_id" in qual
+    assert "auth.uid()" in with_check and "user_id" in with_check
+    assert conn.execute(
+        "SELECT has_table_privilege('anon', %s, 'SELECT')", (f"public.{table}",)
+    ).fetchone() == (False,)
+    # Deletes go through the API so pipeline_log is anonymized; clients may only read.
+    assert conn.execute(
+        "SELECT has_table_privilege('authenticated', %s, 'DELETE'), "
+        "has_table_privilege('authenticated', %s, 'INSERT')",
+        (f"public.{table}", f"public.{table}"),
+    ).fetchone() == (False, False)
 
 
 def test_public_schema_has_no_views(conn: psycopg.Connection) -> None:

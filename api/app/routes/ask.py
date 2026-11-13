@@ -9,6 +9,8 @@ the writer has inserted the ``pipeline_log`` row, and a failed INSERT replaces t
 buffered terminal with one synthetic ``error{internal,retryable:true}``. The
 response subclass runs ``AskLogWriter.finalize`` from its ASGI ``finally`` so an
 abandoned stream still writes its ``client_disconnected`` row and releases the lock.
+A supplied ``conversation_id`` must belong to the caller (404 ``conversation_not_found``
+before anything streams); the completed turn is appended to history by the writer.
 """
 
 from __future__ import annotations
@@ -28,7 +30,8 @@ from starlette.concurrency import run_in_threadpool
 from starlette.types import Receive, Scope, Send
 
 from app.ask_gate import privilege_for, resolve_ask
-from app.ask_log import AskLogWriter, logged_frames
+from app.ask_log import AskLogWriter, _user_uuid, logged_frames
+from app.conversations import owns_conversation
 from app.deps.ask import (
     AskServicesFactory,
     build_env,
@@ -51,6 +54,20 @@ def _lock_conversation(conn: Any, conversation_id: UUID) -> bool:
     """Take the conversation's session advisory lock; ``False`` when another ask holds it."""
     row = conn.execute(_LOCK_SQL, (conversation_id,)).fetchone()
     return bool(row and row[0])
+
+
+async def _require_owned(conn: Any, caller: Caller, conversation_id: UUID) -> None:
+    """404 ``conversation_not_found`` unless the caller owns the supplied conversation id."""
+    user_id = _user_uuid(caller.user_id)
+    try:
+        owned = user_id is not None and await run_in_threadpool(
+            owns_conversation, conn, user_id, conversation_id
+        )
+    except Exception as exc:
+        logger.error("conversation ownership check failed: %s", type(exc).__name__)
+        raise misconfigured() from None
+    if not owned:
+        raise ApiErrorResponse(404, ApiErrorCode.conversation_not_found)
 
 
 class _AskStreamingResponse(StreamingResponse):
@@ -146,6 +163,8 @@ async def ask(
 
     services = await run_in_threadpool(services_factory)
     try:
+        if not resolved.conversation_is_new:
+            await _require_owned(services.conn, caller, resolved.conversation_id)
         try:
             locked = await run_in_threadpool(
                 _lock_conversation, services.conn, resolved.conversation_id

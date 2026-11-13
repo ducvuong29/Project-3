@@ -61,6 +61,71 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Conversations
+         * @description The caller's conversations, newest ``updated_at`` first.
+         */
+        get: operations["list_conversations_v1_conversations_get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete All Conversations
+         * @description Delete all of the caller's history and anonymize its ask-log rows.
+         */
+        delete: operations["delete_all_conversations_v1_conversations_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Conversation */
+        get: operations["get_conversation_v1_conversations__conversation_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Conversation
+         * @description Delete one conversation and its messages; anonymize its ask-log rows.
+         */
+        delete: operations["delete_conversation_v1_conversations__conversation_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/{conversation_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Messages
+         * @description One oldest-first page of messages; pass ``next_cursor`` back as ``cursor``.
+         */
+        get: operations["list_messages_v1_conversations__conversation_id__messages_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/documents": {
         parameters: {
             query?: never;
@@ -193,6 +258,29 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AnswerPayload
+         * @description What the answer card needs to re-render a stored assistant message.
+         */
+        AnswerPayload: {
+            /** Claims */
+            claims: components["schemas"]["StoredClaim"][];
+            /** Gaps */
+            gaps: components["schemas"]["StoredGap"][];
+            interpretation?: components["schemas"]["Interpretation"] | null;
+            /**
+             * Payload Version
+             * @default 1
+             * @constant
+             */
+            payload_version: 1;
+            /** Reminders */
+            reminders: string[];
+            status_counts?: components["schemas"]["StatusCounts"] | null;
+            /** Suggestions */
+            suggestions: string[];
+            trust_summary: components["schemas"]["TrustSummary"];
+        };
         /**
          * AnswerStatus
          * @enum {string}
@@ -640,6 +728,35 @@ export interface components {
             /** Start Char */
             start_char: number;
         };
+        /**
+         * ConversationList
+         * @description ``GET /v1/conversations``: the caller's conversations, newest ``updated_at`` first.
+         */
+        ConversationList: {
+            /** Items */
+            items: components["schemas"]["ConversationSummary"][];
+        };
+        /** ConversationSummary */
+        ConversationSummary: {
+            /**
+             * Conversation Id
+             * Format: uuid
+             */
+            conversation_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            last_answer_status?: components["schemas"]["AnswerStatus"] | null;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
         /** DebugChunk */
         DebugChunk: {
             /** Article Ids */
@@ -901,6 +1018,49 @@ export interface components {
         LawCheckResponse: {
             existing?: components["schemas"]["ExistingDocument"] | null;
         };
+        /** MessageItem */
+        MessageItem: {
+            answer_payload?: components["schemas"]["AnswerPayload"] | null;
+            answer_status?: components["schemas"]["AnswerStatus"] | null;
+            /** Citations */
+            citations: components["schemas"]["Citation"][];
+            /** Content */
+            content: string;
+            /** Corpus As Of */
+            corpus_as_of?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Error Code */
+            error_code?: string | null;
+            /**
+             * Message Id
+             * Format: uuid
+             */
+            message_id: string;
+            role: components["schemas"]["MessageRole"];
+        };
+        /**
+         * MessagePage
+         * @description ``GET /v1/conversations/{id}/messages``: one oldest-first page.
+         *
+         *     ``next_cursor`` is opaque (pass it back as ``cursor``) and set only when ``has_more``.
+         */
+        MessagePage: {
+            /** Has More */
+            has_more: boolean;
+            /** Items */
+            items: components["schemas"]["MessageItem"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /**
+         * MessageRole
+         * @enum {string}
+         */
+        MessageRole: "user" | "assistant";
         /** Part */
         Part: {
             /** Part Id */
@@ -975,6 +1135,31 @@ export interface components {
          * @enum {string}
          */
         StopAfter: "retrieve" | "rerank" | "context";
+        /**
+         * StoredClaim
+         * @description A displayed Claim as stored with its assistant message (display-only snapshot).
+         */
+        StoredClaim: {
+            /** Citations */
+            citations: components["schemas"]["Citation"][];
+            /** Claim Id */
+            claim_id: string;
+            /** @default answer */
+            kind: components["schemas"]["ClaimKind"];
+            /** Part Id */
+            part_id: string;
+            /** Text */
+            text: string;
+            verdict: components["schemas"]["Verdict"];
+        };
+        /** StoredGap */
+        StoredGap: {
+            kind: components["schemas"]["GapKind"];
+            /** Part Id */
+            part_id?: string | null;
+            /** Text */
+            text: string;
+        };
         /** TestQuestion */
         TestQuestion: {
             /** Expected Article */
@@ -1164,6 +1349,7 @@ export interface components {
     headers: never;
     pathItems: never;
 }
+export type AnswerPayload = components['schemas']['AnswerPayload'];
 export type AnswerStatus = components['schemas']['AnswerStatus'];
 export type ArticleResponse = components['schemas']['ArticleResponse'];
 export type AskEvent = components['schemas']['AskEvent'];
@@ -1182,6 +1368,8 @@ export type Citation = components['schemas']['Citation'];
 export type CitationSource = components['schemas']['CitationSource'];
 export type ClaimKind = components['schemas']['ClaimKind'];
 export type ClauseSpan = components['schemas']['ClauseSpan'];
+export type ConversationList = components['schemas']['ConversationList'];
+export type ConversationSummary = components['schemas']['ConversationSummary'];
 export type DebugChunk = components['schemas']['DebugChunk'];
 export type DocumentCreateRequest = components['schemas']['DocumentCreateRequest'];
 export type DocumentCreateResponse = components['schemas']['DocumentCreateResponse'];
@@ -1200,6 +1388,9 @@ export type HttpValidationError = components['schemas']['HTTPValidationError'];
 export type Interpretation = components['schemas']['Interpretation'];
 export type JobStatusResponse = components['schemas']['JobStatusResponse'];
 export type LawCheckResponse = components['schemas']['LawCheckResponse'];
+export type MessageItem = components['schemas']['MessageItem'];
+export type MessagePage = components['schemas']['MessagePage'];
+export type MessageRole = components['schemas']['MessageRole'];
 export type Part = components['schemas']['Part'];
 export type QuestionDateSource = components['schemas']['QuestionDateSource'];
 export type RetrievedArticle = components['schemas']['RetrievedArticle'];
@@ -1208,6 +1399,8 @@ export type SearchCheckSummary = components['schemas']['SearchCheckSummary'];
 export type StatusCounts = components['schemas']['StatusCounts'];
 export type Step = components['schemas']['Step'];
 export type StopAfter = components['schemas']['StopAfter'];
+export type StoredClaim = components['schemas']['StoredClaim'];
+export type StoredGap = components['schemas']['StoredGap'];
 export type TestQuestion = components['schemas']['TestQuestion'];
 export type Timings = components['schemas']['Timings'];
 export type TrustSummary = components['schemas']['TrustSummary'];
@@ -1294,6 +1487,138 @@ export interface operations {
                 };
                 content: {
                     "text/event-stream": components["schemas"]["AskEvent"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_conversations_v1_conversations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationList"];
+                };
+            };
+        };
+    };
+    delete_all_conversations_v1_conversations_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get_conversation_v1_conversations__conversation_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_conversation_v1_conversations__conversation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_messages_v1_conversations__conversation_id__messages_get: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MessagePage"];
                 };
             };
             /** @description Validation Error */

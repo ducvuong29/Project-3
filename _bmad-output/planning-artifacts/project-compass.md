@@ -183,7 +183,7 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 - **Corpus (kho):** một kho duy nhất do admin upload; eval dùng phiên bản kho đã đặt tên, đóng băng.
 - **Admin/Editor:** người đăng nhập có quyền upload/xóa (JWT claim, backend kiểm tra); `editor`/`admin` do admin cấp.
 - **User:** người tự đăng ký (email + mật khẩu); **bắt buộc đăng nhập để hỏi**; chỉ thấy lịch sử của mình (RLS theo `user_id`).
-- **Lịch sử hội thoại:** lưu phía máy chủ trong Supabase (`conversations`, `messages`) theo `user_id`; xem lại câu trả lời cũ không chạy lại; xóa được từng hội thoại, toàn bộ lịch sử hoặc tài khoản; admin không có màn hình đọc hội thoại.
+- **Lịch sử hội thoại:** lưu phía máy chủ trong Supabase (`conversations`, `messages`) theo `user_id`; xem lại câu trả lời cũ không chạy lại; xóa được từng hội thoại hoặc toàn bộ lịch sử (bỏ xóa tài khoản tự phục vụ, 2026-11-13); admin không có màn hình đọc hội thoại.
 - **Domain (lĩnh vực):** nhãn do admin gán, người dùng lọc theo đó; mặc định "Tất cả".
 - **Searchable Documents:** văn bản trong kho, thu hẹp theo lĩnh vực nếu người dùng chọn.
 - **Claim:** một ý nhỏ trong câu trả lời, gắn với một vế câu hỏi.
@@ -248,6 +248,8 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 **Khi PRD thay đổi, cập nhật Compass này.**
 
 ## Nhật ký thay đổi
+
+- **2026-11-13 (bỏ xóa tài khoản tự phục vụ, chủ đồ án quyết định):** đồng bộ với PRD (FR-20, §14), addendum, epics (Story 3.13), kiến trúc (contract, changelog) và EXPERIENCE (G6). (1) Không có route xóa tài khoản, không có mã `deletion_in_progress`, không gọi Supabase Auth admin. (2) Xóa một hội thoại hoặc toàn bộ lịch sử vẫn anonymize các dòng `pipeline_log` tương ứng (`question`, `user_id` null; giữ `request_id`). (3) Contract hội thoại: có `GET /conversations/{id}`, không có `POST /conversations` (mỗi lượt hỏi tự tạo hội thoại).
 
 - **2026-10-30 (c) (bỏ hẳn V1a, V1b, V2, chủ đồ án quyết định):** vì không còn đo các bậc trung gian nên không xây và không duy trì chúng. (1) Ladder còn V0, V3, V4 (giai đoạn đồ án), V5a, V5b. (2) Preset 17 → 11. (3) Kho seed 4 → 2 chunk set (`fixed`, `article_bc`); `article` và `article_bc` âm tiết không còn dùng. (4) Cờ `version_select` (cửa sổ ngày) bật từ V3. (5) Cần dọn code: `SEED_LAYOUTS` và enum `Rung` (Story 3.2). (6) Spec Story 2.10 đo dung lượng theo 4 chunk set cần sửa còn 2.
 - **2026-10-30 (b) (đổi cơ chế chấm, chủ đồ án quyết định):** đồng bộ với PRD, addendum, kiến trúc, epics (xem `sprint-change-proposal-2026-10-30-grading.md`). (1) Judge AI họ model thứ ba chấm toàn bộ mẫu ≈400 ý; Vượng chấm mù mẫu hiệu chuẩn 50–100 ý và báo kappa người–AI. (2) Bỏ người chấm thứ hai, kappa người–người, overlap 20% và OQ2. (3) SM-1 ≤ 5% chỉ khẳng định khi ≈400 ý do AI chấm, hiệu chuẩn ≥ 100 ý và kappa ≥ 0,6 ⚠️ (ngưỡng là giả định, chủ đồ án xác nhận). (4) Slip #7 hạ mẫu hiệu chuẩn xuống tối thiểu 50 ý. (5) Story 4.5 và 6.4 giữ tên, đổi nội dung.

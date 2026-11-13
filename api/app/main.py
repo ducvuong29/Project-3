@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.deps.auth import JwtVerifier
 from app.errors import install_error_handlers
-from app.routes import articles, ask, documents, domains, healthz
+from app.routes import articles, ask, conversations, documents, domains, healthz
 from config.models import ConfigError
 from config.settings import Settings, load_settings
 from rag.config import load_rungs
@@ -55,6 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(articles.router)
     app.include_router(documents.router)
     app.include_router(ask.router)
+    app.include_router(conversations.router)
     return app
 
 
