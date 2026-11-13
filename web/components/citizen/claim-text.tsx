@@ -25,6 +25,13 @@ export function ClaimText({
       {claim.citations.map((citation, index) => {
         // claim ids restart per answer, so the turn id scopes the key.
         const key = `${turnId}:${claim.claim_id}:${index}`;
+        // A chip without a chunk_id cannot open a source: plain text, logged.
+        if (!citation.chunk_id) {
+          console.error("claim contract: citation has no chunk_id", {
+            claim_id: claim.claim_id,
+          });
+          return <span key={`plain-${index}`}> {citation.display}</span>;
+        }
         return (
           <span key={`${citation.chunk_id}-${index}`}>
             {" "}

@@ -353,6 +353,7 @@ export const ACCOUNT = {
   deleteOneLabel: (title: string) => `Xóa cuộc trò chuyện ${title}`,
   empty: "Chưa có cuộc trò chuyện nào.",
   loadFailed: "Không tải được lịch sử. Thử lại.",
+  loading: "Đang tải…",
   retry: "Thử lại",
   cancel: "Hủy",
   signOut: "Đăng xuất",

@@ -24,6 +24,7 @@ export const REGISTER_ERRORS = {
 
 export const VERIFY = {
   title: "Kiểm tra email của bạn",
+  metaTitle: "Kiểm tra email",
   sent: (email: string) => `Chúng tôi đã gửi link xác nhận đến ${email}.`,
   instruction: "Mở link trong email để hoàn tất đăng ký.",
   resend: "Gửi lại link",

@@ -84,7 +84,7 @@ export function QuestionComposer({
                 }
                 onChange={(event) => onChange(clampQuestion(event.target.value))}
                 onKeyDown={handleKeyDown}
-                className="min-h-composer-min w-full resize-y rounded-xl border border-border-strong bg-surface px-3 py-2 text-body text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="min-h-composer-min w-full resize-y rounded-xl border border-border-strong bg-surface px-3 py-2 text-body text-foreground outline-none placeholder:text-subtle-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
               />
               {ASK_ENABLED ? (
                 <button

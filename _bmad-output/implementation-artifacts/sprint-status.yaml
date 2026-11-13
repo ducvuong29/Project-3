@@ -79,7 +79,7 @@ development_status:
   3-11-answer-card-trust-states-gap-exception-neutral-turns: review
   3-12-citation-chips-source-viewer-article-route: review
   3-13-conversations-history-persistence-deletion-account-g6: review
-  3-14-responsive-accessibility-copy-lint-pass: backlog
+  3-14-responsive-accessibility-copy-lint-pass: review
   epic-3-retrospective: optional
 
   epic-4: backlog

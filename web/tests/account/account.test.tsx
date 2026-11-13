@@ -183,6 +183,18 @@ describe("history section", () => {
     expect(screen.queryByRole("button", { name: ACCOUNT.deleteAll })).toBeNull();
   });
 
+  it("loading: busy skeleton with hidden text, then the list", async () => {
+    let release: (value: unknown) => void = () => {};
+    script(() => new Promise((resolve) => (release = resolve)));
+    const { container } = render(<HistorySection />);
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent(ACCOUNT.loading);
+    expect(screen.queryByText(ACCOUNT.empty)).toBeNull();
+    release({ items: [ROW_A] });
+    expect(await screen.findByText(ROW_A.title)).toBeInTheDocument();
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull();
+  });
+
   it("load failure then retry", async () => {
     script(
       () => {
@@ -193,7 +205,7 @@ describe("history section", () => {
     const user = userEvent.setup();
     render(<HistorySection />);
     await flush();
-    expect(screen.getByText(ACCOUNT.loadFailed)).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(ACCOUNT.loadFailed);
     await user.click(screen.getByRole("button", { name: ACCOUNT.retry }));
     expect(await screen.findByText(ROW_A.title)).toBeInTheDocument();
   });

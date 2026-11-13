@@ -183,6 +183,23 @@ describe("answer card", () => {
     expect(within(callout).queryByText(/^Chính\./)).toBeNull();
   });
 
+  it("renders a citation without a chunk_id as plain text and logs a contract error", () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { article } = renderCard(
+      data({
+        claims: [
+          claim("c1", "Ý một.", {
+            citations: [{ ...CITATION, chunk_id: "" }],
+          }),
+        ],
+      }),
+    );
+    expect(within(article).getByText(CITATION.display)).toBeInTheDocument();
+    expect(within(article).queryByRole("button", { name: /Mở nguồn/ })).toBeNull();
+    expect(log).toHaveBeenCalled();
+    log.mockRestore();
+  });
+
   it("omits the callout without exceptions", () => {
     const { article } = renderCard(data({ claims: [claim("c1", "Chính.")] }));
     expect(

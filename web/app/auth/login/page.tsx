@@ -6,7 +6,7 @@ import { LOGIN } from "@/lib/auth/strings";
 
 import { LoginForm } from "./login-form";
 
-export const metadata: Metadata = { title: "Đăng nhập" };
+export const metadata: Metadata = { title: LOGIN.title };
 
 export default function LoginPage() {
   return (

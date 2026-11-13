@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Noto_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { CITIZEN_HEADER } from "@/lib/strings";
+
 import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
@@ -22,7 +24,7 @@ const notoSerif = Noto_Serif({
 
 export const metadata: Metadata = {
   title: "Vietnamese Legal RAG",
-  description: "Hỏi đáp pháp luật Việt Nam với nhãn độ tin cậy.",
+  description: CITIZEN_HEADER.tagline,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

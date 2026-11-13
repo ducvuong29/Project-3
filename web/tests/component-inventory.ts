@@ -1,0 +1,77 @@
+// The 32 DESIGN.md components and where each one lives. Paths are relative to
+// web/. A component that is not built carries the owner decision that cut it.
+export type InventoryEntry =
+  | {
+      files: string[];
+      // {colors.X} tokens named in the DESIGN.md row but not used as a
+      // Tailwind utility in these files, each with its reason.
+      exceptions?: Record<string, string>;
+    }
+  | { notBuilt: string };
+
+const C = "components/citizen/";
+
+export const INVENTORY: Record<string, InventoryEntry> = {
+  "page-header": { files: [`${C}page-header.tsx`] },
+  "domain-filter": { files: [`${C}domain-filter.tsx`] },
+  "sample-question-button": { files: [`${C}sample-question-button.tsx`] },
+  "question-composer": { files: [`${C}question-composer.tsx`] },
+  "user-bubble": { files: [`${C}user-bubble.tsx`] },
+  "answer-card": { files: [`${C}answer-card.tsx`] },
+  "trust-label": { files: [`${C}trust-label.tsx`] },
+  "trust-legend": { files: [`${C}trust-legend.tsx`] },
+  "citation-chip": { files: [`${C}citation-chip.tsx`] },
+  "gap-block": { files: [`${C}gap-block.tsx`] },
+  "corpus-disclosure": { files: [`${C}corpus-disclosure.tsx`] },
+  // Rendered inside the gap block and the answer card, not a file of its own.
+  "suggestion-list": { files: [`${C}gap-block.tsx`, `${C}answer-card.tsx`] },
+  "exception-callout": { files: [`${C}exception-callout.tsx`] },
+  "source-viewer": {
+    files: [
+      `${C}source-viewer.tsx`,
+      `${C}source-column.tsx`,
+      `${C}source-dialog.tsx`,
+    ],
+  },
+  "clause-highlight": { files: [`${C}clause-highlight.tsx`] },
+  "answer-status-line": { files: [`${C}answer-status-line.tsx`] },
+  "interpretation-box": { files: [`${C}interpretation-box.tsx`] },
+  "step-progress": { files: [`${C}step-progress.tsx`] },
+  "version-note": {
+    notBuilt: "FR-18 explicit-signal path and Version Note pre-cut (owner 2026-10-22)",
+  },
+  // Lives in the header row of page-header.
+  "data-freshness-line": { files: [`${C}page-header.tsx`] },
+  "history-rail": {
+    notBuilt: "history list/rail and replay UI pre-cut (owner 2026-10-22)",
+  },
+  "auth-card": { files: ["components/auth/auth-card.tsx"] },
+  "form-field": {
+    files: ["components/auth/form-field.tsx", "components/admin/field.tsx"],
+  },
+  "admin-dropzone": { files: ["components/admin/dropzone.tsx"] },
+  "ingest-progress": { files: ["components/admin/ingest-progress.tsx"] },
+  "document-table": { files: ["components/admin/documents-table.tsx"] },
+  "status-badge": {
+    files: ["components/admin/status-badge.tsx", `${C}source-badge.tsx`],
+  },
+  "eval-table": { notBuilt: "eval surface F moves to Epic 4" },
+  // The G6 card is the page plus its two sections.
+  "account-panel": {
+    files: [
+      "app/account/page.tsx",
+      "components/account/history-section.tsx",
+      "components/account/change-password-form.tsx",
+    ],
+  },
+  "confirm-dialog": {
+    files: [
+      "components/account/confirm-dialog.tsx",
+      "components/admin/confirm-dialog.tsx",
+    ],
+  },
+  // The dashed empty box (source column; documents use it inside document-table).
+  // `empty-state.tsx` is surface A's new-conversation screen, a different thing.
+  "empty-state": { files: [`${C}source-column.tsx`] },
+  "error-alert": { files: ["components/auth/alert-message.tsx"] },
+};

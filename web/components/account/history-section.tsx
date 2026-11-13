@@ -9,16 +9,10 @@ import { AlertMessage } from "@/components/auth/alert-message";
 import { Button } from "@/components/ui/button";
 import { apiFetch, ApiEnvelopeError } from "@/lib/api";
 import type { ConversationList, ConversationSummary } from "@/lib/api-types";
+import { formatDateICT } from "@/lib/format";
 import { ACCOUNT } from "@/lib/strings";
 
 type Load = "loading" | "error" | "ready";
-
-// dd/mm/yyyy in Vietnam time; the API sends UTC instants.
-function formatUpdated(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-GB", { timeZone: "Asia/Ho_Chi_Minh" });
-}
 
 export function HistorySection() {
   const [load, setLoad] = useState<Load>("loading");
@@ -124,8 +118,22 @@ export function HistorySection() {
       <p className="text-caption text-muted-foreground">{ACCOUNT.logsNote}</p>
       {alert ? <AlertMessage ref={alertRef} message={alert} /> : null}
 
+      {load === "loading" ? (
+        <div aria-busy="true" className="flex flex-col gap-2">
+          <span role="status" className="sr-only">
+            {ACCOUNT.loading}
+          </span>
+          {["w-full", "w-11/12", "w-3/4"].map((width, index) => (
+            <div
+              key={index}
+              aria-hidden="true"
+              className={`h-4 rounded-md bg-surface-muted motion-safe:animate-pulse ${width}`}
+            />
+          ))}
+        </div>
+      ) : null}
       {load === "error" ? (
-        <div className="flex flex-wrap items-center gap-2 text-body-sm">
+        <div role="alert" className="flex flex-wrap items-center gap-2 text-body-sm">
           <CircleAlert aria-hidden="true" className="size-4 text-destructive" />
           <span>{ACCOUNT.loadFailed}</span>
           <Button
@@ -148,7 +156,7 @@ export function HistorySection() {
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-body-sm break-words">{item.title}</p>
                 <p className="text-caption text-muted-foreground">
-                  {formatUpdated(item.updated_at)}
+                  {formatDateICT(item.updated_at)}
                 </p>
               </div>
               <Button

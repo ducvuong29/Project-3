@@ -785,6 +785,37 @@ def test_a_citizen_streams_the_prod_path():
     assert conn.closed is True
 
 
+AD17_TIMING_KEYS = {
+    "lang_check", "split", "tokenize", "embed", "qdrant", "hydrate", "xref", "rerank",
+    "gate", "context", "generate_ttft", "generate", "ground", "compose", "total",
+}
+
+
+def test_a_served_prod_final_carries_the_exact_timing_key_set():
+    app, _, _, _ = _prod_case()
+    with TestClient(app) as client:
+        events, raw = _read_stream(client, _body(), _auth())
+    assert events[0].rung == "prod"
+    final_json = next(
+        json.loads(line[len("data: "):])
+        for line in raw.splitlines()
+        if line.startswith("data: ") and '"type":"final"' in line.replace(" ", "")
+    )
+    timings = final_json["usage"]["timings_ms"]
+    assert set(timings) == AD17_TIMING_KEYS | {"time_to_first_status_ms"}
+    assert all(type(value) is int and value >= 0 for value in timings.values()), timings
+
+
+def test_the_pipeline_clock_is_a_monotonic_perf_counter():
+    import inspect
+    import time
+
+    from rag.pipeline import run_pipeline
+
+    assert inspect.signature(run_pipeline).parameters["clock"].default is time.perf_counter
+    assert time.get_clock_info("perf_counter").monotonic is True
+
+
 def test_a_citizen_eval_field_soup_runs_prod_live_and_today():
     app, _, _, generator = _prod_case()
     with TestClient(app) as client:

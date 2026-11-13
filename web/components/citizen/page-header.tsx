@@ -35,7 +35,7 @@ export function PageHeader({
           <p className="order-1 text-title-lg text-foreground">
             {CITIZEN_HEADER.brand}
           </p>
-          <p className="order-2 text-caption text-muted-foreground max-compact-header-max:hidden">
+          <p className="order-2 text-caption text-subtle-foreground max-compact-header-max:hidden">
             {CITIZEN_HEADER.tagline}
           </p>
           {date ? (
