@@ -109,6 +109,7 @@ Skills: load `supabase-postgres-best-practices` before writing the article SQL (
 - `locate_clause` takes an optional `article_title` to find the heading end; without it, k1 right after the heading returns null (safe, never guessed).
 - `SCHEMA_VERSION` left at its current repo value 4 (spec said 3); change is additive.
 - oasdiff is not installed locally, so `scripts/check_contract.py` was not run.
+- Owner confirmed keeping `Citation.expiry_date` (Decision 7, review F15) on 2026-11-13.
 
 ## Spec Change Log
 
