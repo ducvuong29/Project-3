@@ -41,7 +41,7 @@ export function FailureTurn({
           type="button"
           aria-disabled={busy ? "true" : undefined}
           onClick={onRetry}
-          className="min-h-touch-target min-w-touch-target self-start rounded-xl border border-border-strong bg-surface px-4 text-label text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="min-h-touch-target min-w-touch-target self-start rounded-xl border border-border-strong bg-surface px-4 text-label text-foreground"
         >
           {CITIZEN_ASK.retry}
         </button>

@@ -1,22 +1,8 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { expectNoSeriousAxe } from "./axe";
 
 // Story 3.10a surface A: the guest home must work at the 320px reflow floor
 // and at desktop width without horizontal page scroll.
-
-async function expectNoSeriousAxe(page: Page) {
-  const results = await new AxeBuilder({ page }).analyze();
-  const serious = results.violations.filter(
-    (violation) =>
-      violation.impact === "serious" || violation.impact === "critical",
-  );
-  const summary = serious.map(({ id, impact, nodes }) => ({
-    id,
-    impact,
-    targets: nodes.map((node) => node.target),
-  }));
-  expect(summary, JSON.stringify(summary, null, 2)).toEqual([]);
-}
 
 async function expectNoHorizontalScroll(page: Page) {
   const overflow = await page.evaluate(

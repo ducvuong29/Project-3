@@ -178,6 +178,12 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
 
   return (
     <div className="flex min-h-svh flex-col">
+      <a
+        href="#main"
+        className="sr-only rounded-md bg-surface text-label text-primary underline focus:not-sr-only focus:fixed focus:px-4 focus:top-2 focus:left-2 focus:z-50 focus:flex focus:min-h-touch-target focus:items-center focus:border focus:border-border-strong"
+      >
+        {CITIZEN_HOME.skipLink}
+      </a>
       <PageHeader
         signedIn={signedIn}
         domains={domains}
@@ -193,7 +199,7 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
         }`}
       >
         <div className="flex min-w-0 flex-1 flex-col">
-          <main className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6">
+          <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6">
             {forbidden ? <PermissionNotice /> : null}
             {ask.status ? (
               <p role="status" className="text-body-sm text-muted-foreground">

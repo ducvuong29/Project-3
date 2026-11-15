@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { SourceViewer } from "@/components/citizen/source-viewer";
 import type { Citation } from "@/lib/api-types";
+import { useOverlayBack } from "@/lib/citizen/use-overlay-back";
 
 type SourceDialogProps = {
   citation: Citation | null;
@@ -21,6 +22,7 @@ export function SourceDialog({ citation, open, onClose }: SourceDialogProps) {
     userClosing.current = true;
     onClose();
   };
+  useOverlayBack(open, dismiss);
 
   useEffect(() => {
     const dialog = ref.current;

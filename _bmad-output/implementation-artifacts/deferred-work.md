@@ -340,3 +340,11 @@
 - source_spec: none
   summary: Story 3.14b — browser runtime pass on citizen surfaces: Playwright viewport matrix 320/360/768/1024/1280/1366/1440 (no horizontal scroll, 320 wrap, 1024–1279 overlay, ≥1280 columns 280/512/380–520 with 720 reading cap, sheet ≤90vh), axe WCAG 2.2 AA 0 critical/serious, landmark/heading semantics, tab order and shortcuts (Ctrl/Cmd+Enter, ToggleGroup arrows, PageUp/PageDown, Esc, mobile back closes overlay first), focus ring/return, `aria-disabled` while busy, live regions (two phase strings in `role="status"`, polite answer announcement, `role="alert"` failures, `aria-busy` skeleton, no token announcement/focus steal), touch targets ≥44 (chips 24 + 8px spacing), underlined links/chip border, reduced motion, no Sonner on answer/trust states, shell before data; plus fixes found (incl. the 3.12b R20 sticky source column fold).
   evidence: Split from story 3.14 at bmad-build step 1 (owner choice 2026-11-13); 3.14a ships the static CI guards (copy-lint, state matrix, component inventory, NFR-2 timing keys) first.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-14b-browser-responsive-keyboard-a11y-checks.md`
+  summary: Check `citizen-a11y.spec.ts` status-phase assertions for flakiness with `--repeat-each`.
+  evidence: Maybe-false review finding; assertions depend on fake-backend streaming timing.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-3-14b-browser-responsive-keyboard-a11y-checks.md`
+  summary: Verify focus-ring contrast (WCAG 2.4.13) on primary and tint backgrounds and in forced-colors mode.
+  evidence: Maybe-false review finding; ring is the primary colour and nothing measures its contrast against adjacent colours.

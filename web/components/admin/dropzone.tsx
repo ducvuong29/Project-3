@@ -64,7 +64,7 @@ export function Dropzone({
           aria-label={UPLOAD.dropPrompt}
           aria-describedby="drop-constraint"
           onClick={() => inputRef.current?.click()}
-          className="flex min-h-[180px] w-full flex-col items-center justify-center gap-2 rounded-xl px-5 py-5 text-center outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex min-h-[180px] w-full flex-col items-center justify-center gap-2 rounded-xl px-5 py-5 text-center disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Upload aria-hidden="true" className="size-8 text-primary" />
           <span className="text-title-sm">{UPLOAD.dropPrompt}</span>

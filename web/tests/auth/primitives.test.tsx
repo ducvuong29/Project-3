@@ -33,7 +33,6 @@ describe("conformance classes (DESIGN Components)", () => {
       "border",
       "border-border-strong",
       "bg-surface",
-      "focus-visible:ring-ring/50",
     );
     expect(container.querySelector("label")).toHaveClass("text-label");
     expect(screen.getByText("Email không hợp lệ.")).toHaveClass(

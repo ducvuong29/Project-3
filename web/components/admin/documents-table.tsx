@@ -54,7 +54,7 @@ function ProcessingState({ doc }: { doc: DocumentSummary }) {
     return (
       <Link
         href={processingJobHref(doc.latest_job_id)}
-        className="rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="rounded-full"
       >
         {content}
       </Link>
@@ -147,7 +147,7 @@ function DocumentsTableMarkup({
         role="region"
         aria-label={ADMIN_DOCUMENTS.regionLabel}
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl border border-border bg-surface outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="overflow-x-auto rounded-2xl border border-border bg-surface"
       >
         <table className="w-full min-w-[820px] border-collapse text-body-sm">
           <caption className="sr-only">{ADMIN_DOCUMENTS.caption}</caption>
@@ -314,7 +314,7 @@ function DocumentsCards({
       role="region"
       aria-label={ADMIN_DOCUMENTS.regionLabel}
       tabIndex={0}
-      className="flex flex-col gap-3 rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:hidden"
+      className="flex flex-col gap-3 rounded-xl lg:hidden"
     >
       {documents.map((doc) => (
         <DocumentCard
@@ -524,7 +524,7 @@ export function DocumentsTable() {
         <div
           id="admin-documents-empty"
           tabIndex={-1}
-          className="flex flex-col gap-4 rounded-xl border border-dashed border-divider bg-surface p-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex flex-col gap-4 rounded-xl border border-dashed border-divider bg-surface p-6"
         >
           <p className="text-body text-muted-foreground">
             {ADMIN_DOCUMENTS.empty}

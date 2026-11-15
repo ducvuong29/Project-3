@@ -52,7 +52,8 @@ describe("home page", () => {
   it("without notice there is no alert or focus target", async () => {
     const html = await renderHome();
     expect(html).not.toContain('role="alert"');
-    expect(html).not.toContain('tabindex="-1"');
+    // main is the skip-link target; only the h1 would be a focus target.
+    expect(html).not.toMatch(/<h1[^>]*tabindex/);
   });
 
   it("notice=forbidden renders the alert and focuses the h1", async () => {

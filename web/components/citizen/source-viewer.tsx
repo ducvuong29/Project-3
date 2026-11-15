@@ -17,9 +17,6 @@ type SourceViewerProps = {
   selection?: number;
 };
 
-const FOCUS_RING =
-  "outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
-
 export function SourceViewer({
   citation,
   variant,
@@ -93,7 +90,7 @@ export function SourceViewer({
             id={headingId}
             tabIndex={-1}
             data-source-heading
-            className={`text-title break-words text-foreground ${FOCUS_RING}`}
+            className="text-title break-words text-foreground"
           >
             {heading}
           </h2>
@@ -118,7 +115,7 @@ export function SourceViewer({
           <button
             type="button"
             onClick={onClose}
-            className={`min-h-touch-target min-w-touch-target shrink-0 rounded-lg border border-border-strong bg-surface px-3 text-label text-foreground ${FOCUS_RING}`}
+            className="min-h-touch-target min-w-touch-target shrink-0 rounded-lg border border-border-strong bg-surface px-3 text-label text-foreground"
           >
             {SOURCE_VIEWER.close}
           </button>
@@ -146,7 +143,7 @@ export function SourceViewer({
             <button
               type="button"
               onClick={retry}
-              className={`min-h-touch-target rounded-lg border border-border-strong bg-surface px-4 text-label text-foreground ${FOCUS_RING}`}
+              className="min-h-touch-target rounded-lg border border-border-strong bg-surface px-4 text-label text-foreground"
             >
               {SOURCE_VIEWER.retry}
             </button>
@@ -164,7 +161,7 @@ export function SourceViewer({
               role="region"
               tabIndex={0}
               aria-label={SOURCE_VIEWER.viewport}
-              className={`min-h-0 flex-1 overflow-y-auto rounded-md border border-border p-3 ${FOCUS_RING}`}
+              className="min-h-0 flex-1 overflow-y-auto rounded-md border border-border p-3"
             >
               <ClauseHighlight
                 text={article.text}
@@ -180,7 +177,7 @@ export function SourceViewer({
               rel="noopener noreferrer"
               aria-describedby={pdfError ? pdfErrorId : undefined}
               onClick={handlePdfClick}
-              className={`flex min-h-12 shrink-0 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 text-center text-label text-foreground ${FOCUS_RING}`}
+              className="flex min-h-12 shrink-0 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 text-center text-label text-foreground"
             >
               {SOURCE_VIEWER.pdfAction}
             </a>

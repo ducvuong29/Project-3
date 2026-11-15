@@ -14,8 +14,7 @@ type DomainFilterProps = {
 
 function chipClass(pressed: boolean): string {
   return [
-    "min-h-touch-target rounded-full border px-4 text-body-sm outline-none",
-    "focus-visible:ring-[3px] focus-visible:ring-ring/50",
+    "min-h-touch-target rounded-full border px-4 text-body-sm",
     pressed
       ? "border-primary bg-primary text-primary-foreground"
       : "border-border-strong bg-surface text-foreground",

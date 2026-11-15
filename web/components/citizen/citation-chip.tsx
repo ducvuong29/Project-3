@@ -29,7 +29,7 @@ export function CitationChip({
       aria-pressed={mode === "column" ? pressed : undefined}
       aria-haspopup={mode === "dialog" ? "dialog" : undefined}
       onClick={(event) => onOpen(event.currentTarget)}
-      className={`m-1 inline-flex min-h-7 min-w-6 cursor-pointer flex-wrap items-center gap-x-1.5 rounded-sm border px-2 text-left text-caption-strong break-words text-primary outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 ${
+      className={`m-1 inline-flex min-h-7 min-w-6 cursor-pointer flex-wrap items-center gap-x-1.5 rounded-sm border px-2 text-left text-caption-strong break-words text-primary ${
         pressed
           ? "border-[1.5px] border-primary bg-primary-tint-strong font-bold"
           : "border-border-strong bg-primary-tint"

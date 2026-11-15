@@ -106,7 +106,7 @@ export function ForgotPasswordForm() {
       </form>
       <Link
         href={ROUTES.login}
-        className="text-body-sm text-primary underline-offset-4 hover:underline"
+        className="text-body-sm text-primary underline underline-offset-4"
       >
         {FORGOT.toLogin}
       </Link>

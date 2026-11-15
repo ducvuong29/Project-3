@@ -123,7 +123,7 @@ export function ResetPasswordForm() {
   }
 
   const heading = (
-    <h1 ref={headingRef} tabIndex={-1} className="text-display outline-none">
+    <h1 ref={headingRef} tabIndex={-1} className="text-display">
       {RESET.title}
     </h1>
   );

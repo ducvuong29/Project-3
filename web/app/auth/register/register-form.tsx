@@ -132,7 +132,7 @@ export function RegisterForm() {
       <div className="flex flex-col gap-3">
         <Link
           href={ROUTES.login}
-          className="text-body-sm text-primary underline-offset-4 hover:underline"
+          className="text-body-sm text-primary underline underline-offset-4"
         >
           {REGISTER.loginLink}
         </Link>

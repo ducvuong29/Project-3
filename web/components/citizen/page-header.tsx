@@ -48,7 +48,7 @@ export function PageHeader({
               type="button"
               aria-label={CITIZEN_HEADER.helpLabel}
               aria-haspopup="dialog"
-              className="flex size-11 min-h-touch-target min-w-touch-target items-center justify-center rounded-full border border-border-strong bg-surface text-title-sm text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="flex size-11 min-h-touch-target min-w-touch-target items-center justify-center rounded-full border border-border-strong bg-surface text-title-sm text-foreground"
               onClick={(event) => onHelp(event.currentTarget)}
             >
               {CITIZEN_HEADER.helpGlyph}

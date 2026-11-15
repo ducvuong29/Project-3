@@ -23,10 +23,10 @@ type QuestionComposerProps = {
 };
 
 const SEND_BUTTON =
-  "flex size-11 min-h-composer-min min-w-touch-target items-center justify-center rounded-xl bg-primary text-primary-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
+  "flex size-11 min-h-composer-min min-w-touch-target items-center justify-center rounded-xl bg-primary text-primary-foreground";
 
 const GUEST_ENTRY =
-  "min-h-composer-min flex-1 rounded-xl border border-border-strong bg-surface px-3 text-left text-body text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
+  "min-h-composer-min flex-1 rounded-xl border border-border-strong bg-surface px-3 text-left text-body text-muted-foreground";
 
 function SendIcon() {
   return <ArrowUp aria-hidden="true" className="size-5" />;
@@ -84,7 +84,7 @@ export function QuestionComposer({
                 }
                 onChange={(event) => onChange(clampQuestion(event.target.value))}
                 onKeyDown={handleKeyDown}
-                className="min-h-composer-min w-full resize-y rounded-xl border border-border-strong bg-surface px-3 py-2 text-body text-foreground outline-none placeholder:text-subtle-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="min-h-composer-min w-full resize-y rounded-xl border border-border-strong bg-surface px-3 py-2 text-body text-foreground placeholder:text-subtle-foreground"
               />
               {ASK_ENABLED ? (
                 <button

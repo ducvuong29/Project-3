@@ -17,7 +17,7 @@ export function AvatarMenu() {
         <button
           type="button"
           aria-label={CITIZEN_HEADER.accountMenu}
-          className="flex size-11 min-h-touch-target min-w-touch-target items-center justify-center rounded-full border border-border-strong bg-surface text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex size-11 min-h-touch-target min-w-touch-target items-center justify-center rounded-full border border-border-strong bg-surface text-foreground"
         >
           <UserRound aria-hidden="true" className="size-5" />
         </button>
@@ -30,7 +30,7 @@ export function AvatarMenu() {
         >
           <DropdownMenu.Item
             asChild
-            className="flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
+            className="flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
           >
             <Link href={ROUTES.account}>
               <UserRound aria-hidden="true" className="size-4" />
@@ -39,7 +39,7 @@ export function AvatarMenu() {
           </DropdownMenu.Item>
           <DropdownMenu.Item
             onSelect={() => void signOut()}
-            className="flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
+            className="flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
           >
             <LogOut aria-hidden="true" className="size-4" />
             {CITIZEN_HEADER.signOut}

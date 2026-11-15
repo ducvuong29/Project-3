@@ -275,3 +275,20 @@
     @apply bg-background text-foreground font-sans text-body;
   }
 }
+
+/*
+ * Focus ring (WCAG 2.4.7/2.4.13): one real outline, 2px primary with a 2px
+ * offset. An outline, not a box-shadow, so it survives forced-colors mode.
+ * Unlayered on purpose: it wins over utility classes, so components never
+ * restyle or suppress focus.
+ */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Script-focused landmarks and headings (skip link, post-navigation focus)
+   are not controls: no ring around a whole region. */
+:is(main, h1, h2, h3)[tabindex="-1"]:focus-visible {
+  outline: none;
+}

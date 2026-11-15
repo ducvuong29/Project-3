@@ -55,7 +55,7 @@ export function VerifyEmailPanel() {
   return (
     <AuthCard>
       <div className="flex flex-col gap-2">
-        <h1 ref={headingRef} tabIndex={-1} className="text-display outline-none">
+        <h1 ref={headingRef} tabIndex={-1} className="text-display">
           {VERIFY.title}
         </h1>
         {email ? (
@@ -83,13 +83,13 @@ export function VerifyEmailPanel() {
         <Link
           href={ROUTES.register}
           onClick={clearPendingEmail}
-          className="text-body-sm text-primary underline-offset-4 hover:underline"
+          className="text-body-sm text-primary underline underline-offset-4"
         >
           {VERIFY.changeEmail}
         </Link>
         <Link
           href={ROUTES.login}
-          className="text-body-sm text-primary underline-offset-4 hover:underline"
+          className="text-body-sm text-primary underline underline-offset-4"
         >
           {VERIFY.toLogin}
         </Link>

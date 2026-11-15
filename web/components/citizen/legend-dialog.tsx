@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { LegendRows } from "@/components/citizen/trust-legend";
 import { Button } from "@/components/ui/button";
+import { useOverlayBack } from "@/lib/citizen/use-overlay-back";
 import { TRUST_LEGEND } from "@/lib/strings";
 
 type LegendDialogProps = {
@@ -22,6 +23,7 @@ export function LegendDialog({
 }: LegendDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const wasOpen = useRef(false);
+  useOverlayBack(open, onClose);
 
   useEffect(() => {
     const dialog = ref.current;

@@ -208,7 +208,7 @@ export function LoginForm() {
 
   return (
     <AuthCard>
-      <h1 ref={headingRef} tabIndex={-1} className="text-display outline-none">
+      <h1 ref={headingRef} tabIndex={-1} className="text-display">
         {LOGIN.title}
       </h1>
       <div role="status" className="flex flex-col gap-1 text-body text-muted-foreground">
@@ -283,13 +283,13 @@ export function LoginForm() {
       <div className="flex flex-col gap-3">
         <Link
           href={ROUTES.forgotPassword}
-          className="text-body-sm text-primary underline-offset-4 hover:underline"
+          className="text-body-sm text-primary underline underline-offset-4"
         >
           {LOGIN.forgotPassword}
         </Link>
         <Link
           href={ROUTES.register}
-          className="text-body-sm text-primary underline-offset-4 hover:underline"
+          className="text-body-sm text-primary underline underline-offset-4"
         >
           {LOGIN.registerLink}
         </Link>

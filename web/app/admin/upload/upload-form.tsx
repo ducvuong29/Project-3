@@ -45,10 +45,10 @@ import { cn } from "@/lib/utils";
 const POLL_MS = 2000;
 
 const SELECT_CLASS =
-  "min-h-touch-target w-full min-w-0 rounded-md border border-border-strong bg-surface px-3 py-1 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
+  "min-h-touch-target w-full min-w-0 rounded-md border border-border-strong bg-surface px-3 py-1 text-base shadow-xs aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
 
 const TEXTAREA_CLASS =
-  "w-full min-w-0 rounded-md border border-border-strong bg-surface px-3 py-2 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm";
+  "w-full min-w-0 rounded-md border border-border-strong bg-surface px-3 py-2 text-base shadow-xs aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm";
 
 const QUESTION_FIELDS = {
   0: { question: "test_question_1", expected_article: "test_expected_1" },
@@ -401,7 +401,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
                   <p className="text-body-sm">{duplicate.title_vi}</p>
                   <Link
                     href={`${ADMIN_ROUTES.home}#doc-${duplicate.doc_id}`}
-                    className="self-start text-body-sm font-semibold text-primary underline-offset-4 hover:underline"
+                    className="self-start text-body-sm font-semibold text-primary underline underline-offset-4"
                   >
                     {UPLOAD.viewDocument}
                   </Link>

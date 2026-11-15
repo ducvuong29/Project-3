@@ -1,4 +1,3 @@
-import AxeBuilder from "@axe-core/playwright";
 import {
   expect,
   test,
@@ -7,6 +6,7 @@ import {
 } from "@playwright/test";
 
 import { BACKEND_ORIGIN, signInAs } from "./admin-fixtures";
+import { expectNoSeriousAxe } from "./axe";
 
 const DOC_1 = "10000000-0000-4000-8000-000000000001";
 const DOC_2 = "10000000-0000-4000-8000-000000000002";
@@ -19,20 +19,6 @@ async function reset(request: APIRequestContext, scenario = "success") {
     data: { scenario },
   });
   expect(response.ok()).toBe(true);
-}
-
-async function expectNoSeriousAxe(page: Page) {
-  const results = await new AxeBuilder({ page }).analyze();
-  const serious = results.violations.filter(
-    (violation) =>
-      violation.impact === "serious" || violation.impact === "critical",
-  );
-  const summary = serious.map(({ id, impact, nodes }) => ({
-    id,
-    impact,
-    targets: nodes.map((node) => node.target),
-  }));
-  expect(summary, JSON.stringify(summary, null, 2)).toEqual([]);
 }
 
 test("the table renders its semantics, badges and header copy", async ({

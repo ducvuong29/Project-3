@@ -205,6 +205,7 @@ export const CITIZEN_HOME = {
   subline:
     "Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra.",
   samplesLabel: "Câu hỏi thường gặp",
+  skipLink: "Bỏ qua điều hướng",
 } as const;
 
 // EXPERIENCE.md 186-189, verbatim.

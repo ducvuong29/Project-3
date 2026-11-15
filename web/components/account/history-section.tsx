@@ -110,7 +110,7 @@ export function HistorySection() {
         id="history-heading"
         ref={headingRef}
         tabIndex={-1}
-        className="text-lg font-semibold outline-none"
+        className="text-lg font-semibold"
       >
         {ACCOUNT.historyHeading}
       </h2>
