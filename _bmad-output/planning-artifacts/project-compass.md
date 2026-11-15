@@ -51,7 +51,7 @@
 | Người dùng thường: **bắt buộc đăng nhập** (Supabase Auth email + mật khẩu) mới hỏi được; hỏi, xem trích dẫn, lọc theo lĩnh vực (mặc định "Tất cả"). Vai trò `user` tự đăng ký; `editor`/`admin` do admin cấp. Trang chủ cho khách vẫn hiện tên sản phẩm, "Dữ liệu pháp luật cập nhật đến…", câu hỏi mẫu, chú giải nhãn; bấm câu hỏi mẫu hoặc ô hỏi thì mở đăng nhập rồi quay lại đúng câu hỏi đã điền sẵn (**không tự gửi**) | Lịch sử phía máy chủ theo người dùng; khách vẫn thấy giá trị trước khi đăng ký | FR-5, FR-10, FR-20, FR-31 |
 | **Đã bỏ hẳn:** Notebook, kho cộng đồng, kho văn bản riêng từng người, phân quyền theo người (owner_id) cho kho văn bản, trạng thái "chưa xác minh", trộn kết quả nhiều kho. **Riêng lịch sử hội thoại là dữ liệu theo người:** lưu phía máy chủ (`conversations`/`messages`), RLS `auth.uid() = user_id`, có kiểm thử cô lập giữa tài khoản và quyền xóa. **Đánh đổi:** người dùng không hỏi được về tài liệu riêng của mình (việc tương lai) | Cắt phạm vi để kịp lịch | §9.3, §10 |
 | Form upload kiểm tra: số hiệu, ngày hiệu lực, lĩnh vực, loại văn bản, ngày ban hành bắt buộc; ngày hết hiệu lực (nếu có) phải sau ngày hiệu lực; số hiệu đã có thì hỏi "Thay thế văn bản cũ?" | Dữ liệu sạch, không trùng | FR-6 |
-| Kho eval = các văn bản hiện có. **Cơ chế đóng băng đã thiết kế** (snapshot Qdrant + git tag manifest + tên phiên bản kho; bộ câu hỏi đã đóng băng bằng `FREEZE.sha256`; **file snapshot cũng được lưu trong Supabase Storage** nên xóa cluster Qdrant không mất; nếu snapshot hỏng thì dựng lại từ Supabase và kiểm fingerprint); admin vẫn upload tiếp, eval chạy trên bản đã đặt tên. **Thời điểm đóng băng kho và bộ văn bản eval: chưa chốt** | Eval tái lập được | FR-3, OQ11 |
+| Kho eval = các văn bản hiện có. **Cơ chế đóng băng đã thiết kế** (snapshot Qdrant + git tag manifest + tên phiên bản kho; bộ câu hỏi đã đóng băng bằng `FREEZE.sha256`, tier Test chỉ chạy khi có cả tag `freeze-test-*` lẫn `FREEZE.sha256` khớp; **file snapshot cũng được lưu trong Supabase Storage** nên xóa cluster Qdrant không mất; nếu snapshot hỏng thì dựng lại từ Supabase và kiểm fingerprint); admin vẫn upload tiếp, eval chạy trên bản đã đặt tên. **Thời điểm đóng băng kho và bộ văn bản eval: chưa chốt** | Eval tái lập được | FR-3, OQ11 |
 | Kho 49 văn bản, 12 mảng là bộ khởi tạo; eval và demo tập trung Dân sự – HNGĐ | Kho đã kiểm | §3, FR-1 |
 | Nhãn 3 mức ✅/⚠️/❌, tính **chỉ từ thứ hệ thống thấy được** | Máy không tự phân biệt được "luật im lặng" với "kho thiếu" | FR-17 |
 | "Luật để ngỏ" chỉ được ✅ khi có điều luật nói rõ (ví dụ Điều 116) | Không khẳng định điều không có căn cứ | FR-17 |
@@ -248,6 +248,8 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 **Khi PRD thay đổi, cập nhật Compass này.**
 
 ## Nhật ký thay đổi
+
+- **2026-11-16 (cổng đóng băng):** tier Test yêu cầu cả tag `freeze-test-*` lẫn `FREEZE.sha256` khớp (chủ đồ án quyết định, rà soát spec story 4.1).
 
 - **2026-11-13 (bỏ xóa tài khoản tự phục vụ, chủ đồ án quyết định):** đồng bộ với PRD (FR-20, §14), addendum, epics (Story 3.13), kiến trúc (contract, changelog) và EXPERIENCE (G6). (1) Không có route xóa tài khoản, không có mã `deletion_in_progress`, không gọi Supabase Auth admin. (2) Xóa một hội thoại hoặc toàn bộ lịch sử vẫn anonymize các dòng `pipeline_log` tương ứng (`question`, `user_id` null; giữ `request_id`). (3) Contract hội thoại: có `GET /conversations/{id}`, không có `POST /conversations` (mỗi lượt hỏi tự tạo hội thoại).
 

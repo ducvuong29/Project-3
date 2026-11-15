@@ -6,7 +6,7 @@ promoted copies of `work/tools/` (never duplicates) and `runner/` calls
 
 | Path | Holds |
 | --- | --- |
-| `runner/` | Tier runner against the product endpoint |
+| `runner/` | Tier runner against the product endpoint (`runner.py run` / `replay`, Story 4.1) |
 | `tools/eval_retrieval.py` | Promoted scorer; `retrieval_metrics(run, gold, k=5)` scores article mode, pdf mode is diagnostic only |
 | `tools/fixture_index.py` | In-memory BM25 fixture over `work/data/fulltext_cache` + `work/data/article_index` for Dev trials |
 | `tools/` (later) | `build_split.py`, `verify_split.py` |
@@ -196,3 +196,24 @@ Review and commit `runs/bm25-validate-<date>.json` and
 (retain the two per-rung inputs for reproducibility). Record the live step exit
 codes in the implementation record. Only then may the week-4 “drop fixed” step
 run, with its own owner pause.
+
+## Tier runner (Story 4.1)
+
+`runner/runner.py` runs a frozen tier through `POST /v1/ask` only (never the
+pipeline), writes `eval_runs` / `eval_results` (migration 0012) and a byte-reproducible
+`eval/runs/<run_id>.json`. Credentials come from the environment only: `EVAL_JWT`,
+`EVAL_KEY`, `DATABASE_URL` (names only here; never put values in output or artifacts).
+
+```
+python eval/runner/runner.py run --tier {smoke,dev,retrieval_gate,test} --rung V3     --corpus-version <frozen name> [--retrieval-only] [--sm2-override] [--scope civil_family|all]
+python eval/runner/runner.py replay <run_id>
+```
+
+`--base-url` (default `http://127.0.0.1:8000`) points the runner at the backend.
+Run from a full clone. Gates exit 1 with one stderr line holding the code:
+`corpus_version_required`, `eval_requires_frozen_corpus`, `llm_scope_requires_civil_family`,
+`freeze_gate_missing` (tier `test` needs a `freeze-test-*` tag on HEAD's lineage),
+`freeze_manifest_mismatch` (a hash in `FREEZE.sha256` differs, or `work/questions/eval_v2`
+is dirty), `invalid_item` (draft status or missing `question_date`), `rung_not_supported`
+(B1, or B0 for retrieval-only). `runner.py replay` re-renders the artifact from the stored
+rows and compares it byte for byte. Tests: `uv run --locked --project api pytest -q eval/tests`.

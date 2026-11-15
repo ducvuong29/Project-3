@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-21-2026 23:21
-last_updated: 11-13-2026
+last_updated: 11-16-2026
 project: RAG
 project_key: NOKEY
 tracking_system: file-system
@@ -82,8 +82,8 @@ development_status:
   3-14-responsive-accessibility-copy-lint-pass: review
   epic-3-retrospective: optional
 
-  epic-4: backlog
-  4-1-eval-runner-four-tiers-run-records-freeze-gate: backlog
+  epic-4: in-progress
+  4-1-eval-runner-four-tiers-run-records-freeze-gate: review
   4-2-metrics-suite-paired-comparisons-evidence-report: backlog
   4-3-stage-cache-cost-control-per-arm-latency: backlog
   4-4-eval-mode-refusal-baselines-b_thr-b_prompt: backlog

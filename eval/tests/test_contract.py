@@ -49,8 +49,8 @@ def event_validator() -> Draft202012Validator:
 FIXTURE_NAMES = sorted(path.stem for path in FIXTURES.glob("*.sse"))
 
 
-def test_the_four_valid_streams_exist():
-    assert FIXTURE_NAMES == ["clarify", "full_answer", "meta_error", "stop_after_retrieve"]
+def test_the_five_valid_streams_exist():
+    assert FIXTURE_NAMES == ["clarify", "full_answer", "full_answer_debug", "meta_error", "stop_after_retrieve"]
 
 
 @pytest.mark.parametrize("name", FIXTURE_NAMES)

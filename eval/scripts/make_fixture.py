@@ -169,6 +169,13 @@ def build_streams() -> dict[str, list]:
             stopped_after=StopAfter.retrieve,
         ),
     ]
+    # One stream cannot hold all 10 event types (exactly one terminal), so the runner
+    # record golden uses this stream: ``full`` plus a ``debug`` event before ``final``.
+    full_debug = [
+        *full[:-1],
+        AskEventDebug(**_envelope(9), chunks=stopped[3].chunks),
+        full[-1].model_copy(update={"seq": 10}),
+    ]
     clarify = [
         _meta(1, Rung.prod),
         AskEventStatus(**_envelope(2), step=Step.split),
@@ -185,6 +192,7 @@ def build_streams() -> dict[str, list]:
     ]
     return {
         "full_answer": full,
+        "full_answer_debug": full_debug,
         "stop_after_retrieve": stopped,
         "clarify": clarify,
         "meta_error": error,

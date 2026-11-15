@@ -1,0 +1,143 @@
+{
+  "claims": [
+    {
+      "citations": [
+        {
+          "article_id": "429",
+          "chunk_id": "00000000-0000-4000-8000-0000000000c1",
+          "clause": null,
+          "display": "Điều 429 Bộ luật Dân sự 2015",
+          "display_accessible": null,
+          "doc_id": "00000000-0000-4000-8000-0000000000d1",
+          "doc_number": "91/2015/QH13",
+          "effective_date": "2017-01-01",
+          "expiry_date": null,
+          "law_id": "91/2015/QH13",
+          "source": "checker",
+          "version_note": null
+        }
+      ],
+      "claim_id": "c1",
+      "kind": "answer",
+      "part_id": "p1",
+      "text": "Thời hiệu khởi kiện là ba năm.",
+      "verdict": "grounded"
+    }
+  ],
+  "clarify": null,
+  "debug_chunks": [
+    {
+      "article_ids": [
+        "429"
+      ],
+      "chunk_id": "00000000-0000-4000-8000-0000000000c1",
+      "end_page": 121,
+      "file": "bo_luat_dan_su_2015.pdf",
+      "law_id": "91/2015/QH13",
+      "rank": 1,
+      "score": 0.83,
+      "stage": "retrieve",
+      "start_page": 120
+    }
+  ],
+  "error": null,
+  "final": {
+    "answer_status": "fully",
+    "corpus_as_of": "2026-10-01T00:00:00Z",
+    "degraded": false,
+    "documents_searched": [
+      "Bộ luật Dân sự 2015"
+    ],
+    "eval": null,
+    "interpretation": null,
+    "message_vi": null,
+    "status_counts": {
+      "articles_checked": 1,
+      "claims_checked": 1,
+      "docs_retrieved": 1,
+      "segments_retrieved": 1
+    },
+    "stopped_after": null,
+    "suggestions": [],
+    "trust_summary": {
+      "emoji": "✅",
+      "label": "Đủ căn cứ",
+      "text": "Mọi nội dung đều có căn cứ."
+    },
+    "usage": {
+      "cache_hits": {},
+      "parse_failures": {},
+      "timings_ms": {
+        "compose": null,
+        "context": null,
+        "embed": null,
+        "gate": null,
+        "generate": null,
+        "generate_ttft": null,
+        "ground": null,
+        "hydrate": null,
+        "lang_check": null,
+        "qdrant": null,
+        "rerank": null,
+        "split": null,
+        "time_to_first_status_ms": 40,
+        "tokenize": null,
+        "total": 1200,
+        "xref": null
+      },
+      "tokens": {}
+    }
+  },
+  "gaps": [
+    {
+      "kind": "domain_limited",
+      "part_id": "p1",
+      "text": "Không tìm thấy quy định trong các văn bản đã tra cứu"
+    }
+  ],
+  "history_missing": false,
+  "history_sent": [
+    {
+      "content": "Tôi đang làm theo hợp đồng không thời hạn, nếu muốn tự nghỉ việc thì phải báo trước cho công ty bao lâu?",
+      "role": "user"
+    },
+    {
+      "content": "Ít nhất 45 ngày.",
+      "role": "assistant"
+    }
+  ],
+  "meta": {
+    "config_hash": "cfg0",
+    "corpus_as_of": "2026-10-01T00:00:00Z",
+    "corpus_version": "live",
+    "git_commit": "nogit:0",
+    "observe_only": false,
+    "question_date": "2025-06-01",
+    "question_date_source": "today",
+    "rung": "prod"
+  },
+  "parts": [
+    {
+      "part_id": "p1",
+      "text": "Thời hiệu khởi kiện là bao lâu?"
+    }
+  ],
+  "request_id": "00000000-0000-4000-8000-000000000001",
+  "retrieved": [
+    {
+      "article_id": "429",
+      "chunk_id": "00000000-0000-4000-8000-0000000000c1",
+      "doc_number": "91/2015/QH13",
+      "law_id": "91/2015/QH13",
+      "title": "Thời hiệu khởi kiện"
+    }
+  ],
+  "schema_version": 4,
+  "split_fallback": false,
+  "status_steps": [
+    "split",
+    "retrieve",
+    "check"
+  ],
+  "terminal": "final"
+}

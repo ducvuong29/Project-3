@@ -1,0 +1,31 @@
+{
+  "claims": [],
+  "clarify": null,
+  "debug_chunks": [],
+  "error": {
+    "code": "corpus_mismatch",
+    "message_vi": "Phiên bản dữ liệu này chưa được hỗ trợ.",
+    "retryable": false
+  },
+  "final": null,
+  "gaps": [],
+  "history_missing": false,
+  "history_sent": [],
+  "meta": {
+    "config_hash": "cfg0",
+    "corpus_as_of": "2026-10-01T00:00:00Z",
+    "corpus_version": "live",
+    "git_commit": "nogit:0",
+    "observe_only": false,
+    "question_date": "2025-06-01",
+    "question_date_source": "today",
+    "rung": "prod"
+  },
+  "parts": [],
+  "request_id": "00000000-0000-4000-8000-000000000001",
+  "retrieved": [],
+  "schema_version": 4,
+  "split_fallback": false,
+  "status_steps": [],
+  "terminal": "error"
+}

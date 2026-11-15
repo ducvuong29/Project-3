@@ -1,0 +1,109 @@
+"""Persistence (psycopg, direct connection) and the byte-reproducible run artifact."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from decimal import Decimal
+from typing import Any, Protocol
+from uuid import UUID
+
+import psycopg
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+
+RUN_COLUMNS = (
+    "run_id", "tier", "rung", "config_hash", "git_commit", "corpus_version", "corpus_fingerprint",
+    "question_set_sha256", "freeze_tag", "freeze_manifest_sha256", "run_date", "scope",
+    "sm2_override", "cost_usd", "cache_hits", "status",
+)
+RESULT_COLUMNS = (
+    "question_id", "request_id", "answer_status", "degraded", "parse_failures",
+    "error_code", "stop_after", "record",
+)
+
+
+class Store(Protocol):
+    def corpus_rows(self, name: str) -> list[dict[str, Any]]: ...
+    def insert_run(self, run: dict[str, Any]) -> None: ...
+    def set_config_hash(self, run_id: str, config_hash: str) -> None: ...
+    def insert_result(self, run_id: str, row: dict[str, Any]) -> None: ...
+    def finish_run(self, run_id: str, status: str, cost_usd: Decimal, cache_hits: dict[str, int]) -> None: ...
+    def get_run(self, run_id: str) -> dict[str, Any] | None: ...
+    def results(self, run_id: str) -> list[dict[str, Any]]: ...
+
+
+class PgStore:
+    """Every statement autocommits, so each result row is durable as soon as it is written."""
+
+    def __init__(self, dsn: str) -> None:
+        self._conn = psycopg.connect(dsn, autocommit=True, row_factory=dict_row)
+
+    def close(self) -> None:
+        self._conn.close()
+
+    def corpus_rows(self, name: str) -> list[dict[str, Any]]:
+        return self._conn.execute(
+            "SELECT fingerprint, frozen_at FROM public.corpus_versions WHERE name = %s", (name,)
+        ).fetchall()
+
+    def insert_run(self, run: dict[str, Any]) -> None:
+        cols = [c for c in RUN_COLUMNS if c in run]
+        values = [Jsonb(run[c]) if c == "cache_hits" else run[c] for c in cols]
+        self._conn.execute(
+            f"INSERT INTO public.eval_runs ({', '.join(cols)}) VALUES ({', '.join(['%s'] * len(cols))})",
+            values,
+        )
+
+    def set_config_hash(self, run_id: str, config_hash: str) -> None:
+        self._conn.execute("UPDATE public.eval_runs SET config_hash = %s WHERE run_id = %s", (config_hash, run_id))
+
+    def insert_result(self, run_id: str, row: dict[str, Any]) -> None:
+        row = {**row, "request_id": UUID(str(row["request_id"]))}
+        values = [Jsonb(row[c]) if c in ("parse_failures", "record") else row[c] for c in RESULT_COLUMNS]
+        self._conn.execute(
+            f"INSERT INTO public.eval_results (run_id, {', '.join(RESULT_COLUMNS)}) "
+            f"VALUES (%s, {', '.join(['%s'] * len(RESULT_COLUMNS))})",
+            [run_id, *values],
+        )
+
+    def finish_run(self, run_id: str, status: str, cost_usd: Decimal, cache_hits: dict[str, int]) -> None:
+        self._conn.execute(
+            "UPDATE public.eval_runs SET status = %s, cost_usd = %s, cache_hits = %s WHERE run_id = %s",
+            (status, cost_usd, Jsonb(cache_hits), run_id),
+        )
+
+    def get_run(self, run_id: str) -> dict[str, Any] | None:
+        return self._conn.execute(
+            f"SELECT {', '.join(RUN_COLUMNS)} FROM public.eval_runs WHERE run_id = %s", (run_id,)
+        ).fetchone()
+
+    def results(self, run_id: str) -> list[dict[str, Any]]:
+        return self._conn.execute(
+            f"SELECT {', '.join(RESULT_COLUMNS)} FROM public.eval_results WHERE run_id = %s "
+            "ORDER BY question_id COLLATE \"C\"",
+            (run_id,),
+        ).fetchall()
+
+
+def _plain(value: Any) -> Any:
+    if isinstance(value, datetime):
+        return value.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f") + "Z"
+    if isinstance(value, Decimal):
+        return f"{value:.6f}"
+    if isinstance(value, UUID):
+        return str(value)
+    return value
+
+
+def render_artifact(run: dict[str, Any], results: list[dict[str, Any]]) -> bytes:
+    """Sorted keys, LF, ``Decimal`` as a fixed 6-decimal string, UTC ``Z`` timestamps."""
+    payload = {
+        "run": {k: _plain(run[k]) for k in RUN_COLUMNS},
+        "results": [
+            {k: _plain(row[k]) for k in RESULT_COLUMNS}
+            for row in sorted(results, key=lambda r: r["question_id"])
+        ],
+    }
+    text = json.dumps(payload, sort_keys=True, ensure_ascii=False, indent=2)
+    return (text + "\n").encode("utf-8")

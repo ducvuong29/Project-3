@@ -211,7 +211,7 @@ The system splits a Document along Part / Chapter / Section / Article / Clause. 
 #### FR-3: Corpus is changed only by Admins and frozen by version for evaluation
 **Consequences (testable):**
 - No User action can change Documents or Chunks. Only the Admin endpoints of FR-5 can.
-- **Git state (updated 2026-10-20):** the repository was initialised and committed on 2026-10-19 (OQ15 resolved). Git tags are the primary freeze record; the **SHA-256 manifest** of the question and corpus files (path, SHA-256, timestamp), whose own hash is stored in the run record, remains as the contingency.
+- **Git state (updated 2026-10-20):** the repository was initialised and committed on 2026-10-19 (OQ15 resolved). Git tags are the primary freeze record, and the Test tier also requires the **SHA-256 manifest** of the question and corpus files (path, SHA-256, timestamp), whose own hash is stored in the run record, to match.
 - **Freeze mechanism:** a corpus version is a Qdrant snapshot, a git tag of the manifest (or the SHA-256 manifest above), and a name. After a version is frozen, Admins may keep uploading, and evaluation runs against the named version only.
 - **The snapshot file is also stored in Supabase Storage**, so deleting the free Qdrant cluster does not lose it. **Fallback:** if the snapshot is missing or fails to restore, the index is rebuilt from Supabase and accepted only if its fingerprint matches the version's recorded fingerprint.
 - An evaluation run records the corpus version. It fails if the index it queries does not match the version's recorded fingerprint.
@@ -494,7 +494,7 @@ Two graders are used (changed 2026-10-30; before that, three graders including a
 - **Confirmatory run:** the Test Set is run once at the end of Project 3 on corpus v1, **retrieval included**: no Test retrieval run happens before it. This is the one confirmatory run for the Project 3 claims.
 - **Thesis-phase run:** a second run at the end of the thesis phase uses corpus v2 and the thesis-phase pipeline. It is reported **as a separate experiment**, not as a repeat. Retrieval in this experiment covers the full question pool, including the Project 3 Test side (retrieval-only); LLM/answer generation runs only on the thesis Test sets. "The Test Set runs once" therefore means once per confirmatory experiment/corpus version (owner decision 2026-10-21).
 - **Tuning:** all tuning uses the Dev Set.
-- **Freezing:** the Dev/Test boundary (as re-split by Article cluster, FR-30) and the target set are frozen with a git tag and timestamp before the first Test run; the SHA-256 manifest remains the contingency (FR-3, OQ15 resolved).
+- **Freezing:** the Dev/Test boundary (as re-split by Article cluster, FR-30) and the target set are frozen with a git tag and timestamp before the first Test run; the SHA-256 manifest must also match (FR-3, OQ15 resolved).
 
 #### FR-30: Split and freeze the evaluation sets
 **Consequences (testable):**
@@ -506,7 +506,7 @@ Two graders are used (changed 2026-10-30; before that, three graders including a
   - Subtypes: out_of_corpus, near_miss, false_premise, not_legal (FR-36), with items on both sides of the split.
   - The version Questions are kept as their own stratum.
 - **Draft sets need human review:** new Questions are drafted by an agent into `work/questions/v2_drafts/` with `review_status = draft`. A draft enters a tier only after a human has reviewed it.
-- **Frozen item lists:** the split is frozen by git tag before the first Test run (FR-29; the SHA-256 manifest stays as the contingency, FR-3), and item lists by hash before the first V5 run. The hash covers each item's `question_date`. Every later removal is logged with its reason and timestamp.
+- **Frozen item lists:** the split is frozen by git tag before the first Test run (FR-29; the SHA-256 manifest must also match, FR-3), and item lists by hash before the first V5 run. The hash covers each item's `question_date`. Every later removal is logged with its reason and timestamp.
 - **Frozen counts (2026-10-19):** the v3 set has **1,566 items** — Dev **527**, Test **1,039**, smoke **24** (a Dev subset). The Civil–Family slice used for LLM evaluation is **672** (Dev **231**, Test **441**); per type Dev/Test: ALQAC 125/260, everyday 20/43, follow-up 14/29, unanswerable 16/24, partial 15/23, exception 16/22, version 16/22, compare 9/18. The split is recorded in `work/questions/eval_v2/split_manifest.json` and frozen by `FREEZE.sha256`; counts per type, source and domain are in `work/questions/README_eval_v2.md` (v3 update). The leak figures in this section describe the files before the re-split.
 - **ViLegalExpert (retrieval only):** a Civil–Family sample of ViLegalExpert (arXiv 2609.39189, CC BY-NC-SA 4.0) may be used **only for retrieval evaluation**. Three checks come first: license compatibility, overlap with the Dev/Test Sets, and gold quality.
 - **Release policy:**
@@ -730,7 +730,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 
 **Targets are pre-specified, not pre-registered.**
 - Dev Set targets guide development and may be revised once after V0. The revision is logged and labeled "revised after seeing V0".
-- Claims are made on the Test Set, under targets frozen by git tag and timestamp (the SHA-256 manifest remains the contingency, FR-3) before the first Test run (FR-29).
+- Claims are made on the Test Set, under targets frozen by git tag and timestamp (the SHA-256 manifest must also match, FR-3) before the first Test run (FR-29).
 - Every primary metric is reported as k/n with a Wilson or bootstrap 95% CI. Sample-size and zero-event rules are at the end of this section.
 
 **The published figures come from different tasks, corpora, languages, metric definitions (including different definitions of hallucination) and model generations.** They give context for the targets and are not direct comparisons [R1–R5]. All five were verified against their primary sources on 2026-10-14 (`reconcile-research.md`).
@@ -811,7 +811,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 12. **Cloud Run needs a billing account** even on the free tier. Owner: Vượng, before the first deploy.
 13. **Scope of the Dev/Test re-split: resolved 2026-10-18.** All domains are split and evaluated for retrieval; LLM evaluation uses the Civil–Family slice (FR-30, FR-39).
 14. **Resolved 2026-10-18 (owner decision):** two cheap baselines are added outside the ladder, B-thr (refusal by a retrieval-score threshold with no LLM call) and B-prompt (a prompt that tells the model to say it found nothing). V5b is compared with each on SM-1, SM-2, SM-C1, SM-11 and SM-12 (§4, FR-38). They are not cut first in the slip order (§7, item 8).
-15. **Git repository and freeze record: resolved 2026-10-20.** The repository was initialised and committed on 2026-10-19; git tags are the freeze record and the SHA-256 manifest stays as the contingency (FR-3).
+15. **Git repository and freeze record: resolved 2026-10-20.** The repository was initialised and committed on 2026-10-19; git tags are the freeze record and the Test run also requires the SHA-256 manifest to match (FR-3).
 16. **Final question-set counts: resolved 2026-10-18; counts filled 2026-10-19.** The v3 evaluation set is frozen (`split_manifest.json`, schema validation and `FREEZE.sha256` under `work/questions/eval_v2/`). **1,566 items: Dev 527, Test 1,039, smoke 24.** The Civil–Family slice used for LLM evaluation is **672 (Dev 231, Test 441)**; per type Dev/Test: ALQAC 125/260, everyday 20/43, follow-up 14/29, unanswerable 16/24, partial 15/23, exception 16/22, version 16/22, compare 9/18. 214 ALQAC free-text Civil–Family items carry `key_facts` (70 Dev / 144 Test in the frozen split). Per-type, per-source and per-domain counts are in `work/questions/README_eval_v2.md` (v3 update).
 
 ## 13. Assumptions Index
@@ -851,6 +851,8 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether V5b's hon
 - Removal of Basic Mode (non-legal upload handling) — it existed only for end-user uploads, and Admin uploads require a document number.
 
 ## 14. Changelog
+
+- **2026-11-16 — freeze gate:** Test tier requires tag AND manifest match (owner decision, story 4.1 spec review).
 
 - **2026-11-13 — self-service account deletion cut from Project 3** (owner decision, Story 3.13a). FR-20 deletion bullet, the slip-table row for FR-20, the data-handling and retention bullets and the FR-20 summary line now cover one conversation and all history only; there is no account-deletion route, no `deletion_in_progress` code and no Supabase Auth admin call. Single and all-history deletion still anonymize the matching `pipeline_log` rows (`question` and `user_id` set to null, `request_id` kept). Synced with the addendum, `epics.md` Story 3.13, `ARCHITECTURE-SPINE.md`, `EXPERIENCE.md` G6 and the compass.
 

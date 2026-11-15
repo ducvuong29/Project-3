@@ -348,3 +348,11 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-14b-browser-responsive-keyboard-a11y-checks.md`
   summary: Verify focus-ring contrast (WCAG 2.4.13) on primary and tint backgrounds and in forced-colors mode.
   evidence: Maybe-false review finding; ring is the primary colour and nothing measures its contrast against adjacent colours.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-eval-runner-four-tiers-run-records-freeze-gate.md`
+  summary: Add retry/backoff for transient 429/5xx and a resume path (skip stored question_ids) to the eval runner before the confirmatory Test run (Story 4.6).
+  evidence: `eval/runner/client.py` turns any non-200 into RunAborted and every run gets a fresh run_id, so one transient failure at item ~900 of the once-only Test tier forces a re-run.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-1-eval-runner-four-tiers-run-records-freeze-gate.md`
+  summary: Enforce Test "exactly once" per corpus version in the runner (refuse when a completed tier='test' run exists; define the policy for failed runs) as part of Story 4.6.
+  evidence: `eval/runner/gate.py` and `runner.py` check only the freeze tag and manifest; nothing queries eval_runs for a prior Test run, so FR-29 relies on operator discipline.

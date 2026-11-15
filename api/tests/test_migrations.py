@@ -43,7 +43,7 @@ ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profil
     "0004_hook_fail_closed_ledger_rls.sql", "0005_corpus_schema.sql",
     "0006_ingest_jobs_doc_events.sql", "0007_doc_search_checks.sql",
     "0008_domains.sql", "0009_upload_urls.sql", "0010_pipeline_log.sql",
-    "0011_conversations_messages.sql",
+    "0011_conversations_messages.sql", "0012_eval_runs_results.sql",
 ]
 
 
@@ -126,7 +126,8 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0009_upload_urls.sql" in first.stdout
     assert "applied 0010_pipeline_log.sql" in first.stdout
     assert "applied 0011_conversations_messages.sql" in first.stdout
-    assert "applied 11 migration(s)" in first.stdout
+    assert "applied 0012_eval_runs_results.sql" in first.stdout
+    assert "applied 12 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)
@@ -770,3 +771,124 @@ def test_history_tables_are_the_only_client_policy_tables(
             "SELECT roles FROM pg_policies WHERE schemaname = 'public' AND tablename = %s", (table,)
         ).fetchall()
         assert len(policies) == 1 and set(policies[0][0]) == {"authenticated"}
+
+
+# --- 0012_eval_runs_results: evaluation run records ----------------------------------------
+
+
+EVAL_RUNS_COLUMNS = [
+    ("run_id", "text", "NO", None),
+    ("tier", "text", "NO", None),
+    ("rung", "text", "NO", None),
+    ("config_hash", "text", "NO", None),
+    ("git_commit", "text", "NO", None),
+    ("corpus_version", "text", "NO", None),
+    ("corpus_fingerprint", "text", "NO", None),
+    ("question_set_sha256", "text", "NO", None),
+    ("freeze_tag", "text", "YES", None),
+    ("freeze_manifest_sha256", "text", "YES", None),
+    ("run_date", "timestamp with time zone", "NO", "now()"),
+    ("scope", "text", "NO", None),
+    ("sm2_override", "boolean", "NO", "false"),
+    ("cost_usd", "numeric", "NO", "0"),
+    ("cache_hits", "jsonb", "NO", "'{}'::jsonb"),
+    ("status", "text", "NO", None),
+]
+EVAL_RESULTS_COLUMNS = [
+    ("run_id", "text", "NO", None),
+    ("question_id", "text", "NO", None),
+    ("request_id", "uuid", "NO", None),
+    ("answer_status", "text", "YES", None),
+    ("degraded", "boolean", "NO", None),
+    ("parse_failures", "jsonb", "NO", "'{}'::jsonb"),
+    ("error_code", "text", "YES", None),
+    ("stop_after", "text", "YES", None),
+    ("record", "jsonb", "NO", None),
+]
+
+
+def _columns(conn: psycopg.Connection, table: str) -> list[tuple]:
+    return conn.execute(
+        "SELECT column_name, data_type, is_nullable, column_default "
+        "FROM information_schema.columns "
+        "WHERE table_schema = 'public' AND table_name = %s ORDER BY ordinal_position",
+        (table,),
+    ).fetchall()
+
+
+def test_eval_tables_have_the_frozen_columns_types_and_defaults(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    assert _columns(conn, "eval_runs") == EVAL_RUNS_COLUMNS
+    assert _columns(conn, "eval_results") == EVAL_RESULTS_COLUMNS
+    precision = conn.execute(
+        "SELECT numeric_precision, numeric_scale FROM information_schema.columns "
+        "WHERE table_schema = 'public' AND table_name = 'eval_runs' AND column_name = 'cost_usd'"
+    ).fetchone()
+    assert precision == (12, 6)
+
+
+def test_eval_results_is_unique_per_run_question_and_indexed_by_run_and_request(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    definitions = [
+        row[0] for row in conn.execute(
+            "SELECT indexdef FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'eval_results'"
+        ).fetchall()
+    ]
+    assert any("UNIQUE" in d and "(run_id, question_id)" in d for d in definitions)
+    assert any("(request_id)" in d for d in definitions)
+    # No second run_id index: the unique index already leads with run_id.
+    assert not any(d.endswith("(run_id)") for d in definitions)
+    foreign_keys = conn.execute(
+        "SELECT confrelid::regclass::text FROM pg_constraint "
+        "WHERE conrelid = 'public.eval_results'::regclass AND contype = 'f'"
+    ).fetchall()
+    # Only run_id references eval_runs; request_id has no FK to pipeline_log.
+    assert foreign_keys == [("eval_runs",)]
+
+
+def test_eval_tables_check_constraints_reject_bad_enum_values(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    run_id = f"unit-{uuid.uuid4().hex[:8]}"
+    sql = (
+        "INSERT INTO public.eval_runs (run_id, tier, rung, config_hash, git_commit, corpus_version, "
+        "corpus_fingerprint, question_set_sha256, scope, status) "
+        "VALUES (%s, %s, 'V3', '', 'abc', 'c1', 'fp', 'q', %s, %s)"
+    )
+    try:
+        for tier, scope, status in (("bad", "all", "running"), ("dev", "bad", "running"), ("dev", "all", "bad")):
+            with pytest.raises(errors.CheckViolation):
+                conn.execute(sql, (run_id, tier, scope, status))
+        conn.execute(sql, (run_id, "dev", "civil_family", "running"))
+        conn.execute(
+            "INSERT INTO public.eval_results (run_id, question_id, request_id, degraded, record) "
+            "VALUES (%s, 'q1', gen_random_uuid(), false, '{}')",
+            (run_id,),
+        )
+        with pytest.raises(errors.UniqueViolation):
+            conn.execute(
+                "INSERT INTO public.eval_results (run_id, question_id, request_id, degraded, record) "
+                "VALUES (%s, 'q1', gen_random_uuid(), false, '{}')",
+                (run_id,),
+            )
+    finally:
+        conn.execute("DELETE FROM public.eval_runs WHERE run_id = %s", (run_id,))  # cascades
+
+
+def test_eval_tables_have_rls_and_client_roles_are_revoked(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    for table in ("eval_runs", "eval_results"):
+        row = conn.execute(
+            "SELECT relrowsecurity FROM pg_class WHERE oid = %s::regclass", (f"public.{table}",)
+        ).fetchone()
+        assert row == (True,)
+        for role in ("anon", "authenticated"):
+            conn.execute(f"SET ROLE {role}")
+            try:
+                with pytest.raises(errors.InsufficientPrivilege):
+                    conn.execute(f"SELECT * FROM public.{table}")
+            finally:
+                conn.execute("RESET ROLE")

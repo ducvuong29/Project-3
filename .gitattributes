@@ -4,3 +4,5 @@ web/lib/api-types.ts text eol=lf
 eval/tests/fixtures/*.sse text eol=lf
 api/rag/data/vi_syllables_ascii.txt text eol=lf
 api/rag/data/deepseek_tokenizer.json text eol=lf
+eval/fixtures/runner/*.json text eol=lf
+eval/runs/*.json text eol=lf

@@ -100,7 +100,7 @@ with `k1`, `b` and `avgdl` kept **per collection**. Sending raw term counts woul
 
 ### A3. Corpus freeze, rebuild and sync check
 
-- **Git state (updated 2026-10-20):** the repository was initialised and committed on 2026-10-19 (PRD OQ15 resolved). Git tags are the freeze record; the SHA-256 manifest of the corpus manifest and the question and split files (path, SHA-256, timestamp, its own hash stored in `corpus_versions` and in the run record) remains the contingency.
+- **Git state (updated 2026-10-20):** the repository was initialised and committed on 2026-10-19 (PRD OQ15 resolved). Git tags are the freeze record; the Test tier also requires the SHA-256 manifest of the corpus manifest and the question and split files (path, SHA-256, timestamp, its own hash stored in `corpus_versions` and in the run record) to match.
 - **Freeze mechanism (designed):** a corpus version is a Qdrant snapshot, a git tag of the manifest (or that SHA-256 manifest), and a name. Afterwards Admins may keep uploading. Evaluation runs name the version, and the snapshot is restored into a separate collection for the run `[ASSUMPTION]`. The same endpoint and Rung config are used (PRD FR-24).
 - **Snapshot kept in Supabase Storage (decision 2026-10-16).** Most of the retrieval state lives in Qdrant, so the snapshot stays part of the freeze. The snapshot file is also uploaded to Supabase Storage, because deleting the free cluster would otherwise lose it. A freeze is complete only when the file is uploaded and its checksum recorded. **Fallback:** rebuild from Supabase into the named collection, accepted only if the fingerprint matches. A review had recommended dropping the snapshot; the owner kept it (§F). Supabase Free caps a file at 50 MB: if a snapshot is larger, compress or split it, and check this in week 2 with the restore round trip.
 - **Eval Document set: all 49 manifest Documents** (decided 2026-10-18; PRD OQ11/FR-39). The v3 question set was frozen on 2026-10-19 (1,566 items, `work/questions/eval_v2/FREEZE.sha256`); the corpus freeze date itself is still open (PRD OQ11).
@@ -231,7 +231,7 @@ The earlier Node/TS-vs-Python comparison is kept below as the evidence behind th
 2. Derived items inherit the cluster and side of their source: paraphrases (`paraphrase_of`), the turns of one follow-up conversation, version pairs.
 3. Clusters are assigned to sides by a seeded shuffle stratified by `answerability` and `type`. The scarce trust strata (unanswerable, partial, version, compare/exception) are split about half and half so the Test side can report them.
 4. Outputs: `split_manifest.json` (question id → side, cluster id), the seed, the script hash, and the file's SHA-256, all committed. The verification script fails on any shared gold Article, shared cluster, near-duplicate pair across the boundary, or smoke item outside Dev.
-5. Freezing: the split is tagged in git; the Test tier refuses to run without the `freeze-test-*` tag (architecture AD-15), with the SHA-256 manifest of the split and question files accepted in place of the tag as the contingency (architecture AD-10).
+5. Freezing: the split is tagged in git; the Test tier refuses to run without the `freeze-test-*` tag (architecture AD-15) and also requires the SHA-256 manifest of the split and question files to match (architecture AD-10).
 
 Bootstrap resampling for retrieval is by cluster, because the effective sample is about 40% smaller than the question count.
 
@@ -402,6 +402,8 @@ Savings, largest first: stage cache (≈ 11.7 USD), DeepSeek off-peak (≈ 10.6)
 - **2026-11-08 — embedding model decided** (owner decision; `spec-embedding-switch-qwen3-8b.md`). §B: embedding row changed from "bake-off pending" to Qwen3-Embedding-8B@1024 on DeepInfra with a query-only prefix; OQ-2 closed (ARCHITECTURE-SPINE, epics, PRD §13 item 9, compass updated together).
 
 - **2026-10-30 (c) — V1a, V1b and V2 removed** (owner decision; PRD §14, `sprint-change-proposal-2026-10-30-b.md`). §A1/A2: V2 wording points to V3. §C: reporting-protocol note, token-budget bullet (V0 and V3), feature switch-on (V3), feature-off run struck, ladder rows V1a/V1b/V2 removed and folded into the V3 row. §E4: cadence row. §E5: configuration note. This supersedes the "Dev retrieval-only diagnostic" wording of the entry below.
+
+- **2026-11-16 — freeze gate:** Test tier requires tag AND manifest match (owner decision, story 4.1 spec review).
 
 - **2026-11-13 — self-service account deletion cut** (owner decision, Story 3.13a; PRD §14). §A: the conversation routes are list, get one, page messages, delete one and delete all; asks create conversations (`ask` appends each completed turn), there is no `POST /conversations`, no account-deletion route and no Supabase Auth admin call from the API. Deleting history anonymizes the matching `pipeline_log` rows (`question`, `user_id` null; `request_id` kept).
 
