@@ -41,6 +41,7 @@ from rag.domains import corpus_as_of
 from rag.pipeline import PipelineEnv, PipelinePorts
 from rag.ports import CollectionNotFound, SearchIndex, collection_name
 from rag.query_terms import PostgresTermLookup
+from rag.stage_cache import PostgresStageStore
 from rag.tokens import TokenCounter
 
 logger = logging.getLogger(__name__)
@@ -109,6 +110,7 @@ def build_ask_services(
             counter=counter,
             terms=PostgresTermLookup(conn),
             reranker=reranker,
+            stage_store=PostgresStageStore(conn),
         )
     except Exception:
         conn.close()
@@ -208,15 +210,18 @@ def build_env(
             raise misconfigured()
         corpus_built_at = datetime(built.year, built.month, built.day, tzinfo=_ICT)
         index_version = "live" if settings.app_env == "prod" else settings.app_env
+        corpus_fingerprint = None  # the live corpus changes, so nothing is cacheable on it
     else:
         fingerprint, built_at = _named_version(services.conn, ask)
         _verify_fingerprint(services.ports.search_index, ask, fingerprint)
         corpus_built_at = built_at.astimezone(_ICT)
         index_version = ask.corpus_version
+        corpus_fingerprint = fingerprint
     return PipelineEnv(
         config_hash=config_hash(ask.config),
         git_commit=git_commit(os.environ),
         today=today,
         corpus_as_of=corpus_built_at,
         index_version=index_version,
+        corpus_fingerprint=corpus_fingerprint,
     )

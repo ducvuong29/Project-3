@@ -369,6 +369,9 @@ class EvalMode(_Model):
     options: list[NfcStr]
 
 
+MAX_QUESTION_ID_CHARS = 128
+
+
 class AskRequest(_Model):
     question: Annotated[NonBlankStr, Field(max_length=MAX_QUESTION_CHARS)]
     history: list[Turn] = Field(default_factory=list, max_length=MAX_HISTORY_TURNS)
@@ -383,6 +386,9 @@ class AskRequest(_Model):
     eval_mode: EvalMode | None = None
     stop_after: StopAfter | None = None
     stage_cache: bool = False
+    # Story 4.3: the frozen eval item id, a stage-cache key part. Eval-only (honoured with
+    # X-Eval-Key, required when stage_cache is true); optional, so no SCHEMA_VERSION bump.
+    question_id: Annotated[NonBlankStr, Field(max_length=MAX_QUESTION_ID_CHARS)] | None = None
 
     @field_validator("question_date", mode="before")
     @classmethod

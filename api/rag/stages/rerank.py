@@ -1,5 +1,5 @@
 """Per-Part reranking with a whole-request fused fallback."""
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import logging
 from math import isfinite
 from uuid import UUID
@@ -7,7 +7,7 @@ from uuid import UUID
 from rag.chunks import HydratedChunk
 from rag.config import RungConfig
 from rag.contracts import Part
-from rag.model_ports import RerankRequest, Reranker
+from rag.model_ports import RerankRequest, Reranker, TokenUsage
 from rag.ports import Hit
 
 logger = logging.getLogger(__name__)
@@ -19,6 +19,7 @@ class RerankOutcome:
     degraded: bool = False
     nonfinite: bool = False
     top_score: float | None = None
+    usage: TokenUsage = field(default_factory=TokenUsage)
 
 
 def rerank_parts(
@@ -37,10 +38,15 @@ def rerank_parts(
                     fused[hit.chunk_id] = hit
     fallback = sorted(fused.values(), key=lambda hit: (-hit.score, str(hit.chunk_id)))
 
+    used = [0, 0]  # prompt and completion tokens the provider reported, across Parts
+
+    def usage() -> TokenUsage:
+        return TokenUsage(prompt_tokens=used[0], completion_tokens=used[1], total_tokens=sum(used))
+
     def failed(nonfinite: bool = False) -> RerankOutcome:
         return RerankOutcome(
             [(hit, fetched[hit.chunk_id]) for hit in fallback[:config.top_k]],
-            degraded=True, nonfinite=nonfinite,
+            degraded=True, nonfinite=nonfinite, usage=usage(),
         )
 
     union: dict[UUID, tuple[int, Hit]] = {}
@@ -56,6 +62,8 @@ def rerank_parts(
                 query=part.text, documents=[fetched[hit.chunk_id].text for hit in pool],
                 top_n=len(pool),
             ))
+            used[0] += result.usage.prompt_tokens
+            used[1] += result.usage.completion_tokens
             seen: set[int] = set()
             candidates: list[tuple[int, Hit]] = []
             for ranked in result.results:
@@ -80,5 +88,5 @@ def rerank_parts(
     ranked = sorted(union.values(), key=lambda item: (item[0], -item[1].score))
     return RerankOutcome(
         [(hit, fetched[hit.chunk_id]) for _, hit in ranked[:config.top_k]],
-        degraded=degraded, top_score=top_score,
+        degraded=degraded, top_score=top_score, usage=usage(),
     )

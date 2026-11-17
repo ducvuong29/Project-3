@@ -14,6 +14,9 @@ every caller before any privilege logic or field validation. It then validates
   are eval-key-only (AD-16).
 - ``eval`` (``X-Eval-Key``, dominates): every field except ``eval_mode`` is honoured.
 
+``question_id`` (Story 4.3, the stage-cache key part) is eval-key-only and required with
+``stage_cache=true`` (standard 422 otherwise); every other caller has it ignored.
+
 ``eval_mode`` is never honoured in Epic 3: any privileged caller that sends it gets
 400 ``eval_mode_unavailable`` (Epic 4 builds the real thing). A blank or over-long
 ``question`` is 422 ``invalid_question`` instead of Pydantic's envelope.
@@ -102,6 +105,8 @@ class ResolvedAsk(BaseModel):
     debug: bool
     stop_after: StopAfter | None
     stage_cache: bool
+    question_id: NfcStr | None = None
+    eval_privileged: bool = False
     ignored: bool
     ignored_fields: tuple[str, ...]
 
@@ -138,6 +143,8 @@ def _ignored_fields(privilege: Privilege, request: AskRequest) -> tuple[str, ...
             ignored.add("stop_after")
         if "stage_cache" in supplied and request.stage_cache:
             ignored.add("stage_cache")
+        if "question_id" in supplied and request.question_id is not None:
+            ignored.add("question_id")
     elif privilege is Privilege.none:
         overridden = {
             "rung": request.rung != Rung.prod,
@@ -147,6 +154,7 @@ def _ignored_fields(privilege: Privilege, request: AskRequest) -> tuple[str, ...
             "eval_mode": request.eval_mode is not None,
             "stop_after": request.stop_after is not None,
             "stage_cache": request.stage_cache is True,
+            "question_id": request.question_id is not None,
         }
         ignored.update(
             name
@@ -194,6 +202,12 @@ def resolve_ask(
         if "eval_mode" in request.model_fields_set:
             raise ApiErrorResponse(400, ApiErrorCode.eval_mode_unavailable)
 
+    if privilege is Privilege.eval and request.stage_cache and request.question_id is None:
+        raise ValidationError.from_exception_data(
+            "AskRequest",
+            [{"type": "missing", "loc": ("question_id",), "input": dict(body)}],
+        )
+
     if privilege is Privilege.eval:
         values: dict[str, Any] = {
             "rung": request.rung,
@@ -202,6 +216,7 @@ def resolve_ask(
             "debug": request.debug,
             "stop_after": request.stop_after,
             "stage_cache": request.stage_cache,
+            "question_id": request.question_id,
         }
     elif privilege is Privilege.admin:
         values = {
@@ -211,6 +226,7 @@ def resolve_ask(
             "debug": request.debug,
             "stop_after": None,
             "stage_cache": False,
+            "question_id": None,
         }
     else:
         values = {
@@ -220,6 +236,7 @@ def resolve_ask(
             "debug": False,
             "stop_after": None,
             "stage_cache": False,
+            "question_id": None,
         }
 
     ignored_fields = _ignored_fields(privilege, request)
@@ -237,5 +254,6 @@ def resolve_ask(
         question_date_source=resolved_date.source,
         ignored=bool(ignored_fields),
         ignored_fields=ignored_fields,
+        eval_privileged=privilege is Privilege.eval,
         **values,
     )

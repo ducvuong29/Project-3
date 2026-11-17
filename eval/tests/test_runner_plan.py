@@ -79,6 +79,7 @@ def test_every_body_is_a_valid_ask_request_without_domain_or_conversation_id():
         AskRequest.model_validate(body)
         assert "domain" not in body and "conversation_id" not in body
         assert body["debug"] is True and body["stage_cache"] is False
+        assert body["question_id"] == item.question_id
 
 
 def test_history_mapping_counts_turns_not_pairs():
@@ -111,3 +112,12 @@ def test_history_is_sent_for_any_question_type_and_missing_is_flagged(
 
 def test_canonical_json_is_sorted_compact_and_not_ascii_escaped():
     assert canonical_json({"b": "Đ", "a": 1}) == '{"a":1,"b":"Đ"}'.encode("utf-8")
+
+
+def test_the_plan_sends_each_items_id_as_question_id_and_the_stage_cache_flag_only_on_request():
+    off, on = _plan("smoke"), _plan("smoke", stage_cache=True)
+
+    assert all(i.body["stage_cache"] is False for i in off.items)
+    assert all(i.body["stage_cache"] is True for i in on.items)
+    assert {i.question_id for i in on.items} == {i.body["question_id"] for i in on.items}
+    assert [i.question_id for i in off.items] == [i.question_id for i in on.items]

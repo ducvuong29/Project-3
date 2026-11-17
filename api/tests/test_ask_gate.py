@@ -167,10 +167,13 @@ def test_eval_key_honours_every_field(registry):
             debug=True,
             stop_after="rerank",
             stage_cache=True,
+            question_id="q-001",
         ),
         Privilege.eval,
         registry,
     )
+    assert resolved.question_id == "q-001"
+    assert resolved.eval_privileged is True
     assert resolved.rung is Rung.V3
     assert resolved.corpus_version == "v2"
     assert resolved.question_date.isoformat() == "2020-01-01"
@@ -260,6 +263,8 @@ def test_resolved_ask_keeps_only_honoured_fields(registry):
         "debug",
         "stop_after",
         "stage_cache",
+        "question_id",
+        "eval_privileged",
         "ignored",
         "ignored_fields",
     }
@@ -343,3 +348,29 @@ def test_gate_passes_shared_clock_to_question_date_resolver(registry, privilege)
     resolved = resolve_ask(_body(), privilege, registry, now=now)
     assert resolved.question_date == date(2025, 6, 2)
     assert resolved.question_date_source is QuestionDateSource.today
+
+
+def test_stage_cache_without_a_question_id_is_a_standard_422_for_the_eval_key(registry):
+    with pytest.raises(ValidationError) as caught:
+        resolve_ask(_body(corpus_version="v2", stage_cache=True), Privilege.eval, registry)
+    assert [error["loc"] for error in caught.value.errors()] == [("question_id",)]
+    assert caught.value.errors()[0]["type"] == "missing"
+    # Without the cache a missing id is fine.
+    assert resolve_ask(_body(corpus_version="v2"), Privilege.eval, registry).question_id is None
+
+
+@pytest.mark.parametrize("privilege", [Privilege.none, Privilege.admin])
+def test_question_id_is_ignored_unless_the_eval_key_is_present(registry, privilege):
+    resolved = resolve_ask(
+        _body(question_id="q-001", stage_cache=True), privilege, registry
+    )
+    assert resolved.question_id is None
+    assert resolved.stage_cache is False
+    assert resolved.eval_privileged is False
+    assert "question_id" in resolved.ignored_fields
+
+
+def test_question_id_must_be_non_blank_and_bounded(registry):
+    for bad in ("", "   ", "x" * 129):
+        with pytest.raises(ValidationError):
+            resolve_ask(_body(question_id=bad), Privilege.eval, registry)

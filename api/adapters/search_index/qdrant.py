@@ -204,6 +204,11 @@ class QdrantIndex:
                 raise CollectionNotFound(query.collection) from exc
             raise
 
+    def search_leg(self, query: SearchQuery) -> list[Hit]:
+        if (query.dense_vec is None) == (query.sparse_vec is None):
+            raise ValueError("a single-leg search needs exactly one of dense_vec and sparse_vec")
+        return self.search(query)
+
     def _search(self, query: SearchQuery) -> list[Hit]:
         flt = build_filter(query.filter)
         with _mapped_errors():

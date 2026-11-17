@@ -10,6 +10,7 @@ EVAL_REQUIRES_FROZEN_CORPUS = "eval_requires_frozen_corpus"
 INVALID_ITEM = "invalid_item"
 RUNG_NOT_SUPPORTED = "rung_not_supported"
 RUN_FAILED = "run_failed"
+LATENCY_REQUIRES_CACHE_OFF = "latency_requires_cache_off"
 
 EXIT_GATE = 1
 EXIT_USAGE = 2

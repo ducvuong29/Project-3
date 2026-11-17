@@ -77,6 +77,7 @@ def build_plan(
     corpus_version: str,
     retrieval_only: bool = False,
     sm2_override: bool = False,
+    stage_cache: bool = False,
 ) -> Plan:
     if tier not in TIERS:
         raise ValueError(f"unknown tier {tier!r}")
@@ -104,7 +105,8 @@ def build_plan(
             "corpus_version": corpus_version,
             "question_date": item.get("question_date"),
             "debug": True,
-            "stage_cache": False,
+            "stage_cache": stage_cache,
+            "question_id": item["id"],
         }
         if history:
             body["history"] = history

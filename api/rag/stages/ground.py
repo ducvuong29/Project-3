@@ -7,7 +7,7 @@ from uuid import UUID
 from rag.chunks import HydratedChunk
 from rag.contracts import Verdict
 from rag.model_ports import Checker, TokenUsage
-from rag.pipeline_schemas import ClaimDraft, GroundOutput
+from rag.pipeline_schemas import ClaimDraft, GroundOutput, GroundVerdict
 from rag.prompts import PromptDocument, build, load_prompt
 from rag.structured import ParseFailure, call_structured
 
@@ -42,15 +42,21 @@ class GroundOutcome:
     parse_failure: bool = False
 
 
-def ground(
+@dataclass(frozen=True)
+class RawVerdicts:
+    """The checker's raw answer: the cacheable part of the grounding check."""
+
+    verdicts: list[GroundVerdict] = field(default_factory=list)
+    usage: TokenUsage = field(default_factory=TokenUsage)
+    parse_failure: bool = False
+
+
+def check_verdicts(
     resolved: list[ResolvedClaim],
     context: dict[UUID, HydratedChunk],
     checker: Checker,
-    *,
-    mode: Literal["observe", "enforce"],
-) -> GroundOutcome:
-    if not resolved:
-        return GroundOutcome()
+) -> RawVerdicts:
+    """Make the one checker batch call; the verdicts are mode-independent."""
     payload = {"claims": [
         {"claim_id": row.claim_id, "part_id": row.draft.part_id,
          "kind": row.draft.kind.value, "text": row.draft.text}
@@ -64,16 +70,29 @@ def ground(
     output = call_structured(checker, GroundOutput, prompt, stage="ground",
                              context={"claim_ids": [row.claim_id for row in resolved]})
     if isinstance(output, ParseFailure):
-        return GroundOutcome(usage=output.usage, parse_failure=True)
-    verdicts = {row.claim_id: row for row in output.value.verdicts}
+        return RawVerdicts(usage=output.usage, parse_failure=True)
+    return RawVerdicts(list(output.value.verdicts), output.usage)
+
+
+def select_verdicts(
+    raw: RawVerdicts,
+    resolved: list[ResolvedClaim],
+    context: dict[UUID, HydratedChunk],
+    *,
+    mode: Literal["observe", "enforce"],
+) -> GroundOutcome:
+    """Turn raw verdicts into results, grounded claims and drops for ``mode``."""
+    if raw.parse_failure:
+        return GroundOutcome(usage=raw.usage, parse_failure=True)
+    verdicts = {row.claim_id: row for row in raw.verdicts}
     results, grounded, dropped = [], [], []
     foreign = 0
     for claim in resolved:
         row = verdicts[claim.claim_id]
         support = []
-        for raw in row.support_chunk_ids:
+        for raw_id in row.support_chunk_ids:
             try:
-                chunk_id = UUID(raw)
+                chunk_id = UUID(raw_id)
             except ValueError:
                 foreign += 1
                 continue
@@ -88,4 +107,16 @@ def ground(
         elif mode == "enforce":
             reason = row.verdict if row.verdict != "grounded" else "no_support"
             dropped.append(DroppedClaim(claim.claim_id, reason))
-    return GroundOutcome(results, grounded, dropped, foreign, output.usage)
+    return GroundOutcome(results, grounded, dropped, foreign, raw.usage)
+
+
+def ground(
+    resolved: list[ResolvedClaim],
+    context: dict[UUID, HydratedChunk],
+    checker: Checker,
+    *,
+    mode: Literal["observe", "enforce"],
+) -> GroundOutcome:
+    if not resolved:
+        return GroundOutcome()
+    return select_verdicts(check_verdicts(resolved, context, checker), resolved, context, mode=mode)

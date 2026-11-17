@@ -14,6 +14,7 @@ import threading
 import unicodedata
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import replace
 from datetime import date, datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -58,6 +59,7 @@ from rag.messages_vi import PIPELINE_VI
 from rag.query_terms import InMemoryTermLookup
 from rag.pipeline import PipelineEnv, PipelinePorts, run_pipeline
 from rag.ports import CollectionNotFound
+from rag.stage_cache import InMemoryStageStore, PostgresStageStore
 from test_auth_guards import (
     FORBIDDEN,
     ISSUER,
@@ -1388,7 +1390,7 @@ def test_a_follow_up_history_prefixes_only_the_retrieval_query():
     assert final.type == "final" and final.stopped_after == "retrieve"
 
 
-def test_stage_cache_on_is_a_pass_through_with_zero_hits():
+def test_stage_cache_on_the_live_corpus_is_a_no_op_with_empty_cache_hits():
     chunk = make_chunk()
 
     def run(stage_cache: bool):
@@ -1406,21 +1408,16 @@ def test_stage_cache_on_is_a_pass_through_with_zero_hits():
         )
         with TestClient(app) as client:
             return _read_stream(
-                client, _body(rung="V0", stage_cache=stage_cache), _eval_headers()
+                client,
+                _body(rung="V0", stage_cache=stage_cache, question_id="q-001"),
+                _eval_headers(),
             )
 
     off_events, _ = run(False)
     on_events, _ = run(True)
+    # The cache is honoured only on a named frozen corpus; on live it never activates.
     assert off_events[-1].usage.cache_hits == {}
-    assert on_events[-1].usage.cache_hits == {
-        "lang_check": 0,
-        "split_parts": 0,
-        "retrieve": 0,
-        "hydrate": 0,
-        "context": 0,
-        "generate": 0,
-        "compose": 0,
-    }
+    assert on_events[-1].usage.cache_hits == {}
 
     def normalized(events):
         rows = []
@@ -1650,6 +1647,18 @@ def test_build_env_maps_app_env_and_defaults_git_commit(
     assert env.today == today
     assert env.corpus_as_of == datetime(2026, 10, 1, tzinfo=ICT)
     assert env.config_hash == config_hash(resolved.config)
+    assert env.corpus_fingerprint is None  # the live corpus is never cacheable
+
+
+def test_build_env_sets_the_verified_fingerprint_for_a_named_corpus():
+    resolved = resolve_ask(
+        _body(rung="V0", corpus_version="corpus-v1"), Privilege.eval, load_rungs()
+    )
+    services = _services(
+        index=_VersionIndex(), conn=_CorpusConn(version_row=(FINGERPRINT, BUILT_AT))
+    )
+    env = build_env(_settings(), resolved, services, date(2026, 11, 2))
+    assert env.corpus_fingerprint == FINGERPRINT
 
 
 def test_build_env_uses_the_git_commit_environment_value(monkeypatch):
@@ -1727,6 +1736,7 @@ def test_build_ask_services_builds_ports_with_the_cached_counter(monkeypatch):
     assert services.ports.generator == "adapter:generator"
     assert services.ports.search_index == ("index", client)
     assert services.ports.counter is counter
+    assert isinstance(services.ports.stage_store, PostgresStageStore)
     assert calls["dsn"] == "postgresql://user:pass@db.example.test:5432/rag"
     assert calls["kwargs"] == {"connect_timeout": 5}
 
@@ -2215,18 +2225,24 @@ def test_logged_frames_marks_an_internal_row_when_the_event_iterator_raises():
 def test_the_row_usage_carries_the_pipeline_cache_hits():
     chunk = make_chunk()
     resolved = resolve_ask(
-        _body(rung="V0", stage_cache=True), Privilege.eval, load_rungs()
+        _body(rung="V0", stage_cache=True, question_id="q-001", corpus_version="v1"),
+        Privilege.eval,
+        load_rungs(),
     )
     services = _services(
         generator=ScriptedGenerator(_v0_results(chunk)),
         index=RecordingIndex([[make_hit(chunk)]]),
         chunks=(chunk,),
     )
+    services = replace(
+        services, ports=replace(services.ports, stage_store=InMemoryStageStore())
+    )
     env = PipelineEnv(
         config_hash="config-hash",
         git_commit="abc1234",
         today=date(2026, 11, 2),
         corpus_as_of=datetime(2026, 11, 1, tzinfo=timezone.utc),
+        corpus_fingerprint="fp-v1",
     )
     writer = AskLogWriter(services.conn, resolved, env, SUB)
     run = run_pipeline(resolved, services.ports, env)

@@ -649,6 +649,8 @@ export interface components {
             question: string;
             /** Question Date */
             question_date?: string | null;
+            /** Question Id */
+            question_id?: string | null;
             /** @default prod */
             rung: components["schemas"]["Rung"];
             /**

@@ -209,9 +209,12 @@ class SearchQuery:
 
 @dataclass(frozen=True)
 class Hit:
+    """One search result. ``payload`` is ``None`` for a hit rebuilt from the stage cache,
+    which stores only ``(chunk_id, score)``; nothing in the ask path reads it."""
+
     chunk_id: UUID
     score: float
-    payload: PointPayload
+    payload: PointPayload | None
 
 
 @dataclass(frozen=True)
@@ -252,6 +255,12 @@ class SearchIndex(Protocol):
 
     def search(self, query: SearchQuery) -> list[Hit]:
         """Search one collection; raises CollectionNotFound when it is absent."""
+
+    def search_leg(self, query: SearchQuery) -> list[Hit]:
+        """One retrieval leg alone (dense or sparse, never both), unfused.
+
+        Eval-only observation data (Story 4.3): the product path never calls it. Raises
+        ``ValueError`` unless exactly one vector is set; CollectionNotFound as ``search``."""
 
     def upsert(self, collection: str, points: Sequence[IndexPoint]) -> None:
         """Idempotent by chunk id."""

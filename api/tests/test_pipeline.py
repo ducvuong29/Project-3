@@ -39,7 +39,6 @@ from rag.query_terms import InMemoryTermLookup
 from rag.pipeline import PipelineEnv, PipelinePorts, run_pipeline
 from rag.prompts import PromptDocument, document_block
 from rag.ports import Hit, PointPayload
-from rag.stage_cache import StageCache
 from rag.text import nfc
 
 REGISTRY = load_rungs()
@@ -106,10 +105,27 @@ class ScriptedGenerator:
 
 
 class RecordingIndex:
-    def __init__(self, responses: list[object] | None = None, *, fail: bool = False) -> None:
+    def __init__(
+        self,
+        responses: list[object] | None = None,
+        *,
+        fail: bool = False,
+        leg_responses: list[object] | None = None,
+    ) -> None:
         self._responses = list(responses or [])
+        self._leg_responses = list(leg_responses or [])
         self.fail = fail
         self.queries = []
+        self.leg_queries = []
+
+    def search_leg(self, query):
+        self.leg_queries.append(query)
+        if not self._leg_responses:
+            return []
+        item = self._leg_responses.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return list(item)
 
     def collection_exists(self, name):
         return True
@@ -230,6 +246,9 @@ def make_ask(
     corpus_version: str = "live",
     history=(),
     stage_cache: bool = False,
+    question_id: str | None = None,
+    eval_privileged: bool = False,
+    question_date: date | None = None,
 ):
     return SimpleNamespace(
         question=question,
@@ -238,12 +257,14 @@ def make_ask(
         rung=Rung(config.layout == "none" and "B0" or "V0"),
         config=config,
         corpus_version=corpus_version,
-        question_date=ENV.today,
+        question_date=question_date or ENV.today,
         domain=None,
         question_date_source=QuestionDateSource.today,
         debug=debug,
         stop_after=stop_after,
         stage_cache=stage_cache,
+        question_id=question_id,
+        eval_privileged=eval_privileged,
     )
 
 
@@ -266,6 +287,11 @@ def run_case(
     checker=None,
     history=(),
     stage_cache: bool = False,
+    question_id: str | None = None,
+    eval_privileged: bool = False,
+    stage_store=None,
+    corpus_fingerprint: str | None = None,
+    question_date: date | None = None,
 ):
     config = config or make_config("V0")
     chunks = chunks or []
@@ -277,6 +303,7 @@ def run_case(
     ask = make_ask(
         config, question=question, debug=debug, stop_after=stop_after,
         corpus_version=corpus_version, history=history, stage_cache=stage_cache,
+        question_id=question_id, eval_privileged=eval_privileged, question_date=question_date,
     )
     env = PipelineEnv(
         config_hash=ENV.config_hash,
@@ -285,6 +312,7 @@ def run_case(
         corpus_as_of=ENV.corpus_as_of,
         index_version=index_version,
         request_id=ENV.request_id,
+        corpus_fingerprint=corpus_fingerprint,
     )
     ports = PipelinePorts(
         embedder=embedder,
@@ -295,6 +323,7 @@ def run_case(
         terms=terms if terms is not None else InMemoryTermLookup(),
         reranker=reranker or FakeReranker(),
         checker=checker or FakeChecker(),
+        stage_store=stage_store,
     )
     clock = _clock()
     run = run_pipeline(ask, ports, env, clock=lambda: next(clock))
@@ -308,6 +337,7 @@ def run_case(
         index=index,
         store=store,
         embedder=embedder,
+        ports=ports,
         types=[event.type for event in events],
     )
 
@@ -614,7 +644,8 @@ def test_budget_skips_an_oversized_first_chunk_and_keeps_the_next() -> None:
     # Both chunks were hydrated before the budget dropped the first one.
     assert final.status_counts.segments_retrieved == 2
     assert final.status_counts.docs_retrieved == 2
-    assert counter.inputs == [
+    # The first count is the query text sent to the embedder (the embed token estimate).
+    assert counter.inputs[1:] == [
         document_block(PromptDocument(id=str(big.chunk_id), text="BIG")),
         document_block(PromptDocument(id=str(small.chunk_id), text="SMALL")),
     ]
@@ -1242,6 +1273,8 @@ def test_every_path_has_integer_timings(path: str) -> None:
     assert set(case.result.tokens) == {
         "split_prompt",
         "split_completion",
+        "embed_prompt",
+        "rerank_prompt",
         "generate_prompt",
         "generate_completion",
         "ground_prompt",
@@ -1824,7 +1857,7 @@ def test_score_gate_pipeline_matrix(reranker, expected, degraded):
     assert final_of(run.events).degraded == degraded
     assert run.result.gate_outcome == expected
     assert run.result.timings.rerank > 0 and run.result.timings.gate > 0
-    assert not any("rerank" in key for key in run.result.tokens)
+    assert run.result.tokens["rerank_prompt"] == 0  # the fake reranker reports no usage
     if expected == "refused":
         assert generator.calls == 0
         assert claims_of(run.events) == []
@@ -2133,75 +2166,3 @@ def test_single_part_final_has_no_interpretation() -> None:
     assert final.interpretation is None
     assert final.status_counts.claims_checked == 0  # V0 grounding is off
     assert final.documents_searched == ["Luật TN 2020"]
-
-
-def test_stage_cache_is_a_pass_through_with_zero_hits_per_stage() -> None:
-    chunk = make_chunk()
-
-    def scripted() -> ScriptedGenerator:
-        return ScriptedGenerator(
-            [
-                SPLIT_ONE,
-                claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])),
-                EMPTY_CLAIMS,
-            ]
-        )
-
-    off = run_case(generator=scripted(), chunks=[chunk])
-    on = run_case(generator=scripted(), chunks=[chunk], stage_cache=True)
-
-    assert final_of(off.events).usage.cache_hits == {}
-    assert final_of(on.events).usage.cache_hits == {
-        "lang_check": 0,
-        "split_parts": 0,
-        "retrieve": 0,
-        "hydrate": 0,
-        "context": 0,
-        "generate": 0,
-        "compose": 0,
-    }
-
-    def normalized(case):
-        dumped = []
-        for event in case.events:
-            data = event.model_dump(mode="json")
-            if event.type == "final":
-                data["usage"] = {**data["usage"], "cache_hits": {}}
-            data.pop("conversation_id", None)  # server-generated per ask
-            dumped.append(data)
-        return dumped
-
-    assert normalized(off) == normalized(on)
-
-    def cache_hits(config, *, checker=None):
-        case = run_case(
-            config=config,
-            generator=scripted(),
-            chunks=[chunk],
-            checker=checker,
-            stage_cache=True,
-        )
-        return final_of(case.events).usage.cache_hits
-
-    assert cache_hits(make_config("V3"))["rerank"] == 0
-    gate_hits = cache_hits(make_config("B_thr"))
-    assert gate_hits["rerank"] == 0 and gate_hits["gate"] == 0
-    checker = FakeChecker([
-        json.dumps({"verdicts": [
-            {"claim_id": "c1", "verdict": "grounded",
-             "support_chunk_ids": [str(chunk.chunk_id)], "clause": None},
-        ]})
-    ])
-    grounded = cache_hits(make_config("V3", grounding="enforce"), checker=checker)
-    assert grounded["ground"] == 0
-
-
-def test_stage_cache_records_a_stage_whose_call_raises() -> None:
-    cache = StageCache(True)
-
-    def explode():
-        raise RuntimeError("boom")
-
-    with pytest.raises(RuntimeError, match="boom"):
-        cache.run("ground", explode)
-    assert cache.hits == {"ground": 0}

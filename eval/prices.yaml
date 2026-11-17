@@ -1,8 +1,13 @@
-# USD per one million tokens. Rerank/embedding usage is not yet in usage.tokens (Story 4.3).
+# USD per one million tokens. Rates are looked up by the model id in api/config/models.yaml.
 deepseek-flash:
   source: https://api-docs.deepseek.com/quick_start/pricing
   as_of: '2026-11-05'
   peak_window: '01:00–04:00 and 06:00–10:00 UTC, Monday–Friday'
+  # The same window, structured: each [start, end) in UTC, on these days only (Story 4.3).
+  peak_windows_utc:
+    - {start: '01:00', end: '04:00'}
+    - {start: '06:00', end: '10:00'}
+  peak_days: [mon, tue, wed, thu, fri]
   tiers:
     peak:
       cached_input_per_1m: 0.006

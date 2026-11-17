@@ -106,6 +106,7 @@ def run(
         plan = build_plan(
             args.tier, questions_dir=questions_dir, rung=args.rung, corpus_version=corpus_version,
             retrieval_only=retrieval_only, sm2_override=args.sm2_override,
+            stage_cache=args.stage_cache,
         )
         manifest = gate.load_manifest(manifest_path) if manifest_path else None
         gate.validate_items(_plan_source_items(questions_dir, plan), manifest=manifest)
@@ -118,7 +119,10 @@ def run(
         _fail("missing environment variable(s): " + ", ".join(missing))
         return errors.EXIT_USAGE
 
-    run_id = make_run_id(args.tier, args.rung, now)
+    start = now or datetime.now(timezone.utc)
+    cost.peak_warning(start)
+    price_tier = cost.run_tier(start)
+    run_id = make_run_id(args.tier, args.rung, start)
     store.insert_run({
         "run_id": run_id, "tier": plan.tier, "rung": plan.rung, "config_hash": "",
         "git_commit": gate.head_commit(repo_root), "corpus_version": corpus_version,
@@ -127,7 +131,7 @@ def run(
         "scope": scope, "sm2_override": plan.sm2_override, "status": "running",
     })
     try:
-        return _execute_and_close(plan, run_id, store, client, args.base_url, environ, runs_dir)
+        return _execute_and_close(plan, run_id, store, client, args.base_url, environ, runs_dir, price_tier)
     except BaseException:
         # Interrupt, or a failure after the run row exists: never leave it 'running'.
         try:
@@ -139,7 +143,7 @@ def run(
 
 def _execute_and_close(
     plan: Plan, run_id: str, store: Store, client: httpx.Client | None, base_url: str,
-    environ: dict[str, str], runs_dir: Path,
+    environ: dict[str, str], runs_dir: Path, price_tier: str,
 ) -> int:
     owns_client = client is None
     client = client or httpx.Client(base_url=base_url, timeout=httpx.Timeout(300.0, connect=10.0))
@@ -148,7 +152,7 @@ def _execute_and_close(
     finally:
         if owns_client:
             client.close()
-    total, hits = cost.aggregate(r["record"] for r in store.results(run_id))
+    total, hits = cost.aggregate((r["record"] for r in store.results(run_id)), tier=price_tier)
     store.finish_run(run_id, status, total, hits)
     runs_dir.mkdir(parents=True, exist_ok=True)
     artifact = runs_dir / f"{run_id}.json"
@@ -184,6 +188,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--retrieval-only", action="store_true")
     r.add_argument("--sm2-override", action="store_true")
     r.add_argument("--scope", choices=("civil_family", "all"), default="civil_family")
+    r.add_argument("--stage-cache", action="store_true",
+                   help="reuse and fill the eval stage cache (default off; never for latency runs)")
     r.add_argument("--base-url", default="http://127.0.0.1:8000")
     p = sub.add_parser("replay")
     p.add_argument("run_id")

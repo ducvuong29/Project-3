@@ -44,6 +44,7 @@ ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profil
     "0006_ingest_jobs_doc_events.sql", "0007_doc_search_checks.sql",
     "0008_domains.sql", "0009_upload_urls.sql", "0010_pipeline_log.sql",
     "0011_conversations_messages.sql", "0012_eval_runs_results.sql",
+    "0013_stage_cache.sql",
 ]
 
 
@@ -127,7 +128,8 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0010_pipeline_log.sql" in first.stdout
     assert "applied 0011_conversations_messages.sql" in first.stdout
     assert "applied 0012_eval_runs_results.sql" in first.stdout
-    assert "applied 12 migration(s)" in first.stdout
+    assert "applied 0013_stage_cache.sql" in first.stdout
+    assert "applied 13 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)
@@ -892,3 +894,47 @@ def test_eval_tables_have_rls_and_client_roles_are_revoked(
                     conn.execute(f"SELECT * FROM public.{table}")
             finally:
                 conn.execute("RESET ROLE")
+
+
+# --- 0013_stage_cache: eval-only stage cache -------------------------------------------------
+
+
+def test_stage_cache_table_has_the_frozen_columns_pk_check_and_rls(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    assert _columns(conn, "stage_cache") == [
+        ("key", "text", "NO", None),
+        ("stage", "text", "NO", None),
+        ("payload", "jsonb", "NO", None),
+        ("created_at", "timestamp with time zone", "NO", "now()"),
+    ]
+    primary = conn.execute(
+        "SELECT a.attname FROM pg_index i JOIN pg_attribute a "
+        "ON a.attrelid = i.indrelid AND a.attnum = ANY (i.indkey) "
+        "WHERE i.indrelid = 'public.stage_cache'::regclass AND i.indisprimary"
+    ).fetchall()
+    assert primary == [("key",)]
+    # The primary key is the only index.
+    assert conn.execute(
+        "SELECT count(*) FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'stage_cache'"
+    ).fetchone() == (1,)
+    assert conn.execute(
+        "SELECT relrowsecurity FROM pg_class WHERE oid = 'public.stage_cache'::regclass"
+    ).fetchone() == (True,)
+    assert conn.execute(
+        "SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'stage_cache'"
+    ).fetchone() == (0,)
+    for role in ("anon", "authenticated"):
+        conn.execute(f"SET ROLE {role}")
+        try:
+            with pytest.raises(errors.InsufficientPrivilege):
+                conn.execute("SELECT * FROM public.stage_cache")
+        finally:
+            conn.execute("RESET ROLE")
+
+
+def test_stage_cache_key_must_be_64_lowercase_hex(migrated: str, conn: psycopg.Connection) -> None:
+    sql = "INSERT INTO public.stage_cache (key, stage, payload) VALUES (%s, 'split', '{}')"
+    for bad in ("abc", "A" * 64, "g" * 64):
+        with pytest.raises(errors.CheckViolation):
+            conn.execute(sql, (bad,))

@@ -17,7 +17,7 @@ from runner.store import RUN_COLUMNS, render_artifact
 
 def _args(**kw):
     base = dict(tier="dev", rung="V3", corpus_version="corpus-v1", retrieval_only=False,
-                sm2_override=False, scope="civil_family", base_url="http://ask.test")
+                sm2_override=False, scope="civil_family", base_url="http://ask.test", stage_cache=False)
     return argparse.Namespace(**{**base, **kw})
 
 
@@ -291,7 +291,7 @@ def test_tag_missing_from_head_lineage_is_refused(tmp_path, store, server, capsy
 # --- cost ----------------------------------------------------------------------------------
 
 
-def test_cost_sums_tokens_per_key_and_cache_hits_per_stage():
+def test_cost_sums_tokens_per_stage_at_the_start_tier_and_cache_hits_per_stage():
     def rec(tokens, hits):
         return {"final": {"usage": {"tokens": tokens, "cache_hits": hits}}}
 
@@ -301,10 +301,60 @@ def test_cost_sums_tokens_per_key_and_cache_hits_per_stage():
         {"final": None},
     ]
 
-    total, hits = cost.aggregate(records)
+    total, hits = cost.aggregate(records, tier="peak")
 
     assert total == Decimal("1.800000")  # 2M in at 0.30 + 1M out at 1.20 (peak)
+    assert cost.aggregate(records, tier="off_peak")[0] == Decimal("0.900000")
     assert hits == {"ground": 1, "split": 3}
+
+
+@pytest.mark.parametrize(
+    "stamp,warns",
+    [
+        ("2026-11-13T02:00:00+00:00", True),   # Friday 02:00 UTC
+        ("2026-11-13T05:00:00+00:00", False),  # Friday 05:00 UTC
+        ("2026-11-14T02:00:00+00:00", False),  # Saturday 02:00 UTC
+    ],
+)
+def test_peak_warning_writes_to_stderr_only_inside_a_peak_window(capsys, stamp, warns):
+    from datetime import datetime
+
+    assert cost.peak_warning(datetime.fromisoformat(stamp)) is warns
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert ("peak hours" in captured.err) is warns
+    if warns:
+        assert "peak windows are 01:00-04:00 and 06:00-10:00 UTC, Monday-Friday" in captured.err
+        assert "starting outside them is off-peak" in captured.err
+
+
+def test_a_run_at_a_peak_start_warns_on_stderr_and_is_priced_at_peak(repo, store, server, capsys, tmp_path):
+    from datetime import datetime, timezone
+
+    peak = datetime(2026, 11, 13, 2, 0, tzinfo=timezone.utc)  # Friday 02:00 UTC
+    code = runner.run(
+        _args(), environ=ENVIRON, store=store, client=server.client(),
+        repo_root=repo, runs_dir=tmp_path / "runs", now=peak,
+    )
+    assert code == 0 and "peak hours" in capsys.readouterr().err
+
+
+def test_a_run_at_an_off_peak_start_does_not_warn(repo, store, server, capsys, tmp_path):
+    from datetime import datetime, timezone
+
+    quiet = datetime(2026, 11, 13, 5, 0, tzinfo=timezone.utc)
+    runner.run(
+        _args(), environ=ENVIRON, store=store, client=server.client(),
+        repo_root=repo, runs_dir=tmp_path / "runs", now=quiet,
+    )
+    assert "peak hours" not in capsys.readouterr().err
+
+
+def test_stage_cache_flag_sends_stage_cache_true_with_the_question_id(repo, store, server, capsys, tmp_path):
+    _run(repo, store, server, capsys, tmp_path, stage_cache=True)
+
+    bodies = [json.loads(b) for b in server.bodies]
+    assert all(b["stage_cache"] is True and b["question_id"] for b in bodies)
 
 
 def test_artifact_renders_decimal_as_fixed_six_places():
@@ -336,7 +386,7 @@ def test_keyboard_interrupt_mid_run_marks_the_run_failed_and_reraises(repo, stor
 
 
 def test_failure_after_the_loop_marks_the_run_failed(repo, store, server, capsys, tmp_path, monkeypatch):
-    def boom(records):
+    def boom(records, **kwargs):
         raise RuntimeError("cost failed")
 
     monkeypatch.setattr(cost, "aggregate", boom)

@@ -14,6 +14,7 @@ immediately before the terminal event when ``ask.debug`` is set.
 """
 from __future__ import annotations
 
+import logging
 import time
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
@@ -63,7 +64,7 @@ from rag.messages_vi import MESSAGES_VI, PIPELINE_VI, trust_summary
 from rag.model_ports import Checker, Generator, Reranker
 from rag.stages.rerank import rerank_parts, RerankOutcome
 from rag.stages.gate import gate
-from rag.stages.ground import DroppedClaim, ResolvedClaim, ground
+from rag.stages.ground import DroppedClaim, ResolvedClaim, check_verdicts, select_verdicts
 from rag.stages.compose import ComposedClaim, compose
 from rag.pipeline_schemas import ClaimDraft, ClaimsOutput, SplitOutput
 from rag.ports import (
@@ -77,10 +78,22 @@ from rag.ports import (
 from rag.prompts import PromptDocument, build, document_block, load_prompt
 from rag.retrieval_filter import build_filter
 from rag.query_terms import TermLookup, sparse_query
-from rag.stage_cache import StageCache
+from rag.stage_cache import StageCache, StageStore
+from rag.stage_codecs import (
+    EmbedCodec,
+    GeneratedDrafts,
+    GenerateCodec,
+    GroundCodec,
+    PartHitsCodec,
+    RerankCodec,
+    SplitCodec,
+)
+from rag.stage_keys import LEG_DEPTH, StageKeyer, input_sha256, prefix_hashes
 from rag.structured import ParseFailure, generate_structured
 from rag.text import nfc
 from rag.tokens import TokenCounter
+
+logger = logging.getLogger(__name__)
 
 _TIMING_FIELDS = (
     "lang_check",
@@ -99,7 +112,10 @@ _TIMING_FIELDS = (
     "compose",
     "total",
 )
-_TOKEN_KEYS = ("split_prompt", "split_completion", "generate_prompt", "generate_completion", "ground_prompt", "ground_completion")
+_TOKEN_KEYS = (
+    "split_prompt", "split_completion", "embed_prompt", "rerank_prompt",
+    "generate_prompt", "generate_completion", "ground_prompt", "ground_completion",
+)
 
 
 def _ms(seconds: float) -> int:
@@ -121,6 +137,8 @@ class AskInput(Protocol):
     debug: bool
     stop_after: StopAfter | None
     stage_cache: bool
+    question_id: str | None
+    eval_privileged: bool
 
 
 @dataclass(frozen=True)
@@ -133,6 +151,7 @@ class PipelineEnv:
     corpus_as_of: datetime
     index_version: str = "live"
     request_id: UUID = field(default_factory=uuid4)
+    corpus_fingerprint: str | None = None  # None (the live corpus) disables the stage cache
 
     def __post_init__(self) -> None:
         if self.corpus_as_of.tzinfo is None or self.corpus_as_of.utcoffset() is None:
@@ -151,6 +170,7 @@ class PipelinePorts:
     terms: TermLookup
     reranker: Reranker
     checker: Checker
+    stage_store: StageStore | None = None  # eval-only stage cache (Story 4.3)
 
 
 @dataclass(frozen=True)
@@ -297,6 +317,30 @@ def _retrieved_articles(chunks: Iterable[HydratedChunk]) -> list[RetrievedArticl
     ]
 
 
+def _hydrated_leg(
+    leg: dict[str, list[Hit]], fetched: dict[UUID, HydratedChunk], store: ChunkStore
+) -> list[tuple[Hit, HydratedChunk]]:
+    """One observation leg's union over Parts, hydrated for the debug event.
+
+    Chunks the fused list did not fetch are read once more; a store failure only drops
+    the leg from the debug event.
+    """
+    best: dict[UUID, Hit] = {}
+    for found in leg.values():
+        for hit in found:
+            if hit.chunk_id not in best or hit.score > best[hit.chunk_id].score:
+                best[hit.chunk_id] = hit
+    chunks = dict(fetched)
+    missing = [chunk_id for chunk_id in best if chunk_id not in chunks]
+    if missing:
+        try:
+            chunks.update(store.fetch(missing))
+        except Exception as exc:
+            logger.warning("observation leg hydrate failed error=%s", type(exc).__name__)
+    ranked = sorted(best.values(), key=lambda hit: (-hit.score, str(hit.chunk_id)))
+    return [(hit, chunks[hit.chunk_id]) for hit in ranked if hit.chunk_id in chunks]
+
+
 DEBUG_STAGE_LIMIT = 20  # rerank and context debug lists are capped; retrieve stays full
 
 
@@ -413,6 +457,26 @@ class PipelineRun:
             )
         return self._result
 
+    def _stage_cache(self) -> StageCache:
+        """An active cache only for an eval-key request on a named frozen corpus (AD-16)."""
+        ask, env, ports = self._ask, self._env, self._ports
+        if not (
+            ask.eval_privileged
+            and ask.stage_cache
+            and ask.question_id
+            and ports.stage_store is not None
+            and env.corpus_fingerprint
+            and ask.corpus_version != "live"
+        ):
+            return StageCache(False)
+        keyer = StageKeyer(
+            prefix_hashes(ask.config), ask.question_id, env.corpus_fingerprint, ask.question_date
+        )
+        digest = input_sha256(
+            ask.question, [(turn.role, turn.content) for turn in ask.history], ask.domain
+        )
+        return StageCache(True, store=ports.stage_store, keyer=keyer, input_sha256=digest)
+
     def _run(self) -> Iterator[Any]:
         ask = self._ask
         ports = self._ports
@@ -450,7 +514,10 @@ class PipelineRun:
         context_chunks: list[HydratedChunk] = []
         retrieved_chunks: list[HydratedChunk] = []
         claims_checked = 0
-        cache = StageCache(ask.stage_cache)
+        cache = self._stage_cache()
+        observe_legs = (
+            ask.eval_privileged and (ask.stage_cache or ask.debug) and config.layout != "none"
+        )
 
         def status(step: Step) -> AskEventStatus:
             nonlocal first_status
@@ -626,10 +693,11 @@ class PipelineRun:
             )
             try:
                 split = cache.run(
-                    "split_parts",
+                    "split",
                     lambda: generate_structured(
                         ports.generator, SplitOutput, split_prompt, stage="split"
                     ),
+                    payload_codec=SplitCodec(),
                 )
             except Exception:
                 marks["split"] = _ms(clock() - split_start)
@@ -652,6 +720,7 @@ class PipelineRun:
                 parse_failures["split"] = 1
                 parts = [Part(part_id="p1", text=ask.question)]
                 split_fallback = True
+                cache.bypass_downstream()  # everything after this is computed from the fallback
             else:
                 parts = [
                     Part(part_id=part.part_id, text=part.text)
@@ -664,9 +733,10 @@ class PipelineRun:
 
         def generate_drafts(
             documents: list[PromptDocument],
-        ) -> list[ClaimDraft] | None:
+        ) -> GeneratedDrafts | None:
             """Make the configured generator calls; ``None`` means the stage failed."""
             nonlocal first_ttft
+            sufficiency: set[str] = set()
             if config.layout == "none":
                 calls: list[tuple[str, ClaimKind | None]] = [("claims_closed_book", None)]
             else:
@@ -702,7 +772,7 @@ class PipelineRun:
                     marks["generate_ttft"] = int(round(first_ttft))
                     return None
                 if config.abstain_prompt:
-                    insufficient.update(part.part_id for part in outcome.value.parts if part.insufficient)
+                    sufficiency.update(part.part_id for part in outcome.value.parts if part.insufficient)
                 drafts.extend(
                     claim
                     if forced_kind is None or claim.kind is forced_kind
@@ -711,7 +781,20 @@ class PipelineRun:
                 )
             marks["generate"] = _ms(clock() - generate_start)
             marks["generate_ttft"] = int(round(first_ttft)) if first_ttft is not None else 0
-            return drafts
+            return GeneratedDrafts(drafts, frozenset(sufficiency))
+
+        def cached_drafts(documents: list[PromptDocument]) -> list[ClaimDraft] | None:
+            """``generate`` through the stage cache; ``None`` means the stage failed."""
+            generate_start = clock()
+            generated = cache.run(
+                "generate", lambda: generate_drafts(documents), payload_codec=GenerateCodec()
+            )
+            if generated is None:
+                return None
+            if cache.hit("generate"):
+                marks["generate"] = _ms(clock() - generate_start)
+            insufficient.update(generated.insufficient)
+            return generated.drafts
 
         first_ttft: float | None = None
 
@@ -747,7 +830,7 @@ class PipelineRun:
                 return
             stages.append("generate")
             yield status(Step.generate)
-            drafts = cache.run("generate", lambda: generate_drafts([]))
+            drafts = cached_drafts([])
             if drafts is None:
                 compose_start = clock()
                 yield from finish(
@@ -774,16 +857,31 @@ class PipelineRun:
         if config.features.split_parts:
             yield status(Step.retrieve)
         texts = retrieval_texts(ask.history, parts)
-        tokenize_start = clock()
-        try:
-            sparse_vectors = (
-                cache.run("retrieve", lambda: sparse_query(
-                    texts, config.tokenizer, ports.terms, collection
-                ))
-                if config.sparse == "bm25" else [None] * len(parts)
-            )
-        except Exception:
-            marks["tokenize"] = _ms(clock() - tokenize_start)
+        part_ids = [part.part_id for part in parts]
+        sparse_memo: list[list[Any]] = []
+
+        def sparse_vectors() -> list[Any]:
+            """Query term vectors, built on first use so a full cache hit never tokenizes."""
+            if not sparse_memo:
+                tokenize_start = clock()
+                try:
+                    sparse_memo.append(
+                        sparse_query(texts, config.tokenizer, ports.terms, collection)
+                        if config.sparse == "bm25" else [None] * len(parts)
+                    )
+                finally:
+                    if config.sparse == "bm25":
+                        marks["tokenize"] = _ms(clock() - tokenize_start)
+            return sparse_memo[0]
+
+        def embed_texts() -> list[list[float]]:
+            prefixed = query_texts(config.models.embedding_query_prefix, texts)
+            embedded = ports.embedder.embed(prefixed)
+            # The Embedder port reports no usage, so embed tokens are a counter estimate.
+            tokens["embed_prompt"] += sum(ports.counter.count(text) for text in prefixed)
+            return embedded
+
+        def internal_error() -> Iterator[Any]:
             compose_start = clock()
             yield from finish(
                 compose_start,
@@ -791,107 +889,122 @@ class PipelineRun:
                 error_code=ErrorCode.internal,
                 failed_stage="retrieve",
             )
-            return
-        if config.sparse == "bm25":
-            marks["tokenize"] = _ms(clock() - tokenize_start)
+
         embed_start = clock()
         try:
-            vectors = cache.run("retrieve", lambda: ports.embedder.embed(
-                query_texts(config.models.embedding_query_prefix, texts)
-            )) if config.dense else [None] * len(parts)
+            vectors = (
+                cache.run("embed", embed_texts, payload_codec=EmbedCodec(len(parts)))
+                if config.dense else [None] * len(parts)
+            )
         except Exception:
             marks["embed"] = _ms(clock() - embed_start)
-            compose_start = clock()
-            yield from finish(
-                compose_start,
-                error_event(
-                    ErrorCode.internal,
-                    MESSAGES_VI[ApiErrorCode.internal],
-                    retryable=True,
-                ),
-                error_code=ErrorCode.internal,
-                failed_stage="retrieve",
-            )
+            yield from internal_error()
             return
         if config.dense:
             marks["embed"] = _ms(clock() - embed_start)
+
+        retrieve_filter = build_filter(config, ask.question_date, ask.domain)
+        qdrant_ms = marks["qdrant"]
+
+        def fused_retrieve() -> dict[str, list[Hit]]:
+            """The product path: one fused (or single-leg) query per Part, unchanged."""
+            nonlocal qdrant_ms
+            found_by_part: dict[str, list[Hit]] = {}
+            # Materialized first: a vector-count mismatch must fail before any query is sent.
+            for part, vector, sparse_vector in list(zip(parts, vectors, sparse_vectors(), strict=True)):
+                if vector is None and sparse_vector is None:
+                    continue
+                query = SearchQuery(
+                    collection=collection,
+                    dense_vec=vector,
+                    sparse_vec=sparse_vector,
+                    fusion="rrf" if vector is not None and sparse_vector is not None else "none",
+                    rrf_k=config.rrf_k,
+                    filter=retrieve_filter,
+                    limit_per_leg=config.retrieve_top_k,
+                    limit=config.retrieve_top_k,
+                )
+                search_start = clock()
+                try:
+                    found = ports.search_index.search(query)
+                finally:
+                    qdrant_ms += _ms(clock() - search_start)
+                ranked: list[Hit] = []
+                for rank0, hit in enumerate(found):
+                    # A missing leg still contributes one RRF rank score when the
+                    # configured retrieval is hybrid; raw cosine is not comparable.
+                    if config.fusion == "rrf" and query.fusion == "none":
+                        hit = replace(hit, score=1 / (config.rrf_k + rank0))
+                    ranked.append(hit)
+                found_by_part[part.part_id] = ranked
+            return found_by_part
+
         try:
-            pairs = list(zip(parts, vectors, sparse_vectors, strict=True))
-        except Exception:
+            part_hits = cache.run("retrieve", fused_retrieve, payload_codec=PartHitsCodec(part_ids))
+        except CollectionNotFound:
+            marks["qdrant"] = qdrant_ms
             compose_start = clock()
             yield from finish(
                 compose_start,
                 error_event(
-                    ErrorCode.internal,
-                    MESSAGES_VI[ApiErrorCode.internal],
-                    retryable=True,
+                    ErrorCode.layout_unavailable,
+                    PIPELINE_VI["layout_unavailable"],
+                    retryable=False,
                 ),
-                error_code=ErrorCode.internal,
+                error_code=ErrorCode.layout_unavailable,
                 failed_stage="retrieve",
             )
             return
+        except Exception:
+            marks["qdrant"] = qdrant_ms
+            yield from internal_error()
+            return
+        marks["qdrant"] = qdrant_ms
+
+        # Eval-only observation legs (dense and sparse top-LEG_DEPTH). They are cached and
+        # shown in the debug event; they never feed rerank, and a failure is only logged.
+        leg_hits: dict[str, dict[str, list[Hit]]] = {}
+
+        def observe_leg(stage: str) -> None:
+            def single_leg() -> dict[str, list[Hit]]:
+                sparse = sparse_vectors() if stage == "retrieve_sparse" else None
+                found_by_part: dict[str, list[Hit]] = {}
+                for index, part in enumerate(parts):
+                    dense_vec = vectors[index] if sparse is None else None
+                    sparse_vec = sparse[index] if sparse is not None else None
+                    if dense_vec is None and sparse_vec is None:
+                        found_by_part[part.part_id] = []  # a Part with no known query term
+                        continue
+                    found_by_part[part.part_id] = ports.search_index.search_leg(SearchQuery(
+                        collection=collection,
+                        dense_vec=dense_vec,
+                        sparse_vec=sparse_vec,
+                        fusion="none",
+                        filter=retrieve_filter,
+                        limit_per_leg=LEG_DEPTH,
+                        limit=LEG_DEPTH,
+                    ))
+                return found_by_part
+
+            try:
+                leg_hits[stage] = cache.run(
+                    stage, single_leg, payload_codec=PartHitsCodec(part_ids)
+                )
+            except Exception as exc:
+                logger.warning("observation leg failed stage=%s error=%s", stage, type(exc).__name__)
+
+        if observe_legs:
+            if config.dense:
+                observe_leg("retrieve_dense")
+            if config.sparse == "bm25":
+                observe_leg("retrieve_sparse")
 
         union: dict[UUID, Hit] = {}
-        part_hits: dict[str, list[Hit]] = {}
-        qdrant_ms = marks["qdrant"]
-        for part, vector, sparse_vector in pairs:
-            if vector is None and sparse_vector is None:
-                continue
-            query = SearchQuery(
-                collection=collection,
-                dense_vec=vector,
-                sparse_vec=sparse_vector,
-                fusion="rrf" if vector is not None and sparse_vector is not None else "none",
-                rrf_k=config.rrf_k,
-                filter=build_filter(config, ask.question_date, ask.domain),
-                limit_per_leg=config.retrieve_top_k,
-                limit=config.retrieve_top_k,
-            )
-            search_start = clock()
-            try:
-                found = cache.run("retrieve", lambda: ports.search_index.search(query))
-            except CollectionNotFound:
-                qdrant_ms += _ms(clock() - search_start)
-                marks["qdrant"] = qdrant_ms
-                compose_start = clock()
-                yield from finish(
-                    compose_start,
-                    error_event(
-                        ErrorCode.layout_unavailable,
-                        PIPELINE_VI["layout_unavailable"],
-                        retryable=False,
-                    ),
-                    error_code=ErrorCode.layout_unavailable,
-                    failed_stage="retrieve",
-                )
-                return
-            except Exception:
-                qdrant_ms += _ms(clock() - search_start)
-                marks["qdrant"] = qdrant_ms
-                compose_start = clock()
-                yield from finish(
-                    compose_start,
-                    error_event(
-                        ErrorCode.internal,
-                        MESSAGES_VI[ApiErrorCode.internal],
-                        retryable=True,
-                    ),
-                    error_code=ErrorCode.internal,
-                    failed_stage="retrieve",
-                )
-                return
-            qdrant_ms += _ms(clock() - search_start)
-            part_hits[part.part_id] = []
-            for rank0, hit in enumerate(found):
-                # A missing leg still contributes one RRF rank score when the
-                # configured retrieval is hybrid; raw cosine is not comparable.
-                if config.fusion == "rrf" and query.fusion == "none":
-                    hit = replace(hit, score=1 / (config.rrf_k + rank0))
-                part_hits[part.part_id].append(hit)
+        for found in part_hits.values():
+            for hit in found:
                 existing = union.get(hit.chunk_id)
                 if existing is None or hit.score > existing.score:
                     union[hit.chunk_id] = hit
-        marks["qdrant"] = qdrant_ms
         hits = sorted(union.values(), key=lambda hit: (-hit.score, str(hit.chunk_id)))
 
         # hydrate --------------------------------------------------------------
@@ -921,6 +1034,11 @@ class PipelineRun:
             (hit, fetched[hit.chunk_id]) for hit in hits if hit.chunk_id in fetched
         ]
         debug_chunks = _debug_chunks(hydrated_hits)
+        if ask.debug:
+            for stage, leg in leg_hits.items():
+                debug_chunks += _debug_chunks(
+                    _hydrated_leg(leg, fetched, ports.chunks), stage.removeprefix("retrieve_")
+                )
 
         empty_parts = {part.part_id for part in parts
                        if not any(hit.chunk_id in fetched for hit in part_hits.get(part.part_id, []))}
@@ -936,11 +1054,15 @@ class PipelineRun:
             stages.append("rerank")
             rerank_start = clock()
             outcome = cache.run(
-                "rerank", lambda: rerank_parts(parts, part_hits, fetched, config, ports.reranker)
+                "rerank", lambda: rerank_parts(parts, part_hits, fetched, config, ports.reranker),
+                payload_codec=RerankCodec(fetched),
             )
             marks["rerank"] = _ms(clock() - rerank_start)
+            tokens["rerank_prompt"] += outcome.usage.prompt_tokens
             hydrated_hits = outcome.ranked
             degraded = outcome.degraded
+            if degraded:
+                cache.bypass_downstream()  # a fused-order fallback must not be stored as the real path
             debug_chunks += _debug_chunks(hydrated_hits[:DEBUG_STAGE_LIMIT], "rerank")
         if ask.stop_after == StopAfter.rerank:
             compose_start = clock()
@@ -1004,7 +1126,7 @@ class PipelineRun:
             PromptDocument(id=str(chunk.chunk_id), text=chunk.text)
             for chunk in context_chunks
         ]
-        drafts = cache.run("generate", lambda: generate_drafts(documents))
+        drafts = cached_drafts(documents)
         if drafts is None:
             compose_start = clock()
             yield from finish(
@@ -1028,11 +1150,21 @@ class PipelineRun:
             yield status(Step.check)
             ground_start = clock()
             claims_checked = len(rows)
+            ground_claims = [ResolvedClaim(claim_id, draft) for claim_id, draft, _, _ in rows]
+            ground_content = {
+                "claims": [
+                    [claim.claim_id, claim.draft.part_id, claim.draft.kind.value, claim.draft.text]
+                    for claim in ground_claims
+                ],
+                "context": [str(chunk_id) for chunk_id in context],
+            }
             try:
-                checked = cache.run("ground", lambda: ground(
-                    [ResolvedClaim(claim_id, draft) for claim_id, draft, _, _ in rows],
-                    context, ports.checker, mode=config.grounding,
-                ))
+                raw_verdicts = cache.run(
+                    "ground", lambda: check_verdicts(ground_claims, context, ports.checker),
+                    payload_codec=GroundCodec([claim.claim_id for claim in ground_claims]),
+                    content=ground_content,
+                )
+                checked = select_verdicts(raw_verdicts, ground_claims, context, mode=config.grounding)
             except Exception:
                 checked = None
             marks["ground"] = _ms(clock() - ground_start)
