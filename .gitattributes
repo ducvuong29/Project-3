@@ -6,3 +6,4 @@ api/rag/data/vi_syllables_ascii.txt text eol=lf
 api/rag/data/deepseek_tokenizer.json text eol=lf
 eval/fixtures/runner/*.json text eol=lf
 eval/runs/*.json text eol=lf
+eval/fixtures/metrics/*.json text eol=lf

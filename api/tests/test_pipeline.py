@@ -848,6 +848,11 @@ def test_stop_after_on_a_retrieved_rung_ends_before_generate(stop_after, expecte
     )
 
     assert case.types == ["meta", "status", "parts", "status", "retrieved", "debug", "final"]
+    debug = next(event for event in case.events if event.type == "debug")
+    # V0 has no rerank: the debug stages are retrieve, then context only when it ran.
+    assert [c.stage for c in debug.chunks] == (
+        ["retrieve", "context"] if expected is StopAfter.context else ["retrieve"])
+    assert [c.rank for c in debug.chunks] == [1] * len(debug.chunks)
     final = final_of(case.events)
     assert final.stopped_after is expected
     assert final.answer_status is None
@@ -1837,13 +1842,41 @@ def test_rerank_stop_is_after_cut_with_reranked_debug_scores():
         generator=ScriptedGenerator([SPLIT_ONE]), reranker=reranker,
         debug=True, stop_after=StopAfter.rerank)
     debug = next(event for event in run.events if event.type == "debug")
-    assert [chunk.score for chunk in debug.chunks] == [.8, .7, .6]
-    assert all(chunk.stage == "rerank" for chunk in debug.chunks)
+    retrieve = [chunk for chunk in debug.chunks if chunk.stage == "retrieve"]
+    rerank = [chunk for chunk in debug.chunks if chunk.stage == "rerank"]
+    assert [chunk.stage for chunk in debug.chunks] == ["retrieve"] * len(retrieve) + ["rerank"] * len(rerank)
+    assert len(retrieve) == 8
+    assert [chunk.score for chunk in rerank] == [.8, .7, .6]
+    assert [chunk.rank for chunk in rerank] == [1, 2, 3]
     assert run.result.timings.gate == 0
     assert run.result.gate_outcome is None
     final = final_of(run.events)
     assert final.stopped_after is StopAfter.rerank
     assert final.answer_status is None
+
+
+def test_gate_refusal_debug_has_retrieve_and_rerank_only():
+    run = run_case(config=make_config("B_thr", refusal_threshold=.5), chunks=[make_chunk()],
+        reranker=FakeReranker([.3]), generator=ScriptedGenerator([SPLIT_ONE]), debug=True)
+    assert run.result.gate_outcome == "refused"
+    debug = next(event for event in run.events if event.type == "debug")
+    assert [chunk.stage for chunk in debug.chunks] == ["retrieve", "rerank"]
+
+
+def test_debug_rerank_and_context_lists_are_capped_at_20():
+    chunks = [make_chunk() for _ in range(25)]
+    run = run_case(config=make_config("V3", top_k=25), chunks=chunks,
+        index=RecordingIndex([[make_hit(chunk, 1 - i / 100) for i, chunk in enumerate(chunks)]]),
+        generator=ScriptedGenerator([SPLIT_ONE, EMPTY_CLAIMS]),
+        reranker=FakeReranker([i / 100 for i in range(25)]), debug=True)
+    debug = next(event for event in run.events if event.type == "debug")
+    counts = {stage: sum(c.stage == stage for c in debug.chunks) for stage in ("retrieve", "rerank", "context")}
+    assert counts == {"retrieve": 25, "rerank": 20, "context": 20}
+    reranked = [chunk.chunk_id for chunk in reversed(chunks)][:20]  # scores rise with index
+    for stage in ("rerank", "context"):
+        kept = [c for c in debug.chunks if c.stage == stage]
+        assert [c.chunk_id for c in kept] == reranked
+        assert [c.rank for c in kept] == list(range(1, 21))
 
 
 def test_b_thr_gate_off_matches_v3_stream():
@@ -1905,8 +1938,15 @@ def test_second_part_rerank_failure_uses_whole_fused_union_and_finishes(error_ty
     assert [request.query for request in reranker.requests] == [VI_QUESTION, VI_QUESTION_2]
     assert run.result.context_chunk_ids == [hit.chunk_id for hit in expected]
     debug = next(event for event in run.events if event.type == "debug")
-    assert [(chunk.chunk_id, chunk.score) for chunk in debug.chunks] == [
+    stages = [chunk.stage for chunk in debug.chunks]
+    assert stages == ["retrieve"] * 6 + ["rerank"] * 3 + ["context"] * 3
+    assert [(chunk.chunk_id, chunk.score) for chunk in debug.chunks if chunk.stage == "rerank"] == [
         (hit.chunk_id, hit.score) for hit in expected]
+    assert [(chunk.chunk_id, chunk.score) for chunk in debug.chunks if chunk.stage == "context"] == [
+        (hit.chunk_id, hit.score) for hit in expected]
+    for stage in ("retrieve", "rerank", "context"):
+        assert [c.rank for c in debug.chunks if c.stage == stage] == list(
+            range(1, stages.count(stage) + 1))
     assert run.result.degraded and final_of(run.events).degraded
     assert run.events[-1].type == "final"
     assert "error" not in run.types

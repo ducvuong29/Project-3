@@ -1,0 +1,76 @@
+{
+  "a": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "b": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+  ],
+  "cluster": {
+    "ci_high": 0.45454545454545453,
+    "ci_low": 0.1111111111111111,
+    "mean": 0.3
+  },
+  "clusters": [
+    "x",
+    "x",
+    "y",
+    "y",
+    "y",
+    "z",
+    "z",
+    "w",
+    "v",
+    "v"
+  ],
+  "mcnemar": {
+    "a": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "a_only": 6,
+    "b": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "b_only": 1,
+    "p_value": 0.125
+  },
+  "note": "Pinned under CPython 3.12 (the api lock used by eval/tests); random.Random(0) draws are stable across 3.9+.",
+  "paired": {
+    "ci_high": 0.6,
+    "ci_low": 0.0,
+    "diff": 0.3
+  },
+  "resamples": 10000,
+  "seed": 0
+}

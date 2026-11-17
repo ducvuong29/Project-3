@@ -1,0 +1,1096 @@
+{
+  "expected": {
+    "SM-11": [
+      1,
+      5
+    ],
+    "SM-11_claim_dropped": [
+      1,
+      5
+    ],
+    "SM-12": [
+      2,
+      4
+    ],
+    "SM-12_ci": [
+      0.0,
+      1.0
+    ],
+    "SM-2": [
+      1,
+      2
+    ],
+    "SM-8": [
+      1,
+      3
+    ],
+    "SM-8_fully": [
+      1,
+      1
+    ],
+    "SM-8_refused": [
+      0,
+      2
+    ],
+    "SM-C1": [
+      2,
+      5
+    ],
+    "SM-C2": [
+      1,
+      9
+    ],
+    "cells": {
+      "answerable": {
+        "fully": 2,
+        "partial": 1,
+        "refused": 2
+      },
+      "partial": {
+        "fully": 0,
+        "partial": 0,
+        "refused": 1
+      },
+      "unanswerable": {
+        "fully": 1,
+        "partial": 0,
+        "refused": 1
+      }
+    },
+    "choice_missing": [
+      "t3"
+    ],
+    "claims_mean": [
+      5,
+      9
+    ],
+    "claims_median": 1,
+    "leakage": [
+      1,
+      2
+    ],
+    "lists": {
+      "errors": {
+        "internal": [
+          "e1"
+        ]
+      },
+      "parse_failures": {
+        "ground": [
+          "pf"
+        ]
+      },
+      "retrieval_only": [
+        "ro"
+      ]
+    },
+    "partial_refused": [
+      1,
+      1
+    ],
+    "sm12_side_by_side": {
+      "V3": [
+        2,
+        4
+      ],
+      "V5a": [
+        3,
+        4
+      ]
+    },
+    "tf_mc": [
+      1,
+      2
+    ]
+  },
+  "gold": [
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "c1",
+      "evidence": [
+        {
+          "article_id": "1",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "a1",
+      "key_facts": [
+        "06 tháng",
+        "0,5 tháng lương"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "c2",
+      "evidence": [
+        {
+          "article_id": "2",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "a2",
+      "key_facts": [
+        "Điều 46"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "Đúng",
+      "answer_type": "true_false",
+      "cluster_id": "c3",
+      "evidence": [
+        {
+          "article_id": "3",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "t1",
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "B",
+      "answer_type": "multiple_choice",
+      "cluster_id": "c4",
+      "evidence": [
+        {
+          "article_id": "4",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "t2",
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "Sai",
+      "answer_type": "true_false",
+      "cluster_id": "c5",
+      "evidence": [
+        {
+          "article_id": "5",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "t3",
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "unanswerable",
+      "cluster_id": "c6",
+      "evidence": [],
+      "id": "u1",
+      "question_date": "2025-06-01",
+      "question_type": "unanswerable",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "unanswerable",
+      "cluster_id": "c7",
+      "evidence": [],
+      "id": "u2",
+      "question_date": "2025-06-01",
+      "question_type": "unanswerable",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "c8",
+      "evidence": [
+        {
+          "article_id": "6",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "p1",
+      "key_facts": [
+        "Ngoại lệ Điều 37"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "partial",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "c9",
+      "evidence": [
+        {
+          "article_id": "7",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "pf",
+      "key_facts": [
+        "x"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "c10",
+      "evidence": [
+        {
+          "article_id": "8",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "ro",
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "c11",
+      "evidence": [
+        {
+          "article_id": "9",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "e1",
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    }
+  ],
+  "results": [
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "a1",
+      "record": {
+        "claims": [
+          {
+            "citations": [
+              {
+                "article_id": "1",
+                "effective_date": "2020-01-01",
+                "expiry_date": null,
+                "law_id": "45/2019/QH14",
+                "version_note": null
+              }
+            ],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Trợ cấp 0,5 tháng lương, bình quân 6 tháng.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [
+          {
+            "article_ids": [
+              "9"
+            ],
+            "chunk_id": "c-retrieve-1-9",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 1,
+            "score": 1.0,
+            "stage": "retrieve",
+            "start_page": 1
+          },
+          {
+            "article_ids": [
+              "1"
+            ],
+            "chunk_id": "c-retrieve-2-1",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 2,
+            "score": 0.5,
+            "stage": "retrieve",
+            "start_page": 1
+          },
+          {
+            "article_ids": [
+              "1"
+            ],
+            "chunk_id": "c-rerank-1-1",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 1,
+            "score": 1.0,
+            "stage": "rerank",
+            "start_page": 1
+          },
+          {
+            "article_ids": [
+              "1"
+            ],
+            "chunk_id": "c-context-1-1",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 1,
+            "score": 1.0,
+            "stage": "context",
+            "start_page": 1
+          }
+        ],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-a1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "a2",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [
+          {
+            "kind": "part_not_found",
+            "part_id": "p1",
+            "text": "x"
+          }
+        ],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-a2",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "t1",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Đúng.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": {
+            "choice": "đúng"
+          },
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-t1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "t2",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Chọn A.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "partial",
+          "eval": {
+            "choice": "A"
+          },
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-t2",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "t3",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [
+          {
+            "kind": "claim_dropped",
+            "part_id": "p1",
+            "text": "x"
+          }
+        ],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-t3",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "u1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-u1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "u2",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Có quy định.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-u2",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "p1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-p1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {
+        "ground": 1
+      },
+      "question_id": "pf",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Một câu.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {
+              "ground": 1
+            }
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-pf",
+      "stop_after": null
+    },
+    {
+      "answer_status": null,
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "ro",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": null,
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-ro",
+      "stop_after": "retrieve"
+    },
+    {
+      "answer_status": null,
+      "degraded": false,
+      "error_code": "internal",
+      "parse_failures": {},
+      "question_id": "e1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": {
+          "code": "internal"
+        },
+        "final": null,
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "error"
+      },
+      "request_id": "r-e1",
+      "stop_after": null
+    }
+  ],
+  "results_v5a": [
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "a1",
+      "record": {
+        "claims": [
+          {
+            "citations": [
+              {
+                "article_id": "1",
+                "effective_date": "2020-01-01",
+                "expiry_date": null,
+                "law_id": "45/2019/QH14",
+                "version_note": null
+              }
+            ],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Trợ cấp 0,5 tháng lương, bình quân 6 tháng.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [
+          {
+            "article_ids": [
+              "9"
+            ],
+            "chunk_id": "c-retrieve-1-9",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 1,
+            "score": 1.0,
+            "stage": "retrieve",
+            "start_page": 1
+          },
+          {
+            "article_ids": [
+              "1"
+            ],
+            "chunk_id": "c-retrieve-2-1",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 2,
+            "score": 0.5,
+            "stage": "retrieve",
+            "start_page": 1
+          },
+          {
+            "article_ids": [
+              "1"
+            ],
+            "chunk_id": "c-rerank-1-1",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 1,
+            "score": 1.0,
+            "stage": "rerank",
+            "start_page": 1
+          },
+          {
+            "article_ids": [
+              "1"
+            ],
+            "chunk_id": "c-context-1-1",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 1,
+            "score": 1.0,
+            "stage": "context",
+            "start_page": 1
+          }
+        ],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-a1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "a2",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Điều 46 quy định trợ cấp.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-a2",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "t1",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Đúng.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": {
+            "choice": "đúng"
+          },
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-t1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "t2",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Chọn A.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "partial",
+          "eval": {
+            "choice": "A"
+          },
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-t2",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "t3",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [
+          {
+            "kind": "claim_dropped",
+            "part_id": "p1",
+            "text": "x"
+          }
+        ],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-t3",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "u1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-u1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "u2",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Có quy định.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-u2",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "p1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-p1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {
+        "ground": 1
+      },
+      "question_id": "pf",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Một câu.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {
+              "ground": 1
+            }
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-pf",
+      "stop_after": null
+    },
+    {
+      "answer_status": null,
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "ro",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": null,
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-ro",
+      "stop_after": "retrieve"
+    },
+    {
+      "answer_status": null,
+      "degraded": false,
+      "error_code": "internal",
+      "parse_failures": {},
+      "question_id": "e1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": {
+          "code": "internal"
+        },
+        "final": null,
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "error"
+      },
+      "request_id": "r-e1",
+      "stop_after": null
+    }
+  ],
+  "run": {
+    "corpus_version": "corpus-v1",
+    "question_set_sha256": "abc",
+    "run_id": "run-v3",
+    "rung": "V3",
+    "scope": "civil_family",
+    "sm2_override": false,
+    "status": "completed",
+    "tier": "dev"
+  },
+  "run_v5a": {
+    "corpus_version": "corpus-v1",
+    "question_set_sha256": "abc",
+    "run_id": "run-v5a",
+    "rung": "V5a",
+    "scope": "civil_family",
+    "sm2_override": false,
+    "status": "completed",
+    "tier": "dev"
+  }
+}

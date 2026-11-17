@@ -297,6 +297,9 @@ def _retrieved_articles(chunks: Iterable[HydratedChunk]) -> list[RetrievedArticl
     ]
 
 
+DEBUG_STAGE_LIMIT = 20  # rerank and context debug lists are capped; retrieve stays full
+
+
 def _debug_chunks(hydrated_hits: Iterable[tuple[Hit, HydratedChunk]], stage: str = "retrieve") -> list[DebugChunk]:
     return [
         DebugChunk(
@@ -938,7 +941,7 @@ class PipelineRun:
             marks["rerank"] = _ms(clock() - rerank_start)
             hydrated_hits = outcome.ranked
             degraded = outcome.degraded
-            debug_chunks = _debug_chunks(hydrated_hits, "rerank")
+            debug_chunks += _debug_chunks(hydrated_hits[:DEBUG_STAGE_LIMIT], "rerank")
         if ask.stop_after == StopAfter.rerank:
             compose_start = clock()
             yield emitter.retrieved(_retrieved_articles(chunk for _, chunk in hydrated_hits))
@@ -976,6 +979,11 @@ class PipelineRun:
         context_chunks, context_overflow = cache.run("context", select_context)
         marks["context"] = _ms(clock() - context_start)
         context_ids = [chunk.chunk_id for chunk in context_chunks]
+        selected_ids = set(context_ids)
+        debug_chunks += _debug_chunks(
+            [(hit, chunk) for hit, chunk in hydrated_hits if chunk.chunk_id in selected_ids][:DEBUG_STAGE_LIMIT],
+            "context",
+        )
         yield emitter.retrieved(_retrieved_articles(context_chunks))
 
         if ask.stop_after == StopAfter.context:

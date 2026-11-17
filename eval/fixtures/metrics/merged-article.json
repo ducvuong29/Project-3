@@ -1,0 +1,141 @@
+{
+  "expected": {
+    "hit@5": [
+      1,
+      1
+    ],
+    "mrr@5": [
+      1.0,
+      1
+    ],
+    "recall@5": [
+      1.0,
+      1
+    ],
+    "stage": "fused"
+  },
+  "gold": [
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "c1",
+      "evidence": [
+        {
+          "article_id": "2",
+          "law_id": "45/2019/QH14"
+        },
+        {
+          "article_id": "3",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "m1",
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "unanswerable",
+      "cluster_id": "c2",
+      "evidence": [],
+      "id": "u1",
+      "question_date": "2025-06-01",
+      "question_type": "unanswerable",
+      "split": "dev"
+    }
+  ],
+  "results": [
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "m1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [
+          {
+            "article_ids": [
+              "2",
+              "3"
+            ],
+            "chunk_id": "c-retrieve-1-2_3",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 1,
+            "score": 1.0,
+            "stage": "retrieve",
+            "start_page": 1
+          }
+        ],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-m1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "u1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [
+          {
+            "article_ids": [
+              "9"
+            ],
+            "chunk_id": "c-retrieve-1-9",
+            "end_page": 1,
+            "file": "f.pdf",
+            "law_id": "45/2019/QH14",
+            "rank": 1,
+            "score": 1.0,
+            "stage": "retrieve",
+            "start_page": 1
+          }
+        ],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-u1",
+      "stop_after": null
+    }
+  ],
+  "run": {
+    "corpus_version": "corpus-v1",
+    "question_set_sha256": "abc",
+    "run_id": "run-v3",
+    "rung": "V3",
+    "scope": "civil_family",
+    "sm2_override": false,
+    "status": "completed",
+    "tier": "dev"
+  }
+}

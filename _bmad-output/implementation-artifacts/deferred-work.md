@@ -356,3 +356,22 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-1-eval-runner-four-tiers-run-records-freeze-gate.md`
   summary: Enforce Test "exactly once" per corpus version in the runner (refuse when a completed tier='test' run exists; define the policy for failed runs) as part of Story 4.6.
   evidence: `eval/runner/gate.py` and `runner.py` check only the freeze tag and manifest; nothing queries eval_runs for a prior Test run, so FR-29 relies on operator discipline.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
+  summary: Story 4.2b — graded metrics and evidence report: read the Story 4.5 grade file (SM-1 with `claimed` = ≈400 AI-graded Claims AND ≥100 calibration AND kappa ≥ 0.6 AND Wilson upper bound ≤ 5% — owner decision 2026-11-16; key-fact script/judge disagreements resolved by the human and counted in `human_resolved`; SM-10 split/attribution on the ≈50-answer sample), fill SM-1 in the V5b-vs-B_thr/B_prompt comparison, RAGAS guard only (0 calls without `--milestone`, refuse the checker model, report `ragas: moved_to_thesis_phase` — owner decision 2026-11-16), B1 descriptive case-study section (20–30 items, screenshots, date; no paired row), and the Markdown evidence report.
+  evidence: Split from story 4.2 at bmad-build step 2 (owner choice 2026-11-16); these parts need the Story 4.5 grade files, so 4.2b runs after 4.5 and before 4.6.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
+  summary: Emit dense-only and sparse-only retrieval lists (stages `dense`, `sparse`) in the debug event so per-leg Recall@5/MRR can be reported; do it in Story 4.3 together with the per-leg top-100 stage-cache payload.
+  evidence: RRF fusion runs inside Qdrant (`api/rag/pipeline.py:841`), so no per-leg list exists today; owner chose on 2026-11-16 to defer the legs to 4.3; until then 4.2a reports `stage_missing` for them.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
+  summary: Story 4.2b — part-level SM-11 on partial gold items (answerable gold parts receiving `part_not_found`), using the SM-10 gold-part to system-Part mapping; also correct the epic-4 context line "AI judge wins script disagreements" to FR-27 (human decides).
+  evidence: Spec review 2026-11-16: gaps carry only system `part_id` (`api/rag/stages/compose.py:99-103`), so mapping gold parts needs SM-10, which is in 4.2b; 4.2a computes SM-11 at item level only.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
+  summary: Pre-register one primary (confirmatory) metric per comparison pair and state the multiplicity policy (e.g. Holm within a pair family) before the Test run; today `compare.json` carries raw p-values for every metric and pair.
+  evidence: Code review 2026-11-17 (finding 7): 9 pairs × up to 16 metric rows each, only `descriptive` separates primary from exploratory; owner decision needed in planning docs before Story 4.6.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
+  summary: Check whether the spec-pinned key-fact number regex mis-scores thousand-separated amounts (`10.000` vs `10000`, `1.000.000 đồng`) and, if so, renegotiate the normalization rule.
+  evidence: Unverified (finding 8): settle by scanning dev/test `key_facts` for `\d{1,3}(\.\d{3})+` and comparing with how V5b Claims render the same amounts on a Dev run.

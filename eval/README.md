@@ -217,3 +217,34 @@ Run from a full clone. Gates exit 1 with one stderr line holding the code:
 is dirty), `invalid_item` (draft status or missing `question_date`), `rung_not_supported`
 (B1, or B0 for retrieval-only). `runner.py replay` re-renders the artifact from the stored
 rows and compares it byte for byte. Tests: `uv run --locked --project api pytest -q eval/tests`.
+
+
+## Scripted metrics & paired comparisons (Story 4.2a)
+
+`eval/metrics/` turns a stored `completed` run into thesis numbers, offline (0 HTTP, 0 model
+calls). Run from `eval/` (`uv run --locked --project api python -m metrics ...`).
+
+```
+python -m metrics run <run_id> [--v5a-run <V5a run_id>]   # writes eval/runs/<run_id>.metrics.json
+python -m metrics compare <run_a> <run_b>                  # writes eval/runs/<first>__<second>.compare.json
+```
+
+Options `--runs-dir` and `--questions-dir` come before the subcommand. Inputs are
+`eval/runs/<run_id>.json` plus the frozen `work/questions/eval_v2/{dev,test}.json`. Output is
+byte-reproducible (sorted keys, LF, bootstrap seed 0, 10,000 resamples). `metrics.json` is
+`{"rows": [...], "lists": {...}}`; every row has exactly `metric, arm, tier, stratum, numerator,
+denominator, value, ci_low, ci_high, descriptive`, and `lists` holds the per-item exclusions
+(`retrieval_only`, `parse_failures`, `errors`, `choice_missing`, `exception_fact_unmapped`,
+`stage_missing`). Retrieval is reported per stage (`fused`, `rerank`, `context`); `dense` and
+`sparse` are always `stage_missing` until Story 4.3. `compare` takes run ids, orders them by
+rung into the registered pair (diff = second - first) and requires equal tier, corpus version,
+question set, scope, `sm2_override` and question ids.
+
+Compare rows: `value` = second - first; for binary metrics `numerator` = discordant pairs
+(`a_only` + `b_only`) and `denominator` = intersection size; `n_dropped` = items valid in only one run.
+
+Exit 1 prints one stderr line with the code: `run_not_completed`, `run_not_found`,
+`runs_not_paired`, `pair_not_preregistered` (unlisted pair on tier `test`; on other tiers the
+rows are tagged `preregistered=false`), `bad_date` (names the question id), `gold_missing`.
+Graded metrics, SM-1, RAGAS, B1 and the Markdown report are Story 4.2b. Tests:
+`uv run --locked --project api pytest -q eval/tests`.

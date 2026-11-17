@@ -1,0 +1,506 @@
+{
+  "expected": {
+    "SM-6": [
+      1,
+      5
+    ],
+    "SM-7": [
+      2,
+      4
+    ],
+    "exception_fact_unmapped": [
+      "x2"
+    ],
+    "precision": [
+      3,
+      5
+    ],
+    "recall": [
+      3,
+      8
+    ],
+    "version": [
+      1,
+      2
+    ]
+  },
+  "gold": [
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "k1",
+      "distractor_evidence": [
+        {
+          "article_id": "2",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "evidence": [
+        {
+          "article_id": "1",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "c1",
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "k2",
+      "evidence": [
+        {
+          "article_id": "3",
+          "law_id": "45/2019/QH14"
+        },
+        {
+          "article_id": "4",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "c2",
+      "question_date": "2025-06-01",
+      "question_type": "everyday",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "k3",
+      "evidence": [
+        {
+          "article_id": "37",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "exception_article": {
+        "article_id": "37",
+        "law_id": "45/2019/QH14"
+      },
+      "id": "x1",
+      "key_facts": [
+        "Điều 36: quyền",
+        "Ngoại lệ Điều 37: không được"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "exception",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "k4",
+      "evidence": [
+        {
+          "article_id": "3",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "exception_article": {
+        "article_id": "3",
+        "law_id": "45/2019/QH14"
+      },
+      "id": "x2",
+      "key_facts": [
+        "Điều 37: khác",
+        "Điều 30 abc"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "exception",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "k5",
+      "evidence": [
+        {
+          "article_id": "37",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "exception_article": {
+        "article_id": "37",
+        "law_id": "45/2019/QH14"
+      },
+      "id": "x3",
+      "key_facts": [
+        "Ngoại lệ Điều 37: không được chấm dứt lao động nữ mang thai"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "exception",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "k6",
+      "evidence": [
+        {
+          "article_id": "37",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "exception_article": {
+        "article_id": "37",
+        "law_id": "45/2019/QH14"
+      },
+      "id": "x4",
+      "key_facts": [
+        "Ngoại lệ Điều 37: không được chấm dứt lao động nữ mang thai"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "exception",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "k7",
+      "evidence": [
+        {
+          "article_id": "37",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "exception_article": {
+        "article_id": "37",
+        "law_id": "45/2019/QH14"
+      },
+      "id": "x5",
+      "key_facts": [
+        "Ngoại lệ Điều 37: không được"
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "exception",
+      "split": "dev"
+    },
+    {
+      "answer": "",
+      "answer_type": "unanswerable",
+      "cluster_id": "k8",
+      "evidence": [],
+      "id": "u1",
+      "question_date": "2025-06-01",
+      "question_type": "unanswerable",
+      "split": "dev"
+    }
+  ],
+  "results": [
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "c1",
+      "record": {
+        "claims": [
+          {
+            "citations": [
+              {
+                "article_id": "1",
+                "effective_date": "2020-01-01",
+                "expiry_date": null,
+                "law_id": "45/2019/QH14",
+                "version_note": null
+              }
+            ],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Căn cứ Điều 1.",
+            "verdict": "grounded"
+          },
+          {
+            "citations": [
+              {
+                "article_id": "2",
+                "effective_date": "2010-01-01",
+                "expiry_date": "2019-12-31",
+                "law_id": "45/2019/QH14",
+                "role": "core",
+                "version_note": null
+              }
+            ],
+            "claim_id": "c1",
+            "kind": "answer",
+            "text": "Căn cứ Điều 2 cũ.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-c1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "c2",
+      "record": {
+        "claims": [
+          {
+            "citations": [
+              {
+                "article_id": "3",
+                "effective_date": "2020-01-01",
+                "expiry_date": null,
+                "law_id": "45/2019/QH14",
+                "version_note": null
+              },
+              {
+                "article_id": "9",
+                "effective_date": "2020-01-01",
+                "expiry_date": null,
+                "law_id": "45/2019/QH14",
+                "version_note": null
+              }
+            ],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Điều 3 và 9.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-c2",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "x1",
+      "record": {
+        "claims": [
+          {
+            "citations": [
+              {
+                "article_id": "37",
+                "effective_date": "2020-01-01",
+                "expiry_date": null,
+                "law_id": "45/2019/QH14",
+                "version_note": null
+              }
+            ],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Điều 36 cho phép. Ngoại lệ Điều 37.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-x1",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "x2",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Điều 30 abc.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-x2",
+      "stop_after": null
+    },
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "x3",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Ngoại lệ Điều 37: không được chấm dứt lao động nữ mang thai",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "partial",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-x3",
+      "stop_after": null
+    },
+    {
+      "answer_status": "fully",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "x4",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c0",
+            "kind": "answer",
+            "text": "Điều 36 cho phép.",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "fully",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-x4",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "x5",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-x5",
+      "stop_after": null
+    },
+    {
+      "answer_status": "refused",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "u1",
+      "record": {
+        "claims": [],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "refused",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "terminal": "final"
+      },
+      "request_id": "r-u1",
+      "stop_after": null
+    }
+  ],
+  "run": {
+    "corpus_version": "corpus-v1",
+    "question_set_sha256": "abc",
+    "run_id": "run-v3",
+    "rung": "V3",
+    "scope": "civil_family",
+    "sm2_override": false,
+    "status": "completed",
+    "tier": "dev"
+  }
+}
