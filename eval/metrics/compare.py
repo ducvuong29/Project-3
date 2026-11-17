@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from .answer import choice_outcome, fact_counts, fact_scope, gold_answerability
+from .graded import paired_sm1
 from .load import Gold, MetricsError, RunData
 from .retrieval import STAGES, per_query_by_stage
 from .stats import cluster_bootstrap, mcnemar, paired_bootstrap
@@ -117,7 +118,7 @@ def _compare_metric(metric: str, kind: str, stratum: str, mine: dict, theirs: di
     return _row(**base, value=boot["mean"], ci_low=boot["ci_low"], ci_high=boot["ci_high"])
 
 
-def compare_runs(a: RunData, b: RunData, gold: Gold) -> dict[str, Any]:
+def compare_runs(a: RunData, b: RunData, gold: Gold, grades: Any = None) -> dict[str, Any]:
     """Pairing checks, pair registration, then the per-pair metric list on the item intersection."""
     check_paired(a, b)
     first, second, registered = normalize_pair(a.arm, b.arm)
@@ -131,8 +132,14 @@ def compare_runs(a: RunData, b: RunData, gold: Gold) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     if (first, second) in BASELINE_PAIRS:
         for metric in BASELINE_METRICS:
-            if metric == "SM-1":  # graded in Story 4.2b
-                rows.append(_row("SM-1", first, second, a.tier, "all|not_graded" + tag, False))
+            if metric == "SM-1":
+                boot = paired_sm1(grades, a, b)
+                if boot is None:  # one arm has no AI-graded Claims
+                    rows.append(_row("SM-1", first, second, a.tier, "all|not_graded" + tag, False))
+                else:
+                    rows.append(_row("SM-1", first, second, a.tier, "all" + tag, False, denominator=boot["n"],
+                                     value=boot["diff"], ci_low=boot["ci_low"], ci_high=boot["ci_high"],
+                                     n_dropped=boot["n_dropped"]))
                 continue
             kind = next(k for m, k, _ in ANSWER_METRICS if m == metric)
             rows.append(_compare_metric(metric, kind, "all" + tag, mine.get((metric, "all"), {}),

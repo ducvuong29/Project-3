@@ -84,7 +84,7 @@ development_status:
 
   epic-4: in-progress
   4-1-eval-runner-four-tiers-run-records-freeze-gate: review
-  4-2-metrics-suite-paired-comparisons-evidence-report: in-progress
+  4-2-metrics-suite-paired-comparisons-evidence-report: review
   4-3-stage-cache-cost-control-per-arm-latency: backlog
   4-4-eval-mode-refusal-baselines-b_thr-b_prompt: backlog
   4-5-blind-grading-tool-agreement: backlog

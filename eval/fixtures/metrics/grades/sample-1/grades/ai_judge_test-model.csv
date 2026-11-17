@@ -1,0 +1,4 @@
+claim_id,grader_id,claim_label,citation_label,note
+c1,ai_judge:test-model,supported,correct,
+c2,ai_judge:test-model,unsupported,incorrect,
+c3,ai_judge:test-model,partially_supported,not_applicable,

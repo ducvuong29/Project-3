@@ -90,3 +90,26 @@ def proportion_row(metric: str, arm: str, tier: str, stratum: str, k: int, n: in
     """A binary proportion row with a Wilson 95% CI (all-None value when n == 0)."""
     value = k / n if n else None
     return make_row(metric, arm, tier, stratum, k, n, value, wilson(k, n), descriptive)
+
+
+def paired_ratio_bootstrap(first: Sequence[tuple[float, float]], second: Sequence[tuple[float, float]],
+                           n_resamples: int = 10000, seed: int = 0, alpha: float = 0.05) -> dict[str, float]:
+    """Ratio-of-sums difference ``second - first`` with a percentile CI, resampling questions.
+
+    ``first[i]`` and ``second[i]`` are the (events, trials) of the same question in each arm; a
+    question is drawn once and contributes to both arms, so the pairing is kept.
+    """
+    assert len(first) == len(second) and first, "need one (events, trials) per arm for every question"
+    count = len(first)
+    rng = random.Random(seed)
+
+    def ratio(pairs: Sequence[tuple[float, float]], picked: Sequence[int]) -> float:
+        return sum(pairs[i][0] for i in picked) / sum(pairs[i][1] for i in picked)
+
+    draws = []
+    for _ in range(n_resamples):
+        picked = rng.choices(range(count), k=count)
+        draws.append(ratio(second, picked) - ratio(first, picked))
+    lo, hi = percentile_ci(draws, alpha)
+    everyone = range(count)
+    return {"diff": ratio(second, everyone) - ratio(first, everyone), "ci_low": lo, "ci_high": hi}

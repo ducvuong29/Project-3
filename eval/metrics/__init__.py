@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 
 # Make ``eval_retrieval`` (eval/tools) and ``rag`` (api) importable for ``python -m metrics`` from eval/.
-for _path in (Path(__file__).resolve().parents[1] / "tools", Path(__file__).resolve().parents[2] / "api"):
+for _path in (Path(__file__).resolve().parents[1], Path(__file__).resolve().parents[1] / "tools",
+              Path(__file__).resolve().parents[2] / "api"):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 

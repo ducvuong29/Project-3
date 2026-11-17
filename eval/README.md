@@ -246,5 +246,36 @@ Compare rows: `value` = second - first; for binary metrics `numerator` = discord
 Exit 1 prints one stderr line with the code: `run_not_completed`, `run_not_found`,
 `runs_not_paired`, `pair_not_preregistered` (unlisted pair on tier `test`; on other tiers the
 rows are tagged `preregistered=false`), `bad_date` (names the question id), `gold_missing`.
-Graded metrics, SM-1, RAGAS, B1 and the Markdown report are Story 4.2b. Tests:
+Graded metrics, SM-1, RAGAS, B1 and the Markdown report are Story 4.2b (below). Tests:
 `uv run --locked --project api pytest -q eval/tests`.
+
+## Graded metrics & evidence report (Story 4.2b)
+
+```
+python -m metrics run <run_id> [--grades-dir eval/grading/samples] [--agreement F]
+python -m metrics compare <run_a> <run_b> [--grades-dir DIR]     # SM-1 paired for V5b vs B_thr / B_prompt
+python -m metrics report --metrics A.metrics.json [B...] [--compare X.compare.json ...]
+       [--agreement F] [--b1 eval/b1/case-study.csv] [--milestone --ragas-model M] [--out PATH]
+```
+
+- Grade files (Story 4.5 format, reader `eval/grading/grades.py`): `eval/grading/samples/<sample_id>/key.csv`
+  (`sample_id, claim_id, question_id, rung, runtime_verdict`), `grades/<grader_id>.csv` (`claim_id, grader_id,
+  claim_label, citation_label, note`; `grader_id` is `ai_judge:<model>` or `human:<name>`, taken from the column,
+  not the file name) and optional `keyfacts/<grader_id>.csv` (`question_id, fact_index, covered`; the file name
+  starts with `ai_judge` or `human`). `eval/runs/agreement-<date>.json` (newest is used) must hold `sm1_claimable`.
+  Without grading files `run` writes no SM-1 rows and `compare` keeps the `not_graded` SM-1 row.
+- SM-1 uses AI labels only; `claimed` (in `lists.sm1`) = `sm1_claimable` and Wilson upper bound <= 5%. The row
+  stratum is `all|ai_graded_claims=<n>|human_calibrated=<m>`; AI and human counts are never summed.
+- Key-fact judge: where script and AI judge disagree the judge decides; `|judge` SM-8/SM-12 rows sit next to the
+  script rows, plus `keyfact_disagreements` and `keyfact_human_resolved` (human value shown, never replacing).
+- SM-10 / part-level SM-11 (`SM-10_split`, `SM-10_attribution`, `SM-11_part`) cover gold items with `parts`;
+  `lists.sm10_alignment` is the table for the human check (overlap coefficient >= 0.3, greedy one-to-one).
+- `report` reads stored JSON only (provenance from `<runs-dir>/<run_id>.json`), makes no HTTP or model call, and is
+  byte-reproducible. It always prints `ragas: moved_to_thesis_phase`; with `--milestone --ragas-model M` it exits 1
+  `ragas_model_is_checker` when M is the checker in `api/config/models.yaml`. `eval/b1/case-study.csv`
+  (`question_id, asked_on, assistant, answer_summary, screenshot, note`; 20-30 rows, screenshots under `eval/b1/`)
+  gives a descriptive B1 section, otherwise `b1: not_available`.
+- Extra exit-1 codes: `bad_grade_label` (names the `claim_id`), `duplicate_claim_id`, `bad_grader_id`,
+  `bad_grade_file`, `bad_keyfact_label`, `duplicate_keyfact`, `ragas_model_is_checker`, `b1_count_out_of_range`,
+  `b1_screenshot_missing`, `b1_bad_columns`.
+

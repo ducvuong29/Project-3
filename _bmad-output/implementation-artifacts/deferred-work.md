@@ -360,6 +360,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
   summary: Story 4.2b — graded metrics and evidence report: read the Story 4.5 grade file (SM-1 with `claimed` = ≈400 AI-graded Claims AND ≥100 calibration AND kappa ≥ 0.6 AND Wilson upper bound ≤ 5% — owner decision 2026-11-16; key-fact script/judge disagreements resolved by the human and counted in `human_resolved`; SM-10 split/attribution on the ≈50-answer sample), fill SM-1 in the V5b-vs-B_thr/B_prompt comparison, RAGAS guard only (0 calls without `--milestone`, refuse the checker model, report `ragas: moved_to_thesis_phase` — owner decision 2026-11-16), B1 descriptive case-study section (20–30 items, screenshots, date; no paired row), and the Markdown evidence report.
   evidence: Split from story 4.2 at bmad-build step 2 (owner choice 2026-11-16); these parts need the Story 4.5 grade files, so 4.2b runs after 4.5 and before 4.6.
+  resolved: 2026-11-17 — implemented in story 4.2b (`spec-4-2b-graded-metrics-evidence-report.md`).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
   summary: Emit dense-only and sparse-only retrieval lists (stages `dense`, `sparse`) in the debug event so per-leg Recall@5/MRR can be reported; do it in Story 4.3 together with the per-leg top-100 stage-cache payload.
@@ -368,6 +369,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
   summary: Story 4.2b — part-level SM-11 on partial gold items (answerable gold parts receiving `part_not_found`), using the SM-10 gold-part to system-Part mapping; also correct the epic-4 context line "AI judge wins script disagreements" to FR-27 (human decides).
   evidence: Spec review 2026-11-16: gaps carry only system `part_id` (`api/rag/stages/compose.py:99-103`), so mapping gold parts needs SM-10, which is in 4.2b; 4.2a computes SM-11 at item level only.
+  resolved: 2026-11-17 — implemented in story 4.2b (`spec-4-2b-graded-metrics-evidence-report.md`).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
   summary: Pre-register one primary (confirmatory) metric per comparison pair and state the multiplicity policy (e.g. Holm within a pair family) before the Test run; today `compare.json` carries raw p-values for every metric and pair.
@@ -375,3 +377,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2a-scripted-metrics-paired-comparisons.md`
   summary: Check whether the spec-pinned key-fact number regex mis-scores thousand-separated amounts (`10.000` vs `10000`, `1.000.000 đồng`) and, if so, renegotiate the normalization rule.
   evidence: Unverified (finding 8): settle by scanning dev/test `key_facts` for `\d{1,3}(\.\d{3})+` and comparing with how V5b Claims render the same amounts on a Dev run.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2b-graded-metrics-evidence-report.md`
+  summary: Add `run_id` to the Story 4.5 `key.csv` format so SM-1 can tell apart graded Claims of two runs with the same rung and tier (claim ids are per record, not global).
+  evidence: Review 2026-11-17 finding 13 (unverified scope, medium): 4.2b filters grades by `(question_id, claim_id)` present in the run, which separates tiers but not re-runs of one rung on one tier.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2b-graded-metrics-evidence-report.md`
+  summary: Check whether the SM-10 overlap coefficient (|G∩S| / min(|G|,|S|), threshold 0.3) over-matches short system Parts, and retune the measure or threshold if so.
+  evidence: Review 2026-11-17 finding 14 (maybe-false, would be medium): settle by human-checking `lists.sm10_alignment` on a real Dev run with V5b.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-2b-graded-metrics-evidence-report.md`
+  summary: Owner planning sync for the PRD key-fact rule: change the epics Story 4.2 AC (`epics.md:3936`, "human decides / human_resolved") to "AI judge decides, human value shown alongside", and add the `keyfacts/<grader_id>.csv` output to the Story 4.5 judge scope.
+  evidence: Owner decision 2026-11-17 (4.2b Q2 = A, follows `prd.md:465`, `addendum.md:280`); planning docs may only be edited with owner approval (AGENTS.md).

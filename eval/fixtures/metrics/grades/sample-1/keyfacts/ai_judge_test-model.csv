@@ -1,0 +1,5 @@
+question_id,fact_index,covered
+a1,0,false
+a1,1,true
+a2,0,true
+p1,0,true

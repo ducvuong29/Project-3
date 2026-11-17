@@ -19,15 +19,15 @@ Give the Operator (the thesis author) a harness that runs any evaluation questio
 ## Requirements & Constraints
 
 - No private eval path. Evaluation never re-implements chunking, retrieval or generation. Each run returns a structured record: answer, Parts, Claims with verdicts, status, Citations, retrieved chunks, config, commit, corpus version, question date, degraded flag, timings and tokens.
-- Every run is logged with rung, full config (temperature 0), commit, corpus version, run date, tier, per-question `question_date`, stage timings, tokens, cache hits and `cost_usd`.
-- Four tiers: smoke (24 Dev ids, frozen), dev (527), retrieval gate (the Dev ids, retrieval only), test (1,039, run once). LLM runs cover only the Civil–Family slice (Dev 231, Test 441). The one exception is the unanswerable set of all domains (Dev 43, Test 63), which needs an explicit override. Retrieval-only runs use `scope=all`.
+- The runner needs an explicit frozen `corpus_version` (`corpus_version_required`; `live` is rejected with `eval_requires_frozen_corpus`). Every run is logged with rung, full config (temperature 0), commit, corpus version, run date, tier, per-question `question_date`, stage timings, tokens, cache hits and `cost_usd`.
+- Four tiers: smoke (24 Dev ids, frozen), dev (527), retrieval gate (the Dev ids, retrieval only), test (1,039, run once). LLM runs cover only the Civil–Family slice (Dev 231, Test 441) and fail with `llm_scope_requires_civil_family` otherwise. The one exception is the unanswerable set of all domains (Dev 43, Test 63; SM-2 override, `sm2_override=true`), which adds the unanswerable items outside the slice. So the Dev plan is 527 retrieval and 258 LLM requests (231 + 27), and the Test plan is 1,039 retrieval and 480 LLM requests (441 + 39). Retrieval-only runs use `scope=all`.
 - Frozen sets must never be modified. Items with `review_status=draft` or a missing `question_date` are rejected. Evaluation runs only against a frozen, named corpus version, never `live`. The reference law date is 2025-06-01.
-- Test protection: the Test tier refuses to run without a `freeze-test-*` git tag on the HEAD lineage and a matching SHA-256 freeze manifest (`FREEZE.sha256`). All tuning uses Dev only. Test retrieval does not run before the confirmatory run.
+- Test protection: the Test tier requires both a `freeze-test-*` git tag on the HEAD lineage and frozen files matching `FREEZE.sha256` (owner decision 2026-11-16). A missing tag exits with `freeze_gate_missing` even if hashes match, and a byte drift exits with `freeze_manifest_mismatch`. The SHA-256 of the 6 frozen files is recorded in `eval_runs`. A Test run also needs a frozen corpus version with all 49 members (`corpus_not_frozen` otherwise), and a finished Test run for a config blocks re-running it (`test_already_run`). All tuning uses Dev only. Test retrieval does not run before the confirmatory run, which covers 7 pre-registered configs: B0, V0, V3, V5a, V5b, B_thr, B_prompt. It is labelled `corpus v1` / `project3-confirmatory`.
 - Metrics:
   - Recall@k and MRR at (law_id, article_id) level on answerable items, with Wilson CIs.
   - True/false and multiple-choice exact match.
   - The 3×3 refusal confusion matrix.
-  - Key-fact correctness, where the AI judge wins script disagreements.
+  - Key-fact correctness: the script scores first; where script and AI judge disagree the AI judge decides. A `human:*` value on a calibration item is shown alongside and counted as `human_resolved`, never replacing the AI value (PRD `prd.md:465`).
   - Citation correctness.
   - SM-6 effective-status correctness, computed from dates and never from `role`.
   - Per-Part metrics SM-10 and SM-11, plus SM-12 and SM-C1.

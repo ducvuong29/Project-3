@@ -1,0 +1,183 @@
+{
+  "expected": {
+    "alignment": [
+      {
+        "candidates": 1,
+        "descriptive": true,
+        "gold_part_id": "p1",
+        "overlap": 1.0,
+        "question_id": "g1",
+        "system_part_id": "s1"
+      },
+      {
+        "candidates": 2,
+        "descriptive": true,
+        "gold_part_id": "p2",
+        "overlap": 1.0,
+        "question_id": "g1",
+        "system_part_id": "s2"
+      },
+      {
+        "candidates": 0,
+        "descriptive": true,
+        "gold_part_id": "p3",
+        "overlap": 0.0,
+        "question_id": "g1",
+        "system_part_id": null
+      }
+    ],
+    "attribution": [
+      1,
+      2
+    ],
+    "sm11_part": [
+      1,
+      2
+    ],
+    "sm11_part_claim_dropped": [
+      0,
+      2
+    ],
+    "split": [
+      1,
+      3
+    ],
+    "unmapped": [
+      "g1:p3"
+    ]
+  },
+  "gold": [
+    {
+      "answer": "",
+      "answer_type": "free_text",
+      "cluster_id": "c1",
+      "evidence": [
+        {
+          "article_id": "1",
+          "law_id": "45/2019/QH14"
+        }
+      ],
+      "id": "g1",
+      "key_facts": [],
+      "parts": [
+        {
+          "answer": "",
+          "answerable": true,
+          "evidence": [],
+          "key_facts": [
+            "mỗi năm làm việc được một nửa tháng tiền lương"
+          ],
+          "part_id": "p1",
+          "text": "Mức trợ cấp thôi việc"
+        },
+        {
+          "answer": "",
+          "answerable": true,
+          "evidence": [],
+          "key_facts": [
+            "báo trước 45 ngày"
+          ],
+          "part_id": "p2",
+          "text": "Thời hạn báo trước khi nghỉ việc"
+        },
+        {
+          "answer": "",
+          "answerable": true,
+          "evidence": [],
+          "key_facts": [
+            "thuế thu nhập cá nhân"
+          ],
+          "part_id": "p3",
+          "text": "Thuế thu nhập cá nhân"
+        }
+      ],
+      "question_date": "2025-06-01",
+      "question_type": "partial",
+      "split": "dev",
+      "subtype": "answerable_plus_gap"
+    }
+  ],
+  "results": [
+    {
+      "answer_status": "partial",
+      "degraded": false,
+      "error_code": null,
+      "parse_failures": {},
+      "question_id": "g1",
+      "record": {
+        "claims": [
+          {
+            "citations": [],
+            "claim_id": "c1",
+            "kind": "answer",
+            "part_id": "s1",
+            "text": "Mỗi năm làm việc được trợ cấp một nửa tháng tiền lương",
+            "verdict": "grounded"
+          },
+          {
+            "citations": [],
+            "claim_id": "c2",
+            "kind": "answer",
+            "part_id": "s3",
+            "text": "Phải báo trước 45 ngày",
+            "verdict": "grounded"
+          },
+          {
+            "citations": [],
+            "claim_id": "c3",
+            "kind": "answer",
+            "part_id": "s1",
+            "text": "Điều khoản chung",
+            "verdict": "grounded"
+          }
+        ],
+        "debug_chunks": [],
+        "error": null,
+        "final": {
+          "answer_status": "partial",
+          "eval": null,
+          "usage": {
+            "parse_failures": {}
+          }
+        },
+        "gaps": [
+          {
+            "kind": "part_not_found",
+            "part_id": "s2",
+            "text": "x"
+          }
+        ],
+        "meta": {
+          "question_date": "2025-06-01"
+        },
+        "parts": [
+          {
+            "part_id": "s1",
+            "text": "Mức trợ cấp thôi việc"
+          },
+          {
+            "part_id": "s2",
+            "text": "Thời hạn báo trước"
+          },
+          {
+            "part_id": "s3",
+            "text": "Thời hạn báo trước nghỉ việc"
+          }
+        ],
+        "terminal": "final"
+      },
+      "request_id": "r-g1",
+      "stop_after": null
+    }
+  ],
+  "run": {
+    "corpus_version": "corpus-v1",
+    "question_set_sha256": "abc",
+    "run_id": "run-parts",
+    "rung": "V5b",
+    "scope": "civil_family",
+    "sm2_override": false,
+    "status": "completed",
+    "tier": "dev"
+  }
+}

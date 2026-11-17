@@ -1,0 +1,2 @@
+claim_id,grader_id,claim_label,citation_label,note
+c1,human:vuong,partially_supported,correct,disagrees with the judge
