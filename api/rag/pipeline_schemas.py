@@ -52,6 +52,9 @@ class PartSufficiency(_Model):
 class ClaimsOutput(_Model):
     claims: list[ClaimDraft]
     parts: list[PartSufficiency] = Field(default_factory=list)
+    # Story 4.4a: filled only when the prompt carries the eval framing; the pipeline
+    # validates it against the request's option keys.
+    choice: NfcStr | None = None
 
     @model_validator(mode="after")
     def _unique_sufficiency_part_ids(self) -> ClaimsOutput:

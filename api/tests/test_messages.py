@@ -26,7 +26,6 @@ def test_batch_three_nine_registry_copy_is_pinned():
     assert MESSAGES_VI[ApiErrorCode.invalid_question] == (
         "Câu hỏi cần có từ 1 đến 2.000 ký tự."
     )
-    assert MESSAGES_VI[ApiErrorCode.eval_mode_unavailable] == "Chế độ đánh giá chưa khả dụng."
     assert MESSAGES_VI[ApiErrorCode.corpus_mismatch] == PIPELINE_VI["corpus_mismatch"]
     assert PIPELINE_VI["interpretation_intro"] == "Hiểu câu hỏi là:"
 

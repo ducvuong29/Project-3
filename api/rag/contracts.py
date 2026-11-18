@@ -57,7 +57,7 @@ from pydantic import (
 from .effective import EffectiveStatus
 from .text import nfc
 
-SCHEMA_VERSION: Final = 4
+SCHEMA_VERSION: Final = 5
 
 MAX_HISTORY_TURNS: Final = 3
 MAX_QUESTION_CHARS: Final = 2000
@@ -194,7 +194,6 @@ class ApiErrorCode(StrEnum):
     rung_not_available = "rung_not_available"
     # Story 3.9a ask gate (additive; SCHEMA_VERSION goes 3 for the history shape).
     invalid_question = "invalid_question"
-    eval_mode_unavailable = "eval_mode_unavailable"
     corpus_mismatch = "corpus_mismatch"
     # Story 3.9b conversation lock (additive; SCHEMA_VERSION stays 3).
     conversation_busy = "conversation_busy"
@@ -365,8 +364,27 @@ class Turn(_Model):
     content: Annotated[NonBlankStr, Field(max_length=MAX_ANSWER_CHARS)]
 
 
+MAX_OPTION_KEY_CHARS: Final = 32
+
+
+class EvalOption(_Model):
+    """One answer option of an ALQAC item: MC keys ``A``..``D``; true/false keys ``Đúng``/``Sai``."""
+
+    key: Annotated[NonBlankStr, Field(max_length=MAX_OPTION_KEY_CHARS)]
+    text: Annotated[NonBlankStr, Field(max_length=MAX_QUESTION_CHARS)]
+
+
 class EvalMode(_Model):
-    options: list[NfcStr]
+    """Story 4.4a: the closed option set the generation prompt is framed with."""
+
+    options: Annotated[list[EvalOption], Field(min_length=2, max_length=8)]
+
+    @model_validator(mode="after")
+    def _unique_keys(self) -> EvalMode:
+        keys = [option.key for option in self.options]
+        if len(keys) != len(set(keys)):
+            raise ValueError("option keys must be unique")
+        return self
 
 
 MAX_QUESTION_ID_CHARS = 128
@@ -586,7 +604,17 @@ class Usage(_Model):
 
 
 class EvalResult(_Model):
-    choice: NfcStr
+    """``final.eval`` (Story 4.4a): exactly one of ``choice``, ``choice_invalid`` or ``reason``."""
+
+    choice: NfcStr | None = None
+    choice_invalid: Literal[True] | None = None
+    reason: Literal["no_generation"] | None = None
+
+    @model_validator(mode="after")
+    def _exactly_one(self) -> EvalResult:
+        if sum(v is not None for v in (self.choice, self.choice_invalid, self.reason)) != 1:
+            raise ValueError("exactly one of choice, choice_invalid, reason must be set")
+        return self
 
 
 class DebugChunk(_Model):

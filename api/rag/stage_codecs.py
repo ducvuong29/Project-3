@@ -30,6 +30,7 @@ class GeneratedDrafts:
 
     drafts: list[ClaimDraft]
     insufficient: frozenset[str] = frozenset()
+    choice: str | None = None  # the raw eval-mode choice of the primary generate call (4.4a)
 
 
 class SplitCodec:
@@ -111,12 +112,14 @@ class GenerateCodec:
         return {
             "drafts": [draft.model_dump(mode="json") for draft in value.drafts],
             "insufficient": sorted(value.insufficient),
+            "choice": value.choice,
         }
 
     def decode(self, data: Any) -> GeneratedDrafts | None:
         return GeneratedDrafts(
             [ClaimDraft.model_validate(row) for row in data["drafts"]],
             frozenset(data["insufficient"]),
+            data.get("choice"),
         )
 
 

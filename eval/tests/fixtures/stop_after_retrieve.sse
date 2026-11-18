@@ -1,15 +1,15 @@
 event: meta
-data: {"schema_version": 4, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "V3", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "corpus_as_of": "2026-10-01T00:00:00Z", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false, "conversation_id": "00000000-0000-4000-8000-000000000002"}
+data: {"schema_version": 5, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "V3", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "corpus_as_of": "2026-10-01T00:00:00Z", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false, "conversation_id": "00000000-0000-4000-8000-000000000002"}
 
 event: status
-data: {"schema_version": 4, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "status", "step": "retrieve"}
+data: {"schema_version": 5, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "status", "step": "retrieve"}
 
 event: retrieved
-data: {"schema_version": 4, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 3, "type": "retrieved", "articles": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "law_id": "91/2015/QH13", "article_id": "429", "title": "Thời hiệu khởi kiện", "doc_number": "91/2015/QH13"}]}
+data: {"schema_version": 5, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 3, "type": "retrieved", "articles": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "law_id": "91/2015/QH13", "article_id": "429", "title": "Thời hiệu khởi kiện", "doc_number": "91/2015/QH13"}]}
 
 event: debug
-data: {"schema_version": 4, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 4, "type": "debug", "chunks": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "file": "bo_luat_dan_su_2015.pdf", "law_id": "91/2015/QH13", "article_ids": ["429"], "start_page": 120, "end_page": 121, "rank": 1, "score": 0.83, "stage": "retrieve"}]}
+data: {"schema_version": 5, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 4, "type": "debug", "chunks": [{"chunk_id": "00000000-0000-4000-8000-0000000000c1", "file": "bo_luat_dan_su_2015.pdf", "law_id": "91/2015/QH13", "article_ids": ["429"], "start_page": 120, "end_page": 121, "rank": 1, "score": 0.83, "stage": "retrieve"}]}
 
 event: final
-data: {"schema_version": 4, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 5, "type": "final", "answer_status": null, "trust_summary": {"emoji": "⚠️", "label": "Một phần", "text": "Chạy dừng sau bước truy hồi."}, "suggestions": [], "message_vi": null, "status_counts": null, "interpretation": null, "documents_searched": null, "corpus_as_of": "2026-10-01T00:00:00Z", "degraded": false, "usage": {"timings_ms": {"lang_check": null, "split": null, "tokenize": null, "embed": null, "qdrant": null, "hydrate": null, "xref": null, "rerank": null, "gate": null, "context": null, "generate_ttft": null, "generate": null, "ground": null, "compose": null, "total": 1200, "time_to_first_status_ms": 40}, "tokens": {}, "parse_failures": {}, "cache_hits": {}}, "stopped_after": "retrieve", "eval": null}
+data: {"schema_version": 5, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 5, "type": "final", "answer_status": null, "trust_summary": {"emoji": "⚠️", "label": "Một phần", "text": "Chạy dừng sau bước truy hồi."}, "suggestions": [], "message_vi": null, "status_counts": null, "interpretation": null, "documents_searched": null, "corpus_as_of": "2026-10-01T00:00:00Z", "degraded": false, "usage": {"timings_ms": {"lang_check": null, "split": null, "tokenize": null, "embed": null, "qdrant": null, "hydrate": null, "xref": null, "rerank": null, "gate": null, "context": null, "generate_ttft": null, "generate": null, "ground": null, "compose": null, "total": 1200, "time_to_first_status_ms": 40}, "tokens": {}, "parse_failures": {}, "cache_hits": {}}, "stopped_after": "retrieve", "eval": null}
 

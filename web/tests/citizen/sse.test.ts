@@ -34,7 +34,7 @@ function frame(
 ): string {
   return `event: ${type}\ndata: ${JSON.stringify({
     type,
-    schema_version: 4,
+    schema_version: 5,
     request_id: REQUEST_ID,
     seq,
     ...extra,
@@ -134,7 +134,7 @@ describe("ask transport", () => {
   it("joins multiple data lines before parsing", async () => {
     const payload = JSON.stringify({
       type: "final",
-      schema_version: 4,
+      schema_version: 5,
       request_id: REQUEST_ID,
       seq: 1,
       ...FINAL,
@@ -241,7 +241,7 @@ describe("ask transport", () => {
     ],
     [
       "unknown type",
-      `event: mystery\ndata: {"type":"mystery","schema_version":4,"request_id":"${REQUEST_ID}","seq":1}\n\n`,
+      `event: mystery\ndata: {"type":"mystery","schema_version":5,"request_id":"${REQUEST_ID}","seq":1}\n\n`,
       "unknown event type",
     ],
   ])("logs and throws a contract error for %s", async (_label, body, log) => {

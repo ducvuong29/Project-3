@@ -121,3 +121,40 @@ def test_the_plan_sends_each_items_id_as_question_id_and_the_stage_cache_flag_on
     assert all(i.body["stage_cache"] is True for i in on.items)
     assert {i.question_id for i in on.items} == {i.body["question_id"] for i in on.items}
     assert [i.question_id for i in off.items] == [i.question_id for i in on.items]
+
+
+def _eval_mode_ids(plan):
+    return {i.question_id for i in plan.items if "eval_mode" in i.body}
+
+
+@pytest.mark.parametrize("tier, expected", [("dev", 54), ("test", 116)])
+def test_eval_mode_goes_to_exactly_the_civil_family_tf_mc_items(tier, expected):
+    plan = _plan(tier, sm2_override=True)
+    items = json.loads((REAL_QUESTIONS / f"{tier}.json").read_text(encoding="utf-8"))
+    want = {
+        i["id"] for i in items
+        if i["answer_type"] in ("true_false", "multiple_choice")
+        and i["domain"] in ("dan_su", "hon_nhan_gia_dinh")
+    }
+
+    assert len(want) == expected
+    assert _eval_mode_ids(plan) == want
+    assert _eval_mode_ids(_plan(tier)) == want  # the SM-2 override adds none
+
+
+def test_a_retrieval_only_plan_sends_no_eval_mode():
+    assert _eval_mode_ids(_plan("retrieval_gate")) == set()
+    assert _eval_mode_ids(_plan("dev", retrieval_only=True)) == set()
+
+
+def test_eval_mode_shapes_and_every_body_validates_against_the_contract():
+    plan = _plan("dev")
+    bodies = {i.question_id: i.body for i in plan.items}
+    assert bodies["alqac_0014"]["eval_mode"] == {
+        "options": [{"key": "Đúng", "text": "Đúng"}, {"key": "Sai", "text": "Sai"}]
+    }
+    options = bodies["alqac_0154"]["eval_mode"]["options"]
+    assert [o["key"] for o in options] == ["A", "B", "C", "D"]
+    assert options[3]["text"].startswith("Chính phủ không có quyền")
+    for body in bodies.values():
+        AskRequest.model_validate(body)

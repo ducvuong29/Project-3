@@ -24,7 +24,7 @@
   "parts": [],
   "request_id": "00000000-0000-4000-8000-000000000001",
   "retrieved": [],
-  "schema_version": 4,
+  "schema_version": 5,
   "split_fallback": false,
   "status_steps": [],
   "terminal": "error"

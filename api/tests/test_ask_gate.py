@@ -20,6 +20,9 @@ def registry():
     return load_rungs()
 
 
+EVAL_MODE = {"options": [{"key": "A", "text": "Một"}, {"key": "B", "text": "Hai"}]}
+
+
 def _body(**overrides):
     return {"question": "Luật này quy định gì?", **overrides}
 
@@ -64,7 +67,7 @@ def test_unprivileged_eval_mode_and_corpus_version_are_ignored(registry):
     resolved = resolve_ask(
         _body(
             corpus_version="v2",
-            eval_mode={"options": ["A", "B"]},
+            eval_mode=EVAL_MODE,
             stage_cache=True,
         ),
         Privilege.none,
@@ -139,13 +142,31 @@ def test_admin_honours_ask_fields_but_not_eval_only_fields(registry):
     assert resolved.ignored_fields == ("stage_cache", "stop_after")
 
 
-@pytest.mark.parametrize("eval_mode", [{"options": ["A"]}, None])
 @pytest.mark.parametrize("privilege", [Privilege.admin, Privilege.eval])
-def test_a_privileged_caller_sending_eval_mode_is_refused(registry, privilege, eval_mode):
-    with pytest.raises(ApiErrorResponse) as caught:
-        resolve_ask(_body(eval_mode=eval_mode), privilege, registry)
-    assert caught.value.status_code == 400
-    assert caught.value.error.code is ApiErrorCode.eval_mode_unavailable
+def test_a_privileged_caller_eval_mode_reaches_the_resolved_ask(registry, privilege):
+    resolved = resolve_ask(_body(eval_mode=EVAL_MODE), privilege, registry)
+    assert [(o.key, o.text) for o in resolved.eval_mode.options] == [("A", "Một"), ("B", "Hai")]
+    assert "eval_mode" not in resolved.ignored_fields
+
+
+@pytest.mark.parametrize("privilege", [Privilege.none, Privilege.admin, Privilege.eval])
+def test_without_eval_mode_the_resolved_ask_has_none(registry, privilege):
+    assert resolve_ask(_body(), privilege, registry).eval_mode is None
+
+
+def test_an_unprivileged_eval_mode_is_dropped_and_listed(registry):
+    resolved = resolve_ask(_body(eval_mode=EVAL_MODE), Privilege.none, registry)
+    assert resolved.eval_mode is None
+    assert resolved.ignored_fields == ("eval_mode",)
+
+
+@pytest.mark.parametrize(
+    "options",
+    [[{"key": "A", "text": "x"}], [{"key": "A", "text": "x"}, {"key": "A", "text": "y"}], ["A", "B"]],
+)
+def test_a_malformed_eval_mode_is_a_validation_error(registry, options):
+    with pytest.raises(ValidationError):
+        resolve_ask(_body(eval_mode={"options": options}), Privilege.eval, registry)
 
 
 def test_admin_falsey_eval_only_fields_are_not_reported_ignored(registry):
@@ -264,6 +285,7 @@ def test_resolved_ask_keeps_only_honoured_fields(registry):
         "stop_after",
         "stage_cache",
         "question_id",
+        "eval_mode",
         "eval_privileged",
         "ignored",
         "ignored_fields",

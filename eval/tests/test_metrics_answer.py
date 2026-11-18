@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import unicodedata
 
 import pytest
@@ -120,3 +121,15 @@ def test_matcher_normalizes_nfc_and_ignores_stopwords_and_number_words():
     assert decomposed != "Điều 46"
     assert fact_covered("Điều 46", signature(decomposed))
     assert not fact_covered("ba năm", signature("3 năm"))  # no number-word conversion
+
+
+def test_unusable_evals_are_choice_missing_not_wrong_and_a_valid_choice_scores(fx, tmp_path):
+    fx = copy.deepcopy(fx)
+    final = {r["question_id"]: r["record"]["final"] for r in fx["results"]}
+    final["t1"]["eval"] = {"choice": "Đúng"}
+    final["t2"]["eval"] = {"choice_invalid": True}
+    final["t3"]["eval"] = {"reason": "no_generation"}
+    rows, lists = answer_rows(run_data(fx), gold_for(fx, tmp_path))
+
+    assert _pair(row(rows, "tf_mc_exact")) == [1, 1]
+    assert lists["choice_missing"] == ["t2", "t3"]

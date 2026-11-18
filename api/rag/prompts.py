@@ -37,6 +37,7 @@ PROMPT_NAMES: tuple[str, ...] = (
     "exceptions",
     "ground",
     "abstain",
+    "eval_choice",
 )
 # Canonical order used by prompt_set_hash; independent of the file listing order.
 PROMPT_ORDER: tuple[str, ...] = (
@@ -46,7 +47,7 @@ PROMPT_ORDER: tuple[str, ...] = (
     "exceptions",
     "ground",
     "abstain",
-)
+)  # ``eval_choice`` is deliberately absent: it is request framing, never a rung prompt (4.4a)
 
 _HEADER_KEYS = frozenset({"prompt", "version"})
 _DELIMITERS = (
@@ -56,6 +57,8 @@ _DELIMITERS = (
     "</question>",
     "<part",
     "</part>",
+    "<option",
+    "</option>",
 )
 
 
@@ -269,17 +272,27 @@ def _question_block(question: str) -> str:
     return f"<question>\n{_escape(nfc(question))}\n</question>"
 
 
+def _option_block(option: tuple[str, str]) -> str:
+    key, text = option
+    if not isinstance(key, str) or not isinstance(text, str):
+        raise TypeError("option key and text must be strings")
+    attribute = _escape_attribute(nfc(key))
+    return f'<option key="{attribute}">\n{_escape(nfc(text))}\n</option>'
+
+
 def build(
     template: str | Prompt,
     *,
     question: str,
     documents: Sequence[PromptDocument | tuple[str, str]] | Iterable[Any],
     parts: Sequence[tuple[str, str]] | Iterable[Any] | None = None,
+    options: Sequence[tuple[str, str]] | None = None,
 ) -> str:
     """Append escaped quoted-data blocks to a prompt template.
 
     The template is the prompt body (the instructions). Documents are appended in
-    order, then the Question Parts (when supplied), then the question. Input text
+    order, then the Question Parts (when supplied), then the eval-mode options
+    (``(key, text)`` pairs, when supplied), then the question. Input text
     is AD-7-normalized and escaped, so an injected ``</document>``,
     ``</part>``/``</question>`` cannot close a block and ``&`` is rendered inert.
     """
@@ -295,6 +308,8 @@ def build(
     blocks = [document_block(document) for document in documents]
     if parts is not None:
         blocks.extend(_part_block(part) for part in parts)
+    if options is not None:
+        blocks.extend(_option_block(option) for option in options)
     blocks.append(_question_block(question))
     prefix = _normalize(instructions).rstrip("\n")
     body = "\n".join(blocks)

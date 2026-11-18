@@ -349,7 +349,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /** Text */
@@ -377,7 +377,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /**
@@ -399,7 +399,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /**
@@ -424,7 +424,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /**
@@ -466,7 +466,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /** @default null */
@@ -500,7 +500,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /** Text */
@@ -547,7 +547,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /**
@@ -569,7 +569,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /**
@@ -596,7 +596,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             /**
@@ -616,7 +616,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 4;
+            schema_version: 5;
             /** Seq */
             seq: number;
             step: components["schemas"]["Step"];
@@ -946,15 +946,44 @@ export interface components {
          * @enum {string}
          */
         ErrorCode: "grounding_unavailable" | "generation_failed" | "corpus_mismatch" | "layout_unavailable" | "internal";
-        /** EvalMode */
+        /**
+         * EvalMode
+         * @description Story 4.4a: the closed option set the generation prompt is framed with.
+         */
         EvalMode: {
             /** Options */
-            options: string[];
+            options: components["schemas"]["EvalOption"][];
         };
-        /** EvalResult */
+        /**
+         * EvalOption
+         * @description One answer option of an ALQAC item: MC keys ``A``..``D``; true/false keys ``Đúng``/``Sai``.
+         */
+        EvalOption: {
+            /** Key */
+            key: string;
+            /** Text */
+            text: string;
+        };
+        /**
+         * EvalResult
+         * @description ``final.eval`` (Story 4.4a): exactly one of ``choice``, ``choice_invalid`` or ``reason``.
+         */
         EvalResult: {
-            /** Choice */
-            choice: string;
+            /**
+             * Choice
+             * @default null
+             */
+            choice: string | null;
+            /**
+             * Choice Invalid
+             * @default null
+             */
+            choice_invalid: true | null;
+            /**
+             * Reason
+             * @default null
+             */
+            reason: "no_generation" | null;
         };
         /**
          * ExistingDocument
@@ -1383,6 +1412,7 @@ export type DomainsResponse = components['schemas']['DomainsResponse'];
 export type EffectiveStatus = components['schemas']['EffectiveStatus'];
 export type ErrorCode = components['schemas']['ErrorCode'];
 export type EvalMode = components['schemas']['EvalMode'];
+export type EvalOption = components['schemas']['EvalOption'];
 export type EvalResult = components['schemas']['EvalResult'];
 export type ExistingDocument = components['schemas']['ExistingDocument'];
 export type GapKind = components['schemas']['GapKind'];

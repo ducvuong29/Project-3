@@ -253,7 +253,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -303,7 +303,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -344,7 +344,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -389,7 +389,7 @@
             "type": "boolean"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -493,7 +493,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -582,7 +582,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -666,7 +666,7 @@
             "$ref": "#/components/schemas/Rung"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -714,7 +714,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -760,7 +760,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -794,7 +794,7 @@
             "type": "string"
           },
           "schema_version": {
-            "const": 4,
+            "const": 5,
             "title": "Schema Version",
             "type": "integer"
           },
@@ -1703,11 +1703,14 @@
       },
       "EvalMode": {
         "additionalProperties": false,
+        "description": "Story 4.4a: the closed option set the generation prompt is framed with.",
         "properties": {
           "options": {
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/EvalOption"
             },
+            "maxItems": 8,
+            "minItems": 2,
             "title": "Options",
             "type": "array"
           }
@@ -1718,17 +1721,73 @@
         "title": "EvalMode",
         "type": "object"
       },
-      "EvalResult": {
+      "EvalOption": {
         "additionalProperties": false,
+        "description": "One answer option of an ALQAC item: MC keys ``A``..``D``; true/false keys ``Đúng``/``Sai``.",
         "properties": {
-          "choice": {
-            "title": "Choice",
+          "key": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Key",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text",
             "type": "string"
           }
         },
         "required": [
-          "choice"
+          "key",
+          "text"
         ],
+        "title": "EvalOption",
+        "type": "object"
+      },
+      "EvalResult": {
+        "additionalProperties": false,
+        "description": "``final.eval`` (Story 4.4a): exactly one of ``choice``, ``choice_invalid`` or ``reason``.",
+        "properties": {
+          "choice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Choice"
+          },
+          "choice_invalid": {
+            "anyOf": [
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Choice Invalid"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "const": "no_generation",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          }
+        },
         "title": "EvalResult",
         "type": "object"
       },
@@ -2679,7 +2738,7 @@
   },
   "info": {
     "title": "Vietnamese Legal RAG API",
-    "version": "4"
+    "version": "5"
   },
   "openapi": "3.1.0",
   "paths": {

@@ -163,6 +163,21 @@ refusal sentence (the JSON shape has no field for it) — the server composes
 `insufficient=true`, and the model must never write that the law does not
 regulate. `B_prompt` is the only rung that pays for this file (AD-19).
 
+## Prompt: eval_choice
+
+Not a rung prompt: request framing for Eval Mode (Story 4.4a). It is appended
+to the body of the primary generate prompt (`claims`, `abstain` or
+`claims_closed_book`; never `exceptions`) only when an eval-privileged request
+carries `eval_mode{options}`, and the options reach the model through
+`build(options=...)` as escaped `<option key="…">` blocks. It asks the same
+structured generate call to add one `choice` key (an option key or null); no
+extra LLM call is made. Because it is not in `rung_prompt_names`, it never
+changes a rung's `config_hash`; its SHA-256 and the options enter the stage-cache
+`generate` prefix instead, so a framed draft never replays for an unframed
+request or the reverse. The pipeline validates `choice` against the request's
+option keys (NFC) and emits `final.eval = {choice}`, `{choice_invalid: true}` or
+`{reason: "no_generation"}`.
+
 ## Cross-cutting: structured output
 
 Sources:

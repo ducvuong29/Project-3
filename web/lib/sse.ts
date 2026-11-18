@@ -13,7 +13,7 @@ import {
 import { CITIZEN_ASK } from "@/lib/strings";
 
 // Pinned to the generated contract: a schema bump breaks this assignment.
-const SCHEMA_VERSION: AskEvent["schema_version"] = 4;
+const SCHEMA_VERSION: AskEvent["schema_version"] = 5;
 
 const EVENT_TYPES = new Set<AskEvent["type"]>([
   "meta",

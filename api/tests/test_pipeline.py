@@ -249,6 +249,7 @@ def make_ask(
     question_id: str | None = None,
     eval_privileged: bool = False,
     question_date: date | None = None,
+    eval_mode=None,
 ):
     return SimpleNamespace(
         question=question,
@@ -265,6 +266,7 @@ def make_ask(
         stage_cache=stage_cache,
         question_id=question_id,
         eval_privileged=eval_privileged,
+        eval_mode=eval_mode,
     )
 
 
@@ -292,6 +294,7 @@ def run_case(
     stage_store=None,
     corpus_fingerprint: str | None = None,
     question_date: date | None = None,
+    eval_mode=None,
 ):
     config = config or make_config("V0")
     chunks = chunks or []
@@ -304,6 +307,7 @@ def run_case(
         config, question=question, debug=debug, stop_after=stop_after,
         corpus_version=corpus_version, history=history, stage_cache=stage_cache,
         question_id=question_id, eval_privileged=eval_privileged, question_date=question_date,
+        eval_mode=eval_mode,
     )
     env = PipelineEnv(
         config_hash=ENV.config_hash,

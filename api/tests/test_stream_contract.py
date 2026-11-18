@@ -179,13 +179,15 @@ def test_text_is_stored_nfc():
             "question": decomposed,
             "domain": decomposed,
             "history": [{"role": "user", "content": decomposed}],
-            "eval_mode": {"options": [decomposed]},
+            "eval_mode": {"options": [
+                {"key": "A", "text": decomposed}, {"key": "B", "text": decomposed},
+            ]},
         }
     )
     assert request.question == "Thời hiệu"
     assert request.domain == "Thời hiệu"
     assert request.history[0].content == "Thời hiệu"
-    assert request.eval_mode.options == ["Thời hiệu"]
+    assert [option.text for option in request.eval_mode.options] == ["Thời hiệu"] * 2
 
 
 def test_nfcstr_repairs_pdf_artifacts_on_multiple_fields():
@@ -391,7 +393,7 @@ def test_citation_source_defaults_to_checker():
 
 
 EXPECTED_COMPONENTS = {
-    "AskRequest", "Turn", "EvalMode", "AskEvent",
+    "AskRequest", "Turn", "EvalMode", "EvalOption", "AskEvent",
     "AskEventMeta", "AskEventStatus", "AskEventParts", "AskEventRetrieved", "AskEventClaim",
     "AskEventGap", "AskEventFinal", "AskEventClarify", "AskEventDebug", "AskEventError",
     "Part", "RetrievedArticle", "Citation", "TrustSummary", "StatusCounts", "Interpretation", "Timings", "Usage", "EvalResult",
@@ -828,7 +830,7 @@ def test_a_citizen_eval_field_soup_runs_prod_live_and_today():
                 corpus_version="v1",
                 question_date="2019-03-04",
                 debug=True,
-                eval_mode={"options": ["a"]},
+                eval_mode=EVAL_MODE_BODY,
                 stop_after="rerank",
                 stage_cache=True,
             ),
@@ -1027,25 +1029,45 @@ def test_an_unknown_rung_is_422_unknown_rung(headers):
     assert response.json()["code"] == "unknown_rung"
 
 
-@pytest.mark.parametrize("eval_mode", [{"options": ["a"]}, None])
+EVAL_MODE_BODY = {"options": [{"key": "A", "text": "Một"}, {"key": "B", "text": "Hai"}]}
+
+
+def _choice_claims(chunk, choice):
+    drafts = json.loads(claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])))
+    return json.dumps({**drafts, "choice": choice}, ensure_ascii=False)
+
+
 @pytest.mark.parametrize("headers", ["eval", "admin"])
-def test_any_privileged_caller_with_eval_mode_is_400_eval_mode_unavailable(
-    headers, eval_mode
-):
-    app, _ = _harness()
+def test_a_privileged_caller_with_eval_mode_gets_final_eval_choice(headers):
+    chunk = make_chunk()
+    generator = ScriptedGenerator([SPLIT_ONE, _choice_claims(chunk, "B"), EMPTY_CLAIMS])
+    app, _ = _harness(generator=generator, index=RecordingIndex([[make_hit(chunk)]]), chunks=(chunk,))
     request_headers = _eval_headers() if headers == "eval" else _auth(ADMIN_TOKEN)
     with TestClient(app) as client:
-        response = client.post(
-            "/v1/ask",
-            json=_body(rung="V0", eval_mode=eval_mode),
-            headers=request_headers,
+        events, _ = _read_stream(
+            client, _body(rung="V0", eval_mode=EVAL_MODE_BODY), request_headers
         )
-    assert response.status_code == 400
-    assert response.json() == {
-        "code": "eval_mode_unavailable",
-        "message_vi": "Chế độ đánh giá chưa khả dụng.",
-        "retryable": False,
-    }
+    final = events[-1]
+    assert final.type == "final"
+    assert final.eval.choice == "B"
+    assert generator.calls == 3  # same call count as without eval_mode
+
+
+def test_a_privileged_caller_without_eval_mode_has_no_final_eval():
+    chunk = make_chunk()
+    generator = ScriptedGenerator([SPLIT_ONE, _choice_claims(chunk, "B"), EMPTY_CLAIMS])
+    app, _ = _harness(generator=generator, index=RecordingIndex([[make_hit(chunk)]]), chunks=(chunk,))
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="V0"), _eval_headers())
+    assert events[-1].eval is None
+
+
+def test_a_citizen_eval_mode_is_ignored_and_final_eval_is_absent():
+    app, _, chunk, generator = _prod_case()
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(eval_mode=EVAL_MODE_BODY), _auth())
+    assert events[-1].eval is None
+    assert events[0].type == "meta"
 
 
 @pytest.mark.parametrize("headers", ["eval", "admin", "none"])
@@ -2114,7 +2136,7 @@ def test_a_completed_stream_writes_one_row_with_the_terminal_fields():
     assert row["degraded"] is False
     assert row["observe_only"] is False
     assert row["split_fallback"] == parts.split_fallback is False
-    assert row["schema_version"] == SCHEMA_VERSION == 4
+    assert row["schema_version"] == SCHEMA_VERSION == 5
     assert row["ignored_fields"] == []
     assert row["support_out_of_context"] == result.support_out_of_context == 0
     assert row["dropped_exceptions"] == result.dropped_exceptions == 0

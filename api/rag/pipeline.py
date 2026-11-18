@@ -43,6 +43,8 @@ from rag.contracts import (
     ClaimKind,
     DebugChunk,
     ErrorCode,
+    EvalMode,
+    EvalResult,
     GapKind,
     Interpretation,
     MAX_HISTORY_TURNS,
@@ -118,6 +120,13 @@ _TOKEN_KEYS = (
 )
 
 
+def eval_options(eval_mode: EvalMode | None) -> list[tuple[str, str]] | None:
+    """The request's eval-mode options as NFC ``(key, text)`` pairs; ``None`` when unframed."""
+    if eval_mode is None:
+        return None
+    return [(nfc(option.key), nfc(option.text)) for option in eval_mode.options]
+
+
 def _ms(seconds: float) -> int:
     return int(round(seconds * 1000))
 
@@ -139,6 +148,7 @@ class AskInput(Protocol):
     stage_cache: bool
     question_id: str | None
     eval_privileged: bool
+    eval_mode: EvalMode | None
 
 
 @dataclass(frozen=True)
@@ -470,7 +480,10 @@ class PipelineRun:
         ):
             return StageCache(False)
         keyer = StageKeyer(
-            prefix_hashes(ask.config), ask.question_id, env.corpus_fingerprint, ask.question_date
+            prefix_hashes(ask.config, options=eval_options(ask.eval_mode)),
+            ask.question_id,
+            env.corpus_fingerprint,
+            ask.question_date,
         )
         digest = input_sha256(
             ask.question, [(turn.role, turn.content) for turn in ask.history], ask.domain
@@ -515,6 +528,8 @@ class PipelineRun:
         retrieved_chunks: list[HydratedChunk] = []
         claims_checked = 0
         cache = self._stage_cache()
+        options = eval_options(ask.eval_mode)
+        generated_choice: list[str | None] = []  # one entry once the generate stage returned drafts
         observe_legs = (
             ask.eval_privileged and (ask.stage_cache or ask.debug) and config.layout != "none"
         )
@@ -571,6 +586,20 @@ class PipelineRun:
                 yield emitter.debug(debug_chunks)
             yield build_event(usage)
 
+        def eval_result() -> EvalResult | None:
+            """``final.eval`` (Story 4.4a): only for a request that carries ``eval_mode``."""
+            if ask.eval_mode is None:
+                return None
+            if not generated_choice:
+                return EvalResult(reason="no_generation")
+            raw = generated_choice[0]
+            keys = {nfc(option.key) for option in ask.eval_mode.options}
+            choice = nfc(raw).strip() if isinstance(raw, str) else None
+            if choice in keys:
+                return EvalResult(choice=choice)
+            logger.warning("eval_mode choice is not one of the option keys")
+            return EvalResult(choice_invalid=True)
+
         def final_event(
             answer_status: AnswerStatus | None,
             *,
@@ -604,6 +633,7 @@ class PipelineRun:
                     degraded=degraded,
                     usage=usage,
                     stopped_after=stopped_after(stages, ask.stop_after),
+                    eval=eval_result(),
                 )
 
             return build_event
@@ -745,12 +775,18 @@ class PipelineRun:
                     calls.append(("exceptions", ClaimKind.exception))
             generate_start = clock()
             drafts: list[ClaimDraft] = []
-            for name, forced_kind in calls:
+            choice: str | None = None
+            for index, (name, forced_kind) in enumerate(calls):
+                template = load_prompt(name).body
+                framed = options is not None and index == 0
+                if framed:  # the primary call carries the eval framing; no extra call is made
+                    template = template.rstrip() + "\n\n" + load_prompt("eval_choice").body
                 prompt = build(
-                    load_prompt(name),
+                    template,
                     question=ask.question,
                     documents=documents,
                     parts=[(part.part_id, part.text) for part in parts if part.part_id not in empty_parts],
+                    options=options if framed else None,
                 )
                 try:
                     outcome = generate_structured(
@@ -771,6 +807,8 @@ class PipelineRun:
                     marks["generate"] = _ms(clock() - generate_start)
                     marks["generate_ttft"] = int(round(first_ttft))
                     return None
+                if framed:
+                    choice = outcome.value.choice
                 if config.abstain_prompt:
                     sufficiency.update(part.part_id for part in outcome.value.parts if part.insufficient)
                 drafts.extend(
@@ -781,7 +819,7 @@ class PipelineRun:
                 )
             marks["generate"] = _ms(clock() - generate_start)
             marks["generate_ttft"] = int(round(first_ttft)) if first_ttft is not None else 0
-            return GeneratedDrafts(drafts, frozenset(sufficiency))
+            return GeneratedDrafts(drafts, frozenset(sufficiency), choice)
 
         def cached_drafts(documents: list[PromptDocument]) -> list[ClaimDraft] | None:
             """``generate`` through the stage cache; ``None`` means the stage failed."""
@@ -794,6 +832,7 @@ class PipelineRun:
             if cache.hit("generate"):
                 marks["generate"] = _ms(clock() - generate_start)
             insufficient.update(generated.insufficient)
+            generated_choice.append(generated.choice)
             return generated.drafts
 
         first_ttft: float | None = None

@@ -10,15 +10,15 @@ every caller before any privilege logic or field validation. It then validates
   supplied value that had to be overridden is reported in ``ignored_fields``
   (names only, sorted).
 - ``admin`` (JWT role ``editor`` or ``admin``): ``rung``, ``corpus_version``,
-  ``question_date`` and ``debug`` are honoured; ``stop_after`` and ``stage_cache``
-  are eval-key-only (AD-16).
-- ``eval`` (``X-Eval-Key``, dominates): every field except ``eval_mode`` is honoured.
+  ``question_date``, ``debug`` and ``eval_mode`` are honoured; ``stop_after`` and
+  ``stage_cache`` are eval-key-only (AD-16).
+- ``eval`` (``X-Eval-Key``, dominates): every field is honoured.
 
 ``question_id`` (Story 4.3, the stage-cache key part) is eval-key-only and required with
 ``stage_cache=true`` (standard 422 otherwise); every other caller has it ignored.
 
-``eval_mode`` is never honoured in Epic 3: any privileged caller that sends it gets
-400 ``eval_mode_unavailable`` (Epic 4 builds the real thing). A blank or over-long
+``eval_mode`` (Story 4.4a) reaches the pipeline only for a privileged caller; the
+other callers have it ignored and listed in ``ignored_fields``. A blank or over-long
 ``question`` is 422 ``invalid_question`` instead of Pydantic's envelope.
 
 ``conversation_id`` (Story 3.9b) is orthogonal to the matrix: an optional
@@ -55,6 +55,7 @@ from rag.contracts import (
     NfcStr,
     NonBlankStr,
     QuestionDateSource,
+    EvalMode,
     Rung,
     StopAfter,
     Turn,
@@ -106,6 +107,7 @@ class ResolvedAsk(BaseModel):
     stop_after: StopAfter | None
     stage_cache: bool
     question_id: NfcStr | None = None
+    eval_mode: EvalMode | None = None
     eval_privileged: bool = False
     ignored: bool
     ignored_fields: tuple[str, ...]
@@ -199,8 +201,6 @@ def resolve_ask(
         )
         if thesis or baseline_for_admin:
             raise ApiErrorResponse(409, ApiErrorCode.rung_not_available)
-        if "eval_mode" in request.model_fields_set:
-            raise ApiErrorResponse(400, ApiErrorCode.eval_mode_unavailable)
 
     if privilege is Privilege.eval and request.stage_cache and request.question_id is None:
         raise ValidationError.from_exception_data(
@@ -217,6 +217,7 @@ def resolve_ask(
             "stop_after": request.stop_after,
             "stage_cache": request.stage_cache,
             "question_id": request.question_id,
+            "eval_mode": request.eval_mode,
         }
     elif privilege is Privilege.admin:
         values = {
@@ -227,6 +228,7 @@ def resolve_ask(
             "stop_after": None,
             "stage_cache": False,
             "question_id": None,
+            "eval_mode": request.eval_mode,
         }
     else:
         values = {
@@ -237,6 +239,7 @@ def resolve_ask(
             "stop_after": None,
             "stage_cache": False,
             "question_id": None,
+            "eval_mode": None,
         }
 
     ignored_fields = _ignored_fields(privilege, request)

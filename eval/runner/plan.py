@@ -59,6 +59,19 @@ def map_history(pairs: list[dict] | None) -> list[dict[str, str]]:
     return turns
 
 
+TRUE_FALSE_KEYS = ("Đúng", "Sai")
+
+
+def eval_mode_for(item: dict) -> dict[str, Any] | None:
+    """The ``eval_mode`` request field of a true/false or multiple-choice item, else ``None``."""
+    kind = item.get("answer_type")
+    if kind == "true_false":
+        return {"options": [{"key": key, "text": key} for key in TRUE_FALSE_KEYS]}
+    if kind == "multiple_choice":
+        return {"options": [{"key": key, "text": text} for key, text in sorted(item["choices"].items())]}
+    return None
+
+
 def _select(items: list[dict], *, tier: str, retrieval_only: bool, sm2_override: bool) -> set[str]:
     """Ids that run the full pipeline (empty for a retrieval-only plan)."""
     if retrieval_only or tier == "retrieval_gate":
@@ -112,6 +125,8 @@ def build_plan(
             body["history"] = history
         if stop_after:
             body["stop_after"] = stop_after
+        elif (eval_mode := eval_mode_for(item)) is not None:
+            body["eval_mode"] = eval_mode
         planned.append(
             PlanItem(
                 question_id=item["id"],

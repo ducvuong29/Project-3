@@ -20,7 +20,7 @@ Dependency graph (an arrow reads "feeds"):
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -129,8 +129,27 @@ def prompt_hashes(config: RungConfig, prompts_dir: str | Path = DEFAULT_PROMPTS_
     return {name: prompt_sha256(name, directory=prompts_dir) for name in sorted(names)}
 
 
-def prefix_hashes_from(config: RungConfig, hashes: Mapping[str, str]) -> dict[str, str]:
-    """Chained prefix hashes from a config and already computed per-prompt hashes."""
+def eval_framing(
+    options: Sequence[tuple[str, str]], prompts_dir: str | Path = DEFAULT_PROMPTS_DIR
+) -> dict[str, Any]:
+    """The eval-mode framing of the generate prompt: the framing file hash plus the options (4.4a)."""
+    return {
+        "prompt": prompt_sha256("eval_choice", directory=prompts_dir),
+        "options": [[key, text] for key, text in options],
+    }
+
+
+def prefix_hashes_from(
+    config: RungConfig,
+    hashes: Mapping[str, str],
+    framing: Mapping[str, Any] | None = None,
+) -> dict[str, str]:
+    """Chained prefix hashes from a config and already computed per-prompt hashes.
+
+    ``framing`` (Story 4.4a) enters the ``generate`` hash only when present, so every unframed
+    hash is unchanged. ``ground`` stays chained to the unframed generate hash: its own key
+    already carries a content hash of the drafts, and the framing changes no verdict input.
+    """
     models = config.models
     generator = {"generator": models.generator, "thinking": models.generator_thinking}
     split = _chain(
@@ -194,16 +213,18 @@ def prefix_hashes_from(config: RungConfig, hashes: Mapping[str, str]) -> dict[st
         {"refusal_gate": config.refusal_gate, "refusal_threshold": config.refusal_threshold},
         rerank=rerank,
     )
-    generate = _chain(
-        "generate",
-        {
-            "context_token_budget": config.context_token_budget,
-            "abstain_prompt": config.abstain_prompt,
-            "exceptions_prompt": config.features.exceptions_prompt,
-            "prompts": {name: hashes.get(name) for name in generation_prompt_names(config)},
-            **generator,
-        },
-        rerank=rerank,
+    generate_fields = {
+        "context_token_budget": config.context_token_budget,
+        "abstain_prompt": config.abstain_prompt,
+        "exceptions_prompt": config.features.exceptions_prompt,
+        "prompts": {name: hashes.get(name) for name in generation_prompt_names(config)},
+        **generator,
+    }
+    generate = _chain("generate", generate_fields, rerank=rerank)
+    framed_generate = (
+        generate
+        if framing is None
+        else _chain("generate", {**generate_fields, "eval_framing": dict(framing)}, rerank=rerank)
     )
     ground = _chain(
         "ground",
@@ -218,16 +239,22 @@ def prefix_hashes_from(config: RungConfig, hashes: Mapping[str, str]) -> dict[st
         "retrieve": retrieve,
         "rerank": rerank,
         "gate": gate,
-        "generate": generate,
+        "generate": framed_generate,
         "ground": ground,
     }
 
 
 def prefix_hashes(
-    config: RungConfig, prompts_dir: str | Path = DEFAULT_PROMPTS_DIR
+    config: RungConfig,
+    prompts_dir: str | Path = DEFAULT_PROMPTS_DIR,
+    options: Sequence[tuple[str, str]] | None = None,
 ) -> dict[str, str]:
-    """The prefix hash of every key stage for ``config`` (prompt files read from ``prompts_dir``)."""
-    return prefix_hashes_from(config, prompt_hashes(config, prompts_dir))
+    """The prefix hash of every key stage for ``config`` (prompt files read from ``prompts_dir``).
+
+    ``options`` are the eval-mode options of the request, ``None`` for an unframed request.
+    """
+    framing = None if options is None else eval_framing(options, prompts_dir)
+    return prefix_hashes_from(config, prompt_hashes(config, prompts_dir), framing)
 
 
 def stage_key(

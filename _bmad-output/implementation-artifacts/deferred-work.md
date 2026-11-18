@@ -389,3 +389,15 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-2b-graded-metrics-evidence-report.md`
   summary: Owner planning sync for the PRD key-fact rule: change the epics Story 4.2 AC (`epics.md:3936`, "human decides / human_resolved") to "AI judge decides, human value shown alongside", and add the `keyfacts/<grader_id>.csv` output to the Story 4.5 judge scope.
   evidence: Owner decision 2026-11-17 (4.2b Q2 = A, follows `prd.md:465`, `addendum.md:280`); planning docs may only be edited with owner approval (AGENTS.md).
+
+- source_spec: none
+  summary: Story 4.4b — refusal baselines B_thr/B_prompt: Dev-only `tune_refusal_threshold.py` (refusal F1 over max-over-Parts top rerank score, lower threshold on ties, `test_items_forbidden`), committed hash-covered threshold in preset B_thr (`tuned=true`), finished B_prompt prompt file, Dev run and `eval/runs/baselines-dev-<date>.json` (SM-1, SM-2, SM-C1, SM-11, SM-12 paired bootstrap vs V5b; `cheap_refusal_baselines: not_run` when cut by slip #8).
+  evidence: Split from story 4.4 on 2026-11-18 (owner choice); independently shippable from Eval Mode (4.4a), slip #8 vs never-cut, and the combined spec exceeded the scope budget.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4a-eval-mode-final-eval-choice.md`
+  summary: Owner planning sync for Eval Mode scope: replace "248 ALQAC true/false and multiple-choice items" (`prd.md:451`, epics L73 and Story 4.4 AC) with the frozen eval_v2 counts in the LLM plan (54 Dev / 116 Test), and record the `EvalMode.options: list[{key,text}]` shape.
+  evidence: Owner decision 2026-11-18 (4.4a D1 = A, D2 = A); eval_v2 has 163 Dev + 347 Test ALQAC TF/MC items, none of the subsets is 248; planning docs may only be edited with owner approval (AGENTS.md).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4a-eval-mode-final-eval-choice.md`
+  summary: Owner planning sync: drop the retired `eval_mode_unavailable` from the AD error list (`ARCHITECTURE-SPINE.md:269`) now that Eval Mode is live (story 4.4a).
+  evidence: Story 4.4a removed the error code from `ApiErrorCode`; planning docs may only be edited with owner approval (AGENTS.md).
