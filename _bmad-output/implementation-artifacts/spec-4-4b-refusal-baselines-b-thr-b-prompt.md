@@ -2,7 +2,7 @@
 title: 'Story 4.4b: Refusal baselines B_thr / B_prompt'
 type: 'feature'
 created: '2026-11-19'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'b5f3988e90be058d35eb0676cb6c4d7963834ddb'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -64,9 +64,9 @@ context:
 - [x] `api/openapi.json`, `web/lib/api-types.ts` -- regenerate.
 - [x] `eval/runner/plan.py`, `runner.py`, `record.py` -- `--stop-after rerank` plan; record the score.
 - [x] `eval/tools/tune_refusal_threshold.py` -- sweep, F1, tie rule, `test_items_forbidden`, artifact.
-- [ ] `api/config/rungs.yaml` + fixtures/tests -- commit threshold (per Q1), `tuned: true`, B_thr golden hash.
+- [x] `api/config/rungs.yaml` + fixtures/tests -- commit threshold (per Q1), `tuned: true`, B_thr golden hash.
 - [x] `eval/metrics/__main__.py` (+ small module if needed) -- `baselines` subcommand writing `baselines-dev-<date>.json` (SM-1, SM-2, SM-C1, SM-11, SM-12 for both pairs) or `not_run`.
-- [ ] Real runs (D1, after all tests pass) -- env prep; V3 Dev rerank sweep → tune → commit threshold; V5b/B_thr/B_prompt Dev LLM runs; `baselines` report; commit the run artifacts.
+- [x] Real runs (D1, after all tests pass) -- env prep; V3 Dev rerank sweep → tune → commit threshold; V5b/B_thr/B_prompt Dev LLM runs; `baselines` report; commit the run artifacts.
 - [x] `eval/README.md` -- document the tune → commit → run → report sequence.
 - [x] tests -- matrix rows; tuner fixture (12 scores, F1 values, tie, determinism); max-over-Parts fixture comparing debug score to gate input; B_prompt `insufficient` → one `part_not_found` gap, all claims `unchecked`, checker 0 calls; B_thr generate count = items with score ≥ threshold; B_prompt generate called for every item.
 
