@@ -268,8 +268,10 @@ class _Emitter:
     def final(self, **fields: Any) -> AskEventFinal:
         return self._event(AskEventFinal, **fields)
 
-    def debug(self, chunks: list[DebugChunk]) -> AskEventDebug:
-        return self._event(AskEventDebug, chunks=chunks)
+    def debug(
+        self, chunks: list[DebugChunk], rerank_top_score: float | None = None
+    ) -> AskEventDebug:
+        return self._event(AskEventDebug, chunks=chunks, rerank_top_score=rerank_top_score)
 
     def error(self, **fields: Any) -> AskEventError:
         return self._event(AskEventError, **fields)
@@ -516,6 +518,7 @@ class PipelineRun:
         debug_chunks: list[DebugChunk] = []
         degraded = False
         gate_outcome = None
+        rerank_top_score: float | None = None  # the gate's input; exposed in the eval-only debug event
         support_out_of_context = 0
         dropped_by_ground: list[DroppedClaim] = []
         verdicts: dict[str, str] = {}
@@ -583,7 +586,7 @@ class PipelineRun:
                 cache_hits=dict(cache.hits),
             )
             if ask.debug:
-                yield emitter.debug(debug_chunks)
+                yield emitter.debug(debug_chunks, rerank_top_score)
             yield build_event(usage)
 
         def eval_result() -> EvalResult | None:
@@ -632,7 +635,8 @@ class PipelineRun:
                     corpus_as_of=env.corpus_as_of,
                     degraded=degraded,
                     usage=usage,
-                    stopped_after=stopped_after(stages, ask.stop_after),
+                    # a gate refusal carries an answer_status; only stop-path finals report stopped_after
+                    stopped_after=None if answer_status is not None else stopped_after(stages, ask.stop_after),
                     eval=eval_result(),
                 )
 
@@ -1100,6 +1104,7 @@ class PipelineRun:
             tokens["rerank_prompt"] += outcome.usage.prompt_tokens
             hydrated_hits = outcome.ranked
             degraded = outcome.degraded
+            rerank_top_score = outcome.top_score
             if degraded:
                 cache.bypass_downstream()  # a fused-order fallback must not be stored as the real path
             debug_chunks += _debug_chunks(hydrated_hits[:DEBUG_STAGE_LIMIT], "rerank")

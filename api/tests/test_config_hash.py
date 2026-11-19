@@ -20,6 +20,7 @@ RUNGS_PATH = API_DIR / "config" / "rungs.yaml"
 MODELS_PATH = API_DIR / "config" / "models.yaml"
 PROMPTS_DIR = API_DIR / "prompts"
 GOLDEN_PATH = TESTS_DIR / "fixtures" / "config-hash.golden.json"
+B_THR_GOLDEN_PATH = TESTS_DIR / "fixtures" / "config-hash-b-thr.golden.json"
 
 
 def _copy_prompts(tmp_path: Path) -> Path:
@@ -108,6 +109,15 @@ def test_golden_fixture_pins_canonical_bytes_and_sha256():
     fixture = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
     config = RungConfig(**fixture["config"])
     assert config.model_dump(mode="json") == fixture["config"]
+    assert canonical_config(config).decode("utf-8") == fixture["canonical"]
+    assert config_hash(config) == fixture["sha256"]
+
+
+def test_b_thr_preset_matches_its_golden_hash_and_threshold(registry):
+    """Edit rungs.yaml's B_thr threshold and this golden together (Story 4.4b)."""
+    fixture = json.loads(B_THR_GOLDEN_PATH.read_text(encoding="utf-8"))
+    config = registry["B_thr"]
+    assert config.refusal_threshold == fixture["refusal_threshold"]
     assert canonical_config(config).decode("utf-8") == fixture["canonical"]
     assert config_hash(config) == fixture["sha256"]
 

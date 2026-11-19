@@ -158,3 +158,16 @@ def test_eval_mode_shapes_and_every_body_validates_against_the_contract():
     assert options[3]["text"].startswith("Chính phủ không có quyền")
     for body in bodies.values():
         AskRequest.model_validate(body)
+
+
+def test_stop_after_rerank_plan_cuts_every_item_after_rerank_without_eval_mode():
+    plan = _plan("dev", stop_after="rerank", sm2_override=True)
+
+    assert len(plan.items) == 527 and plan.llm_ids == ()
+    assert all(i.body["stop_after"] == "rerank" and "eval_mode" not in i.body for i in plan.items)
+    assert plan.retrieval_only is True and plan.sm2_override is False
+
+
+def test_an_unsupported_stop_after_is_rejected():
+    with pytest.raises(ValueError):
+        _plan("dev", stop_after="context")

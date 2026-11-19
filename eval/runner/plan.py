@@ -91,7 +91,13 @@ def build_plan(
     retrieval_only: bool = False,
     sm2_override: bool = False,
     stage_cache: bool = False,
+    stop_after: str | None = None,
 ) -> Plan:
+    """``stop_after="rerank"`` cuts every item after rerank (the B_thr threshold sweep)."""
+    if stop_after not in (None, "rerank"):
+        raise ValueError(f"unsupported stop_after {stop_after!r}")
+    if stop_after:
+        retrieval_only = True
     if tier not in TIERS:
         raise ValueError(f"unknown tier {tier!r}")
     if tier == "smoke":
@@ -110,7 +116,7 @@ def build_plan(
     llm_ids = _select(items, tier=tier, retrieval_only=retrieval_only, sm2_override=sm2_override)
     planned: list[PlanItem] = []
     for item in items:
-        stop_after = None if item["id"] in llm_ids else "retrieve"
+        item_stop = stop_after or (None if item["id"] in llm_ids else "retrieve")
         history = map_history(item.get("history"))
         body: dict[str, Any] = {
             "question": item["question"],
@@ -123,15 +129,15 @@ def build_plan(
         }
         if history:
             body["history"] = history
-        if stop_after:
-            body["stop_after"] = stop_after
+        if item_stop:
+            body["stop_after"] = item_stop
         elif (eval_mode := eval_mode_for(item)) is not None:
             body["eval_mode"] = eval_mode
         planned.append(
             PlanItem(
                 question_id=item["id"],
                 body=body,
-                stop_after=stop_after,
+                stop_after=item_stop,
                 history_sent=tuple(history),
                 history_missing=item.get("question_type") == "follow_up" and not history,
             )

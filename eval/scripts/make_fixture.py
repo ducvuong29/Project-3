@@ -173,7 +173,7 @@ def build_streams() -> dict[str, list]:
     # record golden uses this stream: ``full`` plus a ``debug`` event before ``final``.
     full_debug = [
         *full[:-1],
-        AskEventDebug(**_envelope(9), chunks=stopped[3].chunks),
+        AskEventDebug(**_envelope(9), chunks=stopped[3].chunks, rerank_top_score=0.75),
         full[-1].model_copy(update={"seq": 10}),
     ]
     clarify = [

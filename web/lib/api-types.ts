@@ -396,6 +396,11 @@ export interface components {
              */
             request_id: string;
             /**
+             * Rerank Top Score
+             * @default null
+             */
+            rerank_top_score: number | null;
+            /**
              * Schema Version
              * @constant
              */

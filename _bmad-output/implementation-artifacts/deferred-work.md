@@ -401,3 +401,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-4a-eval-mode-final-eval-choice.md`
   summary: Owner planning sync: drop the retired `eval_mode_unavailable` from the AD error list (`ARCHITECTURE-SPINE.md:269`) now that Eval Mode is live (story 4.4a).
   evidence: Story 4.4a removed the error code from `ApiErrorCode`; planning docs may only be edited with owner approval (AGENTS.md).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4b-refusal-baselines-b-thr-b-prompt.md`
+  summary: Story 4.4b real Dev runs (V3 rerank sweep -> tune -> commit B_thr threshold + golden; V5b/B_thr/B_prompt Dev LLM runs; baselines report) plus eval-runner JWT auto-refresh so multi-hour runs survive Supabase token expiry.
+  evidence: 2026-11-19 run blocked: no credentials in the agent shell (env guard), no eval-account login to mint/refresh a JWT, runner uses one `EVAL_JWT` per run (`eval/runner/runner.py:152`).

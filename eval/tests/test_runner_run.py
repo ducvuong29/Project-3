@@ -76,6 +76,16 @@ def test_retrieval_only_run_writes_scope_all(repo, store, server, capsys, tmp_pa
     assert run["scope"] == "all" and all(json.loads(b)["stop_after"] == "retrieve" for b in server.bodies)
 
 
+def test_stop_after_rerank_run_sends_every_item_cut_after_rerank_without_eval_mode(repo, store, server, capsys, tmp_path):
+    code, _ = _run(repo, store, server, capsys, tmp_path, stop_after="rerank", scope="all")
+
+    assert code == 0
+    bodies = [json.loads(b) for b in server.bodies]
+    assert bodies and all(b["stop_after"] == "rerank" and "eval_mode" not in b for b in bodies)
+    (run,) = store.runs.values()
+    assert run["tier"] == "dev" and run["rung"] == "V3" and run["scope"] == "all"
+
+
 def test_retrieval_gate_tier_is_retrieval_only(repo, store, server, capsys, tmp_path):
     _run(repo, store, server, capsys, tmp_path, tier="retrieval_gate")
 

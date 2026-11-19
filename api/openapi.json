@@ -343,6 +343,18 @@
             "title": "Request Id",
             "type": "string"
           },
+          "rerank_top_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rerank Top Score"
+          },
           "schema_version": {
             "const": 5,
             "title": "Schema Version",

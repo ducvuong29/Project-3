@@ -710,6 +710,7 @@ class AskEventFinal(_Event):
 class AskEventDebug(_Event):
     type: Literal["debug"] = "debug"
     chunks: list[DebugChunk]
+    rerank_top_score: float | None = None
 
 
 class AskEventError(_Event):

@@ -18,7 +18,7 @@ from grading.grades import latest_agreement, load_agreement, load_grades
 
 from .answer import answer_rows, sm12_side_by_side
 from .citations import citation_rows
-from .compare import check_paired, compare_runs
+from .compare import BASELINE_METRICS, check_paired, compare_runs
 from .graded import keyfact_rows, sm1_rows
 from .load import QUESTIONS_DIR, REPO, RUNS_DIR, MetricsError, exclusion_lists, load_gold, load_run_data
 from .parts import part_rows
@@ -78,6 +78,36 @@ def compare_command(args: argparse.Namespace) -> Path:
     return out
 
 
+def baselines_payload(v5b, others: dict[str, Any], gold, grades, today: str) -> dict[str, Any]:
+    """Story 4.4b: V5b against B_thr and B_prompt on SM-1/SM-2/SM-C1/SM-11/SM-12 (``None`` arm = not run)."""
+    if all(run is None for run in others.values()):
+        return {"cheap_refusal_baselines": "not_run", "date": today, "tier": v5b.tier}
+    pairs: dict[str, Any] = {}
+    for arm, run in others.items():
+        if run is None:
+            pairs[arm] = "not_run"
+            continue
+        if run.arm != arm:
+            raise MetricsError("runs_not_paired", f"expected a {arm} run, got {run.arm}")
+        payload = compare_runs(v5b, run, gold, grades)
+        pairs[arm] = {**payload, "rows": [r for r in payload["rows"] if r["metric"] in BASELINE_METRICS]}
+    return {"cheap_refusal_baselines": "ran", "date": today, "tier": v5b.tier,
+            "v5b_run_id": v5b.run["run_id"], "pairs": pairs}
+
+
+def baselines_command(args: argparse.Namespace) -> Path:
+    v5b = load_run_data(args.v5b, runs_dir=args.runs_dir)
+    if v5b.arm != "V5b":
+        raise MetricsError("runs_not_paired", f"--v5b needs a V5b run, got {v5b.arm}")
+    others = {"B_thr": load_run_data(args.b_thr, runs_dir=args.runs_dir) if args.b_thr else None,
+              "B_prompt": load_run_data(args.b_prompt, runs_dir=args.runs_dir) if args.b_prompt else None}
+    today = args.date or date.today().isoformat()
+    payload = baselines_payload(v5b, others, load_gold(args.questions_dir), load_grades(args.grades_dir), today)
+    out = args.runs_dir / f"baselines-{v5b.tier}-{today}.json"
+    _write(out, payload)
+    return out
+
+
 def report_command(args: argparse.Namespace) -> Path:
     check_ragas(args.milestone, args.ragas_model, args.models_yaml)
     b1 = load_b1(args.b1)
@@ -114,6 +144,12 @@ def build_parser() -> argparse.ArgumentParser:
     cmp.add_argument("run_a")
     cmp.add_argument("run_b")
     cmp.add_argument("--grades-dir", type=Path, default=GRADES_DIR, help="eval/grading/samples (paired SM-1)")
+    base = sub.add_parser("baselines", help="V5b vs B_thr / B_prompt evidence (baselines-<tier>-<date>.json)")
+    base.add_argument("--v5b", required=True, help="completed V5b run id")
+    base.add_argument("--b-thr", help="completed B_thr run id (omit: not_run)")
+    base.add_argument("--b-prompt", help="completed B_prompt run id (omit: not_run)")
+    base.add_argument("--date", help="YYYY-MM-DD for the file name (default: today)")
+    base.add_argument("--grades-dir", type=Path, default=GRADES_DIR, help="eval/grading/samples (paired SM-1)")
     rep = sub.add_parser("report", help="Markdown evidence report from stored metrics and compare files")
     rep.add_argument("--metrics", type=Path, nargs="+", required=True, help="<run_id>.metrics.json files")
     rep.add_argument("--compare", type=Path, nargs="*", default=[], help="<a>__<b>.compare.json files")
@@ -129,7 +165,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        out = {"run": run_command, "compare": compare_command, "report": report_command}[args.command](args)
+        out = {"run": run_command, "compare": compare_command, "baselines": baselines_command, "report": report_command}[args.command](args)
     except MetricsError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

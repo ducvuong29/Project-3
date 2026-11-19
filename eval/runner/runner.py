@@ -97,7 +97,8 @@ def run(
     now: datetime | None = None,
 ) -> int:
     try:
-        retrieval_only = args.retrieval_only or args.tier == "retrieval_gate"
+        stop_after = getattr(args, "stop_after", None)
+        retrieval_only = args.retrieval_only or args.tier == "retrieval_gate" or bool(stop_after)
         gate.check_rung(args.rung, retrieval_only=retrieval_only)
         corpus_version = gate.check_corpus_flag(args.corpus_version)
         scope = gate.check_scope(args.scope, retrieval_only=retrieval_only, sm2_override=args.sm2_override)
@@ -106,7 +107,7 @@ def run(
         plan = build_plan(
             args.tier, questions_dir=questions_dir, rung=args.rung, corpus_version=corpus_version,
             retrieval_only=retrieval_only, sm2_override=args.sm2_override,
-            stage_cache=args.stage_cache,
+            stage_cache=args.stage_cache, stop_after=stop_after,
         )
         manifest = gate.load_manifest(manifest_path) if manifest_path else None
         gate.validate_items(_plan_source_items(questions_dir, plan), manifest=manifest)
@@ -190,6 +191,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--scope", choices=("civil_family", "all"), default="civil_family")
     r.add_argument("--stage-cache", action="store_true",
                    help="reuse and fill the eval stage cache (default off; never for latency runs)")
+    r.add_argument("--stop-after", choices=("rerank",),
+                   help="retrieval-only run cut after rerank, recording the gate score (threshold tuning)")
     r.add_argument("--base-url", default="http://127.0.0.1:8000")
     p = sub.add_parser("replay")
     p.add_argument("run_id")

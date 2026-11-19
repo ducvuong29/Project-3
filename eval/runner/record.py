@@ -30,6 +30,7 @@ def build_record(events: list[Any], *, history_sent: tuple[dict, ...] | list[dic
         "gaps": [],
         "clarify": None,
         "debug_chunks": [],
+        "rerank_top_score": None,
         "final": None,
         "error": None,
         "terminal": None,
@@ -52,6 +53,7 @@ def build_record(events: list[Any], *, history_sent: tuple[dict, ...] | list[dic
             record["gaps"].append(data)
         elif kind == "debug":
             record["debug_chunks"].extend(data["chunks"])
+            record["rerank_top_score"] = data.get("rerank_top_score")
         elif kind == "clarify":
             record["clarify"] = data["question_vi"]
             record["terminal"] = "clarify"

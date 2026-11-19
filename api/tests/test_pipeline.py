@@ -2170,3 +2170,87 @@ def test_single_part_final_has_no_interpretation() -> None:
     assert final.interpretation is None
     assert final.status_counts.claims_checked == 0  # V0 grounding is off
     assert final.documents_searched == ["Luật TN 2020"]
+
+
+# Story 4.4b: gate score in the eval-only debug event, gate-refusal stream, baselines -------
+
+
+@pytest.mark.parametrize("reverse_parts", [False, True])
+def test_debug_rerank_top_score_is_the_max_over_parts_and_equals_the_gate_input(reverse_parts):
+    from rag.model_ports import RerankHit, RerankResult
+    chunks = [make_chunk(), make_chunk()]
+
+    class PerPartScores(FakeReranker):
+        def rerank(self, request):
+            super().rerank(request)
+            score = .9 if request.query == VI_QUESTION else .2
+            return RerankResult(results=[RerankHit(index=0, relevance_score=score)])
+
+    pairs = [("p1", VI_QUESTION), ("p2", VI_QUESTION_2)]
+    if reverse_parts:
+        pairs.reverse()
+    # threshold just below / above the max: passes at .9, refuses above it
+    for threshold, outcome in ((.9, "passed"), (.91, "refused")):
+        run = run_case(config=make_config("B_thr", refusal_threshold=threshold), chunks=chunks,
+            index=RecordingIndex([[make_hit(chunk)] for chunk in chunks]), reranker=PerPartScores(),
+            generator=ScriptedGenerator([split_json(*pairs), EMPTY_CLAIMS, EMPTY_CLAIMS]), debug=True)
+        debug = next(event for event in run.events if event.type == "debug")
+        assert debug.rerank_top_score == .9
+        assert run.result.gate_outcome == outcome
+
+
+def test_debug_rerank_top_score_is_null_when_rerank_degrades_and_before_rerank():
+    degraded = run_case(config=make_config("V3"), chunks=[make_chunk()], reranker=FakeReranker(fail=True),
+        generator=ScriptedGenerator([SPLIT_ONE, EMPTY_CLAIMS]), debug=True)
+    assert next(e for e in degraded.events if e.type == "debug").rerank_top_score is None
+    retrieve = run_case(config=make_config("V3"), chunks=[make_chunk()], generator=ScriptedGenerator([SPLIT_ONE]),
+        debug=True, stop_after=StopAfter.retrieve)
+    assert next(e for e in retrieve.events if e.type == "debug").rerank_top_score is None
+
+
+def test_debug_rerank_top_score_with_stop_after_rerank():
+    run = run_case(config=make_config("V3"), chunks=[make_chunk()], reranker=FakeReranker([.42]),
+        generator=ScriptedGenerator([SPLIT_ONE]), debug=True, stop_after=StopAfter.rerank)
+    assert next(e for e in run.events if e.type == "debug").rerank_top_score == .42
+
+
+def test_b_thr_gate_refusal_with_stop_after_context_is_a_valid_refused_final():
+    run = run_case(config=make_config("B_thr", refusal_threshold=.5), chunks=[make_chunk()],
+        reranker=FakeReranker([.3]), generator=ScriptedGenerator([SPLIT_ONE]), debug=True,
+        stop_after=StopAfter.context)  # run_case validates the stream
+    final = final_of(run.events)
+    assert final.answer_status == AnswerStatus.refused
+    assert final.stopped_after is None
+
+
+@pytest.mark.parametrize("threshold", [.6, .5, .3, .25, .1])  # .3 and .6 equal a score: must generate
+def test_b_thr_generates_only_for_items_with_score_at_or_above_threshold(threshold):
+    scores = [.1, .3, .6]
+    generated = 0
+    for score in scores:
+        chunk = make_chunk()
+        generator = ScriptedGenerator([SPLIT_ONE, claims_json(("p1", "answer", "claim", [chunk.chunk_id])), EMPTY_CLAIMS])
+        run_case(config=make_config("B_thr", refusal_threshold=threshold), chunks=[chunk],
+            reranker=FakeReranker([score]), generator=generator)
+        generated += generator.calls > 1  # call 1 is the split; call 2 is generate
+    assert generated == sum(score >= threshold for score in scores)
+
+
+def test_b_prompt_generates_for_every_item_whatever_the_rerank_score():
+    for score in (.0, .99):
+        generator = ScriptedGenerator([SPLIT_ONE, claims_json(), EMPTY_CLAIMS])
+        run_case(config=make_config("B_prompt"), chunks=[make_chunk()], reranker=FakeReranker([score]),
+            generator=generator)
+        assert generator.calls >= 2
+
+
+def test_b_prompt_insufficient_part_gives_one_part_not_found_gap_and_never_calls_the_checker():
+    chunk = make_chunk()
+    raw = json.loads(claims_json(("p1", "answer", "Có căn cứ.", [chunk.chunk_id])))
+    raw["parts"] = [{"part_id": "p1", "insufficient": True}]
+    checker = FakeChecker(fail=True)
+    run = run_case(config=make_config("B_prompt"), chunks=[chunk], checker=checker,
+        generator=ScriptedGenerator([SPLIT_ONE, json.dumps(raw), EMPTY_CLAIMS]))
+    assert [(g.part_id, g.kind.value) for g in gaps_of(run.events)] == [("p1", "part_not_found")]
+    assert all(c.verdict.value == "unchecked" for c in claims_of(run.events))
+    assert checker.calls == 0

@@ -134,3 +134,10 @@ def test_truncated_stream_is_an_abort():
 
 def test_parsed_events_are_contract_models():
     assert all(AskEvent.model_validate(e.model_dump(mode="json")) for e in _events("full_answer"))
+
+
+def test_record_keeps_the_debug_rerank_top_score():
+    record = build_record(_events("full_answer_debug"), history_sent=(), history_missing=False)
+
+    assert record["rerank_top_score"] == 0.75
+    assert build_record(_events("full_answer"), history_sent=(), history_missing=False)["rerank_top_score"] is None

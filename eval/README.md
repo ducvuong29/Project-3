@@ -279,3 +279,13 @@ python -m metrics report --metrics A.metrics.json [B...] [--compare X.compare.js
   `bad_grade_file`, `bad_keyfact_label`, `duplicate_keyfact`, `ragas_model_is_checker`, `b1_count_out_of_range`,
   `b1_screenshot_missing`, `b1_bad_columns`.
 
+
+## Refusal baselines B_thr / B_prompt (Story 4.4b)
+
+Dev only; the Test split never enters tuning. Sequence (same preconditions as above: backend with `APP_ENV=prod`, `EVAL_JWT`, `EVAL_KEY`, `DATABASE_URL`, a frozen corpus version):
+
+1. Sweep: `python eval/runner/runner.py run --tier dev --rung V3 --corpus-version <frozen> --stop-after rerank --stage-cache`. Retrieval-only, scope all (527 items); every record carries `rerank_top_score`, the gate input (max over Parts).
+2. Tune: `python eval/tools/tune_refusal_threshold.py --run <sweep run_id> --date $DATE` writes `eval/runs/threshold-tune-$DATE.json` (candidates, chosen threshold, split-manifest hash, source run). Positives are Dev `unanswerable`, negatives answerable, `partial` and degraded excluded; refuse iff `score < threshold`; ties go to the lower threshold. A Test id in the run exits 1 with `test_items_forbidden`.
+3. Commit: set `B_thr.refusal_threshold` and `tuned: true` in `api/config/rungs.yaml`, then update `api/tests/fixtures/config-hash-b-thr.golden.json` and `rungs-conformance.json` (the threshold is hash-covered).
+4. Run: Dev `--sm2-override --stage-cache` runs for V5b, B_thr and B_prompt (B_thr reuses the V3 cache; B_prompt repays generation only).
+5. Report: `cd eval && python -m metrics baselines --v5b <id> --b-thr <id> --b-prompt <id>` writes `eval/runs/baselines-dev-<date>.json` (SM-1, SM-2, SM-C1, SM-11, SM-12 per pair; SM-1 is `not_graded` until 4.5 grades exist). With no baseline run it writes `cheap_refusal_baselines: "not_run"` (slip #8).

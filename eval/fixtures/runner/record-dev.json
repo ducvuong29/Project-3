@@ -123,6 +123,7 @@
     }
   ],
   "request_id": "00000000-0000-4000-8000-000000000001",
+  "rerank_top_score": 0.75,
   "retrieved": [
     {
       "article_id": "429",
