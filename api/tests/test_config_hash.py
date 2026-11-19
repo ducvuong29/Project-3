@@ -93,8 +93,7 @@ def test_canonical_bytes_use_jcs_float_serialization():
 
 def test_b_thr_threshold_is_jcs_encoded(registry):
     canonical = canonical_config(registry["B_thr"])
-    assert b'"refusal_threshold":0' in canonical
-    assert b'"refusal_threshold":0.0' not in canonical
+    assert b'"refusal_threshold":0.8900991678237915,' in canonical  # shortest round-trip form
 
 
 def test_canonical_bytes_nfc_normalize_keys_and_values():

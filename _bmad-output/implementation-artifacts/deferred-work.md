@@ -405,3 +405,10 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-4b-refusal-baselines-b-thr-b-prompt.md`
   summary: Story 4.4b real Dev runs (V3 rerank sweep -> tune -> commit B_thr threshold + golden; V5b/B_thr/B_prompt Dev LLM runs; baselines report) plus eval-runner JWT auto-refresh so multi-hour runs survive Supabase token expiry.
   evidence: 2026-11-19 run blocked: no credentials in the agent shell (env guard), no eval-account login to mint/refresh a JWT, runner uses one `EVAL_JWT` per run (`eval/runner/runner.py:152`).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4b-refusal-baselines-b-thr-b-prompt.md`
+  summary: `scripts/restore_corpus.py` restores `{name}__{layout}__{tokenizer}` collections without the `fingerprint` collection metadata, so every `/v1/ask` on a restored frozen version answers 409 `corpus_mismatch` (`api/app/deps/ask.py` `_verify_fingerprint`).
+  evidence: 2026-11-19: after `freeze_corpus.py v1.0` + `restore_corpus.py v1.0`, both `v1.0__*` collections had `metadata=None` while `live__*` carried the fingerprint; the Dev sweep failed on the first item with 409. Worked around by writing the `corpus_versions.fingerprint` into each restored collection's metadata via Qdrant `update_collection`. Fix: restore should set the metadata after the snapshot upload (and a test should assert it).
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4b-refusal-baselines-b-thr-b-prompt.md`
+  summary: Migrations 0010-0013 (pipeline_log, conversations/messages, eval_runs/results, stage_cache) were applied to the cloud Supabase DB from `develop` on 2026-11-19 (owner instruction), ahead of the deployed `main` code.
+  evidence: The eval runner needs those tables; the schema ledger had 0001-0009 only. Additive tables, so the deployed API is unaffected; the next main deploy's migrate step will be a no-op for them.

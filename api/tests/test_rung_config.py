@@ -116,8 +116,8 @@ def test_baseline_presets_have_the_spine_features(registry):
 def test_special_presets_carry_their_spine_values(registry):
     b_thr = registry["B_thr"]
     assert b_thr.refusal_gate == "score_threshold"
-    assert b_thr.refusal_threshold == 0.0
-    assert registry.meta("B_thr").tuned is False
+    assert b_thr.refusal_threshold == 0.8900991678237915  # eval/runs/threshold-tune-2026-11-19.json
+    assert registry.meta("B_thr").tuned is True
     assert registry["B_prompt"].abstain_prompt is True
     assert registry.meta("B_prompt").tuned is False
     for name in ("V4", "V5a_v4", "V5b_v4"):

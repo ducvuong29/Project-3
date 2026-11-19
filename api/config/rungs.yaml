@@ -121,11 +121,11 @@ V5b_v4:
     version_select: true
 
 B_thr:
-  description: "V3 plus the score-threshold refusal gate; the threshold is tuned on Dev in Epic 4"
+  description: "V3 plus the score-threshold refusal gate; threshold tuned on Dev (eval/runs/threshold-tune-2026-11-19.json, refusal F1 0.810)"
   thesis_phase: false
-  tuned: false
+  tuned: true
   refusal_gate: score_threshold
-  refusal_threshold: 0.0
+  refusal_threshold: 0.8900991678237915
   features:
     split_parts: true
     exceptions_prompt: true
