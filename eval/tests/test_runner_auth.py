@@ -221,3 +221,40 @@ def test_run_accepts_login_vars_instead_of_eval_jwt(repo, store, server, tmp_pat
                       repo_root=repo, runs_dir=tmp_path / "runs")
 
     assert code == 0
+
+
+class TimesOut(Flaky):
+    """Raises ``ReadTimeout`` on the listed call numbers (1-based), else answers normally."""
+
+    def __init__(self, timeouts: set[int]) -> None:
+        super().__init__(set())
+        self.timeouts = timeouts
+
+    def __call__(self, request):
+        self.bearers.append(request.headers["authorization"])
+        if len(self.bearers) in self.timeouts:
+            raise httpx.ReadTimeout("slow", request=request)
+        return super(Flaky, self).__call__(request)
+
+
+def test_ask_raises_transient_on_timeout():
+    from runner.client import Transient
+    with pytest.raises(Transient):
+        ask(TimesOut({1}).client(), {"question": "q"}, jwt="j", eval_key="k")
+
+
+def test_a_timeout_retries_the_item_and_the_run_completes(monkeypatch):
+    server = TimesOut({1, 2})
+
+    status, failure = _run_items(monkeypatch, server, auth.StaticToken("jwt-for-tests"))
+
+    assert (status, failure) == ("completed", None) and len(server.bearers) == 3
+
+
+def test_persistent_timeouts_fail_the_run_after_the_retry_budget(monkeypatch):
+    server = TimesOut({1, 2, 3, 4})
+
+    status, failure = _run_items(monkeypatch, server, auth.StaticToken("jwt-for-tests"))
+
+    assert status == "failed" and "ReadTimeout" in failure
+    assert len(server.bearers) == runner.TRANSIENT_RETRIES + 1

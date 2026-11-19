@@ -25,7 +25,7 @@ if __name__ == "__main__":  # script run: make the ``runner`` package win over t
 import httpx
 
 from runner import auth, cost, errors, gate
-from runner.client import Unauthorized, ask
+from runner.client import Transient, Unauthorized, ask
 from runner.errors import EventContractError, GateError, RunAborted
 from runner.plan import TIERS, Plan, build_plan, load_json
 from runner.record import build_record, result_columns
@@ -34,6 +34,7 @@ from runner.store import PgStore, Store, render_artifact
 REPO_ROOT = gate.REPO_ROOT
 RUNS_DIR = REPO_ROOT / "eval" / "runs"
 ENV_NAMES = ("EVAL_KEY", "DATABASE_URL")
+TRANSIENT_RETRIES = 2  # extra attempts per item after a timeout or dropped connection
 
 
 def make_run_id(tier: str, rung: str, now: datetime | None = None) -> str:
@@ -43,6 +44,23 @@ def make_run_id(tier: str, rung: str, now: datetime | None = None) -> str:
 
 def _fail(message: str) -> None:
     print(f"runner: {' '.join(message.split())}", file=sys.stderr)
+
+
+def _ask_item(client: httpx.Client, body: dict, tokens: auth.StaticToken | auth.SupabaseSession, key: str) -> list:
+    """One item: a 401 forces one token refresh; a timeout/dropped connection retries up to TRANSIENT_RETRIES."""
+    for attempt in range(TRANSIENT_RETRIES + 1):
+        try:
+            try:
+                return ask(client, body, jwt=tokens.token(), eval_key=key)
+            except Unauthorized:
+                if not tokens.refreshable:
+                    raise
+                return ask(client, body, jwt=tokens.force_refresh(), eval_key=key)  # one refresh only
+        except Transient as exc:
+            if attempt == TRANSIENT_RETRIES:
+                raise
+            print(f"runner: retrying after {exc}", file=sys.stderr)
+    raise AssertionError("unreachable")
 
 
 def execute(
@@ -56,12 +74,7 @@ def execute(
     try:
         for item in plan.items:
             current = item.question_id
-            try:
-                events = ask(client, item.body, jwt=tokens.token(), eval_key=key)
-            except Unauthorized:
-                if not tokens.refreshable:
-                    raise
-                events = ask(client, item.body, jwt=tokens.force_refresh(), eval_key=key)  # one retry only
+            events = _ask_item(client, item.body, tokens, key)
             record = build_record(events, history_sent=item.history_sent, history_missing=item.history_missing)
             seen = record["meta"]["config_hash"]
             if config_hash is None:

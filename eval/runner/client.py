@@ -20,6 +20,10 @@ class Unauthorized(RunAborted):
     """``/v1/ask`` answered 401: the access token expired or was rejected."""
 
 
+class Transient(RunAborted):
+    """A timeout or dropped connection calling ``/v1/ask``; the item may be retried."""
+
+
 def parse_frames(frames: list[dict[str, Any]]) -> list[Any]:
     """Pre-check each raw frame's ``type``, then validate the stream grammar."""
     for frame in frames:
@@ -53,6 +57,8 @@ def ask(client: httpx.Client, body: dict[str, Any], *, jwt: str, eval_key: str) 
                         raise EventContractError(frame.get("seq"), f"unknown event type {frame.get('type')!r}")
             except ValueError as exc:
                 raise RunAborted(f"invalid SSE stream: {exc}") from exc
+    except (httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError) as exc:
+        raise Transient(f"{type(exc).__name__} calling /v1/ask") from exc
     except httpx.HTTPError as exc:
         raise RunAborted(f"{type(exc).__name__} calling /v1/ask") from exc
     if not frames:
