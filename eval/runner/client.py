@@ -16,6 +16,10 @@ EVENT_TYPES = frozenset(
 )
 
 
+class Unauthorized(RunAborted):
+    """``/v1/ask`` answered 401: the access token expired or was rejected."""
+
+
 def parse_frames(frames: list[dict[str, Any]]) -> list[Any]:
     """Pre-check each raw frame's ``type``, then validate the stream grammar."""
     for frame in frames:
@@ -40,7 +44,8 @@ def ask(client: httpx.Client, body: dict[str, Any], *, jwt: str, eval_key: str) 
         with client.stream("POST", "/v1/ask", content=canonical_json(body), headers=headers) as response:
             if response.status_code != 200:
                 response.read()
-                raise RunAborted(f"http {response.status_code} from /v1/ask")
+                error = Unauthorized if response.status_code == 401 else RunAborted
+                raise error(f"http {response.status_code} from /v1/ask")
             try:
                 for frame in iter_sse_frames(response.iter_lines()):
                     frames.append(frame)

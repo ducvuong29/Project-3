@@ -201,8 +201,12 @@ run, with its own owner pause.
 
 `runner/runner.py` runs a frozen tier through `POST /v1/ask` only (never the
 pipeline), writes `eval_runs` / `eval_results` (migration 0012) and a byte-reproducible
-`eval/runs/<run_id>.json`. Credentials come from the environment only: `EVAL_JWT`,
-`EVAL_KEY`, `DATABASE_URL` (names only here; never put values in output or artifacts).
+`eval/runs/<run_id>.json`. Credentials come from the environment only: `EVAL_KEY`, `DATABASE_URL` and either
+`EVAL_JWT` (static, about 1 h life) or `EVAL_EMAIL` + `EVAL_PASSWORD` + `SUPABASE_URL` +
+`SUPABASE_ANON_KEY`. With the login set the runner signs in itself, refreshes the access token
+when it is within 5 minutes of expiry (falling back to a fresh login), and retries an item
+once after a 401, so multi-hour runs survive token expiry. Names only here; never put values
+in output or artifacts.
 
 ```
 python eval/runner/runner.py run --tier {smoke,dev,retrieval_gate,test} --rung V3     --corpus-version <frozen name> [--retrieval-only] [--sm2-override] [--scope civil_family|all]

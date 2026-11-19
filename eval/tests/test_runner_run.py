@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+from datetime import datetime, timezone
 from decimal import Decimal
 
 import httpx
@@ -21,10 +22,14 @@ def _args(**kw):
     return argparse.Namespace(**{**base, **kw})
 
 
+# a Saturday noon UTC: outside the DeepSeek peak window, so no peak warning on stderr
+OFF_PEAK = datetime(2026, 11, 21, 12, 0, tzinfo=timezone.utc)
+
+
 def _run(repo, store, server, capsys, tmp_path, **kw):
     code = runner.run(
         _args(**kw), environ=ENVIRON, store=store, client=server.client(),
-        repo_root=repo, runs_dir=tmp_path / "runs",
+        repo_root=repo, runs_dir=tmp_path / "runs", now=OFF_PEAK,
     )
     return code, capsys.readouterr()
 

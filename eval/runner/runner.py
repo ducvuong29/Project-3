@@ -4,7 +4,8 @@
     python eval/runner/runner.py run --tier dev --rung V3 --corpus-version <frozen name>
     python eval/runner/runner.py replay <run_id>
 
-Credentials come from the environment only: ``EVAL_JWT``, ``EVAL_KEY``, ``DATABASE_URL``.
+Credentials come from the environment only: ``EVAL_KEY``, ``DATABASE_URL`` and either ``EVAL_JWT``
+or ``EVAL_EMAIL`` + ``EVAL_PASSWORD`` + ``SUPABASE_URL`` + ``SUPABASE_ANON_KEY`` (logs in and refreshes).
 Exit codes: 0 success, 1 a gate refused or the run failed, 2 bad usage or environment.
 """
 
@@ -23,8 +24,8 @@ if __name__ == "__main__":  # script run: make the ``runner`` package win over t
 
 import httpx
 
-from runner import cost, errors, gate
-from runner.client import ask
+from runner import auth, cost, errors, gate
+from runner.client import Unauthorized, ask
 from runner.errors import EventContractError, GateError, RunAborted
 from runner.plan import TIERS, Plan, build_plan, load_json
 from runner.record import build_record, result_columns
@@ -32,7 +33,7 @@ from runner.store import PgStore, Store, render_artifact
 
 REPO_ROOT = gate.REPO_ROOT
 RUNS_DIR = REPO_ROOT / "eval" / "runs"
-ENV_NAMES = ("EVAL_JWT", "EVAL_KEY", "DATABASE_URL")
+ENV_NAMES = ("EVAL_KEY", "DATABASE_URL")
 
 
 def make_run_id(tier: str, rung: str, now: datetime | None = None) -> str:
@@ -45,7 +46,8 @@ def _fail(message: str) -> None:
 
 
 def execute(
-    plan: Plan, run_id: str, store: Store, client: httpx.Client, jwt: str, key: str
+    plan: Plan, run_id: str, store: Store, client: httpx.Client,
+    tokens: auth.StaticToken | auth.SupabaseSession, key: str
 ) -> tuple[str, str | None]:
     """Send every item; return (status, failure message). Each result row commits on its own."""
     config_hash: str | None = None
@@ -54,7 +56,12 @@ def execute(
     try:
         for item in plan.items:
             current = item.question_id
-            events = ask(client, item.body, jwt=jwt, eval_key=key)
+            try:
+                events = ask(client, item.body, jwt=tokens.token(), eval_key=key)
+            except Unauthorized:
+                if not tokens.refreshable:
+                    raise
+                events = ask(client, item.body, jwt=tokens.force_refresh(), eval_key=key)  # one retry only
             record = build_record(events, history_sent=item.history_sent, history_missing=item.history_missing)
             seen = record["meta"]["config_hash"]
             if config_hash is None:
@@ -116,6 +123,8 @@ def run(
         _fail(str(exc))
         return exc.exit_code
     missing = [n for n in ENV_NAMES if not environ.get(n)]
+    if not auth.credentials_available(environ):
+        missing.insert(0, auth.auth_names_missing())
     if missing:
         _fail("missing environment variable(s): " + ", ".join(missing))
         return errors.EXIT_USAGE
@@ -149,7 +158,8 @@ def _execute_and_close(
     owns_client = client is None
     client = client or httpx.Client(base_url=base_url, timeout=httpx.Timeout(300.0, connect=10.0))
     try:
-        status, failure = execute(plan, run_id, store, client, environ["EVAL_JWT"], environ["EVAL_KEY"])
+        tokens = auth.token_source(environ)
+        status, failure = execute(plan, run_id, store, client, tokens, environ["EVAL_KEY"])
     finally:
         if owns_client:
             client.close()
