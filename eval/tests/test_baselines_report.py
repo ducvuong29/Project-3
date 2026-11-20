@@ -54,3 +54,12 @@ def test_a_wrong_arm_for_the_flag_exits_1(tmp_path, fx):
     assert main([*base, "baselines", "--v5b", "r-v5b", "--b-thr", "r-v3",
                  "--grades-dir", str(tmp_path / "nogrades")]) == 1
     assert not list(runs_dir.glob("baselines-*"))
+
+
+def test_suffix_is_appended_to_the_file_name_and_default_is_unchanged(tmp_path, fx):
+    base, runs_dir = _stage(tmp_path, fx, {"V5b": "r-v5b"})
+
+    assert main([*base, "baselines", "--v5b", "r-v5b", "--grades-dir", str(tmp_path / "nogrades"),
+                 "--date", "2026-11-19", "--suffix", "ground-v4"]) == 0
+    assert (runs_dir / "baselines-dev-2026-11-19-ground-v4.json").exists()
+    assert not (runs_dir / "baselines-dev-2026-11-19.json").exists()

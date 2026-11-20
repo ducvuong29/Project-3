@@ -1,6 +1,6 @@
 ---
 prompt: ground
-version: 3
+version: 4
 ---
 
 # Task
@@ -17,10 +17,11 @@ Decision procedure to apply to every claim, in this order:
    ("trừ", "trừ trường hợp", "trừ khi", "ngoại trừ"), limit, number, period and
    reference to another article.
 3. The claim is "grounded" only if each listed restriction is stated in the claim
-   (paraphrase allowed) and none of its numbers or references is changed. If the
+   (paraphrase allowed) or in a sibling exception claim (see "Exceptions are
+   mandatory elements"), and none of its numbers or references is changed. If the
    claim states the rule while leaving out a restriction that the provision
-   attaches to it, the verdict is "unsupported". Being correct in the typical
-   case is not enough.
+   attaches to it, and no grounded sibling exception claim states it, the
+   verdict is "unsupported". Being correct in the typical case is not enough.
 4. If the claim cites a specific article or clause, apply step 1 to that article
    or clause only.
 
@@ -41,6 +42,12 @@ Rules:
   limit. A claim that states only the general rule, as if it had no exception,
   is "unsupported". A claim that states a different exception, or a wider one
   than the source allows, is also "unsupported".
+  Sibling exception: an exception or condition counts as stated for an "answer"
+  claim when another claim in the same batch has the same part_id and
+  kind "exception", states that exception, and is itself "grounded". The
+  "answer" claim then does not need to repeat it. If that exception claim is not
+  "grounded", or belongs to a different part_id, it does not cover the "answer"
+  claim, which must state the exception itself.
 - Compare the claim with the source element by element before deciding: check
   each number, unit, time period, party, article or clause reference, and each
   exception. Any mismatch in a number or reference is not "grounded".

@@ -293,3 +293,13 @@ Dev only; the Test split never enters tuning. Sequence (same preconditions as ab
 3. Commit: set `B_thr.refusal_threshold` and `tuned: true` in `api/config/rungs.yaml`, then update `api/tests/fixtures/config-hash-b-thr.golden.json` and `rungs-conformance.json` (the threshold is hash-covered).
 4. Run: Dev `--sm2-override --stage-cache` runs for V5b, B_thr and B_prompt (B_thr reuses the V3 cache; B_prompt repays generation only).
 5. Report: `cd eval && python -m metrics baselines --v5b <id> --b-thr <id> --b-prompt <id>` writes `eval/runs/baselines-dev-<date>.json` (SM-1, SM-2, SM-C1, SM-11, SM-12 per pair; SM-1 is `not_graded` until 4.5 grades exist). With no baseline run it writes `cheap_refusal_baselines: "not_run"` (slip #8).
+
+## Checker effect (Story 4.4c)
+
+Dev only. Measures what the Grounding Check changes: V5a (observe, drops nothing) against V5b (enforce) with the same drafts, once per `ground` prompt version, plus a false-rejection proxy. The old-prompt V5a run must be made before the prompt edit (stage cache, no LLM cost).
+
+1. Old prompt: `python eval/runner/runner.py run --tier dev --rung V5a --corpus-version <frozen> --sm2-override --stage-cache` (ground v3).
+2. New prompt (ground v4): the same command for V5a, then for V5b (V5b replays the V5a verdicts).
+3. Compare each pair (V5a first): `cd eval && python -m metrics compare <v5a> <v5b>` for v3 and for v4 (SM-2, SM-C1, SM-11, SM-12 with 95% CIs). V5b-old against V5b-new is descriptive only.
+4. Proxy: `python eval/tools/checker_rejections.py <v5a_v3> <v5a_v4> --date $DATE` writes `eval/runs/checker-rejections-$DATE.json`: claim counts by kind and verdict on answerable items, probable false rejections (a rejected `answer` claim citing a gold article; a proxy for the owner to spot-check, not a grade) and the claims whose verdict flipped, with texts. Exit 1 `wrong_run` unless both runs are completed V5a Dev runs.
+5. Baselines against the new V5b: `cd eval && python -m metrics baselines --v5b <v5b_v4> --b-thr <id> --b-prompt <id> --suffix ground-v4` writes `baselines-dev-<date>-ground-v4.json`; the earlier file is kept.

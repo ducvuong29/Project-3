@@ -143,6 +143,12 @@ the ground stage; every `part_id` in a response must reference a part the
 pipeline supplied. The checker is a different model family from the generator
 (enforced when `models.yaml` loads).
 
+v4 (Story 4.4c): an exception or condition counts as stated for an `answer` claim when
+a sibling claim of the same `part_id` with `kind=exception` states it and is itself
+`grounded`. Before, V5b refused answerable Parts whose `answer` claims were marked
+`unsupported` for omitting an exception that a grounded sibling `exception` claim already
+showed. All other rules (numbers, references, article, different or wider exception) are unchanged.
+
 ## Prompt: abstain
 
 Main technique: per-part evidence sufficiency with an explicit abstention flag.
