@@ -1,4 +1,7 @@
 {
+  "claims_changed_text": 0,
+  "claims_only_in_new": 15,
+  "claims_only_in_old": 31,
   "flipped_claims": [
     {
       "claim_id": "c4",
