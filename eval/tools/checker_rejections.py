@@ -27,7 +27,7 @@ for _path in (REPO / "eval", REPO / "api"):
 
 from metrics.__main__ import render  # noqa: E402
 from metrics.answer import gold_answerability  # noqa: E402
-from metrics.citations import _gold_set, _key, displayed_citations  # noqa: E402
+from metrics.citations import _gold_set, _key  # noqa: E402
 from metrics.compare import check_paired  # noqa: E402
 from metrics.load import QUESTIONS_DIR, RUNS_DIR, Gold, MetricsError, RunData, load_gold, load_run_data  # noqa: E402
 
