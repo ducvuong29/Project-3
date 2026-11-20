@@ -1,0 +1,530 @@
+{
+  "flipped_claims": [
+    {
+      "claim_id": "c4",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0154",
+      "text": "Tập quán chỉ được áp dụng trong trường hợp pháp luật không quy định và các bên không có thỏa thuận."
+    },
+    {
+      "claim_id": "c5",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0154",
+      "text": "Tập quán được áp dụng phải là tập quán tốt đẹp thể hiện bản sắc của mỗi dân tộc, không trái với nguyên tắc quy định tại Điều 2 và không vi phạm điều cấm của Luật Hôn nhân và gia đình."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0347",
+      "text": "Việc thu thập, lưu giữ, sử dụng, công khai thông tin liên quan đến đời sống riêng tư, bí mật cá nhân phải được người đó đồng ý."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0347",
+      "text": "Việc sử dụng hình ảnh của cá nhân phải được người đó đồng ý."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "unsupported",
+      "old_verdict": "grounded",
+      "part_id": "p1",
+      "question_id": "alqac_0380",
+      "text": "Theo quy định, đầu năm là ngày đầu tiên của tháng một."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "answer",
+      "new_verdict": "unsupported",
+      "old_verdict": "grounded",
+      "part_id": "p1",
+      "question_id": "alqac_0380",
+      "text": "Theo quy định, giữa năm là ngày cuối cùng của tháng sáu."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0443",
+      "text": "Vợ chồng có quyền nhờ người mang thai hộ khi có xác nhận của tổ chức y tế có thẩm quyền về việc người vợ không thể mang thai và sinh con ngay cả khi áp dụng kỹ thuật hỗ trợ sinh sản."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0443",
+      "text": "Vợ chồng có quyền nhờ người mang thai hộ khi vợ chồng đang không có con chung."
+    },
+    {
+      "claim_id": "c3",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0443",
+      "text": "Vợ chồng có quyền nhờ người mang thai hộ khi đã được tư vấn về y tế, pháp lý, tâm lý."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0446",
+      "text": "Cha, mẹ có nghĩa vụ cấp dưỡng cho con đã thành niên không có khả năng lao động và không có tài sản để tự nuôi mình trong trường hợp không sống chung với con hoặc sống chung với con nhưng vi phạm nghĩa vụ nuôi dưỡng con."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0487",
+      "text": "Theo Bộ luật Dân sự năm 2015, trường hợp các bên không có thỏa thuận và pháp luật không quy định thì có thể áp dụng tập quán."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0487",
+      "text": "Tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_0542",
+      "text": "Sau 06 tháng, kể từ ngày thông báo công khai thì quyền sở hữu đối với gia súc bị thất lạc thuộc về người bắt được gia súc."
+    },
+    {
+      "claim_id": "c3",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p2",
+      "question_id": "alqac_0542",
+      "text": "Sau 06 tháng, kể từ ngày thông báo công khai thì quyền sở hữu đối với số gia súc được sinh ra trong thời gian nuôi giữ thuộc về người bắt được gia súc."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_1146",
+      "text": "Sau 01 tháng, kể từ ngày thông báo công khai mà không có người đến nhận thì quyền sở hữu đối với gia cầm và hoa lợi do gia cầm sinh ra trong thời gian nuôi giữ thuộc về người bắt được gia cầm."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_1357",
+      "text": "Theo Bộ luật dân sự 2015, trường hợp các bên không có thỏa thuận và pháp luật không quy định thì có thể áp dụng tập quán."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_1357",
+      "text": "Tập quán áp dụng không được trái với các nguyên tắc cơ bản của pháp luật dân sự quy định tại Điều 3 của Bộ luật này."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_1392",
+      "text": "Theo khoản 3 Điều 27 Bộ luật dân sự 2015, việc thay đổi họ của cá nhân không làm thay đổi quyền, nghĩa vụ dân sự được xác lập theo họ cũ."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p2",
+      "question_id": "alqac_1392",
+      "text": "Theo khoản 3 Điều 27 Bộ luật dân sự 2015, việc thay đổi họ của cá nhân không làm chấm dứt quyền, nghĩa vụ dân sự được xác lập theo họ cũ."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "alqac_1410",
+      "text": "Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết."
+    },
+    {
+      "claim_id": "c3",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p2",
+      "question_id": "civ-cmp-011",
+      "text": "Quy định về việc vẫn được hưởng hai phần ba suất thừa kế theo pháp luật không áp dụng đối với người từ chối nhận di sản theo quy định tại Điều 620."
+    },
+    {
+      "claim_id": "c4",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p2",
+      "question_id": "civ-cmp-011",
+      "text": "Quy định về việc vẫn được hưởng hai phần ba suất thừa kế theo pháp luật không áp dụng đối với người không có quyền hưởng di sản theo quy định tại khoản 1 Điều 621."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "civ-conv07#4",
+      "text": "Theo Điều 644, vợ vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật nếu di sản được chia theo pháp luật, trong trường hợp không được người lập di chúc cho hưởng di sản hoặc chỉ cho hưởng phần di sản ít hơn hai phần ba suất đó."
+    },
+    {
+      "claim_id": "c10",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "civ-ev-039",
+      "text": "Vợ chồng chỉ có quyền nhờ người mang thai hộ khi có xác nhận của tổ chức y tế có thẩm quyền về việc người vợ không thể mang thai và sinh con ngay cả khi áp dụng kỹ thuật hỗ trợ sinh sản."
+    },
+    {
+      "claim_id": "c11",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "civ-ev-039",
+      "text": "Vợ chồng chỉ có quyền nhờ người mang thai hộ khi vợ chồng đang không có con chung."
+    },
+    {
+      "claim_id": "c4",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p2",
+      "question_id": "e1-002",
+      "text": "Điều 410 Bộ luật Dân sự 2015 quy định không được hoãn thực hiện với lý do bên kia chưa thực hiện nghĩa vụ đối với mình, trừ trường hợp quy định tại Điều 411 và Điều 413 của Bộ luật này."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "v2-para-008",
+      "text": "Theo Điều 644, cha, mẹ vẫn được hưởng phần di sản bằng hai phần ba suất của một người thừa kế theo pháp luật nếu di sản được chia theo pháp luật, trong trường hợp họ không được người lập di chúc cho hưởng di sản hoặc chỉ cho hưởng phần di sản ít hơn hai phần ba suất đó."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p2",
+      "question_id": "v2-para-011",
+      "text": "Thời hiệu khởi kiện yêu cầu bồi thường thiệt hại được tính kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm."
+    },
+    {
+      "claim_id": "c3",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p2",
+      "question_id": "w2-exc-015",
+      "text": "Thừa kế theo pháp luật được áp dụng trong trường hợp không có di chúc."
+    },
+    {
+      "claim_id": "c7",
+      "kind": "exception",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p2",
+      "question_id": "w2-exc-015",
+      "text": "Những người sau đây không được quyền hưởng di sản: người bị kết án về hành vi cố ý xâm phạm tính mạng, sức khỏe hoặc về hành vi ngược đãi nghiêm trọng, hành hạ người để lại di sản, xâm phạm nghiêm trọng danh dự, nhân phẩm của người đó; người vi phạm nghiêm trọng nghĩa vụ nuôi dưỡng người để lại di sản; người bị kết án về hành vi cố ý xâm phạm tính mạng người thừa kế khác nhằm hưởng một phần hoặc toàn bộ phần di sản mà người thừa kế đó có quyền hưởng; người có hành vi lừa dối, cưỡng ép hoặc ngăn cản người để lại di sản trong việc lập di chúc; giả mạo di chúc, sửa chữa di chúc, hủy di chúc, che giấu di chúc nhằm hưởng một phần hoặc toàn bộ di sản trái với ý chí của người để lại di sản."
+    },
+    {
+      "claim_id": "c11",
+      "kind": "exception",
+      "new_verdict": "unsupported",
+      "old_verdict": "grounded",
+      "part_id": "p2",
+      "question_id": "w2-exc-016",
+      "text": "Trường hợp yêu cầu chia di sản thừa kế mà việc chia di sản ảnh hưởng nghiêm trọng đến đời sống của bên vợ hoặc chồng còn sống và gia đình thì bên còn sống có quyền yêu cầu Tòa án xác định phần di sản mà những người thừa kế được hưởng nhưng chưa cho chia di sản trong một thời hạn nhất định; thời hạn này không quá 03 năm, kể từ thời điểm mở thừa kế."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "w2-exc-017",
+      "text": "Người vi phạm nghiêm trọng nghĩa vụ nuôi dưỡng người để lại di sản thuộc trường hợp không được quyền hưởng di sản."
+    },
+    {
+      "claim_id": "c2",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "w2-exc-021",
+      "text": "Thời hiệu yêu cầu Tòa án tuyên bố giao dịch dân sự vô hiệu quy định tại các Điều 125, 126, 127, 128 và 129 của Bộ luật này là 02 năm, kể từ ngày người có hành vi đe dọa, cưỡng ép chấm dứt hành vi đe dọa, cưỡng ép."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "w3-ver-008",
+      "text": "Việc bảo vệ danh dự, nhân phẩm, uy tín có thể được thực hiện sau khi cá nhân chết theo yêu cầu của vợ, chồng hoặc con thành niên."
+    },
+    {
+      "claim_id": "c1",
+      "kind": "answer",
+      "new_verdict": "grounded",
+      "old_verdict": "unsupported",
+      "part_id": "p1",
+      "question_id": "w3-ver-023",
+      "text": "Chủ sở hữu, người được chủ sở hữu giao quản lý, sử dụng nhà cửa, công trình xây dựng khác phải bồi thường thiệt hại, nếu để nhà cửa, công trình xây dựng khác đó bị sụp đổ, hư hỏng, sụt lở gây thiệt hại cho người khác."
+    }
+  ],
+  "rung": "V5a",
+  "runs": [
+    {
+      "answer_claims": 461,
+      "answer_claims_rejected": 54,
+      "claim_counts": {
+        "answer.grounded": 407,
+        "answer.unsupported": 54,
+        "exception.grounded": 271,
+        "exception.unsupported": 20
+      },
+      "config_hash": "a41fc18a473a646f9433b36ea0f8af82dd4d5b7d3b798c61838400ac9e380fce",
+      "probable_false_rejection_claims": 44,
+      "probable_false_rejection_items": [
+        "alqac_0347",
+        "alqac_0383",
+        "alqac_0443",
+        "alqac_0445",
+        "alqac_0487",
+        "alqac_0542",
+        "alqac_1016",
+        "alqac_1027",
+        "alqac_1146",
+        "alqac_1357",
+        "alqac_1360",
+        "alqac_1392",
+        "alqac_1410",
+        "civ-cmp-009",
+        "civ-cmp-011",
+        "civ-conv07#4",
+        "civ-conv08#2",
+        "civ-ev-020",
+        "civ-ev-039",
+        "e1-002",
+        "v2-para-008",
+        "v2-para-011",
+        "w2-exc-012",
+        "w2-exc-014",
+        "w2-exc-016",
+        "w2-exc-017",
+        "w2-exc-021",
+        "w3-ver-008",
+        "w3-ver-010",
+        "w3-ver-023"
+      ],
+      "probable_false_rejections": {
+        "alqac_0347": [
+          "c2"
+        ],
+        "alqac_0383": [
+          "c1"
+        ],
+        "alqac_0443": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "alqac_0445": [
+          "c1",
+          "c3"
+        ],
+        "alqac_0487": [
+          "c1"
+        ],
+        "alqac_0542": [
+          "c1",
+          "c3"
+        ],
+        "alqac_1016": [
+          "c1"
+        ],
+        "alqac_1027": [
+          "c2",
+          "c3"
+        ],
+        "alqac_1146": [
+          "c1"
+        ],
+        "alqac_1357": [
+          "c1"
+        ],
+        "alqac_1360": [
+          "c1",
+          "c2"
+        ],
+        "alqac_1392": [
+          "c1",
+          "c2"
+        ],
+        "alqac_1410": [
+          "c2"
+        ],
+        "civ-cmp-009": [
+          "c3",
+          "c4"
+        ],
+        "civ-cmp-011": [
+          "c1",
+          "c2"
+        ],
+        "civ-conv07#4": [
+          "c1"
+        ],
+        "civ-conv08#2": [
+          "c3",
+          "c4"
+        ],
+        "civ-ev-020": [
+          "c1"
+        ],
+        "civ-ev-039": [
+          "c3",
+          "c4",
+          "c5",
+          "c7"
+        ],
+        "e1-002": [
+          "c3"
+        ],
+        "v2-para-008": [
+          "c1"
+        ],
+        "v2-para-011": [
+          "c1",
+          "c2"
+        ],
+        "w2-exc-012": [
+          "c1"
+        ],
+        "w2-exc-014": [
+          "c1"
+        ],
+        "w2-exc-016": [
+          "c3"
+        ],
+        "w2-exc-017": [
+          "c1"
+        ],
+        "w2-exc-021": [
+          "c2"
+        ],
+        "w3-ver-008": [
+          "c1"
+        ],
+        "w3-ver-010": [
+          "c4"
+        ],
+        "w3-ver-023": [
+          "c1"
+        ]
+      },
+      "run_id": "dev-V5a-20261120T115939Z-da90ba5f"
+    },
+    {
+      "answer_claims": 445,
+      "answer_claims_rejected": 19,
+      "claim_counts": {
+        "answer.grounded": 426,
+        "answer.unsupported": 19,
+        "exception.grounded": 287,
+        "exception.unsupported": 4
+      },
+      "config_hash": "2bd12364dc77ae8b41282b29b22ae7d09deb380547626a18f76a93d172983f59",
+      "probable_false_rejection_claims": 15,
+      "probable_false_rejection_items": [
+        "alqac_0380",
+        "alqac_0445",
+        "alqac_1016",
+        "alqac_1360",
+        "civ-cmp-011",
+        "civ-conv08#2",
+        "w2-exc-012",
+        "w2-exc-016"
+      ],
+      "probable_false_rejections": {
+        "alqac_0380": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "alqac_0445": [
+          "c1",
+          "c3"
+        ],
+        "alqac_1016": [
+          "c1"
+        ],
+        "alqac_1360": [
+          "c1",
+          "c2"
+        ],
+        "civ-cmp-011": [
+          "c1",
+          "c2"
+        ],
+        "civ-conv08#2": [
+          "c3",
+          "c4"
+        ],
+        "w2-exc-012": [
+          "c1"
+        ],
+        "w2-exc-016": [
+          "c3"
+        ]
+      },
+      "run_id": "dev-V5a-20261120T122514Z-139ed4d5"
+    }
+  ],
+  "tier": "dev"
+}
