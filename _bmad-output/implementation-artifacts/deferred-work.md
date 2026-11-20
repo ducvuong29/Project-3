@@ -412,3 +412,13 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-4b-refusal-baselines-b-thr-b-prompt.md`
   summary: Migrations 0010-0013 (pipeline_log, conversations/messages, eval_runs/results, stage_cache) were applied to the cloud Supabase DB from `develop` on 2026-11-19 (owner instruction), ahead of the deployed `main` code.
   evidence: The eval runner needs those tables; the schema ledger had 0001-0009 only. Additive tables, so the deployed API is unaffected; the next main deploy's migrate step will be a no-op for them.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4c-checker-sibling-exceptions.md`
+  summary: Under ground v4, unanswerable Dev item civ-un-003 is answered `fully` by a claim marked grounded that says the documents do not regulate the matter (V5b v3 refused it).
+  evidence: maybe-false, medium if true. The V5b v3 vs v4 run records show the change. Settle whether v4 wording or checker variance causes it by re-running ground v3 and v4 on the item several times.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4c-checker-sibling-exceptions.md`
+  summary: In enforce mode, a grounded sibling exception claim without an in-window citation is dropped by compose while the answer claim it covers (ground v4 sibling rule) is still shown without its exception.
+  evidence: maybe-false, medium if true. Not seen in the 22 answer flips of the 4.4c Dev runs. Settle by scanning V5b runs for answer claims grounded only via a sibling that compose dropped.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4c-checker-sibling-exceptions.md`
+  summary: Ground v4 lets an answer claim rely on a sibling exception's verdict produced in the same checker call, with no instruction to judge exception claims first.
+  evidence: maybe-false, medium if true. Settle by checking V5a v4 records for answer claims judged grounded via a sibling that the same call marked unsupported.
