@@ -64,19 +64,29 @@ def summarize(data: RunData, gold: Gold) -> dict[str, Any]:
     }
 
 
-def flips(old: RunData, new: RunData, gold: Gold) -> list[dict[str, Any]]:
-    """Claims present in both runs (same item, claim id, kind and text) whose verdict differs."""
+def flips(old: RunData, new: RunData, gold: Gold) -> dict[str, Any]:
+    """Claims present in both runs (same item, claim id, kind and text) whose verdict differs, plus coverage counts.
+
+    ``claims_only_in_old`` / ``claims_only_in_new`` / ``claims_changed_text`` count the claims that cannot be
+    compared (keyed by question id + claim id over answerable items), so the owner sees how much the flip list covers.
+    """
     before = {(i.question_id, c["claim_id"]): c for i, c in _answerable_claims(old, gold)}
-    out = []
-    for item, claim in _answerable_claims(new, gold):
-        prior = before.get((item.question_id, claim["claim_id"]))
-        if prior is None or (prior["kind"], prior["text"]) != (claim["kind"], claim["text"]):
+    after = {(i.question_id, c["claim_id"]): c for i, c in _answerable_claims(new, gold)}
+    flipped, changed = [], 0
+    for (qid, cid), claim in after.items():
+        prior = before.get((qid, cid))
+        if prior is None:
             continue
-        if prior["verdict"] != claim["verdict"]:
-            out.append({"question_id": item.question_id, "claim_id": claim["claim_id"], "kind": claim["kind"],
-                        "part_id": claim.get("part_id"), "old_verdict": prior["verdict"],
-                        "new_verdict": claim["verdict"], "text": claim["text"]})
-    return sorted(out, key=lambda r: (r["question_id"], r["claim_id"]))
+        if (prior["kind"], prior["text"]) != (claim["kind"], claim["text"]):
+            changed += 1
+        elif prior["verdict"] != claim["verdict"]:
+            flipped.append({"question_id": qid, "claim_id": cid, "kind": claim["kind"],
+                            "part_id": claim.get("part_id"), "old_verdict": prior["verdict"],
+                            "new_verdict": claim["verdict"], "text": claim["text"]})
+    return {"flipped_claims": sorted(flipped, key=lambda r: (r["question_id"], r["claim_id"])),
+            "claims_only_in_old": len(before.keys() - after.keys()),
+            "claims_only_in_new": len(after.keys() - before.keys()),
+            "claims_changed_text": changed}
 
 
 def _load_v5a_dev(run_id: str, runs_dir: Path) -> RunData:
@@ -92,7 +102,7 @@ def build(run_ids: list[str], runs_dir: Path, questions_dir: Path) -> dict[str, 
     payload: dict[str, Any] = {"tier": "dev", "rung": "V5a", "runs": [summarize(r, gold) for r in runs]}
     if len(runs) == 2:
         check_paired(runs[0], runs[1])
-        payload["flipped_claims"] = flips(runs[0], runs[1], gold)
+        payload.update(flips(runs[0], runs[1], gold))
     return payload
 
 

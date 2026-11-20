@@ -69,6 +69,7 @@ def test_counts_proxy_and_flips(tmp_path, capsys):
     assert old["probable_false_rejection_items"] == ["a1"]
     assert old["probable_false_rejections"] == {"a1": ["c1"]}  # c3 cites a non-gold article
     assert new["probable_false_rejection_claims"] == 0 and new["answer_claims_rejected"] == 1
+    assert (out["claims_only_in_old"], out["claims_only_in_new"], out["claims_changed_text"]) == (0, 0, 0)
     assert out["flipped_claims"] == [{"question_id": "a1", "claim_id": "c1", "kind": "answer", "part_id": "p1",
                                       "old_verdict": "unsupported", "new_verdict": "grounded", "text": "Quy tắc."}]
 
@@ -87,3 +88,15 @@ def test_wrong_run_exits_1_and_writes_nothing(tmp_path, capsys, rung, tier):
     assert cr.main([*base, "bad"]) == 1
     assert "wrong_run" in capsys.readouterr().err
     assert list(runs_dir.glob("checker-rejections-*")) == []
+
+
+def test_unmatched_claims_are_counted_not_flipped(tmp_path):
+    old = _run("old", [_result("a1", [_claim("c1", "answer", "unsupported", "Quy tắc."),
+                                      _claim("c2", "exception", "grounded", "Trừ X.")])])
+    new = _run("new", [_result("a1", [_claim("c1", "answer", "grounded", "Quy tắc khác."),
+                                      _claim("c4", "answer", "grounded", "Mới.")])])
+    base, runs_dir = _stage(tmp_path, old, new)
+    assert cr.main([*base, "old", "new"]) == 0
+    out = json.loads((runs_dir / "checker-rejections-2026-11-20.json").read_text(encoding="utf-8"))
+    assert (out["claims_only_in_old"], out["claims_only_in_new"], out["claims_changed_text"]) == (1, 1, 1)
+    assert out["flipped_claims"] == []

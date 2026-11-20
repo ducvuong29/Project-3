@@ -298,7 +298,7 @@ Dev only; the Test split never enters tuning. Sequence (same preconditions as ab
 
 Dev only. Measures what the Grounding Check changes: V5a (observe, drops nothing) against V5b (enforce) with the same drafts, once per `ground` prompt version, plus a false-rejection proxy. The old-prompt V5a run must be made before the prompt edit (stage cache, no LLM cost).
 
-1. Old prompt: `python eval/runner/runner.py run --tier dev --rung V5a --corpus-version <frozen> --sm2-override --stage-cache` (ground v3).
+1. Old prompt: `python eval/runner/runner.py run --tier dev --rung V5a --corpus-version <frozen> --sm2-override --stage-cache` (ground v3). Once v4 is committed, run this step from a checkout of the pre-v4 commit `93c861c` (e.g. `git worktree add`), starting the backend from that checkout; the stage cache lives in Supabase, so it still costs nothing.
 2. New prompt (ground v4): the same command for V5a, then for V5b (V5b replays the V5a verdicts).
 3. Compare each pair (V5a first): `cd eval && python -m metrics compare <v5a> <v5b>` for v3 and for v4 (SM-2, SM-C1, SM-11, SM-12 with 95% CIs). V5b-old against V5b-new is descriptive only.
 4. Proxy: `python eval/tools/checker_rejections.py <v5a_v3> <v5a_v4> --date $DATE` writes `eval/runs/checker-rejections-$DATE.json`: claim counts by kind and verdict on answerable items, probable false rejections (a rejected `answer` claim citing a gold article; a proxy for the owner to spot-check, not a grade) and the claims whose verdict flipped, with texts. Exit 1 `wrong_run` unless both runs are completed V5a Dev runs.
