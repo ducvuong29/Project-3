@@ -1,0 +1,8170 @@
+{
+ "run_id": "dev-V6_shadow-20261121T180906Z-d6184a22",
+ "source": "local Supabase pipeline_log.shadow_verdicts (2026-11-22)",
+ "items": [
+  {
+   "question_id": "alqac_0004",
+   "request_id": "0b559554-c8c6-4c5f-8885-cc491dad4493",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0008",
+   "request_id": "75473184-f117-4264-9b3f-0258fb718d76",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0014",
+   "request_id": "bc411da1-ab4a-49ef-b6b5-e375830f5c3f",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "9b520a58-2b77-51d5-a8c7-debed96c65ee"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f22fb481-6c91-58bb-9ae2-626511812995"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0026",
+   "request_id": "46d4e29f-dc3f-4ccc-902a-602e329893e4",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0027",
+   "request_id": "356a434e-10fa-4bfe-95cf-a920b264628f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0029",
+   "request_id": "e42d33c4-cccb-40d1-ae99-0a8c14772cba",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0033",
+   "request_id": "d54356a3-1d23-4214-9a3e-cdd68e1e8019",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0034",
+   "request_id": "b5da99bc-e870-452d-8e1c-87fddacc95c3",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0036",
+   "request_id": "6770af66-8fad-4bdc-af2c-50db197053ae",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0042",
+   "request_id": "166a54d3-2162-4815-9e40-44af82286931",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0045",
+   "request_id": "e7fedae7-9072-45c8-b1af-4f897271decc",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0047",
+   "request_id": "62dddb0e-cecc-4535-978b-fd5c3741e0fb",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0048",
+   "request_id": "9d160e45-0274-4b47-b2af-dba4e6eb1db8",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0050",
+   "request_id": "229bb48b-b6ef-4d3c-a1ae-c36812650e54",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0051",
+   "request_id": "fbf355f9-0861-4302-8c57-05ac3a06e4e3",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0052",
+   "request_id": "8292eb49-9e46-42fb-8d1e-5e8a5505c7b2",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0056",
+   "request_id": "136e26ea-a0ae-46ce-a7c4-67bba8604dc6",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0057",
+   "request_id": "61f5a73e-d1d2-437d-9a00-3a7299b9563e",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0065",
+   "request_id": "a22b8f20-ff8a-4ddb-9670-13acc48e0369",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0067",
+   "request_id": "6b9e7599-d6ea-4818-995c-1f34de460445",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0071",
+   "request_id": "68fcc697-ce74-4571-bf1e-d4a97847f6b5",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0074",
+   "request_id": "979bae20-cab3-4498-853f-284255b62a16",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0076",
+   "request_id": "509e84f2-ba2c-4882-9562-538c6788432f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0078",
+   "request_id": "b18170c1-0a9e-45c4-bdfa-e7bfee27fbde",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0079",
+   "request_id": "c2b2028f-19c7-4ff7-9020-2dd2aa6b0539",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0080",
+   "request_id": "f4ffc0a3-2684-466e-b0e4-b5d296945121",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0084",
+   "request_id": "5fdd060e-c399-4814-b056-6143cf51d952",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0097",
+   "request_id": "17022a30-3f65-4154-bd16-9127bb06e93f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0105",
+   "request_id": "65cde223-25e6-408b-b5e2-62a97eabe029",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0107",
+   "request_id": "0e8686ae-266a-480e-b071-9c58c18a07ba",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "469695d3-0983-5680-9d3b-8cc23da1950d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "22041504-cad0-5280-a345-b4252fa82b4b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "0d1fc3a0-ae11-5fb3-83fe-0333cf3fd241"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0112",
+   "request_id": "f748f568-dca0-4f90-b8ea-edf450271890",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0120",
+   "request_id": "c50b8706-453f-4e84-be81-af56c36012b9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "469695d3-0983-5680-9d3b-8cc23da1950d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "22041504-cad0-5280-a345-b4252fa82b4b"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0121",
+   "request_id": "63cea088-38e0-4814-90de-c004d38f8a19",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0123",
+   "request_id": "554d38db-973c-4b56-9abd-ffe1c01ad9d8",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0130",
+   "request_id": "7c0bc3c9-d513-493e-83f5-7bc6a79cb3aa",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0132",
+   "request_id": "eccf43bd-472a-47d5-8673-f4a5b857aef6",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0141",
+   "request_id": "269d0023-f09e-4190-90a8-7a51349c66f7",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0145",
+   "request_id": "8ac1cb44-40a3-4dba-a035-02abf60eb44f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0147",
+   "request_id": "4e999337-ce36-4394-bd5d-b2047ab00d07",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0149",
+   "request_id": "ed2819b1-2f8a-4e57-98f7-e8b2c5d3b828",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0150",
+   "request_id": "ae673a46-6ff7-4de3-b47f-ad720ec8c95c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0154",
+   "request_id": "a8ace56e-c016-45fe-952d-06e96e945fb8",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f3ff03cf-eee2-5b9c-80b4-f9d8f5a79c90"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "f3ff03cf-eee2-5b9c-80b4-f9d8f5a79c90"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "f3ff03cf-eee2-5b9c-80b4-f9d8f5a79c90"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "4cf76596-3c4b-5040-8ead-e0a8a9681f22"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "4cf76596-3c4b-5040-8ead-e0a8a9681f22"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "76c9554f-b22f-5c9a-aa1f-74db4fa66ec8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "85b19cd0-0a73-5d59-9c75-88c7dbc6d736"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "85b19cd0-0a73-5d59-9c75-88c7dbc6d736"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0156",
+   "request_id": "9c695797-1d04-45f1-8bd4-86a84915e6aa",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0163",
+   "request_id": "e4d32c9d-ab49-43fb-bd49-dc00920d81a2",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0169",
+   "request_id": "9ef57778-45ba-43fd-8e95-6c5eac647c4e",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0170",
+   "request_id": "f8a48911-0203-4414-9984-350389324d23",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0183",
+   "request_id": "bdacdc52-62b1-46c7-a420-d020b63d1b62",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0184",
+   "request_id": "3a661344-04ef-4cd4-aa6d-9c558c1a3cfa",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0187",
+   "request_id": "6b838e89-82e1-47d2-b8d4-fb324b44571d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0189",
+   "request_id": "688e7b04-af42-4989-a66d-2c757dd568be",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0201",
+   "request_id": "a8ab1c0f-d4cd-4e37-bc16-ea99118a798c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d4c6eb85-0dad-5fac-a507-35efe4f781c1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d4c6eb85-0dad-5fac-a507-35efe4f781c1"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0203",
+   "request_id": "f53cecb6-30ce-478c-86f0-37f69da30977",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0204",
+   "request_id": "5addcc4d-3414-4b82-b8db-3cfaf139e973",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0207",
+   "request_id": "44cec0c5-97e8-4d66-832d-eabcf3c3e2f2",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0209",
+   "request_id": "5776dcec-60dc-46d9-a4c1-3cd8bd17140a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0210",
+   "request_id": "7f67ef96-5f94-4888-8ce5-54105232832c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0214",
+   "request_id": "3e3831af-f15f-4896-8614-05550c8e1df3",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "b223c568-f0c2-55db-824c-d15ca95f7475"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "b223c568-f0c2-55db-824c-d15ca95f7475"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0217",
+   "request_id": "a5629f2d-b274-4742-846a-4e72624c1350",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0220",
+   "request_id": "7b2d93c6-2fbb-4325-9c97-98aee26d0597",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0222",
+   "request_id": "ca5b4731-7e67-4fc9-a657-8a2bc5407396",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d6dd8937-71be-54ec-a52c-600704f50c10"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0223",
+   "request_id": "f8d9654b-f9b3-4fbc-86f7-57108574e0c2",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0225",
+   "request_id": "aa571381-6666-476e-a3d0-5e6ca172491f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0233",
+   "request_id": "2fa59aa4-06ee-4727-8231-e2128ffa5f04",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0235",
+   "request_id": "8f99a432-c87e-4f1e-8c34-411d65750e0a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0242",
+   "request_id": "c5e1efc8-04fe-4bbc-94c2-2264a9868f4d",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0243",
+   "request_id": "49d0554d-c513-44b5-80d7-da39b08f9184",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0244",
+   "request_id": "a5fa2da1-41fc-4f44-b1d5-91f1e3e6a4f7",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0245",
+   "request_id": "0343dfcc-c131-4fbb-9f95-c8452dddbd25",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "babc2251-bf77-59c5-b168-26cdccc533ef"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0249",
+   "request_id": "fc245167-37f4-4775-ac5f-2cd3d430b650",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0250",
+   "request_id": "e60e8681-4b30-4a9f-a38b-2f66a443bb72",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "dee7dd91-5c0c-5ecf-bbf3-15bed1c30f57"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0254",
+   "request_id": "2f258607-b8c6-40ff-8634-d0f7575a943c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d8de2237-cb48-5626-b2ef-8e2be6aea1af"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0257",
+   "request_id": "c1c71c9c-2b47-4049-ae4b-f1a8ac9a9f5c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0261",
+   "request_id": "4109ea01-8306-428a-b6be-b515267dffdf",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0263",
+   "request_id": "7610d506-fd68-410f-b38d-d807d42703f3",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0265",
+   "request_id": "d930f5c2-ac56-41fc-8079-86fef67da853",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "b51b479c-e754-5b07-9a53-cf994096d977"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "b51b479c-e754-5b07-9a53-cf994096d977"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0266",
+   "request_id": "d4ed1127-31e1-4a6a-b662-0410200bcdca",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0287",
+   "request_id": "81282f1f-180f-4703-ba13-633427384e19",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "43aa921b-41be-5f72-acdd-cf98544da3f1"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0291",
+   "request_id": "8d81a16c-1c97-43a2-9ca0-d260dd12ee2b",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a6f5a253-0abd-5b39-b5e7-f8a215b8395d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "a6f5a253-0abd-5b39-b5e7-f8a215b8395d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "a6f5a253-0abd-5b39-b5e7-f8a215b8395d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "a6f5a253-0abd-5b39-b5e7-f8a215b8395d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "a6f5a253-0abd-5b39-b5e7-f8a215b8395d"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0293",
+   "request_id": "7e51d315-0583-43dd-b69f-4522089f5871",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0297",
+   "request_id": "e54b4284-bb76-4952-b81b-9b12ef56781e",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0298",
+   "request_id": "b07520de-f91c-42e0-b737-3837250e95ae",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0301",
+   "request_id": "13f4d50c-96b9-444e-b445-49f5221efcf3",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "70b75f01-4e27-537b-ab02-1aee67daefdf"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "70b75f01-4e27-537b-ab02-1aee67daefdf"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "70b75f01-4e27-537b-ab02-1aee67daefdf"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "70b75f01-4e27-537b-ab02-1aee67daefdf"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "70b75f01-4e27-537b-ab02-1aee67daefdf"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0307",
+   "request_id": "db533337-73ee-4494-a774-116d7f967165",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0313",
+   "request_id": "31d91298-eaff-475d-8cb0-931a324b1f0d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0314",
+   "request_id": "649dd561-324b-4815-bd4a-872d5b5fd52f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0316",
+   "request_id": "04f97a94-2895-4395-b3cc-571feaf2e731",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0322",
+   "request_id": "28489819-c570-42ab-bacc-de5e570cd096",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "3b9956bd-0825-5d9f-9690-3f98dd0c106c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "3b9956bd-0825-5d9f-9690-3f98dd0c106c"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0332",
+   "request_id": "b5e605a1-76d1-4c14-a32c-73b6193409a5",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0335",
+   "request_id": "2cda9df0-28b8-44f8-ab1f-7936f527e5ba",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0338",
+   "request_id": "5b263958-3d4e-4c49-a6f0-de625c61a9ab",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "5a5679ca-e490-51cf-8905-d196e55585c8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "5a5679ca-e490-51cf-8905-d196e55585c8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0346",
+   "request_id": "23ec01da-e805-492e-ace2-d621a515f00e",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0347",
+   "request_id": "c7dbdb0b-d0c9-4e77-a58a-74187c776e6d",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "16e22920-6f86-5082-90da-7971d757d2e6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "16e22920-6f86-5082-90da-7971d757d2e6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "16e22920-6f86-5082-90da-7971d757d2e6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0348",
+   "request_id": "6b92ff0a-527d-4885-a01f-c851c100c8ee",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0352",
+   "request_id": "bd1191cb-1bed-4eea-bd49-6f0dd92de7dd",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0353",
+   "request_id": "bc2151db-2230-4d55-8540-a72609bdb608",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0361",
+   "request_id": "6a0dba7e-388b-4877-a5c1-669c7ce56c0a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0364",
+   "request_id": "0218ee8d-473c-43f0-8054-daeec174cd3a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0370",
+   "request_id": "24fbd511-8ec8-4cbe-86fb-087040a1bf1a",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d6dd8937-71be-54ec-a52c-600704f50c10"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0371",
+   "request_id": "376b25b0-ea0a-4c7b-8b41-9ba883e61ad4",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0372",
+   "request_id": "0dbba11a-facb-4547-9833-376f8abf5bf5",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0373",
+   "request_id": "a44a2dd7-b7ec-40ab-8ef9-8cefe2057afb",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0376",
+   "request_id": "2e8d9c6e-81c2-4b17-a773-b9c1ef33d537",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0378",
+   "request_id": "ae1bde5f-4673-4939-b025-13da37f22667",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0379",
+   "request_id": "c94486c8-be5c-49cf-ba69-dd3c8e767c14",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "06f61730-6c8e-5648-89b9-14b519ae1c89"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0380",
+   "request_id": "4e781c2d-986c-41ab-9042-b2fb68dbb79e",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0381",
+   "request_id": "b675605f-5eca-46d8-8db5-02476333e42b",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0383",
+   "request_id": "cf603715-d559-4f1f-9dbb-15b6e97c9f76",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c5",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c6",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c7",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c8",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c9",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c10",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c11",
+     "support_ids": [
+      "326c6316-ea21-5415-8e46-481f512d93b6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c12",
+     "support_ids": [
+      "326c6316-ea21-5415-8e46-481f512d93b6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c13",
+     "support_ids": [
+      "0acdebc3-6aa7-5965-a4c0-3f4bcee970d4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c14",
+     "support_ids": [
+      "0acdebc3-6aa7-5965-a4c0-3f4bcee970d4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c15",
+     "support_ids": [
+      "92b5f1f8-6e35-5c3a-80e3-3cc829725c2a"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0393",
+   "request_id": "a7c85dd7-3dde-4a80-805c-ae51f28687a7",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0394",
+   "request_id": "d22d6d56-d04b-4276-90c0-7f57b6ac62d4",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0398",
+   "request_id": "3feaa2ce-f8f4-452b-a76d-cca2ebc5ace0",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0399",
+   "request_id": "c9dddb8f-4fa7-4ff2-aafa-b5004712d472",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0402",
+   "request_id": "60b6faee-6ace-4118-8df3-554cd42f3438",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0405",
+   "request_id": "8c8e1895-866e-493c-ba94-4f1245fa411b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0406",
+   "request_id": "d4b89f08-1daf-4c63-aff9-af2298c593a6",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0407",
+   "request_id": "a4c97e1c-32ad-4fed-b8bf-f772ec866393",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0421",
+   "request_id": "68c8c905-47d7-4c8d-abb9-69d3be748431",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0422",
+   "request_id": "63f829f9-c3ec-4ff3-a37a-d8abf4368dee",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0425",
+   "request_id": "231c8be8-81c0-4c17-99ca-9dc4ffa09bdd",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0429",
+   "request_id": "214cfa49-ffab-4306-b8d4-c3e737521a30",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0433",
+   "request_id": "5d334fda-8be5-442d-ae11-d8e8f19e5920",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "8ccac363-059c-5967-823b-f05c54dce678"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "9136e25d-4fe9-57a8-9103-29a4b9508f01"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "9136e25d-4fe9-57a8-9103-29a4b9508f01"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "0a3cf0da-26e2-5f5b-b71b-021876a8d8bc"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0439",
+   "request_id": "0a268401-2962-4825-94fc-82d46a79d856",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a623e987-3e4a-5bd5-9698-30c45723f048"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a623e987-3e4a-5bd5-9698-30c45723f048"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "f0f7eb51-86ac-554e-951b-b7a3d49468b2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0440",
+   "request_id": "e89c4f3d-21a3-4b7b-8f8e-ece6b23453dc",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0443",
+   "request_id": "8bd9b988-ff38-4d30-a0eb-9e50239ff0f6",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0444",
+   "request_id": "c2b81d29-b3f7-4d4e-b4a2-e42462bb3f0d",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "092d0fb5-db1f-5ebc-ae6d-3eff80787f16"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "092d0fb5-db1f-5ebc-ae6d-3eff80787f16"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0445",
+   "request_id": "a178bf3c-f0cc-4af7-9b5a-9a8bb2275539",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0446",
+   "request_id": "e2e47fbe-27a3-45b6-ae84-4c12cf71f8cd",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ba98844a-0d14-507a-ab30-23344bdbc88c"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0451",
+   "request_id": "acaabd03-4e96-4c25-a8de-cdff55664163",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "3119e2f8-d0ff-5ff8-8dd6-13fdab62382b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0455",
+   "request_id": "aa4d0e28-6211-4ec5-a666-73b6cf674b5c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d6dd8937-71be-54ec-a52c-600704f50c10"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d6dd8937-71be-54ec-a52c-600704f50c10"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0459",
+   "request_id": "b99b2b5f-1056-4220-a561-fa71f22a3754",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0460",
+   "request_id": "f74f6a96-1b8f-47c2-a7c5-f175ea424a24",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0466",
+   "request_id": "cf30d41f-5328-4ef5-9ea9-87fcac3bd619",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0467",
+   "request_id": "7488452e-ea3f-4c61-a788-3f97a91d0738",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0468",
+   "request_id": "ef28840a-f091-440c-b22f-0485cd64cb31",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0469",
+   "request_id": "a1692ba9-43e1-4933-a275-f6923fc9912c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0472",
+   "request_id": "d6998cde-45a2-4d08-b281-5f160dabe8cf",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0473",
+   "request_id": "0615c003-ee04-4bf3-af47-f04545feed91",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0481",
+   "request_id": "34ba2546-b4e1-4a17-8c5f-7bc388ca36bb",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0484",
+   "request_id": "2db01542-d843-432e-8197-87c2277ba872",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "7a96c8f5-db44-5d29-b2ab-bd329864d240"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7a96c8f5-db44-5d29-b2ab-bd329864d240"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "d80b2b2a-759c-5c11-963f-2e3e83eab12b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "d80b2b2a-759c-5c11-963f-2e3e83eab12b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0485",
+   "request_id": "31a6c9b8-f8bb-4384-9fa9-8eb3108e47ea",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "5e82279f-9105-5851-9aee-6bb87dcb5f15"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0486",
+   "request_id": "db09e845-e6a5-4904-ad6b-1ae9504a8ff7",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "babc2251-bf77-59c5-b168-26cdccc533ef"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0487",
+   "request_id": "60ab7850-7cf2-477d-a829-761948697b8d",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "76c9554f-b22f-5c9a-aa1f-74db4fa66ec8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "76c9554f-b22f-5c9a-aa1f-74db4fa66ec8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0499",
+   "request_id": "6ac6233e-0e7e-49c6-8ad7-02fe5e51b0d3",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "6fb51e95-327e-55a8-92a2-7eb468991e55"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0501",
+   "request_id": "e66cdb20-d779-4e8d-badb-5e84a5504d98",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0502",
+   "request_id": "38e3d417-2daa-4954-8526-2caf918d2894",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "b223c568-f0c2-55db-824c-d15ca95f7475"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0505",
+   "request_id": "62076e93-bb87-4516-8aa5-3edc19b958f7",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "feafb7c9-782b-54fe-b4a4-089807808012"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "feafb7c9-782b-54fe-b4a4-089807808012"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0509",
+   "request_id": "ad07e284-d530-4680-8701-f56eabe48c12",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "1d8a2331-ffbd-54f6-bd51-cf421e8ce6b3"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "1d8a2331-ffbd-54f6-bd51-cf421e8ce6b3"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "d9fe6ea7-9251-50f3-9904-61d39c63cf4d"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0510",
+   "request_id": "0cb50699-c61b-46cb-8bec-355c3e106889",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "1d8a2331-ffbd-54f6-bd51-cf421e8ce6b3"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d7f22b22-cc69-5cce-bf62-716067d8867e"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0515",
+   "request_id": "21423ee7-ce53-411d-b9d5-ff7dec80c7f5",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "2f0962f6-e632-5fef-97ba-dc3b25779c11"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0516",
+   "request_id": "7d680bc0-67b2-48c4-917d-fcd99a73e738",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "af184648-55ac-52ab-a13f-3e52b77af38f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0522",
+   "request_id": "afb906a4-d785-4ebc-b95f-562b0ed7ba8f",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "ed861545-7b7f-5eb7-8da7-7332c1d566a3"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0524",
+   "request_id": "8c1c6b36-1772-41d4-9d82-e3af54e63932",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d5d19f0b-bbad-5097-8e5b-8501902560fb"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0525",
+   "request_id": "6d67cb39-b81b-4093-a944-ffbada74dc86",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "4af806d9-b0ec-55e2-93c9-519a59a553af"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "0692895b-111b-595e-b664-ce4ccb3fa63b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "0692895b-111b-595e-b664-ce4ccb3fa63b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "0692895b-111b-595e-b664-ce4ccb3fa63b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0526",
+   "request_id": "0df5320f-de0a-4520-b8a3-7b1f79f2e29d",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "8239a477-5d7c-56ff-9f9b-dfc2603c22e5"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "8239a477-5d7c-56ff-9f9b-dfc2603c22e5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0527",
+   "request_id": "e365fe41-f2ac-43af-9406-bfa38618ea7b",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "69a47af9-cadf-5a76-958b-d9aa05e20b80"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0528",
+   "request_id": "1fe9acb8-95ca-4628-aecf-2bcff45d0feb",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "e6e78d8a-8df3-52a6-b26b-9e4857065777"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0536",
+   "request_id": "15fbb200-df87-463e-a46c-1472d90bb398",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "5b37fb8e-4daa-580a-b375-542dff8e04c1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "554effa9-0c69-55e1-8b35-54d651566a9a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "554effa9-0c69-55e1-8b35-54d651566a9a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "0be49613-3854-5c43-88b9-44a61e5a6475"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "5b37fb8e-4daa-580a-b375-542dff8e04c1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "5b37fb8e-4daa-580a-b375-542dff8e04c1"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0538",
+   "request_id": "458a7216-44fb-4640-b340-2478c4e8b496",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb4a9f0c-0d76-50d1-b0b0-2e8402a17797"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "c8440586-0974-529b-aa59-8c875ca7fe7d"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0539",
+   "request_id": "f1dd56be-df5e-4201-8773-5ab501f3bd8b",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ccd86970-598e-5336-80ab-bfe7853c1839"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ccd86970-598e-5336-80ab-bfe7853c1839"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0541",
+   "request_id": "122d63d4-89cc-4ec0-bfc0-05430b60e3bb",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "6bdef46e-b4e2-529f-9a91-3a4e7fb1ad36"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0542",
+   "request_id": "205f1945-0fc6-4989-ad86-b111f52dbbe3",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0760",
+   "request_id": "dd5aec64-ae73-4d25-a87a-2c6cd02ddaa6",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0761",
+   "request_id": "9476fe32-87d6-443f-9771-56f9bd866be3",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0762",
+   "request_id": "d99f8f01-b650-4cff-8ba3-31b29d54e9b0",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0768",
+   "request_id": "ad2923d2-18a6-45c9-a136-05c41a766f14",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0769",
+   "request_id": "18d41df2-408b-4bde-bbe6-72e61c9c8e8b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0771",
+   "request_id": "014e1d0f-6699-4fa4-a26e-725914c6f660",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0772",
+   "request_id": "d2b3696a-c3aa-48c9-a26a-51ec342a1897",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0773",
+   "request_id": "5f4391fc-cfca-48a4-8b41-d852153a367f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0781",
+   "request_id": "4b5cb8da-ddc5-4498-8106-b1939e4318e3",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0782",
+   "request_id": "4c70bec1-3bca-4941-af68-0ca369bb5dba",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0788",
+   "request_id": "9da847d1-d9cd-4e5c-9c2c-92449a52f846",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0791",
+   "request_id": "0e092819-c53e-4824-a5dd-def2be2c2926",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0795",
+   "request_id": "79c31332-ecaa-4a93-bfdb-56d8ad3d5fce",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0804",
+   "request_id": "f3f371a1-68ad-4f67-8769-c6704ec38076",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0806",
+   "request_id": "cf593a00-f126-4a71-ace4-6819f00eecf0",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0912",
+   "request_id": "185f6daf-ce13-403d-8f83-68f7396061a3",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0916",
+   "request_id": "149b9f87-a628-4a65-9cb0-d2171ba0bf6b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0920",
+   "request_id": "b37b8b33-0923-41d1-8b6f-c0e150a9174c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0923",
+   "request_id": "0e1a71e6-6290-480f-ae40-26f8ea4824a0",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0927",
+   "request_id": "305983c0-effe-49e1-9212-cb9ee40bd734",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0929",
+   "request_id": "e628bd9e-bfa4-4acd-8e1b-1b3e40cc7482",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0930",
+   "request_id": "01e42397-20b4-4e1b-ab84-b00e01d476b4",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0931",
+   "request_id": "3e6407e0-f266-4769-b85a-b4754fd4459f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0932",
+   "request_id": "44492418-4308-4016-a149-86cc36709d26",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0936",
+   "request_id": "ed9ede3c-5bca-4610-9d2b-e1d31765ae1f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0937",
+   "request_id": "3a1ad454-812b-4fda-8fd8-98b5234cdfe7",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0938",
+   "request_id": "580c32d3-d19c-4080-8584-68ea2dac426e",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0941",
+   "request_id": "bdb21234-a855-494d-a0ac-6eb4e2431b3c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0948",
+   "request_id": "432821f7-b660-4b9b-8e18-029f9008f055",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0950",
+   "request_id": "b9a60282-98a9-4597-afe8-1a2058caedbe",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0951",
+   "request_id": "3e8c8738-8668-43f8-a2f1-78f4197528da",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0952",
+   "request_id": "977cb9a4-2398-4b82-b9a7-acfd77db251d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0953",
+   "request_id": "4f2e532d-6067-444e-82e5-d32a4c96addb",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0978",
+   "request_id": "3f456d35-1daa-4a4e-805b-4a5958f2c7d2",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0979",
+   "request_id": "3af25923-9956-4b2a-96e7-2aefe0d54c9f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0980",
+   "request_id": "e02cfc04-40c6-437c-bbab-da6dee942862",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_0994",
+   "request_id": "748ddfc4-55c0-4acf-9b29-9c1ab02928f9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "c2eee211-ebf6-53dd-add9-4b10d2d9e85c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d0fd0ef9-e44d-5448-b6db-94425dbea773"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "d0fd0ef9-e44d-5448-b6db-94425dbea773"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "d0fd0ef9-e44d-5448-b6db-94425dbea773"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "c2eee211-ebf6-53dd-add9-4b10d2d9e85c"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0997",
+   "request_id": "26eb1ba1-5e70-40f6-bd2e-c3924f81ee0e",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d0fd0ef9-e44d-5448-b6db-94425dbea773"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_0998",
+   "request_id": "1009b39f-cfc6-48ad-b32e-e67ca061e363",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d0fd0ef9-e44d-5448-b6db-94425dbea773"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d0fd0ef9-e44d-5448-b6db-94425dbea773"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "d0fd0ef9-e44d-5448-b6db-94425dbea773"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1006",
+   "request_id": "934c546e-9eef-4c06-ae03-0b8133e96d0a",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "9eb989f9-1061-5242-b050-75ebb74e5a30"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "9eb989f9-1061-5242-b050-75ebb74e5a30"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1013",
+   "request_id": "af42369a-b994-4778-a2e7-cacd51e482eb",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "3f0d12c5-3d61-5b57-8215-0a17e29203a4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "3f0d12c5-3d61-5b57-8215-0a17e29203a4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "3f0d12c5-3d61-5b57-8215-0a17e29203a4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "3f0d12c5-3d61-5b57-8215-0a17e29203a4"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1016",
+   "request_id": "fd3a1b21-fc39-465b-be5f-7dc1678e5f53",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "b3459175-0e90-5265-ad56-5eb62fdad9b2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "b3459175-0e90-5265-ad56-5eb62fdad9b2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1021",
+   "request_id": "548a558b-3d03-4ef7-876d-1c2916ffbcc7",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d6f79327-47eb-5ba7-af5c-4ae8dd7f05ed"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7e9f9f4d-823b-5bf8-979b-2dd532aae256"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "7e9f9f4d-823b-5bf8-979b-2dd532aae256"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "86690ffe-7d8f-5f6d-9441-3e25c67430a5"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "86690ffe-7d8f-5f6d-9441-3e25c67430a5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1022",
+   "request_id": "67560703-33ef-43a5-96ca-00c2e814ec4f",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f791adf7-1d9f-5865-b59d-83250f8d660f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1025",
+   "request_id": "a1dde1ca-ee65-49b6-8469-03fbaad51718",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1027",
+   "request_id": "3bce220b-959e-4e84-a008-dd0ccf6fde5c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1033",
+   "request_id": "ffc471c8-f814-4b0d-a4ee-bc243e9e91a9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "b80cb5d5-0fd9-5a70-89dc-306c3decacb6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1034",
+   "request_id": "ec3e284c-8a49-4f24-8acf-a00d3ca346ef",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "deb3433c-d905-55c2-9349-030ef4be59a7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "deb3433c-d905-55c2-9349-030ef4be59a7"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1035",
+   "request_id": "13cd4782-a140-41d4-88d4-2cceecd90608",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1036",
+   "request_id": "87ab0498-4a8a-42a3-aa59-fe5827355adb",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1037",
+   "request_id": "74b1c923-e096-40fe-836b-632ecaeed2b9",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1038",
+   "request_id": "fc48058c-af6f-46e8-aad6-70524319cd5f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1039",
+   "request_id": "209586e7-439c-48d2-a2da-7e1f6e45b202",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1040",
+   "request_id": "8399adf3-649e-460e-b3bd-28289eb2bd8f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1041",
+   "request_id": "ef232b1c-cb8e-4637-b3f1-334caef8d3c1",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1058",
+   "request_id": "53f14d26-74ed-4e85-81f4-b5fe82e8ab3b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1059",
+   "request_id": "c7076953-a972-47e3-858c-825a274a26dc",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1068",
+   "request_id": "ede5247a-fc88-47b4-a208-643b7811eadd",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1074",
+   "request_id": "bf03c268-7f91-4354-8df9-d7cea29ccf75",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1075",
+   "request_id": "45511fdc-5acd-4911-97b8-98ed272a032d",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "866b9ba6-906d-57f8-a3bf-2ac93e9e24ab"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1076",
+   "request_id": "890b7105-bf48-4409-9cd9-1ade8a5b60a5",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "dee7dd91-5c0c-5ecf-bbf3-15bed1c30f57"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "dee7dd91-5c0c-5ecf-bbf3-15bed1c30f57"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1078",
+   "request_id": "cdfd6c44-cb8f-4a1c-bc0f-e618fa5cacc5",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1079",
+   "request_id": "74fcc5c2-a17f-400a-8a8d-3f86fcd66160",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1080",
+   "request_id": "e93d1681-37fc-42f0-8830-ccb5ede0d936",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1085",
+   "request_id": "eae618c5-7f51-459e-8147-4b9c6b375035",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1086",
+   "request_id": "d3d4c3ac-bbaf-4727-a3da-3fc1cc7103fa",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1087",
+   "request_id": "075c58a0-4654-41ed-a1e8-d0ed4bc540db",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1088",
+   "request_id": "0c66a48e-4c4a-42a2-8250-6dba33d1efae",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1089",
+   "request_id": "b2151065-e763-4e02-baa2-7dd778696017",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "326c6316-ea21-5415-8e46-481f512d93b6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1090",
+   "request_id": "b1635034-a7c2-42cd-a5f8-6495266a91ce",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1091",
+   "request_id": "f7f09ca4-82f3-41d3-863e-e33415259905",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1092",
+   "request_id": "daa219b2-f6e6-47dd-88eb-433e4d14cda2",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a4b9f245-4dc0-571f-b2db-1cacf8d3f3ca"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1093",
+   "request_id": "4de2a4a5-1bcd-4731-9a9d-6b5a132c7ddc",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "0acdebc3-6aa7-5965-a4c0-3f4bcee970d4"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1109",
+   "request_id": "5b5a9840-7fcd-4583-be62-3cbb1d5a9bc9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "7d259d24-bb81-573b-8f5e-f83a4fd0333f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1112",
+   "request_id": "678e3f76-b49e-4961-95b0-87b16406272c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb3c0aa5-e59a-5a52-bfa6-c4e61ab5d467"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1113",
+   "request_id": "34e5d6d1-2428-48f6-87a5-4fdf9e5a9855",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb3c0aa5-e59a-5a52-bfa6-c4e61ab5d467"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1114",
+   "request_id": "e9234944-8de7-4274-8a40-93287b14b5bb",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb3c0aa5-e59a-5a52-bfa6-c4e61ab5d467"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1127",
+   "request_id": "8a472b27-6a9d-44e6-b4e5-c0318d7e0fda",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "53ec7be7-dd14-5bf5-ab4a-b1d626a22cd7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2e6881c1-7ce1-5c07-9531-bc0762939800"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1128",
+   "request_id": "aaa649b4-25c7-4628-95e9-90e928339dc9",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "53ec7be7-dd14-5bf5-ab4a-b1d626a22cd7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2e6881c1-7ce1-5c07-9531-bc0762939800"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "dc106d7f-8db2-59dc-bd0e-5b1f819ae378"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1129",
+   "request_id": "aa14bc47-7e31-4359-83c1-c51a55b8d4c3",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "53ec7be7-dd14-5bf5-ab4a-b1d626a22cd7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2e6881c1-7ce1-5c07-9531-bc0762939800"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1130",
+   "request_id": "caa7b757-fa56-4b34-a308-9d021f6ddbf8",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "53ec7be7-dd14-5bf5-ab4a-b1d626a22cd7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2e6881c1-7ce1-5c07-9531-bc0762939800"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "2e6881c1-7ce1-5c07-9531-bc0762939800"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1142",
+   "request_id": "e54223cd-2b15-4601-ac1e-532c9caad50c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1143",
+   "request_id": "a501efb5-bb39-45bb-80be-b676689bb016",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1144",
+   "request_id": "cba2f2fd-afb9-4b7f-930a-8bb46b634292",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1145",
+   "request_id": "ded91cb8-0bbb-4a42-b8c4-da06bbfdcdb5",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "64e1b171-b9c1-58c1-b97a-15145326968f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1146",
+   "request_id": "b8d22906-9064-40d3-9f87-b9315e5630de",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "6bdef46e-b4e2-529f-9a91-3a4e7fb1ad36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "6bdef46e-b4e2-529f-9a91-3a4e7fb1ad36"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1147",
+   "request_id": "7d1662df-aca7-4d9b-9a35-a4593d7519b9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "6bdef46e-b4e2-529f-9a91-3a4e7fb1ad36"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1153",
+   "request_id": "c2e3c02f-abc2-4f9a-bc6c-c19ae8e3181c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "c297b110-2944-576e-a7e2-8bbe47183a4f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1155",
+   "request_id": "2c504368-1a52-489d-9972-bba2ed2d5249",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1168",
+   "request_id": "e27b875e-2f4a-4aa0-ad30-a650b9f92708",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1169",
+   "request_id": "a5fd5cf4-3910-48d7-9410-0daf44ce2868",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1170",
+   "request_id": "5ae855b0-220e-47c9-983e-593a0af0c1c4",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1171",
+   "request_id": "7b706b14-39be-46c8-af63-bbf729a623d8",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1172",
+   "request_id": "d88e6d45-896d-4d2c-b61b-d420ebc52caa",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1174",
+   "request_id": "77d1d6d2-a5e3-4137-85dd-67cbf6579a1d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1175",
+   "request_id": "b1771881-de30-4aec-b097-4694c77a2f1f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1183",
+   "request_id": "41109605-fa06-41d8-9778-120c79072033",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1184",
+   "request_id": "7182ee72-08b0-42d5-8198-f605432b2af1",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1196",
+   "request_id": "57fbdc01-92ca-4967-9495-b98ef9445004",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1197",
+   "request_id": "4a17af5a-0453-4661-9266-57c16b63611e",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1198",
+   "request_id": "788e6240-5506-4b33-8781-977787ed218e",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1203",
+   "request_id": "4ed3be7e-44ad-4947-a3fe-a1ee63fb6a8c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1204",
+   "request_id": "77767f7a-ae32-4d17-baac-db8b46697086",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1205",
+   "request_id": "d7dfdd6e-f8ad-473e-8e1a-099b74f17cac",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1208",
+   "request_id": "5d1dea69-9085-4ed1-a002-f8590fe2d673",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1215",
+   "request_id": "4998a07a-5d37-484a-b874-a7589a796f98",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1216",
+   "request_id": "0181cea5-37aa-4e25-a395-8d509652a302",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1218",
+   "request_id": "cc548332-be23-4095-9b0b-e5f37f6263e8",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1226",
+   "request_id": "247789bf-7ca5-4fb0-bb8d-db13ce4ab1d7",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1227",
+   "request_id": "9f7c193f-4dbe-4f20-8e80-4a20586fea64",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1228",
+   "request_id": "94bf1303-e5b8-4aa1-933f-ae68ed056c45",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1229",
+   "request_id": "fbce887a-a4b1-463f-9b85-6dc550c46cc5",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1230",
+   "request_id": "2272d6ba-1eb8-4c72-abf2-c7ff2bb93e23",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1231",
+   "request_id": "14183c26-1a9d-4400-ac0b-8e639786a823",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1232",
+   "request_id": "870de39e-5f39-4c10-9280-0aadeee64ddc",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1233",
+   "request_id": "1ad12272-3958-41b2-9ef7-8e8da5f4d0ec",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1235",
+   "request_id": "10baa34b-c7ef-4115-a75a-c1b80e8b7331",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1236",
+   "request_id": "d5bb673d-0edf-4d65-9e75-e66a144062b6",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1237",
+   "request_id": "33854854-644c-49b8-9a03-11e8ceda6c8c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1238",
+   "request_id": "b36851be-70dc-419a-a4d1-7f32100a1284",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1239",
+   "request_id": "10262815-b649-4e73-ade5-35e8a8d5930d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1240",
+   "request_id": "b7ddba49-67d7-4f21-8900-92040eeccaac",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1253",
+   "request_id": "e7dc7a04-dacb-4024-b6a2-49f2f350e4f2",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1254",
+   "request_id": "0bf8bbd5-34a5-4b12-a41e-bcd67393f395",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1255",
+   "request_id": "8176dcbd-fe48-4450-9f5b-4d31cc7f255c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1256",
+   "request_id": "d2bb5fdf-9206-4df7-b32b-3d3532fd54e3",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1257",
+   "request_id": "5f5811fe-c43b-485a-a631-efda6dd32123",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1263",
+   "request_id": "225483e2-c87b-4f1d-8aae-72ca9d721ddf",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1264",
+   "request_id": "e87b97fc-8002-4008-9e41-2c363544b376",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1265",
+   "request_id": "d167241a-f9f5-49f5-bfa9-c1dc6284c4a5",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1266",
+   "request_id": "2338f2d1-199b-4251-97b7-59f4772111e2",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1283",
+   "request_id": "28198987-3f1b-4b72-ac08-af92ae61a502",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1284",
+   "request_id": "019b9722-924f-4d74-9037-eac74bceb1e1",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1285",
+   "request_id": "86db6871-5764-4428-b2b1-4766b3b249b6",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1286",
+   "request_id": "97214176-07ec-4189-b68e-e52e8bf7eb6c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1287",
+   "request_id": "594eb590-28dd-4ebd-9ac3-f6eaf3ea81e1",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1288",
+   "request_id": "9edd4f99-61b8-41fd-8ca8-d2a32654c19c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1289",
+   "request_id": "c2a7909a-6c1c-46d5-8c7d-f95d657a70da",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1299",
+   "request_id": "e5eb5e52-5c8e-4d84-9c27-52b782c8df66",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1300",
+   "request_id": "f9f48b5d-810f-4dba-8401-5104ff3baa14",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1301",
+   "request_id": "0ad45457-4257-4bed-a7b4-b7713c743f3d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1302",
+   "request_id": "d84b0ca4-877f-429e-b06f-513a62ff55bb",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1314",
+   "request_id": "70d3a7c2-b5e7-4eae-b8b9-9e9b3980ef9b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1323",
+   "request_id": "4f51a8ea-2a7f-4795-8fa7-1706f3c29da9",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1324",
+   "request_id": "3d4f6b13-192d-411e-b946-692abaf907af",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1325",
+   "request_id": "8f93896c-6032-4d3c-af08-7e5b83d66ee3",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1326",
+   "request_id": "9bb6c47e-5fc8-4da8-9b4e-978b0258b461",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1331",
+   "request_id": "0532bc92-d1ec-4218-9d39-0fe35083b459",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1332",
+   "request_id": "27cab91b-19be-44db-aefa-7f058eaac61b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1333",
+   "request_id": "681c20f7-3fce-4784-80da-9efcc36f7913",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1334",
+   "request_id": "7de46044-f91a-4626-862f-39bae7a13f6d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1335",
+   "request_id": "e18424fe-2b8a-4194-9acd-3a9df4eaa9fa",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1336",
+   "request_id": "75aa707d-f02f-47fd-8dda-f4b5602653be",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1341",
+   "request_id": "2d464481-8ee6-4727-8c5c-1d0a6625d69c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1342",
+   "request_id": "c578af53-d438-4e44-b1c9-b0c1a84e82ef",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "alqac_1356",
+   "request_id": "19c5dc64-e094-42f2-b4e3-dff1745a31e7",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "76c9554f-b22f-5c9a-aa1f-74db4fa66ec8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "76c9554f-b22f-5c9a-aa1f-74db4fa66ec8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1357",
+   "request_id": "723d6f6c-39f5-4c34-a80e-b2b8d0367189",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "76c9554f-b22f-5c9a-aa1f-74db4fa66ec8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "76c9554f-b22f-5c9a-aa1f-74db4fa66ec8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1360",
+   "request_id": "1d4f82fb-73d3-4d28-8b44-86e8a51bd9cf",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "107ca877-f286-504f-b0ad-6f210c4af2e6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1361",
+   "request_id": "225dc5a5-a813-44b6-83ab-13247b6b1e6a",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "107ca877-f286-504f-b0ad-6f210c4af2e6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1362",
+   "request_id": "f899038d-ce16-40b1-a840-d97d1e9fcae9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "80952370-e058-58c9-8252-5de31ef8dbb8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1363",
+   "request_id": "9d8c2b39-893c-45c0-bee6-26609bda3df4",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ddae0c11-0f49-572c-9c0b-aceca25ae761"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ddae0c11-0f49-572c-9c0b-aceca25ae761"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1364",
+   "request_id": "460e75bb-4a0c-40ed-9d66-b7ffca6fd5c6",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ddae0c11-0f49-572c-9c0b-aceca25ae761"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ddae0c11-0f49-572c-9c0b-aceca25ae761"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1368",
+   "request_id": "392112fc-ea2b-44b9-9309-145674b3051e",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d9fe6ea7-9251-50f3-9904-61d39c63cf4d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d9fe6ea7-9251-50f3-9904-61d39c63cf4d"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1369",
+   "request_id": "eab91ada-7bef-4f3c-8bd9-a83d66f7f679",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "c95e0278-2fb0-5033-91ba-03f1ee61b472"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "c95e0278-2fb0-5033-91ba-03f1ee61b472"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1377",
+   "request_id": "e7e41b6a-e02f-42b2-9fa0-e8cec717c00b",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "7edbb881-b716-52ca-895a-01da1ab0bb2c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7edbb881-b716-52ca-895a-01da1ab0bb2c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "7edbb881-b716-52ca-895a-01da1ab0bb2c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "1898a27e-9178-5c2e-942d-32319ca61eca"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "7ea7c98b-fe65-5af7-a4a4-85c8cc7b979a"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1385",
+   "request_id": "b8d96733-806e-42cd-b5f4-a54f936a88cd",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "080d239e-f9d7-57bf-a290-ea278e1b4850"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "080d239e-f9d7-57bf-a290-ea278e1b4850"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1387",
+   "request_id": "11ce4740-22f7-4459-bf5f-c6431408e636",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "449b972b-7e3b-5933-8894-f8901c25fa19"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "449b972b-7e3b-5933-8894-f8901c25fa19"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1388",
+   "request_id": "80cf6a4f-0c17-4095-a5e7-faa6ebe356a0",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1389",
+   "request_id": "2bf79ef5-9e49-4045-b9f6-b52c9582668e",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1391",
+   "request_id": "30461219-5446-4f58-805b-33de5bcf50eb",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c10",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c11",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1392",
+   "request_id": "4f93aa8e-f20c-40d6-aa6e-d70cfd407df3",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "848875c0-334c-50a4-a649-c3db2d5019ec"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1393",
+   "request_id": "25c2e428-617f-4906-a95b-b6cdbdb3a900",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1394",
+   "request_id": "55e39cba-026e-4b38-bf85-7138196cf2d8",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f62e4eeb-e129-5f73-98ab-a442416d87da"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f62e4eeb-e129-5f73-98ab-a442416d87da"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "f62e4eeb-e129-5f73-98ab-a442416d87da"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "f62e4eeb-e129-5f73-98ab-a442416d87da"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "f62e4eeb-e129-5f73-98ab-a442416d87da"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "f62e4eeb-e129-5f73-98ab-a442416d87da"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "f62e4eeb-e129-5f73-98ab-a442416d87da"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "f62e4eeb-e129-5f73-98ab-a442416d87da"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1396",
+   "request_id": "cdeafe56-6fcf-4c71-8027-8e2caa0680b3",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1397",
+   "request_id": "ab7ad9cb-cac6-4ca9-bd9f-d628d33ac2b4",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1398",
+   "request_id": "6a5182e4-bbd1-44a4-8ffe-a1b28e8ddd06",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1400",
+   "request_id": "c49c2dec-10ca-4727-84bf-41868547435d",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "8a13374b-6f26-572e-a6cf-a367da45da1b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "8a13374b-6f26-572e-a6cf-a367da45da1b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1401",
+   "request_id": "141f58f8-d6c2-461e-943d-2339d05ed4c2",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "8a13374b-6f26-572e-a6cf-a367da45da1b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "8a13374b-6f26-572e-a6cf-a367da45da1b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1402",
+   "request_id": "d074f4a4-dfd8-4da5-9498-27adec1928ad",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "5c4ff007-ea62-58b4-a8c2-c438d35146b5"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "5c4ff007-ea62-58b4-a8c2-c438d35146b5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1403",
+   "request_id": "6ad9ff2b-6a14-4718-bbb2-fe0d102650da",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "5c4ff007-ea62-58b4-a8c2-c438d35146b5"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "5c4ff007-ea62-58b4-a8c2-c438d35146b5"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "5c4ff007-ea62-58b4-a8c2-c438d35146b5"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "5c4ff007-ea62-58b4-a8c2-c438d35146b5"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "5c4ff007-ea62-58b4-a8c2-c438d35146b5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1404",
+   "request_id": "2a5f6109-68ea-4a30-bd1f-66d7dcb11a59",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "1e3026d1-d106-5837-a7a6-7fb40f057269"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "1e3026d1-d106-5837-a7a6-7fb40f057269"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "1e3026d1-d106-5837-a7a6-7fb40f057269"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "a064c999-fb2f-5c5e-beab-18fbdd100f8e"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "a064c999-fb2f-5c5e-beab-18fbdd100f8e"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "b3ec5317-3c9f-5218-8122-e784833b764f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "alqac_1410",
+   "request_id": "e925cd1e-7dcf-4c3c-bc55-8f7991544875",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-cmp-004",
+   "request_id": "f0316f9d-d1fb-43ec-a89f-c72eabdc3b45",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ba98844a-0d14-507a-ab30-23344bdbc88c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "1c82ce7a-ff7c-5188-be5c-90435197888c"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-cmp-008",
+   "request_id": "09aec0f4-4cdc-4196-8607-cdbbb04b72e2",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "8e9c770d-aad3-5bf3-9297-8411c42e87ea"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-cmp-009",
+   "request_id": "70470ef6-d567-4dc1-bb10-4a8e96cf0d24",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "5d11ddf1-cf88-5152-900a-183e994cf45b"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "5d11ddf1-cf88-5152-900a-183e994cf45b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "5d11ddf1-cf88-5152-900a-183e994cf45b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-cmp-010",
+   "request_id": "6a0b0859-42f0-43ca-9c08-ffa4a7721edc",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "c93d0626-8ead-581c-8d9c-75e5e9d786b9"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "c93d0626-8ead-581c-8d9c-75e5e9d786b9"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-cmp-011",
+   "request_id": "9615f1b9-4488-4fef-af9a-4da6cf4e3c00",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-cmp-014",
+   "request_id": "674c7b1d-ba4e-4ddc-8822-eac2fa5fd450",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "761259f7-ab3b-52ed-bafe-7b36c428aba1"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "b52b68b4-3e4f-5d4f-929d-4834985e0f98"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "761259f7-ab3b-52ed-bafe-7b36c428aba1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "b52b68b4-3e4f-5d4f-929d-4834985e0f98"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv02#1",
+   "request_id": "45eac6e4-93b4-429c-b69f-f5dc4963a7bd",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv02#2",
+   "request_id": "772dffdb-7bf2-4f3d-a3f4-1adc2ab8b2e4",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "9eb989f9-1061-5242-b050-75ebb74e5a30"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "9eb989f9-1061-5242-b050-75ebb74e5a30"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "9eb989f9-1061-5242-b050-75ebb74e5a30"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "9eb989f9-1061-5242-b050-75ebb74e5a30"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv02#3",
+   "request_id": "dd804808-2214-48fd-aa7e-167a7e5a6e03",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "30b9a2ad-497f-5f3a-b54e-34a85e90f1a7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "30b9a2ad-497f-5f3a-b54e-34a85e90f1a7"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": [
+      "30b9a2ad-497f-5f3a-b54e-34a85e90f1a7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "30b9a2ad-497f-5f3a-b54e-34a85e90f1a7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "66b69978-6249-5527-9546-2054d8fcce26"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "67bd3cd9-ec1d-55ad-b832-39ceb6800a46"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "67bd3cd9-ec1d-55ad-b832-39ceb6800a46"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "30b9a2ad-497f-5f3a-b54e-34a85e90f1a7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "30b9a2ad-497f-5f3a-b54e-34a85e90f1a7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c10",
+     "support_ids": [
+      "30b9a2ad-497f-5f3a-b54e-34a85e90f1a7"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv06#1",
+   "request_id": "2aee8d8a-8485-4412-96fe-a56522f7aa03",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f794550b-67e0-5b51-943d-c5c801d8e493"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f794550b-67e0-5b51-943d-c5c801d8e493"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "3b1eb19e-4410-5b25-98df-a477bf4476b1"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv06#2",
+   "request_id": "8dbb364b-4534-41f9-bf0d-a90614ed93b1",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ae396b1c-7a06-5adf-bba5-8a0329340c22"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv07#1",
+   "request_id": "8d432cf7-51b9-4f4a-a018-e1ea597c4e22",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "3796197f-7e19-500f-bafd-d9a7970826f0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv07#2",
+   "request_id": "bdc62b60-2339-4a23-8dd2-2564bc0c6f6b",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "1e76d23e-94e8-5e70-9aef-edd0f6c1d2c7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "deb3433c-d905-55c2-9349-030ef4be59a7"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv07#3",
+   "request_id": "d7658147-32a1-4cf4-843d-ba2aa6523abf",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv07#4",
+   "request_id": "ce65c985-494a-4eea-bdc4-3aa7aef3b3e4",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv08#1",
+   "request_id": "49272a6e-0153-4a68-b38e-86595a6db388",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "e8a8337b-4493-5af8-9e5f-e00b16537111"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "e8a8337b-4493-5af8-9e5f-e00b16537111"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "b646df26-2eae-51bf-80ec-ec4aeef74be5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv08#2",
+   "request_id": "795b9876-a698-4966-af60-993e7c8693f4",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "5d11ddf1-cf88-5152-900a-183e994cf45b"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "5d11ddf1-cf88-5152-900a-183e994cf45b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "5d11ddf1-cf88-5152-900a-183e994cf45b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv08#3",
+   "request_id": "bc54ef73-f79d-4985-80f5-424332772518",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv10#1",
+   "request_id": "5913c3b0-d448-4005-bcdc-49029c2b5915",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "73f2a4d2-aac3-57e2-b902-2340a2a23fe4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "73f2a4d2-aac3-57e2-b902-2340a2a23fe4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c10",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c11",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c12",
+     "support_ids": [
+      "73f2a4d2-aac3-57e2-b902-2340a2a23fe4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c13",
+     "support_ids": [
+      "73f2a4d2-aac3-57e2-b902-2340a2a23fe4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c14",
+     "support_ids": [
+      "c95e0278-2fb0-5033-91ba-03f1ee61b472"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c15",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-conv10#2",
+   "request_id": "9b2e1c23-eee8-4277-a4bc-41acba47017c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "7e9f9f4d-823b-5bf8-979b-2dd532aae256"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7e9f9f4d-823b-5bf8-979b-2dd532aae256"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-003",
+   "request_id": "0665dbc1-f027-443e-8fe2-26e1b8797b4a",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-010",
+   "request_id": "a79ab1d3-167f-42ad-988a-57ed5e6d56d9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "080d239e-f9d7-57bf-a290-ea278e1b4850"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "6f6ce69d-0ca2-5b37-b221-aeceeb35a97a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "07347625-e8ed-567f-92ed-4e80e7236abd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "90ff58cd-1a5e-577b-b0f7-70225dedd6af"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "080d239e-f9d7-57bf-a290-ea278e1b4850"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "080d239e-f9d7-57bf-a290-ea278e1b4850"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "07347625-e8ed-567f-92ed-4e80e7236abd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-013",
+   "request_id": "14d9b4f6-abbc-42d5-b20d-c3e07d917e31",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "421fe8bb-b5cc-5bcb-8703-9971cba4563c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "cbc9c64a-792c-5311-9052-2af4af9e5221"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "b4b91430-587b-5226-b830-ad9dc6043f62"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "421fe8bb-b5cc-5bcb-8703-9971cba4563c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "421fe8bb-b5cc-5bcb-8703-9971cba4563c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "421fe8bb-b5cc-5bcb-8703-9971cba4563c"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-014",
+   "request_id": "542c0773-f96d-4b31-bcef-faa82eda8f0c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-015",
+   "request_id": "d4ca79d9-b5a8-446a-b95c-60202d3e5ea0",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "3796197f-7e19-500f-bafd-d9a7970826f0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-016",
+   "request_id": "b76228e2-4f40-4de5-9a21-ec40654ab087",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-017",
+   "request_id": "2b62bb2c-cec9-41ed-a754-61f0e2d56cb6",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a11b10c4-8ef7-54d4-a3ea-4aecb6da892e"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-018",
+   "request_id": "84b082a9-c6d8-4f6e-941f-1857f79b3901",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-020",
+   "request_id": "123ffed1-dc68-4c6f-b3a3-30747dcf5a18",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d6f79327-47eb-5ba7-af5c-4ae8dd7f05ed"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-023",
+   "request_id": "eede02a4-1a15-4825-99fa-fb222f6ba497",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "450cfb12-d3a8-57a1-afa4-8c71b6304c3f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "450cfb12-d3a8-57a1-afa4-8c71b6304c3f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "73f2a4d2-aac3-57e2-b902-2340a2a23fe4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "73f2a4d2-aac3-57e2-b902-2340a2a23fe4"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-035",
+   "request_id": "d6b875fe-ea5e-4bca-83f1-200892ab9cec",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "1c82ce7a-ff7c-5188-be5c-90435197888c"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-038",
+   "request_id": "8dba10a9-3632-4f69-99f8-9c7ce4d7e7ff",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a623e987-3e4a-5bd5-9698-30c45723f048",
+      "f0f7eb51-86ac-554e-951b-b7a3d49468b2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a623e987-3e4a-5bd5-9698-30c45723f048",
+      "f0f7eb51-86ac-554e-951b-b7a3d49468b2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ev-039",
+   "request_id": "db5862f0-c508-4d20-89f2-11bda6fe06f0",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c5",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c6",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c8",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c10",
+     "support_ids": [
+      "b4aa3b9d-db5e-54cc-9346-621367aef1b1"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c11",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c12",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-un-003",
+   "request_id": "c6140b67-3726-4892-919b-a677c4a1fcef",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-005",
+   "request_id": "b4a0b955-bc00-4bd0-baf3-f47be9d0dbe6",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-007",
+   "request_id": "baf09a12-81e3-4fee-b7f4-97783e16d59f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-010",
+   "request_id": "92259b31-8eee-4fe6-91a1-69d4f879d50f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-017",
+   "request_id": "88569788-64e5-4c15-bc59-7f116d539f93",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-019",
+   "request_id": "1ba58552-3589-482c-baa7-cfa655f405ec",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-020",
+   "request_id": "06b427e3-8bca-4cf4-bf76-5fe71960a39a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-023",
+   "request_id": "2277af63-b9a8-42c7-9b20-7b0bf4716b86",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-024",
+   "request_id": "a8989466-2b9f-44f0-9458-a4685309ac24",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "8061cb54-53e4-5358-9fae-f12083c0e885"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "8061cb54-53e4-5358-9fae-f12083c0e885"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-un-027",
+   "request_id": "ae3455f1-0f47-4563-8f0e-0c2a8657793c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-031",
+   "request_id": "08f8b73e-637a-4df1-ae47-b79e092e7834",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-033",
+   "request_id": "dadfe8d1-4c56-4464-84f8-0e6fef5bbfd9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-un-035",
+   "request_id": "7672ef2c-9c8b-491f-bfe1-17920922f5eb",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-038",
+   "request_id": "4bf26098-c9e5-4438-8b9d-352590d88ce1",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-un-039",
+   "request_id": "d0828eca-210e-4f44-b198-a867784f9827",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "civ-ver-004",
+   "request_id": "2b37d078-be53-4142-96cf-e6cf4ddb0509",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d6f79327-47eb-5ba7-af5c-4ae8dd7f05ed"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ver-005",
+   "request_id": "01c6c3eb-6fc8-4eaf-97c7-665c6fbc59d9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "af0d1dac-0e0a-56cf-b594-2c369862d018"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "af0d1dac-0e0a-56cf-b594-2c369862d018"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ver-006",
+   "request_id": "a0bb18ca-7e12-4740-8b4f-c8a8162d0325",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d8de2237-cb48-5626-b2ef-8e2be6aea1af"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d8de2237-cb48-5626-b2ef-8e2be6aea1af"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "d8de2237-cb48-5626-b2ef-8e2be6aea1af"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "d8de2237-cb48-5626-b2ef-8e2be6aea1af"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ver-013",
+   "request_id": "390174f4-6b50-4493-ada0-c28e0cfd8688",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ver-014",
+   "request_id": "43341bad-3336-4e61-ae36-7d666cc9ae8c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "7cad6558-0532-57ba-bb69-38dfe635d6c7"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "civ-ver-015",
+   "request_id": "3c9c2aaa-2cad-4a4d-aaf5-3b953e5d7ee3",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "6463ca80-c7f3-5127-a02f-888dd4f639e4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "6463ca80-c7f3-5127-a02f-888dd4f639e4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "6463ca80-c7f3-5127-a02f-888dd4f639e4"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "e1-001",
+   "request_id": "e5b8ccfa-19e1-479d-a9b3-5daf4aa84e4f",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "6d708d25-4c2c-5b3a-8dde-0dd4cf4b572f"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "c22737cc-8255-5ea5-a94d-d684672cfeb5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "e1-002",
+   "request_id": "d13fd121-e656-4a86-9a82-b1ae2ea206e8",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ea29bc4e-04f2-58d0-8977-772d3444d846"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "12ef4a75-4f8e-52a1-8931-4132252a5516"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "12ef4a75-4f8e-52a1-8931-4132252a5516",
+      "ea29bc4e-04f2-58d0-8977-772d3444d846"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "12ef4a75-4f8e-52a1-8931-4132252a5516"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "ea29bc4e-04f2-58d0-8977-772d3444d846"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "12ef4a75-4f8e-52a1-8931-4132252a5516"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "ea29bc4e-04f2-58d0-8977-772d3444d846"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "e1-003",
+   "request_id": "31c883cc-7898-4e14-917a-c3f313b36913",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "cb99003f-dd90-53fa-a4f7-65dc69be7b25"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "cb99003f-dd90-53fa-a4f7-65dc69be7b25"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "cb99003f-dd90-53fa-a4f7-65dc69be7b25"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "cb99003f-dd90-53fa-a4f7-65dc69be7b25"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "e1-005",
+   "request_id": "f2732deb-c028-4eed-b0fd-fdd8426f4754",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "2fa2380b-2795-56de-8030-e63564b483f1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2fa2380b-2795-56de-8030-e63564b483f1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "2fa2380b-2795-56de-8030-e63564b483f1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "2fa2380b-2795-56de-8030-e63564b483f1"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "e1-007",
+   "request_id": "1c889c1f-12a8-40d4-86a5-042c86b0b708",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "554effa9-0c69-55e1-8b35-54d651566a9a"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "554effa9-0c69-55e1-8b35-54d651566a9a"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c6",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "554effa9-0c69-55e1-8b35-54d651566a9a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "554effa9-0c69-55e1-8b35-54d651566a9a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c10",
+     "support_ids": [
+      "d2543520-f804-5c43-9fbc-95e0e5fa34bd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c11",
+     "support_ids": [
+      "d2543520-f804-5c43-9fbc-95e0e5fa34bd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "e2-004",
+   "request_id": "df26b6b3-33d5-4dea-8901-52cf35ffa189",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ae396b1c-7a06-5adf-bba5-8a0329340c22",
+      "7f4cbfca-716d-5f40-85f5-4d0c32abc404"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "881ba606-b111-5f52-8e33-f88e70d28050"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "7f4cbfca-716d-5f40-85f5-4d0c32abc404"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c6",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "ae396b1c-7a06-5adf-bba5-8a0329340c22"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "a064c999-fb2f-5c5e-beab-18fbdd100f8e"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "b3ec5317-3c9f-5218-8122-e784833b764f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "sup-003",
+   "request_id": "249fb5b6-b73f-4cfe-98c1-dbbffc562567",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "sup-004",
+   "request_id": "623aaab0-24d3-4a62-b96a-bb4e98aa7547",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "sup-016",
+   "request_id": "da308809-60c8-4695-9d62-05caf2089a25",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "sup-020",
+   "request_id": "9d3949e8-d8e6-48ff-8de3-07b49c578693",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "sup-025",
+   "request_id": "ae07499c-83c0-4737-99bf-46989e0869fe",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "sup-026",
+   "request_id": "5d277b27-a92d-4ee9-b119-1f8b6eb02847",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "sup-029",
+   "request_id": "def21149-aafa-4efc-82fc-e05a96586f9d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "sup-conv1#2",
+   "request_id": "c4ab9e8d-4049-498d-af11-ace88f4535dc",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "sup-conv1#3",
+   "request_id": "310bd722-bde3-4247-90a2-973fe2552aa7",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "tbl-003",
+   "request_id": "45e1b1b2-ef70-443b-b2eb-d6f83c728ddc",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "tbl-004",
+   "request_id": "08d8ec34-fdba-43df-b9b6-3d53e1e3b9ae",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "tbl-007",
+   "request_id": "d3a9048f-b368-45fd-a1fb-b0c46efd0a77",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cmp-002",
+   "request_id": "03b43910-61b9-4182-851b-69a9dbdc2543",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cmp-009",
+   "request_id": "8ea58cf3-c7d6-45ff-be12-c89396ed9153",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-007",
+   "request_id": "8095238c-25fd-4f15-a419-d068671b2201",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-008",
+   "request_id": "4dc0a973-4ecb-432d-b8c0-920e5727177a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-010",
+   "request_id": "20f8a71a-10ca-43ee-b5db-c79102ddf78c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-013",
+   "request_id": "6fd98265-ca2b-4d98-8687-828c015e5541",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-014",
+   "request_id": "7f8c73cd-2636-4a2e-9648-1120d6bb6b47",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-015",
+   "request_id": "51d63074-a61e-41e3-9649-b97384313a0c",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-016",
+   "request_id": "09b17b3f-3473-4be5-9d22-6d0553696f60",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-018",
+   "request_id": "d6aedebd-ba2c-4fa2-8b59-613276be702d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-020",
+   "request_id": "3998ac4c-6e4a-4eb6-8a85-37523c521327",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-027",
+   "request_id": "76ad0c71-d1f6-4ace-b073-a8611d6f5a6b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-034",
+   "request_id": "67673c31-924b-4820-b45b-8f0626706909",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-036",
+   "request_id": "8bca0931-bffd-4221-b55b-6a339e333d91",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-cov-039",
+   "request_id": "da53a6d8-419f-44b1-9c67-825ae72ece78",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-exc-002",
+   "request_id": "5f449a12-0be5-4734-99bc-ffbc1e9a65f1",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-exc-007",
+   "request_id": "21f55999-c67b-4d88-926f-b0ac55db8a73",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-exc-008",
+   "request_id": "afcbc7d6-dc96-4766-b7f5-c612f273b77a",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "dee7dd91-5c0c-5ecf-bbf3-15bed1c30f57"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "7ce6bc58-ff7e-58bf-8c70-484bb64982d7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "7ce6bc58-ff7e-58bf-8c70-484bb64982d7"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c5",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c6",
+     "support_ids": []
+    }
+   ]
+  },
+  {
+   "question_id": "v2-exc-010",
+   "request_id": "3b48a5fa-767c-4349-a792-0a48e1445ede",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-001",
+   "request_id": "0e702a55-c1db-4fbc-ace5-f9d60ef7ab71",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-003",
+   "request_id": "45acc08c-374a-4842-9fe3-faffd1e00842",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-011",
+   "request_id": "4a304b94-abbd-484e-9aab-6d949c71c763",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-012",
+   "request_id": "f0139b42-ccdd-4b91-9df3-a5b5deb2cf8d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-015",
+   "request_id": "075cdd42-28bd-4e19-b9e5-eb516bfc57ba",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-016",
+   "request_id": "0a028da3-76ea-440a-87f4-b4c75aa51f9a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-017",
+   "request_id": "b5e02bae-912d-4052-bdda-507b24838c6b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-018",
+   "request_id": "8b2024b1-6a45-4d28-9aa7-dd3b4ec0dc7a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-021",
+   "request_id": "a3eac44e-6ddb-41ca-9450-3286a1f901f2",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-023",
+   "request_id": "f7ed3f57-22f4-4344-a705-8acc5163bd3b",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-par-028",
+   "request_id": "754b5e34-fa54-4f14-9a4a-825e24eef3fe",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "5bec2981-8cb8-5005-bfd2-9714acc0bcde"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "01d943df-8df2-5835-a0af-d0e1f585fbf0"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-par-029",
+   "request_id": "232073e8-473c-4914-8178-6e2430e0a49e",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-002",
+   "request_id": "08a37dcd-eb41-417e-b3db-558a2f09dbd2",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-005",
+   "request_id": "db19876d-4b52-4b67-915a-4eb87c95b6d5",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "080d239e-f9d7-57bf-a290-ea278e1b4850"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "6f6ce69d-0ca2-5b37-b221-aeceeb35a97a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "07347625-e8ed-567f-92ed-4e80e7236abd"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "080d239e-f9d7-57bf-a290-ea278e1b4850"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "82ee6c6a-ddf0-5fc0-92b2-c80b69607013"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-007",
+   "request_id": "bca3d8bb-c8ed-4cb2-885b-90e46a43e48c",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-008",
+   "request_id": "29c3f59b-93bf-47cc-99d5-696a24031881",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "7336830d-2497-5c5e-a0f7-533f18c062f6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-009",
+   "request_id": "659a963b-8e73-4fbf-9169-f3cae812ea46",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "f8a1bdd5-7c1b-5da2-a888-439fdbcd1774"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-011",
+   "request_id": "b1f4634e-8437-4d79-bc9d-88966f8be24f",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d6f79327-47eb-5ba7-af5c-4ae8dd7f05ed"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-021",
+   "request_id": "2912f8b5-e67c-49f2-a37e-b5d8a80e1897",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "a623e987-3e4a-5bd5-9698-30c45723f048",
+      "f0f7eb51-86ac-554e-951b-b7a3d49468b2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a623e987-3e4a-5bd5-9698-30c45723f048",
+      "f0f7eb51-86ac-554e-951b-b7a3d49468b2"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-026",
+   "request_id": "6c91fa6a-cd53-4e37-9b73-2aceb4ebf2fa",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ba98844a-0d14-507a-ab30-23344bdbc88c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "1c82ce7a-ff7c-5188-be5c-90435197888c"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-029",
+   "request_id": "7dae068a-ef9a-46f6-b133-8b7794d3f0b1",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "bb0857ec-d66c-51cb-ad8d-488eee4e3ee2"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "8e9c770d-aad3-5bf3-9297-8411c42e87ea"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-030",
+   "request_id": "171940a9-164c-4a26-84e8-5830e2231f99",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "c93d0626-8ead-581c-8d9c-75e5e9d786b9"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-para-036",
+   "request_id": "de466345-5ea9-44b0-95b0-57f0f6ef959e",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-para-037",
+   "request_id": "23a605d0-2c02-461d-a6d2-5f95673e41fd",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-para-040",
+   "request_id": "ec68fdeb-9473-4cf6-9494-0a5089319d43",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-para-047",
+   "request_id": "25c241cd-83a4-4388-8696-76e4f59eb605",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-para-050",
+   "request_id": "e8622fa2-7007-412b-9989-38126277ba57",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-para-051",
+   "request_id": "f387edc1-ca53-445c-a8a2-9ecfe6a667cf",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-para-058",
+   "request_id": "943fe86e-372e-4e8b-a05b-9086fdb10816",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-para-059",
+   "request_id": "192fcfbe-a5f4-4513-817d-dbea559f2625",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-001",
+   "request_id": "612ab3db-1d43-4be9-a350-366b2855b7ea",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-002",
+   "request_id": "4b22600b-1dd8-4c23-b4b1-9897650077c4",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-009",
+   "request_id": "03262d35-f5fe-471e-93c4-f9cad68a1433",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-011",
+   "request_id": "12010419-32af-4263-98e8-9795bf00f05d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-012",
+   "request_id": "e45a84f5-696e-4f12-8124-e26d1f781268",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-013",
+   "request_id": "bb0526c7-55b9-4103-a9ba-51db0562c06d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-014",
+   "request_id": "2c417b96-1a81-4641-933b-7d0e5a0b7e39",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-023",
+   "request_id": "d7800f59-d8ae-48bf-a6bf-ec65b98717d9",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-025",
+   "request_id": "acc29b65-ab8c-4c45-9bd9-30a30e4dd06d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-026",
+   "request_id": "746a94b7-5066-4d7a-a1d6-7aad341d0ac4",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-027",
+   "request_id": "acffb7ea-33a1-4e5b-99f7-452ea39f111a",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-029",
+   "request_id": "aff5fa06-be72-4263-be51-c2753061e98d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-034",
+   "request_id": "4c584c7e-1e62-4381-8c96-608e70a986a1",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-037",
+   "request_id": "68553d96-516e-402c-b3a8-0c1d64af510e",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-un-040",
+   "request_id": "46ffbcf6-48ef-45e8-937c-f88ea45485df",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-ver-004",
+   "request_id": "e72f3a79-3e21-4da3-a005-156082022a7d",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-ver-005",
+   "request_id": "ce5067cb-daf8-4293-9b8f-91773b5f064f",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-ver-010",
+   "request_id": "c97d4f68-6275-4d78-ab50-a3351b74b638",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "83a555c9-0999-5b40-aed9-ef77c3ebd189"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "83a555c9-0999-5b40-aed9-ef77c3ebd189"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "v2-ver-012",
+   "request_id": "657a6075-b431-441f-81a2-0b61536241c4",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-ver-013",
+   "request_id": "5f2e0dce-2797-4675-8934-e656239d6247",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-ver-017",
+   "request_id": "57033e16-0d96-4ae6-b26c-ecfcb17670a9",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "v2-ver-020",
+   "request_id": "c6f7b780-da6f-4316-b802-9561ad25d175",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "w1-un-fp-01",
+   "request_id": "c851db69-b5d3-4af7-b00c-b68cf20824be",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "w1-un-fp-07",
+   "request_id": "76e375d4-3347-4d5d-b8ee-62ee5e9d2cb9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f3ca943e-4912-5f3a-a136-ab5f47c88090"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "f3ca943e-4912-5f3a-a136-ab5f47c88090"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "f3ca943e-4912-5f3a-a136-ab5f47c88090"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "f3ca943e-4912-5f3a-a136-ab5f47c88090"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "f3ca943e-4912-5f3a-a136-ab5f47c88090"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w1-un-fp-08",
+   "request_id": "cfa09813-0112-4061-91f2-4149a4461390",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ba98844a-0d14-507a-ab30-23344bdbc88c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ba98844a-0d14-507a-ab30-23344bdbc88c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "abb8c957-709c-527f-bb19-e493cb70b046"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "ba98844a-0d14-507a-ab30-23344bdbc88c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "abb8c957-709c-527f-bb19-e493cb70b046"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w1-un-mt-04",
+   "request_id": "a7c08602-f4bd-4049-8a07-e61ead19006e",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "16e22920-6f86-5082-90da-7971d757d2e6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "16e22920-6f86-5082-90da-7971d757d2e6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w1-un-nm-03",
+   "request_id": "956eb52a-10f8-43c1-a1ab-9647accb2fd9",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "8e6773d9-c917-56e7-9fb2-7244cdbeb7d5"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "8e6773d9-c917-56e7-9fb2-7244cdbeb7d5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w1-un-nm-10",
+   "request_id": "56f72be9-f6f5-42a6-8b6b-7803caadcf17",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "w1-un-nm-12",
+   "request_id": "f8e535f2-6462-439a-89c6-6020cc5c9a15",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "0afe1e3e-4d88-526c-acd4-6a0915efa388"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "0afe1e3e-4d88-526c-acd4-6a0915efa388"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "0afe1e3e-4d88-526c-acd4-6a0915efa388"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "0afe1e3e-4d88-526c-acd4-6a0915efa388"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "0afe1e3e-4d88-526c-acd4-6a0915efa388"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "0afe1e3e-4d88-526c-acd4-6a0915efa388"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "0afe1e3e-4d88-526c-acd4-6a0915efa388"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "343b5ca9-f0ac-53a0-adc6-25a404ffa3f5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w1-un-os-03",
+   "request_id": "4a32eb36-c5ea-45c0-a579-ae5de964d3d7",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "w1-un-os-05",
+   "request_id": "576813bd-de79-4fa7-8b16-3c12062ff919",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "w1-un-os-06",
+   "request_id": "071b98b5-1bb0-491d-afa2-08e12ead1f1b",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "86d173a4-0621-51be-b59b-5541d362a696"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "a28fbd41-a37e-5653-8c2b-f824d7a4103a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "d10b4eba-21f1-5f0e-89e6-7c34c8358b13"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "d10b4eba-21f1-5f0e-89e6-7c34c8358b13"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "d10b4eba-21f1-5f0e-89e6-7c34c8358b13"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "e06fee0f-8de2-5b3e-b692-47de7a5614f7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "d10b4eba-21f1-5f0e-89e6-7c34c8358b13"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "d10b4eba-21f1-5f0e-89e6-7c34c8358b13"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-003",
+   "request_id": "b61929a5-991f-492e-a265-57a272e49780",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d4c6eb85-0dad-5fac-a507-35efe4f781c1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d4c6eb85-0dad-5fac-a507-35efe4f781c1"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "4466bf85-fd36-5276-b520-f4976ac11743"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "d4c6eb85-0dad-5fac-a507-35efe4f781c1"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-012",
+   "request_id": "653754f5-9841-4364-b62e-6eddd2a84a29",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a",
+      "95b1c856-efd1-5d27-adeb-2239225fbe5b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "15de4b94-a592-5bc1-93fa-f525baab800a"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "95b1c856-efd1-5d27-adeb-2239225fbe5b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-014",
+   "request_id": "ba35bf49-dbf2-4747-b627-380b28f6c2f3",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "3796197f-7e19-500f-bafd-d9a7970826f0"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "3796197f-7e19-500f-bafd-d9a7970826f0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-015",
+   "request_id": "991f90f5-eeb7-4c40-ae56-0e7269ebe333",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "47d10a0d-faf2-5547-97e5-b3343f790388"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c6",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-016",
+   "request_id": "aac6eaaf-73e1-4449-8c3e-087cd87cb1a2",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "d1834838-e4be-56a0-aa11-bd1bccfd5777"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "9f6486e9-e635-5070-9ff6-635046b34633"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "9f6486e9-e635-5070-9ff6-635046b34633"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "3b9956bd-0825-5d9f-9690-3f98dd0c106c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "3b9956bd-0825-5d9f-9690-3f98dd0c106c"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c6",
+     "support_ids": [
+      "d1834838-e4be-56a0-aa11-bd1bccfd5777"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "9f6486e9-e635-5070-9ff6-635046b34633"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "9f6486e9-e635-5070-9ff6-635046b34633"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-017",
+   "request_id": "1909306a-5ea0-4c7c-bfd0-b4ea65fa247f",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "00b48c04-1df0-5728-9a49-c07730b060e0"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "00b48c04-1df0-5728-9a49-c07730b060e0"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "00b48c04-1df0-5728-9a49-c07730b060e0"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-018",
+   "request_id": "28082613-686e-4559-b40e-eb5c30ec7316",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "07bc4120-1f1c-5a12-bdb2-c333431b7546"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "1e76d23e-94e8-5e70-9aef-edd0f6c1d2c7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "2d90abaf-30f3-51f9-a12a-78db031ccbfd"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-021",
+   "request_id": "a0756134-f736-4c60-9f19-5ecd382845e8",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6",
+      "44a36400-54ba-5dd8-bfde-9b30f2eaa750"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "44a36400-54ba-5dd8-bfde-9b30f2eaa750"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "44a36400-54ba-5dd8-bfde-9b30f2eaa750"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-exc-022",
+   "request_id": "1fc4e11b-c913-446a-8c49-474f1fdf9796",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "c795f73b-d858-5df8-9098-55babf2b7ed6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "c795f73b-d858-5df8-9098-55babf2b7ed6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "6fb51e95-327e-55a8-92a2-7eb468991e55"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "c795f73b-d858-5df8-9098-55babf2b7ed6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "c795f73b-d858-5df8-9098-55babf2b7ed6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "c795f73b-d858-5df8-9098-55babf2b7ed6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-002",
+   "request_id": "a2e408b4-fac7-441f-a1f3-1ef068b11cc1",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "b4aa3b9d-db5e-54cc-9346-621367aef1b1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "b4aa3b9d-db5e-54cc-9346-621367aef1b1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "d6dd8937-71be-54ec-a52c-600704f50c10"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "b4aa3b9d-db5e-54cc-9346-621367aef1b1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "b4aa3b9d-db5e-54cc-9346-621367aef1b1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "b4aa3b9d-db5e-54cc-9346-621367aef1b1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "4619a5c7-9007-57dd-a010-807fbe8ccbe8"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-005",
+   "request_id": "940a8700-7536-4139-811e-9276977af5e8",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "acc3722a-56f7-5962-9c3e-fc0de98e627f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-006",
+   "request_id": "3451a877-4aab-4b21-9587-d6606c2d74a7",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "d7dd8c33-2c2d-53ac-9bc8-5035db20c642"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "d7dd8c33-2c2d-53ac-9bc8-5035db20c642"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "d7dd8c33-2c2d-53ac-9bc8-5035db20c642"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "eeb2dec1-446f-5914-bd2d-287dc1557c0c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "eeb2dec1-446f-5914-bd2d-287dc1557c0c"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-007",
+   "request_id": "afd05202-7b2f-4a08-8c48-662f7b5a2d0e",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "240910db-ba60-5663-acda-1b3407c13d1e"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "27390d7d-180f-5b06-a583-62367b646456"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-016",
+   "request_id": "dcb6d09b-a641-4f29-9ba8-ef8fff5dfd34",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "26603aa6-9320-5166-85ee-0a0d293e80df"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-017",
+   "request_id": "47aef45c-60b5-4a2b-ba59-228cb5e240ed",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "73f2a4d2-aac3-57e2-b902-2340a2a23fe4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "73f2a4d2-aac3-57e2-b902-2340a2a23fe4"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "9c0106f3-73c3-50b1-bfd2-b5ec38296f9a"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-020",
+   "request_id": "0ccd513a-b247-473a-b2b3-7c444eb38f17",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "449b972b-7e3b-5933-8894-f8901c25fa19"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "449b972b-7e3b-5933-8894-f8901c25fa19"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-021",
+   "request_id": "a111ad0a-227c-444e-823f-6e782eb3b11e",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372",
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-022",
+   "request_id": "71855c9b-c34b-4dd9-9e7c-1e8b35a75284",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "aefa42ab-d8b3-52ef-a7f6-d40178e01d16"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "5c4ff007-ea62-58b4-a8c2-c438d35146b5"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-023",
+   "request_id": "2a8ff172-1457-41da-b3b1-b215de174fc7",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "7d2b89cd-aace-5640-85c9-2d149482c307"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7d2b89cd-aace-5640-85c9-2d149482c307"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "d45d4e95-aeda-5af8-8b8c-176994ac7d8f"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-026",
+   "request_id": "d1f5bc51-ad86-4793-a266-62e339a4ec5d",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "f9eca4bf-c4da-5afc-b3b7-97db6c859acc"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "8fe188eb-b4e3-512a-aa8d-403646c38e31"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": [
+      "cc3beb85-4759-54ef-832d-88f4da66c8b6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "cc3beb85-4759-54ef-832d-88f4da66c8b6"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c5",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "8fe188eb-b4e3-512a-aa8d-403646c38e31"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "f9eca4bf-c4da-5afc-b3b7-97db6c859acc"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "cc3beb85-4759-54ef-832d-88f4da66c8b6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "f2148df8-d49f-5577-b0bb-5ea1b9795c36"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w2-par-028",
+   "request_id": "291590d4-e62a-4291-b5f0-6bed47766c0b",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "3b9956bd-0825-5d9f-9690-3f98dd0c106c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "3b9956bd-0825-5d9f-9690-3f98dd0c106c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "ce5ffd87-94c6-5ba6-8087-b36eec7a41ab"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "a48a5138-206b-5e1b-bb61-838851ac8391"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "3b9956bd-0825-5d9f-9690-3f98dd0c106c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "3b9956bd-0825-5d9f-9690-3f98dd0c106c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "ce5ffd87-94c6-5ba6-8087-b36eec7a41ab"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "ce5ffd87-94c6-5ba6-8087-b36eec7a41ab"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "ce5ffd87-94c6-5ba6-8087-b36eec7a41ab"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c10",
+     "support_ids": [
+      "a48a5138-206b-5e1b-bb61-838851ac8391"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c11",
+     "support_ids": [
+      "a48a5138-206b-5e1b-bb61-838851ac8391"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-005",
+   "request_id": "679437c4-6b40-4f46-9bb9-074abee3535d",
+   "shadow_verdicts": [
+    {
+     "verdict": "unsupported",
+     "claim_id": "c1",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7ce6bc58-ff7e-58bf-8c70-484bb64982d7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "06f61730-6c8e-5648-89b9-14b519ae1c89"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c4",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "7ce6bc58-ff7e-58bf-8c70-484bb64982d7"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-006",
+   "request_id": "5a3dd82d-0c1e-4c39-8fc9-f0f15fbdc949",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "fbeaa0e5-15ca-5565-bf9d-c375e6a07c9e"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c3",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "668c2e7c-1cc0-5667-aad4-81e1ce2feffa"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "47ab9082-dcac-5393-b8be-40f29ed3c57a"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-008",
+   "request_id": "fb20c504-f5cb-47c6-a84b-4aff64396ec1",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "8a13374b-6f26-572e-a6cf-a367da45da1b"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "8a13374b-6f26-572e-a6cf-a367da45da1b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "8a13374b-6f26-572e-a6cf-a367da45da1b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-010",
+   "request_id": "0cc5c889-0c7f-40fd-b938-d39ff562b09b",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "e6bc7b39-bc92-5d74-8d56-6ef99ad01a22"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "e6bc7b39-bc92-5d74-8d56-6ef99ad01a22"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "cbbc2eee-8459-5823-ab49-dd905f2f4836"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "e6bc7b39-bc92-5d74-8d56-6ef99ad01a22"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "cbbc2eee-8459-5823-ab49-dd905f2f4836"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-011",
+   "request_id": "80b06fe8-06e0-4f93-8208-5fc3da109815",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "aaa9a608-a504-55da-b22b-a3650a82a00c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "ae0fe74e-f3a0-52cb-8112-7bafcb2f31a6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "aaa9a608-a504-55da-b22b-a3650a82a00c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-014",
+   "request_id": "7a8889a5-b45a-4d9a-8496-00291e96cc9d",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "de0e744c-2fdb-5477-b6c7-f9ffcba58ec6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "de0e744c-2fdb-5477-b6c7-f9ffcba58ec6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "de0e744c-2fdb-5477-b6c7-f9ffcba58ec6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "de0e744c-2fdb-5477-b6c7-f9ffcba58ec6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "de0e744c-2fdb-5477-b6c7-f9ffcba58ec6"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "de0e744c-2fdb-5477-b6c7-f9ffcba58ec6"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-015",
+   "request_id": "db32c735-0dcf-4229-bbd7-26f3acac5763",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "ccdd3084-d6ad-5642-92fc-3329a4713372"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "3032c1c7-98a5-5725-8fe9-125b88b7e5c1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "3032c1c7-98a5-5725-8fe9-125b88b7e5c1"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "24c7c10d-6cfa-5350-8b75-06a73e3deeb7"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "418a8b5d-89a0-5fa2-afc7-31ff5bd7c765"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c9",
+     "support_ids": [
+      "418a8b5d-89a0-5fa2-afc7-31ff5bd7c765"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-018",
+   "request_id": "72799031-4b54-4b4e-9f80-5001ce511ba2",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c2",
+     "support_ids": [
+      "7f21f8ef-f23c-5260-84b5-fce25216222d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "aaa9a608-a504-55da-b22b-a3650a82a00c"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c4",
+     "support_ids": [
+      "7f21f8ef-f23c-5260-84b5-fce25216222d"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c5",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c6",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c7",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c8",
+     "support_ids": [
+      "4a000e65-410f-5b43-8ae9-ecffedb17d3b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-023",
+   "request_id": "65f9bd41-84f6-4022-8763-495a1d06a55a",
+   "shadow_verdicts": [
+    {
+     "verdict": "grounded",
+     "claim_id": "c1",
+     "support_ids": [
+      "e271daac-da61-5d28-8e7c-026adb05dd0b"
+     ]
+    },
+    {
+     "verdict": "unsupported",
+     "claim_id": "c2",
+     "support_ids": []
+    },
+    {
+     "verdict": "grounded",
+     "claim_id": "c3",
+     "support_ids": [
+      "e271daac-da61-5d28-8e7c-026adb05dd0b"
+     ]
+    }
+   ]
+  },
+  {
+   "question_id": "w3-ver-025",
+   "request_id": "48766a78-646e-4464-95d0-5b5bdde0ca12",
+   "shadow_verdicts": null
+  },
+  {
+   "question_id": "w3-ver-026",
+   "request_id": "0a91dc3d-b5df-4bc8-8317-38d86f0da7a3",
+   "shadow_verdicts": null
+  }
+ ]
+}
