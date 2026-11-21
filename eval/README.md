@@ -303,3 +303,12 @@ Dev only. Measures what the Grounding Check changes: V5a (observe, drops nothing
 3. Compare each pair (V5a first): `cd eval && python -m metrics compare <v5a> <v5b>` for v3 and for v4 (SM-2, SM-C1, SM-11, SM-12 with 95% CIs). V5b-old against V5b-new is descriptive only.
 4. Proxy: `python eval/tools/checker_rejections.py <v5a_v3> <v5a_v4> --date $DATE` writes `eval/runs/checker-rejections-$DATE.json`: claim counts by kind and verdict on answerable items, probable false rejections (a rejected `answer` claim citing a gold article; a proxy for the owner to spot-check, not a grade) and the claims whose verdict flipped, with texts. Exit 1 `wrong_run` unless both runs are completed V5a Dev runs.
 5. Baselines against the new V5b: `cd eval && python -m metrics baselines --v5b <v5b_v4> --b-thr <id> --b-prompt <id> --suffix ground-v4` writes `baselines-dev-<date>-ground-v4.json`; the earlier file is kept.
+
+## V6 and V6_shadow Dev runs (Story 4.4d)
+
+Dev only, same preconditions as above, plus migration `0014_pipeline_log_shadow_verdicts.sql` applied to the target database. `prod` is an alias of `V6` (V3 + abstain prompt, `grounding=off`); `V6 == B_prompt` by construction (same `config_hash`), so the V6-vs-B_prompt pair is a degenerate row. `V6_shadow` (eval-only) adds `grounding=shadow`: the checker runs and its verdicts go to `pipeline_log.shadow_verdicts`, the stream equals V6's. `V6_v4` is thesis-phase and refused until Epic 5.
+
+1. `python eval/runner/runner.py run --tier dev --rung V6 --corpus-version v1.0 --sm2-override --stage-cache` (expect 0 new generate calls: it reuses the B_prompt cache).
+2. `python eval/runner/runner.py run --tier dev --rung V6_shadow --corpus-version v1.0 --sm2-override --stage-cache` (only checker calls are paid; the ground key chains on the generate key).
+3. `cd eval && python -m metrics run <V6 run_id>` and `python -m metrics run <V6_shadow run_id>`.
+4. D8 report: `python -m metrics baselines --v6 <V6 id> --b-thr dev-B_thr-20261119T082804Z-712f5136 --b-prompt dev-B_prompt-20261119T051108Z-3a3a05c1 --v5b-run dev-V5b-20261120T130728Z-53744ef2 --date <DATE>`. SM-1 rows stay `not_graded` until Story 4.5; n=43 unanswerable items cannot firmly rank B_prompt vs B_thr.
