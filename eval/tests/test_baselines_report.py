@@ -78,6 +78,13 @@ def test_v6_arm_pairs_against_b_prompt_b_thr_and_v5b(tmp_path, fx):
         assert {r["metric"] for r in pair["rows"]} == set(BASELINE_METRICS)
 
 
+def test_v5b_run_without_v6_exits_1(tmp_path, fx):
+    base, runs_dir = _stage(tmp_path, fx, {"V5b": "r-v5b"})
+    assert main([*base, "baselines", "--v5b", "r-v5b", "--v5b-run", "r-v5b",
+                 "--grades-dir", str(tmp_path / "nogrades")]) == 1
+    assert not list(runs_dir.glob("baselines-*"))
+
+
 def test_baselines_needs_exactly_one_reference_flag(tmp_path, fx):
     base, _ = _stage(tmp_path, fx, {"V6": "r-v6", "V5b": "r-v5b"})
     assert main([*base, "baselines", "--grades-dir", str(tmp_path / "nogrades")]) == 1

@@ -100,6 +100,8 @@ def baselines_payload(v5b, others: dict[str, Any], gold, grades, today: str) -> 
 
 
 def baselines_command(args: argparse.Namespace) -> Path:
+    if args.v5b_run and not args.v6:
+        raise MetricsError("runs_not_paired", "--v5b-run needs --v6")
     if bool(args.v5b) == bool(args.v6):
         raise MetricsError("runs_not_paired", "give exactly one of --v5b or --v6")
     flag, wanted = ("--v6", "V6") if args.v6 else ("--v5b", "V5b")

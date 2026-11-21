@@ -174,7 +174,7 @@ def rung_prompt_names(
     then ``claims_closed_book`` replaces it and ``exceptions`` is not consumed,
     because that prompt also emits ``kind=exception`` (Story 3.3a). The other
     prompts follow the feature and grounding flags (AD-1, AD-19). Only
-    ``B_prompt`` consumes ``abstain``.
+    presets with ``abstain_prompt=true`` (B_prompt, V6, V6_shadow, V6_v4, prod) consume ``abstain``.
     """
     closed = layout == "none"
     selected = {"claims_closed_book"} if closed else {"claims"}

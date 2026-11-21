@@ -1195,7 +1195,8 @@ class PipelineRun:
         rows = [row for row in rows if row[1].part_id not in empty_parts]
         if config.grounding == "shadow" and rows:
             # Shadow (eval only): rows and compose stay exactly as under "off"; the cached
-            # checker pass only attaches verdicts to the log, so the stream cannot change.
+            # checker pass only attaches verdicts to the log. Claims, gaps, status and meta
+            # are unchanged; only final.usage reflects the checker (tokens, timings, parse failures).
             stages.append("ground")
             ground_start = clock()
             ground_claims = [ResolvedClaim(claim_id, draft) for claim_id, draft, _, _ in rows]
@@ -1228,7 +1229,6 @@ class PipelineRun:
                          "support_ids": [str(key) for key in row.support_chunk_ids]}
                         for row in shadow.results
                     ]
-                    verdicts = {row["claim_id"]: row["verdict"] for row in shadow_verdicts}
         if config.grounding in ("observe", "enforce") and rows:
             stages.append("ground")
             yield status(Step.check)

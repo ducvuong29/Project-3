@@ -194,8 +194,9 @@ def test_shadow_stream_equals_v6_and_logs_verdicts_only():
     shadow, _ = _v6_case("V6_shadow", checker)
     assert checker.calls == 1
     assert _stream_core(shadow.events) == _stream_core(v6.events)
-    assert [e.type for e in shadow.events if e.type == "status"] == [e.type for e in v6.events if e.type == "status"]
-    assert Step.check not in [e.step for e in shadow.events if e.type == "status"]
+    steps = [e.step for e in shadow.events if e.type == "status"]
+    assert steps == [e.step for e in v6.events if e.type == "status"]
+    assert Step.check not in steps
     assert shadow.events[0].observe_only is False
     assert _meta_core(shadow.events) == _meta_core(v6.events)
     claims = claims_of(shadow.events)
@@ -205,6 +206,7 @@ def test_shadow_stream_equals_v6_and_logs_verdicts_only():
     assert [row["verdict"] for row in shadow.result.shadow_verdicts] == ["grounded", "unsupported", "contradicted"]
     assert shadow.result.shadow_verdicts[0]["support_ids"] == [str(chunk.chunk_id)]
     assert v6.result.shadow_verdicts is None
+    assert shadow.result.verdicts == {} and v6.result.verdicts == {}
 
 
 def test_shadow_checker_failure_leaves_the_answer_unchanged():

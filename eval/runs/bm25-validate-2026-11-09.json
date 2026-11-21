@@ -1,0 +1,625 @@
+{
+  "b": 0.75,
+  "bm25s_version": "0.3.13",
+  "collection": "live__article_bc__word",
+  "count_all": 5176,
+  "count_ready": 5176,
+  "criterion": "per query = share of positions 1–10 holding the same chunk id in Qdrant and bm25s; overall = mean over scored queries; pass iff overall ≥ 0.95. Diff rows flag positions whose bm25s scores tie within 1e-6 relative, but ties still count as disagreement.",
+  "date": "2026-11-09",
+  "diffs": [],
+  "k": 10,
+  "k1": 1.2,
+  "method": "lucene",
+  "n_chunks": 5176,
+  "n_queries": 100,
+  "n_scored": 100,
+  "n_skipped_oov": 0,
+  "notes": "No domain/date filter; lifecycle=ready only. Query vector = unique term ids weighted by Lucene IDF from Supabase ready-chunk statistics (same vector as the pipeline); the collection has no modifier. Missing top-10 positions disagree; ties are not forgiven. bm25s recomputes avgdl; stored avgdl can drift.",
+  "overall_agreement": 1.0,
+  "pass": true,
+  "per_query": [
+    {
+      "agreement": 1.0,
+      "id": "alqac_0004",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-cmp-004",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-003",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "e1-001",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv02#1",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-001",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "sup-003",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-003",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ver-004",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0008",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-cmp-008",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-010",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "e1-002",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv02#2",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-003",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "sup-004",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-005",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ver-005",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0014",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-cmp-009",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-013",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "e1-003",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv02#3",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-011",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "tbl-003",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-007",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ver-006",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0026",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-cmp-010",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-014",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "e1-005",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv06#1",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-012",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "tbl-004",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-010",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ver-013",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0027",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-cmp-011",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-015",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "e1-007",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv06#2",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-015",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "tbl-007",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-017",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ver-014",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0029",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-cmp-014",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-016",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "e2-004",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv07#1",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-016",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-019",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ver-015",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0033",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "sup-016",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-017",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-exc-002",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv07#2",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-017",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-020",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-ver-004",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0034",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "sup-020",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-018",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-exc-007",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv07#3",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-018",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-023",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-ver-005",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0036",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-cmp-002",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-020",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-exc-008",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv07#4",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-021",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-024",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-ver-010",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0042",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-cmp-009",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-023",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-exc-010",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv08#1",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-023",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-027",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-ver-012",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0045",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-para-026",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-035",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "w2-exc-003",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv08#2",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-028",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-031",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-ver-013",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "alqac_0047",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-para-029",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-ev-038",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "w2-exc-012",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-conv08#3",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "v2-par-029",
+      "matching_positions": 10,
+      "skipped_oov": false
+    },
+    {
+      "agreement": 1.0,
+      "id": "civ-un-033",
+      "matching_positions": 10,
+      "skipped_oov": false
+    }
+  ],
+  "recomputed_avgdl": 211.86437403400308,
+  "run": "bm25-validate",
+  "stored_avgdl": 211.864374034003
+}

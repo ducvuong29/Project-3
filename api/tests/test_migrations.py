@@ -45,6 +45,7 @@ ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profil
     "0008_domains.sql", "0009_upload_urls.sql", "0010_pipeline_log.sql",
     "0011_conversations_messages.sql", "0012_eval_runs_results.sql",
     "0013_stage_cache.sql",
+    "0014_pipeline_log_shadow_verdicts.sql",
 ]
 
 
@@ -129,7 +130,8 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0011_conversations_messages.sql" in first.stdout
     assert "applied 0012_eval_runs_results.sql" in first.stdout
     assert "applied 0013_stage_cache.sql" in first.stdout
-    assert "applied 13 migration(s)" in first.stdout
+    assert "applied 0014_pipeline_log_shadow_verdicts.sql" in first.stdout
+    assert "applied 14 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)
@@ -472,6 +474,8 @@ PIPELINE_LOG_COLUMNS = [
     ("gate_outcome", "text", "YES", None),
     ("cited_effective_status", "jsonb", "NO", "'{}'::jsonb"),
     ("created_at", "timestamp with time zone", "NO", "now()"),
+    # 0014 appends, so it follows created_at in ordinal order.
+    ("shadow_verdicts", "jsonb", "YES", None),
 ]
 
 
@@ -486,7 +490,7 @@ def test_pipeline_log_has_the_frozen_columns_types_and_defaults(
     ).fetchall()
     # Exact list equality also proves BH-9: question_date_ignored is absent.
     assert rows == PIPELINE_LOG_COLUMNS
-    assert len(rows) == 31
+    assert len(rows) == 32
 
 
 def test_pipeline_log_request_id_is_the_primary_key_and_created_at_is_indexed(

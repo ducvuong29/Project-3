@@ -125,15 +125,14 @@ def test_insufficient_has_one_gap_and_other_claims_stay_unchecked():
     assert [(gap.part_id, gap.kind) for gap in result.gaps] == [("p2", GapKind.part_not_found)]
 
 
-@pytest.mark.parametrize("mode", ["off"])
 @pytest.mark.parametrize("effective,expiry", [
     (date(2020, 1, 1), date(2025, 5, 31)),
     (date(2025, 6, 2), None),
 ])
-def test_off_mode_drops_a_citation_to_a_document_not_in_force_and_the_uncited_claim(mode, effective, expiry):
+def test_off_mode_drops_a_citation_to_a_document_not_in_force_so_the_claim_is_not_emitted(effective, expiry):
     chunk = replace(make_chunk(), effective_date=effective, expiry_date=expiry)
     result = compose(PARTS[:1], [row(chunk, verdict=Verdict.unchecked)], {chunk.chunk_id: chunk},
-                     question_date=D, mode=mode)
+                     question_date=D, mode="off")
     assert result.claims == []
     assert [gap.kind for gap in result.gaps] == [GapKind.part_not_found]
     assert result.answer_status == AnswerStatus.refused
