@@ -549,14 +549,15 @@ def test_insert_sql_round_trips_against_postgres(
              "parse_failures": {}, "cache_hits": {}}
     parts = {"type": "parts", "parts": [{"part_id": "p1"}]}
     retrieval = {"type": "retrieved", "articles": []}
+    shadow = [{"claim_id": "c1", "verdict": "grounded", "support_ids": []}]
     params = (
         request_id, user_id, conversation_id, None, "Thời hiệu khởi kiện là bao lâu?",
         "V0", "cfg0", "abc1234", "live", corpus_as_of, date(2025, 6, 1), "today",
         None, Jsonb(parts), Jsonb([]), Jsonb([]), "fully", False, False, False,
         Jsonb(retrieval), Jsonb(usage), None, None, SCHEMA_VERSION,
-        ["debug", "rung"], 0, 0, None, Jsonb({}),
+        ["debug", "rung"], 0, 0, None, Jsonb({}), Jsonb(shadow),
     )
-    assert len(params) == 30
+    assert len(params) == 31
     try:
         conn.execute(_INSERT_SQL, params)
         row = conn.execute(
@@ -565,7 +566,7 @@ def test_insert_sql_round_trips_against_postgres(
             "question_date_source, domain, parts, claims, gaps, answer_status, degraded, "
             "observe_only, split_fallback, retrieval, usage, error_code, stopped_after, "
             "schema_version, ignored_fields, support_out_of_context, dropped_exceptions, "
-            "gate_outcome, cited_effective_status, created_at IS NOT NULL "
+            "gate_outcome, cited_effective_status, shadow_verdicts, created_at IS NOT NULL "
             "FROM public.pipeline_log WHERE request_id = %s",
             (request_id,),
         ).fetchone()
@@ -578,7 +579,7 @@ def test_insert_sql_round_trips_against_postgres(
         assert row[12] == parts and row[13] == [] and row[14] == []
         assert row[15] == "fully" and row[16:] == (
             False, False, False, retrieval, usage, None, None, SCHEMA_VERSION,
-            ["debug", "rung"], 0, 0, None, {}, True,
+            ["debug", "rung"], 0, 0, None, {}, shadow, True,
         )
     finally:
         conn.execute("DELETE FROM public.pipeline_log WHERE request_id = %s", (request_id,))
