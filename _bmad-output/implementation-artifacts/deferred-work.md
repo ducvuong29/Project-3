@@ -422,3 +422,10 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-4c-checker-sibling-exceptions.md`
   summary: Ground v4 lets an answer claim rely on a sibling exception's verdict produced in the same checker call, with no instruction to judge exception claims first.
   evidence: maybe-false, medium if true. Settle by checking V5a v4 records for answer claims judged grounded via a sibling that the same call marked unsupported.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4d-v6-preset-abstain-prod-shadow-checker.md`
+  summary: Make Supabase `chunks.dense` and Qdrant dense vectors byte-identical (owner wants them identical in every case); today Supabase stores halfvec(1024) and Qdrant Cosine re-normalizes on insert.
+  evidence: 2026-11-22 read-only check over all 5 collections: only ~2.6% exact; normalized(Supabase) vs Qdrant max |diff| 7.45e-8, min cosine 0.99999988, so ranking is unaffected. A fix (store normalized float32, or compare after normalization in sync_check) changes the schema or rebuilds frozen v1.0 collections and the stage cache, so it needs an owner decision.
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-4d-v6-preset-abstain-prod-shadow-checker.md`
+  summary: V6_shadow verdicts for Story 4.5 exist only in the local Supabase stack's `pipeline_log.shadow_verdicts`; exported to `eval/runs/dev-V6_shadow-20261121T180906Z-d6184a22.shadow-verdicts.json` (527 rows, 222 with verdicts); Story 4.5 should read that file or confirm the export is complete before resetting the local stack.
+  evidence: run `dev-V6_shadow-20261121T180906Z-d6184a22` was made against the local stack (cloud egress limit); 222 rows carry verdicts.
