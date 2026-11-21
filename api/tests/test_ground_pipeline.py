@@ -172,11 +172,18 @@ def _v6_case(preset, checker, *, empty_p2=False):
 
 
 def _stream_core(events):
-    """claim/gap events plus the final payload without usage."""
+    """Every claim/gap event in full plus the full final payload minus only ``usage`` (owner 2026-11-22)."""
     core = [event.model_dump(mode="json") for event in events if event.type in ("claim", "gap")]
     final = final_of(events).model_dump(mode="json")
     final.pop("usage", None)
     return core, final
+
+
+def _meta_core(events):
+    meta = events[0].model_dump(mode="json")
+    meta.pop("rung"), meta.pop("config_hash")
+    meta.pop("conversation_id")  # minted per run by the harness, not by the pipeline
+    return meta
 
 
 def test_shadow_stream_equals_v6_and_logs_verdicts_only():
@@ -190,6 +197,7 @@ def test_shadow_stream_equals_v6_and_logs_verdicts_only():
     assert [e.type for e in shadow.events if e.type == "status"] == [e.type for e in v6.events if e.type == "status"]
     assert Step.check not in [e.step for e in shadow.events if e.type == "status"]
     assert shadow.events[0].observe_only is False
+    assert _meta_core(shadow.events) == _meta_core(v6.events)
     claims = claims_of(shadow.events)
     assert all(c.verdict == Verdict.unchecked and all(x.source == CitationSource.generator for x in c.citations)
                for c in claims)
@@ -207,15 +215,26 @@ def test_shadow_checker_failure_leaves_the_answer_unchanged():
     assert all(event.type != "error" for event in shadow.events)
 
 
-def test_shadow_with_every_part_emptied_makes_no_checker_call():
-    checker = FakeChecker(fail=True)
-    case, chunk = _v6_case("V6_shadow", checker, empty_p2=True)
-    # p2 retrieved nothing, so only p1 claims reach the checker; an all-empty run calls none.
-    assert checker.calls in (0, 1)
-    shadow_none = run_case(config=make_config("V6_shadow"), chunks=[chunk], checker=FakeChecker(fail=True),
-                           index=RecordingIndex([[], []]),
-                           generator=ScriptedGenerator([SPLIT_TWO, EMPTY_CLAIMS, EMPTY_CLAIMS]))
-    assert shadow_none.result.shadow_verdicts is None
+def test_shadow_checker_sees_only_claims_of_parts_that_kept_retrieval():
+    checker = FakeChecker([batch(("c1", "grounded", []), ("c3", "grounded", []))])
+    case, _ = _v6_case("V6_shadow", checker, empty_p2=True)
+    assert checker.calls == 1
+    assert [row["claim_id"] for row in case.result.shadow_verdicts] == ["c1", "c3"]
+    assert [(g.part_id, g.kind.value) for g in gaps_of(case.events)] == [("p2", "part_not_found")]
+
+
+def test_shadow_makes_no_checker_call_when_retrieval_is_empty_or_every_claim_is_removed():
+    chunk = _V6_CHUNK
+    empty = FakeChecker(fail=True)
+    case = run_case(config=make_config("V6_shadow"), chunks=[], checker=empty,
+                    index=RecordingIndex([[], []]), generator=ScriptedGenerator([SPLIT_TWO]))
+    assert empty.calls == 0 and case.result.shadow_verdicts is None
+    nothing = FakeChecker(fail=True)
+    case = run_case(config=make_config("V6_shadow"), chunks=[chunk], checker=nothing,
+                    index=RecordingIndex([[make_hit(chunk)], [make_hit(chunk)]]),
+                    generator=ScriptedGenerator([SPLIT_TWO, EMPTY_CLAIMS, EMPTY_CLAIMS]))
+    assert nothing.calls == 0 and case.result.shadow_verdicts is None
+    assert final_of(case.events).answer_status.value == "refused"
 
 
 def test_v6_unresolvable_citation_drops_claim_and_part_gets_gap():
@@ -236,3 +255,67 @@ def test_prod_checker_outage_is_invisible():
     assert case.result.error_code is None
     assert not [e for e in case.events if e.type == "error"]
     assert final_of(case.events).answer_status.value == "fully"
+
+
+@pytest.mark.parametrize("preset", ["V6", "V6_shadow", "prod"])
+def test_citation_to_a_document_not_in_force_is_dropped_under_off(preset):
+    from datetime import date
+    chunk = replace(make_chunk(), effective_date=date(2020, 1, 1), expiry_date=date(2025, 5, 31))
+    checker = FakeChecker(fail=True)
+    case = run_case(config=make_config(preset), chunks=[chunk], checker=checker,
+        index=RecordingIndex([[make_hit(chunk)], [make_hit(chunk)]]), question_date=date(2025, 6, 1),
+        generator=ScriptedGenerator([SPLIT_TWO, claims_json(
+            ("p1", "answer", "first", [chunk.chunk_id]), ("p2", "answer", "second", [chunk.chunk_id])),
+            EMPTY_CLAIMS]))
+    assert claims_of(case.events) == []
+    assert [(g.part_id, g.kind.value) for g in gaps_of(case.events)] == [
+        ("p1", "part_not_found"), ("p2", "part_not_found")]
+    assert final_of(case.events).answer_status.value == "refused"
+
+
+@pytest.mark.parametrize("preset", ["V6", "prod"])
+def test_v6_status_refused_when_the_model_refuses_every_part(preset):
+    import json
+    chunk = make_chunk()
+    raw = json.loads(claims_json(("p1", "answer", "first", [chunk.chunk_id]),
+                                 ("p2", "answer", "second", [chunk.chunk_id])))
+    raw["parts"] = [{"part_id": "p1", "insufficient": True}, {"part_id": "p2", "insufficient": True}]
+    case = run_case(config=make_config(preset), chunks=[chunk], checker=FakeChecker(fail=True),
+        index=RecordingIndex([[make_hit(chunk)], [make_hit(chunk)]]),
+        generator=ScriptedGenerator([SPLIT_TWO, json.dumps(raw), EMPTY_CLAIMS]))
+    assert claims_of(case.events) == []
+    assert final_of(case.events).answer_status.value == "refused"
+
+
+@pytest.mark.parametrize("preset", ["V6", "prod"])
+def test_v6_empty_retrieval_is_refused_without_a_generator_call(preset):
+    generator = ScriptedGenerator([SPLIT_TWO])
+    case = run_case(config=make_config(preset), chunks=[], checker=FakeChecker(fail=True),
+                    index=RecordingIndex([[], []]), generator=generator)
+    assert final_of(case.events).answer_status.value == "refused"
+    assert "generate" not in case.result.stages
+    assert len(generator.requests) == 1  # the split call only
+
+
+def test_v6_one_part_question_is_only_fully_or_refused():
+    import json
+    from test_pipeline import SPLIT_ONE
+    chunk = make_chunk()
+    statuses = set()
+    for insufficient in (False, True):
+        raw = json.loads(claims_json(("p1", "answer", "first", [chunk.chunk_id])))
+        raw["parts"] = [{"part_id": "p1", "insufficient": insufficient}]
+        case = run_case(config=make_config("V6"), chunks=[chunk], checker=FakeChecker(fail=True),
+            generator=ScriptedGenerator([SPLIT_ONE, json.dumps(raw), EMPTY_CLAIMS]))
+        statuses.add(final_of(case.events).answer_status.value)
+    assert statuses == {"fully", "refused"}
+
+
+def test_shadow_checker_parse_failure_changes_only_final_usage():
+    v6, _ = _v6_case("V6", FakeChecker(fail=True))
+    shadow, _ = _v6_case("V6_shadow", FakeChecker())  # "{}" is not a valid verdict batch
+    assert shadow.result.shadow_verdicts is None
+    assert shadow.result.parse_failures == {"ground": 1}
+    assert _stream_core(shadow.events) == _stream_core(v6.events)
+    assert _meta_core(shadow.events) == _meta_core(v6.events)
+    assert final_of(shadow.events).usage.parse_failures == {"ground": 1}
