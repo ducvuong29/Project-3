@@ -36,7 +36,7 @@ FR-8: Effective Status computed from Admin-entered dates — the Admin/Editor en
 
 FR-9: Manage Documents (list and delete) — an Admin/Editor lists Documents and deletes them; deletion removes the file, Chunks and index points (except frozen-version members, which are tombstoned — AD-10 overrides here); the Document never appears in new retrieval or new Citations; past answers keep their text and Trust Summary; a Citation to a deleted Document is shown as "Tài liệu đã bị xóa" and cannot be opened.
 
-FR-10: Ask a Question with progressive feedback — a signed-in User asks free-text Vietnamese Questions; a guest who taps a sample question or the composer signs in and returns to the exact question prefilled, not auto-sent; the guest home still shows the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the label legend; the UI streams status steps ("Đang tra cứu" → "Đang kiểm tra căn cứ"; exact strings per UX-DR6/UX-DR14) and the retrieved Articles; answer text appears only after the Grounding Check (no unchecked Claim ever visible); every Question Part receives Grounded Claims with Citations or a Gap Statement (except FR-16 unavailability); non-Vietnamese Questions get a Vietnamese "only Vietnamese" reply with no retrieval and no Answer Status; Vietnamese without diacritics is accepted, and its retrieval quality is reported on the Dev Set.
+FR-10: Ask a Question with progressive feedback — a signed-in User asks free-text Vietnamese Questions; a guest who taps a sample question or the composer signs in and returns to the exact question prefilled, not auto-sent; the guest home still shows the product name, "Dữ liệu pháp luật cập nhật đến…", sample questions and the label legend; the UI streams status steps ("Đang tra cứu" → "Đang soạn câu trả lời"; exact strings per UX-DR6/UX-DR14) and the retrieved Articles; answer text appears only after generation, deterministic Citation resolution and composition (no Claim without a resolvable Citation is ever visible; the Grounding Check is not on this path, 2026-11-21); every Question Part receives Grounded Claims with Citations or a Gap Statement; non-Vietnamese Questions get a Vietnamese "only Vietnamese" reply with no retrieval and no Answer Status; Vietnamese without diacritics is accepted, and its retrieval quality is reported on the Dev Set.
 
 FR-11: Split the Question into parts — the Question is split into one or more Question Parts before answering, and every Claim is attributed to one Part; the split and attribution are logged; split quality is measured on multi-part Dev questions and Claim-to-Part attribution accuracy on a small seeded gold sample (SM-10); on split failure the whole Question is one Part, logged.
 
@@ -46,13 +46,13 @@ FR-13: Follow Cross-references within a Document — when a retrieved Article cr
 
 FR-31: Filter by domain — the User can narrow the search to one domain, default "Tất cả"; the filter offers the Corpus domains plus "Tất cả"; the restriction is applied in the search index, not after retrieval; when a domain is chosen a Gap Statement says the search was limited to that domain; a filter can hide a relevant Document and so raise the false-gap rate (SM-11); evaluation runs use "Tất cả" unless stated otherwise.
 
-FR-14: Inline Citation per Grounded Claim — every sentence stating a legal rule has at least one Citation immediately after it (checked from the Claim log: every rule Claim has at least one support-chunk Citation in `pipeline_log`; citation recall is also reported); the displayed Citation is built from the Chunk IDs the Grounding Check returned as support (never from the generator's own reference — a different generator citation is replaced, and a Claim with no supporting Chunk is dropped); Citation precision (SM-5, ≥ 90%) is measured on the displayed Citation; opening a Citation shows the cited Article's text with the relevant Clause highlighted. Validates SM-1 (unsupported-claim rate ≤ 5% of displayed Claims, graded blind per Claim) and SM-5.
+FR-14: Inline Citation per Grounded Claim — every sentence stating a legal rule has at least one Citation immediately after it (checked from the Claim log: every rule Claim has at least one support-chunk Citation in `pipeline_log`; citation recall is also reported); the displayed Citation is the generator's own reference, kept only if it resolves deterministically — the Chunk was retrieved and its Document is in force at `question_date` (no Grounding Check result replaces or supplies a Citation; a Claim with no resolvable Citation is not shown and its Question Part falls back to a Gap Statement; changed 2026-11-21); Citation precision (SM-5, ≥ 90%) is measured on the displayed Citation; opening a Citation shows the cited Article's text with the relevant Clause highlighted. Validates SM-1 (unsupported-claim rate ≤ 5% of displayed Claims, graded blind per Claim) and SM-5.
 
 FR-15: State exceptions — when a supporting Article contains an exception or condition relevant to the Question, the answer states it; exception omission is measured on Dev comparison questions (SM-7); every answer carries the persistent 3-point reminder (1. check important decisions with a lawyer or the competent authority; 2. corpus texts are as issued, not consolidated, so later amendments may not be reflected; 3. the product explains the law and does not assess the User's own contracts or agreements).
 
-FR-16: Per-Claim Grounding Check — every displayed Claim passed the check; the checker model comes from a different model family than the generator; each Claim's verdict, Part attribution and supporting Chunk IDs are logged; if the check is unavailable (API error or timeout after one retry) no answer text is shown — the User sees the locked failure turn "Chưa trả lời được, thử lại" with at most one neutral cause line (backend error code `grounding_unavailable`; wording owned by UX-DR12/UX-DR14). Validates SM-1.
+FR-16: Offline Grounding Check (evaluation and monitoring; rewritten 2026-11-21) — the Grounding Check is not on the answer path: it runs only in evaluation (`grounding=observe` for V5a, `grounding=shadow` for V6_shadow, eval-only) and on sampled traffic, and never removes a Claim, changes a Citation or Answer Status, or causes a refusal; the checker model comes from a different model family than the generator; each Claim's verdict, Part attribution and supporting Chunk IDs are logged; an outage of the check does not affect answers (`grounding_unavailable` can occur only in an evaluation run that asks for a check, never in `prod`); V5b (`grounding=enforce`) stays as an eval-only ablation. Supports SM-1 only as a diagnostic.
 
-FR-17: Answer Status and Trust Summary — a Question Part is answered iff at least one Grounded Claim is attributed to it; "the law leaves this open" is reachable only through a cited provision. **Fully grounded** (✅ Đủ căn cứ): every Question Part is answered, and no Gap Statement is shown. **Partially grounded** (⚠️ Một phần): at least one Grounded Claim is shown AND at least one Gap Statement is shown (for a whole Question Part or for a dropped Claim), and the Trust Summary names what was not found. **Refused** (❌ Không đủ căn cứ): no Grounded Claim remains for any Question Part, either because nothing relevant was retrieved or because every Claim failed the Grounding Check; if retrieval returns no candidate the answer is Refused without calling the generator; the answer says so and, where possible, suggests where to ask (e.g. the court). A single-part Question can be Fully grounded, Partially grounded (a Claim was dropped) or Refused. Gap Statement wording: "Không tìm thấy quy định trong các văn bản đã tra cứu" (never "the law has no provision"). Practical suggestions never lower the label. No percentage or numeric confidence is shown. Measured by SM-2, SM-C1, SM-11 and SM-8.
+FR-17: Answer Status and Trust Summary — the Answer Status is computed from deterministic facts only, never from the Grounding Check (rewritten 2026-11-21); a Question Part is answered iff at least one `answer` Claim is attributed to it; "the law leaves this open" is reachable only through a cited provision. **Fully grounded** (✅ Đủ căn cứ): the model did not abstain, every Question Part has at least one `answer` Claim, and every shown Citation resolves to a retrieved Chunk in force at `question_date`. **Partially grounded** (⚠️ Một phần): at least one Question Part has a Gap Statement, and the Trust Summary names what was not found. **Refused** (❌ Không đủ căn cứ): the model abstained for every part, or retrieval returned nothing; if retrieval returns no candidate the answer is Refused without calling the generator; the answer says so and, where possible, suggests where to ask (e.g. the court). A single-part Question is Fully grounded or Refused (no "Claim dropped" status). The UI states what ✅ does not mean: "✅ nghĩa là tìm thấy văn bản được trích dẫn; không bảo đảm kết luận pháp lý đúng cho trường hợp của bạn" (exact wording for UX). No per-Claim trust badge. Gap Statement wording: "Không tìm thấy quy định trong các văn bản đã tra cứu" (never "the law has no provision"). Practical suggestions never lower the label. No percentage or numeric confidence is shown. Measured by SM-2, SM-C1, SM-11 and SM-8.
 
 FR-18: Choose the law version (explicit signals only in Project 3) — with no time signal, only Documents in force on the question date may be cited and the search index excludes the others; an explicit signal (stated year or old-law name) admits the matching repealed version as historical context with a Version Note and a suggested follow-up about current law; **the question date decides which version is *current*; it never switches text signals off, so an explicit signal is honored whether or not a `question_date` was supplied** (changed 2026-10-18: the earlier rule made every dated eval item unable to test old-law questions); signal detection is rule-based (law names, years, document numbers from the manifest), scorable at `stop_after=retrieve`; a clarifying question is asked only when versions differ on the point asked and the signal is ambiguous (designed — the pipeline ends with the terminal `clarify` event; UX-DR23 renders the neutral clarification turn); a *not yet in force* Document is never presented as current — when cited, its Citation carries a note that it takes effect on its effective date, and the provision currently in force is preferred when one exists; event-date inference is out of scope (thesis phase). Synced 2026-10-20 (OD-7): PRD §13 and compass §12 now carry the same rule.
 
@@ -86,7 +86,7 @@ FR-32: One data contract; the backend decides what is shown — the frontend ren
 
 FR-33: Four evaluation tiers — smoke (24 Dev questions drawn from the Civil–Family slice of the Dev side, frozen id list, stratified; runs on every change; retrieval-only free, LLM smoke only when generation/grounding/prompt code changes), dev (527 Dev questions; LLM stages on the 231 Civil–Family items plus the 27 Dev unanswerable items outside the slice — SM-2), retrieval gate (full Dev side, retrieval-only, on every change), test (1,039 questions, once, retrieval included; LLM stages on the 441 Civil–Family items plus the 39 Test unanswerable items outside the slice — SM-2).
 
-FR-34: Cost-controlled eval runner — stage cache keyed by (stage, prefix config hash, question id, corpus fingerprint, resolved question date from retrieve on), honored only for evaluation and off for the product and for latency runs; `stop_after=retrieve` makes retrieval-only runs cost no LLM call (cached split); cadence per addendum §E4 (retrieval-only every change; LLM smoke on generation/grounding/prompt changes; full Dev ladder at milestones; RAGAS at milestones; Test once); V5b replays V5a drafts and verdicts (no new model call); DeepSeek runs scheduled off-peak; batch APIs only for judge and RAGAS; every run records its tier, cache hits and `cost_usd`; budget ≈ 27–33 USD optimized / ≈ 60–75 unoptimized (addendum §E5).
+FR-34: Cost-controlled eval runner — stage cache keyed by (stage, prefix config hash, question id, corpus fingerprint, resolved question date from retrieve on), honored only for evaluation and off for the product and for latency runs; `stop_after=retrieve` makes retrieval-only runs cost no LLM call (cached split); cadence per addendum §E4 (retrieval-only every change; LLM smoke on generation/grounding/prompt changes; full Dev ladder at milestones; RAGAS at milestones; Test once); V5b replays V5a drafts and verdicts (no new model call), and V6_shadow replays V6 drafts through the stage cache (one checker pass); DeepSeek runs scheduled off-peak; batch APIs only for judge and RAGAS; every run records its tier, cache hits and `cost_usd`; budget ≈ 27–33 USD optimized / ≈ 60–75 unoptimized (addendum §E5).
 
 FR-35: Structured-output robustness — every structured model output (Question Parts, draft Claims, Grounding Check verdicts, judge labels) is validated against its Pydantic model and retried once; parse failures are logged separately (stage, model, retry outcome) and reported as a rate per run; a parse failure is never counted as a verdict — after the retry the item takes the error/fallback path and is listed apart from the SM-1/SM-2/SM-C1 counts.
 
@@ -94,7 +94,7 @@ FR-36: Question taxonomy and gold format — every item carries `id`, `question`
 
 FR-37: Question date and Effective Status relative to it — every frozen evaluation question carries an explicit `question_date` (default 2025-06-01; the freeze check rejects items without one); `/v1/ask` accepts an optional `question_date` honored only in eval mode (`X-Eval-Key` or admin JWT) and logged; a real User's Question always uses today's date (Asia/Ho_Chi_Minh); the search index filters by the question date (effective date ≤ question date, no expiry or expiry ≥ question date); the manifest `role` is informational only; a date-check script fails if a gold Document is not in force on the item's `question_date`, or if a `distractor_evidence` Document is in force; exception: items marked `depends_on_text_signal` (explicit old-law questions) may have a repealed gold Document, and their key facts must then include the Version Note facts (expiry date and successor).
 
-FR-38: Cheap refusal baselines B-thr and B-prompt — both are presets of the one pipeline, run through the same endpoint, eval-only and never `prod`; B-thr (V3 + gate on the top reranked score): below the tuned threshold the answer is Refused — no Claim and a Gap Statement per Question Part — without calling the generator, otherwise it is answered as V3; the threshold is tuned on the Dev Set only (maximizes the F1 of refusal, Dev unanswerable = positive class, partial-gold excluded) and frozen with the Dev/Test boundary (ties → lowest threshold and the structured per-part insufficiency field are AD-19 implementation details); B-prompt (V3 + an abstention instruction saying "không tìm thấy trong các văn bản đã tra cứu", grounding off, structured per-part insufficiency field); pre-registered paired comparisons V5b vs B-thr and V5b vs B-prompt on SM-1, SM-2, SM-C1, SM-11 and SM-12 with paired bootstrap 95% CIs (Dev for tuning, Test once); the report states the outcome whichever way it goes.
+FR-38: Cheap refusal baselines B-thr and B-prompt — both are presets of the one pipeline, run through the same endpoint, eval-only and never `prod` (`prod` is V6); B-thr (V3 + gate on the top reranked score): below the tuned threshold the answer is Refused — no Claim and a Gap Statement per Question Part — without calling the generator, otherwise it is answered as V3; the threshold is tuned on the Dev Set only (maximizes the F1 of refusal, Dev unanswerable = positive class, partial-gold excluded) and frozen with the Dev/Test boundary (ties → lowest threshold and the structured per-part insufficiency field are AD-19 implementation details); B-prompt (V3 + an abstention instruction saying "không tìm thấy trong các văn bản đã tra cứu", grounding off, structured per-part insufficiency field); pre-registered paired comparisons (changed 2026-11-21, D8) V6 vs B-prompt, V6 vs B-thr, V6 vs V5b, V5b vs V5a and the ladder pairs V0 → V3 → V6 each against B0, on SM-1, SM-2, SM-C1, SM-11 and SM-12 with paired bootstrap 95% CIs (Dev for tuning, Test once; before 2026-11-21 the pairs were V5b vs B-thr and V5b vs B-prompt); the report states the outcome whichever way it goes.
 
 FR-39: Legal reference date and the two evaluation scopes — the evaluation set and eval corpus describe the law as of 2025-06-01; every frozen item carries an explicit `question_date` (default 2025-06-01; exceptions with a written `date_rationale`); two distinct dates are kept apart: the evaluation reference date 2025-06-01 (PRD) and the UI/demo corpus data date (EXPERIENCE placeholder 01/10/2026 — the UI always renders the backend-supplied corpus build date; OD-2: the owner finalizes the demo date in ~2–3 weeks after a first UI review); when a cited Document has a later amendment or successor recorded in the manifest, the answer shows that fact as a notice; a live corpus updated to today's law is a separate demo task and never changes the frozen evaluation set; retrieval-only evaluation runs on every question of every domain; LLM evaluation (generation, grounding, judges) runs on the Civil–Family slice (`dan_su`, `hon_nhan_gia_dinh`), which must hold about 20–30 Test items each for unanswerable, partial, exception and version, and enough answerable items for about 400 AI-graded Claims (SM-1); scoped exception (OD-3): the unanswerable items of all domains (Dev 27 / Test 39) also run, so SM-2 is computed on all 63 Test items; if an LLM metric is uninformative on this slice, other-domain items may be added only with the change logged; every manifest date used by the date filter is checked against an official source or flagged `unofficial`.
 
@@ -122,17 +122,17 @@ Targets are pre-specified, not pre-registered: Dev targets may be revised once a
 
 | Metric | Definition (short) | Target | Realized by |
 |---|---|---|---|
-| SM-1 Unsupported-claim rate | displayed Claims graded unsupported/contradicted against the source Article, per Claim, blind | ≤ 5%, claimed only with ≈ 400 AI-graded Claims, a human calibration sample of ≥ 100 Claims and the kappa threshold met (else reported with its CI) | FR-14, FR-16, FR-28 |
-| SM-2 Correct refusal | gold unanswerable & status refused / gold unanswerable (⚠️ on unanswerable = leakage; full 3×3 matrix reported) | descriptive vs V3/B0/B-thr/B-prompt; development aim ≥ 85%; scope: all 63 Test unanswerable items (CI ≈ ±9) — OD-3 resolved as a scoped FR-39 exception | FR-17, FR-38 |
+| SM-1 Unsupported-claim rate | displayed Claims (of V6, the production preset) graded unsupported/contradicted against the source Article, per Claim, blind; decision rules D9 fixed 2026-11-21 (< ~5%: no checker; > ~15% and uncaught: improve generator/prompt; async advisory checker only if it catches ≥ 60% of human-marked wrong Claims with < 10% false flags; judge kappa ≥ 0.6 vs the owner's blind labels or the ~400 AI-graded Claims are unused) | ≤ 5%, claimed only with ≈ 400 AI-graded Claims, a human calibration sample of ≥ 100 Claims and the kappa threshold met (else reported with its CI) | FR-14, FR-16, FR-28 |
+| SM-2 Correct refusal | gold unanswerable & status refused / gold unanswerable (⚠️ on unanswerable = leakage; full 3×3 matrix reported) | descriptive, V6 (and V5a/V5b ablation) vs V3/B0/B-thr/B-prompt; development aim ≥ 85%; scope: all 63 Test unanswerable items (CI ≈ ±9) — OD-3 resolved as a scoped FR-39 exception | FR-17, FR-38 |
 | SM-4 Recall@5 per Article | distinct gold Articles covered by top-5 Chunks / gold Articles, answerable only | ≥ 0.80 and above V0 | FR-12 |
 | SM-5 Citation precision | Citations graded correct at Clause level (cited Chunk contains the supporting text) / graded Citations; citation recall also reported | ≥ 90% | FR-14 |
 | SM-6 Out-of-force Citations | Citations to a Document not in force at the logged `question_date` with no Version Note / all Citations; computed from dates, never `role`; plus version-stratum check | 0, reported "0/N, upper bound ≈ 3/N" | FR-4, FR-18, FR-27, FR-37 |
 | SM-7 Exception omission | exception items whose displayed Claims neither cite `exception_article` nor cover its key fact / exception items answered | reported, no target in Project 3 | FR-13, FR-15, FR-27 |
 | SM-8 Answer accuracy | key-fact-based correctness overall and per Answer Status bucket | reported only | FR-17, FR-27 |
-| SM-9 Ablation delta | paired differences between the reported comparison points (chain V0, V3, V5a, V5b) and against B0, with each point's cost (latency, tokens, complexity); B1 as a descriptive case study | reported with paired bootstrap 95% CIs | FR-27, FR-33, UJ-3 eval report |
+| SM-9 Ablation delta | paired differences between the reported comparison points (chain V0, V3, V6, with the V5a/V5b ablation) and against B0, with each point's cost (latency, tokens, complexity); B1 as a descriptive case study | reported with paired bootstrap 95% CIs | FR-27, FR-33, UJ-3 eval report |
 | SM-10 Split/attribution | gold parts matched by exactly one system Part; Claims placed on the right Part (seeded sample ≈ 50 answers) | reported | FR-11 |
 | SM-11 False gap rate | answerable parts receiving a Gap Statement / answerable parts (`claim_dropped` reported separately; filter-on included) | reported | FR-17, FR-31 |
-| SM-12 Claim recall | gold `key_facts` covered by displayed Claims / key facts, at V5a (drafts) and at V5b (answers) — shows the cost of deletion | reported before and after V5b | FR-27, FR-38 |
+| SM-12 Claim recall | gold `key_facts` covered by displayed Claims / key facts, at V6, and in the ablation at V5a (drafts) and at V5b (answers) — shows the cost of deletion | reported for V6 and before and after V5b | FR-27, FR-38 |
 | SM-C1 False refusal | gold answerable & refused / gold answerable | ≤ 10% (cap, do not optimize) | FR-17, FR-38 |
 | SM-C2 ⚠️ share | answers with status partial / all answers | monitored | FR-17, FR-27 |
 | SM-C3 Length & Claims | answer length and Claim count, monitored together with SM-12 | monitored | FR-27 |
@@ -143,7 +143,7 @@ Computation and sample-size rules (formulas in addendum §E2): gold `answerabili
 
 The ladder is cumulative; each Rung adds one component to the previous Rung; differences are reported as paired comparisons on the same questions (McNemar or bootstrap, 95% CIs). The domain filter stays "Tất cả" in every Rung and Baseline Arm run. Production features switch on at the earliest Rung where they can run and stay on from there (FR-11/FR-15 from V0; FR-13/FR-18 from V3; B0 has FR-11/FR-15 only), so V5a/V5b measure the Grounding Check alone.
 
-**Reporting protocol (owner decision 2026-10-30):** four comparison points are reported on the Test Set — **B0, V0, V3, V5** (V5a and V5b). **V1a, V1b and V2 are removed** (second reduction, same day), together with `V2_syl`, `V1a_nofeat` and B2; V3 carries per-Article chunks with breadcrumb, hybrid BM25 + RRF and rerank; presets 17 → 11; Test configurations 13 → 7; the seed builds two chunk sets (`fixed`, `article_bc`).
+**Reporting protocol (owner decision 2026-10-30):** four comparison points are reported on the Test Set — **B0, V0, V3, V5** (V5a and V5b); **updated 2026-11-21 (`sprint-change-proposal-2026-11-21.md`): the points are B0, V0, V3 and V6, and V5a/V5b is the ablation of claim removal**. **V1a, V1b and V2 are removed** (second reduction, same day), together with `V2_syl`, `V1a_nofeat` and B2; V3 carries per-Article chunks with breadcrumb, hybrid BM25 + RRF and rerank; presets 17 → 11; Test configurations 13 → 7; the seed builds two chunk sets (`fixed`, `article_bc`). **2026-11-21:** presets 11 → 13 (`V6`, `V6_shadow`; `V6_v4` is added as a thesis-phase preset, total 14); Test configurations 7 → 9 (adds V6 and V6_shadow).
 
 | Rung/Arm | Adds | Phase |
 |---|---|---|
@@ -151,21 +151,23 @@ The ladder is cumulative; each Rung adds one component to the previous Rung; dif
 | V0 | fixed-size chunks, vector search only | Project 3 (never cut) |
 | V3 | one Chunk per Article with hierarchy breadcrumb (long split by Clause, tiny merged); hybrid Qdrant: dense + one BM25 sparse vector (`sparse_bm25`), RRF fusion, underthesea word segmentation on the sparse leg; rerank API. Replaces V1a, V1b and V2 (removed 2026-10-30); the report states that the gain over V0 is not attributed to single components | Project 3 (reported comparison point: advanced retrieval) |
 | V4 | query rewrite incl. follow-ups | Thesis phase |
-| V5a | Grounding Check observing only (nothing removed) | Project 3 (never cut) |
-| V5b = prod | Claim removal, Gap Statements, Answer Status, refusal | Project 3 (never cut) |
+| V6 = prod | V3 + abstention prompt + deterministic Citation resolution, `grounding=off` (decision 2026-11-21) | Project 3 (reported comparison point; never cut) |
+| V6_shadow | V6 + `grounding=shadow`: checker verdicts logged, nothing changed; same drafts as V6 (eval-only) | Project 3 |
+| V5a | (ablation) Grounding Check observing only (nothing removed) | Project 3 (never cut) |
+| V5b | (ablation) Claim removal, Gap Statements, Answer Status, refusal; no longer prod | Project 3 (never cut) |
 | B1 | commercial system, manual case study (≈ 20–30 questions asked by hand, screenshot + date recorded per answer, descriptive, outside primary metrics) | Project 3 |
 | B_thr | V3 + refusal gate on the top reranked score (FR-38) | Project 3 |
 | B_prompt | V3 + abstention prompt, grounding off (FR-38) | Project 3 |
 
-Fixed comparison pairs (no other pair is tested on the Test Set; changed 2026-10-30): adjacent points in the chain V0, V3, V5a, V5b; each of V0, V3, V5a and V5b against B0; V5b against B_thr and against B_prompt. V1a, V1b and V2 no longer exist.
+Fixed comparison pairs (no other pair is tested on the Test Set; changed 2026-10-30; changed again 2026-11-21, D8): V6 vs B_prompt, V6 vs B_thr, V6 vs V5b, V5b vs V5a, the ladder pairs V0 → V3 → V6, and each of V0, V3 and V6 against B0; checker vs human labels is a diagnostic, not a system comparison. (The 2026-10-30 pairs — adjacent points in V0, V3, V5a, V5b; V5b against B_thr and B_prompt — stay on record.) V1a, V1b and V2 no longer exist.
 
 ### Schedule Constraints and Slip Order (PRD §7)
 
 Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 — model bake-offs finished (embedding, rerank, generator, checker) and the Dev/Test re-split done; week 4 — V0 runs end-to-end on Dev, per-stage latency/tokens measured, latency targets and cost table updated; week 5 — a crude V5 (V5a + V5b) runs end-to-end on 20 Dev questions (before UI work); week 6 — hybrid retrieval (inside V3) in Qdrant with BM25 validated against `bm25s`, index size and latency recorded; week 8 — feature freeze; weeks 9–10 — grading, the Test run and writing only. Human grading and report writing run every week, not at the end.
 
-**Never cut:** V5a/V5b and SM-1 grading; the Corpus with Citations and refusal; the Dev Set and Unanswerable Set; four comparison points (B0, V0, V3, V5; changed from five on 2026-10-30).
+**Never cut:** V6 (production) with the V5a/V5b ablation, and SM-1 grading; the Corpus with Citations and refusal; the Dev Set and Unanswerable Set; four comparison points (B0, V0, V3, V6; V5 until 2026-11-21, five before 2026-10-30).
 
-**Slip order (cut first whatever matters least):** 1) V4 (already thesis-phase); 1a) the paraphrase set; 2) admin extras (replace-on-duplicate prompt, deletion UI, Documents page polish → minimal admin: sign-in + PDF upload with mandatory metadata, seed ingest by script); 3) FR-18 version switching on time signals (no repealed Document cited, SM-6 still holds); 4) FR-13 cross-reference following (per-Article Chunks keep exceptions together; SM-7 at baseline); 5) FR-20 history list and old-answer replay UI (current conversation kept server-side; RLS and deletion stay); 6) polished UI (functional UI on default shadcn components that works on a phone); 7) RAGAS and calibration volume (calibration floor 50 Claims; the AI judge still grades the whole sample; SM-1 reported with its CI, not claimed); 8) B-thr and B-prompt (built after V5; cut only after items 1–7 — then V5b is compared with V3 and B0 only).
+**Slip order (cut first whatever matters least):** 1) V4 (already thesis-phase); 1a) the paraphrase set; 2) admin extras (replace-on-duplicate prompt, deletion UI, Documents page polish → minimal admin: sign-in + PDF upload with mandatory metadata, seed ingest by script); 3) FR-18 version switching on time signals (no repealed Document cited, SM-6 still holds); 4) FR-13 cross-reference following (per-Article Chunks keep exceptions together; SM-7 at baseline); 5) FR-20 history list and old-answer replay UI (current conversation kept server-side; RLS and deletion stay); 6) polished UI (functional UI on default shadcn components that works on a phone); 7) RAGAS and calibration volume (calibration floor 50 Claims; the AI judge still grades the whole sample; SM-1 reported with its CI, not claimed); 8) B-thr and B-prompt (built after V6; cut only after items 1–7 — then V6 is compared with V3, B0 and V5b only).
 
 ### Key User Journeys (PRD §2.3)
 
@@ -176,10 +178,10 @@ Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 —
 ### Additional Requirements
 
 - **Starter template:** none is named by the Architecture; the pinned stack serves as the scaffold basis for the first epic (marked `[ASSUMPTION: scaffold basis is an epics inference, not a spine statement]`) — web: Next.js 16.4.2 + TypeScript + Tailwind CSS 4.3.3 + shadcn/ui CLI 4.21.5 + openapi-typescript 7.13.0; api/eval/scripts: Python 3.12 (pinned for image/CI parity `[ASSUMPTION]`; note: the existing `work/` tooling runs on Python 3.14 — the two environments are separate), FastAPI 0.159.1 / uvicorn 0.54.0, Pydantic 2.14.1, qdrant-client 1.20.0, supabase-py 2.33.0, PyMuPDF 1.28.2 (AGPL — decide before public launch, OQ-7), underthesea 9.5.0, bm25s 0.3.13 (validation only), uv workspace of `api/` and `eval/`.
-- **AD-1 One pipeline, one config:** frozen `RungConfig` (Pydantic) with layout, dense, sparse, tokenizer, fusion, rerank, rewrite, grounding (off|observe|enforce), refusal_gate, abstain_prompt, features {split_parts, exceptions_prompt, xref, version_select}, pool sizes, top_k, context_token_budget, model ids, temperature 0, prompt-set hash (plus `rrf_k` — RRF k belongs to the preset and to `config_hash`); presets in `api/config/rungs.yaml` (B0, V0, V3, V4, V5a, V5b, `prod` = alias of V5b, `B_thr`, `B_prompt`, `V5a_v4`/`V5b_v4` — thesis-phase; 11 presets — `B2`, `V1a_nofeat`, `V2_syl`, `V1a`, `V1b`, `V2` removed 2026-10-30); `/v1/ask` takes preset names only; resolved config + config_hash + git_commit + corpus_version + question_date returned in the first event and written to `pipeline_log`; a contract test fails if `prod` has `grounding != enforce`; every preset has a `description`.
-- **AD-2 Backend decides content:** the API sends Vietnamese answer text, gap texts, Trust Summary text + emoji and Citation display strings; `web/` may style but never create/edit/reorder/recompute; a `prod` request never emits a claim with `verdict != grounded`.
+- **AD-1 One pipeline, one config:** frozen `RungConfig` (Pydantic) with layout, dense, sparse, tokenizer, fusion, rerank, rewrite, grounding (off|observe|shadow|enforce), refusal_gate, abstain_prompt, features {split_parts, exceptions_prompt, xref, version_select}, pool sizes, top_k, context_token_budget, model ids, temperature 0, prompt-set hash (plus `rrf_k` — RRF k belongs to the preset and to `config_hash`); presets in `api/config/rungs.yaml` (B0, V0, V3, V4, V5a, V5b, `V6`, `V6_shadow`, `prod` = alias of V6, `B_thr`, `B_prompt`, `V5a_v4`/`V5b_v4` — thesis-phase; 13 presets since 2026-11-21, `V6_v4` thesis-phase added → 14; was 11 — `B2`, `V1a_nofeat`, `V2_syl`, `V1a`, `V1b`, `V2` removed 2026-10-30); `/v1/ask` takes preset names only; resolved config + config_hash + git_commit + corpus_version + question_date returned in the first event and written to `pipeline_log`; a contract test fails unless `prod` has `grounding=off` and `abstain_prompt=true` (alias of V6; changed 2026-11-21); every preset has a `description`.
+- **AD-2 Backend decides content:** the API sends Vietnamese answer text, gap texts, Trust Summary text + emoji and Citation display strings; `web/` may style but never create/edit/reorder/recompute; a `prod` request never emits a claim without a Citation that resolved deterministically (claims carry `verdict=unchecked`; changed 2026-11-21).
 - **AD-3 Contract once in Pydantic:** all request/response/stream models in `api/rag/contracts.py`; `AskEvent` discriminated union exposed via a documentation-only OpenAPI route; `scripts/export_openapi.py` → `openapi.json` → `web/lib/api-types.ts` generated with openapi-typescript (CI fails on diff; output path and npm script to fix in the first contract story); every SSE `data:` carries `type`, `schema_version` (integer, bumped on any breaking change; start at 1, owner assigned), `request_id`, `seq` (1-based global); stream grammar `meta` → `status`/`parts` → `retrieved` → `claim`/`gap` → exactly one terminal event `final` | `clarify` | `error` (`debug` precedes the terminal event); the `clarify` terminal event (FR-18) carries `{question_vi}`, emits no claim and sets no answer_status; claims are ordered by part order then `seq`; no `error` after the first `claim`; `pipeline_log` written before the terminal event; `eval/` imports `contracts.py` to validate responses.
-- **AD-4 Claims stream only after the check:** stage order split → retrieve → generate draft → ground (one batch call, one retry) → compose → emit; `claim`/`gap` only from compose; draft text never leaves the process except `pipeline_log`; grounding modes: `off` (B0, V0–V3, B_thr, B_prompt) is a pass-through — claims carry `verdict=unchecked` and the generator's hints are exposed as eval-only citations marked `source=generator` (this combination is rejected for `prod`); `observe` (V5a) emits every draft claim with its verdict and `observe_only=true` in `meta`; `enforce` (V5b/prod) emits grounded claims only; Citations built only from `support_chunk_ids` (+ optional clause) via `format_citation()` in `api/rag/citations.py` (using documents.title_vi, documents.law_id, documents.effective_date, chunks.article_title, clause); gap kinds `domain_limited`/`pages_unindexed` are notes (not counted in status); grounding unavailable → single `error{grounding_unavailable}`, no claims; `answer_status` = pure `status.compute(parts, claims, gaps)`.
+- **AD-4 Claims stream only after compose; Citations resolved deterministically (rewritten 2026-11-21):** stage order split → retrieve → generate draft → ground (a pass-through under `off`; one batch call, one retry, under `observe`/`shadow`/`enforce`) → compose → emit; `claim`/`gap` only from compose; draft text never leaves the process except `pipeline_log`; grounding modes: `off` (`prod` = V6, B0, V0–V3, B_thr, B_prompt) is a pass-through — claims carry `verdict=unchecked`; Citations are the generator's hints, kept only after deterministic resolution (chunk retrieved, in force at `question_date`; marked `source=generator`); in `prod` a claim with no resolvable Citation is not emitted and its part falls back to `gap{part_not_found}`; `shadow` (V6_shadow, eval-only) runs the checker and logs verdicts without changing claims or Citations; `observe` (V5a, ablation) emits every draft claim with its verdict and `observe_only=true` in `meta`; `enforce` (V5b, ablation, eval-only) emits grounded claims only, Citations built only from `support_chunk_ids` (+ optional clause) via `format_citation()` in `api/rag/citations.py` (using documents.title_vi, documents.law_id, documents.effective_date, chunks.article_title, clause); gap kinds `domain_limited`/`pages_unindexed` are notes (not counted in status); grounding unavailable under `observe`/`enforce` → single `error{grounding_unavailable}`, no claims (cannot occur in `prod`); `answer_status` = pure `status.compute(parts, claims, gaps)`.
 - **AD-5 Supabase source of truth, Qdrant derived:** text, embeddings, term counts, vocabulary and metadata written to Supabase first; Qdrant payload holds filter fields and ids only (no chunk text); ask path hydrates text from Supabase by chunk_id after fusion; write order on upload: Supabase rows → Qdrant points → `documents.status=ready`; delete order: Qdrant points first → Supabase rows and the Storage object; only `ingest` and `scripts/` write Qdrant; missing chunk in Supabase → dropped + logged `sync_fault`; `lifecycle` (staging|ready|retired) set `ready` only by the last ingest stage; `build_filter` always requires `lifecycle=ready` (the one exception: the ingest verify stage's per-document search check may include the staging points of the Document under test via a verify-only filter; the ask path never does); `scripts/rebuild_index.py` + `scripts/sync_check.py` (whole corpus or `--doc-id`) run after every upload, delete, replace and rebuild (tombstoned frozen-version members are exempt from the delete-order rule — AD-10).
 - **AD-6 All search through `SearchIndex`:** port `search(SearchQuery) -> list[Hit]` with collection, dense/sparse vectors, fusion, filter, limits; adapters `QdrantIndex` (primary) and `PgVectorIndex` (fallback, not MVP); hybrid = one Query API call with two `prefetch` legs + `RrfQuery(k)`; one `build_filter(ctx)` serves FR-18/FR-31/FR-37 — domain, lifecycle and the question-date window (where `version_select` is on) always go in the Qdrant filter, never post-retrieval; layout is selected via the collection name (AD-9), not a payload filter.
 - **AD-7 One text function:** `api/rag/text.py` owns `nfc()`, `norm_law_id()`, `norm_article_id()` (promoted from `work/tools/textutil.py`) and `tokenize(text, tokenizer)` (NFC, lowercase, underthesea `word` or syllable `syllable`); ingest, query building and `scripts/validate_bm25.py` all call it; no other module imports underthesea or unicodedata; all stored ids already normalized.
@@ -204,13 +206,15 @@ Checkpoints (missing a checkpoint triggers the next cut immediately): week 2 —
 | V0 | fixed | yes | off | none | off | off | off | split_parts, exceptions_prompt |
 | V3 | article_bc | yes | bm25 | rrf | on | off | off | + xref, version_select |
 | V4 (thesis) | article_bc | yes | bm25 | rrf | on | on | off | same |
-| V5a | as V3 | yes | bm25 | rrf | on | off | observe | same |
-| V5b = prod | as V3 | yes | bm25 | rrf | on | off | enforce | same |
+| V5a (ablation) | as V3 | yes | bm25 | rrf | on | off | observe | same |
+| V5b (ablation) | as V3 | yes | bm25 | rrf | on | off | enforce | same |
+| V6 = prod | as V3 | yes | bm25 | rrf | on | off | off | same, abstain_prompt=true, deterministic Citation resolution |
+| V6_shadow (eval-only) | as V3 | yes | bm25 | rrf | on | off | shadow | same as V6 |
 | B_thr | as V3 | yes | bm25 | rrf | on | off | off | same, refusal_gate=score_threshold |
 | B_prompt | as V3 | yes | bm25 | rrf | on | off | off | same, abstain_prompt=true |
 
 Fixed across V0 and V3: the same `context_token_budget`; chunks added in rank order until it is full. Rerank failure → `degraded=true`, continue with the fused order (FR-23); split failure → one Part, logged (FR-11); empty retrieval → Refused without calling the generator (FR-17); invalid structured output retried once then `error{generation_failed}`; `xref` adds same-Document Articles named by "Điều X" in retrieved Articles, one hop, logged; FR-19 before V4: retrieval query = current question + previous user questions from the last 3 turns (client-sent or server-read — semantics fixed in the contract story).
-- **REST contract (16 routes):** `POST /ask` (SSE, signed-in; body `AskRequest{question, history[≤3], domain?, rung="prod", corpus_version="live", question_date?, debug=false, eval_mode?, stop_after?, stage_cache=false}`; eval-only fields per AD-12; `domain=null` = "Tất cả"; the turn is appended to the user's conversation), `GET /domains` (public), `GET /articles/{chunk_id}` (public; Article text with the cited Clause span; 404 for a deleted Document; the original-PDF link needs a signed URL — add `pdf_url` to the response or a dedicated route, pending contract design), `GET /conversations`, `GET /conversations/{id}`, `GET /conversations/{id}/messages` (add `limit` + cursor for the UX-DR10 load-more of 20), `DELETE /conversations/{id}`, `DELETE /conversations` (signed-in; deletions remove/anonymize matching debug-log rows), `POST /documents/upload-url` (admin), `POST /documents` (admin; metadata incl. `doc_type`, `issued_date`, optional `succeeds_law_id` + the succeeded law's expiry date, optional `test_questions[]`, and `replaces_doc_id?`; 202 `{job_id}`), `GET /documents`, `GET /documents/{id}`, `GET /jobs/{job_id}` (admin), `DELETE /documents/{id}` (admin), `GET /documents/check?law_id=` (admin; drives "Thay thế văn bản cũ?"), `GET /healthz` (public). Self-service account deletion is cut (owner 2026-11-13); conversations are created by asks, never by a route. Stream events (`event:` name = `type`; each `data:` is JSON with `schema_version`, `request_id`, `seq`): `meta` (rung, config_hash, git_commit, corpus_version, question_date, question_date_source, observe_only), `status` (step in {split, retrieve, rerank, generate, check} — codes only), `parts`, `retrieved` (article titles only, before the check), `claim` (claim_id, part_id, text, verdict, citations[] incl. display + version_note?), `gap` (part_id?, kind in {part_not_found, claim_dropped, domain_limited, pages_unindexed}, text beginning "Không tìm thấy quy định trong các văn bản đã tra cứu"), `final` (answer_status, trust_summary{emoji,text}, suggestions[], degraded, usage, stopped_after?, eval?{choice}), `clarify` (question_vi — FR-18 clarifying question; terminal, no claims, no answer_status), `debug`, `error` (code, message_vi, retryable — codes `grounding_unavailable`, `generation_failed`, `corpus_mismatch`, `layout_unavailable`, `internal`). Admin HTTP codes: `document_exists` 409, `job_running` 409, `storage_full` 507; job-stage failures via `ingest_jobs.failure_code` (`file_too_large`, `no_articles_found`, `parse_error`, `expectation_missing`…); CLI scripts use exit codes + stderr, never SSE events. The spine's Contract section is normative for the full payloads.
+- **REST contract (16 routes):** `POST /ask` (SSE, signed-in; body `AskRequest{question, history[≤3], domain?, rung="prod", corpus_version="live", question_date?, debug=false, eval_mode?, stop_after?, stage_cache=false}`; eval-only fields per AD-12; `domain=null` = "Tất cả"; the turn is appended to the user's conversation), `GET /domains` (public), `GET /articles/{chunk_id}` (public; Article text with the cited Clause span; 404 for a deleted Document; the original-PDF link needs a signed URL — add `pdf_url` to the response or a dedicated route, pending contract design), `GET /conversations`, `GET /conversations/{id}`, `GET /conversations/{id}/messages` (add `limit` + cursor for the UX-DR10 load-more of 20), `DELETE /conversations/{id}`, `DELETE /conversations` (signed-in; deletions remove/anonymize matching debug-log rows), `POST /documents/upload-url` (admin), `POST /documents` (admin; metadata incl. `doc_type`, `issued_date`, optional `succeeds_law_id` + the succeeded law's expiry date, optional `test_questions[]`, and `replaces_doc_id?`; 202 `{job_id}`), `GET /documents`, `GET /documents/{id}`, `GET /jobs/{job_id}` (admin), `DELETE /documents/{id}` (admin), `GET /documents/check?law_id=` (admin; drives "Thay thế văn bản cũ?"), `GET /healthz` (public). Self-service account deletion is cut (owner 2026-11-13); conversations are created by asks, never by a route. Stream events (`event:` name = `type`; each `data:` is JSON with `schema_version`, `request_id`, `seq`): `meta` (rung, config_hash, git_commit, corpus_version, question_date, question_date_source, observe_only), `status` (step in {split, retrieve, rerank, generate, check} — codes only), `parts`, `retrieved` (article titles only, before the check), `claim` (claim_id, part_id, text, verdict, citations[] incl. display + version_note?), `gap` (part_id?, kind in {part_not_found, claim_dropped, domain_limited, pages_unindexed}, text beginning "Không tìm thấy quy định trong các văn bản đã tra cứu"), `final` (answer_status, trust_summary{emoji,text}, suggestions[], degraded, usage, stopped_after?, eval?{choice}), `clarify` (question_vi — FR-18 clarifying question; terminal, no claims, no answer_status), `debug`, `error` (code, message_vi, retryable — codes `grounding_unavailable` (not reachable in `prod`), `generation_failed`, `corpus_mismatch`, `layout_unavailable`, `internal`). Admin HTTP codes: `document_exists` 409, `job_running` 409, `storage_full` 507; job-stage failures via `ingest_jobs.failure_code` (`file_too_large`, `no_articles_found`, `parse_error`, `expectation_missing`…); CLI scripts use exit codes + stderr, never SSE events. The spine's Contract section is normative for the full payloads.
 - **Data model (Supabase):** `profiles` (user_id, role user|editor|admin — deny-by-default: no `anon`/`authenticated` policies; a SECURITY DEFINER signup trigger creates it, a custom-access-token hook puts the role into the JWT as `app_metadata.user_role` — Supabase reserves the top-level `role` claim, E1 owner-approved 2026-10-20), `documents` (doc_id, law_id unique among `status='ready' AND deleted_at IS NULL`, source_file, title_vi, deleted_at, domain, doc_type, issued_date, effective_date, expiry_date, replaced_by, content_hash, status, uploaded_by, uploaded_at, succeeds_law_id, pages_unindexed, pages_unindexed_pages int[]), `chunks` (chunk_id uuid5, doc_id, layout, article_ids[], breadcrumb, article_title, text, start_page, end_page, dense halfvec — dimension gated on OQ-2; enable pgvector first), `chunk_terms`, `vocab`, `ingest_jobs` (doc_id without FK, state, stage, progress, failure_code, detail jsonb, heartbeat/lease — stale leases reclaimable), `doc_events`, `corpus_versions`, `corpus_version_docs`, `eval_runs`, `eval_results`, `pipeline_log`, `stage_cache`, `conversations` (user_id, RLS), `messages` (user_id, role, content, answer_status nullable — analysis-error and clarification turns are stored with `answer_status=null`; error turns add an `error_code`, citations jsonb, corpus_as_of, RLS), `domains`, `doc_search_checks` (doc_id, question, expected_article, hit_before, hit_after, rank_before, rank_after, status, checked_at — written by the ingest verify stage before ready via a verify-only staging-inclusive filter; feeds the per-question search-check badge); Qdrant payload per point (id = chunk_id): doc_id, law_id, article_ids[], domain (keyword index), lifecycle, effective_date, expiry_date (datetime indexes); vectors dense (cosine) + `sparse_bm25` (idf).
 - **Platform provisioning and migrations (prerequisite epic):** create the Supabase prod + dev projects (auth settings: email confirmation, minimum 8-char password, redirect URLs, resend throttling), the Qdrant cluster, the Vercel project, the Cloud Run service + job (region near Singapore), service accounts (`roles/run.invoker`), Secret Manager entries (`X-Eval-Key`, model keys), the private Storage bucket and the Cloud Scheduler ping; SQL migrations in `api/db/migrations/` applied in an ordered list before deploy (enable pgvector → schema tables → RLS policies → the OQ-2-gated `halfvec` dimension); CI builds one image (with `GIT_COMMIT`), deploys service + job, and runs the gate matrix (contract diff, unit tests, `verify_split`, `verify_dates`, `sync_check` against a `test__` prefix, retrieval gate); nightly-on-demand `pg_dump` + Storage PDFs + `corpus/manifest.csv` in git as recovery; `scripts/sync_check.py --purge-orphans`; `pipeline_log` purged after the thesis defense and on request by `request_id`; `scripts/wake_services.py`; Cloud Scheduler ping of `GET /healthz` every ~5 minutes always on (near-zero cost) vs `min-instances=1` reserved for the defense-demo window (owner switches); CORS allows only the Vercel origin and local dev. Git state: the repository exists (init 2026-10-19); git tags are the primary freeze mechanism and the SHA-256 freeze manifest is the contingency.
 - **Test infrastructure:** `api/tests/` incl. `fixtures/` (seeded anonymous/user/editor/admin JWTs, user A/B conversations, one ready Document with chunks, a `test__` collection builder), `test_stream_contract.py` (SSE grammar: exactly one terminal event, no `error` after the first `claim`, monotonic `seq`, `schema_version`), `test_rls.py` (two-JWT per-table policy matrix against the dev project), `fakes/` (degraded rerank, `grounding_unavailable`, parse failure, `sync_fault`, ingest cleanup, delete/replace failure; embedder stubbed for the rebuild test), import-boundary tests (`eval/` never imports `pipeline`; provider SDKs only under `api/adapters/`); `web/tests/` (Vitest + Testing Library) and `web/e2e/` (Playwright + axe + the viewport matrix of UX-DR8); `eval/grading/` incl. `sample.py` and `agreement.py` (Cohen's kappa, human–AI false-pass/false-fail; blind files omit rung and verdict); an `eval/latency.py` mode that runs NFR-2's ≥ 30 sequential requests (owner 2026-11-03: reduced from 100) with the stage cache off, cold start excluded, and writes p50/p95 + the fixed timing keys to `eval_runs`; a CI a11y job (axe) and a copy-lint script (registry strings, forbidden terms, dd/mm/yyyy + Vietnamese number grouping).
@@ -234,7 +238,7 @@ UX-DR4: Trust label system — exactly three variants rendered icon + text with 
 
 UX-DR5: Gap block and refusal language — the neutral dashed gap-block (surface-muted fill, 1.5px dashed gap-border #7B8581, search-minus icon, heading "Chưa tìm thấy căn cứ" in refuse) renders backend text verbatim, never inserts a number, and is never red/collapsible; the locked refusal sentence "Không tìm thấy quy định trong các văn bản đã tra cứu" (optionally scoped) is the only absence sentence; the inline gap-block lead is "Nên hỏi:" while the separate suggestion-list component's heading is "Bạn nên hỏi" — both render backend-supplied static destinations (not buttons); a refused answer is a successful grounded outcome with the neutral surface plus the `corpus-disclosure` native `<details>` ("Hệ thống đã tra những văn bản nào?", collapsed by default, list from the backend); no ❌ glyph inside a partial card.
 
-UX-DR6: Streaming progress UX — two-phase step-progress: "Đang tra cứu" then "Đang kiểm tra căn cứ" (status codes split/retrieve/rerank/generate → phase 1; check → phase 2; codes never shown); retrieved-article chips under "Điều luật đang được xem xét" are `aria-live="off"`; only the two phase strings live in the `role="status" aria-live="polite"` region; a neutral skeleton (static under reduced motion) — never fake answer prose; no claim/gap/answer text renders before the check completes; a persistent visually hidden polite region announces answer arrival ("Đã có câu trả lời. Nhãn: …") and failures; no artificial delay.
+UX-DR6: Streaming progress UX — two-phase step-progress: "Đang tra cứu" then "Đang soạn câu trả lời" (status codes split/retrieve/rerank/generate → phase 1; check → phase 2; codes never shown); retrieved-article chips under "Điều luật đang được xem xét" are `aria-live="off"`; only the two phase strings live in the `role="status" aria-live="polite"` region; a neutral skeleton (static under reduced motion) — never fake answer prose; no claim/gap/answer text renders before the check completes; a persistent visually hidden polite region announces answer arrival ("Đã có câu trả lời. Nhãn: …") and failures; no artificial delay.
 
 UX-DR7: Citation chips and source viewer — inline chips (primary-tint fill, persistent 1px border-strong, caption-strong, wraps as a unit) with accessible name "<citation>. Mở nguồn."; per breakpoint: ≥1280px the chip selects the persistent source column with `aria-pressed="true"`; 1024–1279px it opens a focus-trapped overlay panel; below 1024px a plain button/link with `aria-haspopup="dialog"` opens the bottom sheet (`role="dialog"`, `aria-modal`, focus-trapped, Esc/scrim/close, 640px max / 90vh cap, drag handle); the source viewer shows the overline "NGUỒN ĐANG XEM" (desktop only), the article title as heading, metadata ("Số hiệu 52/2014/QH13 · Hiệu lực từ 01/01/2015") plus the effective-status badge (all three variants: "Còn hiệu lực" / "Hết hiệu lực" / "Chưa có hiệu lực"), the Noto Serif legal body with exactly one clause-highlight (visually hidden "Khoản được trích: " lead-in; no span → no highlight), a focusable scroll region (`role="region" aria-label="Nội dung điều luật"`), and the footer action "Mở PDF gốc tại trang của điều này" (needs a signed `pdf_url` — contract note in Additional Requirements); chunk 404 → "Tài liệu đã bị xóa" state with no PDF button; focus returns to the chip on close.
 
@@ -250,7 +254,7 @@ UX-DR12: State patterns coverage — implement every state in EXPERIENCE.md's St
 
 UX-DR13: Interaction primitives and accessibility floor — WCAG 2.2 AA: `<html lang="vi">`; one stable `<h1>` per surface; semantic regions (header, nav aria-label="Lịch sử hội thoại", main, aside aria-label="Nguồn được trích"); every interactive element ≥ 44×44 hit area (inline citation chips may use the 24×24 WCAG 2.5.8 minimum with ≥8px spacing); skip link "Bỏ qua điều hướng"; visible 2px primary focus ring with 2px offset; keyboard: Tab in DOM order (skip link → header → filters → history → conversation → composer → source panel), Ctrl/Cmd+Enter sends and Enter inserts a newline, arrow keys move within the domain ToggleGroup, PageUp/PageDown/arrows scroll the source law-text viewport, Esc closes overlays, mobile browser-back closes the sheet/drawer/dialog first (a second back navigates); tap-first (hover never reveals actions); inline text links underlined by default; on send, scroll the new bubble and progress into view; when the answer arrives keep the top of the card in view (never jump to the bottom of a long answer); overlay contracts (focus trap, initial focus on the heading or close button, Esc/scrim/close, focus return to the trigger, non-focusable scrim, `aria-hidden` drag handle never the only close path); confirm-dialog starts focus on "Hủy"; no optimistic answer; one request at a time (send button `aria-disabled="true"` announcing "Đang xử lý câu trả lời trước", textarea stays editable); retry replaces the failed slot without duplicating the bubble; no dead ends (every error offers retry/back/next step); `prefers-reduced-motion` (spinner → static glyph, shimmer static, transitions < 200ms); real `<table>` with `<caption>`, `th scope="col"`, hidden action-column header and a focusable scroll region (the stacked-card reflow below 1024px keeps the region role and labels); forms with visible labels, text required markers, correct autocomplete hints (`current-password`/`new-password`), labeled password show/hide.
 
-UX-DR14: String registry and voice — one canonical registry with two physical homes: backend-owned answer/gap/label/citation/version-note strings live in `api/rag/messages_vi.py`, UI-owned chrome/operational copy in `web/lib/strings.ts`; the registry enumerates verbatim: brand tagline "Hỏi luật, biết rõ phần nào có căn cứ"; the three labels; the refusal sentence; "Thông tin pháp luật, không phải tư vấn pháp lý." and the extended disclaimer (plus the FR-15 three-point reminder per UX-DR22); "Chưa trả lời được, thử lại" + cause lines; the privacy line "Lịch sử của bạn chỉ bạn xem được. Bạn có thể xóa bất cứ lúc nào."; badges (Còn hiệu lực / Hết hiệu lực / Chưa có hiệu lực / Đang xử lý… / Sẵn sàng / Xử lý lỗi); data-date strings (global "Dữ liệu pháp luật cập nhật đến …", compact "Dữ liệu đến …", old-answer "Trả lời ngày … · dữ liệu đến …" — UI date value backend-supplied; placeholder 01/10/2026; owner finalizes in ~2–3 weeks — OD-2); "Hỏi lại với dữ liệu mới"; Version Note title/body/action strings (`[ASSUMPTION]` — lock before the version story); source metadata "Số hiệu … · Hiệu lực từ …" and PDF action "Mở PDF gốc tại trang của điều này"; the four sample questions; "Không thể hoàn tác"; the first-question data notice; the label-help explanations (UX-DR4); phase strings "Đang tra cứu"/"Đang kiểm tra căn cứ"; "Điều luật đang được xem xét"; "Bạn đang gặp chuyện gì?" + subline; "Hiểu câu hỏi là:"; "Khoản được trích:"; "Bỏ qua điều hướng"; "Đang xử lý câu trả lời trước"; "Đã có câu trả lời. Nhãn: …"; "Có thể gửi lại"; offline/session/permission/upload/empty/error strings from UX-DR12; dialog titles + "Hủy"; guest composer name "Đăng nhập để đặt câu hỏi"; voice rules (second person "bạn", no certainty synonyms, no "luật không quy định", no emoji beyond the three glyphs, dd/mm/yyyy dates, Vietnamese number grouping, "Chính xác" only inside verbatim law); a copy-lint CI test asserts registry-only strings and forbidden terms.
+UX-DR14: String registry and voice — one canonical registry with two physical homes: backend-owned answer/gap/label/citation/version-note strings live in `api/rag/messages_vi.py`, UI-owned chrome/operational copy in `web/lib/strings.ts`; the registry enumerates verbatim: brand tagline "Hỏi luật, biết rõ phần nào có căn cứ"; the three labels; the refusal sentence; "Thông tin pháp luật, không phải tư vấn pháp lý." and the extended disclaimer (plus the FR-15 three-point reminder per UX-DR22); "Chưa trả lời được, thử lại" + cause lines; the privacy line "Lịch sử của bạn chỉ bạn xem được. Bạn có thể xóa bất cứ lúc nào."; badges (Còn hiệu lực / Hết hiệu lực / Chưa có hiệu lực / Đang xử lý… / Sẵn sàng / Xử lý lỗi); data-date strings (global "Dữ liệu pháp luật cập nhật đến …", compact "Dữ liệu đến …", old-answer "Trả lời ngày … · dữ liệu đến …" — UI date value backend-supplied; placeholder 01/10/2026; owner finalizes in ~2–3 weeks — OD-2); "Hỏi lại với dữ liệu mới"; Version Note title/body/action strings (`[ASSUMPTION]` — lock before the version story); source metadata "Số hiệu … · Hiệu lực từ …" and PDF action "Mở PDF gốc tại trang của điều này"; the four sample questions; "Không thể hoàn tác"; the first-question data notice; the label-help explanations (UX-DR4); phase strings "Đang tra cứu"/"Đang soạn câu trả lời"; "Điều luật đang được xem xét"; "Bạn đang gặp chuyện gì?" + subline; "Hiểu câu hỏi là:"; "Khoản được trích:"; "Bỏ qua điều hướng"; "Đang xử lý câu trả lời trước"; "Đã có câu trả lời. Nhãn: …"; "Có thể gửi lại"; offline/session/permission/upload/empty/error strings from UX-DR12; dialog titles + "Hủy"; guest composer name "Đăng nhập để đặt câu hỏi"; voice rules (second person "bạn", no certainty synonyms, no "luật không quy định", no emoji beyond the three glyphs, dd/mm/yyyy dates, Vietnamese number grouping, "Chính xác" only inside verbatim law); a copy-lint CI test asserts registry-only strings and forbidden terms.
 
 UX-DR15: Data freshness and Version Notes — the global header date renders the **current corpus build date**, while the compact answer header and the old-answer line render the answer's **stored `corpus_as_of`** (never today's date substituted into an old answer); when the two differ, show both with the old-answer line; the Version Note component (warn-tint, 3px left warn rule) renders only when the backend supplies it, with title "Câu trả lời dựa trên văn bản đã hết hiệu lực", body stating the expiry date and the successor when one exists (never invented; without a successor the body ends after the expiry sentence) and the action "Hỏi lại với luật hiện hành" (starts a new turn, never mutates the old answer, never replaces the trust label); old answers never auto-refresh; expired citations remain openable with the "Hết hiệu lực" badge; no "current"/"updated" claims unless `corpus_as_of` matches the header.
 
@@ -280,7 +284,7 @@ FR5: Epic 1 — Auth, roles and route access; Epic 2 portion: admin/editor enfor
 FR6: Epic 2 — Upload a text PDF with mandatory metadata + two optional test questions
 FR8: Epic 2 — Effective Status computed from Admin-entered dates (never stored, never inferred)
 FR9: Epic 2 — List and delete Documents (tombstones for frozen-version members)
-FR10: Epic 3 — Ask with progressive feedback (two-phase status, no unchecked text; composer prefill + post-auth focus); Epic 1 portion: sign-in-return capture/preserve of question + domain, never auto-sent (Story 1.6)
+FR10: Epic 3 — Ask with progressive feedback (two-phase status, no uncited text; composer prefill + post-auth focus); Epic 1 portion: sign-in-return capture/preserve of question + domain, never auto-sent (Story 1.6)
 FR11: Epic 3 — Split the Question into parts with Claim attribution (SM-10)
 FR12: Epic 3 — Retrieve the right Articles (Recall@5 per (law_id, article_id); the article-mode scorer in eval_retrieval.py is promoted in this epic, before the week-4 V0 checkpoint)
 FR13: Epic 3 — Follow same-Document cross-references (one hop)
@@ -333,7 +337,7 @@ UX-DR10: Epic 3 — Conversation history UX
 UX-DR11: Epic 2 — Admin surfaces (upload D, documents table E, search-check badge)
 UX-DR12: Epic 3 — State patterns coverage (Epic 2 portion: admin permission-denied/offline/session-expired states on D/E)
 UX-DR13: Epic 3 — Interaction primitives and accessibility floor (gồm `<html lang="vi">` + focus rules; Epic 1 không phủ mục nào; Epic 2 portion: table `<caption>`/`th scope="col"` + focusable scroll wrapper cho documents table)
-UX-DR14: Epic 3 — String registry and voice (backend messages_vi.py + web strings); Epic 2 portion: admin strings batch 2 (owner-approved 2026-10-21): "Bỏ chọn tệp", "Điều mong đợi", "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.", "Văn bản đang được xử lý, chưa thể xóa.", "Đã xử lý xong văn bản.", "Đã xóa văn bản.", "Xóa văn bản “[tên]”?", "Kiểm tra tìm kiếm: 2/2 đạt ✓ ổn định"/"1/2 cần kiểm tra", admin page-list "N trang của tài liệu này chưa được lập chỉ mục"; Epic 3 portion: registry batch 3 (owner-approved 2026-10-22): "Mọi ý dưới đây đều có trong điều luật được trích.", "Có căn cứ về {found}. Chưa tìm thấy quy định về {missing}.", "Không tìm thấy quy định trong các văn bản đã tra cứu về {topic}.", "Không tìm thấy quy định trong các văn bản đã tra cứu, nên hệ thống không đưa ra câu trả lời hay con số nào cho câu hỏi này.", "Bạn nên hỏi"/"Nên hỏi:", FR-15 reminder ba điểm (bản dịch owner-lock): "Kết quả pháp lý có thể phụ thuộc vào ngoại lệ và các tình tiết chưa được cung cấp, nên với quyết định quan trọng, bạn nên kiểm tra với luật sư hoặc cơ quan có thẩm quyền." / "Kho văn bản lưu văn bản pháp luật nguyên bản, không phải bản hợp nhất, nên các sửa đổi sau có thể chưa được phản ánh." / "Sản phẩm giải thích quy định của pháp luật; sản phẩm không đánh giá hợp đồng hay thỏa thuận của bạn.", label help: "Đủ căn cứ — mọi ý đều có trong điều luật được trích." / "Một phần — có phần chưa tìm thấy căn cứ, được nêu rõ." / "Không đủ căn cứ — hệ thống không đoán, chỉ gợi ý nên hỏi ở đâu." + "Đủ căn cứ nghĩa là mọi ý trong câu trả lời đều có điều luật được trích làm căn cứ. Nhãn này không có nghĩa là câu trả lời đúng cho mọi trường hợp của bạn.", status line: "Đã tra N điều luật · Đã kiểm tra căn cứ N ý" / refused "Đã tra N đoạn trong M văn bản · Không tìm thấy quy định trong các văn bản đã tra cứu" / zero "Không tìm thấy văn bản nào liên quan trong kho đã tra cứu.", "Ngoại lệ cần lưu ý", "NGUỒN ĐANG XEM", "Tài liệu đã bị xóa", "Chưa tìm thấy căn cứ", "Hệ thống đã tra những văn bản nào?", account: "Tài khoản", "Đăng xuất", "Đổi mật khẩu", "Xóa tài khoản", "Mật khẩu hiện tại", "Mật khẩu mới", "Nhập lại mật khẩu mới", "Mật khẩu hiện tại không đúng", non-VN reply: "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.", domain_limited: "Câu trả lời chỉ dựa trên các văn bản trong lĩnh vực đã chọn."
+UX-DR14: Epic 3 — String registry and voice (backend messages_vi.py + web strings); Epic 2 portion: admin strings batch 2 (owner-approved 2026-10-21): "Bỏ chọn tệp", "Điều mong đợi", "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.", "Văn bản đang được xử lý, chưa thể xóa.", "Đã xử lý xong văn bản.", "Đã xóa văn bản.", "Xóa văn bản “[tên]”?", "Kiểm tra tìm kiếm: 2/2 đạt ✓ ổn định"/"1/2 cần kiểm tra", admin page-list "N trang của tài liệu này chưa được lập chỉ mục"; Epic 3 portion: registry batch 3 (owner-approved 2026-10-22): "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu.", "Có căn cứ về {found}. Chưa tìm thấy quy định về {missing}.", "Không tìm thấy quy định trong các văn bản đã tra cứu về {topic}.", "Không tìm thấy quy định trong các văn bản đã tra cứu, nên hệ thống không đưa ra câu trả lời hay con số nào cho câu hỏi này.", "Bạn nên hỏi"/"Nên hỏi:", FR-15 reminder ba điểm (bản dịch owner-lock): "Kết quả pháp lý có thể phụ thuộc vào ngoại lệ và các tình tiết chưa được cung cấp, nên với quyết định quan trọng, bạn nên kiểm tra với luật sư hoặc cơ quan có thẩm quyền." / "Kho văn bản lưu văn bản pháp luật nguyên bản, không phải bản hợp nhất, nên các sửa đổi sau có thể chưa được phản ánh." / "Sản phẩm giải thích quy định của pháp luật; sản phẩm không đánh giá hợp đồng hay thỏa thuận của bạn.", label help: "Đủ căn cứ — mọi ý đều có trong điều luật được trích." / "Một phần — có phần chưa tìm thấy căn cứ, được nêu rõ." / "Không đủ căn cứ — hệ thống không đoán, chỉ gợi ý nên hỏi ở đâu." + "Đủ căn cứ nghĩa là mọi ý trong câu trả lời đều có điều luật được trích làm căn cứ. Nhãn này không có nghĩa là câu trả lời đúng cho mọi trường hợp của bạn.", status line: "Đã tra N điều luật · Dựa trên N điều luật được trích" / refused "Đã tra N đoạn trong M văn bản · Không tìm thấy quy định trong các văn bản đã tra cứu" / zero "Không tìm thấy văn bản nào liên quan trong kho đã tra cứu.", "Ngoại lệ cần lưu ý", "NGUỒN ĐANG XEM", "Tài liệu đã bị xóa", "Chưa tìm thấy căn cứ", "Hệ thống đã tra những văn bản nào?", account: "Tài khoản", "Đăng xuất", "Đổi mật khẩu", "Xóa tài khoản", "Mật khẩu hiện tại", "Mật khẩu mới", "Nhập lại mật khẩu mới", "Mật khẩu hiện tại không đúng", non-VN reply: "Hệ thống hiện chỉ trả lời câu hỏi bằng tiếng Việt.", domain_limited: "Câu trả lời chỉ dựa trên các văn bản trong lĩnh vực đã chọn."
 UX-DR15: Epic 3 — Data freshness and Version Notes
 UX-DR16: Epic 3 — Data-processing notice
 UX-DR17: Epic 1 — Platform constraints (partial: light-only, no PWA/push/native, no analytics, browser floor; toast policy → Epic 2/3 stories)
@@ -343,7 +347,7 @@ UX-DR20: Epic 3 — Domain filter behavior
 UX-DR21: Epic 3 — Non-Vietnamese question state
 UX-DR22: Epic 3 — FR-15 persistent reminder
 UX-DR23: Epic 3 — Clarifying question state
-§9.2-V4: Epic 5 — Query rewrite + hardened follow-ups (presets `V5a_v4`/`V5b_v4`)
+§9.2-V4: Epic 5 — Query rewrite + hardened follow-ups (presets `V5a_v4`/`V5b_v4`/`V6_v4`)
 §9.2-dates: Epic 5 — Version inference from event dates (FR-18 extension)
 §9.2-tables: Epic 6 — Table handling via vision LLM at ingest (corpus v2)
 §9.2-grading100: Epic 6 — Grading extended to 100+ answers, AI-judged and human-calibrated (FR-28)
@@ -371,7 +375,7 @@ The Operator runs any question through the exact endpoint the UI calls at every 
 
 ### Epic 5: Hardened Conversation & Deep Version Handling (thesis phase)
 A citizen holds a natural multi-turn conversation — the system rewrites queries with conversation context (V4) — and asks about law versions tied to past events ("before the new law took effect"), with the same trust labels, Version Notes and citations as Project 3. Follow-up quality is reported on `new_everyday_followup`.
-**FRs covered:** PRD §9.2 (V4 query rewrite, event-date version inference); extends FR-18 (event-date inference) and FR-19 (V4 replaces the minimal follow-up handling); presets `V5a_v4`/`V5b_v4`; optional: cross-law cross-references, contextual retrieval for xref chunks (only if the V3 error analysis shows missing context)
+**FRs covered:** PRD §9.2 (V4 query rewrite, event-date version inference); extends FR-18 (event-date inference) and FR-19 (V4 replaces the minimal follow-up handling); presets `V5a_v4`/`V5b_v4`/`V6_v4`; optional: cross-law cross-references, contextual retrieval for xref chunks (only if the V3 error analysis shows missing context)
 
 ### Epic 6: Generality Evidence & Final Experiment (thesis phase)
 The thesis claim generalizes beyond law: corpus v2 adds a university's academic regulations (with vision-LLM table handling at ingest), the separate thesis-phase Test experiment runs on corpus v2 with retrieval over the full question pool, grading (AI-judged, human-calibrated) extends to 100+ answers, and about 5 citizens check their comprehension of the Trust Summary.
@@ -1894,7 +1898,7 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 
 **Given** `api/rag/config.py`
 **When** tôi định nghĩa `RungConfig`
-**Then** model là Pydantic frozen, `extra="forbid"`, với field set đúng: `layout` (`fixed`|`article`|`article_bc`|`none`), `dense`, `sparse` (`off`|`bm25`), `tokenizer`, `fusion`, `rerank`, `rewrite`, `grounding`, `refusal_gate`, `refusal_threshold`, `abstain_prompt`, `features{split_parts, exceptions_prompt, xref, version_select}`, `xref_cap`, `retrieve_top_k`, `rerank_pool_size`, `top_k`, `context_token_budget`, model ids, temperature 0, prompt-set hash, `rrf_k` (một test assert exact field set)
+**Then** model là Pydantic frozen, `extra="forbid"`, với field set đúng: `layout` (`fixed`|`article`|`article_bc`|`none`), `dense`, `sparse` (`off`|`bm25`), `tokenizer`, `fusion`, `rerank`, `rewrite`, `grounding` (`off`|`observe`|`shadow`|`enforce`), `refusal_gate`, `refusal_threshold`, `abstain_prompt`, `features{split_parts, exceptions_prompt, xref, version_select}`, `xref_cap`, `retrieve_top_k`, `rerank_pool_size`, `top_k`, `context_token_budget`, model ids, temperature 0, prompt-set hash, `rrf_k` (một test assert exact field set)
 
 **Given** `RungConfig`
 **When** kiểm tra field set
@@ -1902,11 +1906,11 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 
 **Given** `api/config/rungs.yaml`
 **When** config load
-**Then** có đúng 11 preset: B0, V0, V3, V4, V5a, V5b, `prod`, B_thr, B_prompt, V5a_v4, V5b_v4, mỗi preset có `description` (`B2`, `V1a_nofeat`, `V2_syl`, `V1a`, `V1b`, `V2` đã bị bỏ ngày 2026-10-30)
+**Then** có đúng 13 preset: B0, V0, V3, V4, V5a, V5b, V6, V6_shadow, `prod`, B_thr, B_prompt, V5a_v4, V6_v4 (từ 2026-11-21; trước đó 11, chưa có V6 và V6_shadow; `V6_v4` là preset thesis-phase thêm ở Story 4.4d/Epic 5, tính vào thì tổng là 14), mỗi preset có `description` (`B2`, `V1a_nofeat`, `V2_syl`, `V1a`, `V1b`, `V2` đã bị bỏ ngày 2026-10-30)
 
 **Given** enum `Rung` trong `api/rag/contracts.py` (hiện còn `B2`, `V1a`, `V1a_nofeat`, `V1b`, `V2`, `V2_syl` từ Story 1.3)
 **When** story này bắt đầu
-**Then** việc đầu tiên là bỏ sáu thành viên đó, chạy lại `scripts/export_openapi.py` và sinh lại `web/lib/api-types.ts`, và một test assert tập thành viên `Rung` bằng đúng tập tên 11 preset
+**Then** việc đầu tiên là bỏ sáu thành viên đó, chạy lại `scripts/export_openapi.py` và sinh lại `web/lib/api-types.ts`, và một test assert tập thành viên `Rung` bằng đúng tập tên preset (13 từ 2026-11-21)
 
 **Given** `SEED_LAYOUTS` trong `api/rag/ingest/stages.py` (hiện 4 chunk set: `fixed/word`, `article/word`, `article_bc/word`, `article_bc/syllable`)
 **When** story này bắt đầu
@@ -1918,7 +1922,7 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 
 **Given** preset `prod`
 **When** config load
-**Then** `prod` là alias của V5b và có `grounding=enforce` (contract test)
+**Then** `prod` là alias của V6 và có `grounding=off`, `abstain_prompt=true` (contract test; từ 2026-11-21, trước đó alias của V5b với `grounding=enforce`)
 
 **Given** preset `V3`
 **When** đọc description
@@ -1944,7 +1948,7 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 **When** conformance test chạy
 **Then** row có `features.xref=true` và `features.version_select=true`
 
-**Given** preset V4, V5a_v4, V5b_v4
+**Given** preset V4, V5a_v4, V6_v4
 **When** config load
 **Then** chúng được khai báo `rewrite=true`, `thesis_phase=true` trong `rungs.yaml`
 
@@ -2006,7 +2010,7 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 
 **Given** contract test của config
 **When** CI chạy
-**Then** test fail nếu `prod.grounding != enforce`
+**Then** test fail nếu `prod` không có `grounding=off` và `abstain_prompt=true` (từ 2026-11-21, trước đó fail nếu `prod.grounding != enforce`)
 
 **Given** contract test của config
 **When** CI chạy
@@ -2020,7 +2024,7 @@ So that mọi Rung và Baseline Arm chạy đúng một pipeline, `/v1/ask` ch�
 **When** CI chạy
 **Then** job diff fail nếu `api/openapi.json` hoặc `web/lib/api-types.ts` không được sinh lại trong cùng PR
 
-**Story notes:** Contract package đã chốt trong spine (owner 2026-10-22): `layout=none` cho B0, `xref_cap`, pool sizes `retrieve_top_k`/`rerank_pool_size`, metadata `thesis_phase`/`tuned` ngoài `RungConfig`, `rung_not_available` (409), `unknown_rung` (422) — trích dẫn như đã có, không cần owner sync. Gating matrix được pin ở đây nhưng enforce thật ở Story 3.9. B_thr/B_prompt chỉ reachable với `X-Eval-Key` (AD-12/AD-19). V4/V5a_v4/V5b_v4 là chỗ giữ chỗ cho Epic 5; `rewrite` không được implement ở Epic 3.
+**Story notes:** Contract package đã chốt trong spine (owner 2026-10-22): `layout=none` cho B0, `xref_cap`, pool sizes `retrieve_top_k`/`rerank_pool_size`, metadata `thesis_phase`/`tuned` ngoài `RungConfig`, `rung_not_available` (409), `unknown_rung` (422) — trích dẫn như đã có, không cần owner sync. Gating matrix được pin ở đây nhưng enforce thật ở Story 3.9. B_thr/B_prompt chỉ reachable với `X-Eval-Key` (AD-12/AD-19). V4/V5a_v4/V6_v4 là chỗ giữ chỗ cho Epic 5; `rewrite` không được implement ở Epic 3.
 
 ### Story 3.3: V0 Pipeline End-to-End, Article-Mode Scoring & Week-4 Checkpoint
 
@@ -2622,6 +2626,8 @@ So that V5a đo được tác động của checker trên đúng draft mà V5b s
 
 **Story notes:** Một batch call, một retry là bắt buộc (AD-4/AD-17). V5a không được cấu hình cho UI; `observe_only` chỉ xuất hiện trong eval stream. Fixture `eval/fixtures/dev20.json` được tạo ở đây và dùng lại bởi 3.3/3.7 diff. Trường hợp checker không trả support cho bất kỳ Claim nào được Story 3.8 map thành `claim_dropped`; story này chỉ ghi verdict. Checker family khác generator được enforce ở config load (Story 3.2).
 
+**Ghi chú 2026-11-21 (sprint change, không viết lại story đã done):** Grounding Check rời đường trả lời (D1, D7): story này vẫn đúng cho V5a và mọi lần chạy eval, nhưng checker chỉ chạy offline; thêm chế độ `grounding=shadow` ở Story 4.4d. Câu "không có Claim nào được hiển thị trước khi check xong" áp dụng cho V5a/V5b (ablation), không còn áp dụng cho `prod`.
+
 ### Story 3.8: V5b Compose — Answer Status, Citations, Trust Summary & Refusal
 
 As a **Developer**,
@@ -2704,7 +2710,7 @@ So that câu trả lời sản phẩm chỉ còn nội dung có căn cứ, phầ
 
 **Given** status `fully`
 **When** dựng
-**Then** supporting sentence bằng đúng "Mọi ý dưới đây đều có trong điều luật được trích."
+**Then** supporting sentence bằng đúng "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu."
 
 **Given** status `partial`
 **When** dựng
@@ -2755,6 +2761,8 @@ So that câu trả lời sản phẩm chỉ còn nội dung có căn cứ, phầ
 **Then** không Claim nào mang `verdict != grounded`
 
 **Story notes:** `claim.kind` (`answer`/`exception`) và `trust_summary.label` đã chốt trong spine (owner 2026-10-22), cùng `suggestions[]` là `string[]`; không cần owner sync. `status.compute` implement ở Story 3.6; story này chỉ tiêu thụ. Mapping B_prompt insufficient→gap giữ dạng stub với fake generator; tune thật và so sánh thuộc Epic 4. Version Note và `clarify` pre-cut (slip #3). Registry batch 3 (owner-approved 2026-10-22) là nguồn của mọi string trong story này.
+
+**Ghi chú 2026-11-21 (sprint change, không viết lại story đã done):** `prod` chuyển khỏi V5b sang V6 (V3 + `abstain_prompt` + giải Citation tất định, `grounding=off`). Compose của V5b (chỉ emit Claim `grounded`, Citation dựng từ support ids) giữ làm ablation eval-only. Với `prod`: Claim mang `verdict=unchecked`, Citation là gợi ý của generator được giữ khi giải được tất định, Answer Status theo D4. AC "preset `prod` ... không Claim nào mang `verdict != grounded`" của story này được thay bởi AC của Story 4.4d.
 
 ### Story 3.9: Ask Endpoint — Full SSE Contract, Eval Switches, Question Date & pipeline_log
 
@@ -2962,6 +2970,8 @@ So that UI và eval gọi đúng một endpoint, mọi câu trả lời truy đ�
 
 **Story notes:** Story này là nơi duy nhất tạo `pipeline_log` và ghi một row mỗi ask (AD-15); Epic 4 chỉ đọc. `conversations`/`messages` tạo ở Story 3.13; vì vậy `message_id` nullable và được backfill ở đó, còn `history` client-sent là authoritative (FR-19, owner 2026-10-22) và không bao giờ là nguồn cho Grounding Check. Grammar test thuộc Story 3.3, mở rộng tại đây, không nhân bản. `question_date` theo đúng AD-18 (chỉ `question_date` + `question_date_source`). B_thr/B_prompt gating và toàn bộ contract package đã chốt trong spine (owner 2026-10-22). Stage cache thật, eval_mode thật, per-arm percentile và cold start thuộc Epic 4. `clarify` pre-cut (slip #3). Mọi thay đổi `contracts.py` phải regenerate `openapi.json` + `api-types.ts` trong cùng PR (job của Story 3.2).
 
+**Ghi chú 2026-11-21 (sprint change, không viết lại story đã done):** `prod` nay là V6, không còn V5b với `grounding=enforce` (AC "request `prod` → preset là V5b" được thay bởi Story 4.4d). Claim event: `prod` phát `verdict=unchecked` với mọi Citation đã giải; `grounding_unavailable` vẫn nằm trong danh sách mã lỗi nhưng không thể xảy ra ở `prod`, chỉ ở lần chạy eval có yêu cầu check.
+
 ### Story 3.10: Citizen Shell — Guest Home, Header, Composer, Step Progress & Domain Filter
 
 As a **Citizen (Lan)**,
@@ -3060,7 +3070,7 @@ So that tôi có thể hỏi bằng lời của mình trên điện thoại mà 
 
 **Given** một ask đang chờ
 **When** SSE event đến
-**Then** `status{split|retrieve|rerank|generate}` map sang "Đang tra cứu" và `status{check}` sang "Đang kiểm tra căn cứ"
+**Then** `status{split|retrieve|rerank|generate}` map sang "Đang tra cứu" và `status{check}` sang "Đang soạn câu trả lời"
 
 **Given** wait block
 **When** render
@@ -3166,7 +3176,7 @@ So that tôi biết chính xác phần nào có căn cứ, phần nào không, v
 
 **[PRE-CUT slip #6 — owner 2026-10-22: not built in Project 3]** — polished UI: card chức năng trên default shadcn vẫn giữ; polish thị giác không được xây.
 
-**FRs:** FR-10 (no unchecked text/neutral turns), FR-14 (chip placement), FR-15, FR-16 (failure turn), FR-17 (rendering), FR-22 · **NFRs:** — · **UX-DRs:** UX-DR4, UX-DR5, UX-DR12 (answer states), UX-DR13 (portion), UX-DR14 (answer copy), UX-DR15 (rendering), UX-DR21, UX-DR22 · **Estimate:** ~2.5 days (±50%) · **Slip:** never cut (labels/gap/refusal); polish pre-cut #6 · **Depends on:** Stories 3.10, 3.9
+**FRs:** FR-10 (no uncited text/neutral turns), FR-14 (chip placement), FR-15, FR-16 (failure turn), FR-17 (rendering), FR-22 · **NFRs:** — · **UX-DRs:** UX-DR4, UX-DR5, UX-DR12 (answer states), UX-DR13 (portion), UX-DR14 (answer copy), UX-DR15 (rendering), UX-DR21, UX-DR22 · **Estimate:** ~2.5 days (±50%) · **Slip:** never cut (labels/gap/refusal); polish pre-cut #6 · **Depends on:** Stories 3.10, 3.9
 
 **Acceptance Criteria:**
 
@@ -3210,6 +3220,10 @@ So that tôi biết chính xác phần nào có căn cứ, phần nào không, v
 **When** render
 **Then** hiện đúng câu "Đủ căn cứ nghĩa là mọi ý trong câu trả lời đều có điều luật được trích làm căn cứ. Nhãn này không có nghĩa là câu trả lời đúng cho mọi trường hợp của bạn."
 
+**Given** answer card có nhãn ✅ "Đủ căn cứ" (từ 2026-11-21, D4)
+**When** render
+**Then** ngay dưới supporting sentence có ghi chú phạm vi của ✅: "✅ nghĩa là tìm thấy văn bản được trích dẫn; không bảo đảm kết luận pháp lý đúng cho trường hợp của bạn" (câu chữ chính xác do UX chốt, đi qua registry UX-DR14), và không có huy hiệu tin cậy nào trên từng Claim (chỉ có Citation chip, D3)
+
 **Given** gap block
 **When** render partial
 **Then** heading "Chưa tìm thấy căn cứ", neutral dashed `gap-border`, text backend verbatim
@@ -3244,7 +3258,7 @@ So that tôi biết chính xác phần nào có căn cứ, phần nào không, v
 
 **Given** answer status line full/partial
 **When** render
-**Then** dùng "Đã tra N điều luật · Đã kiểm tra căn cứ N ý" với N từ `final.status_counts`
+**Then** dùng "Đã tra N điều luật · Dựa trên N điều luật được trích" với N từ `final.status_counts`
 
 **Given** answer status line refused
 **When** render
@@ -3445,6 +3459,10 @@ So that tôi tự kiểm tra được từng câu trả lời thay vì tin vào 
 **Given** route `GET /v1/articles`
 **When** kiểm auth
 **Then** route public, không lộ service-role key
+
+**Given** claim của `prod` (V6) có Citation (từ 2026-11-21, D5)
+**When** render chip
+**Then** mỗi chip là Citation của generator đã được backend giải tất định (chunk đã truy xuất và còn hiệu lực tại `question_date`, `source=generator`), UI không tự lọc hay tự thay Citation, và không Claim nào không có Citation giải được xuất hiện trong stream
 
 **Story notes:** Contract shape `article_ids`/`clause_span`/`pdf_url` đã chốt trong spine (owner 2026-10-22), không cần owner sync. Status badge là **current status** tại hôm nay ICT (owner 2026-10-22, D8); nó không phải ngữ cảnh ngày của câu trả lời — ngữ cảnh đó đến từ `corpus_as_of` trên answer status/freshness line, và từ old-answer line khi replay UI ship (pre-cut #5). Version Note pre-cut (slip #3). FR-9 deleted citation thuộc story này. Chip được nâng cấp từ styled text của Story 3.11.
 
@@ -3963,9 +3981,9 @@ So that mọi tuyên bố của luận văn có một con số kèm CI, tái t�
 **When** tính SM-11
 **Then** `part_not_found` được đếm vào tử số và `claim_dropped` được báo riêng
 
-**Given** V5a drafts và V5b displayed
+**Given** V6 displayed, và V5a drafts với V5b displayed (ablation)
 **When** tính SM-12
-**Then** hai giá trị claim recall được báo cạnh nhau
+**Then** claim recall của V6 được báo, và hai giá trị claim recall của V5a và V5b được báo cạnh nhau
 
 **Given** mọi answer
 **When** tính SM-8, SM-C2, SM-C3
@@ -3981,9 +3999,9 @@ So that mọi tuyên bố của luận văn có một con số kèm CI, tái t�
 
 **Given** lệnh so sánh
 **When** dựng comparison plan
-**Then** plan chứa đúng các cặp đăng ký trước: các mốc kề nhau trong chuỗi V0, V3, V5a, V5b; mỗi mốc V0, V3, V5a, V5b với B0; V5b với B_thr và B_prompt
+**Then** plan chứa đúng các cặp đăng ký trước (D8, từ 2026-11-21; trước đó các mốc kề nhau trong chuỗi V0, V3, V5a, V5b, mỗi mốc với B0, V5b với B_thr và B_prompt): V6 với B_prompt, V6 với B_thr, V6 với V5b, V5b với V5a, chuỗi V0 → V3 → V6, và mỗi mốc V0, V3, V6 với B0; độ đồng thuận checker–người là chẩn đoán, không phải cặp so sánh hệ thống
 
-**Given** V5b với B_thr hoặc B_prompt
+**Given** một cặp đăng ký trước có V6 hoặc V5b (ví dụ V6 với B_thr)
 **When** report
 **Then** đúng 5 metric SM-1, SM-2, SM-C1, SM-11, SM-12 được báo với paired bootstrap theo question
 
@@ -4101,7 +4119,7 @@ So that chạy lại một Rung không trả tiền lại cho stage cũ, ngân s
 
 **Given** các arm đã có run
 **When** `eval/cost_latency.py` dựng bảng SM-9
-**Then** mỗi mốc báo cáo (V0, V3, V5a, V5b) có Δ latency, Δ token và Δ USD so với mốc trước trong chuỗi và so với B0
+**Then** mỗi mốc báo cáo (V0, V3, V6, và V5a, V5b của ablation) có Δ latency, Δ token và Δ USD so với mốc trước trong chuỗi và so với B0
 
 **Story notes:** `stop_after`, seam pass-through `stage_cache` và `cache_hits=0` đã có từ 3.9; `config_hash` và fields `refusal_gate` từ 3.2; corpus fingerprint từ 2.9a. Cache nằm trong pipeline như một helper duy nhất, không phải eval path thứ hai (AD-16). Cache tắt cho `prod` và mọi latency run; `eval_results`/`eval_runs` là của 4.1. Week-4 100-request baseline thuộc Story 3.3; story này chỉ làm per-arm percentiles và cold start. Ngưỡng cảnh báo ngân sách lấy từ addendum §E5 (26,7 USD trước reserve, 33,4 USD sau reserve).
 
@@ -4209,13 +4227,79 @@ So that câu hỏi "vì sao không chỉ dùng prompt hay threshold?" có bằng
 
 **Story notes:** Eval Mode thay chỗ 400 `eval_mode_unavailable` của 3.9; chỉ đổi input framing và thêm một output field, không đổi pipeline (FR-25). `B_thr`/`B_prompt` presets, gate stage, `status.compute` và mapping insufficient→gap đã có ở 3.2/3.6/3.8; story này tune threshold, hoàn thiện prompt file và chạy Dev. Threshold freeze cùng split (AD-19), hash-covered; không bao giờ đọc Test. So sánh dùng metrics của 4.2, chạy qua runner 4.1. Slip #8 chỉ cắt sau items 1–7 và report phải nói rõ.
 
+**Ghi chú 2026-11-21 (sprint change, không viết lại story đã done):** So sánh đăng ký trước của story này (V5b với `B_thr`/`B_prompt`) được thay bằng các cặp D8: V6 với `B_prompt`, V6 với `B_thr`, V6 với V5b, V5b với V5a. `B_thr`/`B_prompt` vẫn là baseline eval-only; `prod` là V6, không phải `B_prompt`. Evidence Dev của Story 4.4c (V5b không thắng B_prompt về từ chối đúng: 93% so với 56%) là lý do. Việc code nằm ở Story 4.4d; xem `sprint-change-proposal-2026-11-21.md`.
+
+### Story 4.4d: V6 Preset, `prod` → V6, Shadow Checker
+
+As a **Developer**,
+I want thêm chế độ `grounding=shadow`, các preset `V6`, `V6_shadow` và `V6_v4`, trỏ `prod` vào `V6` (V3 + `abstain_prompt` + giải Citation tất định, `grounding=off`), tính Answer Status chỉ từ dữ kiện tất định, và chạy một Dev run cho `V6` và một cho `V6_shadow`,
+So that sản phẩm không còn đặt Grounding Check trên đường trả lời (D1, D7), thesis có preset production V6 để so sánh đăng ký trước với B_prompt, B_thr và V5b, và Story 4.5 có verdict của checker trên đúng các câu trả lời V6 hiển thị.
+
+**FRs:** FR-14, FR-16, FR-17, FR-38 · **NFRs:** NFR-5 · **UX-DRs:** UX-DR4 (ghi chú phạm vi ✅) · **Estimate:** ~1–1,5 ngày (±50%) · **Slip:** never cut · **Depends on:** Stories 3.2, 3.6, 3.8, 3.9, 3.11, 4.4 · Nguồn: `sprint-change-proposal-2026-11-21.md` (D1–D9)
+
+**Acceptance Criteria:**
+
+**Given** `RungConfig`
+**When** thêm giá trị `shadow` cho `grounding`
+**Then** enum là `off`|`observe`|`shadow`|`enforce`, `shadow` chỉ eval-reachable (cùng cổng `X-Eval-Key` như các preset eval khác), và nếu enum nằm trong contract thì `openapi.json` / `web/lib/api-types.ts` được regenerate và CI diff sạch
+
+**Given** `api/config/rungs.yaml`
+**When** config load
+**Then** có 13 preset của Project 3 (B0, V0, V3, V4, V5a, V5b, V6, V6_shadow, `prod`, B_thr, B_prompt, V5a_v4, V6_v4) cộng `V6_v4` (`thesis_phase=true`, V4 với `abstain_prompt=true` và `grounding=off`), tức 14 preset sau khi story này xong; mỗi preset có `description`; một test assert tập tên
+
+**Given** preset `V6` và `V6_shadow`
+**When** đọc cấu hình
+**Then** `V6` là V3 với `abstain_prompt=true` và `grounding=off`; `V6_shadow` là `V6` với `grounding=shadow`; `V6_shadow` không thể là `prod` và chỉ reachable với `X-Eval-Key`
+
+**Given** preset `prod`
+**When** config load
+**Then** check từ chối `grounding=off` cho `prod` bị bỏ; `prod` là alias của `V6`; contract test AD-2 assert `prod` có `grounding=off` và `abstain_prompt=true`, claim mang `verdict=unchecked`; test cũ `prod.grounding != enforce` được thay bằng test này; `V0`–`V3`, `B_thr`, `B_prompt`, `V5a`, `V5b` và `V6_shadow` vẫn không thể là `prod`
+
+**Given** `grounding=off` hoặc `shadow` và một Claim có `cited_chunk_ids`
+**When** compose
+**Then** Citation được giữ chỉ khi chunk đã được truy xuất trong request và Document còn hiệu lực tại `question_date`; Citation giữ lại mang `source=generator`; Claim mang `verdict=unchecked`
+
+**Given** một Claim của `prod` không có Citation giải được
+**When** compose
+**Then** Claim không được emit; nếu Part không còn Claim `answer` nào thì Part nhận `gap{kind:part_not_found}` với gap text chuẩn; không có nhánh nào của checker tham gia (fake checker nhận 0 call)
+
+**Given** các fixture (không từ chối và mọi Part có Claim `answer` với Citation giải được; ít nhất một Part có Gap Statement; model từ chối mọi Part; retrieval rỗng)
+**When** `status.compute`
+**Then** lần lượt trả ✅ `fully`, ⚠️ `partial`, ❌ `refused`, ❌ `refused` (retrieval rỗng không gọi generator); câu hỏi một Part chỉ có thể ✅ hoặc ❌, không có trạng thái "Claim dropped"
+
+**Given** preset `V6_shadow`
+**When** chạy một request
+**Then** checker được gọi, verdict ghi vào `pipeline_log`, và stream `claim`/`gap`/`final` giống hệt `V6` trên cùng draft (so sánh theo byte, trừ `meta.rung`/`config_hash`); nếu checker không khả dụng sau một retry thì lỗi được log và run tiếp tục không có verdict
+
+**Given** preset `prod`
+**When** mô phỏng checker lỗi hoặc timeout
+**Then** câu trả lời không đổi và `grounding_unavailable` không bao giờ được emit (D6)
+
+**Given** answer card có nhãn ✅
+**When** render
+**Then** có ghi chú phạm vi của ✅ (xem Story 3.11) và không có huy hiệu tin cậy nào trên từng Claim
+
+**Given** retrieval và generate đã nằm trong stage cache (B_prompt cùng prompt hash)
+**When** chạy một Dev run của `V6` rồi một Dev run của `V6_shadow`
+**Then** `V6` không tốn generate call mới, `V6_shadow` dùng đúng draft của `V6` và chỉ tốn một lượt checker; hai run record có `config_hash` khác nhau và cùng `corpus_fingerprint`
+
+**Given** hai Dev run trên
+**When** dựng report so sánh
+**Then** V6 với B_prompt, V6 với B_thr và V6 với V5b được báo trên SM-1, SM-2, SM-C1, SM-11, SM-12 với paired bootstrap 95% CI theo question, kèm khoảng tin cậy và nói rõ n=43 câu unanswerable không xếp hạng chắc được B_prompt với B_thr
+
+**Given** UI và chuỗi tiếng Việt của backend
+**When** production không còn checker
+**Then** `web/lib/strings.ts` và `api/rag/messages_vi.py` (cùng test liên quan) đổi: bước tiến trình 2 "Đang kiểm tra căn cứ" → "Đang soạn câu trả lời"; dòng trạng thái "Đã kiểm tra căn cứ N ý" → "Dựa trên N điều luật được trích" (N = số Điều luật được trích); câu đi kèm ✅ → "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu." (owner 2026-11-21)
+
+**Story notes:** Code V5a/V5b giữ nguyên vì là ablation (không rollback). Pipeline đã hỗ trợ `grounding=off` với `abstain_prompt=true` (B_prompt) nên V6 là flags của B_prompt cộng quy tắc Citation tất định và quy tắc status D4. Không chạy Test; không đụng file eval đóng băng. Lưu ý: `V6_v4` được thêm ở đây nhưng chỉ được dùng ở giai đoạn thesis (Story 5.1/5.2). Sau story này làm Story 4.5 trên lần chạy `V6_shadow`.
+
 ### Story 4.5: Blind Grading Tool & Agreement
 
 As an **Operator (Vượng)**,
 I want `eval/grading/sample.py` rút mẫu có seed, stratified theo Answer Status, ghi file per-Claim mù và rút mẫu hiệu chuẩn con của Vượng, cùng `agreement.py` tính Cohen's kappa human–AI (false-pass/false-fail) và human–Grounding Check,
-So that SM-1 và SM-5 được judge AI chấm độc lập với runtime check, độ tin cậy của judge được kiểm bằng mẫu người chấm mù, và mọi con số agreement có n và CI.
+So that SM-1 và SM-5 được judge AI chấm độc lập với Grounding Check (chạy offline), độ tin cậy của judge được kiểm bằng mẫu người chấm mù, và mọi con số agreement có n và CI.
 
-**FRs:** FR-28 · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~2 days (±50%) · **Slip:** never cut (mẫu hiệu chuẩn tối thiểu 50 Claim); calibration volume + RAGAS theo slip #7 · **Depends on:** Stories 4.1, 3.1, 3.2, 3.7, 3.9
+**FRs:** FR-28 · **NFRs:** — · **UX-DRs:** — · **Estimate:** ~2 days (±50%) · **Slip:** never cut (mẫu hiệu chuẩn tối thiểu 50 Claim); calibration volume + RAGAS theo slip #7 · **Depends on:** Stories 4.1, 3.1, 3.2, 3.7, 3.9, 4.4d
 
 **Acceptance Criteria:**
 
@@ -4265,7 +4349,7 @@ So that SM-1 và SM-5 được judge AI chấm độc lập với runtime check,
 
 **Given** AI judge
 **When** ghi grade
-**Then** `grader_id` bằng `ai_judge:<model>`, mỗi row ghi model id và rubric hash, và model family khác cả generator lẫn checker (đọc `models.yaml`); judge chấm toàn bộ mẫu
+**Then** `grader_id` bằng `ai_judge:<model>`, mỗi row ghi model id và rubric hash, và model family khác cả generator lẫn checker (đọc `models.yaml`; từ 2026-11-21, D9, judge là Claude Code subagent ngữ cảnh sạch và phải đạt kappa ≥ 0,6 với nhãn mù của owner, nếu không ~400 Claim AI chấm không được dùng); judge chấm toàn bộ mẫu
 
 **Given** report
 **When** đếm
@@ -4311,6 +4395,14 @@ So that SM-1 và SM-5 được judge AI chấm độc lập với runtime check,
 **When** report
 **Then** report ghi `ai_judge: not_available`, `sm1_claimable=false` và không thay bằng nhãn của Vượng
 
+**Given** Dev run của `V6_shadow` (Story 4.4d, từ 2026-11-21)
+**When** `sample.py` rút mẫu
+**Then** mẫu lấy từ displayed Claims của `V6_shadow` (draft của V6), key file chứa verdict checker, judge AI chấm toàn mẫu và owner chấm mù 100 Claim
+
+**Given** nhãn người và verdict checker trên mẫu
+**When** `agreement.py` chạy
+**Then** báo tỷ lệ Claim người chấm sai mà checker bắt được và tỷ lệ cờ nhầm trên Claim người chấm đúng, cùng SM-1 trên V6 và với từng quy tắc D9 (SM-1 < ~5%, > ~15%, ≥ 60% bắt được với < 10% cờ nhầm, kappa ≥ 0,6) report nêu đạt hay không; đây là chẩn đoán, không phải so sánh hệ thống, kèm CI (100 Claim cho khoảng ±6 điểm)
+
 **Story notes:** File 150 Claim của week 2 là prerequisite (addendum §E2, ±7 điểm) và là input chỉ-đọc; story này không tạo lại. Verdict runtime và `pipeline_log` từ 3.9/3.7; model family từ 3.1/3.2; record để sample từ 4.1. Từ 2026-10-30 (owner): AI judge chấm toàn mẫu, Vượng chấm mẫu hiệu chuẩn 50–100 Claim, bỏ người chấm thứ hai và kappa human–human, bỏ overlap 20% và file nhãn resolved. AI judge không bao giờ được tính là human (FR-28). Slip #7 hạ mẫu hiệu chuẩn xuống tối thiểu 50 Claim: SM-1 vẫn được báo với CI nhưng không claim. Tên story giữ nguyên để khớp khóa trong `sprint-status.yaml`.
 
 ### Story 4.6: Confirmatory Test Run
@@ -4319,7 +4411,7 @@ As an **Operator (Vượng)**,
 I want chạy Test tier đúng một lần trên corpus v1, retrieval đầy đủ cho 1.039 câu và LLM cho 441 Civil–Family cộng 39 unanswerable, với đúng bộ cấu hình đăng ký trước và gate freeze bắt buộc,
 So that luận văn có một lần chạy xác nhận duy nhất, không bị ô nhiễm bởi tuning, và mọi tuyên bố Project 3 đứng trên cùng một bộ số.
 
-**FRs:** FR-29, FR-30 (gating), FR-33 (test tier), FR-39 (scopes) · **NFRs:** NFR-3, NFR-5 · **UX-DRs:** — · **Estimate:** ~1.5 days (±50%) · **Slip:** never cut; freeze gate never cut · **Depends on:** Stories 4.1, 4.2, 4.3, 4.4, 4.5, 2.9b, 3.9
+**FRs:** FR-29, FR-30 (gating), FR-33 (test tier), FR-39 (scopes) · **NFRs:** NFR-3, NFR-5 · **UX-DRs:** — · **Estimate:** ~1.5 days (±50%) · **Slip:** never cut; freeze gate never cut · **Depends on:** Stories 4.1, 4.2, 4.3, 4.4, 4.4d, 4.5, 2.9b, 3.9
 
 **Acceptance Criteria:**
 
@@ -4337,7 +4429,7 @@ So that luận văn có một lần chạy xác nhận duy nhất, không bị �
 
 **Given** run plan Test
 **When** resolve cấu hình
-**Then** plan có đúng 7 cấu hình: B0, V0, V3, V5a, V5b, B_thr, B_prompt (V1a, V1b, V2 không còn tồn tại)
+**Then** plan có đúng 9 cấu hình: B0, V0, V3, V6, V5a, V5b, B_thr, B_prompt, V6_shadow (từ 2026-11-21; trước đó 7, chưa có V6 và V6_shadow; V1a, V1b, V2 không còn tồn tại)
 
 **Given** mỗi cấu hình
 **When** chạy Test tier
@@ -4369,7 +4461,7 @@ So that luận văn có một lần chạy xác nhận duy nhất, không bị �
 
 **Given** Test run hoàn tất
 **When** rút mẫu SM-1
-**Then** mẫu lấy từ displayed Claims của V5b và report ghi n, CI và `sm1_claimable`
+**Then** mẫu lấy từ displayed Claims của V6 (từ 2026-11-21; trước đó V5b) và report ghi n, CI và `sm1_claimable`
 
 **Given** 63 item unanswerable của Test
 **When** tính SM-2
@@ -4385,7 +4477,7 @@ So that luận văn có một lần chạy xác nhận duy nhất, không bị �
 
 **Given** report Test
 **When** kiểm so sánh
-**Then** chỉ có các cặp đăng ký trước, gồm V5b với B_thr và B_prompt trên đúng 5 metric
+**Then** chỉ có các cặp đăng ký trước (D8): V6 với B_prompt, V6 với B_thr, V6 với V5b, V5b với V5a, chuỗi V0 → V3 → V6 và mỗi mốc với B0, trên đúng 5 metric
 
 **Given** một stratum
 **When** report
@@ -4403,7 +4495,7 @@ So that luận văn có một lần chạy xác nhận duy nhất, không bị �
 **When** report
 **Then** chúng được liệt kê riêng theo stage và arm, và bị loại khỏi SM-1, SM-2, SM-C1
 
-**Story notes:** Đây là lần chạy Test duy nhất của Project 3; retrieval đi cùng run, không có retrieval Test nào trước đó (FR-29). 7 cấu hình (từ 2026-10-30; trước đó 13 = 11 cấu hình của addendum §E5 cộng B_thr/B_prompt) = B0, V0, V3, V5a, V5b cộng B_thr/B_prompt (row BL); số trong addendum §E5 chưa được tính lại và được ước lượng lại ở mốc tuần 4. Gate, tier resolve và record thuộc 4.1; metrics 4.2; cache/cost 4.3; baselines 4.4; grading 4.5; corpus freeze 2.9b. Experiment corpus v2 của thesis phase không thuộc story này và không được chạy ở đây. Freeze gate không bao giờ bị cắt.
+**Story notes:** Đây là lần chạy Test duy nhất của Project 3; retrieval đi cùng run, không có retrieval Test nào trước đó (FR-29). 9 cấu hình (từ 2026-11-21; 7 từ 2026-10-30, trước đó 13 = 11 cấu hình của addendum §E5 cộng B_thr/B_prompt) = B0, V0, V3, V6, V5a, V5b, B_thr, B_prompt (row BL) và V6_shadow (V6_shadow dùng draft của V6, thêm một lượt checker); số trong addendum §E5 chưa được tính lại và được ước lượng lại ở mốc tuần 4. Gate, tier resolve và record thuộc 4.1; metrics 4.2; cache/cost 4.3; baselines 4.4; grading 4.5; corpus freeze 2.9b. Experiment corpus v2 của thesis phase không thuộc story này và không được chạy ở đây. Freeze gate không bao giờ bị cắt.
 
 ### Story 4.7: Week-6 Capacity, Demo Readiness & Optional Eval Dashboard
 
@@ -4517,12 +4609,12 @@ Một người dân giữ được hội thoại tự nhiên nhiều lượt —
 
 **Pre-cut context (binding):** Project 3 pre-cut FR-18 explicit-signal path (detector, `clarify`, Version Note — slip #3) và FR-13 cross-reference following (slip #4). Epic 5 khôi phục FR-18 path ở Story 5.5 vì event-date inference không thể tồn tại nếu thiếu nó; same-Document FR-13 stage chỉ được khôi phục trong optional Story 5.7 arm. Date window, `effective_status_at()` và current-status badges đã ship ở Project 3 và không được xây lại.
 
-**FRs covered:** PRD §9.2 (V4 query rewrite và hardened follow-up conversation; version inference từ event dates); mở rộng FR-18 (event-date inference; hoàn tất explicit-signal path bị pre-cut ở Project 3 — `detect_version_signal`, Version Note, `clarify`) và FR-19 (V4 thay thế minimal follow-up handling; history server-authoritative); preset `V4`, `V5a_v4`, `V5b_v4`; tùy chọn: cross-law cross-references (mở rộng của FR-13 stage bị pre-cut) và contextual retrieval cho xref chunks (addendum §C, chỉ khi V3 error analysis cho thấy missing context).
+**FRs covered:** PRD §9.2 (V4 query rewrite và hardened follow-up conversation; version inference từ event dates); mở rộng FR-18 (event-date inference; hoàn tất explicit-signal path bị pre-cut ở Project 3 — `detect_version_signal`, Version Note, `clarify`) và FR-19 (V4 thay thế minimal follow-up handling; history server-authoritative); preset `V4`, `V5a_v4`, `V6_v4`, `V6_v4`; tùy chọn: cross-law cross-references (mở rộng của FR-13 stage bị pre-cut) và contextual retrieval cho xref chunks (addendum §C, chỉ khi V3 error analysis cho thấy missing context).
 
 ### Story 5.1: V4 Rewrite Stage, Rewrite Prompt & Preset Activation
 
 As a **Developer**,
-I want một `rewrite` stage biến Question hiện tại cộng tối đa 3 lượt gần nhất thành một standalone retrieval query, một prompt `rewrite.md` có version header, và các preset `V4`, `V5a_v4`, `V5b_v4` truy cập được qua một endpoint duy nhất,
+I want một `rewrite` stage biến Question hiện tại cộng tối đa 3 lượt gần nhất thành một standalone retrieval query, một prompt `rewrite.md` có version header, và các preset `V4`, `V5a_v4`, `V6_v4`, `V6_v4` truy cập được qua một endpoint duy nhất,
 So that follow-up được retrieve theo đúng nghĩa trong ngữ cảnh, rewrite reproducible và costed, và thesis so sánh được V4 với V3 trên cùng bộ câu hỏi.
 
 **FRs:** FR-19 (V4 portion), FR-11 (split input), FR-37 (question date unchanged), FR-24 (debug payload extension) · **NFRs:** NFR-2 (rewrite latency and tokens), NFR-6 · **UX-DRs:** — · **Estimate:** ~3 days (±50%) · **Slip:** không cắt (thesis scope) · **Depends on:** Stories 3.9, 3.2, 3.1, 3.6, 4.3
@@ -4535,7 +4627,7 @@ So that follow-up được retrieve theo đúng nghĩa trong ngữ cảnh, rewri
 
 **Given** `api/config/rungs.yaml` và bảng conformance `api/tests/fixtures/rungs-conformance.json`
 **When** parameterized conformance test chạy
-**Then** `V4` là `article_bc` + dense + `bm25` + `rrf` + rerank on + `rewrite=true` + `grounding=off`; `V5a_v4` là V4 với `grounding=observe`; `V5b_v4` là V4 với `grounding=enforce`; mọi preset row khác không đổi
+**Then** `V4` là `article_bc` + dense + `bm25` + `rrf` + rerank on + `rewrite=true` + `grounding=off`; `V5a_v4` là V4 với `grounding=observe`; `V6_v4` là V4 với `grounding=enforce`; `V6_v4` là V4 với `abstain_prompt=true` và `grounding=off` (thêm ở Story 4.4d, 2026-11-21); mọi preset row khác không đổi
 
 **Given** pipeline stage list
 **When** request resolve tới preset có `rewrite=true`
@@ -4591,7 +4683,7 @@ So that follow-up được retrieve theo đúng nghĩa trong ngữ cảnh, rewri
 
 **Given** `stage_cache=true` trên một eval request
 **When** rewrite stage chạy
-**Then** output được cache theo key AD-16: stage, prefix config hash (gồm hash `rewrite.md` và `rewrite_model_id`), question id, history hash trên chuỗi role/content đã chuẩn hóa (NFC, trim), corpus fingerprint và `question_date` resolve từ `retrieve` trở đi; golden key fixture `eval/fixtures/cache/key.golden.json` và cached-stage-row assertion của Story 4.3 được cập nhật trong cùng PR; `V5a_v4` và `V5b_v4` replay cùng một rewrite cho cùng question và history
+**Then** output được cache theo key AD-16: stage, prefix config hash (gồm hash `rewrite.md` và `rewrite_model_id`), question id, history hash trên chuỗi role/content đã chuẩn hóa (NFC, trim), corpus fingerprint và `question_date` resolve từ `retrieve` trở đi; golden key fixture `eval/fixtures/cache/key.golden.json` và cached-stage-row assertion của Story 4.3 được cập nhật trong cùng PR; `V5a_v4` và `V6_v4` replay cùng một rewrite cho cùng question và history
 
 **Given** `debug=true` trên một eval request
 **When** terminal event sắp được emit
@@ -4617,12 +4709,12 @@ So that follow-up được retrieve theo đúng nghĩa trong ngữ cảnh, rewri
 **When** import-boundary test chạy
 **Then** rewrite stage chỉ chạm model qua LLM port, không provider SDK nào bị import ngoài `api/adapters/`, và `eval/` không import `pipeline` hoặc `stages`
 
-**Story notes:** V4 internals được defer trong ARCHITECTURE-SPINE; story này chốt stage seam, prompt file và configuration contract, còn prompt text là phase-start decision. `usage.timings_ms.rewrite` và đường `ParseFailure` của rewrite mở rộng AD-17; `rewrite_model_id` mở rộng AD-1; debug payload mở rộng AD-15; cache key thêm history hash mở rộng AD-16. Tất cả là các planning-doc sync cần owner approval ở phase start và không được thay đổi âm thầm. Rewrite là một LLM call thêm ở temperature 0 và không bao giờ được emit như answer text: chỉ `generate`/`compose` tạo text người dùng thấy, và rewrite output không bao giờ trở thành Claim hay Citation. V4 chỉ eval-reachable trong story này; citizen-facing switch thuộc Story 5.2. Stage cache là cơ chế để `V5a_v4`/`V5b_v4` chia sẻ một rewrite, nhờ đó so sánh V5a/V5b vẫn trên cùng draft. Không long-term memory: 3 lượt gần nhất là toàn bộ context budget, theo FR-19 và compass §5.
+**Story notes:** V4 internals được defer trong ARCHITECTURE-SPINE; story này chốt stage seam, prompt file và configuration contract, còn prompt text là phase-start decision. `usage.timings_ms.rewrite` và đường `ParseFailure` của rewrite mở rộng AD-17; `rewrite_model_id` mở rộng AD-1; debug payload mở rộng AD-15; cache key thêm history hash mở rộng AD-16. Tất cả là các planning-doc sync cần owner approval ở phase start và không được thay đổi âm thầm. Rewrite là một LLM call thêm ở temperature 0 và không bao giờ được emit như answer text: chỉ `generate`/`compose` tạo text người dùng thấy, và rewrite output không bao giờ trở thành Claim hay Citation. V4 chỉ eval-reachable trong story này; citizen-facing switch thuộc Story 5.2. Stage cache là cơ chế để `V5a_v4`/`V6_v4` chia sẻ một rewrite, nhờ đó so sánh V5a/V5b vẫn trên cùng draft. Không long-term memory: 3 lượt gần nhất là toàn bộ context budget, theo FR-19 và compass §5.
 
-### Story 5.2: Server-Authoritative History, Conversation Hardening & the `prod` Switch to `V5b_v4`
+### Story 5.2: Server-Authoritative History, Conversation Hardening & the `prod` Switch to `V6_v4`
 
 As a **Developer**,
-I want 3 lượt gần nhất được đọc từ stored conversation cho citizen (client-sent history chỉ được chấp nhận cho eval), các failure mode của follow-up được hardened, và `prod` được chuyển sang `V5b_v4`,
+I want 3 lượt gần nhất được đọc từ stored conversation cho citizen (client-sent history chỉ được chấp nhận cho eval), các failure mode của follow-up được hardened, và `prod` được chuyển sang `V6_v4` (từ 2026-11-21; trước đó `V6_v4`),
 So that product citizen-facing là hội thoại nhiều lượt tự nhiên, history không thể bị giả, và không assistant answer nào lọt vào retrieval hay Grounding Check.
 
 **FRs:** FR-19 (hardened portion), FR-20 (stored conversation read) · **NFRs:** NFR-1 (RLS) · **UX-DRs:** UX-DR23 (clarify-turn storage) · **Estimate:** ~2.5 days (±50%) · **Slip:** không cắt một khi V4 ship · **Depends on:** Stories 5.1, 3.13, 3.9, 1.7
@@ -4679,11 +4771,11 @@ So that product citizen-facing là hội thoại nhiều lượt tự nhiên, hi
 
 **Given** `api/config/rungs.yaml` và contract test
 **When** thesis phase bắt đầu và owner approve switch
-**Then** `prod` là alias của `V5b_v4` với `grounding=enforce` và `rewrite=true`; assertion alias của Story 3.2 được cập nhật để pin `prod` vào production Rung của phase (`V5b_v4`); `V5b` vẫn loadable; hai invariant contract test (`prod.grounding=enforce`; không preset `grounding=off` nào được chọn làm `prod`) không đổi
+**Then** `prod` là alias của `V6_v4` với `grounding=off`, `abstain_prompt=true` và `rewrite=true`; assertion alias của Story 3.2 được cập nhật để pin `prod` vào production Rung của phase (`V6_v4`); `V6` vẫn loadable; invariant contract test của Story 4.4d (`prod` có `grounding=off` và `abstain_prompt=true`; claim mang `verdict=unchecked`) không đổi
 
 **Given** một quyết định rollback
-**When** `prod` được trỏ lại `V5b` trong `rungs.yaml`
-**Then** đây là thay đổi config-only (không sửa code) nhưng cần restart service hoặc deploy image mới vì `rungs.yaml` nằm trong API image; assertion alias của Story 3.2 được cập nhật theo cùng thay đổi rollback; cả hai preset đều qua hai invariant contract test; rollback được ghi vào run report cùng `config_hash` của run mới
+**When** `prod` được trỏ lại `V6` trong `rungs.yaml`
+**Then** đây là thay đổi config-only (không sửa code) nhưng cần restart service hoặc deploy image mới vì `rungs.yaml` nằm trong API image; assertion alias của Story 3.2 được cập nhật theo cùng thay đổi rollback; cả hai preset đều qua invariant contract test; rollback được ghi vào run report cùng `config_hash` của run mới
 
 **Given** citizen web client
 **When** một câu hỏi được gửi
@@ -4762,7 +4854,7 @@ So that chất lượng follow-up có một measurement set có thể bảo vệ
 ### Story 5.4: V4 Follow-up Evaluation & Report on `new_everyday_followup`
 
 As an **Operator (Vượng)**,
-I want một evaluation pre-registered chạy V3 và V4 trên cùng follow-up conversation, với paired retrieval và graded answer metric, và so sánh V5a_v4/V5b_v4 trên cùng item,
+I want một evaluation pre-registered chạy V3 và V4 trên cùng follow-up conversation, với paired retrieval và graded answer metric, và so sánh V5a_v4/V6_v4 trên cùng item,
 So that thesis nói được rewrite có cải thiện follow-up quality hay không, kèm confidence interval, mà không chạm Test side.
 
 **FRs:** FR-19 (follow-up reporting), FR-27 (paired statistics and sample size), FR-28 (grading), FR-29 (Test protection), FR-33 (tiers), FR-34 (cost control), FR-35 (parse failures) · **NFRs:** NFR-2 (rewrite latency), NFR-5 · **UX-DRs:** — · **Estimate:** ~3 days (±50%; chấm hiệu chuẩn của Vượng là calendar-bound và không tính trong estimate) · **Slip:** không cắt (thesis evidence) · **Depends on:** Stories 5.1, 5.2, 5.3, 4.1, 4.2, 4.3, 4.5
@@ -4793,7 +4885,7 @@ So that thesis nói được rewrite có cải thiện follow-up quality hay kh�
 **When** result được aggregate
 **Then** primary paired analysis chạy trên các item mà cả hai arm hoàn tất không fallback/parse failure; count và reason của item bị loại được báo; một sensitivity analysis tính fallback như V4-as-run; fallback và parse failure không bao giờ vào numerator, và denominator được nêu trong report
 
-**Given** preset `V5a_v4` và `V5b_v4`
+**Given** preset `V5a_v4` và `V6_v4`
 **When** chúng được so sánh trên cùng item
 **Then** ground-check comparison (observe vs enforce) được replicate trên V4 như secondary result, với SM-1, SM-2 và SM-C1 được báo trên cùng graded sample và là descriptive; cả hai arm replay cùng rewrite và draft
 
@@ -4975,7 +5067,7 @@ So that tình huống có ngày của citizen được xét dưới law đã đi
 
 **Given** `features.event_date` (tên chốt ở phase start)
 **When** config load và conformance chạy
-**Then** field là `false` trong mọi preset Project 3, `true` trong `V5b_v4` và mọi thesis preset được chọn cho evaluation; `V4` vẫn rewrite-only trừ khi owner quyết định khác; exact RungConfig field-set test được cập nhật; field được `config_hash` cover; thay đổi này là AD-1 sync với owner approval ở phase start
+**Then** field là `false` trong mọi preset Project 3, `true` trong `V6_v4` và mọi thesis preset được chọn cho evaluation; `V4` vẫn rewrite-only trừ khi owner quyết định khác; exact RungConfig field-set test được cập nhật; field được `config_hash` cover; thay đổi này là AD-1 sync với owner approval ở phase start
 
 **Given** một Document thiếu hoặc có `expiry_date`/`replaced_by` không đầy đủ
 **When** event date phụ thuộc vào nó
@@ -5107,7 +5199,7 @@ So that missing context chỉ được sửa ở nơi V3 thật sự fail vì l�
 
 **Story notes:** Addendum §C là điều kiện chi phối: contextual retrieval chỉ được dùng nếu error analysis sau V3 cho thấy Chunk thiếu context, và sau đó chỉ trên Cross-referencing Chunk. Rủi ro đã biết là LLM viết sai context, ví dụ wrong version hoặc wrong referenced Article; audit mỗi khi technique được dùng. Arm là optional, Dev-only và không bao giờ trên Test set. Nếu bị bỏ, report ghi gate và audit result. Estimate ~3 days; gate có thể dừng story sớm.
 
-**Coverage:** §9.2-V4 → 5.1/5.2/5.4 · §9.2-dates → 5.6 · FR-18 (explicit path + event-date extension) → 5.5/5.6 · FR-19 → 5.1/5.2/5.3/5.4 · FR-20 → 5.2 · FR-11 → 5.1 · FR-24 → 5.1 · FR-37 → 5.1/5.5/5.6 · FR-4 → 5.5/5.6/5.7 · FR-14 → 5.5 · FR-17 → 5.5/5.6 · FR-23a → 5.6 · FR-30 → 5.3 · FR-36 → 5.3/5.6 · FR-33 → 5.3/5.4 · FR-29 → 5.3/5.4/5.6 · FR-27 → 5.4 · FR-28 → 5.4 · FR-34 → 5.4 · FR-35 → 5.4 · FR-13 (optional) → 5.7 · FR-12 → 5.7/5.8 · addendum §C (optional) → 5.8 · NFR-1 → 5.2 · NFR-2 → 5.1/5.4 · NFR-5 → 5.4 · NFR-6 → 5.1/5.6 · UX-DR3 (version-note component) → 5.5 · UX-DR14 → 5.5 · UX-DR15 → 5.5/5.6 · UX-DR23 → 5.2/5.5/5.6 · `new_everyday_followup` → 5.3/5.4 · `V4`/`V5a_v4`/`V5b_v4` → 5.1/5.2/5.4
+**Coverage:** §9.2-V4 → 5.1/5.2/5.4 · §9.2-dates → 5.6 · FR-18 (explicit path + event-date extension) → 5.5/5.6 · FR-19 → 5.1/5.2/5.3/5.4 · FR-20 → 5.2 · FR-11 → 5.1 · FR-24 → 5.1 · FR-37 → 5.1/5.5/5.6 · FR-4 → 5.5/5.6/5.7 · FR-14 → 5.5 · FR-17 → 5.5/5.6 · FR-23a → 5.6 · FR-30 → 5.3 · FR-36 → 5.3/5.6 · FR-33 → 5.3/5.4 · FR-29 → 5.3/5.4/5.6 · FR-27 → 5.4 · FR-28 → 5.4 · FR-34 → 5.4 · FR-35 → 5.4 · FR-13 (optional) → 5.7 · FR-12 → 5.7/5.8 · addendum §C (optional) → 5.8 · NFR-1 → 5.2 · NFR-2 → 5.1/5.4 · NFR-5 → 5.4 · NFR-6 → 5.1/5.6 · UX-DR3 (version-note component) → 5.5 · UX-DR14 → 5.5 · UX-DR15 → 5.5/5.6 · UX-DR23 → 5.2/5.5/5.6 · `new_everyday_followup` → 5.3/5.4 · `V4`/`V5a_v4`/`V6_v4` → 5.1/5.2/5.4
 
 **Depends on:** 5.1 → 3.9, 3.2, 3.1, 3.6, 4.3 · 5.2 → 5.1, 3.13, 3.9, 1.7 · 5.3 → 1.2, 3.1 · 5.4 → 5.1, 5.2, 5.3, 4.1, 4.2, 4.3, 4.5 · 5.5 → 3.4, 3.8, 3.9, 3.11, 3.12, 2.5, 4.2 · 5.6 → 5.5, 5.2, 5.1, 3.4, 2.5, 1.2 · 5.7 (optional) → 3.4, 3.9, 3.6, 4.1, 4.2 · 5.8 (optional) → 5.7, 4.2
 
@@ -5267,7 +5359,7 @@ So that luận văn có một lần chạy xác nhận riêng cho corpus v2, kh�
 
 **Given** phase-start evaluation design
 **When** design được commit trước run đầu tiên
-**Then** design chốt thesis set registry và pool composition; mỗi entry ghi `question_set`, freeze hash, `retrieval_side` (`all` hoặc `test`) và `llm_side` (`test` hoặc `none`); mặc định registry có `new_everyday_followup` và set generality với `retrieval_side=all`, `llm_side=test`; registry gồm entry `eval_v2_thesis` với `retrieval_side=test`, `llm_side=none` (owner decision 2026-10-21 — retrieval-only trên Test side của `eval_v2`, không LLM), và FR-29/PRD §9.2/compass/`AGENTS.md` đã được sửa trong cùng thay đổi; hai arm là `V3` với FR-19 concatenation và `V5b_v4` với `features.event_date=true`, cả hai trên corpus v2; primary retrieval metric là gold Article hit@5 article-mode trên Test side (Recall@k/MRR là secondary; Dev side descriptive); answer metric SM-1 trên graded sample được pre-register và được tính trong Story 6.4, 6.3 không tính kết quả graded; paired analysis dùng McNemar cho binary và paired bootstrap 95% CI resample theo question (theo Article cluster cho retrieval); seed, sample size, cost ceiling, NFR-2 latency protocol (≥100 sequential request, `stage_cache=false`) và report schema được chốt; `design_hash` được ghi vào `eval_runs`
+**Then** design chốt thesis set registry và pool composition; mỗi entry ghi `question_set`, freeze hash, `retrieval_side` (`all` hoặc `test`) và `llm_side` (`test` hoặc `none`); mặc định registry có `new_everyday_followup` và set generality với `retrieval_side=all`, `llm_side=test`; registry gồm entry `eval_v2_thesis` với `retrieval_side=test`, `llm_side=none` (owner decision 2026-10-21 — retrieval-only trên Test side của `eval_v2`, không LLM), và FR-29/PRD §9.2/compass/`AGENTS.md` đã được sửa trong cùng thay đổi; hai arm là `V3` với FR-19 concatenation và `V6_v4` với `features.event_date=true`, cả hai trên corpus v2; primary retrieval metric là gold Article hit@5 article-mode trên Test side (Recall@k/MRR là secondary; Dev side descriptive); answer metric SM-1 trên graded sample được pre-register và được tính trong Story 6.4, 6.3 không tính kết quả graded; paired analysis dùng McNemar cho binary và paired bootstrap 95% CI resample theo question (theo Article cluster cho retrieval); seed, sample size, cost ceiling, NFR-2 latency protocol (≥100 sequential request, `stage_cache=false`) và report schema được chốt; `design_hash` được ghi vào `eval_runs`
 
 **Given** thesis set registry
 **When** runner resolve item
@@ -5283,7 +5375,7 @@ So that luận văn có một lần chạy xác nhận riêng cho corpus v2, kh�
 
 **Given** `test_already_run`
 **When** runner kiểm guard
-**Then** guard được scope theo `(question_set, config, tier)`; `question_set IS NULL` được coi là row Project 3 `eval_v2`; row đó không chặn thesis set; `V3` và `V5b_v4` mỗi config được đúng một run cho mỗi `(question_set, tier)`; chạy lại cùng một `(question_set, config, tier)` exit 1 `test_already_run`; row `eval_v2_thesis` dùng `question_set='eval_v2_thesis'` và corpus v2 nên không đụng row Project 3; resume sau abort không tạo row trùng cho cùng `(question_set, config, question_id)`; unique key của `eval_results` (Story 4.6) được scope thêm `question_set` (hoặc `run_id`) để row thesis không đụng row Project 3; migration/test trong cùng PR; guard và test của Story 4.6 được cập nhật trong cùng PR
+**Then** guard được scope theo `(question_set, config, tier)`; `question_set IS NULL` được coi là row Project 3 `eval_v2`; row đó không chặn thesis set; `V3` và `V6_v4` mỗi config được đúng một run cho mỗi `(question_set, tier)`; chạy lại cùng một `(question_set, config, tier)` exit 1 `test_already_run`; row `eval_v2_thesis` dùng `question_set='eval_v2_thesis'` và corpus v2 nên không đụng row Project 3; resume sau abort không tạo row trùng cho cùng `(question_set, config, question_id)`; unique key của `eval_results` (Story 4.6) được scope thêm `question_set` (hoặc `run_id`) để row thesis không đụng row Project 3; migration/test trong cùng PR; guard và test của Story 4.6 được cập nhật trong cùng PR
 
 **Given** AD-16 scope
 **When** thesis run bắt đầu
@@ -5291,7 +5383,7 @@ So that luận văn có một lần chạy xác nhận riêng cho corpus v2, kh�
 
 **Given** corpus version
 **When** run khởi động
-**Then** `corpus_version=corpus_v2` (tên chốt ở freeze); `live` bị từ chối; `corpus_fingerprint` khớp row frozen v2; mismatch exit 1/409 `corpus_mismatch`; `config_hash` cover `V5b_v4` và `V3`; chỉ collection v2 được dùng, không chạm collection v1
+**Then** `corpus_version=corpus_v2` (tên chốt ở freeze); `live` bị từ chối; `corpus_fingerprint` khớp row frozen v2; mismatch exit 1/409 `corpus_mismatch`; `config_hash` cover `V6_v4` và `V3`; chỉ collection v2 được dùng, không chạm collection v1
 
 **Given** retrieval request
 **When** chạy trên `retrieval_side` của entry
@@ -5299,7 +5391,7 @@ So that luận văn có một lần chạy xác nhận riêng cho corpus v2, kh�
 
 **Given** LLM request
 **When** chạy trên `llm_side` của entry
-**Then** mọi item chạy qua đúng `POST /v1/ask` với `X-Eval-Key`, `rung` là `V3` hoặc `V5b_v4` theo arm, `corpus_version=corpus_v2`, `stop_after` không set và `stage_cache=true`; record answer status, Claim/verdict, Citation, parse failure, fallback, cost và cache hit; `V3` dùng FR-19 concatenation và cùng guard; mỗi arm có run record riêng; không item `eval_v2` nào được gửi trong default composition
+**Then** mọi item chạy qua đúng `POST /v1/ask` với `X-Eval-Key`, `rung` là `V3` hoặc `V6_v4` theo arm, `corpus_version=corpus_v2`, `stop_after` không set và `stage_cache=true`; record answer status, Claim/verdict, Citation, parse failure, fallback, cost và cache hit; `V3` dùng FR-19 concatenation và cùng guard; mỗi arm có run record riêng; không item `eval_v2` nào được gửi trong default composition
 
 **Given** cost/latency
 **When** latency measurement riêng với `stage_cache=false` chạy
@@ -5307,7 +5399,7 @@ So that luận văn có một lần chạy xác nhận riêng cho corpus v2, kh�
 
 **Given** analysis
 **When** metric được tính
-**Then** retrieval comparison paired theo item; Test side là confirmatory, Dev side descriptive; answer comparison được tính trong Story 6.4 từ answer artifact của 6.3; binary dùng McNemar, continuous dùng paired bootstrap 95% CI theo question (theo Article cluster cho retrieval); parse failure/fallback bị loại khỏi numerator chính và được liệt kê với count; sensitivity analysis coi fallback như `V5b_v4`-as-run; denominator được nêu; không test cặp nào chưa đăng ký
+**Then** retrieval comparison paired theo item; Test side là confirmatory, Dev side descriptive; answer comparison được tính trong Story 6.4 từ answer artifact của 6.3; binary dùng McNemar, continuous dùng paired bootstrap 95% CI theo question (theo Article cluster cho retrieval); parse failure/fallback bị loại khỏi numerator chính và được liệt kê với count; sensitivity analysis coi fallback như `V6_v4`-as-run; denominator được nêu; không test cặp nào chưa đăng ký
 
 **Given** kết thúc run
 **When** report được ghi
@@ -5321,7 +5413,7 @@ So that luận văn có một lần chạy xác nhận riêng cho corpus v2, kh�
 **When** run bắt đầu
 **Then** không Dev-side item nào được dùng cho LLM; không item Test nào được dùng để tune; set thesis Test không bị đọc trước run ngoài author/reviewer của 6.2/6.6; `eval_v2` Test split không bị sửa, không bị chạy lại; runner đọc Test side của `eval_v2` chỉ qua entry `eval_v2_thesis` đã đăng ký với `retrieval_side=test`, `llm_side=none` (owner decision 2026-10-21), và không item `eval_v2` nào được gửi LLM
 
-**Story notes:** Đây là "separate thesis-phase Test experiment" của FR-29. Registry và `retrieval_side`/`llm_side` cho phép retrieval chạy trên toàn bộ question pool (Dev + Test) trong khi LLM confirmatory chỉ chạy trên Test side; Dev-side retrieval result là descriptive. Pool composition được chốt bằng owner decision 2026-10-21 (option b): registry gồm các thesis set của Epic 5/6 cộng `eval_v2_thesis` (`retrieval_side=test`, `llm_side=none`); FR-29/§9.2/compass/`AGENTS.md` đã được sửa trong cùng thay đổi; row dùng `question_set='eval_v2_thesis'` để tách khỏi row Project 3 `question_set IS NULL`. `eval_v2` vẫn là bộ Project 3 đóng băng: không chạy lại, không đọc Test trong default, chỉ quote số cũ như frozen context. Run unit là một row cho mỗi `(question_set, config)`, gồm retrieval request cho `retrieval_side` và LLM request cho `llm_side`; `V3` và `V5b_v4` là hai config pre-registered và mỗi config được đúng một run cho mỗi set. Các harness extension là tối thiểu và phải được nói rõ: `--question-set` đã có từ 5.4 nhưng Test tier/gate/guard theo set là mới; `eval_runs` không thêm cột ngoài `question_set`/`design_hash` của 5.4; `test_already_run` được scope theo `(question_set, config, tier)`; AD-16 thêm đúng một scope value với owner approval; AD-17 không đổi. Event-date accuracy là kết quả Dev-only của 5.6, không phải Test claim; table handling được đo ở 6.1 (legal Dev) và ở các item table của set generality. Nếu owner muốn follow-up Dev side vào descriptive retrieval, đó là default của registry (`retrieval_side=all`), không phải thay đổi riêng.
+**Story notes:** Đây là "separate thesis-phase Test experiment" của FR-29. Registry và `retrieval_side`/`llm_side` cho phép retrieval chạy trên toàn bộ question pool (Dev + Test) trong khi LLM confirmatory chỉ chạy trên Test side; Dev-side retrieval result là descriptive. Pool composition được chốt bằng owner decision 2026-10-21 (option b): registry gồm các thesis set của Epic 5/6 cộng `eval_v2_thesis` (`retrieval_side=test`, `llm_side=none`); FR-29/§9.2/compass/`AGENTS.md` đã được sửa trong cùng thay đổi; row dùng `question_set='eval_v2_thesis'` để tách khỏi row Project 3 `question_set IS NULL`. `eval_v2` vẫn là bộ Project 3 đóng băng: không chạy lại, không đọc Test trong default, chỉ quote số cũ như frozen context. Run unit là một row cho mỗi `(question_set, config)`, gồm retrieval request cho `retrieval_side` và LLM request cho `llm_side`; `V3` và `V6_v4` là hai config pre-registered và mỗi config được đúng một run cho mỗi set. Các harness extension là tối thiểu và phải được nói rõ: `--question-set` đã có từ 5.4 nhưng Test tier/gate/guard theo set là mới; `eval_runs` không thêm cột ngoài `question_set`/`design_hash` của 5.4; `test_already_run` được scope theo `(question_set, config, tier)`; AD-16 thêm đúng một scope value với owner approval; AD-17 không đổi. Event-date accuracy là kết quả Dev-only của 5.6, không phải Test claim; table handling được đo ở 6.1 (legal Dev) và ở các item table của set generality. Nếu owner muốn follow-up Dev side vào descriptive retrieval, đó là default của registry (`retrieval_side=all`), không phải thay đổi riêng.
 
 ### Story 6.4: Human Grading Extended to 100+ Answers
 
@@ -5335,7 +5427,7 @@ So that SM-1 của thesis có CI đáng tin, không trộn nhãn AI với nhãn 
 
 **Given** phase-start grading design
 **When** design được commit trước khi chấm
-**Then** design chốt sampling frame là answer artifact của 6.3 từ cả hai arm (`V3` và `V5b_v4`), paired theo question; target ≥100 `answers_graded` và ≈400 Claim, seed, stratum (Answer Status, arm, set/domain), mẫu hiệu chuẩn 100 Claim của Vượng, grading protocol, AI judge model (third family), analysis (SM-1 + CI, kappa người–AI) và report schema; design hash được ghi; default không đọc `eval_v2` Test; nếu thesis pool không đạt 100 `answers_graded`, owner quyết định ở phase start theo một trong hai hướng: (a) chấp nhận n nhỏ hơn, `sm1_claimable=false`, report nêu limitation; hoặc (b) waiver bằng văn bản cho phép dùng stored Project 3 Test answer như một descriptive stratum riêng, ghi rõ scope/file và disclosure; option (b) không làm thay đổi primary thesis-only sample
+**Then** design chốt sampling frame là answer artifact của 6.3 từ cả hai arm (`V3` và `V6_v4`), paired theo question; target ≥100 `answers_graded` và ≈400 Claim, seed, stratum (Answer Status, arm, set/domain), mẫu hiệu chuẩn 100 Claim của Vượng, grading protocol, AI judge model (third family), analysis (SM-1 + CI, kappa người–AI) và report schema; design hash được ghi; default không đọc `eval_v2` Test; nếu thesis pool không đạt 100 `answers_graded`, owner quyết định ở phase start theo một trong hai hướng: (a) chấp nhận n nhỏ hơn, `sm1_claimable=false`, report nêu limitation; hoặc (b) waiver bằng văn bản cho phép dùng stored Project 3 Test answer như một descriptive stratum riêng, ghi rõ scope/file và disclosure; option (b) không làm thay đổi primary thesis-only sample
 
 **Given** `eval/grading/sample.py`
 **When** rút mẫu cho thesis
@@ -5377,7 +5469,7 @@ So that SM-1 của thesis có CI đáng tin, không trộn nhãn AI với nhãn 
 **When** report được publish
 **Then** thesis Test item là self-written nên được publish; không ALQAC content; default không đọc `eval_v2` Test; nếu owner waiver dùng stored Project 3 Test answer, chỉ đúng file/scope đã ghi được đọc, không chạy lại, và report ghi nhãn stored; không file `eval_v2` nào bị sửa; blind/key file không lộ nhãn của AI judge cho Vượng trước khi chấm xong
 
-**Story notes:** FR-28 yêu cầu 100+ answer trong thesis phase và target ≈400 Claim là điều kiện để claim SM-1. Hai arm `V3` và `V5b_v4` trên cùng thesis Test pool cho khoảng 106 answer gradable cho khoảng 53 item, nên default đạt 100+ mà không cần đọc stored Project 3 Test answer. Nếu thesis-only vẫn thiếu, owner decision ở phase start là con đường duy nhất để dùng stored Project 3 answer; mặc định không đọc, và waiver phải bằng văn bản, có scope/file, disclosure và không làm thay đổi primary thesis-only sample. File blind schema là bất biến theo 4.5; chỉ key file được thêm `run_id`/`arm`/`question_set`. Text nguồn cho Article quy chế và Article pháp lý là v2 export, không phải Chunk retrieve. Từ 2026-10-30 không còn người thứ hai (FR-28): mẫu hiệu chuẩn dưới 100 Claim hoặc kappa dưới ngưỡng thì `sm1_claimable=false`, không phải một limitation nhẹ. Tên story giữ nguyên để khớp khóa trong `sprint-status.yaml`; nội dung nay là AI chấm, người hiệu chuẩn. `sample.py` hiện nhận một run; story mở rộng nhận run list/group và arm list, giữ default một run, và cập nhật test tương ứng. AI judge không bao giờ là human.
+**Story notes:** FR-28 yêu cầu 100+ answer trong thesis phase và target ≈400 Claim là điều kiện để claim SM-1. Hai arm `V3` và `V6_v4` trên cùng thesis Test pool cho khoảng 106 answer gradable cho khoảng 53 item, nên default đạt 100+ mà không cần đọc stored Project 3 Test answer. Nếu thesis-only vẫn thiếu, owner decision ở phase start là con đường duy nhất để dùng stored Project 3 answer; mặc định không đọc, và waiver phải bằng văn bản, có scope/file, disclosure và không làm thay đổi primary thesis-only sample. File blind schema là bất biến theo 4.5; chỉ key file được thêm `run_id`/`arm`/`question_set`. Text nguồn cho Article quy chế và Article pháp lý là v2 export, không phải Chunk retrieve. Từ 2026-10-30 không còn người thứ hai (FR-28): mẫu hiệu chuẩn dưới 100 Claim hoặc kappa dưới ngưỡng thì `sm1_claimable=false`, không phải một limitation nhẹ. Tên story giữ nguyên để khớp khóa trong `sprint-status.yaml`; nội dung nay là AI chấm, người hiệu chuẩn. `sample.py` hiện nhận một run; story mở rộng nhận run list/group và arm list, giữ default một run, và cập nhật test tương ứng. AI judge không bao giờ là human.
 
 ### Story 6.5: Trust Summary Comprehension Check (~5 Citizens)
 
@@ -5403,7 +5495,7 @@ So that luận văn có bằng chứng người dùng hiểu nhãn đúng như t
 
 **Given** success criterion
 **When** tổng hợp
-**Then** tiêu chí pre-registered (ví dụ ít nhất 4/5 nói đúng "Đủ căn cứ" = mọi ý có điều luật được trích làm căn cứ và không có nghĩa là đúng pháp luật cho mọi trường hợp; ít nhất 4/5 phân biệt đúng "Một phần" và "Không đủ căn cứ") được báo cùng observed count; không p-value; criterion chốt ở phase start; success count chỉ tính session chính, không tính demo live
+**Then** tiêu chí pre-registered (ví dụ ít nhất 4/5 nói đúng "Đủ căn cứ" = tìm thấy văn bản được trích dẫn, không bảo đảm kết luận pháp lý đúng cho trường hợp của họ (D4, 2026-11-21); ít nhất 4/5 phân biệt đúng "Một phần" và "Không đủ căn cứ") được báo cùng observed count; không p-value; criterion chốt ở phase start; success count chỉ tính session chính, không tính demo live
 
 **Given** report
 **When** sessions kết thúc
@@ -5459,7 +5551,7 @@ So that thesis có một kiểm tra độc lập về độ phủ và độ bề
 
 **Given** run
 **When** challenge set chạy
-**Then** set đi qua freeze gate/scope `thesis_test` của 6.3 và config `V5b_v4` trên corpus v2; một row `eval_runs` cho `(question_set, config)` với retrieval trên `retrieval_side` và LLM trên `llm_side`; đúng một run; `question_set`/hash được ghi; không tune sau run; report gắn nhãn `outsider-challenge` và descriptive, không confirmatory
+**Then** set đi qua freeze gate/scope `thesis_test` của 6.3 và config `V6_v4` trên corpus v2; một row `eval_runs` cho `(question_set, config)` với retrieval trên `retrieval_side` và LLM trên `llm_side`; đúng một run; `question_set`/hash được ghi; không tune sau run; report gắn nhãn `outsider-challenge` và descriptive, không confirmatory
 
 **Given** partial delivery hoặc withdrawal
 **When** outsider rút, giao ít hơn minimum pre-registered, hoặc item không dùng được
@@ -5539,7 +5631,7 @@ So that thesis có một đánh giá trung thực về hướng mở rộng này
 
 **Given** phase-start decision
 **When** spike bắt đầu
-**Then** chọn GraphRAG hoặc agentic RAG (combination tối thiểu chỉ khi được ghi rõ trong design), hypothesis (ví dụ multi-hop/compare hưởng lợi), Dev subset pre-declared (ví dụ compare/exception/version stratum), baseline `V5b_v4`, primary metric (chốt retrieval hit@5/MRR hoặc answer quality; nếu dùng cả hai, ghi rõ cái nào là primary), timebox ~3 days và cut rule; design được commit trước spike
+**Then** chọn GraphRAG hoặc agentic RAG (combination tối thiểu chỉ khi được ghi rõ trong design), hypothesis (ví dụ multi-hop/compare hưởng lợi), Dev subset pre-declared (ví dụ compare/exception/version stratum), baseline `V6_v4`, primary metric (chốt retrieval hit@5/MRR hoặc answer quality; nếu dùng cả hai, ghi rõ cái nào là primary), timebox ~3 days và cut rule; design được commit trước spike
 
 **Given** scope
 **When** spike chạy

@@ -89,7 +89,7 @@ Route `/`; signed-in `user`, `editor`, `admin`. Guest sees variant A0. Reference
   - active conversation:
     - stable H1 (screen or conversation title); trust label is H2; numbered answer sections are H3
     - user bubble (right, primary): question text
-    - `answer-status-line` above card: **"Đã tra 4 điều luật · Đã kiểm tra căn cứ 3 ý"**
+    - `answer-status-line` above card: **"Đã tra 4 điều luật · Dựa trên 3 điều luật được trích"**
     - answer card (see Screen B)
     - older turns stacked in order, latest at the bottom
   - composer:
@@ -123,7 +123,7 @@ Route `/`; signed-in `user`, `editor`, `admin`. Guest sees variant A0. Reference
 - user bubble appears immediately
 - `step-progress` card:
   - step 1 active: **"Đang tra cứu"** (spinner; static processing glyph under reduced motion)
-  - step 2 pending: **"Đang kiểm tra căn cứ"**
+  - step 2 pending: **"Đang soạn câu trả lời"**
   - only these two phase strings are in the `role="status" aria-live="polite"` region
   - below: overline **"ĐIỀU LUẬT ĐANG ĐƯỢC XEM XÉT"** `[ASSUMPTION]`
   - retrieved chips `aria-live="off"`: e.g. **"Điều 81 · Luật HNGĐ 2014"**, **"Điều 82 · Luật HNGĐ 2014"**, **"Điều 116 · Luật HNGĐ 2014"**
@@ -151,11 +151,11 @@ State of A; no separate route. References: `imports/AnswerFull.html`, `imports/A
 ### B1 — ✅ Đủ căn cứ
 
 **All widths**
-- `answer-status-line`: check icon + **"Đã tra 4 điều luật · Đã kiểm tra căn cứ 3 ý"**
+- `answer-status-line`: check icon + **"Đã tra 4 điều luật · Dựa trên 3 điều luật được trích"**
 - `answer-card` (article, `aria-labelledby` the trust heading)
   - `trust-label` header, `ok-tint`:
     - ✅ circle-check glyph (18–24px, `aria-hidden="true" focusable="false"`) + **"Đủ căn cứ"** as an H2
-    - supporting sentence **"Mọi ý dưới đây đều có trong điều luật được trích."**
+    - supporting sentence **"Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu."**
     - "?" help button 32–36px visual / 44px hit, `aria-label="Nhãn này nghĩa là gì?"`
   - body paragraphs, 15px/1.6:
     - claim text + citation chip **"Điều 81 k2 · Luật HNGĐ 2014"** (persistent 1px control border)
@@ -182,7 +182,7 @@ State of A; no separate route. References: `imports/AnswerFull.html`, `imports/A
 - user bubble: **"Thế anh ấy phải đưa bao nhiêu tiền nuôi con, nộp đơn tốn bao nhiêu?"**
 - interpretation box, `surface-muted`:
   - **"Hiểu câu hỏi là:"** (600) + **" (1) mức cấp dưỡng nuôi con sau ly hôn; (2) án phí khi nộp đơn ly hôn."**
-- status line: **"Đã tra 6 điều luật · Đã kiểm tra căn cứ 3 ý"**
+- status line: **"Đã tra 6 điều luật · Dựa trên 3 điều luật được trích"**
 - `answer-card`
   - `trust-label` header, `warn-tint`:
     - half-circle glyph (`aria-hidden="true" focusable="false"`) + **"Một phần"** as an H2 (canonical; the mockup's **"Trả lời được một phần"** is normalized to this label)
@@ -202,7 +202,7 @@ State of A; no separate route. References: `imports/AnswerFull.html`, `imports/A
 - composer: **"Hỏi tiếp…"** + send
 
 **Desktop**
-- status line and interpretation box share the compact metadata row when space allows: **"Hiểu câu hỏi là: … · Đã tra 6 điều luật · Đã kiểm tra căn cứ 3 ý"**
+- status line and interpretation box share the compact metadata row when space allows: **"Hiểu câu hỏi là: … · Đã tra 6 điều luật · Dựa trên 3 điều luật được trích"**
 - source column shows the selected article (e.g. **"Điều 116 · Luật Hôn nhân và gia đình 2014"**) with the cited clause highlighted
 
 **Mobile**
