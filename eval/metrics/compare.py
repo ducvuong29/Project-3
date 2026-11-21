@@ -15,8 +15,13 @@ PAIRS: tuple[tuple[str, str], ...] = (
     ("V0", "V3"), ("V3", "V5a"), ("V5a", "V5b"),
     ("V0", "B0"), ("V3", "B0"), ("V5a", "B0"), ("V5b", "B0"),
     ("V5b", "B_thr"), ("V5b", "B_prompt"),
+    # Sprint change 2026-11-21 (D8): V6 is the headline; V5b vs V5a above is the cost of the gate.
+    ("V6", "B_prompt"), ("V6", "B_thr"), ("V6", "V5b"), ("V3", "V6"), ("V6", "B0"),
 )
-BASELINE_PAIRS = (("V5b", "B_thr"), ("V5b", "B_prompt"))
+BASELINE_PAIRS = (
+    ("V5b", "B_thr"), ("V5b", "B_prompt"),
+    ("V6", "B_prompt"), ("V6", "B_thr"), ("V6", "V5b"),
+)
 BASELINE_METRICS = ("SM-1", "SM-2", "SM-C1", "SM-11", "SM-12")
 COMPARE_KEYS = ("metric", "first", "second", "tier", "stratum", "numerator", "denominator", "value",
                 "ci_low", "ci_high", "a_only", "b_only", "p_value", "n_dropped", "descriptive")

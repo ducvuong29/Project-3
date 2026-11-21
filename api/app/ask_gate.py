@@ -29,8 +29,8 @@ the route 404s ``conversation_not_found`` for an id the caller does not own, and
 It reaches the pipeline, ``meta``, the conversation advisory-lock key, the
 ``pipeline_log`` row and the history append.
 
-``B0``/``B_thr``/``B_prompt`` are reachable only with the eval key (AD-19). The thesis
-presets (V4, V5a_v4, V5b_v4) are rejected for admin and eval until Epic 5 with
+``B0``/``B_thr``/``B_prompt``/``V6_shadow`` are reachable only with the eval key (AD-19). The thesis
+presets (V4, V5a_v4, V5b_v4, V6_v4) are rejected for admin and eval until Epic 5 with
 409 ``rung_not_available``; unprivileged requests never reach them because they
 fall back to ``prod``. The raw request is never retained on ``ResolvedAsk``, so
 an ignored ``question_date`` cannot leak through the resolved object.
@@ -70,9 +70,11 @@ class Privilege(StrEnum):
 
 
 BASELINE_PRESETS = frozenset(
-    {Rung.B0.value, Rung.B_thr.value, Rung.B_prompt.value}
+    {Rung.B0.value, Rung.B_thr.value, Rung.B_prompt.value, Rung.V6_shadow.value}
 )
-THESIS_PRESETS = frozenset({Rung.V4.value, Rung.V5a_v4.value, Rung.V5b_v4.value})
+THESIS_PRESETS = frozenset(
+    {Rung.V4.value, Rung.V5a_v4.value, Rung.V5b_v4.value, Rung.V6_v4.value}
+)
 
 
 def privilege_for(role: str | None, *, eval_key: bool) -> Privilege:

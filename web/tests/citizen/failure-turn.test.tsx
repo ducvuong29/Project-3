@@ -55,7 +55,7 @@ const FINAL = {
   trust_summary: {
     emoji: "✅",
     label: "Đủ căn cứ",
-    text: "Mọi ý dưới đây đều có trong điều luật được trích.",
+    text: "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu.",
   },
   suggestions: [],
   corpus_as_of: "2026-10-01T00:00:00Z",

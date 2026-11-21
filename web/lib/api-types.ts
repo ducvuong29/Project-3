@@ -1129,7 +1129,7 @@ export interface components {
          * Rung
          * @enum {string}
          */
-        Rung: "B0" | "V0" | "V3" | "V4" | "V5a" | "V5b" | "V5a_v4" | "V5b_v4" | "B_thr" | "B_prompt" | "prod";
+        Rung: "B0" | "V0" | "V3" | "V4" | "V5a" | "V5b" | "V5a_v4" | "V5b_v4" | "B_thr" | "B_prompt" | "V6" | "V6_shadow" | "V6_v4" | "prod";
         /**
          * SearchCheckSummary
          * @description The worst-question status of a Document's latest verify run.

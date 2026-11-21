@@ -203,6 +203,7 @@ REQUIRED_FILES = (
     "eval/tests/fixtures/full_answer_debug.sse",
     "api/db/migrations/0012_eval_runs_results.sql",
     "api/db/migrations/0013_stage_cache.sql",
+    "api/db/migrations/0014_pipeline_log_shadow_verdicts.sql",
     "eval/runner/__init__.py",
     "eval/runner/runner.py",
     "eval/runner/errors.py",

@@ -65,9 +65,14 @@ def test_every_hash_is_lowercase_sha256(registry):
         int(digest, 16)
 
 
-def test_prod_hash_equals_v5b(registry):
-    assert registry["prod"] is registry["V5b"] or registry["prod"] == registry["V5b"]
-    assert config_hash(registry["prod"]) == config_hash(registry["V5b"])
+def test_prod_hash_equals_v6(registry):
+    assert registry["prod"] == registry["V6"]
+    assert config_hash(registry["prod"]) == config_hash(registry["V6"])
+
+
+def test_v6_equals_b_prompt_by_construction_and_shadow_differs(registry):
+    assert config_hash(registry["V6"]) == config_hash(registry["B_prompt"])
+    assert config_hash(registry["V6_shadow"]) != config_hash(registry["V6"])
 
 
 def test_canonical_bytes_are_jcs_not_python_json(registry):

@@ -26,9 +26,10 @@ def _by_metric(payload):
     return {(r["metric"], r["stratum"]): r for r in payload["rows"]}
 
 
-def test_the_comparison_plan_is_the_nine_registered_pairs():
+def test_the_comparison_plan_is_the_registered_pairs():
     assert PAIRS == (("V0", "V3"), ("V3", "V5a"), ("V5a", "V5b"), ("V0", "B0"), ("V3", "B0"),
-                     ("V5a", "B0"), ("V5b", "B0"), ("V5b", "B_thr"), ("V5b", "B_prompt"))
+                     ("V5a", "B0"), ("V5b", "B0"), ("V5b", "B_thr"), ("V5b", "B_prompt"),
+                     ("V6", "B_prompt"), ("V6", "B_thr"), ("V6", "V5b"), ("V3", "V6"), ("V6", "B0"))
 
 
 def test_arguments_in_either_order_normalize_to_the_registered_order():

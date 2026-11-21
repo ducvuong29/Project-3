@@ -12,7 +12,7 @@ def test_batch_three_registry_copy_is_pinned():
         "topic_separator": ", ",
     }
     for status, emoji, label, text in [
-        (AnswerStatus.fully, "✅", "Đủ căn cứ", "Mọi ý dưới đây đều có trong điều luật được trích."),
+        (AnswerStatus.fully, "✅", "Đủ căn cứ", "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu."),
         (AnswerStatus.partial, "⚠️", "Một phần", "Có căn cứ về án phí. Chưa tìm thấy quy định về nuôi con."),
         (AnswerStatus.refused, "❌", "Không đủ căn cứ", "Không tìm thấy quy định trong các văn bản đã tra cứu"),
     ]:

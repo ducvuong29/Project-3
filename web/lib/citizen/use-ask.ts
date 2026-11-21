@@ -150,7 +150,7 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
   function handleEvent(event: AskEvent) {
     switch (event.type) {
       case "status":
-        setPhase(event.step === "check" ? 1 : 0);
+        setPhase(event.step === "generate" || event.step === "check" ? 1 : 0);
         return;
       case "retrieved":
         setRetrieved(event.articles);

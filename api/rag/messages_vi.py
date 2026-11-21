@@ -111,7 +111,7 @@ _TRUST_VI: dict[AnswerStatus | None, tuple[str, str, str]] = {
     AnswerStatus.fully: (
         "✅",
         "Đủ căn cứ",
-        "Mọi ý dưới đây đều có trong điều luật được trích.",
+        "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu.",
     ),
     AnswerStatus.partial: (
         "⚠️",

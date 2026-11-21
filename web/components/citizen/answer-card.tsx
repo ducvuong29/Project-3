@@ -27,7 +27,7 @@ export function AnswerCard({ turnId, data, onHelp, source }: AnswerCardProps) {
   const answerClaims = claims.filter((claim) => claim.kind !== "exception");
   const exceptionClaims = claims.filter((claim) => claim.kind === "exception");
   const runs = groupRuns(answerClaims, parts);
-  const line = statusLine(final.status_counts, variant);
+  const line = statusLine(final.status_counts, variant, claims);
   const countingGaps = gaps.filter(isCountingGap).map((gap) => gap.text);
   const notes = gaps.filter(isNoteGap);
   const suggestions = variant === "fully" ? [] : final.suggestions;

@@ -79,7 +79,10 @@ def compare_command(args: argparse.Namespace) -> Path:
 
 
 def baselines_payload(v5b, others: dict[str, Any], gold, grades, today: str) -> dict[str, Any]:
-    """Story 4.4b: V5b against B_thr and B_prompt on SM-1/SM-2/SM-C1/SM-11/SM-12 (``None`` arm = not run)."""
+    """Reference arm (V5b: Story 4.4b; V6: Story 4.4d) against the other arms on SM-1/SM-2/SM-C1/SM-11/SM-12.
+
+    ``None`` arm = not run. The first argument is the reference run, whatever its arm.
+    """
     if all(run is None for run in others.values()):
         return {"cheap_refusal_baselines": "not_run", "date": today, "tier": v5b.tier}
     pairs: dict[str, Any] = {}
@@ -91,16 +94,22 @@ def baselines_payload(v5b, others: dict[str, Any], gold, grades, today: str) -> 
             raise MetricsError("runs_not_paired", f"expected a {arm} run, got {run.arm}")
         payload = compare_runs(v5b, run, gold, grades)
         pairs[arm] = {**payload, "rows": [r for r in payload["rows"] if r["metric"] in BASELINE_METRICS]}
+    key = "v5b_run_id" if v5b.arm == "V5b" else "v6_run_id"
     return {"cheap_refusal_baselines": "ran", "date": today, "tier": v5b.tier,
-            "v5b_run_id": v5b.run["run_id"], "pairs": pairs}
+            key: v5b.run["run_id"], "pairs": pairs}
 
 
 def baselines_command(args: argparse.Namespace) -> Path:
-    v5b = load_run_data(args.v5b, runs_dir=args.runs_dir)
-    if v5b.arm != "V5b":
-        raise MetricsError("runs_not_paired", f"--v5b needs a V5b run, got {v5b.arm}")
+    if bool(args.v5b) == bool(args.v6):
+        raise MetricsError("runs_not_paired", "give exactly one of --v5b or --v6")
+    flag, wanted = ("--v6", "V6") if args.v6 else ("--v5b", "V5b")
+    v5b = load_run_data(args.v6 or args.v5b, runs_dir=args.runs_dir)
+    if v5b.arm != wanted:
+        raise MetricsError("runs_not_paired", f"{flag} needs a {wanted} run, got {v5b.arm}")
     others = {"B_thr": load_run_data(args.b_thr, runs_dir=args.runs_dir) if args.b_thr else None,
               "B_prompt": load_run_data(args.b_prompt, runs_dir=args.runs_dir) if args.b_prompt else None}
+    if args.v6:
+        others["V5b"] = load_run_data(args.v5b_run, runs_dir=args.runs_dir) if args.v5b_run else None
     today = args.date or date.today().isoformat()
     payload = baselines_payload(v5b, others, load_gold(args.questions_dir), load_grades(args.grades_dir), today)
     suffix = f"-{args.suffix}" if args.suffix else ""
@@ -145,8 +154,10 @@ def build_parser() -> argparse.ArgumentParser:
     cmp.add_argument("run_a")
     cmp.add_argument("run_b")
     cmp.add_argument("--grades-dir", type=Path, default=GRADES_DIR, help="eval/grading/samples (paired SM-1)")
-    base = sub.add_parser("baselines", help="V5b vs B_thr / B_prompt evidence (baselines-<tier>-<date>.json)")
-    base.add_argument("--v5b", required=True, help="completed V5b run id")
+    base = sub.add_parser("baselines", help="V5b or V6 vs B_thr / B_prompt (/ V5b) evidence (baselines-<tier>-<date>.json)")
+    base.add_argument("--v5b", help="completed V5b run id (reference arm)")
+    base.add_argument("--v6", help="completed V6 run id (reference arm; adds the V6 vs V5b pair via --v5b-run)")
+    base.add_argument("--v5b-run", help="with --v6: completed V5b run id (omit: not_run)")
     base.add_argument("--b-thr", help="completed B_thr run id (omit: not_run)")
     base.add_argument("--b-prompt", help="completed B_prompt run id (omit: not_run)")
     base.add_argument("--date", help="YYYY-MM-DD for the file name (default: today)")

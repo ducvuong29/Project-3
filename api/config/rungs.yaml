@@ -143,8 +143,43 @@ B_prompt:
     xref: true
     version_select: true
 
+V6:
+  description: "Production: V3 plus the abstain prompt and deterministic citation resolution, grounding off (checker offline only)"
+  thesis_phase: false
+  tuned: false
+  abstain_prompt: true
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+V6_shadow:
+  description: "V6 plus grounding shadow: the checker runs and logs verdicts without altering the answer; eval-only"
+  thesis_phase: false
+  tuned: false
+  abstain_prompt: true
+  grounding: shadow
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
+V6_v4:
+  description: "V4 plus the abstain prompt, grounding off; thesis-phase placeholder (rewrite is not implemented in Epic 3)"
+  thesis_phase: true
+  tuned: false
+  rewrite: true
+  abstain_prompt: true
+  features:
+    split_parts: true
+    exceptions_prompt: true
+    xref: true
+    version_select: true
+
 prod:
-  alias_of: V5b
-  description: "Production alias of V5b: the only preset for unprivileged requests"
+  alias_of: V6
+  description: "Production alias of V6: the only preset for unprivileged requests"
   thesis_phase: false
   tuned: false

@@ -221,7 +221,7 @@ def test_eval_key_can_use_the_baseline_presets(registry, name):
     assert resolved.config == registry[name]
 
 
-@pytest.mark.parametrize("name", ["V4", "V5a_v4", "V5b_v4"])
+@pytest.mark.parametrize("name", ["V4", "V5a_v4", "V5b_v4", "V6_v4"])
 @pytest.mark.parametrize("privilege", [Privilege.admin, Privilege.eval])
 def test_thesis_presets_are_not_available(registry, name, privilege):
     with pytest.raises(ApiErrorResponse) as caught:
@@ -396,3 +396,12 @@ def test_question_id_must_be_non_blank_and_bounded(registry):
     for bad in ("", "   ", "x" * 129):
         with pytest.raises(ValidationError):
             resolve_ask(_body(question_id=bad), Privilege.eval, registry)
+
+
+def test_v6_shadow_is_eval_only(registry):
+    with pytest.raises(ApiErrorResponse) as caught:
+        resolve_ask(_body(rung="V6_shadow"), Privilege.admin, registry)
+    assert caught.value.error.code is ApiErrorCode.rung_not_available
+    assert resolve_ask(_body(rung="V6_shadow"), Privilege.eval, registry).rung.value == "V6_shadow"
+    anonymous = resolve_ask(_body(rung="V6_shadow"), Privilege.none, registry)
+    assert anonymous.rung is Rung.prod and anonymous.ignored_fields == ("rung",)

@@ -63,3 +63,23 @@ def test_suffix_is_appended_to_the_file_name_and_default_is_unchanged(tmp_path, 
                  "--date", "2026-11-19", "--suffix", "ground-v4"]) == 0
     assert (runs_dir / "baselines-dev-2026-11-19-ground-v4.json").exists()
     assert not (runs_dir / "baselines-dev-2026-11-19.json").exists()
+
+
+def test_v6_arm_pairs_against_b_prompt_b_thr_and_v5b(tmp_path, fx):
+    base, runs_dir = _stage(tmp_path, fx, {"V6": "r-v6", "B_thr": "r-thr", "B_prompt": "r-prompt", "V5b": "r-v5b"})
+
+    assert main([*base, "baselines", "--v6", "r-v6", "--b-thr", "r-thr", "--b-prompt", "r-prompt",
+                 "--v5b-run", "r-v5b", "--grades-dir", str(tmp_path / "nogrades"), "--date", "2026-11-21"]) == 0
+    out = json.loads((runs_dir / "baselines-dev-2026-11-21.json").read_text(encoding="utf-8"))
+    assert out["v6_run_id"] == "r-v6" and "v5b_run_id" not in out
+    for arm in ("B_thr", "B_prompt", "V5b"):
+        pair = out["pairs"][arm]
+        assert (pair["first"], pair["second"]) == ("V6", arm)
+        assert {r["metric"] for r in pair["rows"]} == set(BASELINE_METRICS)
+
+
+def test_baselines_needs_exactly_one_reference_flag(tmp_path, fx):
+    base, _ = _stage(tmp_path, fx, {"V6": "r-v6", "V5b": "r-v5b"})
+    assert main([*base, "baselines", "--grades-dir", str(tmp_path / "nogrades")]) == 1
+    assert main([*base, "baselines", "--v6", "r-v6", "--v5b", "r-v5b",
+                 "--grades-dir", str(tmp_path / "nogrades")]) == 1

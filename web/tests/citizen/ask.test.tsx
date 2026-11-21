@@ -57,7 +57,7 @@ const OFFLINE = CITIZEN_ASK.offline;
 const FINAL_TRUST = {
   emoji: "✅",
   label: "Đủ căn cứ",
-  text: "Mọi ý dưới đây đều có trong điều luật được trích.",
+  text: "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu.",
 };
 
 const FINAL = {
@@ -310,7 +310,7 @@ describe("signed-in ask", () => {
     expect(phaseState(CITIZEN_ASK.phases.research)).toBe("active");
     expect(phaseState(CITIZEN_ASK.phases.check)).toBe("pending");
 
-    await stream.push(frame("status", 2, { step: "check" }));
+    await stream.push(frame("status", 2, { step: "generate" }));
     expect(phaseState(CITIZEN_ASK.phases.research)).toBe("done");
     expect(phaseState(CITIZEN_ASK.phases.check)).toBe("active");
 

@@ -3,7 +3,7 @@
 ``RungConfig`` holds only the knobs the pipeline branches on. Preset metadata
 (``description``, ``thesis_phase``, ``tuned``) lives beside each preset in
 ``api/config/rungs.yaml`` and is exposed through :class:`RungRegistry`, never on
-the frozen config itself. ``prod`` is the only alias: it resolves to V5b's exact
+the frozen config itself. ``prod`` is the only alias: it resolves to V6's exact
 ``RungConfig`` and therefore the same ``config_hash``, while ``meta.name`` keeps
 the requested name.
 
@@ -44,7 +44,7 @@ Layout = Literal["fixed", "article", "article_bc", "none"]
 Sparse = Literal["off", "bm25"]
 Tokenizer = Literal["word", "syllable"]
 Fusion = Literal["none", "rrf"]
-Grounding = Literal["off", "observe", "enforce"]
+Grounding = Literal["off", "observe", "shadow", "enforce"]
 RefusalGate = Literal["off", "score_threshold"]
 
 PositiveInt = Annotated[int, Field(gt=0, strict=True)]
@@ -365,25 +365,26 @@ def load_rungs(
         metas[name] = meta
 
     if "prod" not in aliases:
-        raise ConfigError("the 'prod' preset must be an alias of V5b")
+        raise ConfigError("the 'prod' preset must be an alias of V6")
     for name, (target, meta) in aliases.items():
         if name != "prod":
             raise ConfigError(
                 f"rung preset {name!r} may not be an alias; only 'prod' is an alias"
             )
-        if target != "V5b":
+        if target != "V6":
             raise ConfigError(
-                f"rung alias 'prod' must target 'V5b', got {target!r}"
+                f"rung alias 'prod' must target 'V6', got {target!r}"
             )
         config = configs.get(target)
         if config is None:
             raise ConfigError(
                 f"rung alias {name!r} targets {target!r}, which is not an explicit preset"
             )
-        if config.grounding != "enforce":
+        if config.grounding != "off" or not config.abstain_prompt:
             raise ConfigError(
                 f"rung alias {name!r} targets {target!r} with grounding="
-                f"{config.grounding!r}; an alias target must have grounding='enforce'"
+                f"{config.grounding!r}, abstain_prompt={config.abstain_prompt!r}; "
+                "an alias target must have grounding='off' and abstain_prompt=true"
             )
         configs[name] = config
         metas[name] = meta

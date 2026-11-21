@@ -180,6 +180,57 @@
         "xref": true,
         "version_select": true
       }
+    },
+    "V6": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": false,
+      "grounding": "off",
+      "refusal_gate": "off",
+      "abstain_prompt": true,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "V6_shadow": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": false,
+      "grounding": "shadow",
+      "refusal_gate": "off",
+      "abstain_prompt": true,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
+    },
+    "V6_v4": {
+      "layout": "article_bc",
+      "dense": true,
+      "sparse": "bm25",
+      "fusion": "rrf",
+      "rerank": true,
+      "rewrite": true,
+      "grounding": "off",
+      "refusal_gate": "off",
+      "abstain_prompt": true,
+      "features": {
+        "split_parts": true,
+        "exceptions_prompt": true,
+        "xref": true,
+        "version_select": true
+      }
     }
   },
   "prod": {

@@ -356,7 +356,7 @@ test("stream status holds only the phases and focus stays in the composer", asyn
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
-  expect(lines).toEqual(["Đang tra cứu", "Đang kiểm tra căn cứ"]);
+  expect(lines).toEqual(["Đang tra cứu", "Đang soạn câu trả lời"]);
   await expect(textarea).toBeFocused();
   // Busy keeps focus: aria-disabled, never the disabled attribute.
   await expect(send).toHaveAttribute("aria-disabled", "true");

@@ -49,7 +49,7 @@ function data(
   return {
     variant: "fully",
     label: "Đủ căn cứ",
-    text: "Mọi ý dưới đây đều có trong điều luật được trích.",
+    text: "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu.",
     claims: [],
     gaps: [],
     parts: [],
@@ -98,7 +98,7 @@ describe("answer card", () => {
     });
     expect(article).toHaveAttribute("aria-labelledby", heading.id);
     expect(article.previousElementSibling?.textContent).toBe(
-      ANSWER_CARD.statusLine(2, 3),
+      ANSWER_CARD.statusLine(2, 1),
     );
     expect(within(article).getAllByText(CITATION.display)).toHaveLength(2);
     expect(article.querySelector("ol")).toBeNull();

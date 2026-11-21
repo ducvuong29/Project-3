@@ -82,8 +82,8 @@ def test_rung_config_field_set_is_exactly_pinned():
 
 
 def test_exactly_the_rung_presets_load(registry):
-    assert len(Rung) == 11
-    assert len(registry) == 11
+    assert len(Rung) == 14
+    assert len(registry) == 14
     assert set(registry) == {member.value for member in Rung}
     for name in registry:
         assert registry.meta(name).description.strip()
@@ -120,7 +120,7 @@ def test_special_presets_carry_their_spine_values(registry):
     assert registry.meta("B_thr").tuned is True
     assert registry["B_prompt"].abstain_prompt is True
     assert registry.meta("B_prompt").tuned is False
-    for name in ("V4", "V5a_v4", "V5b_v4"):
+    for name in ("V4", "V5a_v4", "V5b_v4", "V6_v4"):
         assert registry[name].rewrite is True
         assert registry.meta(name).thesis_phase is True
     assert registry.meta("V3").thesis_phase is False
@@ -160,11 +160,34 @@ def test_generator_thinking_is_part_of_config_hash(registry):
     assert len(hashes) == 3
 
 
-def test_prod_is_an_alias_of_v5b(registry):
-    assert registry["prod"] == registry["V5b"]
-    assert registry["prod"].grounding == "enforce"
+def test_prod_is_an_alias_of_v6(registry):
+    assert registry["prod"] == registry["V6"]
     assert registry.meta("prod").name == "prod"
-    assert registry.meta("V5b").name == "V5b"
+    assert registry.meta("V6").name == "V6"
+
+
+def test_ad2_prod_has_grounding_off_and_abstain_prompt(registry):
+    assert registry["prod"].grounding == "off"
+    assert registry["prod"].abstain_prompt is True
+
+
+def test_v6_presets_carry_their_decided_flags(registry):
+    assert registry["V6"] == registry["B_prompt"]
+    assert registry["V6_shadow"].grounding == "shadow"
+    assert registry["V6_shadow"].abstain_prompt is True
+    assert registry["V6_v4"].rewrite is True and registry["V6_v4"].grounding == "off"
+    assert registry.meta("V6_v4").thesis_phase is True
+    assert registry.meta("V6_shadow").thesis_phase is False
+
+
+@pytest.mark.parametrize(
+    "target", ["B0", "V0", "V3", "B_thr", "B_prompt", "V5a", "V5b", "V6_shadow"]
+)
+def test_other_presets_cannot_be_prods_target(tmp_path, target):
+    data = _rungs_data()
+    data["prod"]["alias_of"] = target
+    with pytest.raises(ConfigError, match="prod"):
+        load_rungs(_write_rungs(tmp_path, data))
 
 
 def test_rung_config_is_frozen(registry):
@@ -229,7 +252,7 @@ def test_load_rejects_an_inconsistent_preset(tmp_path, mutate, match):
     [
         (
             lambda data: data["prod"].update(alias_of="V3"),
-            "must target 'V5b'",
+            "must target 'V6'",
         ),
         (
             lambda data: data["prod"].pop("alias_of"),
@@ -237,11 +260,11 @@ def test_load_rejects_an_inconsistent_preset(tmp_path, mutate, match):
         ),
         (
             lambda data: data["prod"].update(alias_of="V5b_v4"),
-            "must target 'V5b'",
+            "must target 'V6'",
         ),
         (
             lambda data: data["prod"].update(alias_of="V9"),
-            "must target 'V5b'",
+            "must target 'V6'",
         ),
         (
             lambda data: data["prod"].update(layout="none"),
@@ -273,16 +296,16 @@ def test_only_prod_may_be_an_alias(tmp_path):
         "description": "Not allowed.",
         "thesis_phase": False,
         "tuned": False,
-        "alias_of": "V5b",
+        "alias_of": "V6",
     }
     with pytest.raises(ConfigError, match="only 'prod' is an alias"):
         load_rungs(_write_rungs(tmp_path, data))
 
 
-def test_prod_alias_still_requires_a_grounding_enforce_target(tmp_path):
+def test_prod_alias_requires_a_grounding_off_abstain_target(tmp_path):
     data = _rungs_data()
-    data["V5b"]["grounding"] = "observe"
-    with pytest.raises(ConfigError, match="grounding='observe'"):
+    data["V6"]["grounding"] = "observe"
+    with pytest.raises(ConfigError, match="grounding='off' and abstain_prompt=true"):
         load_rungs(_write_rungs(tmp_path, data))
 
 

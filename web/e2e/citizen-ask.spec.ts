@@ -14,7 +14,7 @@ import { expectNoSeriousAxe } from "./axe";
 
 const QUESTION =
   "Tôi muốn đơn phương chấm dứt hợp đồng lao động thì cần báo trước bao lâu?";
-const FINAL_TEXT = "Mọi ý dưới đây đều có trong điều luật được trích.";
+const FINAL_TEXT = "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu.";
 const ANNOUNCEMENT = "Đã có câu trả lời. Nhãn: Đủ căn cứ.";
 
 async function reset(request: APIRequestContext, scenario = "success") {
@@ -77,7 +77,7 @@ for (const width of [320, 1280]) {
     const wait = page.getByRole("status").filter({ hasText: "Đang tra cứu" });
     await expect(wait).toBeVisible();
     await expect(wait).toContainText("Đang tra cứu");
-    await expect(wait).toContainText("Đang kiểm tra căn cứ");
+    await expect(wait).toContainText("Đang soạn câu trả lời");
 
     await expect(page.getByText("Điều luật đang được xem xét")).toBeVisible();
     await expect(page.getByText(FINAL_TEXT)).toBeVisible();
@@ -133,7 +133,7 @@ for (const width of [320, 1280]) {
       ),
     ).toBeVisible();
     await expect(
-      page.getByText("Đã tra 2 điều luật · Đã kiểm tra căn cứ 3 ý"),
+      page.getByText("Đã tra 2 điều luật · Dựa trên 1 điều luật được trích"),
     ).toBeVisible();
     await expect(textarea).toBeFocused();
 

@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import type { AskEventClaim } from "@/lib/api-types";
-import { groupRuns, statusLine, trustVariant } from "@/lib/citizen/answer";
+import {
+  citedArticleCount,
+  groupRuns,
+  statusLine,
+  trustVariant,
+} from "@/lib/citizen/answer";
 import { ANSWER_CARD } from "@/lib/strings";
 
 const COUNTS = {
@@ -14,6 +19,15 @@ const COUNTS = {
 function claim(id: string, partId: string): AskEventClaim {
   return { claim_id: id, part_id: partId, text: id } as AskEventClaim;
 }
+
+function cited(id: string, ...articles: [string, string][]): AskEventClaim {
+  return {
+    ...claim(id, "p1"),
+    citations: articles.map(([law_id, article_id]) => ({ law_id, article_id })),
+  } as AskEventClaim;
+}
+
+const CLAIMS = [cited("c1", ["L1", "1"]), cited("c2", ["L1", "1"], ["L2", "1"])];
 
 describe("trustVariant", () => {
   it("maps the three registry labels and tolerates NBSP, NFD and spacing", () => {
@@ -33,18 +47,28 @@ describe("trustVariant", () => {
 
 describe("statusLine", () => {
   it("builds the fully/partial and refused lines from counts only", () => {
-    expect(statusLine(COUNTS, "fully")).toBe(ANSWER_CARD.statusLine(3, 5));
-    expect(statusLine(COUNTS, "partial")).toBe(ANSWER_CARD.statusLine(3, 5));
-    expect(statusLine(COUNTS, "refused")).toBe(
+    expect(statusLine(COUNTS, "fully", CLAIMS)).toBe(ANSWER_CARD.statusLine(3, 2));
+    expect(statusLine(COUNTS, "partial", CLAIMS)).toBe(
+      ANSWER_CARD.statusLine(3, 2),
+    );
+    expect(statusLine(COUNTS, "refused", [])).toBe(
       ANSWER_CARD.statusLineRefused(9, 2),
     );
   });
 
   it("handles zero retrieval and missing counts", () => {
-    expect(statusLine({ ...COUNTS, segments_retrieved: 0 }, "refused")).toBe(
-      ANSWER_CARD.statusLineEmpty,
+    expect(
+      statusLine({ ...COUNTS, segments_retrieved: 0 }, "refused", []),
+    ).toBe(ANSWER_CARD.statusLineEmpty);
+    expect(statusLine(null, "fully", [])).toBeNull();
+  });
+
+  it("counts distinct cited Articles per law, not claims", () => {
+    expect(citedArticleCount(CLAIMS)).toBe(2);
+    expect(citedArticleCount([])).toBe(0);
+    expect(statusLine(COUNTS, "fully", CLAIMS)).toContain(
+      "Dựa trên 2 điều luật được trích",
     );
-    expect(statusLine(null, "fully")).toBeNull();
   });
 });
 

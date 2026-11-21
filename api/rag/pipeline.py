@@ -210,6 +210,7 @@ class PipelineResult:
     support_out_of_context: int = 0
     dropped_by_ground: list[DroppedClaim] = field(default_factory=list)
     verdicts: dict[str, str] = field(default_factory=dict)
+    shadow_verdicts: list[dict[str, Any]] | None = None
     dropped_exceptions: int = 0
     cache_hits: dict[str, int] = field(default_factory=dict)
 
@@ -522,6 +523,7 @@ class PipelineRun:
         support_out_of_context = 0
         dropped_by_ground: list[DroppedClaim] = []
         verdicts: dict[str, str] = {}
+        shadow_verdicts: list[dict[str, Any]] | None = None
         dropped_exceptions = 0
         composed = None
         topics: dict[str, str] = {}
@@ -582,6 +584,7 @@ class PipelineRun:
                 support_out_of_context=support_out_of_context,
                 dropped_by_ground=list(dropped_by_ground),
                 verdicts=dict(verdicts),
+                shadow_verdicts=shadow_verdicts,
                 dropped_exceptions=dropped_exceptions,
                 cache_hits=dict(cache.hits),
             )
@@ -848,7 +851,8 @@ class PipelineRun:
             nonlocal composed, dropped_exceptions
             composed = cache.run("compose", lambda: compose(
                 parts, [ComposedClaim(*row) for row in resolved], context,
-                question_date=ask.question_date, mode=config.grounding,
+                question_date=ask.question_date,
+                mode="off" if config.grounding == "shadow" else config.grounding,
                 dropped=dropped_by_ground, empty_parts=empty_parts,
                 insufficient=insufficient, domain=ask.domain, topics=topics,
                 closed_book=config.layout == "none"))
@@ -1189,7 +1193,43 @@ class PipelineRun:
         rows = [(f"c{index}", draft, citations, Verdict.unchecked)
                 for index, (draft, citations) in enumerate(resolved, start=1)]
         rows = [row for row in rows if row[1].part_id not in empty_parts]
-        if config.grounding != "off" and rows:
+        if config.grounding == "shadow" and rows:
+            # Shadow (eval only): rows and compose stay exactly as under "off"; the cached
+            # checker pass only attaches verdicts to the log, so the stream cannot change.
+            stages.append("ground")
+            ground_start = clock()
+            ground_claims = [ResolvedClaim(claim_id, draft) for claim_id, draft, _, _ in rows]
+            ground_content = {
+                "claims": [
+                    [claim.claim_id, claim.draft.part_id, claim.draft.kind.value, claim.draft.text]
+                    for claim in ground_claims
+                ],
+                "context": [str(chunk_id) for chunk_id in context],
+            }
+            try:
+                raw_verdicts = cache.run(
+                    "ground", lambda: check_verdicts(ground_claims, context, ports.checker),
+                    payload_codec=GroundCodec([claim.claim_id for claim in ground_claims]),
+                    content=ground_content,
+                )
+                shadow = select_verdicts(raw_verdicts, ground_claims, context, mode="observe")
+            except Exception:
+                logger.warning("shadow checker failed; verdicts not logged", exc_info=True)
+                shadow = None
+            marks["ground"] = _ms(clock() - ground_start)
+            if shadow is not None:
+                tokens["ground_prompt"] += shadow.usage.prompt_tokens
+                tokens["ground_completion"] += shadow.usage.completion_tokens
+                if shadow.parse_failure:
+                    parse_failures["ground"] = 1
+                else:
+                    shadow_verdicts = [
+                        {"claim_id": row.claim.claim_id, "verdict": row.verdict.value,
+                         "support_ids": [str(key) for key in row.support_chunk_ids]}
+                        for row in shadow.results
+                    ]
+                    verdicts = {row["claim_id"]: row["verdict"] for row in shadow_verdicts}
+        if config.grounding in ("observe", "enforce") and rows:
             stages.append("ground")
             yield status(Step.check)
             ground_start = clock()

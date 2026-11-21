@@ -243,7 +243,7 @@ const FAILURE_HEADING = "Chưa trả lời được, thử lại";
 export const CITIZEN_ASK = {
   phases: {
     research: "Đang tra cứu",
-    check: "Đang kiểm tra căn cứ",
+    check: "Đang soạn câu trả lời",
   },
   retrievedHeading: "Điều luật đang được xem xét",
   // Same locked copy as api/rag/messages_vi.py's conversation_busy.
@@ -306,8 +306,8 @@ export const ANSWER_CARD = {
   exceptionHeading: "Ngoại lệ cần lưu ý",
   gapHeading: "Chưa tìm thấy căn cứ",
   corpusSummary: "Hệ thống đã tra những văn bản nào?",
-  statusLine: (articles: number, claims: number) =>
-    `Đã tra ${articles} điều luật · Đã kiểm tra căn cứ ${claims} ý`,
+  statusLine: (articles: number, cited: number) =>
+    `Đã tra ${articles} điều luật · Dựa trên ${cited} điều luật được trích`,
   statusLineRefused: (segments: number, docs: number) =>
     `Đã tra ${segments} đoạn trong ${docs} văn bản · Không tìm thấy quy định trong các văn bản đã tra cứu`,
   statusLineEmpty: "Không tìm thấy văn bản nào liên quan trong kho đã tra cứu.",

@@ -102,6 +102,9 @@ class Rung(StrEnum):
     V5b_v4 = "V5b_v4"
     B_thr = "B_thr"
     B_prompt = "B_prompt"
+    V6 = "V6"
+    V6_shadow = "V6_shadow"
+    V6_v4 = "V6_v4"
     prod = "prod"
 
 

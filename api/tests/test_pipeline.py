@@ -1167,7 +1167,7 @@ def test_final_trust_summary_mapping_is_pinned() -> None:
     fully = run_case(generator=generator, chunks=[chunk])
     assert final_of(fully.events).trust_summary.emoji == "✅"
     assert final_of(fully.events).trust_summary.label == "Đủ căn cứ"
-    assert final_of(fully.events).trust_summary.text == "Mọi ý dưới đây đều có trong điều luật được trích."
+    assert final_of(fully.events).trust_summary.text == "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu."
 
     partial = run_case(
         generator=ScriptedGenerator(

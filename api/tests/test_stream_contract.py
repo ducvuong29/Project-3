@@ -237,10 +237,10 @@ def test_meta_requires_an_aware_corpus_as_of(corpus_as_of):
         AskEventMeta.model_validate(payload)
 
 
-def test_rung_has_exactly_the_eleven_preset_names():
+def test_rung_has_exactly_the_fourteen_preset_names():
     assert {member.value for member in Rung} == {
         "B0", "V0", "V3", "V4", "V5a", "V5b",
-        "V5a_v4", "V5b_v4", "B_thr", "B_prompt", "prod",
+        "V5a_v4", "V5b_v4", "B_thr", "B_prompt", "V6", "V6_shadow", "V6_v4", "prod",
     }
 
 
@@ -740,7 +740,7 @@ def test_anonymous_is_401_even_with_an_eval_key():
 
 
 def _prod_case():
-    """A user JWT, a checker-approved claim and the ports the prod (V5b) rung needs."""
+    """A user JWT, a checker-approved claim and the ports the prod (V6) rung needs; the checker must never be called."""
     from test_ground_stage import batch
 
     chunk = make_chunk()
@@ -768,7 +768,7 @@ def test_a_citizen_streams_the_prod_path():
     meta = events[0]
     assert meta.rung == "prod"
     assert meta.config_hash == config_hash(load_rungs()["prod"])
-    assert load_rungs()["prod"].grounding == "enforce"
+    assert load_rungs()["prod"].grounding == "off"
     assert meta.corpus_version == "live"
     assert meta.question_date == today_ict()
     assert meta.question_date_source == "today"
@@ -776,12 +776,12 @@ def test_a_citizen_streams_the_prod_path():
     assert meta.observe_only is False
     claims = [event for event in events if event.type == "claim"]
     assert len(claims) == 1 and claims[0].citations
-    assert claims[0].verdict == "grounded"
-    assert all(citation.source == "checker" for citation in claims[0].citations)
+    assert claims[0].verdict == "unchecked"
+    assert all(citation.source == "generator" for citation in claims[0].citations)
     final = events[-1]
     assert final.type == "final"
     assert final.answer_status == "fully"
-    assert final.status_counts.claims_checked == 1
+    assert final.status_counts.claims_checked == 0
     assert final.documents_searched == ["Luật TN 2020"]
     assert final.interpretation is None
     assert "debug" not in _types(events)
@@ -1846,7 +1846,7 @@ def test_missing_rerank_key_builds_services_and_degrades_v3(monkeypatch, caplog)
     assert not conn.closed
 
 
-@pytest.mark.parametrize("preset", ["V5b", "prod"])
+@pytest.mark.parametrize("preset", ["V5b"])
 def test_compose_stream_mixed_drops_window_notes_and_registry_payload(preset):
     from dataclasses import replace
     from rag.contracts import CitationSource, GapKind, Verdict
@@ -1996,7 +1996,7 @@ def test_empty_retrieval_drafts_never_reach_checker_and_keep_eligible_ids():
 
 # --------------------------------------------------- story 3.9b: pipeline_log
 
-# The 30 INSERT columns, in ``app.ask_log._INSERT_SQL`` order (created_at is the
+# The 31 INSERT columns, in ``app.ask_log._INSERT_SQL`` order (created_at is the
 # table's server default and is not sent).
 _PIPELINE_LOG_COLUMNS = [
     "request_id", "user_id", "conversation_id", "message_id", "question", "rung",
@@ -2005,7 +2005,7 @@ _PIPELINE_LOG_COLUMNS = [
     "degraded", "observe_only", "split_fallback", "retrieval", "usage",
     "error_code", "stopped_after", "schema_version", "ignored_fields",
     "support_out_of_context", "dropped_exceptions", "gate_outcome",
-    "cited_effective_status",
+    "cited_effective_status", "shadow_verdicts",
 ]
 _ROW = {name: index for index, name in enumerate(_PIPELINE_LOG_COLUMNS)}
 
@@ -2741,3 +2741,25 @@ def test_an_unfinished_ask_is_never_appended():
     stream.close()
     case.writer.finalize()
     assert case.conn.appends == []
+
+
+def test_v6_shadow_row_logs_shadow_verdicts_and_prod_row_logs_null():
+    app, conn, chunk, _ = _prod_case()
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="V6_shadow"), _eval_headers())
+    assert events[0].rung == "V6_shadow"
+    assert [e.verdict for e in events if e.type == "claim"] == ["unchecked"]
+    assert _json(_row(conn)["shadow_verdicts"]) == [
+        {"claim_id": "c1", "verdict": "grounded", "support_ids": [str(chunk.chunk_id)]}
+    ]
+    app, conn, _, _ = _prod_case()
+    with TestClient(app) as client:
+        _read_stream(client, _body(), _auth())
+    assert _row(conn)["shadow_verdicts"] is None
+
+
+def test_an_unprivileged_caller_asking_for_v6_shadow_gets_prod():
+    app, _, _, _ = _prod_case()
+    with TestClient(app) as client:
+        events, _ = _read_stream(client, _body(rung="V6_shadow"), _auth())
+    assert events[0].rung == "prod"

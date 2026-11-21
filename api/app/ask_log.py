@@ -47,10 +47,10 @@ INSERT INTO public.pipeline_log (
     question_date_source, domain, parts, claims, gaps, answer_status, degraded,
     observe_only, split_fallback, retrieval, usage, error_code, stopped_after,
     schema_version, ignored_fields, support_out_of_context, dropped_exceptions,
-    gate_outcome, cited_effective_status
+    gate_outcome, cited_effective_status, shadow_verdicts
 ) VALUES (
     %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-    %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
+    %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
 )
 """
 
@@ -232,6 +232,9 @@ class AskLogWriter:
             result.dropped_exceptions if result is not None else 0,
             result.gate_outcome if result is not None else None,
             Jsonb(_cited_status(result)),
+            Jsonb(result.shadow_verdicts)
+            if result is not None and result.shadow_verdicts is not None
+            else None,
         )
         self._conn.execute(_INSERT_SQL, params)
 
