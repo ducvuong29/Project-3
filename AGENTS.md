@@ -3,7 +3,7 @@
 
 ## Vietnamese legal RAG with reliability labels (Project 3, HUST thesis)
 
-Builds a RAG system for Vietnamese law that only shows grounded claims, with ✅/⚠️/❌ reliability labels. Stack (decided, app not built yet): Next.js UI + FastAPI RAG logic + Supabase source of truth + Qdrant search index. Current work is the evaluation corpus and question set under `work/`. Product scope is frozen since 2026-10-16; decisions live in `_bmad-output/planning-artifacts/project-compass.md` (single source), PRD + addendum, and `ARCHITECTURE-SPINE.md` (ADs).
+Builds a RAG system for Vietnamese law that shows cited claims with an answer-level ✅/⚠️/❌ label; production is `V6` (V3 + abstain prompt) and the Grounding Check runs offline only (eval/monitoring), never on the answer path (sprint change 2026-11-21). Stack (decided, app not built yet): Next.js UI + FastAPI RAG logic + Supabase source of truth + Qdrant search index. Current work is the evaluation corpus and question set under `work/`. Product scope is frozen since 2026-10-16; decisions live in `_bmad-output/planning-artifacts/project-compass.md` (single source), PRD + addendum, and `ARCHITECTURE-SPINE.md` (ADs).
 
 ## Policy
 
