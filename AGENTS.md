@@ -42,6 +42,7 @@ If a skill exists for the task and you skipped it, say why.
 - Tests: `python -m pytest -q tools/tests` from `work/` (161 tests, ~2 s); root suite: `python -m pytest -q tests` from the repo root.
 - Frozen-data gate: `python scripts/eval_v2/verify_freeze.py` from `work/` (canonical LF git-blob hashes).
 - Validate data: `python tools/schema.py questions/eval_v2/master.json` (`--no-refs` for smoke) and `python tools/manifest.py validate corpus/manifest.csv --pdf-dir raw/pdfs`.
+- Eval runs use the local Supabase stack (`supabase/`, via `bash scripts/local_eval.sh <cmd>`), never the cloud project, to stay inside the egress quota; setup in `eval/README.md`. If Docker is needed and not running, start Docker Desktop yourself without asking.
 - After any data change: `python scripts/eval_v2/verify_split.py` (exits 1 on leakage), then `python scripts/eval_v2/check_v3.py` (verbatim quotes + gold currency), then `python scripts/eval_v2/freeze.py`.
 
 ## Conventions that differ from defaults

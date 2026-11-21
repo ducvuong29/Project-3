@@ -197,6 +197,36 @@ Review and commit `runs/bm25-validate-<date>.json` and
 codes in the implementation record. Only then may the week-4 “drop fixed” step
 run, with its own owner pause.
 
+## Local eval database (no Supabase egress)
+
+Eval runs read and write the database heavily (hydrate, `stage_cache`, `eval_results`), which
+exhausted the Free-plan egress quota on 2026-11-21. Run them against the local stack in
+`supabase/` (Postgres 17 + Auth + gateway only); Qdrant and the model providers stay as they
+are. The local copy holds the same chunk ids and checksummed content as the cloud project.
+
+One-time setup (Docker Desktop running):
+
+```
+supabase start
+DATABASE_URL="$(supabase status -o json | python -c 'import sys,json;print(json.load(sys.stdin)["DB_URL"])')" \
+  uv run --locked --project api python scripts/migrate.py --dir api/db/migrations
+set -a; source .env; set +a   # DATABASE_URL = cloud source, read once (~50 MB egress)
+uv run --locked --project api python scripts/local_eval_seed.py
+```
+
+Every eval command, backend included, then goes through `scripts/local_eval.sh`, which
+points `DATABASE_URL`, `SUPABASE_URL`, the Supabase keys and `EVAL_EMAIL`/`EVAL_PASSWORD` at the local
+stack and refuses to run when the database is not on localhost:
+
+```
+bash scripts/local_eval.sh bash -c 'cd api && uv run --locked uvicorn app.main:app --host 127.0.0.1 --port 8000'
+bash scripts/local_eval.sh uv run --locked --project api python eval/runner/runner.py run --tier smoke ...
+```
+
+Run records land in the local `eval_runs`/`eval_results`; the `eval/runs/<run_id>.json`
+artifacts are the durable copy. `supabase/signing_keys.json` is generated locally
+(`supabase gen signing-key --algorithm ES256`) and gitignored.
+
 ## Tier runner (Story 4.1)
 
 `runner/runner.py` runs a frozen tier through `POST /v1/ask` only (never the
