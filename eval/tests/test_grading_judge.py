@@ -78,7 +78,7 @@ def test_a_judge_from_the_generator_or_checker_family_exits_1(env, model):
     with pytest.raises(MetricsError) as err:
         judge.ingest(SAMPLE, model, in_dir=out, samples_dir=root, models_yaml=yaml_path)
     assert err.value.code == "judge_family_conflict"
-    assert not list((root / SAMPLE / "grades").glob("*.csv")) if (root / SAMPLE / "grades").exists() else True
+    assert not list((root / SAMPLE / "grades").glob("ai_judge__*.csv"))
 
 
 def test_the_real_models_yaml_accepts_claude_and_refuses_the_pinned_generator():

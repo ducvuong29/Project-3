@@ -319,7 +319,7 @@ python -m metrics report --metrics A.metrics.json [B...] [--compare X.compare.js
 ```
 python eval/grading/sample.py draw <run_id> --seed N [--n 400] [--calibration-n 100] [--verdicts F]
 python eval/grading/judge.py prepare <sample_id> [--batch-size 25] [--out-dir DIR]
-python eval/grading/judge.py ingest <sample_id> --model claude-opus-5-5 [--in-dir DIR]
+python eval/grading/judge.py ingest <sample_id> --model claude-opus-5-5 [--family F] [--in-dir DIR]
 python eval/grading/agreement.py run <sample_id> [--checker-human-file F]
 ```
 
@@ -343,7 +343,9 @@ the AI judge), `calibration.csv` (subset for the owner), `key.csv` (never shown 
   `sm1_claimable` = AI-graded >= 400 and calibration >= 100 and binary kappa >= 0.6. Human-checker agreement is
   computed on the calibration Claims (`checker_human_source: calibration_sample`); `checker_human` is `not_available`
   without the week-2 150-Claim file (its format is unspecified, so a given file exits 1 `checker_human_file_unsupported`).
-- Exit-1 codes added: `calibration_too_small`, `article_unresolvable`, `judge_family_conflict`,
+- Binary kappa, false-pass and false-fail treat `unsupported|contradicted` as wrong and
+  `supported|partially_supported` as not wrong.
+- Exit-1 codes added: `sample_exists`, `verdicts_not_found`, `calibration_too_small`, `article_unresolvable`, `judge_family_conflict`,
   `judge_family_unknown`, `judge_output_incomplete`.
 
 ## Refusal baselines B_thr / B_prompt (Story 4.4b)

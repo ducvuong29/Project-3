@@ -74,8 +74,8 @@ def manifest_of(out: Path) -> dict:
     return json.loads((out / "manifest.json").read_text(encoding="utf-8"))
 
 
-def do_draw(tmp_path, runs, seed=7, n=40, cal=50):
-    return draw(RUN_ID, seed, n, cal, runs_dir=runs, out_root=tmp_path / "samples", index=article_index())
+def do_draw(tmp_path, runs, seed=7, n=40, cal=50, root="samples", verdicts=None):
+    return draw(RUN_ID, seed, n, cal, verdicts, runs_dir=runs, out_root=tmp_path / root, index=article_index())
 
 
 def test_the_same_run_and_seed_give_identical_ids_and_hashes(tmp_path):
@@ -83,9 +83,9 @@ def test_the_same_run_and_seed_give_identical_ids_and_hashes(tmp_path):
     out = do_draw(tmp_path, runs)
     first = manifest_of(out)
     ids = [r["claim_id"] for r in read(out / "key.csv")]
-    assert manifest_of(do_draw(tmp_path, runs)) == first
+    assert manifest_of(do_draw(tmp_path, runs, root="again")) == first
     assert first["sample_sha256"] == hashlib.sha256("\n".join(sorted(ids)).encode()).hexdigest() == list_hash(ids)
-    assert manifest_of(do_draw(tmp_path, runs, seed=8))["sample_sha256"] != first["sample_sha256"]
+    assert manifest_of(do_draw(tmp_path, runs, seed=8, root="other"))["sample_sha256"] != first["sample_sha256"]
 
 
 def test_the_sample_hash_is_pinned_for_the_fixture_run(tmp_path):
@@ -174,3 +174,18 @@ def test_claim_ids_are_composite_because_record_ids_repeat(tmp_path):
     runs = write_run(tmp_path, [make_item("q1", "fully", [make_claim("c1")]),
                                 make_item("q2", "fully", [make_claim("c1")])])
     assert [r["claim_id"] for r in read(do_draw(tmp_path, runs, n=400) / "key.csv")] == ["q1:c1", "q2:c1"]
+
+
+def test_drawing_over_an_existing_sample_exits_1_and_keeps_its_files(tmp_path):
+    runs = big_run(tmp_path)
+    out = do_draw(tmp_path, runs)
+    before = (out / "key.csv").read_bytes()
+    with pytest.raises(MetricsError) as err:
+        do_draw(tmp_path, runs)
+    assert err.value.code == "sample_exists" and (out / "key.csv").read_bytes() == before
+
+
+def test_an_explicit_verdicts_path_that_is_not_a_file_exits_1(tmp_path):
+    with pytest.raises(MetricsError) as err:
+        do_draw(tmp_path, big_run(tmp_path), verdicts=tmp_path / "nope.json")
+    assert err.value.code == "verdicts_not_found"

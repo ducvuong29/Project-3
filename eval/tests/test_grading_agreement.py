@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
 from grading.agreement import _kappa, compute, kappa_ci, main, run
-from grading.grades import KEY_COLUMNS as _UNUSED  # noqa: F401  (contract import check)
 from grading.sample import KEY_COLUMNS
 from metrics.load import MetricsError
 
@@ -46,7 +46,7 @@ HU10 = ["contradicted"] * 3 + ["supported"] * 5 + ["supported", "unsupported"]
 def test_binary_kappa_matches_the_hand_computed_value():
     # po = 0.8, pe = 0.4*0.4 + 0.6*0.6 = 0.52, kappa = 0.28 / 0.48
     pairs = [(str(a != "supported"), str(h != "supported"), f"q{n}") for n, (a, h) in enumerate(zip(AI10, HU10))]
-    assert _kappa(__import__("collections").Counter((a, b) for a, b, _ in pairs)) == pytest.approx(0.28 / 0.48)
+    assert _kappa(Counter((a, b) for a, b, _ in pairs)) == pytest.approx(0.28 / 0.48)
     ci = kappa_ci(pairs)
     assert ci["value"] == pytest.approx(0.28 / 0.48) and ci["n"] == 10
     assert ci["ci_low"] <= ci["value"] <= ci["ci_high"] and kappa_ci(pairs) == ci  # seeded

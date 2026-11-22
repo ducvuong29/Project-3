@@ -145,6 +145,8 @@ def draw(run_id: str, seed: int, n: int = 400, calibration_n: int = 100, verdict
     if calibration_n < MIN_CALIBRATION:
         raise MetricsError("calibration_too_small", f"--calibration-n {calibration_n} < {MIN_CALIBRATION}")
     data = load_run_data(run_id, runs_dir=runs_dir)
+    if verdicts is not None and not Path(verdicts).is_file():
+        raise MetricsError("verdicts_not_found", str(verdicts))
     if verdicts is None:
         default = Path(runs_dir) / f"{run_id}.shadow-verdicts.json"
         verdicts = default if default.is_file() else None
@@ -170,6 +172,8 @@ def draw(run_id: str, seed: int, n: int = 400, calibration_n: int = 100, verdict
 
     sample_id = f"{data.arm}-seed{seed}"
     out = Path(out_root) / sample_id
+    if (out / "manifest.json").exists():
+        raise MetricsError("sample_exists", str(out))
     out.mkdir(parents=True, exist_ok=True)
     blind = [blind_row(by_id[c]) for c in sorted(order, key=blind_id.get)]
     cal_ids = {c["claim_id"] for c in calibration}
