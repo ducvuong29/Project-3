@@ -277,6 +277,13 @@
       "w3-ver-025",
       "w3-ver-026"
     ],
+    "sm1": {
+      "ai_graded_claims": 400,
+      "claimed": false,
+      "human_graded_claims": 0,
+      "parse_failure_items": [],
+      "sm1_claimable": false
+    },
     "sm10_alignment": [
       {
         "candidates": 3,
@@ -2563,6 +2570,18 @@
       "stratum": "all|parts",
       "tier": "dev",
       "value": 0.0
+    },
+    {
+      "arm": "V6_shadow",
+      "ci_high": 0.04220312360273175,
+      "ci_low": 0.011881448169963291,
+      "denominator": 400,
+      "descriptive": false,
+      "metric": "SM-1",
+      "numerator": 9,
+      "stratum": "all|ai_graded_claims=400|human_calibrated=0",
+      "tier": "dev",
+      "value": 0.0225
     }
   ]
 }

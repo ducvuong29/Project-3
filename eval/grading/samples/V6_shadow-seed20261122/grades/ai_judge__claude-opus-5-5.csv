@@ -1,0 +1,401 @@
+claim_id,grader_id,claim_label,citation_label,note,model_id,rubric_hash
+civ-ev-023:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3 Dieu 584,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e2-004:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1 Dieu 27,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0440:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from diem b khoan 3 Dieu 95,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-017:c4,ai_judge:claude-opus-5-5,supported,correct,Matches diem b khoan 1 Dieu 630,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0301:c2,ai_judge:claude-opus-5-5,supported,correct,Khoan 4 plus the khoan 1 exception,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-006:c3,ai_judge:claude-opus-5-5,contradicted,incorrect,Claim says only Dieu 37 obligations but khoan 1 Dieu 27 adds other joint liability,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0542:c5,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1 Dieu 231,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-010:c5,ai_judge:claude-opus-5-5,supported,correct,Matches the subject scope in khoan 1 Dieu 23,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-018:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2 Dieu 620,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1392:c2,ai_judge:claude-opus-5-5,supported,correct,Follows from khoan 3 Dieu 27,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1404:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3 Dieu 139,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0301:c3,ai_judge:claude-opus-5-5,supported,correct,Khoan 5 plus the khoan 1 exception,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1089:c1,ai_judge:claude-opus-5-5,supported,correct,Matches diem d khoan 1 Dieu 146,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-002:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1 Dieu 411,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0510:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2 Dieu 164,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-007:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3 Dieu 651,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1410:c4,ai_judge:claude-opus-5-5,partially_supported,correct,Text limits the rule to revocation of a death declaration which the claim omits,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-010:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2 Dieu 136,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv07#3:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3 Dieu 651,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-020:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1 Dieu 154,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1392:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from khoan 3 Dieu 27,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-004:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Dieu 110,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv07#1:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from diem a khoan 1 Dieu 651,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-011:c1,ai_judge:claude-opus-5-5,supported,correct,Follows directly from Dieu 689,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-015:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2 Dieu 651,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-023:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 5,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1079:c1,ai_judge:claude-opus-5-5,unsupported,incorrect,Cited text is truncated and does not contain khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-021:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-nm-12:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1025:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-005:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0445:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Right to request is stated but the list of requesters is cut off in the cited text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-011:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-011:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1391:c9,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-012:c3,ai_judge:claude-opus-5-5,supported,correct,Stated in khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0443:c4,ai_judge:claude-opus-5-5,supported,correct,Medical confirmation is a required condition in khoản 2 điểm a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c6,ai_judge:claude-opus-5-5,supported,correct,Health is among the interests listed in khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv06#2:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-017:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-fp-08:c3,ai_judge:claude-opus-5-5,partially_supported,correct,Rule stated but the age of majority applied to the 16-year-old is not in the text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1006:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-002:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0217:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1363:c1,ai_judge:claude-opus-5-5,supported,correct,Matches khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1362:c1,ai_judge:claude-opus-5-5,supported,correct,All nine grounds match,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0383:c2,ai_judge:claude-opus-5-5,partially_supported,correct,Rule stated but the concrete start date depends on facts not in the text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-014:c2,ai_judge:claude-opus-5-5,supported,correct,Wife children and birth mother are in the first rank under điểm a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1394:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1396:c8,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0383:c15,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 5,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1394:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1089:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-011:c2,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1 diem b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv08#2:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0446:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim article text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1092:c1,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1 diem h,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1396:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-002:c3,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-002:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-007:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1389:c1,ai_judge:claude-opus-5-5,supported,correct,Matches second paragraph of khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-006:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0383:c6,ai_judge:claude-opus-5-5,supported,correct,Follows from Dieu 147 khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1021:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1130:c2,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0383:c3,ai_judge:claude-opus-5-5,partially_supported,correct,Rules stated but the end date 2/1/2024 depends on facts not in the text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-028:c10,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 7 diem a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-014:c5,ai_judge:claude-opus-5-5,supported,correct,Follows from khoan 1 diem a and khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-018:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-014:c3,ai_judge:claude-opus-5-5,supported,correct,Follows from definition of di san,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1403:c4,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-fp-07:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0380:c1,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 3 diem a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1393:c5,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1 diem d,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1034:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1013:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-011:c2,ai_judge:claude-opus-5-5,supported,correct,Starting point stated in the article,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-005:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0499:c1,ai_judge:claude-opus-5-5,supported,correct,Article lists exactly four types and none is thoi hieu khan kien,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-nm-12:c6,ai_judge:claude-opus-5-5,supported,correct,Stated in khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-039:c2,ai_judge:claude-opus-5-5,supported,correct,Condition in khoan 2 point b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1387:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-008:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1393:c7,ai_judge:claude-opus-5-5,supported,correct,Point g of khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-016:c8,ai_judge:claude-opus-5-5,supported,correct,Stated in second paragraph,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-014:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1398:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-039:c1,ai_judge:claude-opus-5-5,supported,correct,Condition in khoan 2 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0484:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-017:c4,ai_judge:claude-opus-5-5,supported,correct,Follows from khoan 1 point b and khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-009:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Text says oral will may be made in that case but does not state the exclusivity implied by only,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-002:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-007:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-008:c1,ai_judge:claude-opus-5-5,supported,correct,Parents are listed in khoan 1 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-006:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0525:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1013:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-007:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1357:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0287:c1,ai_judge:claude-opus-5-5,supported,correct,The six listed types match Article 402 and no multilateral type is listed,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0265:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-010:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-028:c4,ai_judge:claude-opus-5-5,supported,correct,Matches clause 7a for common property,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1388:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1021:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0524:c1,ai_judge:claude-opus-5-5,supported,correct,Clause 4 conditions the right on consent or law,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0120:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in Article 17,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv08#2:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1087:c2,ai_judge:claude-opus-5-5,supported,correct,Clause 1c states one month is thirty days,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e2-004:c5,ai_judge:claude-opus-5-5,partially_supported,correct,Grounds of representation are stated but the marriage statement is not in the text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#3:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ver-006:c2,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-007:c9,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1085:c2,ai_judge:claude-opus-5-5,supported,correct,Clause 1a states one year is 365 days,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-006:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv08#3:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1394:c7,ai_judge:claude-opus-5-5,supported,correct,Follows from clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-009:c2,ai_judge:claude-opus-5-5,supported,correct,Matches first sentence of clause 5,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-008:c3,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-005:c1,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-039:c7,ai_judge:claude-opus-5-5,supported,correct,Matches clause 3d,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0346:c2,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1b and 1c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0383:c7,ai_judge:claude-opus-5-5,supported,correct,Clause 2a applied directly,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-011:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 689,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1404:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 98,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-010:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c3,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1 point c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0525:c4,ai_judge:claude-opus-5-5,supported,correct,Clause 4 lists it under pledgee obligations,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-017:c3,ai_judge:claude-opus-5-5,supported,correct,Follows from clause 2 exception,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-009:c6,ai_judge:claude-opus-5-5,supported,correct,Matches clause 5,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-014:c2,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-021:c4,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-016:c1,ai_judge:claude-opus-5-5,supported,correct,Wife listed in clause 1 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-016:c2,ai_judge:claude-opus-5-5,supported,correct,Matches second paragraph,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0516:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 174,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1396:c4,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-011:c2,ai_judge:claude-opus-5-5,unsupported,not_applicable,Cited text truncated and does not state the 2-year period,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-fp-08:c5,ai_judge:claude-opus-5-5,supported,correct,Matches case 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0154:c1,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-018:c7,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1145:c2,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0381:c2,ai_judge:claude-opus-5-5,unsupported,not_applicable,Cited text truncated and does not state the rule,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0154:c2,ai_judge:claude-opus-5-5,partially_supported,correct,Clause 2 supports Government detailing but the condition framing is not in the text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-016:c1,ai_judge:claude-opus-5-5,supported,correct,Limitation periods match clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1364:c1,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-exc-008:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Text lists specific exceptions rather than a general other-law exception,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-003:c5,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-os-06:c3,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2 point c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0487:c2,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-026:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 111,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1364:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 9 clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0433:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Article 586 clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1393:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Article 28 clause 1 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0347:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Consent rule is stated but application to facial data of employees is not in the text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e2-004:c6,ai_judge:claude-opus-5-5,partially_supported,correct,Joint liability limited to representation-compliant transactions is stated but lack of N's authority is a factual inference not in text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#3:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 413,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-039:c6,ai_judge:claude-opus-5-5,supported,correct,Matches Article 95 clause 3 point c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1385:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Conditions are stated but text also requires a court declaration based on forensic psychiatric assessment,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-039:c4,ai_judge:claude-opus-5-5,supported,correct,Matches Article 95 clause 3 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0501:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 154 clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1128:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from Article 224,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-014:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Decree 126 Article 18 clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0107:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Article 2 clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-022:c7,ai_judge:claude-opus-5-5,supported,correct,Matches Article 155 clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-018:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 651 clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-016:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 66 clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#1:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Article 328 clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-003:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 31,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1363:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Article 9 clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1393:c8,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 28 clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-013:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 218 clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1088:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Article 146 clause 1 point d,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1394:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 30 clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0994:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Article 440 clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1397:c2,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2 diem b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0542:c4,ai_judge:claude-opus-5-5,supported,correct,Follows from khoan 1 one-year rule for free-range livestock,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0539:c1,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1142:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1410:c6,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1397:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0994:c5,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-026:c6,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2 diem b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0538:c2,ai_judge:claude-opus-5-5,supported,correct,Matches the full list,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0379:c1,ai_judge:claude-opus-5-5,supported,correct,Follows directly from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-002:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1410:c3,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0487:c1,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0201:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim first sentence,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0380:c3,ai_judge:claude-opus-5-5,unsupported,incorrect,Claim refers to unstated statements A and B so no legal content can be verified,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0484:c4,ai_judge:claude-opus-5-5,supported,correct,Matches last paragraph of khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1013:c2,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ver-006:c4,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1 diem c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0014:c2,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1393:c6,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1 diem e,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ver-004:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-023:c3,ai_judge:claude-opus-5-5,supported,correct,Matches the exception clause,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-010:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-par-028:c3,ai_judge:claude-opus-5-5,supported,correct,Matches article text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-023:c2,ai_judge:claude-opus-5-5,partially_supported,correct,Compensation duty in text is tied to khoan 2 incident risk context not the general duty in khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0505:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-nm-12:c8,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0201:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from the Article,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0439:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in Article 90 clause 2 and Article 30 clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1153:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from the Article,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-010:c2,ai_judge:claude-opus-5-5,supported,correct,First part of the Article verbatim,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0539:c2,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-007:c1,ai_judge:claude-opus-5-5,supported,correct,Rule stated and applied directly to the facts,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-fp-07:c3,ai_judge:claude-opus-5-5,supported,correct,Clause 1 limits obligation to the estate scope,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-016:c6,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-026:c2,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 1 point b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0250:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1388:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1080:c1,ai_judge:claude-opus-5-5,unsupported,not_applicable,Cited text is truncated before the rule,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1079:c2,ai_judge:claude-opus-5-5,unsupported,not_applicable,Cited text is truncated before the rule,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1145:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-003:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-014:c6,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 2 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1394:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1016:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1391:c4,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 1 point d,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-006:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1368:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from the Article,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0455:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#2:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ver-006:c3,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 71 khoản 1 điểm c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0485:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Điều 679,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1356:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Điều 5 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1146:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 232 khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0536:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 541 khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-003:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 328 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-nm-12:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 53 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0107:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 17,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0542:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 231 khoản 1 (omits the 01 năm free-roaming variant),claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c11,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Điều 584 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-002:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from Điều 96 khoản 2 notarized written form,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-022:c4,ai_judge:claude-opus-5-5,supported,correct,Follows from Điều 155 khoản 2-3 and Điều 150 khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0254:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 71 khoản 1 điểm b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0347:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Điều 38 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ver-004:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Điều 154 khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-026:c9,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Điều 28 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0222:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 98 khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0542:c3,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 231 khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-007:c6,ai_judge:claude-opus-5-5,supported,correct,Follows from Điều 584 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0154:c3,ai_judge:claude-opus-5-5,supported,correct,Follows from Điều 7 khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0154:c4,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 7 khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-028:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 66 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-021:c2,ai_judge:claude-opus-5-5,supported,correct,Matches Điều 90 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv08#1:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Điều 636 khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-028:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Điều 27 khoản 5 điểm d,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-007:c8,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-003:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-023:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-028:c3,ai_judge:claude-opus-5-5,supported,correct,Matches diem b khoan 5,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-029:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-018:c3,ai_judge:claude-opus-5-5,supported,correct,Matches Article text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0301:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv07#4:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-021:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in Dieu 90 khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv08#3:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1093:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0154:c9,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-014:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from diem a khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e2-004:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in Dieu 138 khoan 1 and Dieu 135,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1397:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in diem a khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1357:c2,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-017:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-os-06:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1389:c3,ai_judge:claude-opus-5-5,supported,correct,Stated in khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c15,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-015:c6,ai_judge:claude-opus-5-5,supported,correct,Stated in Article text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0383:c4,ai_judge:claude-opus-5-5,supported,correct,Application of khoan 2 Dieu 147,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1394:c3,ai_judge:claude-opus-5-5,supported,correct,Stated in khoan 4,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-023:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1143:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0381:c1,ai_judge:claude-opus-5-5,unsupported,not_applicable,Cited text is truncated before stating the period or the listed articles,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-003:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1006:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2 though the text limits it to the trial period,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1410:c2,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2 with both exceptions,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-015:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in the article,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-015:c3,ai_judge:claude-opus-5-5,supported,correct,Equal shares rule in clause 2 applied to the facts,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1128:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1357:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#3:c7,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0509:c2,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0443:c2,ai_judge:claude-opus-5-5,partially_supported,correct,No common child is only one of three cumulative conditions,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1391:c5,ai_judge:claude-opus-5-5,supported,correct,Point d of clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-021:c1,ai_judge:claude-opus-5-5,supported,correct,Consent rule in Article 32 and representative consent in Article 25,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0433:c4,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1391:c1,ai_judge:claude-opus-5-5,supported,correct,Point a of clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c2,ai_judge:claude-opus-5-5,supported,correct,Point b of clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0509:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0433:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-012:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from Article 73 clause 2b and Article 67 clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-020:c2,ai_judge:claude-opus-5-5,supported,correct,Start of limitation period stated,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-os-06:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim from point b clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-026:c3,ai_judge:claude-opus-5-5,partially_supported,correct,Text says the commune People's Committee Chairman issues the extract not the officer,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-021:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0542:c6,ai_judge:claude-opus-5-5,supported,correct,Stated in clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-002:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-010:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-023:c1,ai_judge:claude-opus-5-5,supported,correct,Text covers owner among liable parties,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-016:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1127:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1391:c11,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-035:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-018:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#3:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0510:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-026:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0451:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c1,ai_judge:claude-opus-5-5,supported,correct,Matches điểm a khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-016:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0538:c1,ai_judge:claude-opus-5-5,supported,correct,Follows from khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0997:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-023:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-028:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-010:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv08#2:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-023:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-005:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Cited text does not state that this land sale requires notarization,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-exc-008:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2 Điều 119,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-029:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoản 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-021:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Điều 124 supports voidness but the unlimited limitation period is not in the truncated Điều 132 text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0528:c1,ai_judge:claude-opus-5-5,supported,correct,Matches all four cases in Article 343,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv08#1:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1394:c8,ai_judge:claude-opus-5-5,supported,correct,Clause 3 states no birth or death registration unless parents request,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1403:c1,ai_judge:claude-opus-5-5,supported,correct,Clause 3 states the right to register civil status change,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-005:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0439:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-022:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1129:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 224,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-005:c6,ai_judge:claude-opus-5-5,unsupported,incorrect,Cited excerpt of Article 54 does not mention guardians of persons with cognitive difficulties,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c12,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 4,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0525:c1,ai_judge:claude-opus-5-5,supported,correct,Matches clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-par-029:c2,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-007:c11,ai_judge:claude-opus-5-5,supported,correct,Follows from exception in clause 3 point b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1027:c2,ai_judge:claude-opus-5-5,supported,correct,Clause 1 lists the general legality conditions,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1377:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Presents only item 1 as the full content while items 2 and 3 are omitted,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#3:c9,ai_judge:claude-opus-5-5,supported,correct,Matches clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1393:c2,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1 point b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-016:c3,ai_judge:claude-opus-5-5,supported,correct,Matches clause 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1027:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1033:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-014:c3,ai_judge:claude-opus-5-5,supported,correct,Older brother falls in the second line under point b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1404:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from clause 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-013:c1,ai_judge:claude-opus-5-5,supported,correct,Applies the definition in clause 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0484:c3,ai_judge:claude-opus-5-5,supported,correct,Matches clause 1 first sentence,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0383:c1,ai_judge:claude-opus-5-5,supported,correct,Clause 2 point a defines start of month as first day,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-011:c7,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1369:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 13,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv07#4:c3,ai_judge:claude-opus-5-5,supported,correct,Wife listed in khoan 1 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-fp-07:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1127:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-008:c2,ai_judge:claude-opus-5-5,supported,correct,Both parts stated in khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1129:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-009:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1389:c4,ai_judge:claude-opus-5-5,supported,correct,Stated in khoan 2 second paragraph,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e2-004:c3,ai_judge:claude-opus-5-5,partially_supported,correct,Rule in khoan 1 supported but facts about chi N and Cong ty V not in text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-003:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in Article 31,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1142:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-030:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w3-ver-008:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-028:c2,ai_judge:claude-opus-5-5,supported,correct,Follows from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-fp-07:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-011:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-002:c2,ai_judge:claude-opus-5-5,partially_supported,correct,Rule in khoan 1 supported but the factual characterization of company B is not in text,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#3:c8,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0536:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1401:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 5,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1391:c10,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-017:c3,ai_judge:claude-opus-5-5,supported,correct,Stated in khoan 1 point a,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ver-015:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-020:c1,ai_judge:claude-opus-5-5,supported,correct,Stated in khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-002:c8,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 3,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1369:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from Article 13,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+e1-002:c8,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv07#3:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1393:c4,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1 point d,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-cmp-009:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-os-06:c8,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2 point c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1142:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-039:c10,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-par-026:c1,ai_judge:claude-opus-5-5,supported,correct,Matches Article 27,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-039:c3,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 2 point c,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv10#1:c9,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1013:c3,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0154:c5,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#3:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-os-06:c6,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0383:c11,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_0291:c1,ai_judge:claude-opus-5-5,partially_supported,correct,Omits the khoan 3 exceptions and agreement exception,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-nm-12:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w2-exc-018:c4,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-conv02#3:c4,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 5,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+w1-un-os-06:c4,ai_judge:claude-opus-5-5,supported,correct,Matches khoan 1 point b,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+alqac_1147:c1,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+civ-ev-039:c9,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 1,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
+v2-para-002:c2,ai_judge:claude-opus-5-5,supported,correct,Verbatim from khoan 2,claude-opus-5-5,b8f8185b45e6e1f481823fd1eea1a1ac56d2d2e439d8730d20e573ac66879212
