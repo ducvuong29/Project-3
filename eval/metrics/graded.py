@@ -20,16 +20,19 @@ def _parse_failure_ids(data: RunData) -> list[str]:
     return sorted({q for ids in exclusion_lists(data.items)["parse_failures"].values() for q in ids})
 
 
-def _run_claims(data: RunData) -> set[tuple[str, str]]:
-    """(question_id, claim_id) of every displayed Claim in the run's records."""
-    return {(i.question_id, c.get("claim_id")) for i in data.items for c in i.record.get("claims") or []}
+def _run_claims(data: RunData) -> set[str]:
+    """Composite ``<question_id>:<claim_id>`` of every displayed Claim in the run's records."""
+    return {f"{i.question_id}:{c.get('claim_id')}" for i in data.items for c in i.record.get("claims") or []}
 
 
 def _own_claims(grades: GradeSet, kind: str, data: RunData) -> list:
-    """Graded Claims of this run: its rung, in its records, outside its parse-failure items."""
-    skip, mine = set(_parse_failure_ids(data)), _run_claims(data)
+    """Graded Claims of this run: its rung, in its records, outside its parse-failure items.
+
+    A key row with a ``run_id`` only counts for that run.
+    """
+    skip, mine, run_id = set(_parse_failure_ids(data)), _run_claims(data), data.run.get("run_id")
     return [c for c in grades.claims(kind, data.arm)
-            if c.question_id not in skip and (c.question_id, c.claim_id) in mine]
+            if c.question_id not in skip and c.claim_id in mine and (not c.run_id or c.run_id == run_id)]
 
 
 def sm1_rows(data: RunData, grades: GradeSet | None,

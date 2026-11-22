@@ -2,7 +2,8 @@
 
 Layout under ``<grades_dir>/<sample_id>/``:
 
-- ``key.csv``: ``sample_id, claim_id, question_id, rung, runtime_verdict`` (extra columns ignored).
+- ``key.csv``: ``sample_id, claim_id, question_id, rung, runtime_verdict`` (+ ``run_id``, ``record_claim_id``,
+  ``answer_status``; extra columns ignored). ``claim_id`` is ``<question_id>:<record claim_id>``.
 - ``grades/<grader_id>.csv``: ``claim_id, grader_id, claim_label, citation_label`` (+ ``note``).
   ``grader_id`` is ``ai_judge:<model>`` or ``human:<name>``; the column decides, not the file name
   (``:`` is not legal in Windows file names).
@@ -50,6 +51,7 @@ class GradedClaim:
     runtime_verdict: str
     claim_label: str
     citation_label: str
+    run_id: str = ""
 
 
 @dataclass
@@ -69,7 +71,7 @@ class GradeSet:
             if rung is None or key["rung"] == rung:
                 out.append(GradedClaim(sample, claim, key["question_id"], key["rung"],
                                        key.get("runtime_verdict", ""), grade["claim_label"],
-                                       grade["citation_label"]))
+                                       grade["citation_label"], key.get("run_id", "")))
         return out
 
     def sample_rung(self, sample_id: str) -> str | None:

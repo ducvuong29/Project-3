@@ -41,7 +41,7 @@ def make_sample(root: Path, claims: int, bad: int, human: int = 0, rung: str = "
                 human_label: str = "supported", qids=QIDS) -> Path:
     """``claims`` AI-graded Claims spread over ``qids``, the first ``bad`` unsupported; ``human`` calibration rows."""
     base = root / sample
-    ids = [f"{sample}-{rung}-c{n}" for n in range(claims)]
+    ids = [f"{qids[n % len(qids)]}:{sample}-{rung}-c{n}" for n in range(claims)]
     _write(base / "key.csv", KEY, [(sample, c, qids[n % len(qids)], rung, "grounded") for n, c in enumerate(ids)])
     _write(base / "grades" / "ai_judge_m.csv", GRADE,
            [(c, "ai_judge:m", "unsupported" if n < bad else "supported", "correct", "") for n, c in enumerate(ids)])
@@ -60,7 +60,7 @@ def attach(fx, root: Path, rung: str = "V3", run_id: str = "run-x", samples=None
         for row_ in csv.DictReader(key.open(encoding="utf-8")):
             if row_["rung"] == rung and row_["question_id"] in by_q:
                 by_q[row_["question_id"]]["record"]["claims"].append(
-                    {"claim_id": row_["claim_id"], "part_id": "p", "text": "x", "kind": "answer",
+                    {"claim_id": row_["claim_id"].split(":", 1)[1], "part_id": "p", "text": "x", "kind": "answer",
                      "verdict": "grounded", "citations": []})
     return build_run_data({**fx["run"], "rung": rung, "run_id": run_id}, results)
 
@@ -116,9 +116,9 @@ def test_no_grading_files_give_no_sm1_rows_and_the_run_metrics_are_unchanged(fx,
 
 def test_parse_failure_items_are_excluded_and_listed(fx, tmp_path):
     root = tmp_path / "g"
-    _write(root / "s1" / "key.csv", KEY, [("s1", "c1", "a1", "V3", "g"), ("s1", "c2", "pf", "V3", "g")])
+    _write(root / "s1" / "key.csv", KEY, [("s1", "a1:c1", "a1", "V3", "g"), ("s1", "pf:c2", "pf", "V3", "g")])
     _write(root / "s1" / "grades" / "ai_judge_m.csv", GRADE,
-           [("c1", "ai_judge:m", "supported", "correct", ""), ("c2", "ai_judge:m", "unsupported", "incorrect", "")])
+           [("a1:c1", "ai_judge:m", "supported", "correct", ""), ("pf:c2", "ai_judge:m", "unsupported", "incorrect", "")])
     rows, lists = _sm1(fx, root, {"sm1_claimable": False})
     assert (rows[0]["numerator"], rows[0]["denominator"]) == (0, 1)
     assert lists["sm1"]["parse_failure_items"] == ["pf"]
@@ -133,7 +133,7 @@ def test_a_label_outside_the_enum_exits_1_naming_the_claim_id(tmp_path, column, 
     _write(path, rows[0], rows[1:])
     with pytest.raises(MetricsError) as err:
         load_grades(root)
-    assert err.value.code == "bad_grade_label" and "claim_id=s1-V3-c1" in str(err.value)
+    assert err.value.code == "bad_grade_label" and "claim_id=a2:s1-V3-c1" in str(err.value)
 
 
 def test_a_repeated_claim_id_exits_1(tmp_path):
@@ -292,8 +292,8 @@ def test_bad_keyfact_files_exit_1(tmp_path, body, code):
 
 
 def _keyfact_sample(root: Path, sample: str, rung: str, rows: str, extra_key=()) -> None:
-    _write(root / sample / "key.csv", KEY, [(sample, "c1", "a1", rung, "g"), *extra_key])
-    _write(root / sample / "grades" / "ai_judge_m.csv", GRADE, [("c1", "ai_judge:m", "supported", "correct", "")])
+    _write(root / sample / "key.csv", KEY, [(sample, "a1:c1", "a1", rung, "g"), *extra_key])
+    _write(root / sample / "grades" / "ai_judge_m.csv", GRADE, [("a1:c1", "ai_judge:m", "supported", "correct", "")])
     path = root / sample / "keyfacts" / "ai_judge_m.csv"
     path.parent.mkdir()
     path.write_text("question_id,fact_index,covered\n" + rows, encoding="utf-8")
@@ -315,7 +315,7 @@ def test_an_arm_without_a_keyfacts_sample_has_no_judge_rows(judged, tmp_path):
 
 
 def test_a_keyfacts_sample_with_two_rungs_exits_1(tmp_path):
-    _keyfact_sample(tmp_path / "g", "sA", "V3", "a1,0,true\n", extra_key=[("sA", "c2", "a2", "V5b", "g")])
+    _keyfact_sample(tmp_path / "g", "sA", "V3", "a1,0,true\n", extra_key=[("sA", "a2:c2", "a2", "V5b", "g")])
     with pytest.raises(MetricsError) as err:
         load_grades(tmp_path / "g")
     assert err.value.code == "bad_grade_file"
@@ -328,3 +328,22 @@ def test_a_fact_index_outside_the_item_facts_exits_1_naming_it(judged, tmp_path,
     with pytest.raises(MetricsError) as err:
         keyfact_rows(run_data(judged), gold_for(judged, tmp_path), load_grades(root))
     assert err.value.code == "bad_keyfact_label" and f"a1#{index}" in str(err.value)
+
+
+def test_a_key_row_with_another_run_id_is_not_this_runs_claim(fx, tmp_path):
+    root = make_sample(tmp_path / "g", 10, 2)
+    path = root / "s1" / "key.csv"
+    rows = list(csv.reader(path.open(encoding="utf-8")))
+    _write(path, (*rows[0], "run_id"), [(*r, "run-x" if n < 6 else "run-other") for n, r in enumerate(rows[1:])])
+    data = attach(fx, root, run_id="run-x")
+    out, lists = sm1_rows(data, load_grades(root), {"sm1_claimable": False})
+    assert lists["sm1"]["ai_graded_claims"] == 6 and out[0]["denominator"] == 6
+
+
+def test_the_same_record_claim_id_in_two_questions_is_two_claims(fx, tmp_path):
+    root = tmp_path / "g"
+    _write(root / "s1" / "key.csv", KEY, [("s1", "a1:c1", "a1", "V3", "g"), ("s1", "a2:c1", "a2", "V3", "g")])
+    _write(root / "s1" / "grades" / "ai_judge_m.csv", GRADE,
+           [("a1:c1", "ai_judge:m", "supported", "correct", ""), ("a2:c1", "ai_judge:m", "unsupported", "incorrect", "")])
+    rows, _ = _sm1(fx, root, {"sm1_claimable": False})
+    assert (rows[0]["numerator"], rows[0]["denominator"]) == (1, 2)

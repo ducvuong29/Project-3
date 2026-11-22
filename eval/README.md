@@ -314,6 +314,38 @@ python -m metrics report --metrics A.metrics.json [B...] [--compare X.compare.js
   `b1_screenshot_missing`, `b1_bad_columns`.
 
 
+## Blind grading sample, AI judge and agreement (Story 4.5)
+
+```
+python eval/grading/sample.py draw <run_id> --seed N [--n 400] [--calibration-n 100] [--verdicts F]
+python eval/grading/judge.py prepare <sample_id> [--batch-size 25] [--out-dir DIR]
+python eval/grading/judge.py ingest <sample_id> --model claude-opus-5-5 [--in-dir DIR]
+python eval/grading/agreement.py run <sample_id> [--checker-human-file F]
+```
+
+Run with `PYTHONUTF8=1`. `draw` writes `eval/grading/samples/<rung>-seed<N>/`: `blind.csv` (the whole sample, for
+the AI judge), `calibration.csv` (subset for the owner), `key.csv` (never shown to a grader), `excluded.json`
+(parse-failure/error items), `manifest.json` (seed, sha256 of the sorted claim-id lists, strata, refused items).
+
+- Sample = displayed Claims of `fully`/`partial` items, sized proportionally per status; refused items show no Claims and
+  are only listed (`refused_items`). `claim_id` is `<question_id>:<record claim_id>`. `cited_article_text` is the full
+  Article text (NFC) from `work/data`, never the retrieved chunk. Blind files hold no rung, verdict or status.
+- Judge: `prepare` writes `judge/batch-NNN.csv`; give a clean-context Claude Code subagent `rubric.md` plus one batch
+  and nothing else, and have it write `batch-NNN.out.csv` (`claim_id,claim_label,citation_label,note`). Prefer an
+  `--out-dir` outside the sample folder so the subagent cannot see `key.csv`. `ingest` checks the judge family differs
+  from the generator and checker families in `api/config/models.yaml` (`judge_family_conflict`) and writes
+  `grades/ai_judge__<model>.csv` with `model_id` and `rubric_hash`. Keyfact judging stays deferred.
+- Owner procedure: open `calibration.csv` only (never the judge output or `key.csv`), fill `grader_id` (`human:vuong`),
+  `claim_label`, `citation_label`, `note`, save the filled file as `eval/grading/samples/<sample_id>/grades/human__vuong.csv`
+  (the blind columns are accepted as they are), then run `agreement.py`.
+- `agreement.py` writes `eval/runs/agreement-<date>.json` (kappa binary and 4-class with n and a seeded bootstrap CI by
+  question, false-pass/false-fail, `judge_calibrated`, `sm1_claimable`) before `disagreements.csv`.
+  `sm1_claimable` = AI-graded >= 400 and calibration >= 100 and binary kappa >= 0.6. Human-checker agreement is
+  computed on the calibration Claims (`checker_human_source: calibration_sample`); `checker_human` is `not_available`
+  without the week-2 150-Claim file (its format is unspecified, so a given file exits 1 `checker_human_file_unsupported`).
+- Exit-1 codes added: `calibration_too_small`, `article_unresolvable`, `judge_family_conflict`,
+  `judge_family_unknown`, `judge_output_incomplete`.
+
 ## Refusal baselines B_thr / B_prompt (Story 4.4b)
 
 Dev only; the Test split never enters tuning. Sequence (same preconditions as above: backend with `APP_ENV=prod`, `EVAL_JWT`, `EVAL_KEY`, `DATABASE_URL`, a frozen corpus version):

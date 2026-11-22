@@ -1,4 +1,4 @@
 sample_id,claim_id,question_id,rung,runtime_verdict
-sample-1,c1,a1,V3,grounded
-sample-1,c2,a2,V3,grounded
-sample-1,c3,p1,V3,grounded
+sample-1,a1:c1,a1,V3,grounded
+sample-1,a2:c2,a2,V3,grounded
+sample-1,p1:c3,p1,V3,grounded

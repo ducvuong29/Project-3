@@ -171,11 +171,11 @@ def test_the_grading_section_prints_ai_and_human_counts_apart(tmp_path, fx):
     grades = tmp_path / "grades"
     (grades / "s1" / "grades").mkdir(parents=True)
     (grades / "s1" / "key.csv").write_text(
-        "sample_id,claim_id,question_id,rung,runtime_verdict\ns1,c0,a1,V3,grounded\n", encoding="utf-8")
+        "sample_id,claim_id,question_id,rung,runtime_verdict\ns1,a1:c0,a1,V3,grounded\n", encoding="utf-8")
     (grades / "s1" / "grades" / "ai_judge_m.csv").write_text(
-        "claim_id,grader_id,claim_label,citation_label,note\nc0,ai_judge:m,unsupported,incorrect,\n", encoding="utf-8")
+        "claim_id,grader_id,claim_label,citation_label,note\na1:c0,ai_judge:m,unsupported,incorrect,\n", encoding="utf-8")
     (grades / "s1" / "grades" / "human_v.csv").write_text(
-        "claim_id,grader_id,claim_label,citation_label,note\nc0,human:v,supported,correct,\n", encoding="utf-8")
+        "claim_id,grader_id,claim_label,citation_label,note\na1:c0,human:v,supported,correct,\n", encoding="utf-8")
     (runs / "agreement-2026-11-17.json").write_text(json.dumps({"sm1_claimable": False, "kappa": 0.7}),
                                                     encoding="utf-8")
     assert main([*base, "run", "run-v3", "--grades-dir", str(grades)]) == 0
