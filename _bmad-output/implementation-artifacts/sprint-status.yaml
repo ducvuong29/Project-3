@@ -88,7 +88,7 @@ development_status:
   4-3-stage-cache-cost-control-per-arm-latency: review
   4-4-eval-mode-refusal-baselines-b_thr-b_prompt: done
   4-4d-v6-preset-abstain-prod-shadow-checker: review
-  4-5-blind-grading-tool-agreement: backlog
+  4-5-blind-grading-tool-agreement: review
   4-6-confirmatory-test-run: backlog
   4-7-week-6-capacity-demo-readiness-optional-eval-dashboard: backlog
   epic-4-retrospective: optional
