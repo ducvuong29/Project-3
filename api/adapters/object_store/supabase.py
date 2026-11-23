@@ -6,6 +6,7 @@ with ``id: None``. The port returns full paths so callers can hand them straight
 """
 from __future__ import annotations
 
+import mimetypes
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -71,7 +72,12 @@ class SupabaseObjectStore:
     def put(self, path: str, data: bytes) -> None:
         with _mapped_errors():
             # Upsert: a resumed seed re-uploads the same document and must not fail.
-            self._bucket.upload(path, data, {"upsert": "true"})
+            options = {"upsert": "true"}
+            # storage3 defaults to text/plain, which makes a browser show a PDF as text.
+            content_type, _ = mimetypes.guess_type(path)
+            if content_type:
+                options["content-type"] = content_type
+            self._bucket.upload(path, data, options)
 
     def download(self, path: str) -> bytes:
         with _mapped_errors():

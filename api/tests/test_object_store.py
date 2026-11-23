@@ -91,7 +91,9 @@ def test_remove_gets_full_paths_in_batches():
 def test_put_uploads_with_upsert_and_maps_errors():
     bucket = StubBucket([])
     SupabaseObjectStore(bucket).put("documents/a.pdf", b"%PDF-1.7 bytes")
-    assert bucket.uploads == [("documents/a.pdf", b"%PDF-1.7 bytes", {"upsert": "true"})]
+    assert bucket.uploads == [
+        ("documents/a.pdf", b"%PDF-1.7 bytes", {"upsert": "true", "content-type": "application/pdf"})
+    ]
 
     class Boom:
         def upload(self, *args, **kwargs):
@@ -99,6 +101,12 @@ def test_put_uploads_with_upsert_and_maps_errors():
 
     with pytest.raises(ObjectStoreUnavailable):
         SupabaseObjectStore(Boom()).put("documents/a.pdf", b"%PDF-1.7 bytes")
+
+
+def test_put_leaves_content_type_to_storage_for_unknown_extensions():
+    bucket = StubBucket([])
+    SupabaseObjectStore(bucket).put("snapshots/x.gz.part-001", b"bytes")
+    assert bucket.uploads == [("snapshots/x.gz.part-001", b"bytes", {"upsert": "true"})]
 
 
 def test_signed_upload_url_returns_the_signed_url_for_the_path():
