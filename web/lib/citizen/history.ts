@@ -1,0 +1,89 @@
+import { apiFetch } from "@/lib/api";
+import type { ErrorCode, MessageItem, MessagePage } from "@/lib/api-types";
+import { trustVariant } from "@/lib/citizen/answer";
+import type { TurnDraft } from "@/lib/citizen/use-ask";
+
+// 50 messages a page (the API default); a conversation beyond the cap is
+// shown from its start with a note rather than fetched without bound.
+const MAX_PAGES = 10;
+
+export type StoredConversation = { drafts: TurnDraft[]; truncated: boolean };
+
+const ERROR_CODES = new Set<string>([
+  "grounding_unavailable",
+  "generation_failed",
+  "corpus_mismatch",
+  "layout_unavailable",
+  "internal",
+]);
+
+// Stored messages carry the same display data the live stream builds, minus the
+// part titles and the searched-documents list (the API does not store them).
+// An assistant message with an error code becomes a failure turn that re-asks
+// the question before it; anything unmatched degrades to plain text.
+export function messagesToDrafts(items: MessageItem[]): TurnDraft[] {
+  const drafts: TurnDraft[] = [];
+  let lastQuestion = "";
+  for (const item of items) {
+    if (item.role === "user") {
+      lastQuestion = item.content;
+      drafts.push({ kind: "user", text: item.content });
+      continue;
+    }
+    if (item.error_code) {
+      drafts.push({
+        kind: "failure",
+        cause: ERROR_CODES.has(item.error_code)
+          ? (item.error_code as ErrorCode)
+          : null,
+        question: lastQuestion,
+        domain: null,
+        restored: true,
+      });
+      continue;
+    }
+    const payload = item.answer_payload;
+    const matched = payload ? trustVariant(payload.trust_summary.label) : null;
+    if (payload && matched) {
+      drafts.push({
+        kind: "answer",
+        variant: matched.variant,
+        label: matched.label,
+        text: payload.trust_summary.text,
+        claims: payload.claims,
+        gaps: payload.gaps,
+        parts: [],
+        final: {
+          status_counts: payload.status_counts ?? null,
+          suggestions: payload.suggestions,
+          interpretation: payload.interpretation ?? null,
+          documents_searched: null,
+        },
+      });
+      continue;
+    }
+    drafts.push({ kind: "text", text: item.content });
+  }
+  return drafts;
+}
+
+export async function loadConversation(
+  conversationId: string,
+  signal?: AbortSignal,
+): Promise<StoredConversation> {
+  const items: MessageItem[] = [];
+  let cursor: string | null = null;
+  let truncated = false;
+  for (let page = 0; page < MAX_PAGES; page += 1) {
+    const query: string = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+    const data: MessagePage = await apiFetch<MessagePage>(
+      `/v1/conversations/${conversationId}/messages${query}`,
+      { signal },
+    );
+    items.push(...data.items);
+    if (!data.has_more || !data.next_cursor) return { drafts: messagesToDrafts(items), truncated };
+    cursor = data.next_cursor;
+    truncated = page === MAX_PAGES - 1;
+  }
+  return { drafts: messagesToDrafts(items), truncated };
+}

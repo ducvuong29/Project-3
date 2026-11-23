@@ -167,9 +167,9 @@ describe("signed-in home", () => {
     expect(textarea).toHaveValue("é");
   });
 
-  it("inserts a newline for Enter", async () => {
+  it("inserts a newline for Shift+Enter", async () => {
     const textarea = await renderSignedIn();
-    await userEvent.type(textarea, "dòng một{Enter}dòng hai");
+    await userEvent.type(textarea, "dòng một{Shift>}{Enter}{/Shift}dòng hai");
     expect(textarea).toHaveValue("dòng một\ndòng hai");
   });
 

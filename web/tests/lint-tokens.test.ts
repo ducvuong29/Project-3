@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,7 @@ afterEach(() => {
   while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true });
 });
 
-function lint(files: Record<string, string>) {
+function lint(files: Record<string, string>, args: string[] = []) {
   const root = mkdtempSync(path.join(tmpdir(), "lint-tokens-"));
   dirs.push(root);
   const all = { "app/globals.css": GLOBALS, "app/layout.tsx": LAYOUT, ...files };
@@ -25,13 +25,13 @@ function lint(files: Record<string, string>) {
     mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
     writeFileSync(path.join(root, rel), content);
   }
-  const result = spawnSync(process.execPath, [SCRIPT, "--root", root], { encoding: "utf8" });
+  const result = spawnSync(process.execPath, [SCRIPT, "--root", root, ...args], { encoding: "utf8" });
   return { status: result.status, output: result.stderr + result.stdout };
 }
 
 describe("lint:tokens", () => {
-  it("passes on the real tree", () => {
-    const result = spawnSync(process.execPath, [SCRIPT, "--root", WEB_ROOT], { encoding: "utf8" });
+  it("passes on the real tree with zero design-debt warnings (strict)", () => {
+    const result = spawnSync(process.execPath, [SCRIPT, "--root", WEB_ROOT, "--strict"], { encoding: "utf8" });
     expect(result.stderr + result.stdout).toContain("lint:tokens OK");
     expect(result.status).toBe(0);
   });
@@ -109,5 +109,39 @@ describe("lint:tokens", () => {
     });
     expect(status).toBe(1);
     expect(output).toContain("--ghost");
+  });
+
+  it("runs strict from the npm script (CI calls `npm run lint:tokens`)", () => {
+    const pkg = JSON.parse(readFileSync(path.join(WEB_ROOT, "package.json"), "utf8"));
+    expect(pkg.scripts["lint:tokens"]).toContain("--strict");
+  });
+
+  describe("design debt", () => {
+    const debt = {
+      "components/h.tsx":
+        'export const H = () => <p className="font-bold transition-all shadow-sm mt-[18px] animate-spin" />;\n',
+    };
+
+    it("warns without failing by default", () => {
+      const { status, output } = lint(debt);
+      expect(status).toBe(0);
+      for (const text of ["font weight above 600", "transition-all", "shadow utility", "off the 4px grid", "looping animation"]) {
+        expect(output).toContain(text);
+      }
+      expect(output).toContain("components/h.tsx:1");
+    });
+
+    it("fails with --strict", () => {
+      expect(lint(debt, ["--strict"]).status).toBe(1);
+    });
+
+    it("accepts on-grid arbitrary values, named transitions and motion-reduce spinners", () => {
+      const { status, output } = lint({
+        "components/ok.tsx":
+          'export const O = () => <p className="max-w-[420px] transition-colors font-semibold animate-spin motion-reduce:animate-none" />;\n',
+      }, ["--strict"]);
+      expect(output).not.toContain("warning");
+      expect(status).toBe(0);
+    });
   });
 });

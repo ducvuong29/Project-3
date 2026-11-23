@@ -138,13 +138,11 @@ export function ResetPasswordForm() {
           <AlertMessage
             message={RESET_LINK.message}
             action={
-              <Link
-                ref={linkRef}
-                href={ROUTES.forgotPassword}
-                className="text-body-sm underline underline-offset-4"
-              >
-                {RESET_LINK.action}
-              </Link>
+              <Button asChild variant="link" size="sm" className="-mx-3 text-foreground">
+                <Link ref={linkRef} href={ROUTES.forgotPassword}>
+                  {RESET_LINK.action}
+                </Link>
+              </Button>
             }
           />
         ) : (
@@ -169,14 +167,14 @@ export function ResetPasswordForm() {
           onChange={(event) => setPassword(event.target.value)}
           error={fieldError}
           hint={RESET.passwordHint}
+          action={<PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />}
         />
-        <PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />
         <Button
           type="submit"
           className="w-full min-h-12"
           aria-disabled={pending ? "true" : undefined}
         >
-          {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+          {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
           {RESET.submit}
         </Button>
       </form>

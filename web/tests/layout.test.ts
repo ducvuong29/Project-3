@@ -13,7 +13,7 @@ function fontCall(fn: string): string {
 
 describe("layout font wiring", () => {
   it.each([
-    ["Be_Vietnam_Pro", '["400", "600", "700"]', "--font-be-vietnam-pro"],
+    ["Be_Vietnam_Pro", '["400", "500", "600"]', "--font-be-vietnam-pro"],
     ["Noto_Serif", '["400", "600"]', "--font-noto-serif"],
   ])("%s is configured per DESIGN.md", (fn, weights, variable) => {
     const call = fontCall(fn);

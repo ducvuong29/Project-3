@@ -100,16 +100,13 @@ export function ForgotPasswordForm() {
           className="w-full min-h-12"
           aria-disabled={pending || countdown.counting ? "true" : undefined}
         >
-          {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+          {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
           {countdown.counting ? VERIFY.resendIn(countdown.remaining) : FORGOT.submit}
         </Button>
       </form>
-      <Link
-        href={ROUTES.login}
-        className="text-body-sm text-primary underline underline-offset-4"
-      >
-        {FORGOT.toLogin}
-      </Link>
+      <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+        <Link href={ROUTES.login}>{FORGOT.toLogin}</Link>
+      </Button>
     </AuthCard>
   );
 }

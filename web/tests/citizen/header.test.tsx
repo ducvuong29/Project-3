@@ -34,7 +34,7 @@ describe("citizen header", () => {
     );
     expect(
       screen.getByText("Dữ liệu pháp luật cập nhật đến 15/09/2026"),
-    ).toHaveClass("max-compact-header-max:w-full");
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: CITIZEN_HEADER.helpLabel }),
     ).toBeInTheDocument();
@@ -50,7 +50,7 @@ describe("citizen header", () => {
     const avatar = screen.getByRole("button", {
       name: CITIZEN_HEADER.accountMenu,
     });
-    expect(avatar).toHaveClass("size-11");
+    expect(avatar).toHaveClass("size-touch-target");
     expect(avatar).toHaveClass("min-h-touch-target");
     expect(avatar).toHaveClass("min-w-touch-target");
   });

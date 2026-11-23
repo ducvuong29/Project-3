@@ -58,17 +58,18 @@ export function Dropzone({
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
       >
-        <button
+        <Button
+          id="file-picker"
           type="button"
+          variant="ghost"
           disabled={disabled}
-          aria-label={UPLOAD.dropPrompt}
           aria-describedby="drop-constraint"
           onClick={() => inputRef.current?.click()}
-          className="flex min-h-[180px] w-full flex-col items-center justify-center gap-2 rounded-xl px-5 py-5 text-center disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-auto min-h-44 w-full flex-col gap-2 rounded-xl px-5 py-5 text-center whitespace-normal hover:bg-transparent hover:text-foreground"
         >
           <Upload aria-hidden="true" className="size-8 text-primary" />
-          <span className="text-title-sm">{UPLOAD.dropPrompt}</span>
-        </button>
+          <span className="text-body font-semibold">{UPLOAD.dropPrompt}</span>
+        </Button>
         <p
           id="drop-constraint"
           className="pb-2 text-center text-label font-normal text-muted-foreground"

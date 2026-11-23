@@ -20,6 +20,7 @@ export const REGISTER_ERRORS = {
   confirm: "Mật khẩu nhập lại không khớp.",
   generic: "Không tạo được tài khoản. Kiểm tra email hoặc đăng nhập.",
   network: "Không kết nối được. Kiểm tra mạng và thử lại.",
+  rateLimit: "Bạn đã thử quá nhiều lần. Đợi vài phút rồi thử lại.",
 } as const;
 
 export const VERIFY = {
@@ -45,7 +46,7 @@ export const LOGIN = {
   password: "Mật khẩu",
   submit: "Đăng nhập",
   forgotPassword: "Quên mật khẩu?",
-  registerLink: "Chưa có tài khoản? Đăng ký",
+  registerLink: "Đăng ký",
   passwordRequired: "Nhập mật khẩu.",
   confirmed: "Email đã được xác nhận.",
   returnTo: "Đăng nhập để tiếp tục câu hỏi của bạn.",
@@ -65,6 +66,7 @@ export const LOGIN_ALERTS = {
   expired: "Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục.",
   resetLink: RESET_LINK.message,
   network: REGISTER_ERRORS.network,
+  rateLimit: "Bạn đã thử quá nhiều lần. Đợi vài phút rồi đăng nhập lại hoặc đặt lại mật khẩu.",
 } as const;
 
 // Forgot password (G4).

@@ -512,6 +512,10 @@ describe("DocumentsTable delete", () => {
       name: ADMIN_DOCUMENTS.deleteName(PROCESSING_DOC.title_vi),
     });
     expect(button).toHaveAttribute("aria-disabled", "true");
+    // Looks disabled, not only exposed as disabled, and explains itself.
+    expect(button.className).toContain("aria-disabled:border-dashed");
+    expect(button).toHaveAttribute("title", ADMIN_DOCUMENTS.deleteDisabled);
+    expect(button).toHaveAccessibleDescription(ADMIN_DOCUMENTS.deleteDisabled);
 
     fireEvent.click(button);
 

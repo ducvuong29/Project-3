@@ -279,7 +279,7 @@ for (const width of [360, 1024, 1280]) {
         page.getByRole("complementary", { name: "Nguồn được trích" }),
       ).toBeVisible();
       await expect(chip).toHaveAttribute("aria-pressed", "true");
-      await expect(page.getByText("NGUỒN ĐANG XEM")).toBeVisible();
+      await expect(page.getByText("Nguồn đang xem")).toBeVisible();
       await expect
         .poll(() => region.evaluate((node) => node.scrollTop))
         .toBeGreaterThan(0);
@@ -446,4 +446,52 @@ test("a breakpoint change closes the open dialog without moving focus", async ({
     page.getByRole("complementary", { name: "Nguồn được trích" }),
   ).toBeVisible();
   await expect(chip).toHaveAttribute("aria-pressed", "true");
+});
+
+test("desktop reserves the source column and aligns header and body", async ({
+  context,
+  page,
+  request,
+}) => {
+  await reset(request);
+  await signInAs(context, "user");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const aside = page.getByRole("complementary", { name: "Nguồn được trích" });
+  await expect(aside).toContainText("Chọn một trích dẫn để xem nguồn.");
+  const before = await aside.boundingBox();
+  const brand = await page.getByText("Căn Cứ", { exact: true }).boundingBox();
+  const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
+  expect(Math.abs(brand!.x - heading!.x)).toBeLessThanOrEqual(1);
+
+  await page.getByLabel("Câu hỏi của bạn").fill(QUESTION);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("article")).toBeVisible();
+  const after = await aside.boundingBox();
+  expect(after!.x).toBe(before!.x);
+  expect(after!.width).toBe(before!.width);
+});
+
+test("a new answer scrolls into view and focus stays in the composer", async ({
+  context,
+  page,
+  request,
+}) => {
+  await reset(request);
+  await signInAs(context, "user");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const textarea = page.getByLabel("Câu hỏi của bạn");
+  await textarea.fill(QUESTION);
+  await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
+  const article = page.getByRole("article");
+  await expect(article).toBeVisible();
+  await expect
+    .poll(async () => {
+      const box = await article.boundingBox();
+      return box !== null && box.y >= -1 && box.y < 844;
+    })
+    .toBe(true);
+  await expect(textarea).toBeFocused();
 });

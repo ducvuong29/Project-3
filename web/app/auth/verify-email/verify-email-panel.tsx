@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AlertMessage } from "@/components/auth/alert-message";
 import { AuthCard } from "@/components/auth/auth-card";
 import { ResendButton } from "@/components/auth/resend-button";
+import { Button } from "@/components/ui/button";
 import { clearPendingEmail, readPendingEmail } from "@/lib/auth/pending-email";
 import { emailRedirectTo } from "@/lib/auth/redirect";
 import { ROUTES, VERIFY } from "@/lib/auth/strings";
@@ -80,19 +81,14 @@ export function VerifyEmailPanel() {
         {email ? status : ""}
       </p>
       <div className="flex flex-col gap-3">
-        <Link
-          href={ROUTES.register}
-          onClick={clearPendingEmail}
-          className="text-body-sm text-primary underline underline-offset-4"
-        >
-          {VERIFY.changeEmail}
-        </Link>
-        <Link
-          href={ROUTES.login}
-          className="text-body-sm text-primary underline underline-offset-4"
-        >
-          {VERIFY.toLogin}
-        </Link>
+        <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+          <Link href={ROUTES.register} onClick={clearPendingEmail}>
+            {VERIFY.changeEmail}
+          </Link>
+        </Button>
+        <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+          <Link href={ROUTES.login}>{VERIFY.toLogin}</Link>
+        </Button>
       </div>
     </AuthCard>
   );

@@ -26,7 +26,7 @@ export function ResendButton({
       aria-disabled={inactive || pending ? "true" : undefined}
       onClick={onClick}
     >
-      {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+      {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
       {label}
     </Button>
   );

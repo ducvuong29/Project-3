@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -162,7 +162,11 @@ describe("UploadForm submit sequence", () => {
     );
 
     expect(mockPutFile).toHaveBeenCalledTimes(1);
-    expect(mockPutFile).toHaveBeenCalledWith(ISSUED.upload_url, file);
+    expect(mockPutFile).toHaveBeenCalledWith(
+      ISSUED.upload_url,
+      file,
+      expect.any(Function),
+    );
 
     const urlCall = mockApiFetch.mock.calls.find(
       ([path]) => path === "/v1/documents/upload-url",
@@ -297,7 +301,7 @@ describe("UploadForm submit sequence", () => {
     await user.click(submitButton());
 
     expect(
-      await screen.findByText(UPLOAD_ALERTS.network),
+      await screen.findByText(UPLOAD_ALERTS.uploadNetwork),
     ).toBeInTheDocument();
     expect(
       window.sessionStorage.getItem(UPLOAD_DRAFT_KEY),
@@ -412,7 +416,7 @@ describe("UploadForm submit sequence", () => {
     await user.click(submitButton());
 
     expect(
-      await screen.findByText(UPLOAD_ALERTS.network, undefined, {
+      await screen.findByText(UPLOAD_ALERTS.pollNetwork, undefined, {
         timeout: 3500,
       }),
     ).toBeInTheDocument();
@@ -463,6 +467,109 @@ describe("UploadForm submit sequence", () => {
     );
     release({ existing: null });
     await waitFor(() => expect(paths()).toContain("/v1/documents"));
+  });
+});
+
+describe("UploadForm feedback and locking", () => {
+  it("renders a submit error beside the submit button and moves focus to it", async () => {
+    serve((path) => {
+      if (path.startsWith("/v1/documents/check")) throw new ApiNetworkError();
+      return baseHandler(path);
+    });
+    const { user } = await setup();
+    await fillMeta(user);
+    await user.click(submitButton());
+
+    const message = await screen.findByText(UPLOAD_ALERTS.uploadNetwork);
+    const alert = message.closest('[role="alert"]') as HTMLElement;
+    expect(alert).toHaveFocus();
+    expect(alert.parentElement?.parentElement).toContainElement(submitButton());
+    expect(submitButton()).toHaveAttribute("aria-describedby", "submit-error");
+    // Admin copy never talks about a citizen question.
+    expect(UPLOAD_ALERTS.uploadNetwork).not.toMatch(/câu hỏi|!/i);
+  });
+
+  it("shows determinate upload progress while the file is sent", async () => {
+    let report: (fraction: number) => void = () => {};
+    let finish: () => void = () => {};
+    mockPutFile.mockImplementation(
+      (_url: string, _file: Blob, onProgress?: (f: number) => void) =>
+        new Promise<void>((resolve) => {
+          report = onProgress ?? (() => {});
+          finish = resolve;
+        }),
+    );
+    const { user } = await setup();
+    await fillMeta(user);
+    await user.click(submitButton());
+
+    await waitFor(() => expect(mockPutFile).toHaveBeenCalled());
+    act(() => report(0.42));
+    const bar = screen.getByRole("progressbar", { name: UPLOAD.uploadingLabel });
+    expect(bar).toHaveAttribute("aria-valuenow", "42");
+    expect(submitButton()).toHaveAttribute("aria-disabled", "true");
+
+    act(() => finish());
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("progressbar", { name: UPLOAD.uploadingLabel }),
+      ).toBeNull(),
+    );
+  });
+
+  it("locks submit once done and offers the next steps; reset starts a new upload", async () => {
+    serve((path) => {
+      if (path.startsWith("/v1/jobs/")) {
+        return {
+          job_id: "job-1",
+          doc_id: "doc-1",
+          state: "done",
+          stage: "ready",
+          progress: 100,
+        };
+      }
+      return baseHandler(path);
+    });
+    const { user } = await setup();
+    await fillMeta(user);
+    await user.click(submitButton());
+
+    expect(
+      await screen.findByRole("link", { name: UPLOAD.viewInStore }),
+    ).toHaveAttribute("href", "/admin#doc-doc-1");
+    // The metadata form is gone, so no duplicate submit is reachable.
+    expect(screen.queryByRole("button", { name: UPLOAD.submit })).toBeNull();
+    const createCalls = () =>
+      mockApiFetch.mock.calls.filter(
+        ([path, init]) =>
+          String(path) === "/v1/documents" &&
+          (init as RequestInit | undefined)?.method === "POST",
+      ).length;
+    expect(createCalls()).toBe(1);
+
+    await user.click(screen.getByRole("button", { name: UPLOAD.uploadAnother }));
+    expect(screen.queryByRole("progressbar")).toBeNull();
+    expect(screen.queryByLabelText("Tên văn bản")).toBeNull();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: UPLOAD.dropPrompt })).toHaveFocus(),
+    );
+  });
+
+  it("ignores a submit while the job is running", async () => {
+    const { user } = await setup();
+    await fillMeta(user);
+    await user.click(submitButton());
+    await screen.findByRole("progressbar");
+
+    expect(submitButton()).toHaveAttribute("aria-disabled", "true");
+    await user.click(submitButton());
+    fireEvent.submit(document.querySelector("form") as HTMLFormElement);
+    const creates = mockApiFetch.mock.calls.filter(
+      ([path, init]) =>
+        String(path) === "/v1/documents" &&
+        (init as RequestInit | undefined)?.method === "POST",
+    );
+    expect(creates).toHaveLength(1);
   });
 });
 

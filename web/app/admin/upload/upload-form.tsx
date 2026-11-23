@@ -13,6 +13,7 @@ import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { Dropzone } from "@/components/admin/dropzone";
 import { Field } from "@/components/admin/field";
 import { IngestProgress } from "@/components/admin/ingest-progress";
+import { UploadProgress } from "@/components/admin/upload-progress";
 import { AlertMessage } from "@/components/auth/alert-message";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,10 +46,10 @@ import { cn } from "@/lib/utils";
 const POLL_MS = 2000;
 
 const SELECT_CLASS =
-  "min-h-touch-target w-full min-w-0 rounded-md border border-border-strong bg-surface px-3 py-1 text-base shadow-xs aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
+  "min-h-touch-target w-full min-w-0 rounded-control border border-border-strong bg-surface px-3 py-1 text-base aria-invalid:border-destructive aria-invalid:ring-destructive/20 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm";
 
 const TEXTAREA_CLASS =
-  "w-full min-w-0 rounded-md border border-border-strong bg-surface px-3 py-2 text-base shadow-xs aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm";
+  "w-full min-w-0 rounded-control border border-border-strong bg-surface px-3 py-2 text-base aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm";
 
 const QUESTION_FIELDS = {
   0: { question: "test_question_1", expected_article: "test_expected_1" },
@@ -72,6 +73,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
   const [alert, setAlert] = useState<string | null>(null);
   const [pollError, setPollError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [uploadPercent, setUploadPercent] = useState<number | null>(null);
   const [duplicate, setDuplicate] = useState<ExistingDocument | null>(null);
   const [confirmDoc, setConfirmDoc] = useState<ExistingDocument | null>(null);
   const [job, setJob] = useState<JobStatusResponse | null>(() =>
@@ -86,6 +88,8 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
 
   const busyRef = useRef(false);
   const draftReadyRef = useRef(false);
+  const alertRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const confirmResolveRef = useRef<((confirmed: boolean) => void) | null>(null);
 
   const loadDomains = useCallback(async () => {
@@ -140,7 +144,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
         if (cancelled) return;
         setPollError(
           error instanceof ApiNetworkError
-            ? UPLOAD_ALERTS.network
+            ? UPLOAD_ALERTS.pollNetwork
             : error instanceof ApiEnvelopeError
               ? error.message_vi
               : UPLOAD_ALERTS.generic,
@@ -181,6 +185,26 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
       cancelled = true;
     };
   }, [doneDocId]);
+
+  // A submit error renders beside the submit button; move focus to it so the
+  // failure is announced where the user is looking, not left on <body>.
+  useEffect(() => {
+    if (alert) alertRef.current?.focus();
+  }, [alert]);
+
+  // The ingest card sits above the (long) form; bring it on screen when a new
+  // job starts. Focus stays on the submit button.
+  useEffect(() => {
+    if (!jobId) return;
+    const node = progressRef.current;
+    if (!node || typeof node.scrollIntoView !== "function") return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+      .matches;
+    node.scrollIntoView({
+      block: "start",
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, [jobId]);
 
   function setField(key: ScalarField, value: string) {
     setInput((previous) => ({ ...previous, [key]: value }));
@@ -246,8 +270,24 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
     resolve?.(confirmed);
   }
 
+  function resetForm() {
+    setFile(null);
+    setFileError(null);
+    setInput(emptyUploadInput());
+    setErrors({});
+    setAlert(null);
+    setPollError(null);
+    setDuplicate(null);
+    setJob(null);
+    setPagesUnindexed(null);
+    setJobParam(null);
+    window.setTimeout(() => document.getElementById("file-picker")?.focus(), 0);
+  }
+
   async function runSubmit() {
     if (busyRef.current || !file) return;
+    // A live or finished job locks the form; only a failed job may be retried.
+    if (job && job.state !== "failed") return;
 
     const issues = validateUpload(input);
     if (issues.length > 0) {
@@ -297,6 +337,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
       setPagesUnindexed(null);
       setJobParam(null);
 
+      setUploadPercent(0);
       const contentHash = await sha256Hex(file);
       const issued = await apiFetch<UploadUrlResponse>(
         "/v1/documents/upload-url",
@@ -309,7 +350,10 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
           }),
         },
       );
-      await putFile(issued.upload_url, file);
+      await putFile(issued.upload_url, file, (fraction) =>
+        setUploadPercent(fraction * 100),
+      );
+      setUploadPercent(null);
 
       const created = await apiFetch<
         DocumentCreateResponse | ExistingDocument
@@ -334,7 +378,8 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
         setDuplicate(created);
       }
     } catch (error) {
-      if (error instanceof ApiNetworkError) setAlert(UPLOAD_ALERTS.network);
+      if (error instanceof ApiNetworkError)
+        setAlert(UPLOAD_ALERTS.uploadNetwork);
       else if (error instanceof ApiEnvelopeError) {
         setAlert(
           error.status === 507
@@ -345,6 +390,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
     } finally {
       busyRef.current = false;
       setBusy(false);
+      setUploadPercent(null);
     }
   }
 
@@ -354,7 +400,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
   }
 
   const jobLive = job !== null && !terminal;
-  const shownAlert = alert ?? pollError;
+  const showMeta = file !== null && !doneDocId;
 
   return (
     <>
@@ -366,13 +412,11 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
           </p>
         </div>
 
-        {shownAlert ? <AlertMessage message={shownAlert} /> : null}
-
         <form noValidate onSubmit={handleSubmit}>
           <div
             className={cn(
               "flex flex-col gap-6",
-              file
+              showMeta
                 ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start"
                 : "lg:max-w-reading",
             )}
@@ -381,7 +425,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
               aria-labelledby="file-section"
               className="flex min-w-0 flex-col gap-4"
             >
-              <h2 id="file-section" className="text-title-sm">
+              <h2 id="file-section" className="text-body font-semibold">
                 {UPLOAD.fileSection}
               </h2>
               <Dropzone
@@ -397,7 +441,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
                   role="status"
                   className="flex flex-col gap-1 rounded-2xl border border-border bg-surface p-4"
                 >
-                  <p className="text-title-sm">{UPLOAD.duplicateTitle}</p>
+                  <p className="text-body font-semibold">{UPLOAD.duplicateTitle}</p>
                   <p className="text-body-sm">{duplicate.title_vi}</p>
                   <Link
                     href={`${ADMIN_ROUTES.home}#doc-${duplicate.doc_id}`}
@@ -408,23 +452,50 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
                 </div>
               ) : null}
 
+              {pollError ? <AlertMessage message={pollError} /> : null}
+
               {job ? (
-                <IngestProgress
-                  job={job}
-                  fileName={file?.name ?? ""}
-                  pagesUnindexed={pagesUnindexed}
-                  onRetry={() => void runSubmit()}
-                  retryDisabled={!file || busy}
-                />
+                <div ref={progressRef} className="scroll-mt-4">
+                  <IngestProgress
+                    job={job}
+                    fileName={file?.name ?? ""}
+                    pagesUnindexed={pagesUnindexed}
+                    onRetry={() => void runSubmit()}
+                    retryDisabled={!file || busy}
+                    doneActions={
+                      <>
+                        <Button asChild className="min-h-touch-target">
+                          <Link
+                            href={`${ADMIN_ROUTES.home}#doc-${doneDocId}`}
+                          >
+                            {UPLOAD.viewInStore}
+                          </Link>
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="min-h-touch-target"
+                          onClick={resetForm}
+                        >
+                          {UPLOAD.uploadAnother}
+                        </Button>
+                      </>
+                    }
+                  />
+                </div>
               ) : null}
             </section>
 
-            {file ? (
+            {showMeta ? (
               <section
                 aria-labelledby="meta-section"
                 className="flex min-w-0 flex-col gap-4 rounded-2xl border border-border bg-surface p-4"
               >
-                <h2 id="meta-section" tabIndex={-1} className="text-title-sm">
+                <h2
+                  id="meta-section"
+                  tabIndex={-1}
+                  className="text-body font-semibold"
+                >
                   {UPLOAD.metaSection}
                 </h2>
 
@@ -695,14 +766,28 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
                   })}
                 </div>
 
-                <div className="flex justify-end">
-                  <Button
-                    type="submit"
-                    className="min-h-touch-target"
-                    disabled={busy || jobLive}
-                  >
-                    {UPLOAD.submit}
-                  </Button>
+                <div className="flex flex-col gap-3">
+                  {uploadPercent !== null ? (
+                    <UploadProgress percent={uploadPercent} />
+                  ) : null}
+                  {alert ? (
+                    <div id="submit-error">
+                      <AlertMessage message={alert} ref={alertRef} />
+                    </div>
+                  ) : null}
+                  <div className="flex justify-end">
+                    <Button
+                      type="submit"
+                      className="min-h-touch-target"
+                      aria-disabled={busy || jobLive ? true : undefined}
+                      aria-describedby={alert ? "submit-error" : undefined}
+                      onClick={(event) => {
+                        if (busy || jobLive) event.preventDefault();
+                      }}
+                    >
+                      {UPLOAD.submit}
+                    </Button>
+                  </div>
                 </div>
               </section>
             ) : null}

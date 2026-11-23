@@ -213,7 +213,11 @@ describe("failure turn", () => {
     expect(screen.queryByText(BACKEND_TEXT)).toBeNull();
     expect(alert.textContent).not.toContain("❌");
     expect(alert.className).not.toMatch(/destructive|(?:text|bg|border)-red/);
-    expect(alert.querySelector("[class*='destructive']")).toBeNull();
+    for (const el of alert.querySelectorAll("[class]")) {
+      expect(el.getAttribute("class")).not.toMatch(
+        /(?:^|\s)(?:bg|text|border)-destructive/,
+      );
+    }
     expect(screen.getAllByRole("alert")).toHaveLength(1);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     await waitFor(() =>

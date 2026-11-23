@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { LegendRows } from "@/components/citizen/trust-legend";
 import { Button } from "@/components/ui/button";
 import { useOverlayBack } from "@/lib/citizen/use-overlay-back";
-import { TRUST_LEGEND } from "@/lib/strings";
+import { ANSWER_CARD, TRUST_LEGEND } from "@/lib/strings";
 
 type LegendDialogProps = {
   open: boolean;
@@ -54,7 +54,7 @@ export function LegendDialog({
       ref={ref}
       aria-modal="true"
       aria-labelledby="legend-dialog-title"
-      className="w-[min(28rem,calc(100vw-2rem))] rounded-xl border border-border-strong bg-surface p-6 text-foreground shadow-overlay backdrop:bg-scrim"
+      className="w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-6 text-foreground shadow-overlay backdrop:bg-scrim"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -69,13 +69,23 @@ export function LegendDialog({
         if (outside) onClose();
       }}
     >
-      <h2 id="legend-dialog-title" className="text-title-md">
+      <h2 id="legend-dialog-title" className="text-title">
         {TRUST_LEGEND.heading}
       </h2>
       <div className="mt-3">
         <LegendRows />
       </div>
       <p className="mt-3 text-body-sm">{TRUST_LEGEND.meaning}</p>
+      <details className="mt-3 text-body-sm text-muted-foreground">
+        <summary className="min-h-touch-target cursor-pointer py-2 font-medium text-foreground">
+          {TRUST_LEGEND.moreHeading}
+        </summary>
+        <ul className="list-disc pl-4">
+          {ANSWER_CARD.reminders.map((reminder) => (
+            <li key={reminder}>{reminder}</li>
+          ))}
+        </ul>
+      </details>
       <div className="mt-5 flex justify-end">
         <Button
           type="button"

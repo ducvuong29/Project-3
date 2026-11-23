@@ -1,13 +1,25 @@
+import { Scale } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Card } from "@/components/ui/card";
+import { CITIZEN_HEADER } from "@/lib/strings";
 
+// Small brand mark above the card; it is also the way back to the Q&A page.
+// It sits outside <main>: it is chrome, not a text link inside the content.
 export function AuthCard({ children }: { children: ReactNode }) {
   return (
-    <main className="flex min-h-dvh items-center justify-center p-4">
-      <Card className="w-full max-w-[420px] rounded-2xl border border-border bg-surface p-6">
-        {children}
-      </Card>
-    </main>
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 p-4">
+      <Link
+        href="/"
+        className="inline-flex min-h-touch-target items-center gap-2 rounded-control text-title font-semibold text-foreground"
+      >
+        <Scale aria-hidden="true" className="size-6 text-primary" />
+        {CITIZEN_HEADER.brand}
+      </Link>
+      <main className="flex w-full justify-center">
+        <Card className="w-full max-w-[420px] rounded-2xl border border-border bg-surface p-6">{children}</Card>
+      </main>
+    </div>
   );
 }

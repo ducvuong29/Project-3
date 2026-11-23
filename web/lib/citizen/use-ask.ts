@@ -13,17 +13,26 @@ import type {
 } from "@/lib/api-types";
 import { ApiEnvelopeError, ApiNetworkError } from "@/lib/api";
 import { ask, AskUnauthorizedError } from "@/lib/sse";
-import { trustVariant, type TrustVariant } from "@/lib/citizen/answer";
+import {
+  trustVariant,
+  type DisplayClaim,
+  type DisplayGap,
+  type TrustVariant,
+} from "@/lib/citizen/answer";
 import { CITIZEN_ASK } from "@/lib/strings";
 
 export type AnswerData = {
   variant: TrustVariant;
   label: string;
   text: string;
-  claims: AskEventClaim[];
-  gaps: AskEventGap[];
+  claims: DisplayClaim[];
+  gaps: DisplayGap[];
   parts: AskEventParts["parts"];
-  final: AskEventFinal;
+  // The terminal fields the card reads; a stored message has no more than this.
+  final: Pick<
+    AskEventFinal,
+    "status_counts" | "suggestions" | "interpretation" | "documents_searched"
+  >;
 };
 
 // A terminal replaces the wait block in the thread. A valid final becomes an
@@ -40,7 +49,16 @@ export type AskTurn =
       cause: ErrorCode | null;
       question: string;
       domain: string | null;
+      // Loaded from history: shown, but not announced as a new alert.
+      restored?: boolean;
     };
+
+// A turn before it gets its in-thread id (a reopened conversation).
+export type TurnDraft = AskTurn extends infer T
+  ? T extends unknown
+    ? Omit<T, "id">
+    : never
+  : never;
 
 export type AskAnnouncement = { id: number; text: string };
 
@@ -54,6 +72,9 @@ type UseAskOptions = {
 
 export type AskController = {
   turns: AskTurn[];
+  // Server-minted id of the active conversation; null until the first answer
+  // (or a reopen) so the URL can follow it.
+  conversationId: string | null;
   busy: boolean;
   phase: 0 | 1;
   retrieved: RetrievedArticle[];
@@ -70,6 +91,10 @@ export type AskController = {
   // Appends the question and a fixed reply without calling the API (small talk);
   // false (and the busy announcement) while an ask is in flight.
   reply: (question: string, text: string) => boolean;
+  // Replaces the thread with a stored conversation and continues it.
+  hydrate: (conversationId: string, drafts: TurnDraft[]) => void;
+  // Drops the thread and the conversation id; an in-flight ask is abandoned.
+  reset: () => void;
 };
 
 function isAbort(error: unknown, signal: AbortSignal): boolean {
@@ -98,9 +123,10 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
   const mountedRef = useRef(true);
   const abortRef = useRef<AbortController | null>(null);
   const idRef = useRef(0);
-  // Server-minted id of this session's conversation; memory only, so a reload
-  // starts a new conversation.
+  // Server-minted id of the active conversation. The ref feeds the next ask;
+  // the state lets the page reflect it in the URL.
   const conversationIdRef = useRef<string | null>(null);
+  const [conversationId, setConversationId] = useState<string | null>(null);
   const partsRef = useRef<AskEventParts["parts"]>([]);
   const claimsRef = useRef<AskEventClaim[]>([]);
   const gapsRef = useRef<AskEventGap[]>([]);
@@ -132,6 +158,11 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
 
   function announceBusy() {
     announce(CITIZEN_ASK.busy);
+  }
+
+  function adoptConversation(id: string | null) {
+    conversationIdRef.current = id;
+    setConversationId(id);
   }
 
   function finishTurn() {
@@ -223,7 +254,7 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
       }
       case "meta":
         if (conversationIdRef.current === null && event.conversation_id) {
-          conversationIdRef.current = event.conversation_id;
+          adoptConversation(event.conversation_id);
         }
         return;
       default:
@@ -308,7 +339,7 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
           setStatus(CITIZEN_ASK.offline);
         } else if (error instanceof ApiEnvelopeError) {
           if (error.code === "conversation_not_found") {
-            conversationIdRef.current = null;
+            adoptConversation(null);
           }
           setStatus(error.message_vi);
         } else {
@@ -359,8 +390,32 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     return true;
   }
 
+  function hydrate(id: string, drafts: TurnDraft[]) {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    busyRef.current = false;
+    setBusy(false);
+    setStatus(null);
+    adoptConversation(id);
+    setTurns(drafts.map((draft) => ({ ...draft, id: nextId() }) as AskTurn));
+    announce(CITIZEN_ASK.announceOpened);
+  }
+
+  function reset() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    busyRef.current = false;
+    setBusy(false);
+    setStatus(null);
+    setRetrieved([]);
+    adoptConversation(null);
+    setTurns([]);
+    announce(CITIZEN_ASK.announceNew);
+  }
+
   return {
     turns,
+    conversationId,
     busy,
     phase,
     retrieved,
@@ -370,5 +425,7 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     submit,
     retry,
     reply,
+    hydrate,
+    reset,
   };
 }

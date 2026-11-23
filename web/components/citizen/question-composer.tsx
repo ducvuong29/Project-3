@@ -3,6 +3,7 @@
 import { ArrowUp } from "lucide-react";
 import type { KeyboardEvent, RefObject } from "react";
 
+import { Button } from "@/components/ui/button";
 import {
   ASK_ENABLED,
   COUNTER_FROM,
@@ -19,14 +20,15 @@ type QuestionComposerProps = {
   onGuestIntent: () => void;
   onSubmit: () => void;
   busy: boolean;
+  // Pre-stream send failure (offline, rejected, unknown); shown beside the field.
+  error?: string | null;
   textareaRef: RefObject<HTMLTextAreaElement | null>;
 };
 
-const SEND_BUTTON =
-  "flex size-11 min-h-composer-min min-w-touch-target items-center justify-center rounded-xl bg-primary text-primary-foreground";
+const SEND_BUTTON = "size-composer-min shrink-0 rounded-control";
 
 const GUEST_ENTRY =
-  "min-h-composer-min flex-1 rounded-xl border border-border-strong bg-surface px-3 text-left text-body text-muted-foreground";
+  "min-h-composer-min flex-1 justify-start rounded-control border border-border-strong bg-surface px-3 text-left text-body font-normal text-muted-foreground hover:text-foreground";
 
 function SendIcon() {
   return <ArrowUp aria-hidden="true" className="size-5" />;
@@ -39,56 +41,69 @@ export function QuestionComposer({
   onGuestIntent,
   onSubmit,
   busy,
+  error = null,
   textareaRef,
 }: QuestionComposerProps) {
   const length = questionLength(value);
   const showCounter = length >= COUNTER_FROM;
+  const describedBy =
+    [
+      error ? "citizen-question-error" : null,
+      "citizen-question-hint",
+      showCounter ? "citizen-question-counter" : null,
+    ]
+      .filter(Boolean)
+      .join(" ") || undefined;
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
-    // Ctrl/Cmd+Enter is the reserved send gesture. IME-confirming Enters are
-    // never a submit; plain Enter keeps its newline.
-    if (
-      ASK_ENABLED &&
-      !isImeEnter(event) &&
-      event.key === "Enter" &&
-      (event.metaKey || event.ctrlKey)
-    ) {
-      event.preventDefault();
-      onSubmit();
-    }
+    // Enter sends; Shift+Enter keeps the newline; Ctrl/Cmd+Enter also sends.
+    // An Enter that confirms an IME composition (Telex/VNI) is never a send.
+    if (!ASK_ENABLED || isImeEnter(event) || event.key !== "Enter") return;
+    if (event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onSubmit();
   }
 
   return (
     <div className="sticky bottom-0 z-10 border-t border-border bg-surface">
-      <div className="mx-auto w-full max-w-reading px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="mx-auto w-full max-w-reading px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:px-6 md:pt-3 md:pb-[max(1rem,env(safe-area-inset-bottom))] xl:max-w-none xl:px-0">
         {signedIn ? (
           <>
-            <p className="text-caption text-muted-foreground">
+            <p className="mb-2 text-caption text-muted-foreground md:mb-0">
               {CITIZEN_COMPOSER.dataNotice}
             </p>
             <label
               htmlFor="citizen-question"
-              className="mt-2 block text-label text-foreground"
+              className="sr-only text-label text-foreground md:not-sr-only md:mt-2 md:mb-1 md:block"
             >
               {CITIZEN_COMPOSER.label}
             </label>
-            <div className="mt-1 flex items-end gap-2">
+            {error ? (
+              <p
+                id="citizen-question-error"
+                role="status"
+                className="mb-2 text-body-sm text-foreground"
+              >
+                {error}
+              </p>
+            ) : null}
+            <div className="flex items-end gap-2">
               {/* No maxLength: paste must be NFC-normalized before clamping. */}
               <textarea
                 id="citizen-question"
                 ref={textareaRef}
                 value={value}
+                rows={1}
                 placeholder={CITIZEN_COMPOSER.placeholder}
-                aria-describedby={
-                  showCounter ? "citizen-question-counter" : undefined
-                }
+                aria-describedby={describedBy}
                 onChange={(event) => onChange(clampQuestion(event.target.value))}
                 onKeyDown={handleKeyDown}
-                className="min-h-composer-min w-full resize-y rounded-xl border border-border-strong bg-surface px-3 py-2 text-body text-foreground placeholder:text-subtle-foreground"
+                className="field-sizing-content max-h-40 min-h-composer-min w-full resize-none rounded-control border border-border-strong bg-surface px-3 py-3 text-body text-foreground placeholder:text-subtle-foreground"
               />
               {ASK_ENABLED ? (
-                <button
+                <Button
                   type="button"
+                  size="icon"
                   aria-label={CITIZEN_COMPOSER.sendLabel}
                   aria-disabled={busy ? "true" : undefined}
                   className={SEND_BUTTON}
@@ -99,39 +114,49 @@ export function QuestionComposer({
                   }}
                 >
                   <SendIcon />
-                </button>
+                </Button>
               ) : null}
             </div>
-            {showCounter ? (
+            <div className="mt-1 flex items-start justify-between gap-4">
               <p
-                id="citizen-question-counter"
-                className="mt-1 text-right text-caption text-muted-foreground"
+                id="citizen-question-hint"
+                className="hidden text-caption text-muted-foreground md:block"
               >
-                {CITIZEN_COMPOSER.counter(length)}
+                {CITIZEN_COMPOSER.hint}
               </p>
-            ) : null}
-            <p className="mt-2 text-caption text-muted-foreground">
+              {showCounter ? (
+                <p
+                  id="citizen-question-counter"
+                  className="ml-auto text-caption text-muted-foreground"
+                >
+                  {CITIZEN_COMPOSER.counter(length)}
+                </p>
+              ) : null}
+            </div>
+            <p className="mt-1 hidden text-caption text-muted-foreground md:block">
               {CITIZEN_COMPOSER.disclaimer}
             </p>
           </>
         ) : (
           <>
             <div className="flex items-stretch gap-2">
-              <button
+              <Button
                 type="button"
+                variant="outline"
                 className={GUEST_ENTRY}
                 onClick={onGuestIntent}
               >
                 {CITIZEN_COMPOSER.guestEntry}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                size="icon"
                 aria-label={CITIZEN_COMPOSER.sendLabel}
                 className={SEND_BUTTON}
                 onClick={onGuestIntent}
               >
                 <SendIcon />
-              </button>
+              </Button>
             </div>
             <p className="mt-2 text-caption text-muted-foreground">
               {CITIZEN_COMPOSER.disclaimer}

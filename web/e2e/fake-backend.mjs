@@ -35,10 +35,102 @@ const SOURCE_START = Array.from(
 const SOURCE_END = SOURCE_START + Array.from(
   "2. Người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước. ",
 ).length;
+const CITATION = {
+  article_id: ASK_ARTICLE.article_id,
+  chunk_id: ASK_ARTICLE.chunk_id,
+  clause: "khoản 2",
+  display: ASK_ARTICLE.title,
+  display_accessible: null,
+  doc_id: "10000000-0000-4000-8000-000000000001",
+  doc_number: ASK_ARTICLE.doc_number,
+  effective_date: "2020-01-01",
+  expiry_date: null,
+  law_id: ASK_ARTICLE.law_id,
+  source: "checker",
+  version_note: null,
+};
+
+const STORED_CONVERSATION_ID = "50000000-0000-4000-8000-000000000001";
+const ASK_CONVERSATION_ID = "50000000-0000-4000-8000-000000000002";
+const STORED_TITLE = "Nghỉ việc cần báo trước bao lâu";
+const TRUST_FULLY = {
+  emoji: "✅",
+  label: "Đủ căn cứ",
+  text: "Mỗi ý dưới đây kèm điều luật được trích để bạn tự đối chiếu.",
+};
+
+function storedAnswer(id, text) {
+  return {
+    message_id: id,
+    role: "assistant",
+    content: text,
+    answer_status: "fully",
+    error_code: null,
+    citations: [CITATION],
+    answer_payload: {
+      payload_version: 1,
+      claims: [
+        {
+          claim_id: "claim-1",
+          part_id: "part-1",
+          kind: "answer",
+          text,
+          citations: [CITATION],
+          verdict: "grounded",
+        },
+      ],
+      gaps: [],
+      trust_summary: TRUST_FULLY,
+      suggestions: [],
+      status_counts: null,
+      interpretation: null,
+      reminders: [],
+    },
+    corpus_as_of: "2026-10-01",
+    created_at: "2026-11-02T10:00:05Z",
+  };
+}
+
+function storedUser(id, text) {
+  return {
+    message_id: id,
+    role: "user",
+    content: text,
+    answer_status: null,
+    error_code: null,
+    citations: [],
+    answer_payload: null,
+    corpus_as_of: null,
+    created_at: "2026-11-02T10:00:00Z",
+  };
+}
+
+const mid = (n) => `60000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+
+// The stored conversation: an answer, then a question whose ask failed.
+function storedMessages() {
+  return [
+    storedUser(mid(1), "Tôi muốn nghỉ việc thì cần báo trước bao lâu?"),
+    storedAnswer(mid(2), "Người lao động phải báo trước theo loại hợp đồng."),
+    storedUser(mid(3), "Còn trợ cấp thôi việc thì sao?"),
+    {
+      ...storedAnswer(mid(4), "Chưa kiểm tra được căn cứ của câu trả lời."),
+      answer_status: null,
+      error_code: "grounding_unavailable",
+      citations: [],
+      answer_payload: null,
+      corpus_as_of: null,
+    },
+  ];
+}
+
 let pdfHits = 0;
 let pdfProbes = 0;
 
 let scenario = "success";
+let askedQuestion = null;
+let messageRequests = 0;
+let conversations = [];
 let askCount = 0;
 let docSeq = 0;
 let jobSeq = 0;
@@ -48,6 +140,17 @@ const jobs = new Map();
 function reset(nextScenario) {
   scenario = typeof nextScenario === "string" ? nextScenario : "success";
   askCount = 0;
+  askedQuestion = null;
+  messageRequests = 0;
+  conversations = [
+    {
+      conversation_id: STORED_CONVERSATION_ID,
+      title: STORED_TITLE,
+      created_at: "2026-11-02T10:00:00Z",
+      updated_at: "2026-11-02T10:00:10Z",
+      last_answer_status: null,
+    },
+  ];
   pdfHits = 0;
   pdfProbes = 0;
   docSeq = 0;
@@ -155,31 +258,18 @@ async function readJson(req) {
 
 function askEvents() {
   const base = (seq, event) => ({
-    schema_version: 4,
+    schema_version: 5,
     request_id: ASK_REQUEST_ID,
     seq,
     ...event,
   });
-  const citation = {
-    article_id: ASK_ARTICLE.article_id,
-    chunk_id: ASK_ARTICLE.chunk_id,
-    clause: "khoản 2",
-    display: ASK_ARTICLE.title,
-    display_accessible: null,
-    doc_id: "10000000-0000-4000-8000-000000000001",
-    doc_number: ASK_ARTICLE.doc_number,
-    effective_date: "2020-01-01",
-    expiry_date: null,
-    law_id: ASK_ARTICLE.law_id,
-    source: "checker",
-    version_note: null,
-  };
+  const citation = CITATION;
   const events = [
     base(1, {
       type: "meta",
       rung: "prod",
       config_hash: "fake",
-      conversation_id: null,
+      conversation_id: ASK_CONVERSATION_ID,
       corpus_as_of: "2026-10-01T00:00:00Z",
       corpus_version: "v1",
       git_commit: "fake",
@@ -451,7 +541,17 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === "POST" && path === "/v1/ask") {
-      await readJson(req);
+      const body = await readJson(req);
+      askedQuestion = typeof body?.question === "string" ? body.question : null;
+      if (!conversations.some((c) => c.conversation_id === ASK_CONVERSATION_ID)) {
+        conversations.unshift({
+          conversation_id: ASK_CONVERSATION_ID,
+          title: askedQuestion ?? "",
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          last_answer_status: "fully",
+        });
+      }
       if (scenario === "ask-unauthorized") {
         return send(res, 401, {
           code: "unauthorized",
@@ -479,6 +579,58 @@ const server = createServer(async (req, res) => {
       }
       if (!res.destroyed && !res.writableEnded) res.end();
       return;
+    }
+
+    if (path === "/v1/conversations" || path.startsWith("/v1/conversations/")) {
+      const rest = path.slice("/v1/conversations".length).replace(/^\//, "");
+      const [id, tail] = rest.split("/");
+      const missing = () =>
+        send(res, 404, {
+          code: "conversation_not_found",
+          message_vi: "Không tìm thấy cuộc trò chuyện.",
+          retryable: false,
+        });
+      if (req.method === "GET" && id === "") {
+        return send(res, 200, { items: conversations });
+      }
+      if (req.method === "DELETE" && !id) {
+        conversations = [];
+        res.writeHead(204);
+        res.end();
+        return;
+      }
+      if (req.method === "DELETE" && id && !tail) {
+        if (!conversations.some((c) => c.conversation_id === id)) return missing();
+        conversations = conversations.filter((c) => c.conversation_id !== id);
+        res.writeHead(204);
+        res.end();
+        return;
+      }
+      if (req.method === "GET" && id && tail === "messages") {
+        messageRequests += 1;
+        if (scenario === "conversation-slow") await sleep(600);
+        if (scenario === "conversation-error-once" && messageRequests === 1) {
+          return send(res, 503, {
+            code: "unavailable",
+            message_vi: "Tạm thời không khả dụng.",
+            retryable: true,
+          });
+        }
+        if (scenario === "conversation-missing") return missing();
+        let items = null;
+        if (id === STORED_CONVERSATION_ID) items = storedMessages();
+        else if (id === ASK_CONVERSATION_ID && askedQuestion) {
+          items = [
+            storedUser(mid(11), askedQuestion),
+            storedAnswer(
+              mid(12),
+              "Người lao động được đơn phương chấm dứt hợp đồng lao động khi đáp ứng điều kiện luật định.",
+            ),
+          ];
+        }
+        if (!items) return missing();
+        return send(res, 200, { items, has_more: false, next_cursor: null });
+      }
     }
 
     if (req.method === "GET" && path === "/v1/documents") {

@@ -147,7 +147,7 @@ for (const width of WIDTHS) {
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
 
     if (width === 320) {
-      // Header and filter rows wrap instead of clipping.
+      // The filter row is one scrollable line, not a clipped or wrapped block.
       const header = await page.evaluate(() => {
         const node = document.querySelector("header")!;
         const group = node.querySelector('[role="group"]')!;
@@ -156,19 +156,24 @@ for (const width of WIDTHS) {
             Math.round(child.getBoundingClientRect().top),
           ),
         );
+        // The chip row scrolls inside its own container on mobile; nothing
+        // else may leave the viewport.
         const outside = Array.from(node.querySelectorAll("*")).filter((el) => {
+          if (group.contains(el) && el !== group) return false;
           const r = el.getBoundingClientRect();
           return r.width > 0 && (r.left < -0.5 || r.right > innerWidth + 0.5);
         });
         return {
           outside: outside.length,
-          wraps: tops.size,
+          rows: tops.size,
+          groupScrolls: getComputedStyle(group).overflowX === "auto",
           scrolls: node.scrollWidth - node.clientWidth,
         };
       });
       expect(header.outside).toBe(0);
       expect(header.scrolls).toBeLessThanOrEqual(1);
-      expect(header.wraps).toBeGreaterThan(1);
+      expect(header.rows).toBe(1);
+      expect(header.groupScrolls).toBe(true);
     }
 
     await signInAs(context, "user");
@@ -452,7 +457,7 @@ test("tab order runs skip link, header, filters, conversation, composer, source"
   ]);
 });
 
-test("Ctrl+Enter submits and Enter inserts a newline", async ({
+test("Enter submits, Shift+Enter inserts a newline, IME Enter never submits", async ({
   context,
   page,
   request,
@@ -462,14 +467,27 @@ test("Ctrl+Enter submits and Enter inserts a newline", async ({
   await page.goto("/");
   const textarea = page.getByLabel("Câu hỏi của bạn");
   await textarea.fill(QUESTION);
-  await textarea.press("Enter");
+  await textarea.press("Shift+Enter");
   await expect(textarea).toHaveValue(`${QUESTION}\n`);
   await expect(
     page.getByRole("status").filter({ hasText: "Đang tra cứu" }),
   ).toHaveCount(0);
   await expect(page.getByRole("article")).toHaveCount(0);
 
-  await textarea.press("Control+Enter");
+  // An Enter that confirms an IME composition is not a send.
+  await textarea.evaluate((node) => {
+    node.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Enter",
+        isComposing: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  });
+  await expect(page.getByRole("article")).toHaveCount(0);
+
+  await textarea.press("Enter");
   await expect(
     page.getByRole("status").filter({ hasText: "Đang tra cứu" }),
   ).toBeVisible();
@@ -583,7 +601,7 @@ test("interactive controls are at least 44x44 and chips at least 24x24", async (
   expect(await measure()).toEqual([]);
 });
 
-test("inline links are underlined and chips carry a border-strong border", async ({
+test("inline links are underlined and chips keep a 1px border and a non-color selected cue", async ({
   context,
   page,
   request,
@@ -605,7 +623,9 @@ test("inline links are underlined and chips carry a border-strong border", async
   }
 
   const chip = await openAnswered({ context, page, request }, 360);
-  const strong = await tokenColor(page, "--cc-color-border-strong");
+  // Text buttons and chips carry the hairline border token, not border-strong
+  // (owner decision 2026-11-23); the chip text is the identifiable boundary.
+  const hairline = await tokenColor(page, "--cc-color-border");
   const border = await chip.evaluate((el) => {
     const style = getComputedStyle(el);
     return {
@@ -614,7 +634,14 @@ test("inline links are underlined and chips carry a border-strong border", async
       color: style.borderTopColor,
     };
   });
-  expect(border).toEqual({ width: "1px", style: "solid", color: strong });
+  expect(border).toEqual({ width: "1px", style: "solid", color: hairline });
+
+  // Selected state is more than color: the pressed chip gains a check icon.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const column = page.getByRole("button", { name: CHIP }).first();
+  await column.click();
+  await expect(column).toHaveAttribute("aria-pressed", "true");
+  await expect(column.locator("svg")).toHaveCount(1);
 });
 
 // ------------------------------------------------------------------- motion

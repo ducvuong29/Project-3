@@ -119,7 +119,17 @@ export async function apiFetch<T>(
 
 // PUT to the signed Storage URL: no Authorization header, and the response is
 // not part of the API envelope (Storage answers with XML/empty bodies).
-export async function putFile(url: string, file: Blob): Promise<void> {
+export async function putFile(
+  url: string,
+  file: Blob,
+  onProgress?: (fraction: number) => void,
+): Promise<void> {
+  // fetch cannot report upload progress; XHR is used only when a listener is
+  // given and keeps the same error mapping.
+  if (onProgress && typeof XMLHttpRequest !== "undefined") {
+    await putFileWithProgress(url, file, onProgress);
+    return;
+  }
   let response: Response;
   try {
     response = await fetch(url, {
@@ -131,4 +141,35 @@ export async function putFile(url: string, file: Blob): Promise<void> {
     throw new ApiNetworkError();
   }
   if (!response.ok) throw await envelopeError(response);
+}
+
+function putFileWithProgress(
+  url: string,
+  file: Blob,
+  onProgress: (fraction: number) => void,
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", url);
+    xhr.setRequestHeader("Content-Type", "application/pdf");
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.total > 0) {
+        onProgress(Math.min(1, event.loaded / event.total));
+      }
+    };
+    xhr.onerror = () => reject(new ApiNetworkError());
+    xhr.onabort = () => reject(new ApiNetworkError());
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        onProgress(1);
+        resolve();
+        return;
+      }
+      envelopeError(new Response(xhr.responseText, { status: xhr.status })).then(
+        reject,
+        reject,
+      );
+    };
+    xhr.send(file);
+  });
 }

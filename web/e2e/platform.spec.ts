@@ -80,12 +80,12 @@ test("no service worker and no web manifest", async ({ page }) => {
 });
 
 for (const route of ROUTES) {
-  test(`body font-size is 15px at 360x800 on ${route}`, async ({ page }) => {
+  test(`body font-size is 16px at 360x800 on ${route}`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(route, { waitUntil: "networkidle" });
     const size = await page.evaluate(
       () => getComputedStyle(document.body).fontSize,
     );
-    expect(size).toBe("15px");
+    expect(size).toBe("16px");
   });
 }

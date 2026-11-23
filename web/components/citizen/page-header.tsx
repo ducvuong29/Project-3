@@ -2,6 +2,7 @@
 
 import { AvatarMenu } from "@/components/citizen/avatar-menu";
 import { DomainFilter } from "@/components/citizen/domain-filter";
+import { Button } from "@/components/ui/button";
 import type { DomainsState } from "@/lib/citizen/domains";
 import {
   CITIZEN_HEADER,
@@ -16,6 +17,8 @@ type PageHeaderProps = {
   onHelp: (trigger: HTMLElement) => void;
 };
 
+// The header frame matches the page body's (citizen-home.tsx): same max width
+// and gutters, so the brand and the first column share one left edge.
 export function PageHeader({
   signedIn,
   domains,
@@ -29,30 +32,36 @@ export function PageHeader({
       : "";
 
   return (
-    <header className="border-b border-border bg-surface px-4 py-4 md:px-6">
-      <div className="mx-auto w-full max-w-content">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <p className="order-1 text-title-lg text-foreground">
-            {CITIZEN_HEADER.brand}
-          </p>
-          <p className="order-2 text-caption text-subtle-foreground max-compact-header-max:hidden">
-            {CITIZEN_HEADER.tagline}
-          </p>
-          {date ? (
-            <p className="order-3 ml-auto text-caption text-muted-foreground max-compact-header-max:order-4 max-compact-header-max:ml-0 max-compact-header-max:w-full">
-              {CITIZEN_HEADER.dataDate(date)}
-            </p>
-          ) : null}
-          <div className="order-4 flex items-center gap-1 max-compact-header-max:order-2 max-compact-header-max:ml-auto">
-            <button
+    <header className="border-b border-border bg-surface py-2 md:py-4">
+      <div className="mx-auto w-full max-w-reading px-4 md:px-6 min-[1280px]:max-w-content">
+        <div className="flex items-center gap-x-4">
+          <div className="min-w-0 flex-1 md:flex md:items-baseline md:gap-x-4">
+            <div className="flex flex-wrap items-baseline gap-x-4">
+              <p className="text-title text-foreground">
+                {CITIZEN_HEADER.brand}
+              </p>
+              <p className="text-caption text-subtle-foreground max-compact-header-max:hidden">
+                {CITIZEN_HEADER.tagline}
+              </p>
+            </div>
+            {date ? (
+              <p className="text-caption text-muted-foreground md:ml-auto">
+                {CITIZEN_HEADER.dataDate(date)}
+              </p>
+            ) : null}
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
+            <Button
               type="button"
+              variant="outline"
+              size="icon"
               aria-label={CITIZEN_HEADER.helpLabel}
               aria-haspopup="dialog"
-              className="flex size-11 min-h-touch-target min-w-touch-target items-center justify-center rounded-full border border-border-strong bg-surface text-title-sm text-foreground"
+              className="min-h-touch-target min-w-touch-target text-body font-semibold"
               onClick={(event) => onHelp(event.currentTarget)}
             >
               {CITIZEN_HEADER.helpGlyph}
-            </button>
+            </Button>
             {signedIn ? <AvatarMenu /> : null}
           </div>
         </div>

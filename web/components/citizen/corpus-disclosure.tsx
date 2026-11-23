@@ -13,7 +13,7 @@ export function CorpusDisclosure({ documents }: { documents: string[] }) {
         />
         {ANSWER_CARD.corpusSummary}
       </summary>
-      <ul className="list-disc py-2 pl-[18px] text-body-sm break-words text-foreground">
+      <ul className="list-disc py-2 pl-4 text-body-sm break-words text-foreground">
         {documents.map((name, index) => (
           <li key={index}>{name}</li>
         ))}

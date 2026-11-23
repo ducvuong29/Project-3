@@ -106,9 +106,16 @@ describe("answer card", () => {
     expect(
       within(article).getByText(CITIZEN_COMPOSER.disclaimer),
     ).toBeInTheDocument();
+    // One-line footer: the reminders moved into the label help dialog.
     for (const reminder of ANSWER_CARD.reminders) {
-      expect(within(article).getByText(reminder)).toBeInTheDocument();
+      expect(within(article).queryByText(reminder)).toBeNull();
     }
+    expect(article.querySelector("footer li")).toBeNull();
+    // The scope note sits beside the label; icons are line SVGs, never emoji.
+    expect(
+      within(article).getByText(ANSWER_CARD.scopeNote),
+    ).toBeInTheDocument();
+    expect(article.textContent).not.toMatch(/[✅⚠❌]/u);
     expect(container.textContent).not.toContain("%");
     expect(container.querySelector("[role=alert]")).toBeNull();
     for (const glyph of container.querySelectorAll("[aria-hidden=true]")) {
@@ -117,7 +124,7 @@ describe("answer card", () => {
       }
     }
     expect(
-      container.querySelector('span[aria-hidden="true"][focusable="false"]'),
+      container.querySelector('svg[aria-hidden="true"][focusable="false"]'),
     ).not.toBeNull();
   });
 

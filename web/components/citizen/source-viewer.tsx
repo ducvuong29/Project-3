@@ -4,6 +4,8 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { ClauseHighlight } from "@/components/citizen/clause-highlight";
 import { SourceBadge } from "@/components/citizen/source-badge";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { Citation } from "@/lib/api-types";
 import { fetchArticle, openPdf, useArticle } from "@/lib/citizen/source";
 import { formatDateICT } from "@/lib/format";
@@ -82,7 +84,7 @@ export function SourceViewer({
       <div className="flex items-start gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {variant === "column" ? (
-            <p className="text-caption-strong text-muted-foreground">
+            <p className="text-caption font-semibold text-muted-foreground">
               {SOURCE_VIEWER.overline}
             </p>
           ) : null}
@@ -112,13 +114,14 @@ export function SourceViewer({
           ) : null}
         </div>
         {variant === "dialog" ? (
-          <button
+          <Button
             type="button"
+            variant="outline"
             onClick={onClose}
-            className="min-h-touch-target min-w-touch-target shrink-0 rounded-lg border border-border-strong bg-surface px-3 text-label text-foreground"
+            className="min-h-touch-target min-w-touch-target"
           >
             {SOURCE_VIEWER.close}
-          </button>
+          </Button>
         ) : null}
       </div>
 
@@ -127,11 +130,7 @@ export function SourceViewer({
           <div aria-busy="true" className="flex flex-col gap-2">
             <span className="sr-only">{SOURCE_VIEWER.loading}</span>
             {["w-full", "w-11/12", "w-full", "w-3/4"].map((width, index) => (
-              <div
-                key={index}
-                aria-hidden="true"
-                className={`h-4 rounded-md bg-surface-muted motion-safe:animate-pulse ${width}`}
-              />
+              <Skeleton key={index} className={`h-4 ${width}`} />
             ))}
           </div>
         ) : null}
@@ -140,13 +139,14 @@ export function SourceViewer({
             <p className="text-body-sm text-foreground">
               {SOURCE_VIEWER.error}
             </p>
-            <button
+            <Button
               type="button"
+              variant="outline"
               onClick={retry}
-              className="min-h-touch-target rounded-lg border border-border-strong bg-surface px-4 text-label text-foreground"
+              className="min-h-touch-target"
             >
               {SOURCE_VIEWER.retry}
-            </button>
+            </Button>
           </div>
         ) : null}
         {state.status === "deleted" ? (
@@ -171,16 +171,17 @@ export function SourceViewer({
                 clause={citation.clause}
               />
             </div>
-            <a
-              href={pdfHref ?? article.pdf_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-describedby={pdfError ? pdfErrorId : undefined}
-              onClick={handlePdfClick}
-              className="flex min-h-12 shrink-0 items-center justify-center rounded-lg border border-border-strong bg-surface px-4 text-center text-label text-foreground"
-            >
-              {SOURCE_VIEWER.pdfAction}
-            </a>
+            <Button asChild variant="outline" size="lg" className="shrink-0 text-center whitespace-normal">
+              <a
+                href={pdfHref ?? article.pdf_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-describedby={pdfError ? pdfErrorId : undefined}
+                onClick={handlePdfClick}
+              >
+                {SOURCE_VIEWER.pdfAction}
+              </a>
+            </Button>
             {pdfError ? (
               <p
                 id={pdfErrorId}

@@ -1,7 +1,7 @@
 import { TriangleAlert } from "lucide-react";
 
 import { ClaimText, type SourceBinding } from "@/components/citizen/claim-text";
-import type { AskEventClaim } from "@/lib/api-types";
+import type { DisplayClaim } from "@/lib/citizen/answer";
 import { ANSWER_CARD } from "@/lib/strings";
 
 export function ExceptionCallout({
@@ -9,17 +9,17 @@ export function ExceptionCallout({
   source,
   turnId,
 }: {
-  claims: AskEventClaim[];
+  claims: DisplayClaim[];
   source: SourceBinding;
   turnId: number;
 }) {
   return (
     <div className="rounded-lg bg-warn-tint p-4">
-      <h3 className="flex items-center gap-2 text-title-xs text-warn">
+      <h3 className="flex items-center gap-2 text-body-sm font-semibold text-warn">
         <TriangleAlert
           aria-hidden="true"
           focusable="false"
-          className="size-[18px] shrink-0"
+          className="size-4 shrink-0"
         />
         {ANSWER_CARD.exceptionHeading}
       </h3>

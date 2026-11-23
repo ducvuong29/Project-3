@@ -2,13 +2,16 @@
 
 import { CircleAlert, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/account/confirm-dialog";
 import { AlertMessage } from "@/components/auth/alert-message";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch, ApiEnvelopeError } from "@/lib/api";
 import type { ConversationList, ConversationSummary } from "@/lib/api-types";
+import { ROUTES } from "@/lib/auth/strings";
 import { formatDateICT } from "@/lib/format";
 import { ACCOUNT } from "@/lib/strings";
 
@@ -110,7 +113,7 @@ export function HistorySection() {
         id="history-heading"
         ref={headingRef}
         tabIndex={-1}
-        className="text-lg font-semibold"
+        className="text-body font-semibold"
       >
         {ACCOUNT.historyHeading}
       </h2>
@@ -124,11 +127,7 @@ export function HistorySection() {
             {ACCOUNT.loading}
           </span>
           {["w-full", "w-11/12", "w-3/4"].map((width, index) => (
-            <div
-              key={index}
-              aria-hidden="true"
-              className={`h-4 rounded-md bg-surface-muted motion-safe:animate-pulse ${width}`}
-            />
+            <Skeleton key={index} className={`h-4 ${width}`} />
           ))}
         </div>
       ) : null}
@@ -152,18 +151,21 @@ export function HistorySection() {
       {load === "ready" && items.length > 0 ? (
         <ul className="flex flex-col divide-y divide-border">
           {items.map((item) => (
-            <li key={item.conversation_id} className="flex items-center gap-2 py-2">
-              <div className="min-w-0 flex-1">
-                <p className="line-clamp-2 text-body-sm break-words">{item.title}</p>
-                <p className="text-caption text-muted-foreground">
+            <li key={item.conversation_id} className="flex items-center gap-2 py-1">
+              <Link
+                href={`${ROUTES.home}?c=${item.conversation_id}`}
+                className="group -mx-2 min-h-touch-target min-w-0 flex-1 rounded-control px-2 py-2 transition-colors hover:bg-primary-tint motion-reduce:transition-none"
+              >
+                <span className="line-clamp-2 block text-body-sm break-words text-primary group-hover:underline underline-offset-4">{item.title}</span>
+                <span className="block text-caption text-muted-foreground">
                   {formatDateICT(item.updated_at)}
-                </p>
-              </div>
+                </span>
+              </Link>
               <Button
                 type="button"
                 variant="ghost"
+                size="icon"
                 aria-label={ACCOUNT.deleteOneLabel(item.title)}
-                className="size-11 min-h-touch-target min-w-touch-target"
                 onClick={(event) => {
                   openerRef.current = event.currentTarget;
                   setTarget(item);

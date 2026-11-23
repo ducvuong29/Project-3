@@ -8,7 +8,7 @@
     "start": "next start",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
-    "lint:tokens": "node scripts/lint-tokens.mjs",
+    "lint:tokens": "node scripts/lint-tokens.mjs --strict",
     "gen:types": "openapi-typescript ../api/openapi.json -o lib/api-types.ts --root-types --root-types-no-schema-prefix",
     "lint": "eslint .",
     "e2e": "playwright test"

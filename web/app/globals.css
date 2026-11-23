@@ -35,6 +35,11 @@
   --cc-color-destructive: #B3261E;
   --cc-color-destructive-tint: #FCEBEA;
 
+  /* Focus ring: ring colour + the 2px gap fill. Navy on light surfaces; the
+     inverse inside navy surfaces (see :focus-visible below). */
+  --cc-focus-ring: var(--cc-color-primary);
+  --cc-focus-gap: var(--cc-color-surface);
+
   /* Elevation: overlay scrim and level-2 shadow */
   --cc-color-scrim: rgba(20, 24, 22, 0.45);
   --cc-shadow-overlay: 0 -8px 32px rgba(20, 24, 22, 0.16);
@@ -74,6 +79,8 @@
   --cc-radius-2xl: 16px;
   --cc-radius-sheet: 20px;
   --cc-radius-full: 9999px;
+  /* One radius for every button and field (DESIGN: controls 10px). */
+  --cc-radius-control: var(--cc-radius-md);
 
   /* shadcn/ui variables mapped onto the brand tokens */
   --radius: 10px;
@@ -104,47 +111,34 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
+  /*
+   * Type scale: five sizes (12 / 14 / 16 / 20 / 24), weights 400-600, no
+   * negative tracking below display. Canonical names: display, title, body,
+   * body-sm, caption (+ label 14/500 for field labels).
+   */
   --text-display: 24px;
   --text-display--line-height: 1.35;
-  --text-display--font-weight: 700;
+  --text-display--font-weight: 600;
   --text-display--letter-spacing: -0.01em;
-  --text-title-lg: 19px;
-  --text-title-lg--line-height: 1.4;
-  --text-title-lg--font-weight: 700;
-  --text-title-md: 18px;
-  --text-title-md--line-height: 1.4;
-  --text-title-md--font-weight: 700;
-  --text-title: 17px;
+  --text-title: 20px;
   --text-title--line-height: 1.4;
-  --text-title--font-weight: 700;
-  --text-title-sm: 16px;
-  --text-title-sm--line-height: 1.45;
-  --text-title-sm--font-weight: 600;
-  --text-title-xs: 14px;
-  --text-title-xs--line-height: 1.45;
-  --text-title-xs--font-weight: 600;
-  --text-body-md: 16px;
-  --text-body-md--line-height: 1.6;
-  --text-body-md--font-weight: 400;
-  --text-body: 15px;
+  --text-title--font-weight: 600;
+  --text-body: 16px;
   --text-body--line-height: 1.6;
   --text-body--font-weight: 400;
   --text-body-sm: 14px;
   --text-body-sm--line-height: 1.55;
   --text-body-sm--font-weight: 400;
-  --text-label: 13px;
+  --text-label: 14px;
   --text-label--line-height: 1.45;
-  --text-label--font-weight: 600;
+  --text-label--font-weight: 500;
   --text-caption: 12px;
   --text-caption--line-height: 1.5;
   --text-caption--font-weight: 400;
-  --text-caption-strong: 12px;
-  --text-caption-strong--line-height: 1.5;
-  --text-caption-strong--font-weight: 600;
-  --text-overline: 12px;
-  --text-overline--line-height: 1.4;
-  --text-overline--font-weight: 600;
-  --text-overline--letter-spacing: 0.04em;
+
+  /* Motion: one curve, one duration for feedback (Tailwind transition-* default). */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Header switches to the compact mobile arrangement below 480px. */
   --breakpoint-compact-header-max: 480px;
@@ -235,6 +229,7 @@
   --radius-2xl: var(--cc-radius-2xl);
   --radius-sheet: var(--cc-radius-sheet);
   --radius-full: var(--cc-radius-full);
+  --radius-control: var(--cc-radius-control);
 
   /* Elevation */
   --shadow-overlay: var(--cc-shadow-overlay);
@@ -254,7 +249,7 @@
 
 @utility legal-body {
   @apply font-law;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.75;
   font-weight: 400;
 }
@@ -277,18 +272,28 @@
 }
 
 /*
- * Focus ring (WCAG 2.4.7/2.4.13): one real outline, 2px primary with a 2px
- * offset. An outline, not a box-shadow, so it survives forced-colors mode.
+ * Focus ring (WCAG 2.4.7/2.4.13): a real 2px outline with a 2px offset (so it
+ * survives forced-colors mode) plus a 2px gap fill, so the ring reads on any
+ * surface: navy ring on light surfaces; inside a navy surface (.bg-primary or
+ * data-surface="primary") the ring is white over a navy gap. Contrast: ring
+ * vs page/surface >= 7:1, white ring vs navy >= 8:1.
  * Unlayered on purpose: it wins over utility classes, so components never
  * restyle or suppress focus.
  */
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--cc-focus-ring);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--cc-focus-gap);
+}
+
+:where(.bg-primary, [data-surface="primary"]) :focus-visible {
+  --cc-focus-ring: var(--cc-color-primary-foreground);
+  --cc-focus-gap: var(--cc-color-primary);
 }
 
 /* Script-focused landmarks and headings (skip link, post-navigation focus)
    are not controls: no ring around a whole region. */
 :is(main, h1, h2, h3)[tabindex="-1"]:focus-visible {
   outline: none;
+  box-shadow: none;
 }

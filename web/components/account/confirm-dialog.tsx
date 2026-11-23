@@ -48,7 +48,7 @@ export function ConfirmDialog({
             returnFocus.current?.focus();
           }}
           className="fixed top-1/2 left-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-2xl border border-border bg-surface p-6 shadow-overlay">
-          <AlertDialog.Title className="text-lg font-semibold">{title}</AlertDialog.Title>
+          <AlertDialog.Title className="text-title">{title}</AlertDialog.Title>
           <AlertDialog.Description className="text-body-sm text-muted-foreground">
             {body}
           </AlertDialog.Description>
@@ -68,7 +68,7 @@ export function ConfirmDialog({
               }}
               className={buttonVariants({ variant: "destructive", className: "min-h-touch-target" })}
             >
-              {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+              {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
               {actionLabel}
             </AlertDialog.Action>
           </div>

@@ -27,7 +27,7 @@ export function EmptyState({ forbidden, onSample }: EmptyStateProps) {
         </p>
       </div>
       <div>
-        <p className="text-overline text-muted-foreground">
+        <p className="text-label text-muted-foreground">
           {CITIZEN_HOME.samplesLabel}
         </p>
         <ul className="mt-2 flex flex-col gap-2">

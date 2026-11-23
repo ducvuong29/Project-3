@@ -69,24 +69,17 @@ const RADIUS: Record<string, number> = {
 };
 
 type Level = { size: number; line: string; weight: number; tracking?: string; family: "sans" | "law" };
+// Canonical scale: 12 / 14 / 16 / 20 / 24, weights 400-600.
 const TYPE: Record<string, Level> = {
-  display: { size: 24, line: "1.35", weight: 700, tracking: "-0.01em", family: "sans" },
-  "title-lg": { size: 19, line: "1.4", weight: 700, family: "sans" },
-  "title-md": { size: 18, line: "1.4", weight: 700, family: "sans" },
-  title: { size: 17, line: "1.4", weight: 700, family: "sans" },
-  "title-sm": { size: 16, line: "1.45", weight: 600, family: "sans" },
-  "title-xs": { size: 14, line: "1.45", weight: 600, family: "sans" },
-  "body-md": { size: 16, line: "1.6", weight: 400, family: "sans" },
-  body: { size: 15, line: "1.6", weight: 400, family: "sans" },
+  display: { size: 24, line: "1.35", weight: 600, tracking: "-0.01em", family: "sans" },
+  title: { size: 20, line: "1.4", weight: 600, family: "sans" },
+  body: { size: 16, line: "1.6", weight: 400, family: "sans" },
   "body-sm": { size: 14, line: "1.55", weight: 400, family: "sans" },
-  label: { size: 13, line: "1.45", weight: 600, family: "sans" },
+  label: { size: 14, line: "1.45", weight: 500, family: "sans" },
   caption: { size: 12, line: "1.5", weight: 400, family: "sans" },
-  "caption-strong": { size: 12, line: "1.5", weight: 600, family: "sans" },
-  overline: { size: 12, line: "1.4", weight: 600, tracking: "0.04em", family: "sans" },
   "legal-title": { size: 16, line: "1.5", weight: 600, family: "law" },
-  "legal-body": { size: 15, line: "1.75", weight: 400, family: "law" },
+  "legal-body": { size: 16, line: "1.75", weight: 400, family: "law" },
 };
-
 const SHADCN: Record<string, string> = {
   "--background": "background",
   "--foreground": "foreground",
@@ -159,9 +152,19 @@ describe("typography", () => {
   const sansLevels = Object.entries(TYPE).filter(([, level]) => level.family === "sans");
   const lawLevels = Object.entries(TYPE).filter(([, level]) => level.family === "law");
 
-  it("has 13 Be Vietnam Pro levels and 2 legal levels", () => {
-    expect(sansLevels).toHaveLength(13);
+  it("has 6 Be Vietnam Pro levels and 2 legal levels", () => {
+    expect(sansLevels).toHaveLength(6);
     expect(lawLevels).toHaveLength(2);
+  });
+
+  it("uses five sizes and never a weight above 600 or negative tracking below display", () => {
+    const sizes = new Set<number>();
+    for (const [key, level] of Object.entries(TYPE)) {
+      sizes.add(level.size);
+      expect(level.weight, key).toBeLessThanOrEqual(600);
+      if (key !== "display") expect(level.tracking, key).toBeUndefined();
+    }
+    expect([...sizes].sort((x, y) => x - y)).toEqual([12, 14, 16, 20, 24]);
   });
 
   it.each(sansLevels)("--text-%s matches DESIGN.md", (key, level) => {
@@ -186,8 +189,8 @@ describe("typography", () => {
     expect(themeInline["--font-law"]).toMatch(/^var\(--font-noto-serif\), Georgia/);
   });
 
-  it("keeps floors: body >= 15px, caption >= 12px, only fixed px sizes", () => {
-    expect(parseInt(theme["--text-body"])).toBeGreaterThanOrEqual(15);
+  it("keeps floors: body >= 16px, caption >= 12px, only fixed px sizes", () => {
+    expect(parseInt(theme["--text-body"])).toBeGreaterThanOrEqual(16);
     expect(parseInt(theme["--text-caption"])).toBeGreaterThanOrEqual(12);
     for (const [name, value] of Object.entries(theme)) {
       if (/^--text-[a-z]+(-[a-z]+)*$/.test(name)) expect(value, name).toMatch(/^\d+px$/);
@@ -205,14 +208,24 @@ describe("shadcn mapping", () => {
     expect(resolve(variable)).toBe(resolve(`--cc-color-${token}`));
   });
 
-  it("uses a 10px base radius", () => {
+  it("uses a 10px base radius and one control radius", () => {
     expect(root["--radius"]).toBe("10px");
+    expect(resolve("--cc-radius-control")).toBe("10px");
+    expect(themeInline["--radius-control"]).toBe("var(--cc-radius-control)");
   });
 
   it("exposes shadcn color keys that have no brand twin", () => {
     for (const key of ["card", "popover", "secondary", "muted", "accent", "input", "ring"]) {
       expect(themeInline[`--color-${key}`], `--color-${key}`).toBe(`var(--${key})`);
     }
+  });
+});
+
+describe("focus ring", () => {
+  it("is a 2px outline with a gap fill, inverted inside primary surfaces", () => {
+    expect(GLOBALS_CSS).toMatch(/:focus-visible\s*\{[^}]*outline: 2px solid var\(--cc-focus-ring\);[^}]*outline-offset: 2px;[^}]*box-shadow: 0 0 0 2px var\(--cc-focus-gap\);/);
+    expect(resolve("--cc-focus-ring")).toBe(resolve("--cc-color-primary"));
+    expect(GLOBALS_CSS).toMatch(/\.bg-primary[^{]*\) :focus-visible\s*\{[^}]*--cc-focus-ring: var\(--cc-color-primary-foreground\);[^}]*--cc-focus-gap: var\(--cc-color-primary\);/);
   });
 });
 

@@ -22,7 +22,7 @@ export function SourceBadge({ status }: { status: EffectiveStatus }) {
   const badge = BADGES[status];
   return (
     <span
-      className={`inline-flex w-fit rounded-full px-2 py-0.5 text-caption-strong ${badge.tone}`}
+      className={`inline-flex w-fit rounded-full px-2 py-1 text-caption font-semibold ${badge.tone}`}
     >
       {badge.label}
     </span>

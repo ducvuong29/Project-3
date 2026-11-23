@@ -1,8 +1,10 @@
 "use client";
 
+import { Check } from "lucide-react";
 import type { KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { DomainsState } from "@/lib/citizen/domains";
 import { CITIZEN_DOMAINS, CITIZEN_HEADER } from "@/lib/strings";
 
@@ -12,13 +14,29 @@ type DomainFilterProps = {
   onChange: (value: string | null) => void;
 };
 
-function chipClass(pressed: boolean): string {
-  return [
-    "min-h-touch-target rounded-full border px-4 text-body-sm",
-    pressed
-      ? "border-primary bg-primary text-primary-foreground"
-      : "border-border-strong bg-surface text-foreground",
-  ].join(" ");
+// Selected is never color-only: aria-pressed styles the chip and a check icon
+// joins the label.
+function FilterChip({
+  pressed,
+  label,
+  onClick,
+}: {
+  pressed: boolean;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <Button
+      type="button"
+      variant="chip"
+      aria-pressed={pressed}
+      className="min-h-touch-target px-4"
+      onClick={onClick}
+    >
+      {pressed ? <Check aria-hidden="true" className="size-4" /> : null}
+      {label}
+    </Button>
+  );
 }
 
 export function DomainFilter({
@@ -61,8 +79,8 @@ export function DomainFilter({
   }
 
   return (
-    <div className="mt-3">
-      <p className="text-overline text-muted-foreground">
+    <div className="mt-2 md:mt-3">
+      <p className="text-caption text-muted-foreground max-md:sr-only">
         {CITIZEN_DOMAINS.overline}
       </p>
       {domains.status === "error" ? (
@@ -83,34 +101,25 @@ export function DomainFilter({
         <div
           role="group"
           aria-label={CITIZEN_DOMAINS.groupLabel}
-          className="mt-1 flex flex-wrap gap-2"
+          className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:mx-0 md:mt-1 md:flex-wrap md:overflow-visible md:px-0 md:py-0"
           onKeyDown={handleKeyDown}
         >
-          <button
-            type="button"
-            aria-pressed={selected === null}
-            className={chipClass(selected === null)}
+          <FilterChip
+            pressed={selected === null}
+            label={CITIZEN_DOMAINS.all}
             onClick={() => onChange(null)}
-          >
-            {CITIZEN_DOMAINS.all}
-          </button>
+          />
           {domains.domains.map((option) => (
-            <button
+            <FilterChip
               key={option.value}
-              type="button"
-              aria-pressed={selected === option.value}
-              className={chipClass(selected === option.value)}
+              pressed={selected === option.value}
+              label={option.label}
               onClick={() => onChange(option.value)}
-            >
-              {option.label}
-            </button>
+            />
           ))}
         </div>
       ) : (
-        <div
-          aria-hidden="true"
-          className="mt-1 h-11 w-24 animate-pulse rounded-full bg-surface-muted"
-        />
+        <Skeleton className="mt-1 h-11 w-24" />
       )}
     </div>
   );

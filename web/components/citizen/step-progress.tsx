@@ -1,5 +1,6 @@
 import { Check, Circle, Clock, LoaderCircle } from "lucide-react";
 
+import { Skeleton } from "@/components/ui/skeleton";
 import type { RetrievedArticle } from "@/lib/api-types";
 import { CITIZEN_ASK } from "@/lib/strings";
 
@@ -74,7 +75,7 @@ export function StepProgress({ phase, retrieved }: StepProgressProps) {
             {retrieved.map((article) => (
               <li
                 key={article.chunk_id}
-                className="rounded-sm bg-primary-tint px-2 py-1 text-caption-strong text-primary"
+                className="rounded-sm bg-primary-tint px-2 py-1 text-caption font-semibold text-primary"
               >
                 {article.title}
               </li>
@@ -83,8 +84,8 @@ export function StepProgress({ phase, retrieved }: StepProgressProps) {
         </div>
       ) : null}
       <div aria-hidden="true" className="mt-3 flex flex-col gap-2">
-        <div className="h-3 w-2/3 animate-pulse rounded-sm bg-surface-muted motion-reduce:animate-none" />
-        <div className="h-3 w-1/2 animate-pulse rounded-sm bg-surface-muted motion-reduce:animate-none" />
+        <Skeleton className="h-3 w-2/3" />
+        <Skeleton className="h-3 w-1/2" />
       </div>
     </div>
   );

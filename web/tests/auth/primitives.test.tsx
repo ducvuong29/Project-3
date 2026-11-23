@@ -29,7 +29,7 @@ describe("conformance classes (DESIGN Components)", () => {
     );
     expect(screen.getByLabelText(/^Email/)).toHaveClass(
       "min-h-touch-target",
-      "rounded-md",
+      "rounded-control",
       "border",
       "border-border-strong",
       "bg-surface",

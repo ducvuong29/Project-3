@@ -162,7 +162,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
           className="min-h-touch-target"
           aria-disabled={pending ? "true" : undefined}
         >
-          {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+          {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
           {ACCOUNT.savePassword}
         </Button>
         <Button

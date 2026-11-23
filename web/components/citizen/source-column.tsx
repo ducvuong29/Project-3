@@ -24,7 +24,7 @@ export function SourceColumn({
           headingId="source-column-heading"
         />
       ) : (
-        <p className="rounded-lg border border-dashed border-divider p-6 text-body-sm text-muted-foreground">
+        <p className="rounded-2xl border border-dashed border-divider p-6 text-body-sm text-muted-foreground">
           {SOURCE_VIEWER.empty}
         </p>
       )}

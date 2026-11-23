@@ -6,6 +6,16 @@ import type {
 } from "@/lib/api-types";
 import { ANSWER_CARD, TRUST_LEGEND } from "@/lib/strings";
 
+// What the answer card reads from a claim or gap. A live stream event and a
+// stored message (reopened conversation) both satisfy it.
+export type DisplayClaim = Pick<
+  AskEventClaim,
+  "claim_id" | "part_id" | "text" | "verdict" | "kind" | "citations"
+>;
+export type DisplayGap = Pick<AskEventGap, "kind" | "text"> & {
+  part_id?: string | null;
+};
+
 export type TrustVariant = "fully" | "partial" | "refused";
 
 const TONE_VARIANT: Record<string, TrustVariant> = {
@@ -33,7 +43,7 @@ export function trustVariant(
 }
 
 // N in the status line: distinct cited Articles across all claims (no contract field).
-export function citedArticleCount(claims: AskEventClaim[]): number {
+export function citedArticleCount(claims: DisplayClaim[]): number {
   const keys = new Set<string>();
   for (const claim of claims) {
     for (const citation of claim.citations) {
@@ -46,7 +56,7 @@ export function citedArticleCount(claims: AskEventClaim[]): number {
 export function statusLine(
   counts: StatusCounts | null,
   variant: TrustVariant,
-  claims: AskEventClaim[],
+  claims: DisplayClaim[],
 ): string | null {
   if (!counts) return null;
   if (variant === "refused") {
@@ -66,13 +76,13 @@ export function statusLine(
 export type ClaimRun = {
   partId: string;
   title: string | null;
-  claims: AskEventClaim[];
+  claims: DisplayClaim[];
 };
 
 // Consecutive runs by part_id in stream order. Returns null unless at least
 // two distinct parts appear, in which case claims stay plain paragraphs.
 export function groupRuns(
-  claims: AskEventClaim[],
+  claims: DisplayClaim[],
   parts: AskEventParts["parts"],
 ): ClaimRun[] | null {
   if (new Set(claims.map((claim) => claim.part_id)).size < 2) return null;
@@ -93,10 +103,10 @@ export function groupRuns(
   return runs;
 }
 
-export function isCountingGap(gap: AskEventGap): boolean {
+export function isCountingGap(gap: DisplayGap): boolean {
   return gap.kind === "part_not_found" || gap.kind === "claim_dropped";
 }
 
-export function isNoteGap(gap: AskEventGap): boolean {
+export function isNoteGap(gap: DisplayGap): boolean {
   return gap.kind === "domain_limited" || gap.kind === "pages_unindexed";
 }

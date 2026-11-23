@@ -42,14 +42,14 @@ export default async function AccountPage() {
       <h1 className="text-display">{ACCOUNT.title}</h1>
       <Card data-testid="account-panel" className="gap-8 rounded-2xl border-border bg-surface p-6">
         <section aria-labelledby="email-heading" className="flex flex-col gap-2">
-          <h2 id="email-heading" className="text-lg font-semibold">
+          <h2 id="email-heading" className="text-body font-semibold">
             {ACCOUNT.emailHeading}
           </h2>
           <p className="text-body-sm break-all">{email}</p>
           <p className="text-caption text-muted-foreground">{ACCOUNT.emailHelper}</p>
         </section>
         <section aria-labelledby="password-heading" className="flex flex-col gap-4">
-          <h2 id="password-heading" className="text-lg font-semibold">
+          <h2 id="password-heading" className="text-body font-semibold">
             {ACCOUNT.passwordHeading}
           </h2>
           <ChangePasswordForm email={email} />

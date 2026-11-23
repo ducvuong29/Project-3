@@ -5,7 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { RegisterForm } from "@/app/auth/register/register-form";
-import { APP_NAME } from "@/lib/app";
 import { REGISTER_ERRORS } from "@/lib/auth/strings";
 
 const { signUp, push, getSupabase } = vi.hoisted(() => {
@@ -44,7 +43,7 @@ beforeEach(() => {
 describe("G1 render", () => {
   it("shows brand, heading, labelled fields, toggle, button, link and disclaimer", () => {
     render(<RegisterForm />);
-    expect(screen.getByText(APP_NAME).tagName).toBe("P");
+    expect(screen.getByRole("link", { name: "Căn Cứ" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("heading", { level: 1, name: "Đăng ký" })).toBeInTheDocument();
     expect(screen.getByText("Tạo tài khoản để lưu lịch sử và hỏi tiếp.")).toBeInTheDocument();
 
@@ -242,13 +241,13 @@ describe("G1 behaviour", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(REGISTER_ERRORS.network);
   });
 
-  it("Rate limited: status 429 shows the generic alert, no push, nothing stored", async () => {
+  it("Rate limited: status 429 shows the rate-limit alert, no push, nothing stored", async () => {
     signUp.mockResolvedValue({ data: {}, error: { name: "AuthApiError", status: 429 } });
     const user = userEvent.setup();
     render(<RegisterForm />);
     await fill(user, "lan@mail.vn", "12345678", "12345678");
     await user.click(submit());
-    expect(screen.getByRole("alert")).toHaveTextContent(REGISTER_ERRORS.generic);
+    expect(screen.getByRole("alert")).toHaveTextContent(REGISTER_ERRORS.rateLimit);
     expect(push).not.toHaveBeenCalled();
     expect(window.sessionStorage.getItem("auth.pendingEmail")).toBeNull();
   });

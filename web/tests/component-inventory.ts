@@ -14,7 +14,13 @@ const C = "components/citizen/";
 export const INVENTORY: Record<string, InventoryEntry> = {
   "page-header": { files: [`${C}page-header.tsx`] },
   "domain-filter": { files: [`${C}domain-filter.tsx`] },
-  "sample-question-button": { files: [`${C}sample-question-button.tsx`] },
+  "sample-question-button": {
+    files: [`${C}sample-question-button.tsx`],
+    exceptions: {
+      "border-strong":
+        "Owner decision 2026-11-23: text buttons carry no border-strong outline; they use the <Button> outline variant.",
+    },
+  },
   "question-composer": { files: [`${C}question-composer.tsx`] },
   "user-bubble": { files: [`${C}user-bubble.tsx`] },
   "answer-card": { files: [`${C}answer-card.tsx`] },

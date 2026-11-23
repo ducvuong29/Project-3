@@ -8,7 +8,7 @@ import "./globals.css";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
   preload: true,
   variable: "--font-be-vietnam-pro",
@@ -23,7 +23,7 @@ const notoSerif = Noto_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Vietnamese Legal RAG",
+  title: CITIZEN_HEADER.brand,
   description: CITIZEN_HEADER.tagline,
 };
 

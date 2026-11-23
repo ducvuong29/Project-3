@@ -15,7 +15,7 @@ export function SampleQuestionButton({
     <Button
       type="button"
       variant="outline"
-      className="h-auto min-h-12 w-full justify-start whitespace-normal border-border-strong px-4 py-3 text-left text-body"
+      className="h-auto min-h-12 w-full justify-start whitespace-normal px-4 py-3 text-left text-body font-normal"
       onClick={() => onSelect(question)}
     >
       {question}

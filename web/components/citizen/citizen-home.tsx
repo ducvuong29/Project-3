@@ -1,5 +1,6 @@
 "use client";
 
+import { SquarePen } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -11,27 +12,36 @@ import { FailureTurn } from "@/components/citizen/failure-turn";
 import { LegendDialog } from "@/components/citizen/legend-dialog";
 import { PageHeader } from "@/components/citizen/page-header";
 import { PlainTurn } from "@/components/citizen/plain-turn";
+import { ReopenNotice } from "@/components/citizen/reopen-notice";
 import { QuestionComposer } from "@/components/citizen/question-composer";
 import { SourceColumn } from "@/components/citizen/source-column";
 import { SourceDialog } from "@/components/citizen/source-dialog";
 import { StepProgress } from "@/components/citizen/step-progress";
 import { UserBubble } from "@/components/citizen/user-bubble";
+import { Button } from "@/components/ui/button";
 import type { Citation } from "@/lib/api-types";
 import { modeOf, useSourceLayout } from "@/lib/citizen/use-media";
 import { useAsk } from "@/lib/citizen/use-ask";
+import { useReopen } from "@/lib/citizen/use-reopen";
 import { useDomains } from "@/lib/citizen/domains";
 import { clampQuestion } from "@/lib/citizen/limits";
 import { detectSmallTalk, type SmallTalkIntent } from "@/lib/citizen/small-talk";
 import { clearDraft, readDraft, writeDraft } from "@/lib/auth/draft";
 import { ROUTES } from "@/lib/auth/strings";
-import { CITIZEN_HOME, SMALL_TALK } from "@/lib/strings";
+import { CITIZEN_HISTORY, CITIZEN_HOME, SMALL_TALK } from "@/lib/strings";
 
 type CitizenHomeProps = {
   signedIn: boolean;
   forbidden: boolean;
+  // `?c=<id>` from the URL: the stored conversation to reopen.
+  initialConversationId?: string | null;
 };
 
-export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
+export function CitizenHome({
+  signedIn,
+  forbidden,
+  initialConversationId = null,
+}: CitizenHomeProps) {
   const router = useRouter();
   const domains = useDomains();
   const [question, setQuestion] = useState("");
@@ -64,6 +74,27 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     },
   });
 
+  const reopen = useReopen({
+    conversationId: signedIn ? initialConversationId : null,
+    onLoaded: ask.hydrate,
+    onUnauthorized: () => router.push(`${ROUTES.login}?reason=expired`),
+  });
+  const reopening = reopen.state.status === "loading";
+  const reopenFailed =
+    reopen.state.status === "notfound" || reopen.state.status === "error";
+  const inThread =
+    ask.turns.length > 0 || reopen.state.status !== "idle";
+
+  // The URL follows the active conversation so a reload reopens it. Native
+  // replaceState syncs with the Next router and neither scrolls nor re-renders
+  // the server page.
+  useEffect(() => {
+    if (!ask.conversationId) return;
+    const target = `${ROUTES.home}?c=${ask.conversationId}`;
+    if (window.location.pathname + window.location.search === target) return;
+    window.history.replaceState(null, "", target);
+  }, [ask.conversationId]);
+
   // Returning from login restores the held question exactly once; nothing is
   // sent automatically.
   useEffect(() => {
@@ -84,6 +115,26 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     const active = document.activeElement;
     if (!active || active === document.body) textareaRef.current?.focus();
   }, [retryOpened]);
+
+  // A new answer, failure or reply scrolls into view. Focus stays where it is
+  // (the composer); smooth scrolling is off under reduced motion.
+  const lastTurn = ask.turns.at(-1);
+  const lastTurnId = lastTurn?.id ?? null;
+  const lastTurnKind = lastTurn?.kind ?? null;
+  useEffect(() => {
+    if (lastTurnId === null || lastTurnKind === "user") return;
+    const node = document.querySelector<HTMLElement>(
+      `[data-turn-id="${lastTurnId}"]`,
+    );
+    if (!node || typeof node.scrollIntoView !== "function") return;
+    const reduce =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollIntoView({
+      block: lastTurnKind === "text" ? "nearest" : "start",
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, [lastTurnId, lastTurnKind]);
 
   // Crossing 1024 or 1280 closes an open dialog without moving focus; the
   // selection then shows in the column when it is visible. The first
@@ -120,8 +171,9 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     selectedKey: source?.key ?? null,
     onOpenSource: openSource,
   };
-  const showColumn =
-    mode === "column" && ask.turns.some((turn) => turn.kind === "answer");
+  // At >= 1280 the source column is reserved from the first paint, so the
+  // layout does not jump when the first answer arrives.
+  const showColumn = mode === "column";
 
   function openHelp(trigger: HTMLElement) {
     setHelpTrigger(trigger);
@@ -158,7 +210,15 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
     return null;
   }
 
+  function handleNewConversation() {
+    reopen.dismiss();
+    ask.reset();
+    window.history.replaceState(null, "", ROUTES.home);
+    textareaRef.current?.focus();
+  }
+
   function handleSubmit() {
+    if (reopening) return;
     const sent = clampQuestion(question).trim();
     if (!sent) {
       // An empty press never sends, but a busy turn still re-announces.
@@ -206,34 +266,52 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
         onDomainChange={setDomain}
         onHelp={openHelp}
       />
-      <div
-        className={`flex flex-1 flex-col ${
-          showColumn
-            ? "min-[1280px]:grid min-[1280px]:grid-cols-[minmax(0,720px)_minmax(380px,520px)] min-[1280px]:justify-center min-[1280px]:gap-x-6"
-            : ""
-        }`}
-      >
+      <div className="flex flex-1 flex-col min-[1280px]:mx-auto min-[1280px]:w-full min-[1280px]:max-w-content min-[1280px]:grid-cols-[minmax(0,720px)_minmax(380px,520px)] min-[1280px]:gap-x-6 min-[1280px]:px-6 min-[1280px]:grid">
         <div className="flex min-w-0 flex-1 flex-col">
-          <main id="main" tabIndex={-1} className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6">
+          <main
+            id="main"
+            tabIndex={-1}
+            className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6 md:px-6 xl:max-w-none xl:px-0"
+          >
             {forbidden ? <PermissionNotice /> : null}
-            {ask.status ? (
-              <p role="status" className="text-body-sm text-muted-foreground">
-                {ask.status}
-              </p>
-            ) : null}
-            {ask.turns.length === 0 ? (
+            {!inThread ? (
               <EmptyState forbidden={forbidden} onSample={handleSample} />
             ) : (
               <section className="flex flex-col gap-4">
-                <h1
-                  className="text-display text-foreground"
-                  tabIndex={forbidden ? -1 : undefined}
-                >
-                  {CITIZEN_HOME.heading}
-                </h1>
+                <div className="flex items-start justify-between gap-4">
+                  <h1
+                    className="text-display text-foreground"
+                    tabIndex={forbidden ? -1 : undefined}
+                  >
+                    {CITIZEN_HOME.heading}
+                  </h1>
+                  {signedIn ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="min-h-touch-target shrink-0"
+                      onClick={handleNewConversation}
+                    >
+                      <SquarePen aria-hidden="true" />
+                      {CITIZEN_HISTORY.newConversation}
+                    </Button>
+                  ) : null}
+                </div>
+                {reopen.state.status === "ready" && reopen.state.truncated ? (
+                  <p className="text-caption text-muted-foreground">
+                    {CITIZEN_HISTORY.truncated}
+                  </p>
+                ) : null}
+                {reopening || reopenFailed ? (
+                  <ReopenNotice
+                    state={reopen.state}
+                    onRetry={reopen.retry}
+                    onNew={handleNewConversation}
+                  />
+                ) : null}
                 <div className="flex flex-col gap-4">
                   {ask.turns.map((turn, index) => (
-                    <div key={turn.id}>
+                    <div key={turn.id} data-turn-id={turn.id}>
                       {turn.kind === "user" ? (
                         <UserBubble text={turn.text} />
                       ) : turn.kind === "answer" ? (
@@ -250,6 +328,7 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
                           cause={turn.cause}
                           canRetry={index === ask.turns.length - 1}
                           busy={ask.busy}
+                          restored={turn.restored}
                           onRetry={handleRetry}
                         />
                       )}
@@ -268,7 +347,8 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
             onChange={setQuestion}
             onGuestIntent={() => startGuestIntent("")}
             onSubmit={handleSubmit}
-            busy={ask.busy}
+            busy={ask.busy || reopening}
+            error={ask.status}
             textareaRef={textareaRef}
           />
         </div>

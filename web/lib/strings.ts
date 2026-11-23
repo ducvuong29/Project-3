@@ -15,6 +15,7 @@ export const ADMIN_SHELL = {
   navLabel: "Quản trị",
   documents: "Văn bản trong kho",
   upload: "Tải văn bản lên",
+  openCitizen: "Mở trang hỏi đáp",
 } as const;
 
 export const ADMIN_PAGES = {
@@ -23,7 +24,7 @@ export const ADMIN_PAGES = {
 } as const;
 
 export const SOURCE_VIEWER = {
-  overline: "NGUỒN ĐANG XEM",
+  overline: "Nguồn đang xem",
   regionLabel: "Nguồn được trích",
   empty: "Chọn một trích dẫn để xem nguồn.",
   close: "Đóng",
@@ -81,6 +82,7 @@ export const ADMIN_DOCUMENTS = {
   retry: "Thử lại",
   deleteName: (title: string) => `Xóa văn bản ${title}`,
   deleteDisabled: "Văn bản đang được xử lý, chưa thể xóa.",
+  deleteBlockedHint: "Chưa xóa được khi đang xử lý",
   deleteTitle: (title: string) => `Xóa văn bản “${title}”?`,
   deleteBody:
     "Văn bản sẽ bị xóa khỏi kho và không còn được dùng để trả lời. Không thể hoàn tác.",
@@ -149,6 +151,10 @@ export const UPLOAD = {
     `Kho đã có văn bản “${title}”. Thay thế văn bản cũ bằng tệp này?`,
   cancel: "Hủy",
   confirmReplace: "Thay thế",
+  uploading: "Đang tải tệp lên",
+  uploadingLabel: "Tiến độ tải tệp lên",
+  uploadAnother: "Tải văn bản khác",
+  viewInStore: "Xem trong kho",
 } as const;
 
 export const UPLOAD_ERRORS = {
@@ -181,6 +187,11 @@ export const UPLOAD_ALERTS = {
   storageFull:
     "Kho văn bản đã đầy. Hãy xóa bớt văn bản trước khi tải lên.",
   generic: "Chưa gửi được văn bản. Thử lại.",
+  // Admin upload page: the citizen copy above talks about a question.
+  uploadNetwork:
+    "Mất kết nối mạng nên chưa gửi được văn bản. Thông tin đã nhập vẫn được giữ; kiểm tra kết nối rồi bấm Lưu và xử lý lại.",
+  pollNetwork:
+    "Mất kết nối mạng khi theo dõi tiến trình xử lý. Hệ thống sẽ tự thử lại.",
 } as const;
 
 // Citizen shell (surface A): header, empty state, composer and trust legend.
@@ -237,7 +248,7 @@ export const SMALL_TALK = {
       ? `Mình đang tra cứu được các lĩnh vực: ${labels.join(", ")}. ${SMALL_TALK_DOMAINS_HINT}`
       : `Danh sách lĩnh vực mình tra cứu được nằm ở thanh phía trên. ${SMALL_TALK_DOMAINS_HINT}`,
   advice:
-    "Câu trả lời của mình là thông tin pháp luật để tham khảo, không phải tư vấn pháp lý. Mỗi ý đều kèm điều luật và nhãn ✅ Đủ căn cứ, ⚠️ Một phần hoặc ❌ Không đủ căn cứ để bạn tự kiểm tra. Với việc quan trọng như kiện tụng, ký hợp đồng hay chia tài sản, hãy hỏi luật sư hoặc cơ quan có thẩm quyền.",
+    "Câu trả lời của mình là thông tin pháp luật để tham khảo, không phải tư vấn pháp lý. Mỗi ý đều kèm điều luật và nhãn Đủ căn cứ, Một phần hoặc Không đủ căn cứ để bạn tự kiểm tra. Với việc quan trọng như kiện tụng, ký hợp đồng hay chia tài sản, hãy hỏi luật sư hoặc cơ quan có thẩm quyền.",
   howto:
     "Hãy kể tình huống cụ thể: ai, việc gì, xảy ra khi nào. Ví dụ:\n• “Ly hôn thì con 5 tuổi ở với ai?”\n• “Bố mất không để lại di chúc thì tài sản chia thế nào?”\nCâu hỏi càng rõ thì điều luật tìm được càng sát.",
 } as const;
@@ -257,6 +268,7 @@ export const CITIZEN_COMPOSER = {
   // FR-23a; inline and persistent above the composer while signed in.
   dataNotice:
     "Câu hỏi được xử lý qua một số dịch vụ bên thứ ba ngoài Việt Nam và được lưu lại để đánh giá chất lượng. Đừng nhập thông tin cá nhân của người khác.",
+  hint: "Enter để gửi, Shift+Enter để xuống dòng",
   disclaimer: "Thông tin pháp luật, không phải tư vấn pháp lý.",
 } as const;
 
@@ -283,32 +295,47 @@ export const CITIZEN_ASK = {
     generation_failed: "Không tạo được câu trả lời.",
     corpus_mismatch: "Kho văn bản vừa thay đổi trong lúc trả lời.",
   },
+  announceNew: "Đã bắt đầu cuộc trò chuyện mới.",
+  announceOpened: "Đã mở lại cuộc trò chuyện.",
   sendFailed: "Chưa gửi được câu hỏi. Thử lại.",
   offline: UPLOAD_ALERTS.network,
   userBubbleLabel: "Câu hỏi của bạn",
 } as const;
 
+// Reopening a stored conversation (/?c=<id>) and starting a fresh one.
+export const CITIZEN_HISTORY = {
+  newConversation: "Cuộc trò chuyện mới",
+  loading: "Đang mở cuộc trò chuyện",
+  retry: "Thử lại",
+  openAccount: "Xem lịch sử trò chuyện",
+  notFoundTitle: "Không mở được cuộc trò chuyện này",
+  notFound:
+    "Cuộc trò chuyện không còn hoặc không thuộc tài khoản của bạn. Bạn có thể bắt đầu cuộc trò chuyện mới hoặc chọn lại từ lịch sử.",
+  errorTitle: "Chưa mở được cuộc trò chuyện",
+  error: "Kiểm tra kết nối rồi thử lại. Cuộc trò chuyện của bạn vẫn được lưu.",
+  // Pages beyond the cap are not loaded; the thread says so instead of hiding it.
+  truncated: "Chỉ hiển thị phần đầu của cuộc trò chuyện dài này.",
+} as const;
+
 export const TRUST_LEGEND = {
   heading: "Cách đọc nhãn ở đầu mỗi câu trả lời",
   close: "Đóng",
+  moreHeading: "Lưu ý thêm",
   meaning:
     "Đủ căn cứ nghĩa là mọi ý trong câu trả lời đều có điều luật được trích làm căn cứ. Nhãn này không có nghĩa là câu trả lời đúng cho mọi trường hợp của bạn.",
   rows: [
     {
       tone: "ok",
-      glyph: "✅",
       label: "Đủ căn cứ",
       text: "mọi ý đều có trong điều luật được trích.",
     },
     {
       tone: "warn",
-      glyph: "⚠️",
       label: "Một phần",
       text: "có phần chưa tìm thấy căn cứ, được nêu rõ.",
     },
     {
       tone: "refuse",
-      glyph: "❌",
       label: "Không đủ căn cứ",
       text: "hệ thống không đoán, chỉ gợi ý nên hỏi ở đâu.",
     },
@@ -329,6 +356,9 @@ export function formatDataDate(value: string): string {
 // verbatim elsewhere; only these fixed strings live in the UI.
 export const ANSWER_CARD = {
   helpLabel: "Nhãn này nghĩa là gì?",
+  // EXPERIENCE.md scope note, placed beside the label (grounded and partial).
+  scopeNote:
+    "Nhãn nghĩa là tìm thấy văn bản được trích dẫn, không bảo đảm kết luận pháp lý đúng cho trường hợp của bạn.",
   exceptionHeading: "Ngoại lệ cần lưu ý",
   gapHeading: "Chưa tìm thấy căn cứ",
   corpusSummary: "Hệ thống đã tra những văn bản nào?",

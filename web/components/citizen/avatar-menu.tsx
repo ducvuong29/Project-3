@@ -4,6 +4,7 @@ import { LogOut, UserRound } from "lucide-react";
 import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
 
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/strings";
 import { useSignOut } from "@/lib/auth/use-sign-out";
 import { CITIZEN_HEADER } from "@/lib/strings";
@@ -14,13 +15,15 @@ export function AvatarMenu() {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="icon"
           aria-label={CITIZEN_HEADER.accountMenu}
-          className="flex size-11 min-h-touch-target min-w-touch-target items-center justify-center rounded-full border border-border-strong bg-surface text-foreground"
+          className="min-h-touch-target min-w-touch-target"
         >
           <UserRound aria-hidden="true" className="size-5" />
-        </button>
+        </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content

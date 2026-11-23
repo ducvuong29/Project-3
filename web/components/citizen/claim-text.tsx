@@ -1,5 +1,6 @@
 import { CitationChip } from "@/components/citizen/citation-chip";
-import type { AskEventClaim, Citation } from "@/lib/api-types";
+import type { Citation } from "@/lib/api-types";
+import type { DisplayClaim } from "@/lib/citizen/answer";
 import { isExpiredToday } from "@/lib/citizen/source";
 import type { SourceMode } from "@/lib/citizen/use-media";
 
@@ -14,7 +15,7 @@ export function ClaimText({
   source,
   turnId,
 }: {
-  claim: AskEventClaim;
+  claim: DisplayClaim;
   source: SourceBinding;
   turnId: number;
 }) {

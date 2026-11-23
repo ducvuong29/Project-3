@@ -70,7 +70,7 @@ export function ConfirmDialog({
         if (outside) onCancel();
       }}
     >
-      <h2 id="confirm-title" className="text-title-md">
+      <h2 id="confirm-title" className="text-title">
         {title}
       </h2>
       <p id="confirm-body" className="mt-2 text-body-sm text-muted-foreground">

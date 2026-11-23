@@ -59,7 +59,7 @@ export function AnswerCard({ turnId, data, onHelp, source }: AnswerCardProps) {
                   className="flex flex-col gap-2"
                 >
                   {run.title ? (
-                    <h3 className="text-title-xs break-words text-foreground">
+                    <h3 className="text-body-sm font-semibold break-words text-foreground">
                       {run.title}
                     </h3>
                   ) : null}
@@ -108,17 +108,12 @@ export function AnswerCard({ turnId, data, onHelp, source }: AnswerCardProps) {
             <CorpusDisclosure documents={documents} />
           ) : null}
         </div>
-        <footer className="flex flex-col gap-1 border-t border-border px-4 py-3 text-caption text-muted-foreground">
+        <footer className="border-t border-border px-4 py-3 text-caption text-muted-foreground">
           <p>
-            {exceptionClaims.length > 0
+            {exceptionClaims.length > 0 || notes.length > 0
               ? ANSWER_CARD.disclaimerExtended
               : CITIZEN_COMPOSER.disclaimer}
           </p>
-          <ul className="list-disc pl-4">
-            {ANSWER_CARD.reminders.map((reminder) => (
-              <li key={reminder}>{reminder}</li>
-            ))}
-          </ul>
         </footer>
       </article>
     </div>

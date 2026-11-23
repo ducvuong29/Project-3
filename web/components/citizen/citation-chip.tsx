@@ -1,3 +1,6 @@
+import { Check } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 import type { Citation } from "@/lib/api-types";
 import { chipAccessibleName } from "@/lib/citizen/source";
 import type { SourceMode } from "@/lib/citizen/use-media";
@@ -23,24 +26,23 @@ export function CitationChip({
 }: CitationChipProps) {
   const pressed = mode === "column" && selected;
   return (
-    <button
+    <Button
       type="button"
+      variant="chip"
+      size="xs"
       aria-label={chipAccessibleName(citation, expired)}
       aria-pressed={mode === "column" ? pressed : undefined}
       aria-haspopup={mode === "dialog" ? "dialog" : undefined}
       onClick={(event) => onOpen(event.currentTarget)}
-      className={`m-1 inline-flex min-h-7 min-w-6 cursor-pointer flex-wrap items-center gap-x-1.5 rounded-sm border px-2 text-left text-caption-strong break-words text-primary ${
-        pressed
-          ? "border-[1.5px] border-primary bg-primary-tint-strong font-bold"
-          : "border-border-strong bg-primary-tint"
-      }`}
+      className="m-1 h-auto min-h-7 min-w-6 flex-wrap whitespace-normal px-2 text-left font-medium break-words"
     >
+      {pressed ? <Check aria-hidden="true" className="size-3" /> : null}
       <span>{citation.display}</span>
       {expired ? (
-        <span className="text-muted-foreground">
+        <span className="font-normal text-muted-foreground">
           {SOURCE_VIEWER.effective.expired}
         </span>
       ) : null}
-    </button>
+    </Button>
   );
 }

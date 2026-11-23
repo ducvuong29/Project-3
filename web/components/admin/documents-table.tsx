@@ -7,6 +7,7 @@ import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { StatusBadge } from "@/components/admin/status-badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import { AlertMessage } from "@/components/auth/alert-message";
 import { Button } from "@/components/ui/button";
 import {
@@ -82,8 +83,10 @@ function DeleteButton({
       <Button
         type="button"
         variant="outline"
-        className="h-touch-target w-touch-target min-h-touch-target shrink-0 p-0"
+        size="icon"
+        className="shrink-0 aria-disabled:border-dashed aria-disabled:text-muted-foreground aria-disabled:hover:bg-surface aria-disabled:active:bg-surface"
         aria-label={ADMIN_DOCUMENTS.deleteName(doc.title_vi)}
+        title={description ?? undefined}
         aria-disabled={description ? true : undefined}
         aria-describedby={descriptionId}
         onClick={(event) => {
@@ -151,7 +154,7 @@ function DocumentsTableMarkup({
       >
         <table className="w-full min-w-[820px] border-collapse text-body-sm">
           <caption className="sr-only">{ADMIN_DOCUMENTS.caption}</caption>
-          <thead className="bg-surface-muted text-caption-strong text-muted-foreground">
+          <thead className="bg-surface-muted text-caption font-semibold text-muted-foreground">
             <tr>
               <th scope="col" className="px-4 py-3 text-left">
                 {ADMIN_DOCUMENTS.columns.document}
@@ -250,9 +253,17 @@ function DocumentCard({
     <div className="rounded-2xl border border-border bg-surface p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-title-sm break-words">{doc.title_vi}</p>
+          <p className="text-body font-semibold break-words">{doc.title_vi}</p>
           <Unindexed pages={doc.pages_unindexed} />
           <SearchCheck check={doc.search_check} />
+          {description ? (
+            <p
+              aria-hidden="true"
+              className="mt-1 text-caption text-muted-foreground"
+            >
+              {ADMIN_DOCUMENTS.deleteBlockedHint}
+            </p>
+          ) : null}
         </div>
         <DeleteButton
           doc={doc}
@@ -501,11 +512,7 @@ export function DocumentsTable() {
         >
           <span className="sr-only">{ADMIN_DOCUMENTS.loading}</span>
           {[0, 1, 2].map((index) => (
-            <div
-              key={index}
-              aria-hidden="true"
-              className="h-14 rounded-lg bg-surface-muted"
-            />
+            <Skeleton key={index} className="h-14 rounded-lg" />
           ))}
         </div>
       ) : state === "error" ? (

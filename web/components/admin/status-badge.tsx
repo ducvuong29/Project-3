@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 // DESIGN status-badge: one variant set for effective, processing and
 // search-check badges. Always text, never a bare dot.
 const statusBadgeVariants = cva(
-  "inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-caption-strong",
+  "inline-flex max-w-full items-center gap-1 rounded-full px-2 py-0.5 text-caption font-semibold",
   {
     variants: {
       tone: {

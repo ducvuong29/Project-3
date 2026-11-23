@@ -172,7 +172,12 @@ describe("history section", () => {
     expect(screen.getAllByText("02/11/2026")).toHaveLength(2);
     expect(screen.getByRole("button", { name: deleteName(ROW_A.title) })).toBeInTheDocument();
     expect(screen.queryByText("Xóa tài khoản")).toBeNull();
-    expect(screen.queryByRole("link")).toBeNull();
+    // Each row opens its conversation on the citizen home.
+    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      `/?c=${ROW_A.conversation_id}`,
+      `/?c=${ROW_B.conversation_id}`,
+    ]);
+    expect(screen.getByRole("link", { name: /Ly hôn đơn phương/ })).toBeInTheDocument();
   });
 
   it("empty history: empty state and no delete-all", async () => {

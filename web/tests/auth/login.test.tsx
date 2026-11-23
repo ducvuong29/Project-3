@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 import { AuthRetryableFetchError } from "@supabase/supabase-js";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LoginForm } from "@/app/auth/login/login-form";
+import { LOGIN_ALERTS } from "@/lib/auth/strings";
 
 const { signInWithPassword, getClaims, resend, getSupabase, replace, push, refresh, query } =
   vi.hoisted(() => {
@@ -92,7 +93,7 @@ describe("G3 render", () => {
       "href",
       "/auth/forgot-password",
     );
-    expect(screen.getByRole("link", { name: "Chưa có tài khoản? Đăng ký" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Đăng ký" })).toHaveAttribute(
       "href",
       "/auth/register",
     );
@@ -203,17 +204,13 @@ describe("G3 login outcomes", () => {
     expect(window.sessionStorage.getItem("auth.draft")).toBe(JSON.stringify(DRAFT));
   });
 
-  it("network errors show the focused network alert (retryable, throw, 429)", async () => {
+  it("network errors show the focused network alert (retryable, throw)", async () => {
     const failures = [
       () => signInWithPassword.mockResolvedValue({
         data: {},
         error: new AuthRetryableFetchError("offline", 0),
       }),
       () => signInWithPassword.mockRejectedValue(new TypeError("fetch failed")),
-      () => signInWithPassword.mockResolvedValue({
-        data: {},
-        error: { name: "AuthApiError", status: 429, code: "over_request_rate_limit" },
-      }),
     ];
     for (const arrange of failures) {
       arrange();
@@ -225,6 +222,23 @@ describe("G3 login outcomes", () => {
       expect(email()).toHaveValue("Lan@Mail.vn");
       view.unmount();
     }
+  });
+
+  it("429 shows a rate-limit alert with a reset link, not the offline message", async () => {
+    signInWithPassword.mockResolvedValue({
+      data: {},
+      error: { name: "AuthApiError", status: 429, code: "over_request_rate_limit" },
+    });
+    const { user } = await setup();
+    await login(user);
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent(LOGIN_ALERTS.rateLimit);
+    expect(alert).not.toHaveTextContent("Không kết nối được");
+    expect(alert).toHaveFocus();
+    expect(within(alert).getByRole("link", { name: "Quên mật khẩu?" })).toHaveAttribute(
+      "href",
+      "/auth/forgot-password",
+    );
   });
 
   it("invalid input: field errors, focus the first, no call", async () => {

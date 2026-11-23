@@ -2,11 +2,13 @@
 
 import { Check, CircleAlert } from "lucide-react";
 
+import { StatusBadge } from "@/components/admin/status-badge";
 import { AlertMessage } from "@/components/auth/alert-message";
 import { Button } from "@/components/ui/button";
 import type { JobStatusResponse } from "@/lib/api-types";
 import { FILE_ERRORS, UPLOAD } from "@/lib/strings";
 import { cn } from "@/lib/utils";
+import type { ReactNode } from "react";
 
 const STAGE_INDEX: Record<string, number> = {
   fetch: 0,
@@ -75,6 +77,8 @@ type IngestProgressProps = {
   pagesUnindexed: number | null;
   onRetry: () => void;
   retryDisabled: boolean;
+  // Next steps shown once the job is done (view the document, upload another).
+  doneActions?: ReactNode;
 };
 
 export function IngestProgress({
@@ -83,6 +87,7 @@ export function IngestProgress({
   pagesUnindexed,
   onRetry,
   retryDisabled,
+  doneActions,
 }: IngestProgressProps) {
   const current = stageIndexFor(job.state, job.stage);
   const value = progressFor(job.state, job.stage);
@@ -98,14 +103,14 @@ export function IngestProgress({
       className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="ingest-title" className="text-title-sm">
+        <h2 id="ingest-title" className="text-body font-semibold">
           {UPLOAD.progressLabel}
         </h2>
         {done ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-ok-tint px-2 py-1 text-caption-strong text-ok">
+          <StatusBadge tone="ready">
             <Check aria-hidden="true" className="size-3.5" />
             {UPLOAD.ready}
-          </span>
+          </StatusBadge>
         ) : null}
       </div>
 
@@ -171,12 +176,15 @@ export function IngestProgress({
               {UPLOAD.unindexed(pagesUnindexed)}
             </p>
           ) : null}
+          {doneActions ? (
+            <div className="flex flex-wrap gap-2">{doneActions}</div>
+          ) : null}
         </div>
       ) : null}
 
       {failed ? (
         <div className="flex flex-col gap-3">
-          <p role="alert" className="text-title-xs text-destructive">
+          <p role="alert" className="text-body-sm font-semibold text-destructive">
             {UPLOAD.failed}
           </p>
           {job.failure_code === "no_text_layer" ? (

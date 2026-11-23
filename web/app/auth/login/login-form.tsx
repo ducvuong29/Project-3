@@ -151,7 +151,8 @@ export function LoginForm() {
         return; // stay pending while navigating
       }
       if (error.code === "email_not_confirmed") setAlert("unconfirmed");
-      else if (isAuthRetryableFetchError(error) || error.status === 429) setAlert("network");
+      else if (error.status === 429) setAlert("rateLimit");
+      else if (isAuthRetryableFetchError(error)) setAlert("network");
       else setAlert("credentials");
     } catch {
       setAlert("network");
@@ -211,7 +212,14 @@ export function LoginForm() {
       <h1 ref={headingRef} tabIndex={-1} className="text-display">
         {LOGIN.title}
       </h1>
-      <div role="status" className="flex flex-col gap-1 text-body text-muted-foreground">
+      <div
+        role="status"
+        className={
+          showPasswordReset || showConfirmed || showReturnTo
+            ? "flex flex-col gap-1 text-body text-muted-foreground"
+            : "sr-only"
+        }
+      >
         {showPasswordReset ? <p>{LOGIN.passwordReset}</p> : null}
         {showConfirmed ? <p>{LOGIN.confirmed}</p> : null}
         {showReturnTo ? <p>{LOGIN.returnTo}</p> : null}
@@ -223,13 +231,21 @@ export function LoginForm() {
             ref={alertRef}
             message={LOGIN_ALERTS.resetLink}
             action={
-              <Link
-                ref={resetLinkRef}
-                href={ROUTES.forgotPassword}
-                className="text-body-sm underline underline-offset-4"
-              >
-                {RESET_LINK.action}
-              </Link>
+              <Button asChild variant="link" size="sm" className="-mx-3 text-foreground">
+                <Link ref={resetLinkRef} href={ROUTES.forgotPassword}>
+                  {RESET_LINK.action}
+                </Link>
+              </Button>
+            }
+          />
+        ) : alert === "rateLimit" ? (
+          <AlertMessage
+            ref={alertRef}
+            message={LOGIN_ALERTS.rateLimit}
+            action={
+              <Button asChild variant="link" size="sm" className="-mx-3 text-foreground">
+                <Link href={ROUTES.forgotPassword}>{LOGIN.forgotPassword}</Link>
+              </Button>
             }
           />
         ) : alert ? (
@@ -269,30 +285,24 @@ export function LoginForm() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           error={errors.password}
+          action={<PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />}
         />
-        <PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />
         <Button
           type="submit"
           className="w-full min-h-12"
           aria-disabled={pending ? "true" : undefined}
         >
-          {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+          {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
           {LOGIN.submit}
         </Button>
       </form>
-      <div className="flex flex-col gap-3">
-        <Link
-          href={ROUTES.forgotPassword}
-          className="text-body-sm text-primary underline underline-offset-4"
-        >
-          {LOGIN.forgotPassword}
-        </Link>
-        <Link
-          href={ROUTES.register}
-          className="text-body-sm text-primary underline underline-offset-4"
-        >
-          {LOGIN.registerLink}
-        </Link>
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <Button asChild variant="link" size="sm" className="min-h-touch-target -mx-3">
+          <Link href={ROUTES.forgotPassword}>{LOGIN.forgotPassword}</Link>
+        </Button>
+        <Button asChild variant="link" size="sm" className="min-h-touch-target -mx-3">
+          <Link href={ROUTES.register}>{LOGIN.registerLink}</Link>
+        </Button>
       </div>
     </AuthCard>
   );

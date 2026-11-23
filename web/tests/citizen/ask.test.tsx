@@ -385,6 +385,18 @@ describe("signed-in ask", () => {
     expect(textarea).toHaveValue("Câu hỏi mới");
   });
 
+  it("sends on plain Enter but not on Shift+Enter or an IME-confirming Enter", async () => {
+    const { textarea } = await renderSignedIn();
+    fireEvent.change(textarea, { target: { value: "Câu hỏi" } });
+    fireEvent.keyDown(textarea, { key: "Enter", shiftKey: true });
+    fireEvent.keyDown(textarea, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(textarea, { key: "Enter", keyCode: 229 });
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(textarea, { key: "Enter" });
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  });
+
   it("does not send empty, whitespace-only or IME-confirmed Enter", async () => {
     const { textarea } = await renderSignedIn();
     fireEvent.change(textarea, { target: { value: "   " } });
@@ -639,6 +651,11 @@ describe("signed-in ask", () => {
       "status",
     );
     expect(textarea).toHaveValue("Câu hỏi");
+    // The error sits beside the composer and is part of the field's description.
+    expect(textarea.getAttribute("aria-describedby")).toContain(
+      "citizen-question-error",
+    );
+    expect(screen.getByText(OFFLINE).closest("main")).toBeNull();
   });
 
   it("replaces the wait block with a failure turn when the stream drops mid-turn", async () => {

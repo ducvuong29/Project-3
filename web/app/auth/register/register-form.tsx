@@ -11,14 +11,13 @@ import { AuthCard } from "@/components/auth/auth-card";
 import { FormField } from "@/components/auth/form-field";
 import { PasswordToggle } from "@/components/auth/password-toggle";
 import { Button } from "@/components/ui/button";
-import { APP_NAME } from "@/lib/app";
 import { writePendingEmail } from "@/lib/auth/pending-email";
 import { emailRedirectTo } from "@/lib/auth/redirect";
 import { REGISTER, REGISTER_ERRORS, ROUTES } from "@/lib/auth/strings";
 import { normalizeEmail, validateSignUp, type SignUpField } from "@/lib/auth/validate";
 import { getSupabase } from "@/lib/supabase/client";
 
-type FormAlert = "network" | "generic";
+type FormAlert = "network" | "generic" | "rateLimit";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -63,7 +62,9 @@ export function RegisterForm() {
         options: { emailRedirectTo: emailRedirectTo() },
       });
       if (error) {
-        setAlert(isAuthRetryableFetchError(error) ? "network" : "generic");
+        setAlert(
+          error.status === 429 ? "rateLimit" : isAuthRetryableFetchError(error) ? "network" : "generic",
+        );
       } else {
         writePendingEmail(normalized);
         router.push(ROUTES.verifyEmail);
@@ -79,7 +80,6 @@ export function RegisterForm() {
   return (
     <AuthCard>
       <div className="flex flex-col gap-2">
-        <p className="text-title-sm text-muted-foreground">{APP_NAME}</p>
         <h1 className="text-display">{REGISTER.title}</h1>
         <p className="text-body text-muted-foreground">{REGISTER.subline}</p>
       </div>
@@ -108,6 +108,7 @@ export function RegisterForm() {
           onChange={(event) => setPassword(event.target.value)}
           error={errors.password}
           hint={REGISTER.passwordHint}
+          action={<PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />}
         />
         <FormField
           id="confirm"
@@ -119,23 +120,19 @@ export function RegisterForm() {
           onChange={(event) => setConfirm(event.target.value)}
           error={errors.confirm}
         />
-        <PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />
         <Button
           type="submit"
           className="w-full min-h-12"
           aria-disabled={pending ? "true" : undefined}
         >
-          {pending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
+          {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
           {REGISTER.submit}
         </Button>
       </form>
       <div className="flex flex-col gap-3">
-        <Link
-          href={ROUTES.login}
-          className="text-body-sm text-primary underline underline-offset-4"
-        >
-          {REGISTER.loginLink}
-        </Link>
+        <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+          <Link href={ROUTES.login}>{REGISTER.loginLink}</Link>
+        </Button>
         <p className="text-caption text-muted-foreground">{REGISTER.disclaimer}</p>
       </div>
     </AuthCard>

@@ -137,6 +137,63 @@ describe("putFile", () => {
     expect(headers.get("authorization")).toBeNull();
   });
 
+  it("reports upload progress through XHR and maps failures like fetch", async () => {
+    type Handler = (() => void) | null;
+    class FakeXhr {
+      static last: FakeXhr;
+      status = 0;
+      responseText = "";
+      upload: { onprogress: ((e: ProgressEvent) => void) | null } = {
+        onprogress: null,
+      };
+      onload: Handler = null;
+      onerror: Handler = null;
+      onabort: Handler = null;
+      headers: Record<string, string> = {};
+      method = "";
+      constructor() {
+        FakeXhr.last = this;
+      }
+      open(method: string) {
+        this.method = method;
+      }
+      setRequestHeader(name: string, value: string) {
+        this.headers[name] = value;
+      }
+      send() {}
+    }
+    vi.stubGlobal("XMLHttpRequest", FakeXhr);
+    const seen: number[] = [];
+    const ok = putFile("https://storage.test/put", new Blob(["%PDF"]), (f) =>
+      seen.push(f),
+    );
+    FakeXhr.last.upload.onprogress?.({
+      lengthComputable: true,
+      loaded: 1,
+      total: 4,
+    } as ProgressEvent);
+    FakeXhr.last.status = 200;
+    FakeXhr.last.onload?.();
+    await ok;
+    expect(seen).toEqual([0.25, 1]);
+    expect(FakeXhr.last.method).toBe("PUT");
+    expect(FakeXhr.last.headers["Content-Type"]).toBe("application/pdf");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    const offline = putFile("https://storage.test/put", new Blob(["x"]), () => {});
+    FakeXhr.last.onerror?.();
+    await expect(offline).rejects.toBeInstanceOf(ApiNetworkError);
+
+    const rejected = putFile("https://storage.test/put", new Blob(["x"]), () => {});
+    FakeXhr.last.status = 507;
+    FakeXhr.last.responseText = JSON.stringify({
+      code: "storage_full",
+      message_vi: "Kho đầy",
+    });
+    FakeXhr.last.onload?.();
+    await expect(rejected).rejects.toBeInstanceOf(ApiEnvelopeError);
+  });
+
   it("maps a failed PUT to the typed error", async () => {
     fetchMock.mockRejectedValue(new TypeError("offline"));
     await expect(
