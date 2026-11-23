@@ -10,3 +10,4 @@ eval/fixtures/metrics/*.json text eol=lf
 eval/fixtures/metrics/grades/**/*.csv text eol=lf
 eval/fixtures/metrics/b1/*.csv text eol=lf
 eval/fixtures/metrics/report*.golden.md text eol=lf
+*.sh text eol=lf
