@@ -6,8 +6,10 @@ Rungs are presets of the frozen ``RungConfig``, never code forks: V0 retrieves
 densely from ``{index_version}__{layout}__{tokenizer}`` and hydrates from
 Supabase; B0 (``layout="none"``) is closed book and never retrieves.
 
-The stage order is ``lang_check, split_parts, retrieve, hydrate, rerank, gate,
-context, generate, ground, compose, emit``. Skipped stages are absent from ``PipelineResult.stages``
+The stage order is ``lang_check, small_talk, split_parts, retrieve, hydrate, rerank, gate,
+context, generate, ground, compose, emit``. ``small_talk`` (``rag.small_talk``) runs only
+when the ports carry a router and the request is not eval-privileged; it is outside every
+rung. Skipped stages are absent from ``PipelineResult.stages``
 and their timings are 0. Every event sequence satisfies
 ``rag.contracts.validate_stream``; exactly one ``debug`` event is emitted
 immediately before the terminal event when ``ask.debug`` is set.
@@ -92,6 +94,7 @@ from rag.stage_codecs import (
 )
 from rag.stage_keys import LEG_DEPTH, StageKeyer, input_sha256, prefix_hashes
 from rag.structured import ParseFailure, generate_structured
+from rag.small_talk import SmallTalkRouter
 from rag.text import nfc
 from rag.tokens import TokenCounter
 
@@ -99,6 +102,7 @@ logger = logging.getLogger(__name__)
 
 _TIMING_FIELDS = (
     "lang_check",
+    "small_talk",
     "split",
     "tokenize",
     "embed",
@@ -181,6 +185,8 @@ class PipelinePorts:
     reranker: Reranker
     checker: Checker
     stage_store: StageStore | None = None  # eval-only stage cache (Story 4.3)
+    # Product-only small-talk router; None (tests, scripts) skips the stage.
+    small_talk: SmallTalkRouter | None = None
 
 
 @dataclass(frozen=True)
@@ -677,6 +683,24 @@ class PipelineRun:
                 final_event(None, message_vi=PIPELINE_VI["non_vietnamese"]),
             )
             return
+
+        # small_talk -----------------------------------------------------------
+        # Product requests only: eval-key requests skip it so an eval run measures the
+        # rung alone, and it is outside RungConfig, so no config_hash changes. Any router
+        # error falls through to the rung (fail-open).
+        if ports.small_talk is not None and not ask.eval_privileged:
+            stages.append("small_talk")
+            small_talk_start = clock()
+            try:
+                match = ports.small_talk.route(ask.question, model_key=config.models.embedding)
+            except Exception:
+                logger.exception("small_talk router failed; continuing with the rung")
+                match = None
+            marks["small_talk"] = _ms(clock() - small_talk_start)
+            if match is not None:
+                compose_start = clock()
+                yield from finish(compose_start, final_event(None, message_vi=match.reply))
+                return
 
         # Check the requested layout before any split/generation call. A search
         # still catches CollectionNotFound if the collection disappears later.

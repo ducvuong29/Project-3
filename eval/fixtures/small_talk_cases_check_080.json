@@ -1,0 +1,37 @@
+{
+  "description": "Self-written fresh check for the small-talk router after the threshold moved from 0.75 to 0.80 (2026-11-22). The 0.80 value was chosen after seeing small_talk_cases.json and small_talk_cases_help_pattern.json, so those two are no longer independent; this set was written after that choice and before measuring it, and is used once to check it. 'legal' items are legal tasks phrased as requests to the bot and must reach the rung; 'small_talk' items are genuine questions about the bot. No eval-set or ALQAC text.",
+  "small_talk": [
+    {"text": "Nhờ bạn giúp mình một tay được không?", "intent": "capabilities"},
+    {"text": "Bạn có làm được gì cho mình không?", "intent": "capabilities"},
+    {"text": "Ứng dụng này giúp được những việc gì?", "intent": "capabilities"},
+    {"text": "Bạn có phải người thật không?", "intent": "identity"},
+    {"text": "Ai đứng sau ứng dụng này?", "intent": "identity"},
+    {"text": "Bạn có tra được luật về nhiều lĩnh vực không?", "intent": "domains"},
+    {"text": "Câu trả lời này có đáng tin không?", "intent": "advice"},
+    {"text": "Mình nên hỏi bạn kiểu gì cho đúng?", "intent": "howto"},
+    {"text": "Chào bạn nhé", "intent": "greeting"},
+    {"text": "Ok cảm ơn bạn nha", "intent": "thanks"}
+  ],
+  "legal": [
+    "Nhờ bạn xem giúp tôi có được đòi lại tiền học phí không?",
+    "Bạn xem giúp mình hàng xóm mở nhạc to có sai không?",
+    "Bạn tư vấn giúp tôi chuyện bị công ty giữ bằng được không?",
+    "Mình muốn bạn giúp làm đơn xin nghỉ phép không lương",
+    "Bạn giúp mình chuyển nhượng cổ phần được không?",
+    "Bạn có thể giúp tôi đòi tiền sửa xe không?",
+    "Bạn giúp tôi xin cấp lại căn cước được không?",
+    "Bạn giúp tôi phản đối quyết định cưỡng chế được không?",
+    "Nhờ bạn giúp tôi đăng ký tạm vắng được không?",
+    "Bạn giúp tôi xử lý người nợ tiền bỏ trốn được không?",
+    "Bạn giúp mình kiện shop bán hàng giả được không?",
+    "Bạn giúp tôi hoãn nghĩa vụ quân sự được không?",
+    "Bạn giúp tôi lấy lại tiền chuyển khoản nhầm được không?",
+    "Bạn giúp tôi xin giảm án cho em trai được không?",
+    "Bạn giúp tôi làm giấy xác nhận độc thân được không?",
+    "Bạn giúp tôi đòi chủ nhà trả lại tiền điện được không?",
+    "Bạn giúp tôi ngăn công ty đơn phương chấm dứt được không?",
+    "Bạn giúp mình nhận lại con sau khi bố mẹ ly thân được không?",
+    "Bạn giúp tôi đăng ký nhãn hiệu được không?",
+    "Bạn giúp tôi xin phép xây nhà được không?"
+  ]
+}

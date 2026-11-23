@@ -79,6 +79,7 @@
         "lang_check": null,
         "qdrant": null,
         "rerank": null,
+        "small_talk": null,
         "split": null,
         "time_to_first_status_ms": 40,
         "tokenize": null,

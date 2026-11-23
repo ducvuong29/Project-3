@@ -67,6 +67,9 @@ export type AskController = {
   ) => void;
   // Re-asks the question stored on the last turn when it is a failure turn.
   retry: (onOpen: () => void) => void;
+  // Appends the question and a fixed reply without calling the API (small talk);
+  // false (and the busy announcement) while an ask is in flight.
+  reply: (question: string, text: string) => boolean;
 };
 
 function isAbort(error: unknown, signal: AbortSignal): boolean {
@@ -339,6 +342,23 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     run(last.question, last.domain, onOpen, last.id);
   }
 
+  function reply(question: string, text: string): boolean {
+    if (busyRef.current) {
+      announce(CITIZEN_ASK.busy);
+      return false;
+    }
+    const userId = nextId();
+    const replyId = nextId();
+    setStatus(null);
+    setTurns((previous) => [
+      ...previous,
+      { id: userId, kind: "user", text: question },
+      { id: replyId, kind: "text", text },
+    ]);
+    announce(text);
+    return true;
+  }
+
   return {
     turns,
     busy,
@@ -349,5 +369,6 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     announceBusy,
     submit,
     retry,
+    reply,
   };
 }

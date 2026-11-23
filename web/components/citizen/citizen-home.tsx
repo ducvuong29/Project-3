@@ -21,9 +21,10 @@ import { modeOf, useSourceLayout } from "@/lib/citizen/use-media";
 import { useAsk } from "@/lib/citizen/use-ask";
 import { useDomains } from "@/lib/citizen/domains";
 import { clampQuestion } from "@/lib/citizen/limits";
+import { detectSmallTalk, type SmallTalkIntent } from "@/lib/citizen/small-talk";
 import { clearDraft, readDraft, writeDraft } from "@/lib/auth/draft";
 import { ROUTES } from "@/lib/auth/strings";
-import { CITIZEN_HOME } from "@/lib/strings";
+import { CITIZEN_HOME, SMALL_TALK } from "@/lib/strings";
 
 type CitizenHomeProps = {
   signedIn: boolean;
@@ -164,12 +165,26 @@ export function CitizenHome({ signedIn, forbidden }: CitizenHomeProps) {
       if (ask.busy) ask.announceBusy();
       return;
     }
+    const intent = detectSmallTalk(sent);
+    if (intent) {
+      if (ask.reply(sent, smallTalkReply(intent))) setQuestion("");
+      return;
+    }
     const domainValue = selectedDomain();
     ask.submit(sent, domainValue, () => {
       setQuestion((current) =>
         clampQuestion(current).trim() === sent ? "" : current,
       );
     });
+  }
+
+  function smallTalkReply(intent: SmallTalkIntent): string {
+    if (intent !== "domains") return SMALL_TALK[intent];
+    const labels =
+      domains.status === "ready"
+        ? domains.domains.map((option) => option.label)
+        : [];
+    return SMALL_TALK.domains(labels);
   }
 
   function handleRetry() {

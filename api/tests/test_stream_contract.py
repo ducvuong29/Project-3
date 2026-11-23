@@ -301,7 +301,7 @@ def final_payload(**extra):
 
 def test_final_usage_has_the_ad17_timing_keys():
     assert set(Timings.model_fields) == {
-        "lang_check", "split", "tokenize", "embed", "qdrant", "hydrate", "xref", "rerank",
+        "lang_check", "small_talk", "split", "tokenize", "embed", "qdrant", "hydrate", "xref", "rerank",
         "gate", "context", "generate_ttft", "generate", "ground", "compose", "total",
         "time_to_first_status_ms",
     }
@@ -790,7 +790,7 @@ def test_a_citizen_streams_the_prod_path():
 
 
 AD17_TIMING_KEYS = {
-    "lang_check", "split", "tokenize", "embed", "qdrant", "hydrate", "xref", "rerank",
+    "lang_check", "small_talk", "split", "tokenize", "embed", "qdrant", "hydrate", "xref", "rerank",
     "gate", "context", "generate_ttft", "generate", "ground", "compose", "total",
 }
 

@@ -1264,6 +1264,11 @@ export interface components {
              */
             rerank: number | null;
             /**
+             * Small Talk
+             * @default null
+             */
+            small_talk: number | null;
+            /**
              * Split
              * @default null
              */

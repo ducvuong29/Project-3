@@ -41,6 +41,7 @@ from rag.domains import corpus_as_of
 from rag.pipeline import PipelineEnv, PipelinePorts
 from rag.ports import CollectionNotFound, SearchIndex, collection_name
 from rag.query_terms import PostgresTermLookup
+from rag.small_talk import SmallTalkRouter
 from rag.stage_cache import PostgresStageStore
 from rag.tokens import TokenCounter
 
@@ -99,8 +100,9 @@ def build_ask_services(
         except Exception:
             logger.exception("ask reranker unavailable; continuing in degraded mode")
             reranker = UnavailableReranker("reranker configuration unavailable")
+        embedder = registry.resolve("embedding", environ)
         ports = PipelinePorts(
-            embedder=registry.resolve("embedding", environ),
+            embedder=embedder,
             search_index=qdrant_adapter.QdrantIndex(
                 qdrant_adapter.connect(settings.qdrant_url, settings.qdrant_api_key)
             ),
@@ -111,6 +113,7 @@ def build_ask_services(
             terms=PostgresTermLookup(conn),
             reranker=reranker,
             stage_store=PostgresStageStore(conn),
+            small_talk=SmallTalkRouter(embedder),
         )
     except Exception:
         conn.close()

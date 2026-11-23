@@ -295,6 +295,7 @@ def run_case(
     corpus_fingerprint: str | None = None,
     question_date: date | None = None,
     eval_mode=None,
+    small_talk=None,
 ):
     config = config or make_config("V0")
     chunks = chunks or []
@@ -328,6 +329,7 @@ def run_case(
         reranker=reranker or FakeReranker(),
         checker=checker or FakeChecker(),
         stage_store=stage_store,
+        small_talk=small_talk,
     )
     clock = _clock()
     run = run_pipeline(ask, ports, env, clock=lambda: next(clock))
@@ -2254,3 +2256,92 @@ def test_b_prompt_insufficient_part_gives_one_part_not_found_gap_and_never_calls
     assert [(g.part_id, g.kind.value) for g in gaps_of(run.events)] == [("p1", "part_not_found")]
     assert all(c.verdict.value == "unchecked" for c in claims_of(run.events))
     assert checker.calls == 0
+
+
+class StubRouter:
+    """Small-talk router fake: a fixed decision (or exception) and call recording."""
+
+    def __init__(self, decision=None) -> None:
+        self.decision = decision
+        self.calls: list[tuple[str, str]] = []
+
+    def route(self, question: str, *, model_key: str):
+        self.calls.append((question, model_key))
+        if isinstance(self.decision, Exception):
+            raise self.decision
+        return self.decision
+
+
+SMALL_TALK_MATCH = SimpleNamespace(intent="identity", score=0.93, reply="Mình là Căn Cứ.")
+
+
+def _legal_generator(chunk: HydratedChunk) -> ScriptedGenerator:
+    return ScriptedGenerator(
+        [SPLIT_ONE, claims_json(("p1", "answer", "Câu trả lời.", [chunk.chunk_id])), EMPTY_CLAIMS]
+    )
+
+
+def test_small_talk_match_ends_with_the_reply_before_any_split_or_retrieval() -> None:
+    router = StubRouter(SMALL_TALK_MATCH)
+    generator = ScriptedGenerator()
+    embedder = FakeEmbedder(4)
+
+    case = run_case(generator=generator, embedder=embedder, question="Bạn là ai?", small_talk=router)
+
+    assert case.types == ["meta", "final"]
+    final = final_of(case.events)
+    assert final.answer_status is None
+    assert final.message_vi == "Mình là Căn Cứ."
+    assert case.result.stages == ["lang_check", "small_talk", "compose", "emit"]
+    assert isinstance(case.result.timings.small_talk, int)
+    assert generator.calls == 0
+    assert embedder.calls == 0  # the router owns its embed call; retrieval never ran
+    assert router.calls == [("Bạn là ai?", make_config("V0").models.embedding)]
+
+
+def test_no_small_talk_match_runs_the_rung_unchanged() -> None:
+    chunk = make_chunk()
+    router = StubRouter(None)
+    baseline = run_case(generator=_legal_generator(chunk), chunks=[chunk])
+
+    case = run_case(generator=_legal_generator(chunk), chunks=[chunk], small_talk=router)
+
+    assert len(router.calls) == 1
+    assert case.result.stages == ["lang_check", "small_talk", *baseline.result.stages[1:]]
+    assert claims_of(case.events) == claims_of(baseline.events)
+    assert final_of(case.events).answer_status == final_of(baseline.events).answer_status
+
+
+def test_eval_privileged_requests_skip_the_small_talk_router() -> None:
+    router = StubRouter(SMALL_TALK_MATCH)
+    chunk = make_chunk()
+
+    case = run_case(
+        generator=_legal_generator(chunk), chunks=[chunk], question="Bạn là ai?",
+        small_talk=router, eval_privileged=True,
+    )
+
+    assert router.calls == []
+    assert "small_talk" not in case.result.stages
+    assert case.result.timings.small_talk == 0
+    assert final_of(case.events).message_vi is None
+
+
+def test_small_talk_router_error_falls_through_to_the_rung() -> None:
+    router = StubRouter(RuntimeError("embedder down"))
+    chunk = make_chunk()
+
+    case = run_case(generator=_legal_generator(chunk), chunks=[chunk], small_talk=router)
+
+    assert "small_talk" in case.result.stages
+    assert "split_parts" in case.result.stages
+    assert final_of(case.events).answer_status == AnswerStatus.fully
+
+
+def test_non_vietnamese_question_never_reaches_the_small_talk_router() -> None:
+    router = StubRouter(SMALL_TALK_MATCH)
+
+    case = run_case(question=NON_VIETNAMESE, small_talk=router)
+
+    assert router.calls == []
+    assert final_of(case.events).message_vi == PIPELINE_VI["non_vietnamese"]

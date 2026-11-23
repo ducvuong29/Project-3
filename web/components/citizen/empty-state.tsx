@@ -22,6 +22,9 @@ export function EmptyState({ forbidden, onSample }: EmptyStateProps) {
         <p className="mt-2 text-body text-muted-foreground">
           {CITIZEN_HOME.subline}
         </p>
+        <p className="mt-2 text-body-sm text-muted-foreground">
+          {CITIZEN_HOME.scope}
+        </p>
       </div>
       <div>
         <p className="text-overline text-muted-foreground">

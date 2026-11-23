@@ -582,6 +582,7 @@ class Timings(_Model):
     """AD-17 stage timings in milliseconds; ``None`` for stages that did not run."""
 
     lang_check: int | None = None
+    small_talk: int | None = None
     split: int | None = None
     tokenize: int | None = None
     embed: int | None = None

@@ -204,6 +204,8 @@ export const CITIZEN_HOME = {
   heading: "Bạn đang gặp chuyện gì?",
   subline:
     "Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra.",
+  scope:
+    "Mình chỉ tìm trong các văn bản thuộc những lĩnh vực ở thanh phía trên. Không chắc câu hỏi thuộc lĩnh vực nào thì để Tất cả. Muốn biết mình giúp được gì, cứ hỏi “Bạn giúp được gì?”.",
   samplesLabel: "Câu hỏi thường gặp",
   skipLink: "Bỏ qua điều hướng",
 } as const;
@@ -215,6 +217,30 @@ export const SAMPLE_QUESTIONS = [
   "Cho bạn vay tiền không có giấy tờ thì có đòi được không?",
   "Bố mất không để lại di chúc thì tài sản chia thế nào?",
 ] as const;
+
+// Fixed replies for small talk (lib/citizen/small-talk.ts). Answered in the
+// browser without a legal search, so they state only stable facts about the
+// product and never legal content.
+const SMALL_TALK_DOMAINS_HINT =
+  "Chọn lĩnh vực ở thanh phía trên để chỉ tìm trong lĩnh vực đó; không chắc thì để Tất cả.";
+
+export const SMALL_TALK = {
+  greeting:
+    "Chào bạn. Mình là Căn Cứ, trợ lý tra cứu pháp luật Việt Nam. Bạn cứ kể chuyện đang gặp bằng lời của mình, ví dụ: “Cho bạn vay tiền không có giấy tờ thì có đòi được không?”",
+  thanks: "Không có gì. Khi cần tra cứu thêm, bạn cứ hỏi tiếp.",
+  identity:
+    "Mình là Căn Cứ, một chương trình tra cứu văn bản pháp luật Việt Nam, không phải luật sư. Mình tìm điều luật liên quan đến câu hỏi của bạn, trả lời kèm trích dẫn và gắn nhãn cho biết phần nào có căn cứ trong văn bản.",
+  capabilities:
+    "Mình có thể:\n• tìm điều luật liên quan đến tình huống của bạn;\n• tóm tắt quy định bằng lời dễ hiểu, mỗi ý kèm trích dẫn để bạn tự kiểm tra;\n• nói rõ phần nào chưa tìm thấy căn cứ thay vì đoán.\n\nMình không thể:\n• tư vấn thay luật sư cho trường hợp cụ thể của bạn;\n• soạn hay rà soát hợp đồng, đơn từ;\n• trả lời ngoài các văn bản đang có trong kho.",
+  domains: (labels: readonly string[]) =>
+    labels.length > 0
+      ? `Mình đang tra cứu được các lĩnh vực: ${labels.join(", ")}. ${SMALL_TALK_DOMAINS_HINT}`
+      : `Danh sách lĩnh vực mình tra cứu được nằm ở thanh phía trên. ${SMALL_TALK_DOMAINS_HINT}`,
+  advice:
+    "Câu trả lời của mình là thông tin pháp luật để tham khảo, không phải tư vấn pháp lý. Mỗi ý đều kèm điều luật và nhãn ✅ Đủ căn cứ, ⚠️ Một phần hoặc ❌ Không đủ căn cứ để bạn tự kiểm tra. Với việc quan trọng như kiện tụng, ký hợp đồng hay chia tài sản, hãy hỏi luật sư hoặc cơ quan có thẩm quyền.",
+  howto:
+    "Hãy kể tình huống cụ thể: ai, việc gì, xảy ra khi nào. Ví dụ:\n• “Ly hôn thì con 5 tuổi ở với ai?”\n• “Bố mất không để lại di chúc thì tài sản chia thế nào?”\nCâu hỏi càng rõ thì điều luật tìm được càng sát.",
+} as const;
 
 export const CITIZEN_DOMAINS = {
   overline: "Lĩnh vực",

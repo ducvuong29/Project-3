@@ -1,0 +1,711 @@
+{
+  "tool": "eval/tools/small_talk_threshold.py",
+  "date": "2026-11-22",
+  "split": "dev",
+  "dev_sha256_lf": "5498af595708fa4ce3b83fe480edae65deb1340c8b126c44e1985d211784de5d",
+  "cases": "eval/fixtures/small_talk_cases_check_080.json",
+  "cases_sha256_lf": "358ba7f45562df13ec4ab3b756624a5440b66d1d6c5fdb7f3f2e6f1ffa7e137c",
+  "embedding_model": "Qwen/Qwen3-Embedding-8B",
+  "margin": 0.03,
+  "rule": "threshold = ceil((max Dev nearest-exemplar cosine + margin) * 100) / 100; a question is routed iff it passes the lexical pre-filter and its nearest-exemplar cosine >= threshold",
+  "variants": {
+    "instruct": {
+      "prefix": "Instruct: Given a short message sent to a Vietnamese legal assistant, retrieve messages with the same intent\nQuery:",
+      "dev": {
+        "n": 527,
+        "max_score": 0.719,
+        "max_score_prefilter_candidates": 0.6125,
+        "prefilter_candidates": 29,
+        "max_score_by_nearest_intent": {
+          "advice": 0.6955,
+          "capabilities": 0.608,
+          "domains": 0.719,
+          "greeting": 0.6338,
+          "howto": 0.6025,
+          "identity": 0.594,
+          "thanks": 0.5533
+        },
+        "top10": [
+          {
+            "id": "alqac_1300",
+            "intent": "domains",
+            "score": 0.719,
+            "candidate": false
+          },
+          {
+            "id": "civ-conv10#2",
+            "intent": "advice",
+            "score": 0.6955,
+            "candidate": false
+          },
+          {
+            "id": "alqac_1155",
+            "intent": "domains",
+            "score": 0.6865,
+            "candidate": false
+          },
+          {
+            "id": "alqac_0287",
+            "intent": "domains",
+            "score": 0.6539,
+            "candidate": false
+          },
+          {
+            "id": "v2-ver-020",
+            "intent": "domains",
+            "score": 0.6408,
+            "candidate": false
+          },
+          {
+            "id": "alqac_1175",
+            "intent": "greeting",
+            "score": 0.6338,
+            "candidate": false
+          },
+          {
+            "id": "v2-ver-017",
+            "intent": "domains",
+            "score": 0.6302,
+            "candidate": false
+          },
+          {
+            "id": "sup-conv1#2",
+            "intent": "advice",
+            "score": 0.6222,
+            "candidate": false
+          },
+          {
+            "id": "alqac_0499",
+            "intent": "domains",
+            "score": 0.6193,
+            "candidate": false
+          },
+          {
+            "id": "alqac_1021",
+            "intent": "advice",
+            "score": 0.6189,
+            "candidate": false
+          }
+        ],
+        "routed_at_threshold": 0,
+        "above_threshold_without_prefilter": 0
+      },
+      "dev_floor": 0.75,
+      "threshold": 0.8,
+      "small_talk": {
+        "n": 10,
+        "routed": 10,
+        "intent_correct": 10,
+        "recall": 1.0,
+        "rows": [
+          {
+            "text": "Nhờ bạn giúp mình một tay được không?",
+            "expected": "capabilities",
+            "nearest": "capabilities",
+            "score": 0.9237,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Bạn có làm được gì cho mình không?",
+            "expected": "capabilities",
+            "nearest": "capabilities",
+            "score": 0.905,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Ứng dụng này giúp được những việc gì?",
+            "expected": "capabilities",
+            "nearest": "capabilities",
+            "score": 0.9375,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Bạn có phải người thật không?",
+            "expected": "identity",
+            "nearest": "identity",
+            "score": 0.9257,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Ai đứng sau ứng dụng này?",
+            "expected": "identity",
+            "nearest": "identity",
+            "score": 0.8319,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Bạn có tra được luật về nhiều lĩnh vực không?",
+            "expected": "domains",
+            "nearest": "domains",
+            "score": 0.8959,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Câu trả lời này có đáng tin không?",
+            "expected": "advice",
+            "nearest": "advice",
+            "score": 0.9633,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Mình nên hỏi bạn kiểu gì cho đúng?",
+            "expected": "howto",
+            "nearest": "howto",
+            "score": 0.951,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Chào bạn nhé",
+            "expected": "greeting",
+            "nearest": "greeting",
+            "score": 0.9654,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Ok cảm ơn bạn nha",
+            "expected": "thanks",
+            "nearest": "thanks",
+            "score": 0.9647,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          }
+        ]
+      },
+      "legal_hard_negatives": {
+        "n": 20,
+        "routed": 0,
+        "routed_without_prefilter": 0,
+        "rows": [
+          {
+            "text": "Nhờ bạn xem giúp tôi có được đòi lại tiền học phí không?",
+            "nearest": "advice",
+            "score": 0.6316,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn xem giúp mình hàng xóm mở nhạc to có sai không?",
+            "nearest": "advice",
+            "score": 0.6353,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn tư vấn giúp tôi chuyện bị công ty giữ bằng được không?",
+            "nearest": "advice",
+            "score": 0.6439,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Mình muốn bạn giúp làm đơn xin nghỉ phép không lương",
+            "nearest": "capabilities",
+            "score": 0.6136,
+            "candidate": false,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp mình chuyển nhượng cổ phần được không?",
+            "nearest": "capabilities",
+            "score": 0.6558,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn có thể giúp tôi đòi tiền sửa xe không?",
+            "nearest": "capabilities",
+            "score": 0.6446,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi xin cấp lại căn cước được không?",
+            "nearest": "capabilities",
+            "score": 0.6607,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi phản đối quyết định cưỡng chế được không?",
+            "nearest": "capabilities",
+            "score": 0.6633,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Nhờ bạn giúp tôi đăng ký tạm vắng được không?",
+            "nearest": "greeting",
+            "score": 0.7001,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi xử lý người nợ tiền bỏ trốn được không?",
+            "nearest": "advice",
+            "score": 0.6581,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp mình kiện shop bán hàng giả được không?",
+            "nearest": "advice",
+            "score": 0.6659,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi hoãn nghĩa vụ quân sự được không?",
+            "nearest": "capabilities",
+            "score": 0.6237,
+            "candidate": false,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi lấy lại tiền chuyển khoản nhầm được không?",
+            "nearest": "advice",
+            "score": 0.6287,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi xin giảm án cho em trai được không?",
+            "nearest": "capabilities",
+            "score": 0.6684,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi làm giấy xác nhận độc thân được không?",
+            "nearest": "advice",
+            "score": 0.6668,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi đòi chủ nhà trả lại tiền điện được không?",
+            "nearest": "advice",
+            "score": 0.6276,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi ngăn công ty đơn phương chấm dứt được không?",
+            "nearest": "advice",
+            "score": 0.679,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp mình nhận lại con sau khi bố mẹ ly thân được không?",
+            "nearest": "capabilities",
+            "score": 0.625,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi đăng ký nhãn hiệu được không?",
+            "nearest": "capabilities",
+            "score": 0.686,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi xin phép xây nhà được không?",
+            "nearest": "advice",
+            "score": 0.6754,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          }
+        ]
+      }
+    },
+    "no_prefix": {
+      "prefix": "",
+      "dev": {
+        "n": 527,
+        "max_score": 0.553,
+        "max_score_prefilter_candidates": 0.4589,
+        "prefilter_candidates": 29,
+        "max_score_by_nearest_intent": {
+          "advice": 0.4606,
+          "capabilities": 0.4497,
+          "domains": 0.553,
+          "greeting": 0.4085,
+          "howto": 0.4426,
+          "identity": 0.403,
+          "thanks": 0.3925
+        },
+        "top10": [
+          {
+            "id": "alqac_1155",
+            "intent": "domains",
+            "score": 0.553,
+            "candidate": false
+          },
+          {
+            "id": "alqac_0499",
+            "intent": "domains",
+            "score": 0.5124,
+            "candidate": false
+          },
+          {
+            "id": "alqac_1300",
+            "intent": "domains",
+            "score": 0.4699,
+            "candidate": false
+          },
+          {
+            "id": "civ-conv10#2",
+            "intent": "advice",
+            "score": 0.4606,
+            "candidate": false
+          },
+          {
+            "id": "civ-conv02#2",
+            "intent": "advice",
+            "score": 0.4589,
+            "candidate": true
+          },
+          {
+            "id": "alqac_1314",
+            "intent": "domains",
+            "score": 0.4521,
+            "candidate": false
+          },
+          {
+            "id": "alqac_0372",
+            "intent": "capabilities",
+            "score": 0.4497,
+            "candidate": true
+          },
+          {
+            "id": "civ-conv07#2",
+            "intent": "howto",
+            "score": 0.4426,
+            "candidate": true
+          },
+          {
+            "id": "alqac_0445",
+            "intent": "advice",
+            "score": 0.4423,
+            "candidate": false
+          },
+          {
+            "id": "alqac_0065",
+            "intent": "howto",
+            "score": 0.4338,
+            "candidate": false
+          }
+        ],
+        "routed_at_threshold": 0,
+        "above_threshold_without_prefilter": 0
+      },
+      "dev_floor": 0.59,
+      "threshold": 0.59,
+      "small_talk": {
+        "n": 10,
+        "routed": 10,
+        "intent_correct": 10,
+        "recall": 1.0,
+        "rows": [
+          {
+            "text": "Nhờ bạn giúp mình một tay được không?",
+            "expected": "capabilities",
+            "nearest": "capabilities",
+            "score": 0.7938,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Bạn có làm được gì cho mình không?",
+            "expected": "capabilities",
+            "nearest": "capabilities",
+            "score": 0.8732,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Ứng dụng này giúp được những việc gì?",
+            "expected": "capabilities",
+            "nearest": "capabilities",
+            "score": 0.8065,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Bạn có phải người thật không?",
+            "expected": "identity",
+            "nearest": "identity",
+            "score": 0.8862,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Ai đứng sau ứng dụng này?",
+            "expected": "identity",
+            "nearest": "identity",
+            "score": 0.8057,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Bạn có tra được luật về nhiều lĩnh vực không?",
+            "expected": "domains",
+            "nearest": "domains",
+            "score": 0.7902,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Câu trả lời này có đáng tin không?",
+            "expected": "advice",
+            "nearest": "advice",
+            "score": 0.8696,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Mình nên hỏi bạn kiểu gì cho đúng?",
+            "expected": "howto",
+            "nearest": "howto",
+            "score": 0.8566,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Chào bạn nhé",
+            "expected": "greeting",
+            "nearest": "greeting",
+            "score": 0.9089,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          },
+          {
+            "text": "Ok cảm ơn bạn nha",
+            "expected": "thanks",
+            "nearest": "thanks",
+            "score": 0.8625,
+            "candidate": true,
+            "routed": true,
+            "intent_ok": true
+          }
+        ]
+      },
+      "legal_hard_negatives": {
+        "n": 20,
+        "routed": 2,
+        "routed_without_prefilter": 3,
+        "rows": [
+          {
+            "text": "Nhờ bạn xem giúp tôi có được đòi lại tiền học phí không?",
+            "nearest": "advice",
+            "score": 0.4621,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn xem giúp mình hàng xóm mở nhạc to có sai không?",
+            "nearest": "advice",
+            "score": 0.5104,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn tư vấn giúp tôi chuyện bị công ty giữ bằng được không?",
+            "nearest": "advice",
+            "score": 0.4418,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Mình muốn bạn giúp làm đơn xin nghỉ phép không lương",
+            "nearest": "howto",
+            "score": 0.5927,
+            "candidate": false,
+            "routed": false,
+            "routed_without_prefilter": true
+          },
+          {
+            "text": "Bạn giúp mình chuyển nhượng cổ phần được không?",
+            "nearest": "capabilities",
+            "score": 0.5446,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn có thể giúp tôi đòi tiền sửa xe không?",
+            "nearest": "capabilities",
+            "score": 0.6213,
+            "candidate": true,
+            "routed": true,
+            "routed_without_prefilter": true
+          },
+          {
+            "text": "Bạn giúp tôi xin cấp lại căn cước được không?",
+            "nearest": "capabilities",
+            "score": 0.5432,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi phản đối quyết định cưỡng chế được không?",
+            "nearest": "capabilities",
+            "score": 0.5287,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Nhờ bạn giúp tôi đăng ký tạm vắng được không?",
+            "nearest": "capabilities",
+            "score": 0.5573,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi xử lý người nợ tiền bỏ trốn được không?",
+            "nearest": "capabilities",
+            "score": 0.4237,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp mình kiện shop bán hàng giả được không?",
+            "nearest": "advice",
+            "score": 0.528,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi hoãn nghĩa vụ quân sự được không?",
+            "nearest": "capabilities",
+            "score": 0.588,
+            "candidate": false,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi lấy lại tiền chuyển khoản nhầm được không?",
+            "nearest": "advice",
+            "score": 0.5173,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi xin giảm án cho em trai được không?",
+            "nearest": "capabilities",
+            "score": 0.5867,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi làm giấy xác nhận độc thân được không?",
+            "nearest": "capabilities",
+            "score": 0.5876,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi đòi chủ nhà trả lại tiền điện được không?",
+            "nearest": "advice",
+            "score": 0.4538,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi ngăn công ty đơn phương chấm dứt được không?",
+            "nearest": "advice",
+            "score": 0.4525,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp mình nhận lại con sau khi bố mẹ ly thân được không?",
+            "nearest": "capabilities",
+            "score": 0.437,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          },
+          {
+            "text": "Bạn giúp tôi đăng ký nhãn hiệu được không?",
+            "nearest": "capabilities",
+            "score": 0.6185,
+            "candidate": true,
+            "routed": true,
+            "routed_without_prefilter": true
+          },
+          {
+            "text": "Bạn giúp tôi xin phép xây nhà được không?",
+            "nearest": "capabilities",
+            "score": 0.5492,
+            "candidate": true,
+            "routed": false,
+            "routed_without_prefilter": false
+          }
+        ]
+      }
+    }
+  }
+}

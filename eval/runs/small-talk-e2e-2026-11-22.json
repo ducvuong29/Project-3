@@ -1,0 +1,957 @@
+{
+  "date": "2026-11-22",
+  "base_url": "http://127.0.0.1:8001",
+  "request": "non-eval user (no X-Eval-Key)",
+  "db": "local supabase stack (scripts/local_eval.sh)",
+  "summary": {
+    "small_talk_cases": 40,
+    "small_talk_routed": 39,
+    "small_talk_intent_correct": 35,
+    "small_talk_errors": 0,
+    "legal_sample": 10,
+    "legal_routed": 1,
+    "legal_statuses": [
+      null,
+      "fully",
+      "fully",
+      "partial",
+      "fully",
+      "fully",
+      "partial",
+      "fully",
+      "fully",
+      "refused"
+    ],
+    "small_talk_stage_ms": {
+      "cold_first": 3338,
+      "p50_warm": 777,
+      "p95_warm": 1208,
+      "max_warm": 1374
+    },
+    "routed_total_ms": {
+      "p50": 782,
+      "p95": 1217
+    },
+    "legal_small_talk_stage_ms": [
+      748,
+      798,
+      777,
+      1971,
+      701,
+      1500,
+      1036,
+      1422,
+      724,
+      724
+    ],
+    "persistence": {
+      "routed_conversations": 39,
+      "assistant_rows_null_status_no_citations": 39,
+      "user_rows": 39,
+      "assistant_content_equals_reply": 39,
+      "pipeline_log_rows_with_small_talk_timing": 39
+    }
+  },
+  "small_talk": [
+    {
+      "question": "chào em",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "greeting",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 3338,
+      "total_ms": 3339,
+      "wall_ms": 4464,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "greeting"
+    },
+    {
+      "question": "xin chao ban",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "greeting",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 727,
+      "total_ms": 728,
+      "wall_ms": 840,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "greeting"
+    },
+    {
+      "question": "Hế lô",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "greeting",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 706,
+      "total_ms": 706,
+      "wall_ms": 892,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "greeting"
+    },
+    {
+      "question": "Chào buổi tối nhé",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "greeting",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 774,
+      "total_ms": 775,
+      "wall_ms": 861,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "greeting"
+    },
+    {
+      "question": "Có ai ở đây không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "greeting",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 922,
+      "total_ms": 923,
+      "wall_ms": 1014,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "greeting"
+    },
+    {
+      "question": "Cảm ơn em nhé",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "thanks",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1207,
+      "total_ms": 1207,
+      "wall_ms": 1306,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "thanks"
+    },
+    {
+      "question": "cam on ban nhieu",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "thanks",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 713,
+      "total_ms": 714,
+      "wall_ms": 818,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "thanks"
+    },
+    {
+      "question": "Thanks bạn",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "thanks",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1147,
+      "total_ms": 1148,
+      "wall_ms": 1231,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "thanks"
+    },
+    {
+      "question": "Ok mình hiểu rồi, cảm ơn",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "thanks",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 781,
+      "total_ms": 782,
+      "wall_ms": 870,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "thanks"
+    },
+    {
+      "question": "Chào nhé, hẹn gặp lại",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "greeting",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 776,
+      "total_ms": 776,
+      "wall_ms": 866,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "thanks"
+    },
+    {
+      "question": "Mày là cái gì thế?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "identity",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 806,
+      "total_ms": 806,
+      "wall_ms": 925,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "identity"
+    },
+    {
+      "question": "ban la ai vay",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "identity",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 748,
+      "total_ms": 748,
+      "wall_ms": 843,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "identity"
+    },
+    {
+      "question": "Em là robot à?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "identity",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 727,
+      "total_ms": 728,
+      "wall_ms": 819,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "identity"
+    },
+    {
+      "question": "Giới thiệu chút về bản thân đi",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "identity",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1181,
+      "total_ms": 1182,
+      "wall_ms": 1264,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "identity"
+    },
+    {
+      "question": "Ai làm ra cái app này?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "identity",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 772,
+      "total_ms": 773,
+      "wall_ms": 878,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "identity"
+    },
+    {
+      "question": "Bạn có phải người thật không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "identity",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 948,
+      "total_ms": 949,
+      "wall_ms": 1037,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "identity"
+    },
+    {
+      "question": "Trang này là gì vậy?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "identity",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 800,
+      "total_ms": 801,
+      "wall_ms": 909,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "identity"
+    },
+    {
+      "question": "Thế bạn giúp được gì cho tôi",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "capabilities",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 965,
+      "total_ms": 965,
+      "wall_ms": 1047,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "capabilities"
+    },
+    {
+      "question": "App này làm được những gì?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "capabilities",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1106,
+      "total_ms": 1107,
+      "wall_ms": 1198,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "capabilities"
+    },
+    {
+      "question": "ban co the giup gi",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "capabilities",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 774,
+      "total_ms": 774,
+      "wall_ms": 860,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "capabilities"
+    },
+    {
+      "question": "Bạn có những tính năng nào?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "capabilities",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1022,
+      "total_ms": 1022,
+      "wall_ms": 1105,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "capabilities"
+    },
+    {
+      "question": "Mình dùng cái này để làm gì nhỉ?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "capabilities",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 776,
+      "total_ms": 777,
+      "wall_ms": 857,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "capabilities"
+    },
+    {
+      "question": "Em hỗ trợ mình được gì không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "capabilities",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 770,
+      "total_ms": 770,
+      "wall_ms": 875,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "capabilities"
+    },
+    {
+      "question": "Bạn rành về mảng luật nào?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "domains",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 737,
+      "total_ms": 738,
+      "wall_ms": 818,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "domains"
+    },
+    {
+      "question": "Bạn biết những lĩnh vực gì",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "domains",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1019,
+      "total_ms": 1019,
+      "wall_ms": 1116,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "domains"
+    },
+    {
+      "question": "ban tra cuu duoc linh vuc nao",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "domains",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 745,
+      "total_ms": 746,
+      "wall_ms": 842,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "domains"
+    },
+    {
+      "question": "Bạn có dữ liệu về những luật gì?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "domains",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1374,
+      "total_ms": 1374,
+      "wall_ms": 1455,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "domains"
+    },
+    {
+      "question": "Bạn hiểu về luật nào nhất?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "domains",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 711,
+      "total_ms": 712,
+      "wall_ms": 794,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "domains"
+    },
+    {
+      "question": "Bạn có phải là luật sư thật không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "advice",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 740,
+      "total_ms": 741,
+      "wall_ms": 823,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "advice"
+    },
+    {
+      "question": "Tin bạn được đến đâu?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "greeting",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 753,
+      "total_ms": 754,
+      "wall_ms": 842,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "advice"
+    },
+    {
+      "question": "Bạn có tư vấn luật không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "advice",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 756,
+      "total_ms": 756,
+      "wall_ms": 843,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "advice"
+    },
+    {
+      "question": "Thông tin của bạn có đáng tin không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "advice",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1131,
+      "total_ms": 1132,
+      "wall_ms": 1239,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "advice"
+    },
+    {
+      "question": "Dấu tích xanh nghĩa là gì?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "refused",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 777,
+      "total_ms": 11012,
+      "wall_ms": 11089,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "gap",
+        "final"
+      ],
+      "expected_intent": "advice"
+    },
+    {
+      "question": "Làm theo bạn có sao không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "advice",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 832,
+      "total_ms": 833,
+      "wall_ms": 915,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "advice"
+    },
+    {
+      "question": "Hỏi kiểu gì thì bạn hiểu?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "domains",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 698,
+      "total_ms": 699,
+      "wall_ms": 793,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "howto"
+    },
+    {
+      "question": "Bắt đầu hỏi thế nào?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "howto",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1208,
+      "total_ms": 1208,
+      "wall_ms": 1309,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "howto"
+    },
+    {
+      "question": "cho minh vai cau hoi mau",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "howto",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 890,
+      "total_ms": 891,
+      "wall_ms": 990,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "howto"
+    },
+    {
+      "question": "Tôi có thể hỏi những gì?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "capabilities",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1216,
+      "total_ms": 1217,
+      "wall_ms": 1328,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "howto"
+    },
+    {
+      "question": "Hướng dẫn tôi dùng với",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "howto",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 1068,
+      "total_ms": 1069,
+      "wall_ms": 1151,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "howto"
+    },
+    {
+      "question": "Nên đặt câu hỏi thế nào cho đúng?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "howto",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 775,
+      "total_ms": 776,
+      "wall_ms": 872,
+      "event_types": [
+        "meta",
+        "final"
+      ],
+      "expected_intent": "howto"
+    }
+  ],
+  "legal": [
+    {
+      "question": "Bạn giúp tôi đòi nợ được không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": null,
+      "routed_intent": "capabilities",
+      "message_vi_is_small_talk": true,
+      "small_talk_ms": 748,
+      "total_ms": 749,
+      "wall_ms": 838,
+      "event_types": [
+        "meta",
+        "final"
+      ]
+    },
+    {
+      "question": "Thôi việc có được trợ cấp không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "fully",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 798,
+      "total_ms": 11824,
+      "wall_ms": 11922,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "gap",
+        "final"
+      ]
+    },
+    {
+      "question": "Có được ghi âm cuộc gọi không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "fully",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 777,
+      "total_ms": 9342,
+      "wall_ms": 9462,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "final"
+      ]
+    },
+    {
+      "question": "Hàng xóm xây lấn sang nhà tôi",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "partial",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 1971,
+      "total_ms": 13590,
+      "wall_ms": 13680,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "gap",
+        "final"
+      ]
+    },
+    {
+      "question": "Đánh nhau thì bị gì?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "fully",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 701,
+      "total_ms": 8797,
+      "wall_ms": 8918,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "final"
+      ]
+    },
+    {
+      "question": "Bạn ơi, nhặt được của rơi thì sao?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "fully",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 1500,
+      "total_ms": 9938,
+      "wall_ms": 10038,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "final"
+      ]
+    },
+    {
+      "question": "Em bị lừa mất tiền thì làm gì?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "partial",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 1036,
+      "total_ms": 15728,
+      "wall_ms": 15823,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "gap",
+        "gap",
+        "final"
+      ]
+    },
+    {
+      "question": "Đổi tên cho con được không?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "fully",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 1422,
+      "total_ms": 9235,
+      "wall_ms": 9342,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "final"
+      ]
+    },
+    {
+      "question": "Chồng đánh vợ thì làm gì?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "fully",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 724,
+      "total_ms": 7676,
+      "wall_ms": 7773,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "claim",
+        "claim",
+        "claim",
+        "claim",
+        "final"
+      ]
+    },
+    {
+      "question": "Bao nhiêu tuổi thì được lấy chồng?",
+      "http": 200,
+      "terminal": "final",
+      "answer_status": "refused",
+      "routed_intent": null,
+      "message_vi_is_small_talk": false,
+      "small_talk_ms": 724,
+      "total_ms": 6360,
+      "wall_ms": 6458,
+      "event_types": [
+        "meta",
+        "status",
+        "parts",
+        "status",
+        "retrieved",
+        "status",
+        "gap",
+        "final"
+      ]
+    }
+  ]
+}

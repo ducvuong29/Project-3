@@ -1,0 +1,69 @@
+# Small-talk router data (rag/small_talk.py). Self-written; no eval or ALQAC text.
+#
+# exemplars: short Vietnamese messages about the assistant itself, one list per intent.
+#   A question is routed to an intent when its embedding is close enough to one of them
+#   (threshold in rag/small_talk.py, tuned on Dev only: eval/runs/small-talk-threshold-*.json).
+# replies: the fixed answer per intent. Only stable product facts, never legal content.
+#   Same wording as web/lib/strings.ts SMALL_TALK. `domains` takes {domains}, filled from
+#   rag/domains.py DOMAIN_LABELS.
+
+exemplars:
+  greeting:
+    - Xin chào
+    - Chào bạn
+    - Hello
+    - Chào buổi sáng
+    - Alo có ai không
+    - Hi bạn ơi
+  thanks:
+    - Cảm ơn bạn
+    - Cảm ơn nhiều nhé
+    - Thank you
+    - Tạm biệt
+    - Ok cảm ơn, mình hiểu rồi
+    - Bye bạn
+  identity:
+    - Bạn là ai?
+    - Bạn là gì?
+    - Bạn tên là gì?
+    - Giới thiệu về bạn đi
+    - Ai tạo ra bạn?
+    - Bạn là người hay máy?
+    - Đây là ứng dụng gì vậy?
+  capabilities:
+    - Bạn giúp được gì cho tôi?
+    - Bạn có thể làm những gì?
+    - Bạn hỗ trợ được việc gì?
+    - Chức năng của bạn là gì?
+    - Bạn làm được gì?
+    - Ứng dụng này dùng để làm gì?
+  domains:
+    - Bạn hiểu biết về những lĩnh vực nào?
+    - Bạn tra cứu được những luật nào?
+    - Bạn biết về luật gì?
+    - Có những lĩnh vực pháp luật nào?
+    - Kho văn bản của bạn gồm những gì?
+    - Phạm vi tra cứu của bạn đến đâu?
+  advice:
+    - Bạn có phải luật sư không?
+    - Câu trả lời của bạn có tin được không?
+    - Bạn có tư vấn pháp lý không?
+    - Câu trả lời có chính xác không?
+    - Nhãn đủ căn cứ nghĩa là gì?
+    - Tôi có nên làm theo câu trả lời của bạn không?
+  howto:
+    - Nên hỏi như thế nào?
+    - Tôi nên đặt câu hỏi ra sao?
+    - Cho tôi ví dụ câu hỏi
+    - Hỏi được những câu gì?
+    - Cách sử dụng ứng dụng này thế nào?
+    - Tôi không biết bắt đầu hỏi từ đâu
+
+replies:
+  greeting: "Chào bạn. Mình là Căn Cứ, trợ lý tra cứu pháp luật Việt Nam. Bạn cứ kể chuyện đang gặp bằng lời của mình, ví dụ: “Cho bạn vay tiền không có giấy tờ thì có đòi được không?”"
+  thanks: "Không có gì. Khi cần tra cứu thêm, bạn cứ hỏi tiếp."
+  identity: "Mình là Căn Cứ, một chương trình tra cứu văn bản pháp luật Việt Nam, không phải luật sư. Mình tìm điều luật liên quan đến câu hỏi của bạn, trả lời kèm trích dẫn và gắn nhãn cho biết phần nào có căn cứ trong văn bản."
+  capabilities: "Mình có thể:\n• tìm điều luật liên quan đến tình huống của bạn;\n• tóm tắt quy định bằng lời dễ hiểu, mỗi ý kèm trích dẫn để bạn tự kiểm tra;\n• nói rõ phần nào chưa tìm thấy căn cứ thay vì đoán.\n\nMình không thể:\n• tư vấn thay luật sư cho trường hợp cụ thể của bạn;\n• soạn hay rà soát hợp đồng, đơn từ;\n• trả lời ngoài các văn bản đang có trong kho."
+  domains: "Mình đang tra cứu được các lĩnh vực: {domains}. Chọn lĩnh vực ở thanh phía trên để chỉ tìm trong lĩnh vực đó; không chắc thì để Tất cả."
+  advice: "Câu trả lời của mình là thông tin pháp luật để tham khảo, không phải tư vấn pháp lý. Mỗi ý đều kèm điều luật và nhãn ✅ Đủ căn cứ, ⚠️ Một phần hoặc ❌ Không đủ căn cứ để bạn tự kiểm tra. Với việc quan trọng như kiện tụng, ký hợp đồng hay chia tài sản, hãy hỏi luật sư hoặc cơ quan có thẩm quyền."
+  howto: "Hãy kể tình huống cụ thể: ai, việc gì, xảy ra khi nào. Ví dụ:\n• “Ly hôn thì con 5 tuổi ở với ai?”\n• “Bố mất không để lại di chúc thì tài sản chia thế nào?”\nCâu hỏi càng rõ thì điều luật tìm được càng sát."
