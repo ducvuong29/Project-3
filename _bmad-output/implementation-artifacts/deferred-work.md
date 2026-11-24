@@ -433,3 +433,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-6a-test-gate-resume-run-plan.md`
   summary: Story 4.6b — Test report and the confirmatory run: `export_shadow_verdicts.py`, `sample.py --sample-id`, metrics `test-report` (`eval/runs/test-<date>/report.md` + `metrics.json`; Civil-Family SM-2 stratum of 24 + leakage; provenance incl. `freeze_tag`; labels `corpus v1`/`project3-confirmatory` + corpus v2 note; estimate §E5 F+BL vs actual cost), then the single Test run executed by the agent only after an owner checkpoint. Owner decisions 2026-11-24: (1b) agent runs Test only after reporting the 4.6a Dev rehearsal and receiving an explicit "chạy Test", with the owner having created `freeze-test-<date>`; (2a) one primary metric per D8 pair + Holm over the pair family, rest exploratory, agent proposes the table, owner approves and syncs compass/PRD/addendum/ADs before the run; (4a) AI judge `claude-opus-5-5`, same rubric hash, grades a 400-Claim sample of Test V6 displayed Claims, reusing the Dev calibration kappa.
   evidence: Split from Story 4.6 at bmad-build step 2 (owner choice 2026-11-24, spec ~2,400 tokens); depends on 4.6a gate/resume/run-test.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-4-6b-test-report-confirmatory-run.md`
+  summary: Add a DB-backed test (CI `integration` job) for `PgStore.shadow_verdicts` (LEFT JOIN, `COLLATE "C"` order, NULL for a missing `pipeline_log` row).
+  evidence: Code review 4.6b VG: only a fake store exercises the export; the 2026-11-21 byte check was a manual run on the local stack.

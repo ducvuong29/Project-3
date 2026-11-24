@@ -113,3 +113,41 @@ def paired_ratio_bootstrap(first: Sequence[tuple[float, float]], second: Sequenc
     lo, hi = percentile_ci(draws, alpha)
     everyone = range(count)
     return {"diff": ratio(second, everyone) - ratio(first, everyone), "ci_low": lo, "ci_high": hi}
+
+
+def holm(p_values: Sequence[float], alpha: float = 0.05) -> list[dict[str, Any]]:
+    """Holm step-down over one family: ``[{"p", "adjusted", "reject"}]`` in input order.
+
+    Adjusted p = running maximum of ``(m - rank) * p`` over the ascending order, capped at 1, so it is
+    monotone in the raw p and ``reject`` is ``adjusted <= alpha``.
+    """
+    m = len(p_values)
+    order = sorted(range(m), key=lambda i: (p_values[i], i))
+    out: list[dict[str, Any]] = [{} for _ in range(m)]
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (m - rank) * p_values[i]))
+        out[i] = {"p": p_values[i], "adjusted": running, "reject": running <= alpha}
+    return out
+
+
+def bootstrap_p(values: Sequence[float], weights: Sequence[float] | None = None,
+                n_resamples: int = 10000, seed: int = 0) -> float:
+    """Two-sided bootstrap p of a paired ratio difference: ``2 * min(P(d <= 0), P(d >= 0))``.
+
+    Same draws as ``cluster_bootstrap`` with one cluster per item (seed 0, 10,000 resamples,
+    statistic ``sum(values) / sum(weights)`` of the resampled items); floored at ``1 / (B + 1)``, capped at 1.
+    """
+    assert values, "need non-empty values"
+    weights = [1] * len(values) if weights is None else list(weights)
+    assert len(weights) == len(values)
+    count = len(values)
+    rng = random.Random(seed)
+    le = ge = 0
+    for _ in range(n_resamples):
+        picked = rng.choices(range(count), k=count)
+        d = sum(map(values.__getitem__, picked)) / sum(map(weights.__getitem__, picked))
+        le += d <= 0
+        ge += d >= 0
+    p = 2 * min(le, ge) / n_resamples
+    return min(1.0, max(p, 1 / (n_resamples + 1)))

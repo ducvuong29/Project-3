@@ -189,3 +189,17 @@ def test_an_explicit_verdicts_path_that_is_not_a_file_exits_1(tmp_path):
     with pytest.raises(MetricsError) as err:
         do_draw(tmp_path, big_run(tmp_path), verdicts=tmp_path / "nope.json")
     assert err.value.code == "verdicts_not_found"
+
+
+def test_sample_id_names_the_folder_and_avoids_a_collision_with_the_default(tmp_path):
+    runs = big_run(tmp_path)
+    default = do_draw(tmp_path, runs, seed=7)
+    assert default.name == "V6_shadow-seed7"
+    named = draw(RUN_ID, 7, 40, 50, None, "test-V6_shadow-seed7", runs_dir=runs,
+                 out_root=tmp_path / "samples", index=article_index())
+    assert named.name == "test-V6_shadow-seed7" and manifest_of(named)["sample_id"] == "test-V6_shadow-seed7"
+    assert {r["sample_id"] for r in read(named / "key.csv")} == {"test-V6_shadow-seed7"}
+    with pytest.raises(MetricsError) as err:
+        draw(RUN_ID, 7, 40, 50, None, "test-V6_shadow-seed7", runs_dir=runs,
+             out_root=tmp_path / "samples", index=article_index())
+    assert err.value.code == "sample_exists"

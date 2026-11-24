@@ -7,6 +7,8 @@ import statistics
 import unicodedata
 from typing import Any, Iterable
 
+from runner.plan import CIVIL_FAMILY_DOMAINS
+
 from .load import Gold, Item, RunData
 from .stats import cluster_bootstrap, make_row, proportion_row
 
@@ -92,6 +94,9 @@ def _matrix_rows(data: RunData, valid: list[tuple[Item, dict[str, Any]]]) -> lis
     ]
     un, an = totals["unanswerable"], totals["answerable"]
     rows.append(proportion_row("SM-2", arm, tier, "all", counts[("unanswerable", "refused")], un))
+    civil = [i for i, g in valid if gold_answerability(g) == "unanswerable" and g.get("domain") in CIVIL_FAMILY_DOMAINS]
+    rows.append(proportion_row("SM-2", arm, tier, "domain=civil_family", sum(i.answer_status == "refused" for i in civil),
+                               len(civil), True))
     rows.append(proportion_row("leakage", arm, tier, "all",
                                counts[("unanswerable", "fully")] + counts[("unanswerable", "partial")], un))
     rows.append(proportion_row("SM-C1", arm, tier, "all", counts[("answerable", "refused")], an))

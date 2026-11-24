@@ -1,6 +1,6 @@
 """Story 4.5: draw the seeded, Answer-Status-stratified blind grading sample from one run.
 
-    python eval/grading/sample.py draw <run_id> --seed N [--n 400] [--calibration-n 100] [--verdicts F]
+    python eval/grading/sample.py draw <run_id> --seed N [--n 400] [--calibration-n 100] [--verdicts F] [--sample-id ID]
 
 Writes ``eval/grading/samples/<sample_id>/``: ``blind.csv`` (all sampled Claims, for the AI judge),
 ``calibration.csv`` (the subset the owner grades), ``key.csv`` (joined only by agreement/metrics),
@@ -140,7 +140,7 @@ def _sha(path: Path) -> str:
 
 
 def draw(run_id: str, seed: int, n: int = 400, calibration_n: int = 100, verdicts: Path | None = None,
-         *, runs_dir: Path = RUNS_DIR, out_root: Path = SAMPLES_DIR, index: Any = None) -> Path:
+         sample_id: str | None = None, *, runs_dir: Path = RUNS_DIR, out_root: Path = SAMPLES_DIR, index: Any = None) -> Path:
     """Draw and write one sample; returns its directory."""
     if calibration_n < MIN_CALIBRATION:
         raise MetricsError("calibration_too_small", f"--calibration-n {calibration_n} < {MIN_CALIBRATION}")
@@ -170,7 +170,7 @@ def draw(run_id: str, seed: int, n: int = 400, calibration_n: int = 100, verdict
                 "citation_chunk_ids": chunks, "cited_article_text": texts[claim["claim_id"]],
                 "grader_id": "", "claim_label": "", "citation_label": "", "note": ""}
 
-    sample_id = f"{data.arm}-seed{seed}"
+    sample_id = sample_id or f"{data.arm}-seed{seed}"
     out = Path(out_root) / sample_id
     if (out / "manifest.json").exists():
         raise MetricsError("sample_exists", str(out))
@@ -210,9 +210,10 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--n", type=int, default=400)
     d.add_argument("--calibration-n", type=int, default=100)
     d.add_argument("--verdicts", type=Path)
+    d.add_argument("--sample-id", help="sample folder name (default: <arm>-seed<seed>)")
     args = parser.parse_args(argv)
     try:
-        out = draw(args.run_id, args.seed, args.n, args.calibration_n, args.verdicts)
+        out = draw(args.run_id, args.seed, args.n, args.calibration_n, args.verdicts, args.sample_id)
     except MetricsError as err:
         print(f"error: {err}", file=sys.stderr)
         return 1

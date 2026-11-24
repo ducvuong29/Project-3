@@ -89,7 +89,11 @@ def test_unlisted_pair_on_the_test_tier_is_refused(fx, tmp_path):
     with pytest.raises(MetricsError) as err:
         compare_runs(a, b, gold_for(fx, tmp_path))
     assert err.value.code == "pair_not_preregistered"
-    a, b = _runs(fx, "V3", "V5a")
+    a, b = _runs(fx, "V3", "V5a")  # in PAIRS (Dev) but not a D8 pair: refused on Test
+    with pytest.raises(MetricsError) as err:
+        compare_runs(a, b, gold_for(fx, tmp_path))
+    assert err.value.code == "pair_not_preregistered"
+    a, b = _runs(fx, "V0", "V3")
     assert compare_runs(a, b, gold_for(fx, tmp_path))["preregistered"] is True
 
 
@@ -137,3 +141,36 @@ def test_retrieval_hit_ci_resamples_by_cluster_and_keeps_mcnemar(tmp_path):
     per_item = paired_bootstrap([1, 1, 0, 1], [1, 1, 1, 1], 10000, 0)
     assert (hit["ci_low"], hit["ci_high"]) != (per_item["ci_low"], per_item["ci_high"])
     assert (hit["a_only"], hit["b_only"], hit["p_value"]) == (0, 1, 1.0)
+
+
+def test_d8_test_pairs_are_the_nine_registered_pairs_and_all_are_in_pairs():
+    from metrics.compare import D8_TEST_PAIRS, PRIMARY_METRIC
+    assert len(D8_TEST_PAIRS) == 9 and set(D8_TEST_PAIRS) <= set(PAIRS)
+    assert set(PRIMARY_METRIC) == set(D8_TEST_PAIRS) - {("V6", "B_prompt")}
+
+
+def test_d8_view_gives_a_non_baseline_pair_the_five_metrics_with_a_bootstrap_p_on_sm12(fx, tmp_path):
+    a, b = _runs(fx, "V3", "V5a")
+    payload = compare_runs(a, b, gold_for(fx, tmp_path), d8_view=True)
+    assert [r["metric"] for r in payload["rows"]] == ["SM-1", "SM-2", "SM-C1", "SM-11", "SM-12"]
+    assert payload["rows"][0]["stratum"].endswith("not_graded")
+    sm12 = payload["rows"][-1]
+    assert 0 < sm12["p_value"] <= 1
+
+
+def test_primary_table_applies_holm_over_eight_and_leaves_the_identity_pair_out(fx, tmp_path):
+    from metrics.compare import D8_TEST_PAIRS, PRIMARY_METRIC, identity_check, primary_table
+    gold, payloads = gold_for(fx, tmp_path), []
+    for first, second in D8_TEST_PAIRS:
+        a, b = _runs(fx, first, second)
+        payloads.append(compare_runs(a, b, gold, d8_view=True))
+    table = primary_table(payloads)
+    assert {(r["first"], r["second"]): r["metric"] for r in table} == PRIMARY_METRIC
+    assert len(table) == 8 and ("V6", "B_prompt") not in {(r["first"], r["second"]) for r in table}
+    assert all(r["holm_p"] >= (r["p_value"] or 1.0) for r in table)
+    with pytest.raises(MetricsError) as err:
+        primary_table(payloads[2:])
+    assert err.value.code == "report_incomplete_runs"
+    a, b = _runs(fx, "V6", "B_prompt")
+    assert identity_check(a, a)["ok"] is True
+    assert identity_check(a, b)["discordant"] == 1  # a2 differs between the two fixture runs

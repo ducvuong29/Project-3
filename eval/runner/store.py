@@ -102,6 +102,15 @@ class PgStore:
             f"SELECT {', '.join((*RUN_COLUMNS, *EXTRA_COLUMNS))} FROM public.eval_runs WHERE run_id = %s", (run_id,)
         ).fetchone()
 
+    def shadow_verdicts(self, run_id: str) -> list[dict[str, Any]]:
+        """``question_id``, ``request_id`` and ``pipeline_log.shadow_verdicts`` of every result of one run."""
+        return self._conn.execute(
+            "SELECT r.question_id, r.request_id, p.shadow_verdicts FROM public.eval_results r "
+            "LEFT JOIN public.pipeline_log p ON p.request_id = r.request_id WHERE r.run_id = %s "
+            "ORDER BY r.question_id COLLATE \"C\"",
+            (run_id,),
+        ).fetchall()
+
     def results(self, run_id: str) -> list[dict[str, Any]]:
         return self._conn.execute(
             f"SELECT {', '.join(RESULT_COLUMNS)} FROM public.eval_results WHERE run_id = %s "

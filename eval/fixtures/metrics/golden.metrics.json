@@ -463,6 +463,18 @@
     },
     {
       "arm": "V3",
+      "ci_high": null,
+      "ci_low": null,
+      "denominator": 0,
+      "descriptive": true,
+      "metric": "SM-2",
+      "numerator": 0,
+      "stratum": "domain=civil_family",
+      "tier": "dev",
+      "value": null
+    },
+    {
+      "arm": "V3",
       "ci_high": 0.9054713451991339,
       "ci_low": 0.09452865480086614,
       "denominator": 2,

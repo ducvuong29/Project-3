@@ -65,6 +65,7 @@
 | matrix | V3 | gold=partial\|status=partial | 0/1, upper bound ≈ 3/1 | 0.0% |  | descriptive |
 | matrix | V3 | gold=partial\|status=refused | 0/1, upper bound ≈ 3/1 | 0.0% |  | descriptive |
 | SM-2 | V3 | all | 1/2 | 50.0% | [9.5%, 90.5%] |  |
+| SM-2 | V3 | domain=civil_family | 0/0 |  |  | descriptive |
 | leakage | V3 | all | 1/2 | 50.0% | [9.5%, 90.5%] |  |
 | SM-C1 | V3 | all | 1/5 | 20.0% | [3.6%, 62.4%] |  |
 | partial_refused | V3 | all | 0/1, upper bound ≈ 3/1 | 0.0% | [0.0%, 79.3%] | descriptive |
@@ -86,6 +87,7 @@
 | matrix | V5b | gold=partial\|status=partial | 1/1 | 100.0% |  | descriptive |
 | matrix | V5b | gold=partial\|status=refused | 0/1, upper bound ≈ 3/1 | 0.0% |  | descriptive |
 | SM-2 | V5b | all | 0/0 |  |  |  |
+| SM-2 | V5b | domain=civil_family | 0/0 |  |  | descriptive |
 | leakage | V5b | all | 0/0 |  |  |  |
 | SM-C1 | V5b | all | 0/0 |  |  |  |
 | partial_refused | V5b | all | 0/1, upper bound ≈ 3/1 | 0.0% | [0.0%, 79.3%] | descriptive |

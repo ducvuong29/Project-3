@@ -398,3 +398,29 @@ It lists the 9 configs in the fixed order `B_prompt, V6, V6_shadow, V3, B_thr, V
 **Resume.** `run-test --tier test --corpus-version v1.0 --resume` skips completed configs, continues each unfinished one under its own `run_id` and starts the remaining ones. A single config: `runner.py run --tier test --rung V6 --corpus-version v1.0 --sm2-override --stage-cache --resume <run_id>` (works for any tier). Resume re-runs the gates and refuses with `resume_mismatch` unless the stored `git_commit`, `question_set_sha256`, `corpus_fingerprint`, `scope`, `sm2_override` and (at the first call) `config_hash` equal the current ones, so the commit must not change between a Test start and its resume (`run-test --resume` also checks the same three fields of every completed config it skips). `run-test --resume` is Test only; resume a Dev run with `run --resume <run_id>`. A single `run --tier test` is refused in the peak window like `run-test`. Questions already stored are skipped; cost and cache hits are recomputed from all stored rows and the run file is re-rendered from the database.
 
 **Dev rehearsal.** `run-test --tier dev --corpus-version v1.0` runs the same plan on Dev (no peak rule, no uniqueness rule), which also gives B0, V0 and V3-LLM their first Dev runs. A warm Dev cache understates Test time and cost.
+
+## Test report and Phase B runbook (Story 4.6b)
+
+```
+cd eval && python -m metrics test-report --tier dev|test --runs <9 run ids> [--agreement F] [--grades-dir DIR] [--out-dir DIR] [--date YYYY-MM-DD]
+python eval/scripts/export_shadow_verdicts.py <V6_shadow run_id> --source TEXT      # needs DATABASE_URL (local stack)
+python eval/grading/sample.py draw <run_id> --seed N --sample-id test-V6_shadow-seed<N>
+```
+
+`test-report` reads run files only (offline) and writes `report.md` + `metrics.json` (default `eval/runs/dev-report-<date>/` or `eval/runs/test-<date>/`). It reuses `metrics run/compare` rows; the 9 runs must be one per config (`B_prompt, V6, V6_shadow, V3, B_thr, V0, V5a, V5b, B0`), all completed, same tier, corpus version and question-set hash.
+
+- Exit 1: `report_incomplete_runs` (fewer than 9, a duplicate arm, a non-completed run), `report_provenance_mismatch` (arms differ in tier, `corpus_version` or `question_set_sha256`; on tier test also a second `git_commit` or a null/second `freeze_tag`), `pair_not_preregistered` (on tier test only the 9 `compare.D8_TEST_PAIRS` are allowed; the other `PAIRS` stay for Dev).
+- Primary table: one metric per D8 pair, Holm family of 8 at alpha 0.05 (`compare.PRIMARY_METRIC`: V6 vs B_thr SM-2; V6 vs V5b SM-12; V5b vs V5a SM-C1; V0 to V3 SM-12; V3 to V6 SM-2; V0/V3/V6 vs B0 SM-12). p-values: exact McNemar for SM-2/SM-C1, `stats.bootstrap_p` for SM-12 (2 x min(P(d<=0), P(d>=0)) over the 10,000 seed-0 draws, floored at 1/10001). V6 vs B_prompt is an identity check outside Holm (0 discordant Answer Statuses, warning otherwise). CIs are unadjusted. Everything else is labelled exploratory; strata are descriptive.
+- Every D8 pair is shown on SM-1, SM-2, SM-C1, SM-11, SM-12 (`compare_runs(..., d8_view=True)`); SM-1 is `not_graded` where an arm has no AI-graded Claims. SM-2 is reported on all unanswerable items, on the Civil-Family stratum (`domain=civil_family`, descriptive) and with leakage. SM-4 = article Recall@5 and SM-5 = citation precision (labels only).
+- SM-1 is graded on the V6_shadow run (records equal V6's except meta). Without an agreement file, or with 0 human grades, the report prints `sm1_claimable=false` and "human calibration pending"; re-render with `--agreement agreement-<date>.json` once the owner has graded (no re-run). `test-report` never picks an agreement file by itself.
+- Cost: addendum E5 rows F and BL quoted (pre-V6 figures, not recomputed) against the summed `cost_usd`, with the delta. On Dev it is a format check only.
+- `run_date` is the run's `started_at` (UTC); the price tier is the stored `eval_runs.price_tier`, else derived from `run_date`.
+
+**Phase B (after the owner checkpoint: Dev report and rehearsal reviewed, primary table synced into compass/PRD/addendum/ADs, tag `freeze-test-<date>` created, owner wrote "chạy Test").** No commit and no dirty tree from the first Test call until all 9 configs are completed.
+
+1. Off-peak start. `bash scripts/local_eval.sh uv run --locked --project api python eval/runner/runner.py run-test --tier test --corpus-version v1.0 --dry-run`, then the same without `--dry-run`; on an abort or `peak_hours` continue with `--resume`.
+2. `bash scripts/local_eval.sh uv run --locked --project api python eval/scripts/export_shadow_verdicts.py <V6_shadow test run_id> --source "local Supabase pipeline_log.shadow_verdicts (<date>)"`.
+3. `python eval/grading/sample.py draw <V6_shadow run_id> --seed N --n 400 --calibration-n 100 --sample-id test-V6_shadow-seed<N>` (distinct from the Dev `V6_shadow-seed<N>` folder).
+4. `python eval/grading/judge.py prepare test-V6_shadow-seed<N>` (400 Claims, 16 batches of 25); one clean-context subagent per batch with `rubric.md` plus the batch; assert the rubric hash equals the one in the Dev `ai_judge` grades file; `judge.py ingest ... --model claude-opus-5-5` (400 rows).
+5. `python eval/grading/agreement.py run test-V6_shadow-seed<N>` (0 human grades for now).
+6. `cd eval && python -m metrics test-report --tier test --runs <9 run ids> --out-dir runs/test-<date>`, then commit the artifacts.
