@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import subprocess
@@ -16,6 +17,9 @@ EVAL = Path(__file__).resolve().parents[1]
 REPO = EVAL.parent
 FIXTURES = EVAL / "tests" / "fixtures"
 REAL_QUESTIONS = REPO / "work" / "questions" / "eval_v2"
+MANIFEST = REPO / "work" / "corpus" / "manifest.csv"
+with MANIFEST.open(newline="", encoding="utf-8-sig") as _f:
+    MANIFEST_ROWS = sum(1 for _row in csv.DictReader(_f) if (_row.get("law_id") or "").strip())
 FREEZE_TAG = "freeze-test-2026-11-16"
 ENVIRON = {"EVAL_JWT": "jwt-for-tests", "EVAL_KEY": "key-for-tests", "DATABASE_URL": "postgresql://unused"}
 
@@ -27,8 +31,20 @@ class MemoryStore:
         self.corpus = corpus if corpus is not None else {
             "corpus-v1": [{"fingerprint": "fp-1", "frozen_at": datetime(2026, 11, 1, tzinfo=timezone.utc)}]
         }
+        self.members: dict[str, int] = {"corpus-v1": MANIFEST_ROWS}
         self.runs: dict[str, dict] = {}
         self.rows: dict[str, list[dict]] = {}
+
+    def member_count(self, name):
+        return self.members.get(name, 0)
+
+    def test_runs(self, rung, corpus_version):
+        keys = ("run_id", "status", "git_commit", "question_set_sha256", "corpus_fingerprint")
+        return [{k: r[k] for k in keys} for r in self.runs.values()
+                if r["tier"] == "test" and r["rung"] == rung and r["corpus_version"] == corpus_version]
+
+    def reopen_run(self, run_id):
+        self.runs[run_id]["status"] = "running"
 
     def corpus_rows(self, name):
         return self.corpus.get(name, [])
@@ -37,6 +53,8 @@ class MemoryStore:
         row = {"freeze_tag": None, "freeze_manifest_sha256": None, "sm2_override": False,
                "cost_usd": Decimal("0"), "cache_hits": {},
                "run_date": datetime(2026, 11, 16, 1, 2, 3, 456789, tzinfo=timezone.utc), **run}
+        if row["tier"] == "test":  # the partial unique index of migration 0015
+            assert not self.test_runs(row["rung"], row["corpus_version"]), "unique violated"
         self.runs[row["run_id"]] = row
         self.rows[row["run_id"]] = []
 
@@ -60,10 +78,12 @@ class MemoryStore:
 class FakeServer:
     """``httpx.MockTransport`` handler replaying the recorded SSE fixtures; records bodies."""
 
-    def __init__(self, *, fail_on_call: int | None = None, status: int = 200, odd_frame_on_call: int | None = None) -> None:
+    def __init__(self, *, fail_on_call: int | None = None, status: int = 200, odd_frame_on_call: int | None = None,
+                 fail_from_call: int | None = None) -> None:
         self.bodies: list[bytes] = []
         self.headers: list[httpx.Headers] = []
         self.fail_on_call = fail_on_call
+        self.fail_from_call = fail_from_call  # every call from this number on fails
         self.status = status
         self.odd_frame_on_call = odd_frame_on_call
 
@@ -71,7 +91,7 @@ class FakeServer:
         self.bodies.append(request.content)
         self.headers.append(request.headers)
         call = len(self.bodies)
-        if call == self.fail_on_call:
+        if call == self.fail_on_call or (self.fail_from_call is not None and call >= self.fail_from_call):
             return httpx.Response(self.status, json={"code": "boom"})
         body = json.loads(request.content)
         name = "stop_after_retrieve" if body.get("stop_after") else "full_answer"
@@ -84,6 +104,15 @@ class FakeServer:
 
     def client(self) -> httpx.Client:
         return httpx.Client(transport=httpx.MockTransport(self), base_url="http://ask.test")
+
+
+@pytest.fixture(autouse=True)
+def _no_backoff_sleep_and_split_check(monkeypatch):
+    """No real sleeping, and ``verify_split.py`` (which reads the real repo) stays out of tmp-repo tests."""
+    from runner import gate, runner
+
+    monkeypatch.setattr(runner, "_sleep", lambda seconds: None)
+    monkeypatch.setattr(gate, "split_gate", lambda repo_root: None)
 
 
 @pytest.fixture()

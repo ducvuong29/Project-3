@@ -376,3 +376,25 @@ Dev only, same preconditions as above, plus migration `0014_pipeline_log_shadow_
 2. `python eval/runner/runner.py run --tier dev --rung V6_shadow --corpus-version v1.0 --sm2-override --stage-cache` (only checker calls are paid; the ground key chains on the generate key).
 3. `cd eval && python -m metrics run <V6 run_id>` and `python -m metrics run <V6_shadow run_id>`.
 4. D8 report: `python -m metrics baselines --v6 <V6 id> --b-thr dev-B_thr-20261119T082804Z-712f5136 --b-prompt dev-B_prompt-20261119T051108Z-3a3a05c1 --v5b-run dev-V5b-20261120T130728Z-53744ef2 --date <DATE>`. SM-1 rows stay `not_graded` until Story 4.5; n=43 unanswerable items cannot firmly rank B_prompt vs B_thr.
+
+## Confirmatory Test run: gate, resume, `run-test` (Story 4.6a)
+
+The Test split runs once per config (FR-29), on the local Supabase stack only (`scripts/local_eval.sh`). Migration `0015_eval_runs_frozen_files.sql` must be applied first: it adds `eval_runs.frozen_files_sha256` (the six frozen-file hashes, stored for every tier), `eval_runs.price_tier` (`peak` or `off_peak`, the tier the run started in; a resume prices all rows at the stored tier) and a partial unique index that allows one `tier='test'` row per `(rung, corpus_version)`.
+
+**Tag.** Create `freeze-test-<date>` on a commit whose `work/questions/eval_v2/` is clean and matches `FREEZE.sha256` (`python scripts/eval_v2/verify_freeze.py` from `work/` exits 0). The tag must be on HEAD's lineage.
+
+**Preflight (all refuse with exit 1 before any `/v1/ask` call).** `freeze_gate_missing` (no tag), `freeze_manifest_mismatch` (hash drift or a dirty frozen path), `split_check_failed` (`verify_split.py` exits non-zero), `corpus_not_frozen` (the version is not frozen, or its `corpus_version_docs` count differs from the rows of `work/corpus/manifest.csv`, 49), `invalid_item` (schema or `verify_dates`), `test_already_run` (a completed Test row or `eval/runs/test-<rung>-*.json` exists), `test_run_incomplete` (an unfinished Test row exists: resume it, never restart).
+
+**Plan check.** No request is sent:
+
+```
+bash scripts/local_eval.sh uv run --locked --project api python eval/runner/runner.py run-test --tier test --corpus-version v1.0 --dry-run
+```
+
+It lists the 9 configs in the fixed order `B_prompt, V6, V6_shadow, V3, B_thr, V0, V5a, V5b, B0` (cache producers first) with `total=1039 llm=480` each (Dev: `527` / `258`). Every config runs `sm2_override`, `scope=civil_family`, `debug=true` and `stage_cache=true`; B0 also gets all items (its retrieve-only items return empty records).
+
+**Run.** Same command without `--dry-run`. All gates for all 9 configs pass before the first call. A Test config is not started inside the DeepSeek peak window (`peak_hours`, exit 1); earlier configs stay completed. Each result row commits on its own; a 429, 5xx, timeout or dropped connection is retried up to 3 times (2, 4, 8 s) and then aborts the run as `failed`, resumable.
+
+**Resume.** `run-test --tier test --corpus-version v1.0 --resume` skips completed configs, continues each unfinished one under its own `run_id` and starts the remaining ones. A single config: `runner.py run --tier test --rung V6 --corpus-version v1.0 --sm2-override --stage-cache --resume <run_id>` (works for any tier). Resume re-runs the gates and refuses with `resume_mismatch` unless the stored `git_commit`, `question_set_sha256`, `corpus_fingerprint`, `scope`, `sm2_override` and (at the first call) `config_hash` equal the current ones, so the commit must not change between a Test start and its resume (`run-test --resume` also checks the same three fields of every completed config it skips). `run-test --resume` is Test only; resume a Dev run with `run --resume <run_id>`. A single `run --tier test` is refused in the peak window like `run-test`. Questions already stored are skipped; cost and cache hits are recomputed from all stored rows and the run file is re-rendered from the database.
+
+**Dev rehearsal.** `run-test --tier dev --corpus-version v1.0` runs the same plan on Dev (no peak rule, no uniqueness rule), which also gives B0, V0 and V3-LLM their first Dev runs. A warm Dev cache understates Test time and cost.

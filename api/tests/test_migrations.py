@@ -46,6 +46,7 @@ ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profil
     "0011_conversations_messages.sql", "0012_eval_runs_results.sql",
     "0013_stage_cache.sql",
     "0014_pipeline_log_shadow_verdicts.sql",
+    "0015_eval_runs_frozen_files.sql",
 ]
 
 
@@ -131,7 +132,8 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0012_eval_runs_results.sql" in first.stdout
     assert "applied 0013_stage_cache.sql" in first.stdout
     assert "applied 0014_pipeline_log_shadow_verdicts.sql" in first.stdout
-    assert "applied 14 migration(s)" in first.stdout
+    assert "applied 0015_eval_runs_frozen_files.sql" in first.stdout
+    assert "applied 15 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)
@@ -800,6 +802,8 @@ EVAL_RUNS_COLUMNS = [
     ("cost_usd", "numeric", "NO", "0"),
     ("cache_hits", "jsonb", "NO", "'{}'::jsonb"),
     ("status", "text", "NO", None),
+    ("frozen_files_sha256", "jsonb", "YES", None),  # 0015
+    ("price_tier", "text", "YES", None),  # 0015
 ]
 EVAL_RESULTS_COLUMNS = [
     ("run_id", "text", "NO", None),
@@ -882,6 +886,24 @@ def test_eval_tables_check_constraints_reject_bad_enum_values(
             )
     finally:
         conn.execute("DELETE FROM public.eval_runs WHERE run_id = %s", (run_id,))  # cascades
+
+
+def test_only_one_test_tier_run_per_rung_and_corpus_version(migrated: str, conn: psycopg.Connection) -> None:
+    ids = [f"unit-{uuid.uuid4().hex[:8]}" for _ in range(4)]
+    sql = (
+        "INSERT INTO public.eval_runs (run_id, tier, rung, config_hash, git_commit, corpus_version, "
+        "corpus_fingerprint, question_set_sha256, scope, status) "
+        "VALUES (%s, %s, %s, '', 'abc', 'c1', 'fp', 'q', 'all', 'failed')"
+    )
+    try:
+        conn.execute(sql, (ids[0], "test", "V3"))
+        conn.execute(sql, (ids[1], "test", "V6"))  # another rung is fine
+        conn.execute(sql, (ids[2], "dev", "V3"))  # other tiers are not limited
+        conn.execute(sql, (ids[3], "dev", "V3"))
+        with pytest.raises(errors.UniqueViolation):
+            conn.execute(sql, (f"unit-{uuid.uuid4().hex[:8]}", "test", "V3"))  # even after a failed run
+    finally:
+        conn.execute("DELETE FROM public.eval_runs WHERE run_id = ANY(%s)", (ids,))
 
 
 def test_eval_tables_have_rls_and_client_roles_are_revoked(

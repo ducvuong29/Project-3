@@ -11,6 +11,12 @@ INVALID_ITEM = "invalid_item"
 RUNG_NOT_SUPPORTED = "rung_not_supported"
 RUN_FAILED = "run_failed"
 LATENCY_REQUIRES_CACHE_OFF = "latency_requires_cache_off"
+CORPUS_NOT_FROZEN = "corpus_not_frozen"
+SPLIT_CHECK_FAILED = "split_check_failed"
+TEST_ALREADY_RUN = "test_already_run"
+TEST_RUN_INCOMPLETE = "test_run_incomplete"
+RESUME_MISMATCH = "resume_mismatch"
+PEAK_HOURS = "peak_hours"
 
 EXIT_GATE = 1
 EXIT_USAGE = 2

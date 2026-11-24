@@ -148,3 +148,51 @@ def test_replay_regenerates_the_artifact_byte_for_byte(
         assert len(store.results(run_id)) == RESULT_COUNT
     finally:
         store.close()
+
+
+def test_pgstore_story_46a_queries_round_trip(dev_env: DevEnv, conn: psycopg.Connection) -> None:
+    """member_count, test_runs, reopen_run and the frozen_files_sha256 / price_tier columns on real SQL."""
+    run_id = f"it-{uuid.uuid4().hex[:12]}"
+    version = f"it-corpus-{uuid.uuid4().hex[:8]}"  # the Test-once index makes (rung, version) unique per run
+    hashes = {f"questions/eval_v2/{n}": "a" * 64 for n in ("master.json", "dev.json")}
+    store = PgStore(dev_env.database_url)
+    try:
+        store.insert_run({
+            "run_id": run_id, "tier": "test", "rung": "V3", "config_hash": "", "git_commit": "it0",
+            "corpus_version": version, "corpus_fingerprint": "fp", "question_set_sha256": "q" * 64,
+            "scope": "civil_family", "sm2_override": True, "status": "running",
+            "frozen_files_sha256": hashes, "price_tier": "off_peak",
+            "run_date": datetime(2026, 11, 24, 12, 0, tzinfo=timezone.utc),
+        })
+
+        run = store.get_run(run_id)
+        assert run["frozen_files_sha256"] == hashes and run["price_tier"] == "off_peak"
+        assert render_artifact(run, []).decode().count('"price_tier": "off_peak"') == 1
+
+        assert store.test_runs("V3", version) == [{
+            "run_id": run_id, "status": "running", "git_commit": "it0",
+            "question_set_sha256": "q" * 64, "corpus_fingerprint": "fp",
+        }]
+        assert store.test_runs("V6", version) == [] and store.test_runs("V3", "other") == []
+
+        store.finish_run(run_id, "failed", Decimal("0"), {})
+        assert store.get_run(run_id)["status"] == "failed"
+        store.reopen_run(run_id)
+        assert store.get_run(run_id)["status"] == "running"
+
+        with pytest.raises(errors.UniqueViolation):  # a second Test row for the same (rung, version)
+            store.insert_run({
+                "run_id": f"{run_id}-b", "tier": "test", "rung": "V3", "config_hash": "", "git_commit": "it0",
+                "corpus_version": version, "corpus_fingerprint": "fp", "question_set_sha256": "q" * 64,
+                "scope": "civil_family", "status": "running",
+            })
+        with pytest.raises(errors.CheckViolation):
+            conn.execute("UPDATE public.eval_runs SET price_tier = 'weekend' WHERE run_id = %s", (run_id,))
+
+        assert store.member_count(version) == 0
+        known = conn.execute("SELECT name, count(*) FROM public.corpus_version_docs GROUP BY name LIMIT 1").fetchone()
+        if known is not None:
+            assert store.member_count(known[0]) == known[1]
+    finally:
+        store.close()
+        conn.execute("DELETE FROM public.eval_runs WHERE run_id = ANY(%s)", ([run_id, f"{run_id}-b"],))

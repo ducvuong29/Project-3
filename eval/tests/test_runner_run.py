@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import httpx
 import pytest
-from conftest import ENVIRON, FIXTURES, FREEZE_TAG, FakeServer, commit_all, make_repo
+from conftest import ENVIRON, FIXTURES, FREEZE_TAG, MANIFEST, FakeServer, commit_all, make_repo
 from runner import cost, runner
 from runner.store import RUN_COLUMNS, render_artifact
 
@@ -30,6 +30,7 @@ def _run(repo, store, server, capsys, tmp_path, **kw):
     code = runner.run(
         _args(**kw), environ=ENVIRON, store=store, client=server.client(),
         repo_root=repo, runs_dir=tmp_path / "runs", now=OFF_PEAK,
+        manifest_path=MANIFEST if kw.get("tier") == "test" else None,
     )
     return code, capsys.readouterr()
 
@@ -105,7 +106,7 @@ def test_artifact_is_byte_identical_to_a_replay_and_has_lf_and_z_timestamps(repo
     assert runner.replay(run_id, store=store, runs_dir=tmp_path / "runs") == 0
     data = path.read_bytes()
     assert b"\r" not in data and data.endswith(b"\n")
-    assert json.loads(data)["run"]["run_date"] == "2026-11-16T01:02:03.456789Z"
+    assert json.loads(data)["run"]["run_date"] == "2026-11-21T12:00:00.000000Z"  # started_at, UTC
     assert json.loads(data)["run"]["cost_usd"] == "0.000000"
     path.write_bytes(data.replace(b"completed", b"complete_"))
     assert runner.replay(run_id, store=store, runs_dir=tmp_path / "runs") == 1
@@ -130,13 +131,13 @@ def test_error_terminal_after_meta_is_a_stored_result_and_the_run_continues(repo
 
 
 def test_http_failure_mid_run_fails_the_run_and_keeps_only_earlier_rows(repo, store, capsys, tmp_path):
-    server = FakeServer(fail_on_call=3, status=503)
+    server = FakeServer(fail_from_call=3, status=400)
 
     code, out = _run(repo, store, server, capsys, tmp_path)
 
     (run_id, run), = store.runs.items()
     assert code == 1 and run["status"] == "failed" and len(out.err.strip().splitlines()) == 1
-    assert len(store.rows[run_id]) == 2 and len(server.bodies) == 3
+    assert len(store.rows[run_id]) == 2 and len(server.bodies) == 3  # a 400 is not retried
     assert (tmp_path / "runs" / f"{run_id}.json").is_file()
 
 
@@ -151,7 +152,7 @@ def test_unknown_event_type_fails_the_run_naming_seq(repo, store, capsys, tmp_pa
 
 
 def test_http_failure_on_the_first_item_leaves_a_failed_run_with_no_rows(repo, store, capsys, tmp_path):
-    code, _ = _run(repo, store, FakeServer(fail_on_call=1, status=500), capsys, tmp_path)
+    code, _ = _run(repo, store, FakeServer(fail_from_call=1, status=500), capsys, tmp_path)
 
     (run_id, run), = store.runs.items()
     assert code == 1 and run["status"] == "failed" and store.rows[run_id] == []
@@ -497,6 +498,24 @@ def test_main_parses_and_dispatches_run_and_replay(monkeypatch, store):
     assert (kind, args.tier, args.rung, args.corpus_version, args.sm2_override, args.scope) == (
         "run", "smoke", "V3", "c-1", True, "civil_family")
     assert calls[1] == ("replay", "dev-V3-x")
+
+
+def test_main_run_test_passes_the_manifest_to_the_gates(monkeypatch, capsys):
+    from types import SimpleNamespace
+
+    seen = []
+    monkeypatch.setenv("DATABASE_URL", "postgresql://unused")
+    monkeypatch.setattr(runner, "PgStore", lambda dsn: SimpleNamespace(close=lambda: None))
+    monkeypatch.setattr(runner.gate, "split_gate", lambda repo_root: None)
+    monkeypatch.setattr(
+        runner, "prepare",
+        lambda args, **kw: seen.append(kw["manifest_path"]) or SimpleNamespace(plan=SimpleNamespace(items=(), llm_ids=())),
+    )
+
+    code = runner.main(["run-test", "--tier", "dev", "--dry-run", "--corpus-version", "c-1"])
+
+    assert code == 0 and len(seen) == len(runner.TEST_CONFIGS)
+    assert set(seen) == {runner.REPO_ROOT / "work" / "corpus" / "manifest.csv"}
 
 
 def test_main_without_database_url_exits_2(monkeypatch, capsys):

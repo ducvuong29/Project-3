@@ -6,6 +6,8 @@ import contextlib
 import hashlib
 import importlib.util
 import io
+import json
+import os
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -19,6 +21,7 @@ from runner.errors import GateError
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WORK_TOOLS = REPO_ROOT / "work" / "tools"
 VERIFY_FREEZE = REPO_ROOT / "work" / "scripts" / "eval_v2" / "verify_freeze.py"
+VERIFY_SPLIT = REPO_ROOT / "work" / "scripts" / "eval_v2" / "verify_split.py"
 QUESTIONS_REL = "questions/eval_v2"
 FREEZE_REL = f"{QUESTIONS_REL}/FREEZE.sha256"
 SOURCE_FILES = tuple(
@@ -90,14 +93,20 @@ def _manifest_paths(repo_root: Path) -> list[str]:
     return [f"work/{line.split('  ', 1)[1]}" for line in text.splitlines() if "  " in line]
 
 
-def question_set_sha256(repo_root: Path) -> str:
+def frozen_files_sha256(repo_root: Path) -> dict[str, str]:
+    """``{path: canonical-LF git-blob sha256}`` of the six frozen question files at HEAD."""
     vf = verify_freeze()
-    lines = []
+    hashes = {}
     for path in sorted(SOURCE_FILES):
         digest = vf.head_hash(repo_root, path)
         if digest is None:
             raise GateError(errors.FREEZE_MANIFEST_MISMATCH, f"{path} is not present in HEAD")
-        lines.append(f"{path}  {digest}\n")
+        hashes[path] = digest
+    return hashes
+
+
+def question_set_sha256(repo_root: Path) -> str:
+    lines = [f"{path}  {digest}\n" for path, digest in frozen_files_sha256(repo_root).items()]
     return hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
 
 
@@ -178,6 +187,54 @@ def check_corpus_flag(name: str | None) -> str:
     if name in RESERVED_NAMES:
         raise GateError(errors.EVAL_REQUIRES_FROZEN_CORPUS, f"{name!r} is a reserved, unfrozen slot")
     return name
+
+
+def split_gate(repo_root: Path) -> None:
+    """Tier ``test``: ``verify_split.py`` (leakage checks) must exit 0; it is run, never copied."""
+    result = subprocess.run(
+        [sys.executable, str(VERIFY_SPLIT)], cwd=repo_root / "work", capture_output=True, text=True,
+        encoding="utf-8", check=False, stdin=subprocess.DEVNULL, env={**os.environ, "PYTHONUTF8": "1"},
+    )
+    if result.returncode != 0:
+        failures = [ln for ln in result.stdout.splitlines() if ln.startswith("FAIL")]
+        raise GateError(errors.SPLIT_CHECK_FAILED, "; ".join(failures[:5]) or "verify_split.py exited non-zero")
+
+
+def corpus_gate(name: str, rows: list[dict[str, Any]], members: int, expected: int) -> str:
+    """Tier ``test``: frozen version whose member count equals the manifest's row count (49)."""
+    try:
+        fingerprint = corpus_fingerprint(name, rows)
+    except GateError as exc:
+        raise GateError(errors.CORPUS_NOT_FROZEN, exc.message) from exc
+    if members != expected:
+        raise GateError(
+            errors.CORPUS_NOT_FROZEN, f"corpus version {name!r} has {members} member(s); the manifest lists {expected}"
+        )
+    return fingerprint
+
+
+def once_only_gate(
+    rung: str, corpus_version: str, existing: list[dict[str, Any]], runs_dir: Path, *, resuming: bool = False
+) -> None:
+    """Refuse a second Test run: a completed DB row or run file means ``test_already_run``, an
+    unfinished row ``test_run_incomplete`` (resume it instead). With ``resuming`` only a completed
+    one refuses."""
+    if any(r["status"] == "completed" for r in existing) or _completed_test_file(runs_dir, rung, corpus_version):
+        raise GateError(errors.TEST_ALREADY_RUN, f"a completed Test run for {rung} on {corpus_version!r} exists")
+    if existing and not resuming:
+        ids = ", ".join(r["run_id"] for r in existing)
+        raise GateError(errors.TEST_RUN_INCOMPLETE, f"{rung} has an unfinished Test run ({ids}); use --resume")
+
+
+def _completed_test_file(runs_dir: Path, rung: str, corpus_version: str) -> bool:
+    for path in sorted(runs_dir.glob(f"test-{rung}-*.json")):
+        try:
+            run = json.loads(path.read_text(encoding="utf-8")).get("run", {})
+        except (OSError, ValueError):
+            continue
+        if run.get("status") == "completed" and run.get("rung") == rung and run.get("corpus_version") == corpus_version:
+            return True
+    return False
 
 
 def corpus_fingerprint(name: str, rows: list[dict[str, Any]]) -> str:

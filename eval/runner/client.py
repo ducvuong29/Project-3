@@ -24,6 +24,10 @@ class Transient(RunAborted):
     """A timeout or dropped connection calling ``/v1/ask``; the item may be retried."""
 
 
+class ServerBusy(Transient):
+    """``/v1/ask`` answered 429 or 5xx; retried with backoff like any transient failure."""
+
+
 def parse_frames(frames: list[dict[str, Any]]) -> list[Any]:
     """Pre-check each raw frame's ``type``, then validate the stream grammar."""
     for frame in frames:
@@ -48,7 +52,8 @@ def ask(client: httpx.Client, body: dict[str, Any], *, jwt: str, eval_key: str) 
         with client.stream("POST", "/v1/ask", content=canonical_json(body), headers=headers) as response:
             if response.status_code != 200:
                 response.read()
-                error = Unauthorized if response.status_code == 401 else RunAborted
+                code = response.status_code
+                error = Unauthorized if code == 401 else ServerBusy if code == 429 or code >= 500 else RunAborted
                 raise error(f"http {response.status_code} from /v1/ask")
             try:
                 for frame in iter_sse_frames(response.iter_lines()):

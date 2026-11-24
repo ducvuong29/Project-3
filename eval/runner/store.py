@@ -17,6 +17,11 @@ RUN_COLUMNS = (
     "question_set_sha256", "freeze_tag", "freeze_manifest_sha256", "run_date", "scope",
     "sm2_override", "cost_usd", "cache_hits", "status",
 )
+# Written by insert_run but kept out of RUN_COLUMNS so artifacts of older runs still replay
+# byte-identically; render_artifact adds each only when the run has it.
+FROZEN_FILES_COLUMN = "frozen_files_sha256"
+PRICE_TIER_COLUMN = "price_tier"
+EXTRA_COLUMNS = (FROZEN_FILES_COLUMN, PRICE_TIER_COLUMN)
 RESULT_COLUMNS = (
     "question_id", "request_id", "answer_status", "degraded", "parse_failures",
     "error_code", "stop_after", "record",
@@ -25,7 +30,10 @@ RESULT_COLUMNS = (
 
 class Store(Protocol):
     def corpus_rows(self, name: str) -> list[dict[str, Any]]: ...
+    def member_count(self, name: str) -> int: ...
+    def test_runs(self, rung: str, corpus_version: str) -> list[dict[str, Any]]: ...
     def insert_run(self, run: dict[str, Any]) -> None: ...
+    def reopen_run(self, run_id: str) -> None: ...
     def set_config_hash(self, run_id: str, config_hash: str) -> None: ...
     def insert_result(self, run_id: str, row: dict[str, Any]) -> None: ...
     def finish_run(self, run_id: str, status: str, cost_usd: Decimal, cache_hits: dict[str, int]) -> None: ...
@@ -47,9 +55,25 @@ class PgStore:
             "SELECT fingerprint, frozen_at FROM public.corpus_versions WHERE name = %s", (name,)
         ).fetchall()
 
+    def member_count(self, name: str) -> int:
+        row = self._conn.execute(
+            "SELECT count(*) AS n FROM public.corpus_version_docs WHERE name = %s", (name,)
+        ).fetchone()
+        return row["n"]
+
+    def test_runs(self, rung: str, corpus_version: str) -> list[dict[str, Any]]:
+        return self._conn.execute(
+            "SELECT run_id, status, git_commit, question_set_sha256, corpus_fingerprint FROM public.eval_runs "
+            "WHERE tier = 'test' AND rung = %s AND corpus_version = %s",
+            (rung, corpus_version),
+        ).fetchall()
+
+    def reopen_run(self, run_id: str) -> None:
+        self._conn.execute("UPDATE public.eval_runs SET status = 'running' WHERE run_id = %s", (run_id,))
+
     def insert_run(self, run: dict[str, Any]) -> None:
-        cols = [c for c in RUN_COLUMNS if c in run]
-        values = [Jsonb(run[c]) if c == "cache_hits" else run[c] for c in cols]
+        cols = [c for c in (*RUN_COLUMNS, *EXTRA_COLUMNS) if c in run]
+        values = [Jsonb(run[c]) if c in ("cache_hits", FROZEN_FILES_COLUMN) else run[c] for c in cols]
         self._conn.execute(
             f"INSERT INTO public.eval_runs ({', '.join(cols)}) VALUES ({', '.join(['%s'] * len(cols))})",
             values,
@@ -75,7 +99,7 @@ class PgStore:
 
     def get_run(self, run_id: str) -> dict[str, Any] | None:
         return self._conn.execute(
-            f"SELECT {', '.join(RUN_COLUMNS)} FROM public.eval_runs WHERE run_id = %s", (run_id,)
+            f"SELECT {', '.join((*RUN_COLUMNS, *EXTRA_COLUMNS))} FROM public.eval_runs WHERE run_id = %s", (run_id,)
         ).fetchone()
 
     def results(self, run_id: str) -> list[dict[str, Any]]:
@@ -105,5 +129,8 @@ def render_artifact(run: dict[str, Any], results: list[dict[str, Any]]) -> bytes
             for row in sorted(results, key=lambda r: r["question_id"])
         ],
     }
+    for column in EXTRA_COLUMNS:
+        if run.get(column):
+            payload["run"][column] = run[column]
     text = json.dumps(payload, sort_keys=True, ensure_ascii=False, indent=2)
     return (text + "\n").encode("utf-8")

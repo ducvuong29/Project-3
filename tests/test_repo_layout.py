@@ -204,6 +204,7 @@ REQUIRED_FILES = (
     "api/db/migrations/0012_eval_runs_results.sql",
     "api/db/migrations/0013_stage_cache.sql",
     "api/db/migrations/0014_pipeline_log_shadow_verdicts.sql",
+    "api/db/migrations/0015_eval_runs_frozen_files.sql",
     "eval/runner/__init__.py",
     "eval/runner/runner.py",
     "eval/runner/errors.py",
