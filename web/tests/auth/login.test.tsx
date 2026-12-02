@@ -97,6 +97,32 @@ describe("G3 render", () => {
       "href",
       "/auth/register",
     );
+  });
+
+  it("puts the forgot link on the password label row and the register link below the button", async () => {
+    await setup();
+    const forgot = screen.getByRole("link", { name: "Quên mật khẩu?" });
+    const label = screen.getByText(/^Mật khẩu/, { selector: "label" });
+    // Same grid as the label and the input, on the label's row (right column).
+    expect(label.parentElement).toBe(forgot.closest("div")?.parentElement);
+    expect(forgot.closest("div")).toHaveClass("col-start-2", "row-start-1");
+    expect(label).toHaveClass("col-start-1", "row-start-1");
+    // Tab order: input, then forgot link, then submit.
+    const tabbable = Array.from(
+      document.querySelectorAll<HTMLElement>("input, button, a[href]"),
+    );
+    const idx = (el: HTMLElement) => tabbable.indexOf(el);
+    expect(idx(forgot)).toBeGreaterThan(idx(pw()));
+    expect(idx(forgot)).toBeLessThan(idx(submit()));
+    expect(forgot).toHaveClass("min-h-touch-target");
+
+    const register = screen.getByRole("link", { name: "Đăng ký" });
+    expect(screen.getByText("Chưa có tài khoản?")).toBeInTheDocument();
+    expect(
+      submit().compareDocumentPosition(register) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(document.querySelector("form")).not.toContainElement(register);
+    expect(register).toHaveClass("min-h-touch-target");
     const card = document.querySelector("main > div");
     expect(card).toHaveClass("w-full", "max-w-[420px]", "rounded-2xl", "border", "bg-surface", "p-6");
     expect(screen.getByLabelText(/^Email/)).toHaveClass("min-h-touch-target", "border-border-strong");

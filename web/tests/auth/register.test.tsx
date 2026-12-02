@@ -41,7 +41,7 @@ beforeEach(() => {
 });
 
 describe("G1 render", () => {
-  it("shows brand, heading, labelled fields, toggle, button, link and disclaimer", () => {
+  it("shows brand, heading, labelled fields, toggle, button, link and no disclaimer", () => {
     render(<RegisterForm />);
     expect(screen.getByRole("link", { name: "Căn Cứ" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("heading", { level: 1, name: "Đăng ký" })).toBeInTheDocument();
@@ -68,8 +68,8 @@ describe("G1 render", () => {
       "/auth/login",
     );
     expect(
-      screen.getByText("Thông tin pháp luật, không phải tư vấn pháp lý."),
-    ).toBeInTheDocument();
+      screen.queryByText("Thông tin pháp luật, không phải tư vấn pháp lý."),
+    ).not.toBeInTheDocument();
     expect(document.querySelector("form")).toHaveAttribute("novalidate");
   });
 

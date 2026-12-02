@@ -11,7 +11,6 @@ export const REGISTER = {
   hidePassword: "Ẩn mật khẩu",
   submit: "Tạo tài khoản",
   loginLink: "Đã có tài khoản? Đăng nhập",
-  disclaimer: "Thông tin pháp luật, không phải tư vấn pháp lý.",
 } as const;
 
 export const REGISTER_ERRORS = {
@@ -46,6 +45,7 @@ export const LOGIN = {
   password: "Mật khẩu",
   submit: "Đăng nhập",
   forgotPassword: "Quên mật khẩu?",
+  noAccount: "Chưa có tài khoản?",
   registerLink: "Đăng ký",
   passwordRequired: "Nhập mật khẩu.",
   confirmed: "Email đã được xác nhận.",

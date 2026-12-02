@@ -286,6 +286,11 @@ export function LoginForm() {
           onChange={(event) => setPassword(event.target.value)}
           error={errors.password}
           action={<PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />}
+          labelAction={
+            <Button asChild variant="link" size="sm" className="min-h-touch-target -mr-3">
+              <Link href={ROUTES.forgotPassword}>{LOGIN.forgotPassword}</Link>
+            </Button>
+          }
         />
         <Button
           type="submit"
@@ -296,14 +301,12 @@ export function LoginForm() {
           {LOGIN.submit}
         </Button>
       </form>
-      <div className="flex flex-wrap items-center justify-between gap-x-4">
-        <Button asChild variant="link" size="sm" className="min-h-touch-target -mx-3">
-          <Link href={ROUTES.forgotPassword}>{LOGIN.forgotPassword}</Link>
-        </Button>
-        <Button asChild variant="link" size="sm" className="min-h-touch-target -mx-3">
+      <p className="flex flex-wrap items-center gap-x-1 text-body text-muted-foreground">
+        {LOGIN.noAccount}
+        <Button asChild variant="link" size="sm" className="min-h-touch-target px-1">
           <Link href={ROUTES.register}>{LOGIN.registerLink}</Link>
         </Button>
-      </div>
+      </p>
     </AuthCard>
   );
 }
