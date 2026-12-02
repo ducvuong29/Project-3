@@ -61,3 +61,6 @@ web/playwright-report/
 
 # UI/UX audit screenshots and walk logs (local evidence; reports stay tracked)
 _bmad-output/implementation-artifacts/ux-audit-*/screenshots/
+
+# Test-tier run files exceed GitHub's 100 MB limit: committed gzipped (eval/runs/test-*.json.gz), raw copies stay local
+eval/runs/test-*Z-????????.json

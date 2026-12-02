@@ -405,7 +405,10 @@ It lists the 9 configs in the fixed order `B_prompt, V6, V6_shadow, V3, B_thr, V
 cd eval && python -m metrics test-report --tier dev|test --runs <9 run ids> [--agreement F] [--grades-dir DIR] [--out-dir DIR] [--date YYYY-MM-DD]
 python eval/scripts/export_shadow_verdicts.py <V6_shadow run_id> --source TEXT      # needs DATABASE_URL (local stack)
 python eval/grading/sample.py draw <run_id> --seed N --sample-id test-V6_shadow-seed<N>
+python eval/scripts/test_strata_by_type.py --runs-dir eval/runs --gold work/questions/eval_v2/test.json --sample-dir eval/grading/samples/test-V6_shadow-seed20261201 --out-dir eval/runs/test-2026-12-02   # descriptive per-question-type tables
 ```
+
+**Test run files are stored gzipped.** Each Test run file is 120-165 MB, above GitHub's 100 MB limit, so git holds `eval/runs/test-<rung>-*.json.gz` (`gzip -9 -n`) and ignores the raw `.json`. Before `test-report`, `sample.py` or the strata script on a fresh clone: `gunzip -k eval/runs/test-*.json.gz`, then `cd eval/runs && sha256sum -c test-2026-12-02/run-files.sha256`.
 
 `test-report` reads run files only (offline) and writes `report.md` + `metrics.json` (default `eval/runs/dev-report-<date>/` or `eval/runs/test-<date>/`). It reuses `metrics run/compare` rows; the 9 runs must be one per config (`B_prompt, V6, V6_shadow, V3, B_thr, V0, V5a, V5b, B0`), all completed, same tier, corpus version and question-set hash.
 

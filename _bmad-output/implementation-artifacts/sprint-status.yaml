@@ -90,7 +90,7 @@ development_status:
   4-4d-v6-preset-abstain-prod-shadow-checker: review
   4-5-blind-grading-tool-agreement: review
   # 4-6 split 2026-11-24: 4.6a (gate, resume, run-test, Dev rehearsal) done in review; 4.6b (report + the one Test run after owner checkpoint) pending, see deferred-work.md
-  4-6-confirmatory-test-run: in-progress
+  4-6-confirmatory-test-run: review
   4-7-week-6-capacity-demo-readiness-optional-eval-dashboard: backlog
   epic-4-retrospective: optional
 

@@ -2,7 +2,7 @@
 title: 'Story 4.6b: Test report tooling and the confirmatory Test run'
 type: 'feature'
 created: '2026-11-24'
-status: 'in-progress'
+status: 'review'
 baseline_commit: '8ad8f28f54edbfcb5c41263a8d264670bba8b40f'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -80,7 +80,7 @@ context:
 - [x] Dev rehearsal report from the 9 4.6a Dev runs, plus the drafted planning-doc edits for the primary table and the pre-run cost estimate; HALT for the owner checkpoint.
 
 **Execution (Phase B, after checkpoint):**
-- [ ] Off-peak start: `run-test --tier test --dry-run`, then the real run (`--resume` on abort, no commits meanwhile); export V6_shadow verdicts; `draw --sample-id test-V6_shadow-seed<seed>` (400 AI + 100 calibration); 16 judge batches of 25 via clean-context subagents; `judge.py ingest --model claude-opus-5-5` (400 rows); `agreement.py run` (0 human grades for now); `test-report --tier test` into `eval/runs/test-<date>/`; then commit the artifacts.
+- [x] Off-peak start: `run-test --tier test --dry-run`, then the real run (`--resume` on abort, no commits meanwhile); export V6_shadow verdicts; `draw --sample-id test-V6_shadow-seed<seed>` (400 AI + 100 calibration); 16 judge batches of 25 via clean-context subagents; `judge.py ingest --model claude-opus-5-5` (400 rows); `agreement.py run` (0 human grades for now); `test-report --tier test` into `eval/runs/test-<date>/`; then commit the artifacts.
 
 **Acceptance Criteria:**
 - Given Phase B finishes, when `eval_runs` is read, then 9 completed `tier=test` runs exist with 1,039 results / 480 LLM each.
@@ -170,3 +170,5 @@ Phase A done (2026-11-25); Phase B NOT started (HALT for the owner checkpoint). 
 **Owner checkpoint 2026-12-01:** (1) Dev rehearsal + Phase A Dev report reviewed by two independent agents (Opus, Sonnet; both READY WITH FIXES, all recomputed numbers matched) on the owner's behalf; (2) primary table synced into compass/PRD/addendum/AD-19 with owner-approved wording fixes (Holm family named "confirmatory pairwise tests" so PRD Primary labels stay; SM-1 claim needs >= 100 calibration Claims; FR-28 Test sample from the V6_shadow Test run; V6 vs B_prompt described as an identity check since both presets share flags and config hash); (3) tag `freeze-test-2026-12-01`; (4) owner gave the go ("chốt tag rồi chạy test đi"). Small report fixes (CI-vs-McNemar note, "V5b vs V5a" label) not applied before the tag.
 
 **Risks:** README says tag/commit must stay fixed from the first Test call; Phase A changes are uncommitted and must be committed before the owner creates `freeze-test-<date>`. The `test-report` run takes about 40 s per tier.
+
+**Phase B done 2026-12-02 (executed while the owner slept, by delegation):** 9 Test configs completed, 1039 results each, all `off_peak`, single `git_commit` c92b31e and `freeze_tag` freeze-test-2026-12-01 (16:33-~23:40 UTC 2026-12-01). One resume: the first runner process exited after B_prompt completed, at the V6 gate, with `RuntimeError: git tag failed:` (empty stderr, transient `git tag --merged` subprocess failure); `run-test --resume` at 19:05 UTC finished V6..B0 in one pass. Sample `test-V6_shadow-seed20261201` (400 AI + 100 calibration), 16 judge batches by clean-context Opus subagents, rubric hash equal to Dev (b8f8185b...9212, LF-normalised). Report: `eval/runs/test-2026-12-02/`. Results: 7 of 8 Holm tests reject (V0 vs B0 SM-12 does not, p=0.50); SM-1 (AI-judged) 2/400 = 0.5% [0.1%, 1.8%], `sm1_claimable=false` until the owner grades `calibration.csv`, then re-render with `--agreement` (no re-run). Actual cost ~2.8 USD vs estimate 6.3 / 11.0. **Open for the owner:** the identity check V6 vs B_prompt shows 4 discordant items of 1039 (alqac_0995, alqac_1029, v2-para-015, v2-para-016), not 0; SM-2 identical (0/0 discordant). Likely cache misses regenerated in V6 (V6 cost 0.007 USD > 0), not investigated; nothing was tuned or re-run. **Resolved 2026-12-02:** all 4 are `error_code=internal` items in the B_prompt run (no answer, excluded as invalid; B_prompt has 476 valid LLM items); V6 regenerated them on cache miss and answered. The presets did not behave differently; the identity check counts errored items as discordant. Also added: `eval/runs/test-2026-12-02/strata-by-type.md` (descriptive per-question-type tables, totals equal the report); Test run files are committed gzipped (GitHub 100 MB limit), raw sha256 in `run-files.sha256`.
