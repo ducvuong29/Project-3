@@ -45,23 +45,23 @@ typography:
   display:
     fontFamily: 'Be Vietnam Pro, system-ui, Roboto, sans-serif'
     fontSize: 24px
-    fontWeight: '700'
+    fontWeight: '600'
     lineHeight: '1.35'
     letterSpacing: '-0.01em'
   title-lg:
     fontFamily: 'Be Vietnam Pro, system-ui, Roboto, sans-serif'
     fontSize: 19px
-    fontWeight: '700'
+    fontWeight: '600'
     lineHeight: '1.4'
   title-md:
     fontFamily: 'Be Vietnam Pro, system-ui, Roboto, sans-serif'
     fontSize: 18px
-    fontWeight: '700'
+    fontWeight: '600'
     lineHeight: '1.4'
   title:
     fontFamily: 'Be Vietnam Pro, system-ui, Roboto, sans-serif'
     fontSize: 17px
-    fontWeight: '700'
+    fontWeight: '600'
     lineHeight: '1.4'
   title-sm:
     fontFamily: 'Be Vietnam Pro, system-ui, Roboto, sans-serif'
@@ -80,7 +80,7 @@ typography:
     lineHeight: '1.6'
   body:
     fontFamily: 'Be Vietnam Pro, system-ui, Roboto, sans-serif'
-    fontSize: 15px
+    fontSize: 16px
     fontWeight: '400'
     lineHeight: '1.6'
   body-sm:
@@ -90,7 +90,7 @@ typography:
     lineHeight: '1.55'
   label:
     fontFamily: 'Be Vietnam Pro, system-ui, Roboto, sans-serif'
-    fontSize: 13px
+    fontSize: 14px
     fontWeight: '600'
     lineHeight: '1.45'
   caption:
@@ -443,23 +443,23 @@ Two families, two jobs. **Be Vietnam Pro** is the product's speaking voice and s
 
 | Token | Family | Size / line | Weight | Use |
 |---|---|---|---|---|
-| `typography.display` | Be Vietnam Pro | 24 / 1.35 | 700 | Page question "Bạn đang gặp chuyện gì?"; auth page titles |
-| `typography.title-lg` | Be Vietnam Pro | 19 / 1.4 | 700 | Desktop brand, major section titles |
-| `typography.title-md` | Be Vietnam Pro | 18 / 1.4 | 700 | Mobile brand |
-| `typography.title` | Be Vietnam Pro | 17 / 1.4 | 700 | Answer/source titles, modal titles |
+| `typography.display` | Be Vietnam Pro | 24 / 1.35 | 600 | Page question "Bạn đang gặp chuyện gì?"; auth page titles |
+| `typography.title-lg` | Be Vietnam Pro | 19 / 1.4 | 600 | Desktop brand, major section titles |
+| `typography.title-md` | Be Vietnam Pro | 18 / 1.4 | 600 | Mobile brand |
+| `typography.title` | Be Vietnam Pro | 17 / 1.4 | 600 | Answer/source titles, modal titles |
 | `typography.title-sm` | Be Vietnam Pro | 16 / 1.45 | 600 | Card headers, admin table section headers; trust-label on compact headers |
 | `typography.title-xs` | Be Vietnam Pro | 14 / 1.45 | 600 | Answer section titles, gap-block heading, exception heading, version-note title |
 | `typography.body-md` | Be Vietnam Pro | 16 / 1.6 | 400 | Account-panel body |
-| `typography.body` | Be Vietnam Pro | 15 / 1.6 | 400 | Answer body, form values, questions |
+| `typography.body` | Be Vietnam Pro | 16 / 1.6 | 400 | Answer body, form values, questions |
 | `typography.body-sm` | Be Vietnam Pro | 14 / 1.55 | 400 | Supporting paragraphs, gap-block body |
-| `typography.label` | Be Vietnam Pro | 13 / 1.45 | 600 | Buttons, form labels, chips, nav |
+| `typography.label` | Be Vietnam Pro | 14 / 1.45 | 600 | Buttons, form labels, chips, nav |
 | `typography.caption` | Be Vietnam Pro | 12 / 1.5 | 400 | Data-freshness line, disclaimers, metadata |
 | `typography.caption-strong` | Be Vietnam Pro | 12 / 1.5 | 600 | Table headers, status badges, citation chips |
 | `typography.overline` | Be Vietnam Pro | 12 / 1.4 | 600, 0.04em | "NGUỒN ĐANG XEM", "CÂU HỎI THƯỜNG GẶP", "Lĩnh vực", "ĐIỀU LUẬT ĐANG ĐƯỢC XEM XÉT" |
 | `typography.legal-title` | Noto Serif | 16 / 1.5 | 600 | Article heading inside the source viewer |
 | `typography.legal-body` | Noto Serif | 15 / 1.75 | 400 | Verbatim article and clause text |
 
-Rules: body copy never drops below 15px on mobile; captions, table headers, and badges never below 12px. Do not truncate legal text; let the source viewer scroll. Answer prose is capped at `{spacing.reading-max}` (~70 characters per line). Use sentence case for all UI text; `overline` is the only uppercase style. Never set law text in Be Vietnam Pro or UI text in Noto Serif. Numerals in answers use Vietnamese formatting (`1.000.000 đồng`, `01/10/2026`).
+Rules: body copy never drops below 16px on mobile; captions, table headers, and badges never below 12px. Do not truncate legal text; let the source viewer scroll. Answer prose is capped at `{spacing.reading-max}` (~70 characters per line). Use sentence case for all UI text; `overline` is the only uppercase style. Never set law text in Be Vietnam Pro or UI text in Noto Serif. Numerals in answers use Vietnamese formatting (`1.000.000 đồng`, `01/10/2026`).
 
 Font stacks: `"Be Vietnam Pro", system-ui, Roboto, sans-serif` for UI and `"Noto Serif", Georgia, serif` for law. Both families are self-hosted, subset to the Vietnamese glyph range, and preloaded with `font-display: swap`. Buttons use `min-height`, never a fixed `height`, so long Vietnamese labels wrap at 200% text without clipping. Browser floor: last two major versions of Chrome, Firefox, Safari and Edge plus Android WebView; minimum Chrome 109 / WebView 109 `[ASSUMPTION]`.
 
@@ -469,7 +469,7 @@ Inline text links are underlined by default in `{colors.primary}`; the underline
 
 Spacing is a 4px scale. The rhythm is generous at the page edge and tight inside evidence blocks.
 
-**Mobile (320–767px; 360px design target).** Single column. 320px is the reflow floor: no horizontal page scroll, header and filter rows wrap, and no citizen surface has a fixed min-width. Header padding `{spacing.4} {spacing.5}`, main padding `{spacing.5} {spacing.4}` (16px gutters may reduce to 12px at 320px), 14–16px between conversation turns. The composer is pinned to the bottom with 16px side padding and safe-area inset; the disclaimer sits under it at `{typography.caption}`. The history rail becomes a left drawer opened by the ☰ button. The source viewer becomes a bottom sheet up to 640px tall, radius `{rounded.sheet} {rounded.sheet} 0 0`, with a 40×4px drag handle. Sticky on mobile only. Below ~480px, only one compact row is sticky (or the header is non-sticky on scroll). `scroll-padding-top` is a CSS custom property set from the measured header height, never a hard-coded value.
+**Mobile (320–767px; 360px design target).** Single column. 320px is the reflow floor: no horizontal page scroll, the header row wraps, the domain filter is a horizontally scrolling chip row (never a page-level scroll), and no citizen surface has a fixed min-width. Header padding `{spacing.4} {spacing.5}`, main padding `{spacing.5} {spacing.4}` (16px gutters may reduce to 12px at 320px), 14–16px between conversation turns. The composer is pinned to the bottom with 16px side padding and safe-area inset; the disclaimer sits under it at `{typography.caption}`. The history rail becomes a left drawer opened by the ☰ button. The source viewer becomes a bottom sheet up to 640px tall, radius `{rounded.sheet} {rounded.sheet} 0 0`, with a 40×4px drag handle. Sticky on mobile only. Below ~480px, only one compact row is sticky (or the header is non-sticky on scroll). `scroll-padding-top` is a CSS custom property set from the measured header height, never a hard-coded value.
 
 **Tablet (768–1023px).** Single reading column capped at `{spacing.reading-max}`, centered; source viewer remains a bottom sheet; history remains a drawer.
 
@@ -518,7 +518,7 @@ Every component below has a behavioral counterpart in EXPERIENCE.md's Component 
 | Component | Base | Visual spec | Notes |
 |---|---|---|---|
 | **page-header** | custom header | `{colors.surface}`, 1px bottom border `{colors.border}`; brand at `{typography.title-lg}` desktop / `{typography.title-md}` mobile; tagline `{typography.caption}` in `{colors.subtle-foreground}`; data-freshness line with clock icon; 44×44 "?" help button and 44×44 account-menu button. | Contains ☰ on mobile (history) and the account menu. Sticky-header behavior and dynamic `scroll-padding-top` are specified in §Layout and Spacing. |
-| **domain-filter** | `ToggleGroup` single | Pill chips, `{rounded.full}`, min-height `{spacing.touch-target}`, 14px horizontal padding, `{typography.label}`; resting white with 1px `border-strong`; active `primary` fill with white text and `aria-pressed="true"`. Wraps to multiple rows below ~480px; no horizontal scroll. Visible "Lĩnh vực" overline above the group. | Never color-code domains. One active at a time; "Tất cả" is default. The group is `role="group"` with `aria-label="Lĩnh vực pháp luật"`. |
+| **domain-filter** | `ToggleGroup` single | Pill chips, `{rounded.full}`, min-height `{spacing.touch-target}`, 14px horizontal padding, `{typography.label}`; resting white with 1px `border-strong`; active `primary` fill with white text and `aria-pressed="true"`. Below ~480px the chips sit in a single horizontally scrolling row (the group scrolls, never the page; a clipped last chip signals scrollability; focusing a chip scrolls it into view). Reason: keeps the sticky mobile header low (~140px, versus +44–90px when the chips wrap). Visible "Lĩnh vực" overline above the group. | Never color-code domains. One active at a time; "Tất cả" is default. The group is `role="group"` with `aria-label="Lĩnh vực pháp luật"`. |
 | **sample-question-button** | `Button` outline | Full width, left-aligned, min-height `{spacing.12}`, `{rounded.lg}`, white, 1px `{colors.border-strong}`, `{typography.body}`. | Text wraps; no truncation. |
 | **question-composer** | `Textarea` + `Button` | Textarea min-height `{spacing.composer-min}`, `{rounded.xl}`, `{colors.surface}`, 1px `border-strong`, placeholder in `{colors.subtle-foreground}`; send button 52×52 min, `{rounded.xl}`, primary fill, arrow icon, `aria-label="Gửi câu hỏi"`; mobile 48×48 min. | Disclaimer `{typography.caption}` centered below. Behavioral rules, including the guest-composer variant and the in-flight send state, live in EXPERIENCE.md's Component Patterns and Interaction Primitives. |
 | **user-bubble** | custom | `{colors.primary}` fill, white text, `{typography.body}`, max-width 85% mobile / 70% desktop, asymmetric radius. | Right-aligned. Long questions wrap; no truncation in the conversation. |

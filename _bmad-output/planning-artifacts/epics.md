@@ -266,7 +266,7 @@ UX-DR18: Eval dashboard (F, optional, parallel workstream) — read-only admin (
 
 UX-DR19: Page header, guest home and admin shell — page-header: mobile brand + ☰ history + "?" help + account avatar + data date + domain filters; desktop brand + tagline + data date on one row, filters on the next; the avatar opens a 44×44 menu with "Tài khoản" and "Đăng xuất"; the "?" opens the label explanation; sticky behavior + dynamic `scroll-padding-top` per DESIGN.md §Layout; admin uses its own shell (fixed 240px sidebar: "Văn bản trong kho" → `/admin`, "Tải văn bản lên" → `/admin/upload`, "Kiểm tra tự động" → `/eval` if F ships; `/admin/documents` redirects to `/admin`; editor and admin have identical rights; roles are granted in the Supabase dashboard — no user-management screen; the admin shell never links to user conversations — no chat-reading screen exists). Guest home: the public variant of A with brand, tagline, data date, "Bạn đang gặp chuyện gì?", the four samples and the legend; no history rail and no account menu; the guest composer is a real `<button type="button">` named "Đăng nhập để đặt câu hỏi" (not a fake field) and the send button is a second entry; both stay in the tab order and carry the intended question through auth (prefill, not auto-send).
 
-UX-DR20: Domain filter behavior — wrapped in `role="group"` with `aria-label="Lĩnh vực pháp luật"` and a visible "Lĩnh vực" overline; one active at a time, default "Tất cả"; `aria-pressed` reflects state; arrow keys move within the group; chips wrap below ~480px (no horizontal-scroll-only row); selection applies to the next question only (never re-runs or filters an answer already on screen); options come from `GET /v1/domains` (FR-31) — the EXPERIENCE four fixed options ("Dân sự – Gia đình", "Lao động", "Hình sự", "Cư trú") conflict with the corpus-driven list (13 manifest values incl. `khac`) and are an open item.
+UX-DR20: Domain filter behavior — wrapped in `role="group"` with `aria-label="Lĩnh vực pháp luật"` and a visible "Lĩnh vực" overline; one active at a time, default "Tất cả"; `aria-pressed` reflects state; arrow keys move within the group; chips form one horizontally scrolling row below ~480px (group scrolls, never the page); selection applies to the next question only (never re-runs or filters an answer already on screen); options come from `GET /v1/domains` (FR-31) — the EXPERIENCE four fixed options ("Dân sự – Gia đình", "Lao động", "Hình sự", "Cư trú") conflict with the corpus-driven list (13 manifest values incl. `khac`) and are an open item.
 
 UX-DR21: Non-Vietnamese question state — when the backend replies "only Vietnamese is supported", the UI renders a plain assistant text turn with no trust label, no citations, no status line and no Answer Status; the backend runs no retrieval (FR-10); exact reply copy is backend-owned (`messages_vi.py`).
 
@@ -490,7 +490,7 @@ So that every later screen inherits one visual system and no new pairing can sil
 
 **Given** thang typography
 **When** `globals.css` được áp dụng
-**Then** cả 15 mức khớp bảng DESIGN.md (family/size/line-height/weight/letter-spacing — gồm display -0.01em, overline +0.04em); floors: body ≥15px ở viewport 360, caption ≥12px
+**Then** cả 15 mức khớp bảng DESIGN.md (family/size/line-height/weight/letter-spacing — gồm display -0.01em, overline +0.04em); floors: body ≥16px ở viewport 360, caption ≥12px
 
 **Given** font stacks
 **When** app tải trang
@@ -3134,7 +3134,7 @@ So that tôi có thể hỏi bằng lời của mình trên điện thoại mà 
 
 **Given** viewport dưới token `compact-header-max` (480px)
 **When** render
-**Then** chips wrap nhiều hàng, không horizontal-scroll row
+**Then** chips nằm một hàng cuộn ngang trong group (trang không cuộn ngang), giữ header sticky thấp
 
 **Given** domain được chọn
 **When** gửi câu hỏi kế tiếp
