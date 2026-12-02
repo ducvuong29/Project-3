@@ -28,7 +28,7 @@ const buttonVariants = cva(
         chip: "border border-border bg-surface-muted text-foreground hover:bg-primary-tint active:bg-primary-tint-strong aria-pressed:border-primary aria-pressed:bg-primary-tint-strong aria-pressed:text-primary aria-[current=true]:border-primary aria-[current=true]:bg-primary-tint-strong aria-[current=true]:text-primary data-[state=on]:border-primary data-[state=on]:bg-primary-tint-strong data-[state=on]:text-primary data-[state=open]:border-primary data-[state=open]:bg-primary-tint-strong data-[state=open]:text-primary data-[state=active]:border-primary data-[state=active]:bg-primary-tint-strong data-[state=active]:text-primary",
       },
       size: {
-        default: "min-h-10 px-4 py-2 has-[>svg]:px-3",
+        default: "min-h-touch-target px-4 py-2 has-[>svg]:px-3",
         xs: "h-6 gap-1 px-2 text-caption has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "min-h-12 px-6 has-[>svg]:px-4",

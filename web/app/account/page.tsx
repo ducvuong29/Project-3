@@ -48,14 +48,14 @@ export default async function AccountPage() {
           <p className="text-body-sm break-all">{email}</p>
           <p className="text-caption text-muted-foreground">{ACCOUNT.emailHelper}</p>
         </section>
-        <section aria-labelledby="password-heading" className="flex flex-col gap-4">
+        <section aria-labelledby="password-heading" className="flex flex-col gap-4 border-t border-border pt-8">
           <h2 id="password-heading" className="text-body font-semibold">
             {ACCOUNT.passwordHeading}
           </h2>
           <ChangePasswordForm email={email} />
         </section>
         <HistorySection />
-        <section aria-label={ACCOUNT.signOut} className="flex flex-col gap-4">
+        <section aria-label={ACCOUNT.signOut} className="border-t border-border pt-8">
           <SignOutButton />
         </section>
       </Card>

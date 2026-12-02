@@ -108,7 +108,7 @@ export function HistorySection() {
   }
 
   return (
-    <section aria-labelledby="history-heading" className="flex flex-col gap-4">
+    <section aria-labelledby="history-heading" className="flex flex-col gap-4 border-t border-border pt-8">
       <h2
         id="history-heading"
         ref={headingRef}
@@ -194,7 +194,7 @@ export function HistorySection() {
               ref={deleteAllTriggerRef}
               type="button"
               variant="outline"
-              className="min-h-touch-target self-start"
+              className="min-h-touch-target self-start text-destructive"
             >
               {ACCOUNT.deleteAll}
             </Button>

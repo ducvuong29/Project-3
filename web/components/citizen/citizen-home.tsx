@@ -278,7 +278,7 @@ export function CitizenHome({
               <EmptyState forbidden={forbidden} onSample={handleSample} />
             ) : (
               <section className="flex flex-col gap-4">
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
                   <h1
                     className="text-display text-foreground"
                     tabIndex={forbidden ? -1 : undefined}

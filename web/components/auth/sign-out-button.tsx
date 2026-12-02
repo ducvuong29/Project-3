@@ -11,7 +11,7 @@ export function SignOutButton() {
     <Button
       type="button"
       variant="outline"
-      className="min-h-12"
+      className="min-h-touch-target"
       onClick={() => void signOut()}
     >
       {ADMIN.signOut}

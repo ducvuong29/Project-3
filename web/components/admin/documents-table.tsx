@@ -50,7 +50,11 @@ function SearchCheck({
 function ProcessingState({ doc }: { doc: DocumentSummary }) {
   const badge = processingBadge(doc.status);
   if (!badge) return null;
-  const content = <StatusBadge tone={badge.tone}>{badge.label}</StatusBadge>;
+  const content = (
+    <StatusBadge tone={badge.tone} className="whitespace-nowrap">
+      {badge.label}
+    </StatusBadge>
+  );
   if (doc.status === "processing" && doc.latest_job_id) {
     return (
       <Link
@@ -150,34 +154,34 @@ function DocumentsTableMarkup({
         role="region"
         aria-label={ADMIN_DOCUMENTS.regionLabel}
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl border border-border bg-surface"
+        className="relative overflow-x-auto rounded-2xl border border-border bg-surface"
       >
         <table className="w-full min-w-[820px] border-collapse text-body-sm">
           <caption className="sr-only">{ADMIN_DOCUMENTS.caption}</caption>
           <thead className="bg-surface-muted text-caption font-semibold text-muted-foreground">
             <tr>
-              <th scope="col" className="px-4 py-3 text-left">
+              <th scope="col" className="px-3 py-3 text-left">
                 {ADMIN_DOCUMENTS.columns.document}
               </th>
-              <th scope="col" className="px-4 py-3 text-left">
+              <th scope="col" className="px-3 py-3 text-left">
                 {ADMIN_DOCUMENTS.columns.lawId}
               </th>
-              <th scope="col" className="px-4 py-3 text-left">
+              <th scope="col" className="px-3 py-3 text-left">
                 {ADMIN_DOCUMENTS.columns.domain}
               </th>
-              <th scope="col" className="px-4 py-3 text-left">
+              <th scope="col" className="px-3 py-3 text-left">
                 {ADMIN_DOCUMENTS.columns.effectiveFrom}
               </th>
-              <th scope="col" className="px-4 py-3 text-left">
+              <th scope="col" className="px-3 py-3 text-left">
                 {ADMIN_DOCUMENTS.columns.effectiveStatus}
               </th>
-              <th scope="col" className="px-4 py-3 text-left">
+              <th scope="col" className="px-3 py-3 text-left">
                 {ADMIN_DOCUMENTS.columns.processing}
               </th>
-              <th scope="col" className="px-4 py-3 text-left">
+              <th scope="col" className="px-3 py-3 text-left">
                 {ADMIN_DOCUMENTS.columns.uploader}
               </th>
-              <th scope="col" className="px-4 py-3 text-right">
+              <th scope="col" className="px-3 py-3 text-right">
                 <span className="sr-only">
                   {ADMIN_DOCUMENTS.columns.actions}
                 </span>
@@ -197,28 +201,28 @@ function DocumentsTableMarkup({
                   id={`doc-${doc.doc_id}`}
                   className="border-t border-divider align-top"
                 >
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3">
                     <DocumentCell doc={doc} />
                   </td>
-                  <td className="px-4 py-3 break-words">{doc.law_id}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3 break-words">{doc.law_id}</td>
+                  <td className="px-3 py-3">
                     {domainLabel(labels, doc.domain)}
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap">
+                  <td className="px-3 py-3 whitespace-nowrap">
                     {formatDateICT(doc.effective_date)}
                   </td>
-                  <td className="px-4 py-3">
-                    <StatusBadge tone={effective.tone}>
+                  <td className="px-3 py-3">
+                    <StatusBadge tone={effective.tone} className="whitespace-nowrap">
                       {effective.label}
                     </StatusBadge>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3">
                     <ProcessingState doc={doc} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-3 py-3">
                     <UploaderCell doc={doc} />
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-3 py-3 text-right">
                     <DeleteButton
                       doc={doc}
                       description={description}
@@ -289,7 +293,7 @@ function DocumentCard({
           {ADMIN_DOCUMENTS.columns.effectiveStatus}
         </dt>
         <dd>
-          <StatusBadge tone={effective.tone}>{effective.label}</StatusBadge>
+          <StatusBadge tone={effective.tone} className="whitespace-nowrap">{effective.label}</StatusBadge>
         </dd>
         <dt className="text-muted-foreground">
           {ADMIN_DOCUMENTS.columns.processing}
@@ -531,7 +535,7 @@ export function DocumentsTable() {
         <div
           id="admin-documents-empty"
           tabIndex={-1}
-          className="flex flex-col gap-4 rounded-xl border border-dashed border-divider bg-surface p-6"
+          className="flex flex-col gap-4 rounded-lg border border-dashed border-divider bg-surface p-6"
         >
           <p className="text-body text-muted-foreground">
             {ADMIN_DOCUMENTS.empty}

@@ -15,7 +15,7 @@ export function PermissionNotice() {
   return (
     <div
       role="alert"
-      className="flex w-full items-start gap-2 rounded-xl border border-destructive/30 bg-destructive-tint p-3 text-left text-body-sm text-destructive"
+      className="flex w-full items-start gap-2 rounded-lg border border-destructive/30 bg-destructive-tint p-3 text-left text-body-sm text-destructive"
     >
       <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       <span>{ADMIN_PAGES.forbidden}</span>

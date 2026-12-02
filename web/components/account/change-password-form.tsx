@@ -155,7 +155,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
         onChange={(event) => setConfirm(event.target.value)}
         error={errors.confirm}
       />
-      <PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />
+      <PasswordToggle labelled className="-ml-3 self-start" visible={visible} onToggle={() => setVisible((v) => !v)} />
       <div className="flex flex-wrap gap-2">
         <Button
           type="submit"

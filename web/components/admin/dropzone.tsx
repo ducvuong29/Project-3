@@ -108,7 +108,7 @@ export function Dropzone({
       {error ? (
         <p
           role="alert"
-          className="flex items-start gap-2 rounded-xl bg-destructive-tint p-3 text-body-sm text-destructive"
+          className="flex items-start gap-2 rounded-lg bg-destructive-tint p-3 text-body-sm text-destructive"
         >
           <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           {error}

@@ -53,7 +53,7 @@ export function ConfirmDialog({
       ref={ref}
       aria-labelledby="confirm-title"
       aria-describedby="confirm-body"
-      className="w-[min(28rem,calc(100vw-2rem))] rounded-xl border border-border-strong bg-surface p-6 text-foreground shadow-overlay backdrop:bg-scrim"
+      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-border-strong bg-surface p-6 text-foreground shadow-overlay backdrop:bg-scrim"
       onCancel={(event) => {
         event.preventDefault();
         onCancel();

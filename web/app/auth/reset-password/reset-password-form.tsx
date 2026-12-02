@@ -171,7 +171,7 @@ export function ResetPasswordForm() {
         />
         <Button
           type="submit"
-          className="w-full min-h-12"
+          className="mt-2 w-full min-h-12"
           aria-disabled={pending ? "true" : undefined}
         >
           {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
