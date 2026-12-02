@@ -123,7 +123,7 @@
 | 2 | Phần phụ của admin: hỏi thay thế khi trùng số hiệu, giao diện xóa, trang Documents | Admin đăng nhập và upload PDF với metadata bắt buộc; nạp kho khởi tạo bằng script |
 | 3 | FR-18 chuyển phiên bản theo tín hiệu thời gian | Không trích luật đã hết hiệu lực, SM-6 vẫn đạt |
 | 4 | FR-13 lần theo dẫn chiếu | Chunk theo Điều; SM-7 báo cáo ở mức cơ sở |
-| 5 | FR-20 danh sách lịch sử hội thoại phía máy chủ | Chỉ giữ hội thoại hiện tại (vẫn lưu server-side, RLS theo người dùng; giữ quyền xóa) |
+| 5 | ~~FR-20 danh sách lịch sử hội thoại phía máy chủ~~ **đã khôi phục 02/12/2026** (chủ đồ án; không còn nằm trong thứ tự cắt, Story 3.15) | Rail/drawer lịch sử và mở lại câu trả lời cũ nằm trong phạm vi; nếu phải cắt lại thì quay về: chỉ giữ hội thoại hiện tại (vẫn lưu server-side, RLS theo người dùng; giữ quyền xóa) |
 | 6 | UI "đẹp" | UI chức năng dùng shadcn mặc định, chạy được trên điện thoại |
 | 7 | RAGAS và lượng chấm hiệu chuẩn | Vượng chấm hiệu chuẩn tối thiểu 50 ý (mục tiêu 100); judge AI vẫn chấm toàn mẫu. Khi đó SM-1 ≤ 5% chỉ báo cáo kèm khoảng tin cậy, không khẳng định |
 | 8 | B-thr và B-prompt (FR-38): không cắt đầu tiên, xếp sau V6, chỉ cắt sau các mục 1–7 | V6 chỉ so với V3, B0 và V5b (ablation); báo cáo nêu rõ chưa chạy hai baseline rẻ |
@@ -255,6 +255,8 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 **Khi PRD thay đổi, cập nhật Compass này.**
 
 ## Nhật ký thay đổi
+
+- **2026-12-02 (khôi phục rail lịch sử hội thoại, chủ đồ án quyết định, Story 3.15):** hủy pre-cut #5 của 22/10/2026. Trang chủ đã đăng nhập có rail lịch sử 280px (từ 1024px) và drawer (dưới 1024px) theo UX-DR10; mở lại cuộc trò chuyện cũ tải tin nhắn đã lưu, không chạy lại truy vấn; mỗi cuộc trò chuyện có URL `/?c=<id>` (tải lại và nút Back/Forward hoạt động). Cột nguồn không còn dành chỗ sẵn: chỉ xuất hiện khi người dùng mở một trích dẫn (nút Đóng trả lại bề rộng cho hội thoại). Đồng bộ với PRD §7 mục 5 và addendum, epics (thứ tự cắt, UX-DR8, UX-DR10, Story 3.13, Story 3.15 mới), EXPERIENCE.md và DESIGN.md. Không đổi API, contract hay dữ liệu đánh giá. Còn để ngỏ: dòng "Trả lời ngày … · dữ liệu đến …" và nút "Hỏi lại với dữ liệu mới" trên câu trả lời cũ (EXPERIENCE, mở lại cuộc trò chuyện) chưa làm trong story này.
 
 - **2026-12-01 (kiểm định xác nhận cho lần chạy Test, chủ đồ án quyết định 24/11/2026, Story 4.6b; duyệt sau review 01/12/2026):** đồng bộ với PRD (§11, FR-28, FR-38, §4, §14), addendum (§C, §E2, §E5) và kiến trúc (AD-19). (1) Họ Holm 8 phép thử trên Test, McNemar exact / bootstrap ghép cặp, khoảng tin cậy không hiệu chỉnh; nhãn Primary/Secondary của PRD giữ nguyên. (2) V6 với B-prompt là kiểm tra đồng nhất: hai preset cùng cờ và cùng `config_hash`. (3) SM-1 chỉ khẳng định khi hiệu chuẩn ≥ 100 ý; mẫu SM-1 của Test rút từ run V6_shadow Test. (4) Ước tính chi phí Test F + BL = 6,3 / 11,0 USD. Test chưa từng chạy (FR-29 nguyên vẹn).
 

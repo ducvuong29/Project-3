@@ -418,6 +418,8 @@ Savings, largest first: stage cache (≈ 11.7 USD), DeepSeek off-peak (≈ 10.6)
 
 - **2026-11-16 — freeze gate:** Test tier requires tag AND manifest match (owner decision, story 4.1 spec review).
 
+- **2026-12-02 — history rail and old-answer replay restored** (owner decision, Story 3.15; PRD §7 item 5). No API change: the list, get-one, page-messages and delete routes of 2026-11-13 are what the UI uses, and `/v1/ask` already appends to a conversation by `conversation_id`. The signed-in home shows the history rail (>= 1024px) or drawer (< 1024px); an opened conversation is addressed as `/?c=<id>`; the source column opens on demand instead of being reserved. Reverses the 2026-10-22 pre-cut for slip item 5 only; slips 3, 4 and 6 are unchanged.
+
 - **2026-11-13 — self-service account deletion cut** (owner decision, Story 3.13a; PRD §14). §A: the conversation routes are list, get one, page messages, delete one and delete all; asks create conversations (`ask` appends each completed turn), there is no `POST /conversations`, no account-deletion route and no Supabase Auth admin call from the API. Deleting history anonymizes the matching `pipeline_log` rows (`question`, `user_id` null; `request_id` kept).
 
 - **2026-10-30 (b) — grading by an AI judge calibrated by the author** (owner decision; PRD §14, `sprint-change-proposal-2026-10-30-grading.md`). §B: graders row rewritten (two graders, kappa threshold assumption). §E2: SM-1 denominator, key-fact disagreement rule, grading tool (calibration sample, `human:vuong`, no human–human kappa), sample-size rule. §E4: weekly regression row. The second human grader is removed.

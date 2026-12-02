@@ -663,7 +663,7 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether the hones
     | 2 | Admin extras: replace-on-duplicate prompt, deletion UI, the Documents page polish | Minimal admin: sign-in and PDF upload with the mandatory metadata. Seed ingest by script |
     | 3 | FR-18 version switching on time signals | No *repealed/replaced* Document is cited, so SM-6 still holds. "Ask about old law, get old law" is not built |
     | 4 | FR-13 Cross-reference following | Per-Article Chunks keep exceptions together. SM-7 is reported at baseline |
-    | 5 | FR-20 history list and old-answer replay UI | Only the current conversation is kept (server-side, per-user); RLS and conversation/all-history deletion stay (self-service account deletion is cut, 2026-11-13) |
+    | 5 | ~~FR-20 history list and old-answer replay UI~~ **restored 2026-12-02** (owner decision, Story 3.15; no longer in the slip order) | The history rail/drawer and old-answer replay are in scope. If it is cut again, fall back to: only the current conversation is kept (server-side, per-user); RLS and conversation/all-history deletion stay (self-service account deletion is cut, 2026-11-13) |
     | 6 | "Polished" UI | A functional UI on default shadcn components that still works on a phone |
     | 7 | RAGAS and calibration volume | The calibration sample shrinks to the floor of 50 Claims; the AI judge still grades the whole sample (SM-1 ≤ 5% is then reported with its CI but not claimed, §11). RAGAS moves to the thesis phase |
     | 8 | B-thr and B-prompt (FR-38). They are not cut first: they are built after V6 runs, and cut only after items 1 to 7 | V6 is compared with V3, B0 and V5b (ablation) only. The report states that the cheap refusal baselines were not run |

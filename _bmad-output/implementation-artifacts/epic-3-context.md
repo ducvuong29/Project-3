@@ -57,7 +57,7 @@ A signed-in citizen asks legal questions in Vietnamese (phone or desktop), watch
 - Citation chip: short "Điều 81 k2 · Luật HNGĐ 2014", accessible name "Điều 81 k2, Luật Hôn nhân và gia đình 2014. Mở nguồn." Chips are styled text in 3.11 and become interactive in 3.12. At 1280px and above they select a persistent source column; 1024–1279px an overlay panel; below 1024px a bottom sheet; all focus-trapped with Esc/scrim/close. The source badge shows current status as of today, not the answer's date.
 - Gap block is neutral, dashed, never red or collapsible, heading "Chưa tìm thấy căn cứ", lead "Nên hỏi:", backend text verbatim. Exception claims get a callout.
 - Two-phase progress: "Đang tra cứu" then "Đang kiểm tra căn cứ", driven by status codes; retrieved Article titles show before the check.
-- Layout: single column below 768px; 1024px and above is Q&A only in Project 3 (history rail/drawer and replay are pre-cut). G6 account/privacy panel, history deletion dialog and password change stay; no account deletion.
+- Layout: single column below 768px; from 1024px a signed-in home has the history rail (drawer below 1024px) and, at 1280px and above, a source column only while a citation is open (history rail and replay restored 2026-12-02, Story 3.15). G6 account/privacy panel, history deletion dialog and password change stay; no account deletion.
 - Domain options come from the corpus (13 manifest values including `khac`), not hardcoded. Sample questions are registry strings, untruncated. `web/lib/sse.ts` is delivered in 3.10. All strings come from the registry (copy-lint); untrusted text needs XSS-safe rendering.
 
 ## Cross-Story Dependencies
