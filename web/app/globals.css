@@ -69,6 +69,10 @@
   --cc-space-source-panel-max: 520px;
   --cc-space-touch-target: 44px;
   --cc-space-composer-min: 52px;
+  /* The citizen header height. PageHeader overwrites it with the measured
+     value; the sticky side columns (history rail, source) stop that far above
+     the viewport bottom so their last row is visible before the first scroll. */
+  --header-h: 10rem;
 
   /* Rounded */
   --cc-radius-xs: 4px;

@@ -188,7 +188,7 @@ for (const width of [320, 1280]) {
 
     await expect(page.getByText(FINAL_TEXT)).toBeVisible();
     await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
-    await expect(page.getByText(QUESTION, { exact: true })).toHaveCount(1);
+    await expect(page.locator("main").getByText(QUESTION, { exact: true })).toHaveCount(1);
     await expect(textarea).toHaveValue("Bản nháp giữ nguyên");
     await expect(textarea).toBeFocused();
     await expectNoHorizontalScroll(page);
@@ -290,6 +290,8 @@ for (const width of [360, 1024, 1280]) {
         .toBe(0);
       // Composer -> source panel in tab order.
       await page.getByRole("button", { name: "Gửi câu hỏi" }).focus();
+      await page.keyboard.press("Tab");
+      await expect(page.getByRole("button", { name: "Đóng" })).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(region).toBeFocused();
     } else {
@@ -448,7 +450,7 @@ test("a breakpoint change closes the open dialog without moving focus", async ({
   await expect(chip).toHaveAttribute("aria-pressed", "true");
 });
 
-test("desktop reserves the source column and aligns header and body", async ({
+test("desktop has no source column until a citation opens, and aligns header and rail", async ({
   context,
   page,
   request,
@@ -459,18 +461,38 @@ test("desktop reserves the source column and aligns header and body", async ({
   await page.goto("/");
 
   const aside = page.getByRole("complementary", { name: "Nguồn được trích" });
-  await expect(aside).toContainText("Chọn một trích dẫn để xem nguồn.");
-  const before = await aside.boundingBox();
+  await expect(aside).toHaveCount(0);
+  const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
   const brand = await page.getByText("Căn Cứ", { exact: true }).boundingBox();
-  const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
-  expect(Math.abs(brand!.x - heading!.x)).toBeLessThanOrEqual(1);
+  // The nav sits in a bordered card; the card is the 280px column.
+  const rail = await nav.locator("xpath=..").boundingBox();
+  expect(Math.abs(rail!.width - 280)).toBeLessThanOrEqual(1);
+  expect(Math.abs(brand!.x - rail!.x)).toBeLessThanOrEqual(1);
 
   await page.getByLabel("Câu hỏi của bạn").fill(QUESTION);
   await page.keyboard.press("Enter");
   await expect(page.getByRole("article")).toBeVisible();
-  const after = await aside.boundingBox();
-  expect(after!.x).toBe(before!.x);
-  expect(after!.width).toBe(before!.width);
+  // An answer alone does not open the column; the conversation keeps its width.
+  await expect(aside).toHaveCount(0);
+  const wide = await page.locator("main").boundingBox();
+  expect(wide!.width).toBeGreaterThanOrEqual(719);
+
+  const chip = page.getByRole("button", { name: /Mở nguồn\.$/ }).first();
+  await chip.click();
+  await expect(aside).toBeVisible();
+  const narrow = await page.locator("main").boundingBox();
+  expect(narrow!.width).toBeGreaterThanOrEqual(511);
+  expect(narrow!.width).toBeLessThan(wide!.width);
+  const column = await aside.boundingBox();
+  expect(column!.width).toBeGreaterThanOrEqual(379);
+  expect(column!.width).toBeLessThanOrEqual(521);
+
+  await aside.getByRole("button", { name: "Đóng" }).click();
+  await expect(aside).toHaveCount(0);
+  await expect(chip).toBeFocused();
+  await expect(chip).not.toHaveAttribute("aria-pressed", "true");
+  const restored = await page.locator("main").boundingBox();
+  expect(restored!.width).toBe(wide!.width);
 });
 
 test("a new answer scrolls into view and focus stays in the composer", async ({

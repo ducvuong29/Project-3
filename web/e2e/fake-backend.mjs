@@ -53,6 +53,9 @@ const CITATION = {
 const STORED_CONVERSATION_ID = "50000000-0000-4000-8000-000000000001";
 const ASK_CONVERSATION_ID = "50000000-0000-4000-8000-000000000002";
 const STORED_TITLE = "Nghỉ việc cần báo trước bao lâu";
+// A second, older stored conversation, present only in the "history-many" scenario.
+const SECOND_CONVERSATION_ID = "50000000-0000-4000-8000-000000000003";
+const SECOND_TITLE = "Đăng ký kết hôn cần giấy tờ gì";
 const TRUST_FULLY = {
   emoji: "✅",
   label: "Đủ căn cứ",
@@ -151,6 +154,15 @@ function reset(nextScenario) {
       last_answer_status: null,
     },
   ];
+  if (scenario === "history-many") {
+    conversations.push({
+      conversation_id: SECOND_CONVERSATION_ID,
+      title: SECOND_TITLE,
+      created_at: "2026-10-20T08:00:00Z",
+      updated_at: "2026-10-20T08:00:10Z",
+      last_answer_status: "partial",
+    });
+  }
   pdfHits = 0;
   pdfProbes = 0;
   docSeq = 0;
@@ -619,6 +631,12 @@ const server = createServer(async (req, res) => {
         if (scenario === "conversation-missing") return missing();
         let items = null;
         if (id === STORED_CONVERSATION_ID) items = storedMessages();
+        else if (id === SECOND_CONVERSATION_ID) {
+          items = [
+            storedUser(mid(21), "Đăng ký kết hôn cần giấy tờ gì?"),
+            storedAnswer(mid(22), "Cần tờ khai đăng ký kết hôn và giấy tờ tùy thân."),
+          ];
+        }
         else if (id === ASK_CONVERSATION_ID && askedQuestion) {
           items = [
             storedUser(mid(11), askedQuestion),

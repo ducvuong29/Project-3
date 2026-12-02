@@ -28,7 +28,7 @@ import {
   UPLOAD_ALERTS,
 } from "@/lib/strings";
 
-import { DOMAINS, DRAFT_KEY } from "./fixtures";
+import { DOMAINS, DRAFT_KEY, homeApi } from "./fixtures";
 
 const { apiFetch, accessToken, push, replace, refresh } = vi.hoisted(() => ({
   apiFetch: vi.fn(),
@@ -244,7 +244,7 @@ beforeAll(() => {
 
 beforeEach(() => {
   apiFetch.mockReset();
-  apiFetch.mockResolvedValue(DOMAINS);
+  apiFetch.mockImplementation(homeApi);
   accessToken.mockReset();
   accessToken.mockResolvedValue("test-token");
   fetchMock.mockReset();

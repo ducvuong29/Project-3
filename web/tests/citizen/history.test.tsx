@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CitizenHome } from "@/components/citizen/citizen-home";
-import type { MessageItem } from "@/lib/api-types";
+import type { ConversationSummary, MessageItem } from "@/lib/api-types";
 import { ApiEnvelopeError, ApiNetworkError } from "@/lib/api";
 import { messagesToDrafts } from "@/lib/citizen/history";
-import { CITIZEN_ASK, CITIZEN_COMPOSER, CITIZEN_HISTORY } from "@/lib/strings";
+import { ACCOUNT, CITIZEN_ASK, CITIZEN_COMPOSER, CITIZEN_HISTORY } from "@/lib/strings";
 
 import { DOMAINS } from "./fixtures";
 
@@ -131,10 +131,22 @@ beforeAll(() => {
   HTMLElement.prototype.scrollIntoView = () => {};
 });
 
-function stubApi(messages: () => unknown) {
-  apiFetch.mockImplementation(async (path: string) => {
+function stubApi(
+  messages: (path: string) => unknown,
+  list: { items: ConversationSummary[] } = { items: [] },
+) {
+  apiFetch.mockImplementation(async (path: string, init?: { method?: string }) => {
     if (path.startsWith("/v1/domains")) return DOMAINS;
-    return messages();
+    if (path === "/v1/conversations") return list;
+    if (init?.method === "DELETE") return undefined;
+    return messages(path);
+  });
+}
+
+// The in-thread button; the rail has its own (CSS shows one per breakpoint).
+function threadNewButton() {
+  return within(screen.getByRole("main")).queryByRole("button", {
+    name: CITIZEN_HISTORY.newConversation,
   });
 }
 
@@ -171,9 +183,7 @@ describe("reopening a conversation", () => {
     expect(screen.getByText("Phải báo trước theo loại hợp đồng.")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.queryByText(CITIZEN_HISTORY.loading)).toBeNull();
-    expect(
-      screen.getByRole("button", { name: CITIZEN_HISTORY.newConversation }),
-    ).toBeInTheDocument();
+    expect(threadNewButton()).toBeInTheDocument();
     expect(
       apiFetch.mock.calls.some(
         ([path]) => path === `/v1/conversations/${CONVERSATION}/messages`,
@@ -239,15 +249,11 @@ describe("reopening a conversation", () => {
     renderHome();
     await screen.findByText(USER.content);
     await waitFor(() => expect(window.location.search).toBe(`?c=${CONVERSATION}`));
-    await userEvent.click(
-      screen.getByRole("button", { name: CITIZEN_HISTORY.newConversation }),
-    );
+    await userEvent.click(threadNewButton()!);
     expect(screen.queryByText(USER.content)).toBeNull();
     expect(window.location.search).toBe("");
     expect(screen.getByLabelText(CITIZEN_COMPOSER.label)).toHaveFocus();
-    expect(
-      screen.queryByRole("button", { name: CITIZEN_HISTORY.newConversation }),
-    ).toBeNull();
+    expect(threadNewButton()).toBeNull();
     await waitFor(() =>
       expect(document.querySelector('[role="status"].sr-only')).toHaveTextContent(
         CITIZEN_ASK.announceNew,
@@ -268,5 +274,168 @@ describe("reopening a conversation", () => {
     expect(
       apiFetch.mock.calls.some(([path]) => String(path).includes("/messages")),
     ).toBe(false);
+  });
+});
+
+const OTHER = "00000000-0000-4000-8000-0000000000c2";
+const OTHER_USER = message({
+  message_id: "00000000-0000-4000-8000-0000000000b1",
+  role: "user",
+  content: "Đăng ký kết hôn cần giấy tờ gì?",
+});
+
+function summary(id: string, title: string, over: Partial<ConversationSummary> = {}) {
+  return {
+    conversation_id: id,
+    title,
+    created_at: "2026-11-02T10:00:00Z",
+    updated_at: "2026-11-02T10:00:10Z",
+    last_answer_status: null,
+    ...over,
+  } as ConversationSummary;
+}
+
+const LIST = {
+  items: [
+    summary(CONVERSATION, "Nghỉ việc cần báo trước", { last_answer_status: "fully" }),
+    summary(OTHER, "Đăng ký kết hôn", { last_answer_status: "partial" }),
+  ],
+};
+
+function bothConversations(path: string) {
+  return path.includes(OTHER)
+    ? { items: [OTHER_USER], has_more: false, next_cursor: null }
+    : { items: [USER, ANSWER], has_more: false, next_cursor: null };
+}
+
+function rail() {
+  return screen.getAllByRole("navigation", { name: CITIZEN_HISTORY.railLabel })[0];
+}
+
+describe("history rail", () => {
+  it("lists conversations in API order with date, label and the active item marked", async () => {
+    stubApi(bothConversations, LIST);
+    renderHome();
+    const links = await within(rail()).findAllByRole("link");
+    expect(links.map((link) => link.textContent)).toEqual([
+      expect.stringContaining("Nghỉ việc cần báo trước"),
+      expect.stringContaining("Đăng ký kết hôn"),
+    ]);
+    expect(links[0]).toHaveTextContent("02/11/2026");
+    expect(links[0]).toHaveTextContent("Đủ căn cứ");
+    expect(links[1]).toHaveTextContent("Một phần");
+    expect(links[0]).toHaveAttribute("aria-current", "page");
+    expect(links[1]).not.toHaveAttribute("aria-current");
+    expect(links[1]).toHaveAttribute("href", `/?c=${OTHER}`);
+    expect(within(rail()).getByText(ACCOUNT.privacy)).toBeInTheDocument();
+  });
+
+  it("shows loading, then the empty state", async () => {
+    stubApi(bothConversations);
+    renderHome();
+    expect(within(rail()).getByText(ACCOUNT.loading)).toBeInTheDocument();
+    expect(await within(rail()).findByText(ACCOUNT.empty)).toBeInTheDocument();
+  });
+
+  it("shows an error with a retry that reloads the list", async () => {
+    let fail = true;
+    apiFetch.mockImplementation(async (path: string) => {
+      if (path.startsWith("/v1/domains")) return DOMAINS;
+      if (path === "/v1/conversations") {
+        if (fail) throw new ApiNetworkError();
+        return LIST;
+      }
+      return bothConversations(path);
+    });
+    renderHome();
+    expect(await within(rail()).findByRole("alert")).toHaveTextContent(ACCOUNT.loadFailed);
+    fail = false;
+    await userEvent.click(within(rail()).getByRole("button", { name: ACCOUNT.retry }));
+    expect(await within(rail()).findAllByRole("link")).toHaveLength(2);
+  });
+
+  it("pages 20 at a time", async () => {
+    const many = Array.from({ length: 25 }, (_, index) =>
+      summary(`00000000-0000-4000-8000-${String(index + 100).padStart(12, "0")}`, `Câu hỏi ${index}`),
+    );
+    stubApi(bothConversations, { items: many });
+    renderHome();
+    expect(await within(rail()).findAllByRole("link")).toHaveLength(20);
+    await userEvent.click(
+      within(rail()).getByRole("button", { name: CITIZEN_HISTORY.loadMore }),
+    );
+    expect(within(rail()).getAllByRole("link")).toHaveLength(25);
+    expect(within(rail()).queryByRole("button", { name: CITIZEN_HISTORY.loadMore })).toBeNull();
+  });
+
+  it("opens another conversation from stored messages without asking, and updates the URL", async () => {
+    stubApi(bothConversations, LIST);
+    renderHome();
+    await screen.findByText(USER.content);
+    await userEvent.click(await within(rail()).findByRole("link", { name: /Đăng ký kết hôn/ }));
+    expect(await screen.findByText(OTHER_USER.content)).toBeInTheDocument();
+    expect(screen.queryByText(USER.content)).toBeNull();
+    expect(window.location.search).toBe(`?c=${OTHER}`);
+    expect(
+      within(rail()).getByRole("link", { name: /Đăng ký kết hôn/ }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(
+      apiFetch.mock.calls.some(([path]) => String(path).includes("/v1/ask")),
+    ).toBe(false);
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { level: 1 })).toHaveFocus(),
+    );
+  });
+
+  it("follows the browser back button to the earlier conversation", async () => {
+    stubApi(bothConversations, LIST);
+    renderHome();
+    await screen.findByText(USER.content);
+    await userEvent.click(await within(rail()).findByRole("link", { name: /Đăng ký kết hôn/ }));
+    await screen.findByText(OTHER_USER.content);
+    window.history.replaceState(null, "", `/?c=${CONVERSATION}`);
+    act(() => {
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(await screen.findByText(USER.content)).toBeInTheDocument();
+    expect(screen.queryByText(OTHER_USER.content)).toBeNull();
+  });
+
+  it("deletes through the menu and confirm, and leaves the deleted open conversation", async () => {
+    stubApi(bothConversations, LIST);
+    renderHome();
+    await screen.findByText(USER.content);
+    await userEvent.click(
+      await within(rail()).findByRole("button", {
+        name: CITIZEN_HISTORY.itemMenu("Nghỉ việc cần báo trước"),
+      }),
+    );
+    await userEvent.click(
+      await screen.findByRole("menuitem", { name: CITIZEN_HISTORY.deleteItem }),
+    );
+    const dialog = await screen.findByRole("alertdialog");
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: ACCOUNT.deleteOneConfirm }),
+    );
+    await waitFor(() =>
+      expect(
+        apiFetch.mock.calls.some(
+          ([path, init]) =>
+            path === `/v1/conversations/${CONVERSATION}` && init?.method === "DELETE",
+        ),
+      ).toBe(true),
+    );
+    await waitFor(() =>
+      expect(within(rail()).queryByRole("link", { name: /Nghỉ việc/ })).toBeNull(),
+    );
+    expect(screen.queryByText(USER.content)).toBeNull();
+    expect(window.location.search).toBe("");
+  });
+
+  it("is absent for a guest", async () => {
+    apiFetch.mockResolvedValue(DOMAINS);
+    render(<CitizenHome signedIn={false} forbidden={false} />);
+    await waitFor(() => expect(apiFetch).toHaveBeenCalled());
+    expect(screen.queryByRole("navigation", { name: CITIZEN_HISTORY.railLabel })).toBeNull();
   });
 });

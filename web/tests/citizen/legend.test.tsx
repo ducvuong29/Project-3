@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CitizenHome } from "@/components/citizen/citizen-home";
 import { CITIZEN_HEADER, TRUST_LEGEND } from "@/lib/strings";
 
-import { DOMAINS } from "./fixtures";
+import { DOMAINS, homeApi } from "./fixtures";
 
 const { apiFetch } = vi.hoisted(() => ({ apiFetch: vi.fn() }));
 
@@ -20,7 +20,7 @@ vi.mock("next/navigation", () => ({
 
 beforeEach(() => {
   apiFetch.mockReset();
-  apiFetch.mockResolvedValue(DOMAINS);
+  apiFetch.mockImplementation(homeApi);
   window.sessionStorage.clear();
 });
 

@@ -3,12 +3,15 @@
 import { SquarePen } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Toaster } from "sonner";
 
 import { PermissionNotice } from "@/components/admin/permission-notice";
 import { AskAnnouncer } from "@/components/citizen/ask-announcer";
 import { AnswerCard } from "@/components/citizen/answer-card";
 import { EmptyState } from "@/components/citizen/empty-state";
 import { FailureTurn } from "@/components/citizen/failure-turn";
+import { HistoryDrawer } from "@/components/citizen/history-drawer";
+import { HistoryNav } from "@/components/citizen/history-nav";
 import { LegendDialog } from "@/components/citizen/legend-dialog";
 import { PageHeader } from "@/components/citizen/page-header";
 import { PlainTurn } from "@/components/citizen/plain-turn";
@@ -22,6 +25,8 @@ import { Button } from "@/components/ui/button";
 import type { Citation } from "@/lib/api-types";
 import { modeOf, useSourceLayout } from "@/lib/citizen/use-media";
 import { useAsk } from "@/lib/citizen/use-ask";
+import { parseConversationId } from "@/lib/citizen/conversation-id";
+import { useConversationList } from "@/lib/citizen/use-conversation-list";
 import { useReopen } from "@/lib/citizen/use-reopen";
 import { useDomains } from "@/lib/citizen/domains";
 import { clampQuestion } from "@/lib/citizen/limits";
@@ -30,12 +35,30 @@ import { clearDraft, readDraft, writeDraft } from "@/lib/auth/draft";
 import { ROUTES } from "@/lib/auth/strings";
 import { CITIZEN_HISTORY, CITIZEN_HOME, SMALL_TALK } from "@/lib/strings";
 
+// How `openConversation` treats the address bar: add a history entry, replace
+// the current one, or leave it (back/forward already moved it).
+type UrlMode = "push" | "replace" | "none";
+
 type CitizenHomeProps = {
   signedIn: boolean;
   forbidden: boolean;
   // `?c=<id>` from the URL: the stored conversation to reopen.
   initialConversationId?: string | null;
 };
+
+// Guests and < 1024px: one column, each child caps itself. Signed in at
+// >= 1024px: history rail | conversation, plus the source column (>= 1280px)
+// only while a citation is open. The columns follow DESIGN.md: rail 280,
+// conversation >= 512, source 380-520.
+function bodyClass(signedIn: boolean, withSource: boolean): string {
+  const base = "flex flex-1 flex-col";
+  if (!signedIn) return base;
+  const grid =
+    "min-[1024px]:mx-auto min-[1024px]:grid min-[1024px]:w-full min-[1024px]:max-w-content min-[1024px]:grid-cols-[var(--spacing-history-rail)_minmax(0,1fr)] min-[1024px]:gap-x-6 min-[1024px]:px-6";
+  return withSource
+    ? `${base} ${grid} min-[1280px]:grid-cols-[var(--spacing-history-rail)_minmax(var(--spacing-qa-min),1fr)_minmax(var(--spacing-source-panel-min),var(--spacing-source-panel-max))]`
+    : `${base} ${grid}`;
+}
 
 export function CitizenHome({
   signedIn,
@@ -58,7 +81,15 @@ export function CitizenHome({
   const [sourceTrigger, setSourceTrigger] = useState<HTMLElement | null>(null);
   const [selection, setSelection] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
+  // The source column exists only while a citation is open (>= 1280px); the
+  // dialog bands use `dialogOpen`.
+  const [sourceOpen, setSourceOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerTrigger, setDrawerTrigger] = useState<HTMLElement | null>(null);
   const restoreSourceFocus = useRef(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  // Where focus goes once a rail selection or "new" has taken effect.
+  const pendingFocus = useRef<"heading" | "composer" | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const ask = useAsk({
     onUnauthorized: (sentQuestion, sentDomain, isRetry) => {
@@ -74,8 +105,13 @@ export function CitizenHome({
     },
   });
 
+  // The stored conversation on screen (URL, rail); null is an empty home or a
+  // thread started here. The rail's active item is ask.conversationId ?? loadId.
+  const [loadId, setLoadId] = useState<string | null>(
+    signedIn ? initialConversationId : null,
+  );
   const reopen = useReopen({
-    conversationId: signedIn ? initialConversationId : null,
+    conversationId: loadId,
     onLoaded: ask.hydrate,
     onUnauthorized: () => router.push(`${ROUTES.login}?reason=expired`),
   });
@@ -84,6 +120,9 @@ export function CitizenHome({
     reopen.state.status === "notfound" || reopen.state.status === "error";
   const inThread =
     ask.turns.length > 0 || reopen.state.status !== "idle";
+  const activeId = ask.conversationId ?? loadId;
+  const list = useConversationList(signedIn);
+  const refreshList = list.refresh;
 
   // The URL follows the active conversation so a reload reopens it. Native
   // replaceState syncs with the Next router and neither scrolls nor re-renders
@@ -94,6 +133,41 @@ export function CitizenHome({
     if (window.location.pathname + window.location.search === target) return;
     window.history.replaceState(null, "", target);
   }, [ask.conversationId]);
+
+  // The rail follows the thread: a finished ask moves its conversation to the
+  // top (or adds it) without a loading flash.
+  const wasBusy = useRef(false);
+  useEffect(() => {
+    const finished = wasBusy.current && !ask.busy;
+    wasBusy.current = ask.busy;
+    if (finished && signedIn && ask.conversationId) void refreshList();
+  }, [ask.busy, ask.conversationId, signedIn, refreshList]);
+
+  // Back/forward between /?c= entries reopens the conversation they name. A
+  // pop that leaves the URL on the open conversation (the source overlay's
+  // own history entry) is not a navigation.
+  const openRef = useRef<(id: string | null, url: UrlMode) => void>(() => {});
+  const activeRef = useRef<string | null>(null);
+  activeRef.current = activeId;
+  useEffect(() => {
+    if (!signedIn) return;
+    function onPopState() {
+      const requested = new URLSearchParams(window.location.search).get("c");
+      const id = parseConversationId(requested);
+      if (id !== activeRef.current) openRef.current(id, "none");
+    }
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [signedIn]);
+
+  // A rail selection that finished loading moves focus to the conversation
+  // heading; hydrate announces the loaded state.
+  const reopenStatus = reopen.state.status;
+  useEffect(() => {
+    if (reopenStatus !== "ready" || pendingFocus.current !== "heading") return;
+    pendingFocus.current = null;
+    headingRef.current?.focus();
+  }, [reopenStatus]);
 
   // Returning from login restores the held question exactly once; nothing is
   // sent automatically.
@@ -143,6 +217,7 @@ export function CitizenHome({
   useEffect(() => {
     if (previousLayout.current !== null && previousLayout.current !== layout) {
       setDialogOpen(false);
+      setDrawerOpen(false);
     }
     previousLayout.current = layout;
   }, [layout]);
@@ -158,22 +233,29 @@ export function CitizenHome({
     setSource({ citation, key });
     setSelection((count) => count + 1);
     setSourceTrigger(trigger);
+    setSourceOpen(true);
     if (mode !== "column") setDialogOpen(true);
   }
 
   function closeSourceDialog() {
     restoreSourceFocus.current = true;
+    setSourceOpen(false);
     setDialogOpen(false);
+  }
+
+  function closeSourceColumn() {
+    setSourceOpen(false);
+    sourceTrigger?.focus();
   }
 
   const sourceBinding = {
     mode,
-    selectedKey: source?.key ?? null,
+    selectedKey: sourceOpen ? (source?.key ?? null) : null,
     onOpenSource: openSource,
   };
-  // At >= 1280 the source column is reserved from the first paint, so the
-  // layout does not jump when the first answer arrives.
-  const showColumn = mode === "column";
+  // The column appears on demand (a citation click) and gives its width back
+  // when closed; before any answer the conversation has the full width.
+  const showColumn = mode === "column" && sourceOpen && source !== null;
 
   function openHelp(trigger: HTMLElement) {
     setHelpTrigger(trigger);
@@ -210,11 +292,48 @@ export function CitizenHome({
     return null;
   }
 
+  // The one way to change the open conversation: rail, drawer, "new", back/
+  // forward and delete all come through here.
+  function openConversation(id: string | null, url: UrlMode) {
+    if (id !== null && id === activeId) {
+      // Already open: retry a failed load, otherwise land on its heading.
+      if (reopen.state.status === "error") reopen.retry();
+      headingRef.current?.focus();
+      return;
+    }
+    // The previous conversation's citation no longer applies.
+    setSource(null);
+    setSourceOpen(false);
+    setDialogOpen(false);
+    // "New" announces itself; an opening is announced by hydrate.
+    ask.reset(id === null);
+    setLoadId(id);
+    pendingFocus.current = id === null ? "composer" : "heading";
+    if (id === null) textareaRef.current?.focus();
+    if (url === "none") return;
+    const target = id === null ? ROUTES.home : `${ROUTES.home}?c=${id}`;
+    if (window.location.pathname + window.location.search === target) return;
+    if (url === "push") window.history.pushState(null, "", target);
+    else window.history.replaceState(null, "", target);
+  }
+  openRef.current = openConversation;
+
   function handleNewConversation() {
-    reopen.dismiss();
-    ask.reset();
-    window.history.replaceState(null, "", ROUTES.home);
-    textareaRef.current?.focus();
+    openConversation(null, "push");
+  }
+
+  // A drawer closing after a selection hands focus to the new content instead
+  // of the menu button; a plain dismissal keeps Radix's return to the button.
+  function drawerCloseFocus(): boolean {
+    const target = pendingFocus.current;
+    if (target === null) return false;
+    if (target === "composer") {
+      pendingFocus.current = null;
+      textareaRef.current?.focus();
+    } else {
+      headingRef.current?.focus();
+    }
+    return true;
   }
 
   function handleSubmit() {
@@ -225,6 +344,8 @@ export function CitizenHome({
       if (ask.busy) ask.announceBusy();
       return;
     }
+    // Typing into a failed or finished reopen continues from here.
+    if (loadId !== null) setLoadId(null);
     const intent = detectSmallTalk(sent);
     if (intent) {
       if (ask.reply(sent, smallTalkReply(intent))) setQuestion("");
@@ -251,6 +372,19 @@ export function CitizenHome({
     ask.retry(() => setRetryOpened((count) => count + 1));
   }
 
+  const navProps = {
+    list: list.state,
+    activeId,
+    onSelect: (id: string) => openConversation(id, "push"),
+    onNew: handleNewConversation,
+    onRetry: list.retry,
+    onDelete: list.remove,
+    // The deleted conversation was open: its URL entry points nowhere.
+    onDeleted: (id: string) => {
+      if (id === activeId) openConversation(null, "replace");
+    },
+  };
+
   return (
     <div className="flex min-h-svh flex-col">
       <a
@@ -265,13 +399,28 @@ export function CitizenHome({
         domain={domain}
         onDomainChange={setDomain}
         onHelp={openHelp}
+        onOpenHistory={(trigger) => {
+          setDrawerTrigger(trigger);
+          setDrawerOpen(true);
+        }}
       />
-      <div className="flex flex-1 flex-col min-[1280px]:mx-auto min-[1280px]:w-full min-[1280px]:max-w-content min-[1280px]:grid-cols-[minmax(0,720px)_minmax(380px,520px)] min-[1280px]:gap-x-6 min-[1280px]:px-6 min-[1280px]:grid">
+      <div className={bodyClass(signedIn, showColumn)}>
+        {signedIn ? (
+          <div className="hidden min-[1024px]:block">
+            <div className="sticky top-0 flex h-full max-h-[calc(100svh-var(--header-h))] min-h-0 flex-col py-6">
+              <div className="flex min-h-0 flex-1 flex-col rounded-2xl border border-border bg-surface p-4">
+                <HistoryNav {...navProps} />
+              </div>
+            </div>
+          </div>
+        ) : null}
         <div className="flex min-w-0 flex-1 flex-col">
           <main
             id="main"
             tabIndex={-1}
-            className="mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6 md:px-6 xl:max-w-none xl:px-0"
+            className={`mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6 md:px-6 ${
+              signedIn ? "min-[1024px]:px-0" : ""
+            }`}
           >
             {forbidden ? <PermissionNotice /> : null}
             {!inThread ? (
@@ -280,8 +429,9 @@ export function CitizenHome({
               <section className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
                   <h1
+                    ref={headingRef}
                     className="text-display text-foreground"
-                    tabIndex={forbidden ? -1 : undefined}
+                    tabIndex={-1}
                   >
                     {CITIZEN_HOME.heading}
                   </h1>
@@ -289,7 +439,8 @@ export function CitizenHome({
                     <Button
                       type="button"
                       variant="ghost"
-                      className="min-h-touch-target shrink-0"
+                      // At >= 1024px the rail owns this action.
+                      className="min-h-touch-target shrink-0 min-[1024px]:hidden"
                       onClick={handleNewConversation}
                     >
                       <SquarePen aria-hidden="true" />
@@ -354,11 +505,24 @@ export function CitizenHome({
         </div>
         {showColumn ? (
           <SourceColumn
-            citation={source?.citation ?? null}
+            citation={source.citation}
             selection={selection}
+            onClose={closeSourceColumn}
           />
         ) : null}
       </div>
+      {signedIn ? (
+        <>
+          <HistoryDrawer
+            open={drawerOpen}
+            onOpenChange={setDrawerOpen}
+            onCloseFocus={drawerCloseFocus}
+            returnFocusTo={drawerTrigger}
+            nav={navProps}
+          />
+          <Toaster />
+        </>
+      ) : null}
       <AskAnnouncer announcement={ask.announcement} />
       <LegendDialog
         open={helpOpen}

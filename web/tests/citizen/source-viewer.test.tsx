@@ -391,12 +391,19 @@ describe("PDF action clicks", () => {
 });
 
 describe("source column and dialog", () => {
-  it("renders the empty state in a labelled aside", () => {
-    render(<SourceColumn citation={null} />);
+  it("renders a labelled aside with a close button and closes on Escape", async () => {
+    apiFetch.mockReturnValue(new Promise(() => {}));
+    const onClose = vi.fn();
+    render(<SourceColumn citation={citation("c1")} onClose={onClose} />);
     const aside = screen.getByRole("complementary", {
       name: SOURCE_VIEWER.regionLabel,
     });
-    expect(within(aside).getByText(SOURCE_VIEWER.empty)).toBeInTheDocument();
+    await userEvent.click(
+      within(aside).getByRole("button", { name: SOURCE_VIEWER.close }),
+    );
+    expect(onClose).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(aside, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 
   function Harness() {

@@ -113,7 +113,7 @@ export function SourceViewer({
             </>
           ) : null}
         </div>
-        {variant === "dialog" ? (
+        {onClose ? (
           <Button
             type="button"
             variant="outline"

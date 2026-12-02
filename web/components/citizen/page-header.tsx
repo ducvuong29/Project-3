@@ -1,11 +1,15 @@
 "use client";
 
+import { Menu } from "lucide-react";
+import { useEffect, useRef } from "react";
+
 import { AvatarMenu } from "@/components/citizen/avatar-menu";
 import { DomainFilter } from "@/components/citizen/domain-filter";
 import { Button } from "@/components/ui/button";
 import type { DomainsState } from "@/lib/citizen/domains";
 import {
   CITIZEN_HEADER,
+  CITIZEN_HISTORY,
   formatDataDate,
 } from "@/lib/strings";
 
@@ -15,6 +19,8 @@ type PageHeaderProps = {
   domain: string | null;
   onDomainChange: (value: string | null) => void;
   onHelp: (trigger: HTMLElement) => void;
+  // Opens the history drawer (signed in, below 1024px).
+  onOpenHistory: (trigger: HTMLElement) => void;
 };
 
 // The header frame matches the page body's (citizen-home.tsx): same max width
@@ -25,16 +31,53 @@ export function PageHeader({
   domain,
   onDomainChange,
   onHelp,
+  onOpenHistory,
 }: PageHeaderProps) {
+  const headerRef = useRef<HTMLElement>(null);
+  // Publish the measured height as --header-h for the sticky side columns.
+  useEffect(() => {
+    const node = headerRef.current;
+    if (!node || typeof ResizeObserver === "undefined") return;
+    const publish = () =>
+      document.documentElement.style.setProperty(
+        "--header-h",
+        `${node.offsetHeight}px`,
+      );
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   const date =
     domains.status === "ready" && domains.corpusAsOf
       ? formatDataDate(domains.corpusAsOf)
       : "";
 
   return (
-    <header className="border-b border-border bg-surface py-2 md:py-4">
-      <div className="mx-auto w-full max-w-reading px-4 md:px-6 min-[1280px]:max-w-content">
+    <header
+      ref={headerRef}
+      className="border-b border-border bg-surface py-2 md:py-4"
+    >
+      <div
+        className={`mx-auto w-full max-w-reading px-4 md:px-6 ${
+          signedIn ? "min-[1024px]:max-w-content" : ""
+        }`}
+      >
         <div className="flex items-center gap-x-4">
+          {signedIn ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={CITIZEN_HISTORY.openRail}
+              aria-haspopup="dialog"
+              className="min-[1024px]:hidden"
+              onClick={(event) => onOpenHistory(event.currentTarget)}
+            >
+              <Menu aria-hidden="true" className="size-5" />
+            </Button>
+          ) : null}
           <div className="min-w-0 flex-1 md:flex md:items-baseline md:gap-x-4">
             <div className="flex flex-wrap items-baseline gap-x-4">
               <p className="text-title text-foreground">

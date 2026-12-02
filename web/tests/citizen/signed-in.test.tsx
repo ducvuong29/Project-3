@@ -11,7 +11,7 @@ import {
   SAMPLE_QUESTIONS,
 } from "@/lib/strings";
 
-import { DOMAINS, DRAFT_KEY } from "./fixtures";
+import { DOMAINS, DRAFT_KEY, homeApi } from "./fixtures";
 
 const { apiFetch, push, replace, refresh, signOut } = vi.hoisted(() => ({
   apiFetch: vi.fn(),
@@ -49,7 +49,7 @@ beforeAll(() => {
 
 beforeEach(() => {
   apiFetch.mockReset();
-  apiFetch.mockResolvedValue(DOMAINS);
+  apiFetch.mockImplementation(homeApi);
   push.mockReset();
   replace.mockReset();
   refresh.mockReset();
@@ -115,7 +115,10 @@ describe("signed-in home", () => {
         "true",
       ),
     );
-    expect(apiFetch.mock.calls.map(([path]) => path)).toEqual(["/v1/domains"]);
+    expect(apiFetch.mock.calls.map(([path]) => path)).toEqual([
+      "/v1/domains",
+      "/v1/conversations",
+    ]);
   });
 
   it("does not steal focus from the forbidden notice when restoring a draft", async () => {

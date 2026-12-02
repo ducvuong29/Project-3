@@ -14,7 +14,7 @@ import { CitizenHome } from "@/components/citizen/citizen-home";
 import { detectSmallTalk } from "@/lib/citizen/small-talk";
 import { CITIZEN_ASK, CITIZEN_COMPOSER, SMALL_TALK } from "@/lib/strings";
 
-import { DOMAINS } from "./fixtures";
+import { DOMAINS, homeApi } from "./fixtures";
 
 const { apiFetch, accessToken, push, replace, refresh } = vi.hoisted(() => ({
   apiFetch: vi.fn(),
@@ -77,7 +77,7 @@ beforeAll(() => {
 
 beforeEach(() => {
   apiFetch.mockReset();
-  apiFetch.mockResolvedValue(DOMAINS);
+  apiFetch.mockImplementation(homeApi);
   accessToken.mockReset();
   accessToken.mockResolvedValue("test-token");
   fetchMock.mockReset();

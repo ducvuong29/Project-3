@@ -26,7 +26,6 @@ export const ADMIN_PAGES = {
 export const SOURCE_VIEWER = {
   overline: "Nguồn đang xem",
   regionLabel: "Nguồn được trích",
-  empty: "Chọn một trích dẫn để xem nguồn.",
   close: "Đóng",
   viewport: "Nội dung điều luật",
   leadIn: "Khoản được trích: ",
@@ -315,6 +314,14 @@ export const CITIZEN_HISTORY = {
   error: "Kiểm tra kết nối rồi thử lại. Cuộc trò chuyện của bạn vẫn được lưu.",
   // Pages beyond the cap are not loaded; the thread says so instead of hiding it.
   truncated: "Chỉ hiển thị phần đầu của cuộc trò chuyện dài này.",
+  // History rail / drawer (story 3.15). Empty, loading, error, privacy and the
+  // delete confirm reuse ACCOUNT so /account and the rail say the same thing.
+  railLabel: "Lịch sử hội thoại",
+  openRail: "Mở lịch sử hội thoại",
+  close: "Đóng",
+  loadMore: "Xem thêm",
+  itemMenu: (title: string) => `Tùy chọn cho cuộc trò chuyện ${title}`,
+  deleteItem: "Xóa cuộc trò chuyện",
 } as const;
 
 export const TRUST_LEGEND = {

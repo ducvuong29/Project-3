@@ -94,7 +94,8 @@ export type AskController = {
   // Replaces the thread with a stored conversation and continues it.
   hydrate: (conversationId: string, drafts: TurnDraft[]) => void;
   // Drops the thread and the conversation id; an in-flight ask is abandoned.
-  reset: () => void;
+  // `announce: false` when another opening (a stored conversation) announces next.
+  reset: (announce?: boolean) => void;
 };
 
 function isAbort(error: unknown, signal: AbortSignal): boolean {
@@ -401,7 +402,7 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     announce(CITIZEN_ASK.announceOpened);
   }
 
-  function reset() {
+  function reset(announceNew = true) {
     abortRef.current?.abort();
     abortRef.current = null;
     busyRef.current = false;
@@ -410,7 +411,7 @@ export function useAsk({ onUnauthorized }: UseAskOptions): AskController {
     setRetrieved([]);
     adoptConversation(null);
     setTurns([]);
-    announce(CITIZEN_ASK.announceNew);
+    if (announceNew) announce(CITIZEN_ASK.announceNew);
   }
 
   return {

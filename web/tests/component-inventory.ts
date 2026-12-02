@@ -48,8 +48,9 @@ export const INVENTORY: Record<string, InventoryEntry> = {
   },
   // Lives in the header row of page-header.
   "data-freshness-line": { files: [`${C}page-header.tsx`] },
+  // Restored 2026-12-02 (story 3.15); the drawer reuses the same list.
   "history-rail": {
-    notBuilt: "history list/rail and replay UI pre-cut (owner 2026-10-22)",
+    files: [`${C}history-nav.tsx`, `${C}history-drawer.tsx`],
   },
   "auth-card": { files: ["components/auth/auth-card.tsx"] },
   "form-field": {
@@ -76,8 +77,9 @@ export const INVENTORY: Record<string, InventoryEntry> = {
       "components/admin/confirm-dialog.tsx",
     ],
   },
-  // The dashed empty box (source column; documents use it inside document-table).
+  // The dashed empty box, inside document-table. The source column no longer
+  // has one (story 3.15: it exists only while a citation is open).
   // `empty-state.tsx` is surface A's new-conversation screen, a different thing.
-  "empty-state": { files: [`${C}source-column.tsx`] },
+  "empty-state": { files: ["components/admin/documents-table.tsx"] },
   "error-alert": { files: ["components/auth/alert-message.tsx"] },
 };

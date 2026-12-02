@@ -105,6 +105,7 @@ type Zone =
   | "skip"
   | "header"
   | "filters"
+  | "rail"
   | "conversation"
   | "composer"
   | "source"
@@ -125,6 +126,7 @@ async function focusedZone(page: Page): Promise<Zone> {
     if (el.closest("header")) {
       return el.closest('[role="group"]') ? "filters" : "header";
     }
+    if (el.closest("nav")) return "rail";
     if (el.closest("main")) return "conversation";
     return "other";
   });
@@ -429,7 +431,7 @@ test("skip link is the first stop and moves focus to main", async ({
   await expect(main).toHaveAttribute("tabindex", "-1");
 });
 
-test("tab order runs skip link, header, filters, conversation, composer, source", async ({
+test("tab order runs skip link, header, filters, rail, conversation, composer, source", async ({
   context,
   page,
   request,
@@ -451,6 +453,7 @@ test("tab order runs skip link, header, filters, conversation, composer, source"
     "skip",
     "header",
     "filters",
+    "rail",
     "conversation",
     "composer",
     "source",

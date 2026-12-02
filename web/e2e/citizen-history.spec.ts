@@ -82,22 +82,28 @@ for (const width of [1440, 390]) {
     await signInAs(context, "user");
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    // No thread yet, so no new-conversation action.
-    await expect(page.getByRole("button", { name: NEW_CONVERSATION })).toHaveCount(0);
+    // From 1024px the rail always offers it; below, only a thread does.
+    const newButtons = width >= 1024 ? 1 : 0;
+    await expect(page.getByRole("button", { name: NEW_CONVERSATION })).toHaveCount(
+      newButtons,
+    );
     await ask(page);
     await expect(page).toHaveURL(new RegExp(`/\\?c=${ASKED}$`));
 
     await page.reload();
-    await expect(page.getByText(QUESTION, { exact: true })).toBeVisible();
+    const thread = page.locator("main");
+    await expect(thread.getByText(QUESTION, { exact: true })).toBeVisible();
     await expect(page.getByRole("article")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 
     await page.getByRole("button", { name: NEW_CONVERSATION }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByText(QUESTION, { exact: true })).toHaveCount(0);
+    await expect(thread.getByText(QUESTION, { exact: true })).toHaveCount(0);
     await expect(page.getByRole("article")).toHaveCount(0);
     await expect(page.getByLabel("Câu hỏi của bạn")).toBeFocused();
-    await expect(page.getByRole("button", { name: NEW_CONVERSATION })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: NEW_CONVERSATION })).toHaveCount(
+      newButtons,
+    );
     await expect(page.locator('div[role="status"].sr-only')).toHaveText(
       "Đã bắt đầu cuộc trò chuyện mới.",
     );
@@ -164,4 +170,111 @@ test("a malformed id is ignored", async ({ context, page, request }) => {
   await page.goto("/?c=not-a-uuid");
   await expect(page.getByLabel("Câu hỏi của bạn")).toBeVisible();
   await expect(page.getByText("Không mở được cuộc trò chuyện này")).toHaveCount(0);
+});
+
+// Story 3.15: the history rail (>= 1024px) and drawer (< 1024px).
+
+test("the rail opens an older conversation without asking, and back returns", async ({
+  context,
+  page,
+  request,
+}) => {
+  await reset(request, "history-many");
+  await signInAs(context, "user");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`/?c=${STORED}`);
+  const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
+  await expect(nav.getByRole("link", { name: /Nghỉ việc cần báo trước/ })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(page.getByRole("complementary", { name: "Nguồn được trích" })).toHaveCount(0);
+  await expectNoSeriousAxe(page);
+
+  const asked: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith("/v1/ask")) asked.push(r.url());
+  });
+  await nav.getByRole("link", { name: /Đăng ký kết hôn/ }).click();
+  await expect(page).toHaveURL(/\/\?c=50000000-0000-4000-8000-000000000003$/);
+  await expect(page.getByText("Cần tờ khai đăng ký kết hôn")).toBeVisible();
+  await expect(page.getByText("Tôi muốn nghỉ việc thì cần báo trước bao lâu?")).toHaveCount(0);
+  await expect(nav.getByRole("link", { name: /Đăng ký kết hôn/ })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  expect(asked).toEqual([]);
+  await expectNoSeriousAxe(page);
+
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`/\?c=${STORED}$`));
+  await expect(page.getByText("Tôi muốn nghỉ việc thì cần báo trước bao lâu?")).toBeVisible();
+  await expect(page.getByText("Cần tờ khai đăng ký kết hôn")).toHaveCount(0);
+  await page.goForward();
+  await expect(page.getByText("Cần tờ khai đăng ký kết hôn")).toBeVisible();
+});
+
+test("a new conversation appears at the top of the rail after its first answer", async ({
+  context,
+  page,
+  request,
+}) => {
+  await reset(request);
+  await signInAs(context, "user");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
+  await expect(nav.getByRole("link")).toHaveCount(1);
+  await ask(page);
+  await expect(nav.getByRole("link")).toHaveCount(2);
+  await expect(nav.getByRole("link").first()).toHaveAttribute("aria-current", "page");
+});
+
+test("deleting the open conversation from the rail leaves it", async ({
+  context,
+  page,
+  request,
+}) => {
+  await reset(request, "history-many");
+  await signInAs(context, "user");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`/?c=${STORED}`);
+  await expect(page.getByRole("article")).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
+  await nav.getByRole("button", { name: /Tùy chọn cho cuộc trò chuyện Nghỉ việc/ }).click();
+  await page.getByRole("menuitem", { name: "Xóa cuộc trò chuyện" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Xóa cuộc trò chuyện" }).click();
+  await expect(nav.getByRole("link")).toHaveCount(1);
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("article")).toHaveCount(0);
+});
+
+test("below 1024px the history is a drawer that closes on selection", async ({
+  context,
+  page,
+  request,
+}) => {
+  await reset(request, "history-many");
+  await signInAs(context, "user");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Lịch sử hội thoại" })).toHaveCount(0);
+
+  const open = page.getByRole("button", { name: "Mở lịch sử hội thoại" });
+  await open.click();
+  const drawer = page.getByRole("dialog", { name: "Lịch sử hội thoại" });
+  await expect(drawer).toBeVisible();
+  await expectNoSeriousAxe(page);
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(open).toBeFocused();
+
+  await open.click();
+  await drawer.getByRole("link", { name: /Đăng ký kết hôn/ }).click();
+  await expect(drawer).toBeHidden();
+  await expect(page.getByText("Cần tờ khai đăng ký kết hôn")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  await expect(page).toHaveURL(/\?c=50000000-0000-4000-8000-000000000003$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });

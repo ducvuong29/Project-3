@@ -8,3 +8,8 @@ export const DOMAINS = {
 };
 
 export const DRAFT_KEY = "auth.draft";
+
+// apiFetch stand-in for a signed-in home: domains plus an empty history list.
+export function homeApi(path: string): Promise<unknown> {
+  return Promise.resolve(path === "/v1/conversations" ? { items: [] } : DOMAINS);
+}

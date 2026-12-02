@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -13,7 +13,7 @@ import type {
 } from "@/lib/api-types";
 import { SOURCE_VIEWER } from "@/lib/strings";
 
-import { DOMAINS } from "./fixtures";
+import { homeApi } from "./fixtures";
 import { mockViewport } from "../helpers/match-media";
 
 const { apiFetch, ask } = vi.hoisted(() => ({
@@ -55,7 +55,7 @@ const ARTICLE = {
 beforeEach(() => {
   apiFetch.mockReset();
   apiFetch.mockImplementation(async (path: string) =>
-    path.startsWith("/v1/articles/") ? ARTICLE : DOMAINS,
+    path.startsWith("/v1/articles/") ? ARTICLE : homeApi(path),
   );
   const turns: AskTurn[] = [
     { id: 1, kind: "user", text: "Câu hỏi" },
@@ -144,5 +144,33 @@ describe("dialog and breakpoint changes", () => {
     );
     await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
     expect(document.activeElement).toBe(chip);
+  });
+});
+
+describe("source column on demand", () => {
+  it("is absent until a citation is chosen, then closes back to full width", async () => {
+    mockViewport(1300);
+    const user = userEvent.setup();
+    render(<CitizenHome signedIn forbidden={false} />);
+    const chip = await screen.findByRole("button", { name: /Mở nguồn\.$/ });
+    expect(
+      screen.queryByRole("complementary", { name: SOURCE_VIEWER.regionLabel }),
+    ).toBeNull();
+    expect(chip).not.toHaveAttribute("aria-pressed", "true");
+
+    await user.click(chip);
+    const aside = await screen.findByRole("complementary", {
+      name: SOURCE_VIEWER.regionLabel,
+    });
+    expect(chip).toHaveAttribute("aria-pressed", "true");
+
+    await user.click(
+      within(aside).getByRole("button", { name: SOURCE_VIEWER.close }),
+    );
+    expect(
+      screen.queryByRole("complementary", { name: SOURCE_VIEWER.regionLabel }),
+    ).toBeNull();
+    expect(chip).toHaveFocus();
+    expect(chip).not.toHaveAttribute("aria-pressed", "true");
   });
 });
