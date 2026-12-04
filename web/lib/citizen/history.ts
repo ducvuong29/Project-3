@@ -53,6 +53,11 @@ export function messagesToDrafts(items: MessageItem[]): TurnDraft[] {
         claims: payload.claims,
         gaps: payload.gaps,
         parts: [],
+        replay: {
+          question: lastQuestion,
+          answeredAt: item.created_at,
+          corpusAsOf: item.corpus_as_of ?? null,
+        },
         final: {
           status_counts: payload.status_counts ?? null,
           suggestions: payload.suggestions,
@@ -65,6 +70,17 @@ export function messagesToDrafts(items: MessageItem[]): TurnDraft[] {
     drafts.push({ kind: "text", text: item.content });
   }
   return drafts;
+}
+
+// A stored answer is stale when its corpus build predates the current one.
+// Both sides compare as calendar dates (the API sends a date or a timestamp);
+// an unknown date on either side is never stale.
+export function isStaleAnswer(
+  corpusAsOf: string | null,
+  currentCorpusAsOf: string | null,
+): boolean {
+  if (!corpusAsOf || !currentCorpusAsOf) return false;
+  return corpusAsOf.slice(0, 10) < currentCorpusAsOf.slice(0, 10);
 }
 
 export async function loadConversation(

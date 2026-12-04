@@ -72,8 +72,9 @@ export function HistoryNav({
       await onDelete(row.conversation_id);
       toast.success(ACCOUNT.deleteOneDone);
       onDeleted(row.conversation_id);
-      // The row (and its menu button) is gone; focus lands on the nav heading.
-      requestAnimationFrame(() => (headingRef.current ?? newRef.current)?.focus());
+      // The row (and its menu button) is gone; focus lands on the visible
+      // "new conversation" button (the heading is for screen readers only).
+      requestAnimationFrame(() => (newRef.current ?? headingRef.current)?.focus());
     } catch (error) {
       toast.error(
         error instanceof ApiEnvelopeError ? error.message_vi : ACCOUNT.deleteAllFailed,
@@ -95,7 +96,7 @@ export function HistoryNav({
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="text-body-sm font-semibold text-foreground"
+          className="sr-only"
         >
           {CITIZEN_HISTORY.railLabel}
         </h2>

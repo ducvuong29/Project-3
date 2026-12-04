@@ -71,7 +71,7 @@ describe("signed-in home", () => {
 
     expect(textarea.tagName).toBe("TEXTAREA");
     expect(textarea.className).toContain("border-border-strong");
-    expect(screen.getByText(CITIZEN_COMPOSER.dataNotice)).toBeInTheDocument();
+    expect(screen.getAllByText(CITIZEN_COMPOSER.dataNotice)[0]).toBeVisible();
     expect(screen.getByText(CITIZEN_COMPOSER.disclaimer)).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: CITIZEN_HEADER.accountMenu })

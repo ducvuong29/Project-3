@@ -45,9 +45,12 @@ test("a history row on /account reopens its conversation", async ({
 
   await link.click();
   await expect(page).toHaveURL(new RegExp(`/\\?c=${STORED}$`));
+  const storedQuestion = "Tôi muốn nghỉ việc thì cần báo trước bao lâu?";
   await expect(
-    page.getByText("Tôi muốn nghỉ việc thì cần báo trước bao lâu?"),
+    page.getByRole("heading", { level: 1, name: storedQuestion }),
   ).toBeVisible();
+  await expect(page.locator("main p").getByText(storedQuestion)).toBeVisible();
+  await expect(page).toHaveTitle(`${storedQuestion} · Căn Cứ`);
   const card = page.getByRole("article");
   await expect(card.getByText("Đủ căn cứ", { exact: true })).toBeVisible();
   await expect(
@@ -92,13 +95,13 @@ for (const width of [1440, 390]) {
 
     await page.reload();
     const thread = page.locator("main");
-    await expect(thread.getByText(QUESTION, { exact: true })).toBeVisible();
+    await expect(thread.locator("p").getByText(QUESTION, { exact: true })).toBeVisible();
     await expect(page.getByRole("article")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
 
     await page.getByRole("button", { name: NEW_CONVERSATION }).click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(thread.getByText(QUESTION, { exact: true })).toHaveCount(0);
+    await expect(thread.locator("p").getByText(QUESTION, { exact: true })).toHaveCount(0);
     await expect(page.getByRole("article")).toHaveCount(0);
     await expect(page.getByLabel("Câu hỏi của bạn")).toBeFocused();
     await expect(page.getByRole("button", { name: NEW_CONVERSATION })).toHaveCount(
@@ -198,18 +201,27 @@ test("the rail opens an older conversation without asking, and back returns", as
   await nav.getByRole("link", { name: /Đăng ký kết hôn/ }).click();
   await expect(page).toHaveURL(/\/\?c=50000000-0000-4000-8000-000000000003$/);
   await expect(page.getByText("Cần tờ khai đăng ký kết hôn")).toBeVisible();
-  await expect(page.getByText("Tôi muốn nghỉ việc thì cần báo trước bao lâu?")).toHaveCount(0);
+  await expect(page.locator("main p").getByText("Tôi muốn nghỉ việc thì cần báo trước bao lâu?")).toHaveCount(0);
   await expect(nav.getByRole("link", { name: /Đăng ký kết hôn/ })).toHaveAttribute(
     "aria-current",
     "page",
   );
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  // The h1 and the tab title follow the open conversation.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Đăng ký kết hôn cần giấy tờ gì?",
+  );
+  await expect(page).toHaveTitle("Đăng ký kết hôn cần giấy tờ gì? · Căn Cứ");
+  // The stored answer matches its rail label (both "Đủ căn cứ").
+  await expect(nav.getByRole("link", { name: /Đăng ký kết hôn/ })).toContainText(
+    "Đủ căn cứ",
+  );
   expect(asked).toEqual([]);
   await expectNoSeriousAxe(page);
 
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(`/\?c=${STORED}$`));
-  await expect(page.getByText("Tôi muốn nghỉ việc thì cần báo trước bao lâu?")).toBeVisible();
+  await expect(page.locator("main p").getByText("Tôi muốn nghỉ việc thì cần báo trước bao lâu?")).toBeVisible();
   await expect(page.getByText("Cần tờ khai đăng ký kết hôn")).toHaveCount(0);
   await page.goForward();
   await expect(page.getByText("Cần tờ khai đăng ký kết hôn")).toBeVisible();
@@ -277,4 +289,47 @@ test("below 1024px the history is a drawer that closes on selection", async ({
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   await expect(page).toHaveURL(/\?c=50000000-0000-4000-8000-000000000003$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
+
+test("a stored answer shows its replay line; a newer corpus offers a re-ask that keeps the old answer", async ({
+  context,
+  page,
+  request,
+}) => {
+  await reset(request, "corpus-newer");
+  await signInAs(context, "user");
+  await page.goto(`/?c=${STORED}`);
+  await expect(
+    page.getByText("Trả lời ngày 02/11/2026 · dữ liệu đến 01/10/2026"),
+  ).toBeVisible();
+  await expectNoSeriousAxe(page);
+
+  const asked: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith("/v1/ask")) asked.push(r.postData() ?? "");
+  });
+  await page.getByRole("button", { name: "Hỏi lại với dữ liệu mới" }).click();
+  await expect(page.getByRole("article")).toHaveCount(2);
+  expect(asked).toHaveLength(1);
+  expect(JSON.parse(asked[0]!)).toMatchObject({
+    question: "Tôi muốn nghỉ việc thì cần báo trước bao lâu?",
+    domain: null,
+    conversation_id: STORED,
+  });
+  // Both the old answer and the new one are on screen.
+  await expect(
+    page.getByText("Người lao động phải báo trước theo loại hợp đồng."),
+  ).toBeVisible();
+});
+
+test("the current corpus offers no re-ask", async ({ context, page, request }) => {
+  await reset(request);
+  await signInAs(context, "user");
+  await page.goto(`/?c=${STORED}`);
+  await expect(
+    page.getByText("Trả lời ngày 02/11/2026 · dữ liệu đến 01/10/2026"),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Hỏi lại với dữ liệu mới" }),
+  ).toHaveCount(0);
 });

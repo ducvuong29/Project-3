@@ -8,12 +8,14 @@ import { Toaster } from "sonner";
 import { PermissionNotice } from "@/components/admin/permission-notice";
 import { AskAnnouncer } from "@/components/citizen/ask-announcer";
 import { AnswerCard } from "@/components/citizen/answer-card";
+import { ConversationHeading } from "@/components/citizen/conversation-heading";
+import { DomainFilter } from "@/components/citizen/domain-filter";
 import { EmptyState } from "@/components/citizen/empty-state";
 import { FailureTurn } from "@/components/citizen/failure-turn";
 import { HistoryDrawer } from "@/components/citizen/history-drawer";
 import { HistoryNav } from "@/components/citizen/history-nav";
 import { LegendDialog } from "@/components/citizen/legend-dialog";
-import { PageHeader } from "@/components/citizen/page-header";
+import { Brand, PageHeader } from "@/components/citizen/page-header";
 import { PlainTurn } from "@/components/citizen/plain-turn";
 import { ReopenNotice } from "@/components/citizen/reopen-notice";
 import { QuestionComposer } from "@/components/citizen/question-composer";
@@ -47,17 +49,18 @@ type CitizenHomeProps = {
 };
 
 // Guests and < 1024px: one column, each child caps itself. Signed in at
-// >= 1024px: history rail | conversation, plus the source column (>= 1280px)
-// only while a citation is open. The columns follow DESIGN.md: rail 280,
-// conversation >= 512, source 380-520.
+// >= 1024px the history rail is a full-height column beside this body (see the
+// shell in CitizenHome); the body holds the conversation and, from 1280px
+// while a citation is open, the source column (conversation >= 512, source
+// 380-520, DESIGN.md).
 function bodyClass(signedIn: boolean, withSource: boolean): string {
   const base = "flex flex-1 flex-col";
   if (!signedIn) return base;
-  const grid =
-    "min-[1024px]:mx-auto min-[1024px]:grid min-[1024px]:w-full min-[1024px]:max-w-content min-[1024px]:grid-cols-[var(--spacing-history-rail)_minmax(0,1fr)] min-[1024px]:gap-x-6 min-[1024px]:px-6";
+  const frame =
+    "min-[1024px]:mx-auto min-[1024px]:w-full min-[1024px]:max-w-content min-[1024px]:px-6";
   return withSource
-    ? `${base} ${grid} min-[1280px]:grid-cols-[var(--spacing-history-rail)_minmax(var(--spacing-qa-min),1fr)_minmax(var(--spacing-source-panel-min),var(--spacing-source-panel-max))]`
-    : `${base} ${grid}`;
+    ? `${base} ${frame} min-[1280px]:grid min-[1280px]:grid-cols-[minmax(var(--spacing-qa-min),1fr)_minmax(var(--spacing-source-panel-min),var(--spacing-source-panel-max))] min-[1280px]:gap-x-6`
+    : `${base} ${frame}`;
 }
 
 export function CitizenHome({
@@ -123,6 +126,20 @@ export function CitizenHome({
   const activeId = ask.conversationId ?? loadId;
   const list = useConversationList(signedIn);
   const refreshList = list.refresh;
+
+  // Inside a conversation the h1 and the tab title are its first question.
+  const firstQuestion = ask.turns.find((turn) => turn.kind === "user");
+  const conversationTitle = firstQuestion
+    ? firstQuestion.text.replace(/\s+/g, " ").trim()
+    : null;
+  useEffect(() => {
+    if (!conversationTitle) return;
+    const previous = document.title;
+    document.title = CITIZEN_HOME.documentTitle(conversationTitle);
+    return () => {
+      document.title = previous;
+    };
+  }, [conversationTitle]);
 
   // The URL follows the active conversation so a reload reopens it. Native
   // replaceState syncs with the Next router and neither scrolls nor re-renders
@@ -372,6 +389,19 @@ export function CitizenHome({
     ask.retry(() => setRetryOpened((count) => count + 1));
   }
 
+  // Re-ask on a stale stored answer: the stored question runs again as a new turn of
+  // this conversation (the old answer stays). The stored domain is not kept, so
+  // it searches all domains.
+  function handleReask(questionText: string) {
+    if (reopening) return;
+    if (ask.busy) {
+      ask.announceBusy();
+      return;
+    }
+    if (loadId !== null) setLoadId(null);
+    ask.submit(questionText, null, () => {});
+  }
+
   const navProps = {
     list: list.state,
     activeId,
@@ -385,6 +415,27 @@ export function CitizenHome({
     },
   };
 
+  const composer = (
+    <QuestionComposer
+      signedIn={signedIn}
+      filter={
+        <DomainFilter
+          domains={domains}
+          selected={domain}
+          onChange={setDomain}
+        />
+      }
+      showDataNotice={!inThread}
+      value={question}
+      onChange={setQuestion}
+      onGuestIntent={() => startGuestIntent("")}
+      onSubmit={handleSubmit}
+      busy={ask.busy || reopening}
+      error={ask.status}
+      textareaRef={textareaRef}
+    />
+  );
+
   return (
     <div className="flex min-h-svh flex-col">
       <a
@@ -393,123 +444,121 @@ export function CitizenHome({
       >
         {CITIZEN_HOME.skipLink}
       </a>
-      <PageHeader
-        signedIn={signedIn}
-        domains={domains}
-        domain={domain}
-        onDomainChange={setDomain}
-        onHelp={openHelp}
-        onOpenHistory={(trigger) => {
-          setDrawerTrigger(trigger);
-          setDrawerOpen(true);
-        }}
-      />
-      <div className={bodyClass(signedIn, showColumn)}>
+      <div className="flex flex-1 flex-col min-[1024px]:flex-row">
         {signedIn ? (
-          <div className="hidden min-[1024px]:block">
-            <div className="sticky top-0 flex h-full max-h-[calc(100svh-var(--header-h))] min-h-0 flex-col py-6">
-              <div className="flex min-h-0 flex-1 flex-col rounded-2xl border border-border bg-surface p-4">
-                <HistoryNav {...navProps} />
-              </div>
+          <div className="sticky top-0 hidden h-svh w-history-rail shrink-0 flex-col border-r border-border bg-surface min-[1024px]:flex">
+            <Brand className="flex flex-col px-4 pt-5 pb-4" />
+            <div className="flex min-h-0 flex-1 flex-col px-4 pb-4">
+              <HistoryNav {...navProps} />
             </div>
           </div>
         ) : null}
         <div className="flex min-w-0 flex-1 flex-col">
-          <main
-            id="main"
-            tabIndex={-1}
-            className={`mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6 md:px-6 ${
-              signedIn ? "min-[1024px]:px-0" : ""
-            }`}
-          >
-            {forbidden ? <PermissionNotice /> : null}
-            {!inThread ? (
-              <EmptyState forbidden={forbidden} onSample={handleSample} />
-            ) : (
-              <section className="flex flex-col gap-4">
-                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                  <h1
-                    ref={headingRef}
-                    className="text-display text-foreground"
-                    tabIndex={-1}
-                  >
-                    {CITIZEN_HOME.heading}
-                  </h1>
-                  {signedIn ? (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      // At >= 1024px the rail owns this action.
-                      className="min-h-touch-target shrink-0 min-[1024px]:hidden"
-                      onClick={handleNewConversation}
-                    >
-                      <SquarePen aria-hidden="true" />
-                      {CITIZEN_HISTORY.newConversation}
-                    </Button>
-                  ) : null}
-                </div>
-                {reopen.state.status === "ready" && reopen.state.truncated ? (
-                  <p className="text-caption text-muted-foreground">
-                    {CITIZEN_HISTORY.truncated}
-                  </p>
-                ) : null}
-                {reopening || reopenFailed ? (
-                  <ReopenNotice
-                    state={reopen.state}
-                    onRetry={reopen.retry}
-                    onNew={handleNewConversation}
-                  />
-                ) : null}
-                <div className="flex flex-col gap-4">
-                  {ask.turns.map((turn, index) => (
-                    <div key={turn.id} data-turn-id={turn.id}>
-                      {turn.kind === "user" ? (
-                        <UserBubble text={turn.text} />
-                      ) : turn.kind === "answer" ? (
-                        <AnswerCard
-                          turnId={turn.id}
-                          data={turn}
-                          onHelp={openHelp}
-                          source={sourceBinding}
-                        />
-                      ) : turn.kind === "text" ? (
-                        <PlainTurn text={turn.text} />
-                      ) : (
-                        <FailureTurn
-                          cause={turn.cause}
-                          canRetry={index === ask.turns.length - 1}
-                          busy={ask.busy}
-                          restored={turn.restored}
-                          onRetry={handleRetry}
-                        />
-                      )}
-                    </div>
-                  ))}
-                  {ask.busy ? (
-                    <StepProgress phase={ask.phase} retrieved={ask.retrieved} />
-                  ) : null}
-                </div>
-              </section>
-            )}
-          </main>
-          <QuestionComposer
+          <PageHeader
             signedIn={signedIn}
-            value={question}
-            onChange={setQuestion}
-            onGuestIntent={() => startGuestIntent("")}
-            onSubmit={handleSubmit}
-            busy={ask.busy || reopening}
-            error={ask.status}
-            textareaRef={textareaRef}
+            domains={domains}
+            onHelp={openHelp}
+            onOpenHistory={(trigger) => {
+              setDrawerTrigger(trigger);
+              setDrawerOpen(true);
+            }}
           />
+          <div className={bodyClass(signedIn, showColumn)}>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <main
+                id="main"
+                tabIndex={-1}
+                className={`mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6 md:px-6 ${
+                  signedIn ? "min-[1024px]:px-0" : ""
+                }`}
+              >
+                {forbidden ? <PermissionNotice /> : null}
+                {!inThread ? (
+                  <EmptyState forbidden={forbidden} onSample={handleSample} />
+                ) : (
+                  <section className="flex flex-col gap-4">
+                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+                      <ConversationHeading headingRef={headingRef}>
+                        {conversationTitle ??
+                          (reopening
+                            ? CITIZEN_HISTORY.loading
+                            : CITIZEN_HOME.heading)}
+                      </ConversationHeading>
+                      {signedIn ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          // At >= 1024px the rail owns this action.
+                          className="min-h-touch-target shrink-0 min-[1024px]:hidden"
+                          onClick={handleNewConversation}
+                        >
+                          <SquarePen aria-hidden="true" />
+                          {CITIZEN_HISTORY.newConversation}
+                        </Button>
+                      ) : null}
+                    </div>
+                    {reopen.state.status === "ready" && reopen.state.truncated ? (
+                      <p className="text-caption text-muted-foreground">
+                        {CITIZEN_HISTORY.truncated}
+                      </p>
+                    ) : null}
+                    {reopening || reopenFailed ? (
+                      <ReopenNotice
+                        state={reopen.state}
+                        onRetry={reopen.retry}
+                        onNew={handleNewConversation}
+                      />
+                    ) : null}
+                    <div className="flex flex-col gap-4">
+                      {ask.turns.map((turn, index) => (
+                        <div key={turn.id} data-turn-id={turn.id}>
+                          {turn.kind === "user" ? (
+                            <UserBubble text={turn.text} />
+                          ) : turn.kind === "answer" ? (
+                            <AnswerCard
+                              turnId={turn.id}
+                              data={turn}
+                              onHelp={openHelp}
+                              source={sourceBinding}
+                              reask={{
+                                currentCorpusAsOf: domains.corpusAsOf,
+                                onReask: handleReask,
+                              }}
+                            />
+                          ) : turn.kind === "text" ? (
+                            <PlainTurn text={turn.text} />
+                          ) : (
+                            <FailureTurn
+                              cause={turn.cause}
+                              canRetry={index === ask.turns.length - 1}
+                              busy={ask.busy}
+                              restored={turn.restored}
+                              onRetry={handleRetry}
+                            />
+                          )}
+                        </div>
+                      ))}
+                      {ask.busy ? (
+                        <StepProgress
+                          phase={ask.phase}
+                          retrieved={ask.retrieved}
+                        />
+                      ) : null}
+                    </div>
+                  </section>
+                )}
+              </main>
+              {composer}
+            </div>
+            {showColumn ? (
+              <SourceColumn
+                citation={source.citation}
+                selection={selection}
+                onClose={closeSourceColumn}
+              />
+            ) : null}
+          </div>
         </div>
-        {showColumn ? (
-          <SourceColumn
-            citation={source.citation}
-            selection={selection}
-            onClose={closeSourceColumn}
-          />
-        ) : null}
       </div>
       {signedIn ? (
         <>

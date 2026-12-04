@@ -78,13 +78,15 @@ export function DomainFilter({
     buttons[next]?.focus();
   }
 
+  // A compact row above the composer input: the filter scopes the next
+  // question. Mobile scrolls sideways; from md the chips wrap.
   return (
-    <div className="mt-2 md:mt-3">
-      <p className="text-caption text-muted-foreground max-md:sr-only">
+    <div className="flex items-baseline gap-3">
+      <p className="shrink-0 text-caption text-muted-foreground max-md:sr-only">
         {CITIZEN_DOMAINS.overline}
       </p>
       {domains.status === "error" ? (
-        <div className="mt-1 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <p className="text-body-sm text-muted-foreground">
             {CITIZEN_HEADER.domainsError}
           </p>
@@ -101,7 +103,7 @@ export function DomainFilter({
         <div
           role="group"
           aria-label={CITIZEN_DOMAINS.groupLabel}
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:mx-0 md:mt-1 md:flex-wrap md:overflow-visible md:px-0 md:py-0"
+          className="-mx-4 flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:py-0"
           onKeyDown={handleKeyDown}
         >
           <FilterChip
@@ -119,7 +121,7 @@ export function DomainFilter({
           ))}
         </div>
       ) : (
-        <Skeleton className="mt-1 h-11 w-24" />
+        <Skeleton className="h-11 w-24" />
       )}
     </div>
   );

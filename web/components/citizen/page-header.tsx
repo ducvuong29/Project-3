@@ -4,7 +4,6 @@ import { Menu } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { AvatarMenu } from "@/components/citizen/avatar-menu";
-import { DomainFilter } from "@/components/citizen/domain-filter";
 import { Button } from "@/components/ui/button";
 import type { DomainsState } from "@/lib/citizen/domains";
 import {
@@ -16,20 +15,30 @@ import {
 type PageHeaderProps = {
   signedIn: boolean;
   domains: DomainsState;
-  domain: string | null;
-  onDomainChange: (value: string | null) => void;
   onHelp: (trigger: HTMLElement) => void;
   // Opens the history drawer (signed in, below 1024px).
   onOpenHistory: (trigger: HTMLElement) => void;
 };
 
-// The header frame matches the page body's (citizen-home.tsx): same max width
-// and gutters, so the brand and the first column share one left edge.
+// Brand and tagline: inline in the header, stacked at the top of the rail.
+export function Brand({ className }: { className: string }) {
+  return (
+    <div className={className}>
+      <p className="text-title text-foreground">{CITIZEN_HEADER.brand}</p>
+      <p className="text-caption text-subtle-foreground max-compact-header-max:hidden">
+        {CITIZEN_HEADER.tagline}
+      </p>
+    </div>
+  );
+}
+
+// A slim bar. The header frame matches the page body's (citizen-home.tsx): same
+// max width and gutters, so the bar and the first column share one left edge.
+// Signed in at >= 1024px the brand lives in the rail, so the bar keeps only the
+// data date, help and the account menu.
 export function PageHeader({
   signedIn,
   domains,
-  domain,
-  onDomainChange,
   onHelp,
   onOpenHistory,
 }: PageHeaderProps) {
@@ -57,7 +66,7 @@ export function PageHeader({
   return (
     <header
       ref={headerRef}
-      className="border-b border-border bg-surface py-2 md:py-4"
+      className="border-b border-border bg-surface py-2 md:py-3"
     >
       <div
         className={`mx-auto w-full max-w-reading px-4 md:px-6 ${
@@ -79,14 +88,11 @@ export function PageHeader({
             </Button>
           ) : null}
           <div className="min-w-0 flex-1 md:flex md:items-baseline md:gap-x-4">
-            <div className="flex flex-wrap items-baseline gap-x-4">
-              <p className="text-title text-foreground">
-                {CITIZEN_HEADER.brand}
-              </p>
-              <p className="text-caption text-subtle-foreground max-compact-header-max:hidden">
-                {CITIZEN_HEADER.tagline}
-              </p>
-            </div>
+            <Brand
+              className={`flex flex-wrap items-baseline gap-x-4 ${
+                signedIn ? "min-[1024px]:hidden" : ""
+              }`}
+            />
             {date ? (
               <p className="text-caption text-muted-foreground md:ml-auto">
                 {CITIZEN_HEADER.dataDate(date)}
@@ -108,11 +114,6 @@ export function PageHeader({
             {signedIn ? <AvatarMenu /> : null}
           </div>
         </div>
-        <DomainFilter
-          domains={domains}
-          selected={domain}
-          onChange={onDomainChange}
-        />
       </div>
     </header>
   );

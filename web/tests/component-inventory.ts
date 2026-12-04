@@ -46,8 +46,10 @@ export const INVENTORY: Record<string, InventoryEntry> = {
   "version-note": {
     notBuilt: "FR-18 explicit-signal path and Version Note pre-cut (owner 2026-10-22)",
   },
-  // Lives in the header row of page-header.
-  "data-freshness-line": { files: [`${C}page-header.tsx`] },
+  // The global date lives in the top bar (page-header); the old-answer line in replay-line.
+  "data-freshness-line": {
+    files: [`${C}page-header.tsx`, `${C}replay-line.tsx`],
+  },
   // Restored 2026-12-02 (story 3.15); the drawer reuses the same list.
   "history-rail": {
     files: [`${C}history-nav.tsx`, `${C}history-drawer.tsx`],

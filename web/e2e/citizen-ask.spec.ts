@@ -71,7 +71,9 @@ for (const width of [320, 1280]) {
 
     // The turn opens, the composer clears and keeps focus, and the wait block
     // shows only the two phase strings.
-    await expect(page.getByText(QUESTION, { exact: true })).toBeVisible();
+    await expect(
+      page.locator("main p").getByText(QUESTION, { exact: true }),
+    ).toBeVisible();
     await expect(textarea).toHaveValue("");
     await expect(textarea).toBeFocused();
     const wait = page.getByRole("status").filter({ hasText: "Đang tra cứu" });
@@ -188,7 +190,8 @@ for (const width of [320, 1280]) {
 
     await expect(page.getByText(FINAL_TEXT)).toBeVisible();
     await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
-    await expect(page.locator("main").getByText(QUESTION, { exact: true })).toHaveCount(1);
+    // The h1 repeats the first question; the bubble is the <p>.
+    await expect(page.locator("main p").getByText(QUESTION, { exact: true })).toHaveCount(1);
     await expect(textarea).toHaveValue("Bản nháp giữ nguyên");
     await expect(textarea).toBeFocused();
     await expectNoHorizontalScroll(page);
@@ -450,7 +453,7 @@ test("a breakpoint change closes the open dialog without moving focus", async ({
   await expect(chip).toHaveAttribute("aria-pressed", "true");
 });
 
-test("desktop has no source column until a citation opens, and aligns header and rail", async ({
+test("desktop has no source column until a citation opens, and the rail is a full-height flush column", async ({
   context,
   page,
   request,
@@ -463,11 +466,26 @@ test("desktop has no source column until a citation opens, and aligns header and
   const aside = page.getByRole("complementary", { name: "Nguồn được trích" });
   await expect(aside).toHaveCount(0);
   const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
-  const brand = await page.getByText("Căn Cứ", { exact: true }).boundingBox();
-  // The nav sits in a bordered card; the card is the 280px column.
-  const rail = await nav.locator("xpath=..").boundingBox();
-  expect(Math.abs(rail!.width - 280)).toBeLessThanOrEqual(1);
-  expect(Math.abs(brand!.x - rail!.x)).toBeLessThanOrEqual(1);
+  // The brand sits at the top of the rail (its second visible-text twin is
+  // hidden in the top bar); the rail is a flush 280px column, full height.
+  const brand = page.getByText("Căn Cứ", { exact: true }).locator("visible=true");
+  await expect(brand).toHaveCount(1);
+  const rail = (await nav.locator("xpath=../..").boundingBox())!;
+  expect(Math.abs(rail.width - 280)).toBeLessThanOrEqual(1);
+  expect(rail.x).toBe(0);
+  expect(rail.y).toBe(0);
+  expect(Math.abs(rail.height - 900)).toBeLessThanOrEqual(1);
+  expect(
+    await nav
+      .locator("xpath=../..")
+      .evaluate((node) => getComputedStyle(node).borderRightWidth),
+  ).toBe("1px");
+  const brandBox = (await brand.boundingBox())!;
+  expect(brandBox.y).toBeLessThan(rail.y + 48);
+  // The slim top bar starts where the rail ends and holds no brand or filter.
+  const bar = (await page.getByRole("banner").boundingBox())!;
+  expect(Math.abs(bar.x - 280)).toBeLessThanOrEqual(1);
+  expect(bar.height).toBeLessThan(80);
 
   await page.getByLabel("Câu hỏi của bạn").fill(QUESTION);
   await page.keyboard.press("Enter");
@@ -516,4 +534,44 @@ test("a new answer scrolls into view and focus stays in the composer", async ({
     })
     .toBe(true);
   await expect(textarea).toBeFocused();
+});
+
+test("composer chrome: filter above the input, one disclaimer line, data notice only while empty", async ({
+  context,
+  page,
+  request,
+}) => {
+  await reset(request);
+  await signInAs(context, "user");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+
+  const textarea = page.getByLabel("Câu hỏi của bạn");
+  const group = page.getByRole("group", { name: "Lĩnh vực pháp luật" });
+  await expect(group).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("group")).toHaveCount(0);
+  const groupBox = (await group.boundingBox())!;
+  const inputBox = (await textarea.boundingBox())!;
+  expect(groupBox.y + groupBox.height).toBeLessThanOrEqual(inputBox.y);
+
+  const notice = page.getByText(/^Câu hỏi được xử lý qua một số dịch vụ bên thứ ba/);
+  const disclaimer = page.getByText("Thông tin pháp luật, không phải tư vấn pháp lý.");
+  // Visible once on the empty conversation; the hint line is not on screen.
+  await expect(notice.locator("visible=true")).toHaveCount(1);
+  const hint = await page
+    .locator("#citizen-question-hint")
+    .evaluate((node) => node.getBoundingClientRect().width);
+  expect(hint).toBeLessThanOrEqual(1);
+  await expect(textarea).toHaveAccessibleDescription(
+    "Enter để gửi, Shift+Enter để xuống dòng",
+  );
+
+  await textarea.fill(QUESTION);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("article")).toBeVisible();
+  await expect(notice.locator("visible=true")).toHaveCount(0);
+  // The composer is now filter + input + one disclaimer line.
+  const composer = (await textarea.locator("xpath=ancestor::div[contains(@class,'sticky')][1]").boundingBox())!;
+  expect(composer.height).toBeLessThan(160);
+  await expect(disclaimer.locator("visible=true").last()).toBeVisible();
 });

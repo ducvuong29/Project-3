@@ -177,9 +177,14 @@ describe("reopening a conversation", () => {
       return { items: [USER, ANSWER], has_more: false, next_cursor: null };
     });
     renderHome();
-    expect(await screen.findByText(CITIZEN_HISTORY.loading)).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: CITIZEN_HISTORY.loading,
+      }),
+    ).toBeInTheDocument();
     release();
-    expect(await screen.findByText(USER.content)).toBeInTheDocument();
+    expect(await screen.findByText(USER.content, { selector: "span" })).toBeInTheDocument();
     expect(screen.getByText("Phải báo trước theo loại hợp đồng.")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.queryByText(CITIZEN_HISTORY.loading)).toBeNull();
@@ -233,7 +238,7 @@ describe("reopening a conversation", () => {
     expect(await screen.findByText(CITIZEN_HISTORY.errorTitle)).toBeInTheDocument();
     fail = false;
     await userEvent.click(screen.getByRole("button", { name: CITIZEN_HISTORY.retry }));
-    expect(await screen.findByText(USER.content)).toBeInTheDocument();
+    expect(await screen.findByText(USER.content, { selector: "span" })).toBeInTheDocument();
   });
 
   it("sends to login when the session expired", async () => {
@@ -247,10 +252,10 @@ describe("reopening a conversation", () => {
   it("new conversation clears the thread and the URL and focuses the composer", async () => {
     stubApi(() => ({ items: [USER, ANSWER], has_more: false, next_cursor: null }));
     renderHome();
-    await screen.findByText(USER.content);
+    await screen.findByText(USER.content, { selector: "span" });
     await waitFor(() => expect(window.location.search).toBe(`?c=${CONVERSATION}`));
     await userEvent.click(threadNewButton()!);
-    expect(screen.queryByText(USER.content)).toBeNull();
+    expect(screen.queryByText(USER.content, { selector: "span" })).toBeNull();
     expect(window.location.search).toBe("");
     expect(screen.getByLabelText(CITIZEN_COMPOSER.label)).toHaveFocus();
     expect(threadNewButton()).toBeNull();
@@ -371,10 +376,10 @@ describe("history rail", () => {
   it("opens another conversation from stored messages without asking, and updates the URL", async () => {
     stubApi(bothConversations, LIST);
     renderHome();
-    await screen.findByText(USER.content);
+    await screen.findByText(USER.content, { selector: "span" });
     await userEvent.click(await within(rail()).findByRole("link", { name: /Đăng ký kết hôn/ }));
-    expect(await screen.findByText(OTHER_USER.content)).toBeInTheDocument();
-    expect(screen.queryByText(USER.content)).toBeNull();
+    expect(await screen.findByText(OTHER_USER.content, { selector: "span" })).toBeInTheDocument();
+    expect(screen.queryByText(USER.content, { selector: "span" })).toBeNull();
     expect(window.location.search).toBe(`?c=${OTHER}`);
     expect(
       within(rail()).getByRole("link", { name: /Đăng ký kết hôn/ }),
@@ -390,21 +395,21 @@ describe("history rail", () => {
   it("follows the browser back button to the earlier conversation", async () => {
     stubApi(bothConversations, LIST);
     renderHome();
-    await screen.findByText(USER.content);
+    await screen.findByText(USER.content, { selector: "span" });
     await userEvent.click(await within(rail()).findByRole("link", { name: /Đăng ký kết hôn/ }));
-    await screen.findByText(OTHER_USER.content);
+    await screen.findByText(OTHER_USER.content, { selector: "span" });
     window.history.replaceState(null, "", `/?c=${CONVERSATION}`);
     act(() => {
       window.dispatchEvent(new PopStateEvent("popstate"));
     });
-    expect(await screen.findByText(USER.content)).toBeInTheDocument();
-    expect(screen.queryByText(OTHER_USER.content)).toBeNull();
+    expect(await screen.findByText(USER.content, { selector: "span" })).toBeInTheDocument();
+    expect(screen.queryByText(OTHER_USER.content, { selector: "span" })).toBeNull();
   });
 
   it("deletes through the menu and confirm, and leaves the deleted open conversation", async () => {
     stubApi(bothConversations, LIST);
     renderHome();
-    await screen.findByText(USER.content);
+    await screen.findByText(USER.content, { selector: "span" });
     await userEvent.click(
       await within(rail()).findByRole("button", {
         name: CITIZEN_HISTORY.itemMenu("Nghỉ việc cần báo trước"),
@@ -428,7 +433,7 @@ describe("history rail", () => {
     await waitFor(() =>
       expect(within(rail()).queryByRole("link", { name: /Nghỉ việc/ })).toBeNull(),
     );
-    expect(screen.queryByText(USER.content)).toBeNull();
+    expect(screen.queryByText(USER.content, { selector: "span" })).toBeNull();
     expect(window.location.search).toBe("");
   });
 

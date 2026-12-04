@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
-import type { KeyboardEvent, RefObject } from "react";
+import type { KeyboardEvent, ReactNode, RefObject } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,6 +15,10 @@ import { CITIZEN_COMPOSER } from "@/lib/strings";
 
 type QuestionComposerProps = {
   signedIn: boolean;
+  // The domain filter: it scopes the next question, so it sits above the input.
+  filter: ReactNode;
+  // FR-23a notice under the input; only before the first question.
+  showDataNotice: boolean;
   value: string;
   onChange: (value: string) => void;
   onGuestIntent: () => void;
@@ -36,6 +40,8 @@ function SendIcon() {
 
 export function QuestionComposer({
   signedIn,
+  filter,
+  showDataNotice,
   value,
   onChange,
   onGuestIntent,
@@ -73,15 +79,7 @@ export function QuestionComposer({
       >
         {signedIn ? (
           <>
-            <p className="mb-2 text-caption text-muted-foreground md:mb-0">
-              {CITIZEN_COMPOSER.dataNotice}
-            </p>
-            <label
-              htmlFor="citizen-question"
-              className="sr-only text-label text-foreground md:not-sr-only md:mt-2 md:mb-1 md:block"
-            >
-              {CITIZEN_COMPOSER.label}
-            </label>
+            <div className="mb-2">{filter}</div>
             {error ? (
               <p
                 id="citizen-question-error"
@@ -92,6 +90,11 @@ export function QuestionComposer({
               </p>
             ) : null}
             <div className="flex items-end gap-2">
+              {/* The label is for assistive tech only: the placeholder and the
+                  send button state the purpose (WCAG 3.3.2 via the name). */}
+              <label htmlFor="citizen-question" className="sr-only">
+                {CITIZEN_COMPOSER.label}
+              </label>
               {/* No maxLength: paste must be NFC-normalized before clamping. */}
               <textarea
                 id="citizen-question"
@@ -121,28 +124,29 @@ export function QuestionComposer({
                 </Button>
               ) : null}
             </div>
-            <div className="mt-1 flex items-start justify-between gap-4">
+            <p id="citizen-question-hint" className="sr-only">
+              {CITIZEN_COMPOSER.hint}
+            </p>
+            {showCounter ? (
               <p
-                id="citizen-question-hint"
-                className="hidden text-caption text-muted-foreground md:block"
+                id="citizen-question-counter"
+                className="mt-1 text-right text-caption text-muted-foreground"
               >
-                {CITIZEN_COMPOSER.hint}
+                {CITIZEN_COMPOSER.counter(length)}
               </p>
-              {showCounter ? (
-                <p
-                  id="citizen-question-counter"
-                  className="ml-auto text-caption text-muted-foreground"
-                >
-                  {CITIZEN_COMPOSER.counter(length)}
-                </p>
-              ) : null}
-            </div>
-            <p className="mt-1 hidden text-caption text-muted-foreground md:block">
+            ) : null}
+            {showDataNotice ? (
+              <p className="mt-2 text-caption text-muted-foreground">
+                {CITIZEN_COMPOSER.dataNotice}
+              </p>
+            ) : null}
+            <p className="mt-1 text-caption text-muted-foreground">
               {CITIZEN_COMPOSER.disclaimer}
             </p>
           </>
         ) : (
           <>
+            <div className="mb-2">{filter}</div>
             <div className="flex items-stretch gap-2">
               <Button
                 type="button"

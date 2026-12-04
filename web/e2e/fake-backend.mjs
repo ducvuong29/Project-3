@@ -160,7 +160,8 @@ function reset(nextScenario) {
       title: SECOND_TITLE,
       created_at: "2026-10-20T08:00:00Z",
       updated_at: "2026-10-20T08:00:10Z",
-      last_answer_status: "partial",
+      // Matches its stored answer (storedAnswer: answer_status "fully").
+      last_answer_status: "fully",
     });
   }
   pdfHits = 0;
@@ -493,7 +494,11 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === "GET" && path === "/v1/domains") {
-      return send(res, 200, { domains: DOMAINS, corpus_as_of: "2026-10-01" });
+      // "corpus-newer": the corpus was rebuilt after the stored answers (3.15b).
+      return send(res, 200, {
+        domains: DOMAINS,
+        corpus_as_of: scenario === "corpus-newer" ? "2026-11-15" : "2026-10-01",
+      });
     }
 
     if (req.method === "GET" && path.startsWith("/v1/articles/")) {

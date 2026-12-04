@@ -109,7 +109,7 @@ describe("small talk in the thread", () => {
     send(textarea, "Bạn là ai?");
 
     expect(await screen.findByText(SMALL_TALK.identity)).toBeInTheDocument();
-    expect(screen.getByText("Bạn là ai?")).toBeInTheDocument();
+    expect(screen.getByText("Bạn là ai?", { selector: "span" })).toBeInTheDocument();
     expect(textarea.value).toBe("");
     expect(fetchMock).not.toHaveBeenCalled();
   });

@@ -380,7 +380,7 @@ describe("signed-in ask", () => {
     fireEvent.change(textarea, { target: { value: "Câu hỏi mới" } });
     await open(stream.response);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi ban đầu")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi ban đầu", { selector: "span" })).toBeInTheDocument(),
     );
     expect(textarea).toHaveValue("Câu hỏi mới");
   });
@@ -426,7 +426,7 @@ describe("signed-in ask", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     await open(stream.response);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi", { selector: "span" })).toBeInTheDocument(),
     );
 
     await stream.push(
@@ -465,7 +465,7 @@ describe("signed-in ask", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     await open(stream.response);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi", { selector: "span" })).toBeInTheDocument(),
     );
 
     await stream.push(frame("clarify", 2, { question_vi: CLARIFY_QUESTION }));
@@ -668,7 +668,7 @@ describe("signed-in ask", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     await open(stream.response);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi", { selector: "span" })).toBeInTheDocument(),
     );
     await stream.push(frame("meta", 1));
 
@@ -703,7 +703,7 @@ describe("signed-in ask", () => {
 
     await open(stream.response);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi", { selector: "span" })).toBeInTheDocument(),
     );
 
     unmount();
@@ -743,7 +743,7 @@ describe("signed-in ask", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     await open(stream.response);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi", { selector: "span" })).toBeInTheDocument(),
     );
 
     await stream.push(
@@ -775,7 +775,7 @@ describe("signed-in ask", () => {
     fireEvent.change(textarea, { target: { value: "Câu hỏi một" } });
     submitWithKeyboard(textarea);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi một")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi một", { selector: "span" })).toBeInTheDocument(),
     );
     await first.push(frame("status", 1, { step: "check" }));
     await first.push(frame("retrieved", 2, { articles: [RETRIEVED] }));
@@ -789,7 +789,7 @@ describe("signed-in ask", () => {
     await user.click(screen.getByRole("button", { name: "Đất đai" }));
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(screen.getByText("Câu hỏi một")).toBeInTheDocument();
+    expect(screen.getByText("Câu hỏi một", { selector: "span" })).toBeInTheDocument();
     expect(screen.getByText(FINAL_TRUST.text)).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Đất đai" }),
@@ -859,11 +859,11 @@ describe("signed-in ask", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     await open(stream.response);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi", { selector: "span" })).toBeInTheDocument(),
     );
     await stream.push(frame("retrieved", 2, { articles: [RETRIEVED] }));
 
-    const bubble = screen.getByText("Câu hỏi").closest("p");
+    const bubble = screen.getByText("Câu hỏi", { selector: "span" }).closest("p");
     expect(bubble?.parentElement).toHaveClass("justify-end");
     expect(bubble).toHaveClass(
       "max-w-[85%]",
@@ -942,7 +942,7 @@ describe("answer card terminal", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     await open(stream.response);
     await waitFor(() =>
-      expect(screen.getByText("Câu hỏi")).toBeInTheDocument(),
+      expect(screen.getByText("Câu hỏi", { selector: "span" })).toBeInTheDocument(),
     );
     await stream.push(frame("claim", 2, claimBody("Ý một.")));
     await stream.push(frame("final", 3, finalBody));

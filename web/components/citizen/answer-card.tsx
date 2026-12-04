@@ -4,6 +4,7 @@ import { CorpusDisclosure } from "@/components/citizen/corpus-disclosure";
 import { ExceptionCallout } from "@/components/citizen/exception-callout";
 import { GapBlock } from "@/components/citizen/gap-block";
 import { InterpretationBox } from "@/components/citizen/interpretation-box";
+import { ReplayLine, type ReaskBinding } from "@/components/citizen/replay-line";
 import { TrustLabel } from "@/components/citizen/trust-label";
 import {
   groupRuns,
@@ -19,10 +20,18 @@ type AnswerCardProps = {
   data: AnswerData;
   onHelp: (trigger: HTMLElement) => void;
   source: SourceBinding;
+  // Only used by answers loaded from history (data.replay).
+  reask?: ReaskBinding;
 };
 
-export function AnswerCard({ turnId, data, onHelp, source }: AnswerCardProps) {
-  const { variant, label, text, claims, gaps, parts, final } = data;
+export function AnswerCard({
+  turnId,
+  data,
+  onHelp,
+  source,
+  reask,
+}: AnswerCardProps) {
+  const { variant, label, text, claims, gaps, parts, final, replay } = data;
   const headingId = `answer-${turnId}-label`;
   const answerClaims = claims.filter((claim) => claim.kind !== "exception");
   const exceptionClaims = claims.filter((claim) => claim.kind === "exception");
@@ -35,6 +44,7 @@ export function AnswerCard({ turnId, data, onHelp, source }: AnswerCardProps) {
 
   return (
     <div className="flex flex-col gap-2">
+      {replay && reask ? <ReplayLine replay={replay} reask={reask} /> : null}
       {line ? <AnswerStatusLine text={line} /> : null}
       <article
         aria-labelledby={headingId}

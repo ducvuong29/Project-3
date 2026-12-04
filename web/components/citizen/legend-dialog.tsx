@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { LegendRows } from "@/components/citizen/trust-legend";
 import { Button } from "@/components/ui/button";
 import { useOverlayBack } from "@/lib/citizen/use-overlay-back";
-import { ANSWER_CARD, TRUST_LEGEND } from "@/lib/strings";
+import { ANSWER_CARD, CITIZEN_COMPOSER, TRUST_LEGEND } from "@/lib/strings";
 
 type LegendDialogProps = {
   open: boolean;
@@ -86,6 +86,12 @@ export function LegendDialog({
           ))}
         </ul>
       </details>
+      <h3 className="mt-3 text-label text-foreground">
+        {TRUST_LEGEND.dataHeading}
+      </h3>
+      <p className="mt-1 text-body-sm text-muted-foreground">
+        {CITIZEN_COMPOSER.dataNotice}
+      </p>
       <div className="mt-5 flex justify-end">
         <Button
           type="button"

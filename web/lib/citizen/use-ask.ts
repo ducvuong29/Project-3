@@ -21,6 +21,15 @@ import {
 } from "@/lib/citizen/answer";
 import { CITIZEN_ASK } from "@/lib/strings";
 
+// What a stored answer remembers about its own run (story 3.15b); live answers
+// have none.
+export type AnswerReplay = {
+  // The question this answer replied to, for "Hỏi lại với dữ liệu mới".
+  question: string;
+  answeredAt: string;
+  corpusAsOf: string | null;
+};
+
 export type AnswerData = {
   variant: TrustVariant;
   label: string;
@@ -28,6 +37,7 @@ export type AnswerData = {
   claims: DisplayClaim[];
   gaps: DisplayGap[];
   parts: AskEventParts["parts"];
+  replay?: AnswerReplay;
   // The terminal fields the card reads; a stored message has no more than this.
   final: Pick<
     AskEventFinal,

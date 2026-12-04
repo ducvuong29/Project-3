@@ -215,9 +215,11 @@ export const CITIZEN_HOME = {
   subline:
     "Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra.",
   scope:
-    "Mình chỉ tìm trong các văn bản thuộc những lĩnh vực ở thanh phía trên. Không chắc câu hỏi thuộc lĩnh vực nào thì để Tất cả. Muốn biết mình giúp được gì, cứ hỏi “Bạn giúp được gì?”.",
+    "Mình chỉ tìm trong các văn bản thuộc những lĩnh vực ở hàng chọn phía trên ô nhập câu hỏi. Không chắc câu hỏi thuộc lĩnh vực nào thì để Tất cả. Muốn biết mình giúp được gì, cứ hỏi “Bạn giúp được gì?”.",
   samplesLabel: "Câu hỏi thường gặp",
   skipLink: "Bỏ qua điều hướng",
+  // Tab title inside a conversation: the first question, then the brand.
+  documentTitle: (title: string) => `${title} · ${CITIZEN_HEADER.brand}`,
 } as const;
 
 // EXPERIENCE.md 186-189, verbatim.
@@ -232,7 +234,7 @@ export const SAMPLE_QUESTIONS = [
 // browser without a legal search, so they state only stable facts about the
 // product and never legal content.
 const SMALL_TALK_DOMAINS_HINT =
-  "Chọn lĩnh vực ở thanh phía trên để chỉ tìm trong lĩnh vực đó; không chắc thì để Tất cả.";
+  "Chọn lĩnh vực ở hàng phía trên ô nhập câu hỏi để chỉ tìm trong lĩnh vực đó; không chắc thì để Tất cả.";
 
 export const SMALL_TALK = {
   greeting:
@@ -245,7 +247,7 @@ export const SMALL_TALK = {
   domains: (labels: readonly string[]) =>
     labels.length > 0
       ? `Mình đang tra cứu được các lĩnh vực: ${labels.join(", ")}. ${SMALL_TALK_DOMAINS_HINT}`
-      : `Danh sách lĩnh vực mình tra cứu được nằm ở thanh phía trên. ${SMALL_TALK_DOMAINS_HINT}`,
+      : `Danh sách lĩnh vực mình tra cứu được nằm ở hàng phía trên ô nhập câu hỏi. ${SMALL_TALK_DOMAINS_HINT}`,
   advice:
     "Câu trả lời của mình là thông tin pháp luật để tham khảo, không phải tư vấn pháp lý. Mỗi ý đều kèm điều luật và nhãn Đủ căn cứ, Một phần hoặc Không đủ căn cứ để bạn tự kiểm tra. Với việc quan trọng như kiện tụng, ký hợp đồng hay chia tài sản, hãy hỏi luật sư hoặc cơ quan có thẩm quyền.",
   howto:
@@ -264,9 +266,11 @@ export const CITIZEN_COMPOSER = {
   guestEntry: "Đăng nhập để đặt câu hỏi",
   sendLabel: "Gửi câu hỏi",
   counter: (count: number) => `${count}/2000`,
-  // FR-23a; inline and persistent above the composer while signed in.
+  // FR-23a; shown under the composer on an empty conversation and always in
+  // the label-help dialog.
   dataNotice:
     "Câu hỏi được xử lý qua một số dịch vụ bên thứ ba ngoài Việt Nam và được lưu lại để đánh giá chất lượng. Đừng nhập thông tin cá nhân của người khác.",
+  // Visually hidden; the textarea's accessible description.
   hint: "Enter để gửi, Shift+Enter để xuống dòng",
   disclaimer: "Thông tin pháp luật, không phải tư vấn pháp lý.",
 } as const;
@@ -322,12 +326,20 @@ export const CITIZEN_HISTORY = {
   loadMore: "Xem thêm",
   itemMenu: (title: string) => `Tùy chọn cho cuộc trò chuyện ${title}`,
   deleteItem: "Xóa cuộc trò chuyện",
+  // Story 3.15b: an answer loaded from history (EXPERIENCE "Opening an old
+  // conversation"). `dataDate` is the answer's own corpus_as_of, when stored.
+  replayLine: (answered: string, dataDate: string) =>
+    dataDate
+      ? `Trả lời ngày ${answered} · dữ liệu đến ${dataDate}`
+      : `Trả lời ngày ${answered}`,
+  reask: "Hỏi lại với dữ liệu mới",
 } as const;
 
 export const TRUST_LEGEND = {
   heading: "Cách đọc nhãn ở đầu mỗi câu trả lời",
   close: "Đóng",
   moreHeading: "Lưu ý thêm",
+  dataHeading: "Về câu hỏi bạn gửi",
   meaning:
     "Đủ căn cứ nghĩa là mọi ý trong câu trả lời đều có điều luật được trích làm căn cứ. Nhãn này không có nghĩa là câu trả lời đúng cho mọi trường hợp của bạn.",
   rows: [

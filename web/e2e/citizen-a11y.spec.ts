@@ -123,9 +123,8 @@ async function focusedZone(page: Page): Promise<Zone> {
     ) {
       return "composer";
     }
-    if (el.closest("header")) {
-      return el.closest('[role="group"]') ? "filters" : "header";
-    }
+    if (el.closest('[role="group"]')) return "filters";
+    if (el.closest("header")) return "header";
     if (el.closest("nav")) return "rail";
     if (el.closest("main")) return "conversation";
     return "other";
@@ -149,10 +148,11 @@ for (const width of WIDTHS) {
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
 
     if (width === 320) {
-      // The filter row is one scrollable line, not a clipped or wrapped block.
+      // The filter row (above the composer input) is one scrollable line, not
+      // a clipped or wrapped block.
       const header = await page.evaluate(() => {
-        const node = document.querySelector("header")!;
-        const group = node.querySelector('[role="group"]')!;
+        const group = document.querySelector('[role="group"]')!;
+        const node = group.closest<HTMLElement>("div.sticky")!;
         const tops = new Set(
           Array.from(group.children).map((child) =>
             Math.round(child.getBoundingClientRect().top),
@@ -431,7 +431,7 @@ test("skip link is the first stop and moves focus to main", async ({
   await expect(main).toHaveAttribute("tabindex", "-1");
 });
 
-test("tab order runs skip link, header, filters, rail, conversation, composer, source", async ({
+test("tab order runs skip link, rail, header, conversation, filters, composer, source", async ({
   context,
   page,
   request,
@@ -451,10 +451,10 @@ test("tab order runs skip link, header, filters, rail, conversation, composer, s
   }
   expect(zones).toEqual([
     "skip",
-    "header",
-    "filters",
     "rail",
+    "header",
     "conversation",
+    "filters",
     "composer",
     "source",
   ]);
