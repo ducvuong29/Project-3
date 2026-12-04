@@ -93,7 +93,10 @@ async function overflowing(page: Page) {
         out.push(`beyond viewport: ${label}`);
       }
       const clips = style.overflowX === "hidden" || style.overflowX === "clip";
-      if (clips && el.scrollWidth > el.clientWidth + 1) {
+      // An ellipsis is a deliberate truncation (the conversation title keeps
+      // its full text in the title attribute), not a silent clip.
+      const ellipsis = style.textOverflow === "ellipsis";
+      if (clips && !ellipsis && el.scrollWidth > el.clientWidth + 1) {
         out.push(`clipped: ${label}`);
       }
     }
