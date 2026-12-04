@@ -190,7 +190,7 @@ for (const width of [320, 1280]) {
 
     await expect(page.getByText(FINAL_TEXT)).toBeVisible();
     await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
-    // The h1 repeats the first question; the bubble is the <p>.
+    // The h1 (top bar) repeats the first question; the bubble is the <p>.
     await expect(page.locator("main p").getByText(QUESTION, { exact: true })).toHaveCount(1);
     await expect(textarea).toHaveValue("Bản nháp giữ nguyên");
     await expect(textarea).toBeFocused();

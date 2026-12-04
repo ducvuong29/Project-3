@@ -10,35 +10,37 @@ export type ReaskBinding = {
   onReask: (question: string) => void;
 };
 
-// Above an answer loaded from history: when it was given and how current its
-// data was, never today's date. The re-ask action appears only when the corpus
-// has moved on since; it starts a new turn and keeps the old answer.
-export function ReplayLine({
+// In the answer card's footer, for an answer loaded from history: when it was
+// given and how current its data was, never today's date.
+export function ReplayDate({ replay }: { replay: AnswerReplay }) {
+  return (
+    <p>
+      {CITIZEN_HISTORY.replayLine(
+        formatDateICT(replay.answeredAt),
+        replay.corpusAsOf ? formatDataDate(replay.corpusAsOf) : "",
+      )}
+    </p>
+  );
+}
+
+// Shown only when the corpus has moved on since the answer; it starts a new
+// turn and keeps the old answer.
+export function ReaskButton({
   replay,
   reask,
 }: {
   replay: AnswerReplay;
   reask: ReaskBinding;
 }) {
-  const stale = isStaleAnswer(replay.corpusAsOf, reask.currentCorpusAsOf);
+  if (!isStaleAnswer(replay.corpusAsOf, reask.currentCorpusAsOf)) return null;
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <p className="text-caption text-muted-foreground">
-        {CITIZEN_HISTORY.replayLine(
-          formatDateICT(replay.answeredAt),
-          replay.corpusAsOf ? formatDataDate(replay.corpusAsOf) : "",
-        )}
-      </p>
-      {stale ? (
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-touch-target"
-          onClick={() => reask.onReask(replay.question)}
-        >
-          {CITIZEN_HISTORY.reask}
-        </Button>
-      ) : null}
-    </div>
+    <Button
+      type="button"
+      variant="outline"
+      className="min-h-touch-target shrink-0"
+      onClick={() => reask.onReask(replay.question)}
+    >
+      {CITIZEN_HISTORY.reask}
+    </Button>
   );
 }

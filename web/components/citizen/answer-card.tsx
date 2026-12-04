@@ -4,7 +4,11 @@ import { CorpusDisclosure } from "@/components/citizen/corpus-disclosure";
 import { ExceptionCallout } from "@/components/citizen/exception-callout";
 import { GapBlock } from "@/components/citizen/gap-block";
 import { InterpretationBox } from "@/components/citizen/interpretation-box";
-import { ReplayLine, type ReaskBinding } from "@/components/citizen/replay-line";
+import {
+  ReaskButton,
+  ReplayDate,
+  type ReaskBinding,
+} from "@/components/citizen/replay-line";
 import { TrustLabel } from "@/components/citizen/trust-label";
 import {
   groupRuns,
@@ -44,7 +48,6 @@ export function AnswerCard({
 
   return (
     <div className="flex flex-col gap-2">
-      {replay && reask ? <ReplayLine replay={replay} reask={reask} /> : null}
       {line ? <AnswerStatusLine text={line} /> : null}
       <article
         aria-labelledby={headingId}
@@ -118,12 +121,16 @@ export function AnswerCard({
             <CorpusDisclosure documents={documents} />
           ) : null}
         </div>
-        <footer className="border-t border-border px-4 py-3 text-caption text-muted-foreground">
-          <p>
-            {exceptionClaims.length > 0 || notes.length > 0
-              ? ANSWER_CARD.disclaimerExtended
-              : CITIZEN_COMPOSER.disclaimer}
-          </p>
+        <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-4 py-3 text-caption text-muted-foreground">
+          <div className="flex min-w-0 flex-col gap-1">
+            {replay ? <ReplayDate replay={replay} /> : null}
+            <p>
+              {exceptionClaims.length > 0 || notes.length > 0
+                ? ANSWER_CARD.disclaimerExtended
+                : CITIZEN_COMPOSER.disclaimer}
+            </p>
+          </div>
+          {replay && reask ? <ReaskButton replay={replay} reask={reask} /> : null}
         </footer>
       </article>
     </div>

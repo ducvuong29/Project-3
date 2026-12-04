@@ -132,12 +132,17 @@ describe("stored answers", () => {
 describe("replay line", () => {
   it("shows both dates and offers a re-ask when the corpus has moved on", async () => {
     open("2026-08-01");
-    expect(
-      await screen.findByText("Trả lời ngày 02/08/2026 · dữ liệu đến 01/08/2026"),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: CITIZEN_HISTORY.reask }),
-    ).toBeInTheDocument();
+    const line = await screen.findByText(
+      "Trả lời ngày 02/08/2026 · dữ liệu đến 01/08/2026",
+    );
+    const button = screen.getByRole("button", { name: CITIZEN_HISTORY.reask });
+    // Both live in the answer card's footer, beside the disclaimer; nothing
+    // replay-related sits between the bubble and the card.
+    const footer = line.closest("footer");
+    expect(footer).not.toBeNull();
+    expect(footer).toContainElement(button);
+    expect(footer).toHaveTextContent("không phải tư vấn pháp lý");
+    expect(footer!.closest("article")).not.toBeNull();
   });
 
   it("has no re-ask when the answer used the current corpus", async () => {

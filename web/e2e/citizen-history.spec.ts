@@ -46,10 +46,16 @@ test("a history row on /account reopens its conversation", async ({
   await link.click();
   await expect(page).toHaveURL(new RegExp(`/\\?c=${STORED}$`));
   const storedQuestion = "Tôi muốn nghỉ việc thì cần báo trước bao lâu?";
-  await expect(
-    page.getByRole("heading", { level: 1, name: storedQuestion }),
-  ).toBeVisible();
-  await expect(page.locator("main p").getByText(storedQuestion)).toBeVisible();
+  // The h1 is the title in the slim top bar; the content has no second copy
+  // of it besides the user bubble.
+  const title = page.locator("header").getByRole("heading", {
+    level: 1,
+    name: storedQuestion,
+  });
+  await expect(title).toBeVisible();
+  await expect(title).toHaveAttribute("title", storedQuestion);
+  await expect(page.locator("main").getByRole("heading", { level: 1 })).toHaveCount(0);
+  await expect(page.locator("main").getByText(storedQuestion)).toHaveCount(1);
   await expect(page).toHaveTitle(`${storedQuestion} · Căn Cứ`);
   const card = page.getByRole("article");
   await expect(card.getByText("Đủ căn cứ", { exact: true })).toBeVisible();
@@ -299,9 +305,13 @@ test("a stored answer shows its replay line; a newer corpus offers a re-ask that
   await reset(request, "corpus-newer");
   await signInAs(context, "user");
   await page.goto(`/?c=${STORED}`);
-  await expect(
-    page.getByText("Trả lời ngày 02/11/2026 · dữ liệu đến 01/10/2026"),
-  ).toBeVisible();
+  const replayLine = page.getByText("Trả lời ngày 02/11/2026 · dữ liệu đến 01/10/2026");
+  await expect(replayLine).toBeVisible();
+  // The line and the re-ask button sit in the answer card's footer.
+  const footer = page.getByRole("article").locator("footer");
+  await expect(footer.getByText("Trả lời ngày 02/11/2026 · dữ liệu đến 01/10/2026")).toBeVisible();
+  await expect(footer.getByRole("button", { name: "Hỏi lại với dữ liệu mới" })).toBeVisible();
+  await expect(footer.getByText("không phải tư vấn pháp lý")).toBeVisible();
   await expectNoSeriousAxe(page);
 
   const asked: string[] = [];

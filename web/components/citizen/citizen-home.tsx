@@ -458,6 +458,16 @@ export function CitizenHome({
             signedIn={signedIn}
             domains={domains}
             onHelp={openHelp}
+            heading={
+              inThread ? (
+                <ConversationHeading headingRef={headingRef}>
+                  {conversationTitle ??
+                    (reopening
+                      ? CITIZEN_HISTORY.loading
+                      : CITIZEN_HOME.heading)}
+                </ConversationHeading>
+              ) : undefined
+            }
             onOpenHistory={(trigger) => {
               setDrawerTrigger(trigger);
               setDrawerOpen(true);
@@ -477,26 +487,18 @@ export function CitizenHome({
                   <EmptyState forbidden={forbidden} onSample={handleSample} />
                 ) : (
                   <section className="flex flex-col gap-4">
-                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                      <ConversationHeading headingRef={headingRef}>
-                        {conversationTitle ??
-                          (reopening
-                            ? CITIZEN_HISTORY.loading
-                            : CITIZEN_HOME.heading)}
-                      </ConversationHeading>
-                      {signedIn ? (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          // At >= 1024px the rail owns this action.
-                          className="min-h-touch-target shrink-0 min-[1024px]:hidden"
-                          onClick={handleNewConversation}
-                        >
-                          <SquarePen aria-hidden="true" />
-                          {CITIZEN_HISTORY.newConversation}
-                        </Button>
-                      ) : null}
-                    </div>
+                    {signedIn ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        // At >= 1024px the rail owns this action.
+                        className="min-h-touch-target self-end min-[1024px]:hidden"
+                        onClick={handleNewConversation}
+                      >
+                        <SquarePen aria-hidden="true" />
+                        {CITIZEN_HISTORY.newConversation}
+                      </Button>
+                    ) : null}
                     {reopen.state.status === "ready" && reopen.state.truncated ? (
                       <p className="text-caption text-muted-foreground">
                         {CITIZEN_HISTORY.truncated}

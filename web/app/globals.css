@@ -297,7 +297,7 @@
 
 /* Script-focused landmarks and headings (skip link, post-navigation focus)
    are not controls: no ring around a whole region. */
-:is(main, h1, h2, h3)[tabindex="-1"]:focus-visible {
+:is(main, h1, h2, h3)[tabindex="-1"]:not([data-focus-ring]):focus-visible {
   outline: none;
   box-shadow: none;
 }

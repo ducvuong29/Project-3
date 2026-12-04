@@ -160,7 +160,18 @@ describe("conversation title", () => {
       level: 1,
       name: "Ly hôn thì con ở với ai?",
     });
-    expect(heading).toHaveClass("line-clamp-2");
+    // The h1 lives in the top bar, one line, full text in the title attribute.
+    expect(within(screen.getByRole("banner")).getByRole("heading", { level: 1 })).toBe(
+      heading,
+    );
+    expect(heading).toHaveClass("truncate");
+    expect(heading).toHaveAttribute("title", "Ly hôn thì con ở với ai?");
+    expect(heading).toHaveAttribute("tabindex", "-1");
+    // No second visible title in the content: the question appears once there
+    // (the bubble) and is not a heading.
+    const main = screen.getByRole("main");
+    expect(within(main).queryByRole("heading", { level: 1 })).toBeNull();
+    expect(within(main).getAllByText("Ly hôn thì con ở với ai?")).toHaveLength(1);
     expect(document.title).toBe(CITIZEN_HOME.documentTitle("Ly hôn thì con ở với ai?"));
     expect(document.title).toBe("Ly hôn thì con ở với ai? · Căn Cứ");
 

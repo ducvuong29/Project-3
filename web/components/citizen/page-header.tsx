@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { AvatarMenu } from "@/components/citizen/avatar-menu";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,8 @@ type PageHeaderProps = {
   onHelp: (trigger: HTMLElement) => void;
   // Opens the history drawer (signed in, below 1024px).
   onOpenHistory: (trigger: HTMLElement) => void;
+  // The open conversation's h1; replaces the brand in the bar while present.
+  heading?: ReactNode;
 };
 
 // Brand and tagline: inline in the header, stacked at the top of the rail.
@@ -41,6 +43,7 @@ export function PageHeader({
   domains,
   onHelp,
   onOpenHistory,
+  heading,
 }: PageHeaderProps) {
   const headerRef = useRef<HTMLElement>(null);
   // Publish the measured height as --header-h for the sticky side columns.
@@ -89,12 +92,17 @@ export function PageHeader({
           ) : null}
           <div className="min-w-0 flex-1 md:flex md:items-baseline md:gap-x-4">
             <Brand
-              className={`flex flex-wrap items-baseline gap-x-4 ${
-                signedIn ? "min-[1024px]:hidden" : ""
-              }`}
+              className={
+                heading
+                  ? "hidden"
+                  : `flex flex-wrap items-baseline gap-x-4 ${
+                      signedIn ? "min-[1024px]:hidden" : ""
+                    }`
+              }
             />
+            {heading}
             {date ? (
-              <p className="text-caption text-muted-foreground md:ml-auto">
+              <p className="shrink-0 text-caption text-muted-foreground md:ml-auto">
                 {CITIZEN_HEADER.dataDate(date)}
               </p>
             ) : null}
