@@ -312,7 +312,12 @@ def stopped_after(stages: Iterable[str], requested: StopAfter | None) -> StopAft
 
 
 def documents_searched(chunks: Iterable[HydratedChunk]) -> list[str]:
-    """Distinct Documents of the final context, in rank order, by short name."""
+    """Distinct Documents of the searched pool, in rank order, by short name.
+
+    Must match ``StatusCounts.segments_retrieved``/``docs_retrieved`` so the
+    refused status line ("Đã tra … trong … văn bản") and the corpus disclosure
+    list the same documents.
+    """
     seen: set[UUID] = set()
     names: list[str] = []
     for chunk in chunks:
@@ -640,7 +645,7 @@ class PipelineRun:
                         intro=PIPELINE_VI["interpretation_intro"],
                         items=[part.text for part in parts],
                     ) if counted and len(parts) >= 2 else None,
-                    documents_searched=documents_searched(context_chunks) if counted else None,
+                    documents_searched=documents_searched(retrieved_chunks) if counted else None,
                     corpus_as_of=env.corpus_as_of,
                     degraded=degraded,
                     usage=usage,

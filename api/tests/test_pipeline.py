@@ -2155,6 +2155,49 @@ def test_final_carries_status_counts_documents_searched_and_interpretation() -> 
     }
 
 
+def test_documents_searched_covers_the_whole_retrieved_pool() -> None:
+    # F1 regression (QA 2026-12-12): the refused disclosure must list every
+    # document the system searched, not only the ones that fit the context
+    # budget — otherwise it contradicts "Đã tra … trong … văn bản".
+    big = make_chunk(
+        text="BIG Điều 81.",
+        law_id="52/2014/QH13",
+        title_vi="Luật Hôn nhân và gia đình",
+        article_ids=("81",),
+    )
+    small = make_chunk(
+        text="SMALL Điều 1.",
+        law_id="01/2020/QH14",
+        title_vi="Luật thử nghiệm",
+        article_ids=("1",),
+    )
+    generator = ScriptedGenerator(
+        [
+            SPLIT_TWO,
+            claims_json(
+                ("p1", "answer", "Không có căn cứ.", []),
+                ("p2", "answer", "Cũng không.", []),
+            ),
+            EMPTY_CLAIMS,
+        ]
+    )
+    case = run_case(
+        config=make_config("V0", context_token_budget=5),
+        counter=MarkerCounter({"BIG": 10, "SMALL": 2}),
+        generator=generator,
+        chunks=[big, small],
+        index=RecordingIndex([[make_hit(big, 0.9)], [make_hit(small, 0.5)]]),
+    )
+
+    final = final_of(case.events)
+    assert final.answer_status is AnswerStatus.refused
+    # The big chunk overflows the budget: it is searched but not in context.
+    assert case.result.context_overflow is True
+    assert final.status_counts.segments_retrieved == 2
+    assert final.status_counts.docs_retrieved == 2
+    assert final.documents_searched == ["Luật HNGĐ 2014", "Luật TN 2020"]
+
+
 def test_single_part_final_has_no_interpretation() -> None:
     chunk = make_chunk()
     case = run_case(

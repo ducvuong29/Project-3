@@ -19,6 +19,22 @@ class CitationDocument(Protocol):
 _SHORT_OVERRIDES = {"Hiến pháp": "Hiến pháp"}
 
 
+def _initialism(text: str) -> str:
+    """Uppercase initials of alphabetic words, skipping parenthesized glosses.
+
+    ``"Hình sự (văn bản hợp nhất 01/VBHN-VPQH ngày 10/7/2017: ...)"`` becomes
+    ``"HS"`` instead of the mangled ``"HS(BHN0N1B1+L1"``.
+    """
+    bare = re.sub(r"\([^)]*\)", " ", text)
+    out = []
+    for word in bare.split():
+        if word.casefold() == "và":
+            continue
+        if word[0].isalpha():
+            out.append(word[0].upper())
+    return "".join(out)
+
+
 def normalize_clause(clause: str | None) -> str | None:
     match = re.fullmatch(r"(?:khoản\s*|k)([1-9]\d*)", (clause or "").strip(), re.IGNORECASE)
     return f"k{match[1]}" if match else None
@@ -35,9 +51,9 @@ def _title_with_year(doc: CitationDocument) -> tuple[str, str]:
     if bare in _SHORT_OVERRIDES:
         short = _SHORT_OVERRIDES[bare]
     elif bare.casefold().startswith("bộ luật "):
-        short = "BL" + "".join(word[0].upper() for word in bare[7:].split() if word.casefold() != "và")
+        short = "BL" + _initialism(bare[7:])
     elif bare.casefold().startswith("luật "):
-        short = "Luật " + "".join(word[0].upper() for word in bare[5:].split() if word.casefold() != "và")
+        short = "Luật " + _initialism(bare[5:])
     else:
         abbreviation = next((abbr for name, abbr in (
             ("nghị định", "NĐ"), ("thông tư", "TT"), ("nghị quyết", "NQ"),
