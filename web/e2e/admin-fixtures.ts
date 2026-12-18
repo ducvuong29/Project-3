@@ -3,7 +3,7 @@
 // and @supabase/ssr stores the session as `base64-` + base64url(JSON).
 import type { BrowserContext } from "@playwright/test";
 
-export const APP_ORIGIN = "http://localhost:3000";
+export const APP_ORIGIN = `http://localhost:${process.env.E2E_PORT ?? "3000"}`;
 export const BACKEND_ORIGIN = "http://127.0.0.1:4100";
 export const SESSION_COOKIE = "sb-127-auth-token";
 

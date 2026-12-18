@@ -109,7 +109,7 @@ test("a guest send holds the question and domain; login returns prefilled withou
   await page.goto("/auth/login");
 
   const textarea = page.getByLabel("Câu hỏi của bạn");
-  await expect(page).toHaveURL("http://localhost:3000/");
+  await expect(page).toHaveURL(`http://localhost:${process.env.E2E_PORT ?? "3000"}/`);
   await expect(textarea).toHaveValue(question);
   await expect(
     page.getByRole("button", { name: "Lĩnh vực · Lao động" }),

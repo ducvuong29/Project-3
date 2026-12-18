@@ -14,12 +14,12 @@ export function AdminPageHeader({
   headingRef?: Ref<HTMLHeadingElement>;
 }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+    <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
       <div className="flex min-w-0 flex-col gap-2">
         <h1 ref={headingRef} tabIndex={-1} className="text-heading outline-none">
           {title}
         </h1>
-        <p className="max-w-reading text-body text-muted-foreground">
+        <p className="max-w-reading text-body text-pretty text-muted-foreground">
           {description}
         </p>
       </div>

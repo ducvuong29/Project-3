@@ -126,7 +126,12 @@ async function focusedZone(page: Page): Promise<Zone> {
     ) {
       return "composer";
     }
-    if (el.closest('[role="menu"]')) return "filters";
+    if (
+      el.closest('[role="menu"]') ||
+      (el.getAttribute("aria-haspopup") === "menu" && el.closest("main"))
+    ) {
+      return "filters";
+    }
     if (el.closest("header")) return "header";
     if (el.closest("nav")) return "rail";
     if (el.closest("main")) return "conversation";
@@ -238,8 +243,9 @@ test("a long document name and a long question do not scroll or clip at 320px", 
   expect(await overflowing(page)).toEqual([]);
 
   await chip.click();
-  const sheet = page.getByRole("dialog", { name: /Siêu/ });
+  const sheet = page.getByRole("dialog", { name: /Điều 36/ });
   await expect(sheet).toBeVisible();
+  await expect(sheet.getByText(/Siêu/).first()).toBeVisible();
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
   expect(await overflowing(page)).toEqual([]);
 });
@@ -449,6 +455,7 @@ test("tab order runs skip link, rail, header, conversation, composer field, filt
     "rail",
     "header",
     "conversation",
+    "composer",
     "filters",
     "composer",
     "source",

@@ -262,7 +262,12 @@ test("opens a late cited clause inside the reading pane", async ({ context, page
   await chip.click();
   const pane = page.getByRole("region", { name: "Nội dung điều luật" });
   await expect(pane.locator("[data-cited-clause]")).toBeInViewport();
-  await expect(chip).toBeFocused();
+  // Opening moves focus to the panel heading; closing returns it to the chip.
+  await expect(
+    page
+      .getByRole("complementary", { name: "Nguồn được trích" })
+      .locator("[data-source-heading]"),
+  ).toBeFocused();
 });
 
 for (const width of [360, 1024, 1280]) {
@@ -282,11 +287,11 @@ for (const width of [360, 1024, 1280]) {
       await expect(
         page
           .getByRole("complementary", { name: "Nguồn được trích" })
-          .getByRole("heading", { level: 2 }),
+          .locator("[data-source-heading]"),
       ).toBeFocused();
     } else {
       const opened = page.getByRole("dialog", { name: /Điều 36/ });
-      await expect(opened.getByRole("heading", { level: 2 })).toBeFocused();
+      await expect(opened.locator("[data-source-heading]")).toBeFocused();
     }
     const region = page.getByRole("region", { name: "Nội dung điều luật" });
     await expect(region).toBeVisible();
@@ -326,7 +331,11 @@ for (const width of [360, 1024, 1280]) {
     } else {
       const dialog = page.getByRole("dialog", { name: /Điều 36/ });
       await expect(dialog).toBeVisible();
-      await expect(chip).toHaveAttribute("aria-haspopup", "dialog");
+      // The open modal hides the page from the accessibility tree: find the
+      // chip by its label, not by role.
+      await expect(
+        page.locator('button[aria-label$="Mở nguồn."]').first(),
+      ).toHaveAttribute("aria-haspopup", "dialog");
       // Tab never reaches page content behind the modal (the browser UI may
       // take focus at the end of the cycle; the document then has no active
       // element beyond body).
@@ -335,7 +344,7 @@ for (const width of [360, 1024, 1280]) {
         expect(
           await page.evaluate(() => {
             const el = document.activeElement;
-            return !el || el === document.body || !!el.closest("dialog");
+            return !el || el === document.body || !!el.closest('dialog, [role="dialog"]');
           }),
         ).toBe(true);
       }
@@ -469,17 +478,20 @@ test("crossing into the column closes the open dialog without moving focus", asy
   request,
 }) => {
   const chip = await askAndGetChip(page, context, request, 1100);
+  // The open modal hides the page from the accessibility tree, so look the
+  // chip up by its label rather than by role.
+  const chipEl = page.locator('button[aria-label$="Mở nguồn."]').first();
   await chip.click();
   const dialog = page.getByRole("dialog", { name: /Điều 36/ });
   await expect(dialog).toBeVisible();
   // 900 and 1100 share the overlay contract: a resize keeps it open.
   await page.setViewportSize({ width: 900, height: 900 });
   await expect(dialog).toBeVisible();
-  await expect(chip).not.toBeFocused();
+  await expect(chipEl).not.toBeFocused();
 
   await page.setViewportSize({ width: 1300, height: 900 });
   await expect(dialog).toBeHidden();
-  await expect(chip).not.toBeFocused();
+  await expect(chipEl).not.toBeFocused();
   await expect(
     page.getByRole("complementary", { name: "Nguồn được trích" }),
   ).toBeVisible();

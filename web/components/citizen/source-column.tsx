@@ -38,6 +38,7 @@ export function SourceColumn({
       variants={panelRight}
       initial="hidden"
       animate="visible"
+      exit="exit"
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose();
       }}

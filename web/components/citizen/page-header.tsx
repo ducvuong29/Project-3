@@ -104,7 +104,7 @@ export function PageHeader({
               <Menu aria-hidden="true" className="size-5" />
             </Button>
           ) : null}
-          <div className="min-w-0 flex-1 md:flex md:items-baseline md:gap-x-4">
+          <div className="min-w-0 flex-1 md:flex md:items-center md:gap-x-4">
             <Brand
               className={
                 heading

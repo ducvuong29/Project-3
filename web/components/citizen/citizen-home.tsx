@@ -1,6 +1,7 @@
 "use client";
 
 import { SquarePen } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Toaster } from "sonner";
@@ -578,13 +579,15 @@ export function CitizenHome({
                 {!inThread ? <QuestionSuggestions onSample={handleSample} /> : null}
               </main>
             </div>
-            {showColumn ? (
-              <SourceColumn
-                citation={source.citation}
-                selection={selection}
-                onClose={closeSourceColumn}
-              />
-            ) : null}
+            <AnimatePresence>
+              {showColumn ? (
+                <SourceColumn
+                  citation={source.citation}
+                  selection={selection}
+                  onClose={closeSourceColumn}
+                />
+              ) : null}
+            </AnimatePresence>
           </div>
         </div>
       </div>

@@ -150,9 +150,12 @@ export function RegisterForm() {
           {REGISTER.submit}
         </Button>
       </form>
-      <Button asChild variant="link" size="sm" className="self-start -mx-3">
-        <Link href={ROUTES.login}>{REGISTER.loginLink}</Link>
-      </Button>
+      <p className="flex flex-wrap items-center gap-x-1 text-body text-muted-foreground">
+        {REGISTER.hasAccount}
+        <Button asChild variant="link" size="sm" className="min-h-touch-target px-1">
+          <Link href={ROUTES.login}>{REGISTER.loginLink}</Link>
+        </Button>
+      </p>
     </AuthCard>
   );
 }

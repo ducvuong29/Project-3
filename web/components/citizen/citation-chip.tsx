@@ -29,6 +29,8 @@ export function CitationChip({
   return (
     <motion.span
       className="inline-flex max-w-full"
+      // Motion adds tabindex=0 to a whileTap element; the button inside is the stop.
+      tabIndex={-1}
       whileHover={{ scale: 1.03 }}
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 520, damping: 30 }}

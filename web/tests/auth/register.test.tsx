@@ -69,7 +69,7 @@ describe("G1 render", () => {
     expect(screen.getByRole("button", { name: "Hiện mật khẩu" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Hiện mật khẩu nhập lại" })).toBeInTheDocument();
     expect(submit()).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Đã có tài khoản? Đăng nhập" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Đăng nhập" })).toHaveAttribute(
       "href",
       "/auth/login",
     );

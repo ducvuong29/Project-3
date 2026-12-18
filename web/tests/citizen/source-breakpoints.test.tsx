@@ -159,11 +159,13 @@ describe("dialog and breakpoint changes", () => {
     const dialog = await screen.findByRole("dialog", {
       name: new RegExp(SOURCE_VIEWER.regionLabel),
     });
-    expect(
-      screen.queryByRole("complementary", {
-        name: SOURCE_VIEWER.regionLabel,
-      }),
-    ).toBeNull();
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("complementary", {
+          name: SOURCE_VIEWER.regionLabel,
+        }),
+      ).toBeNull(),
+    );
     expect(
       within(dialog).getByRole("region", { name: SOURCE_VIEWER.viewport }),
     ).toBeInTheDocument();
@@ -200,10 +202,12 @@ describe("source column on demand", () => {
     await user.click(
       within(aside).getByRole("button", { name: SOURCE_VIEWER.close }),
     );
-    expect(
-      screen.queryByRole("complementary", { name: SOURCE_VIEWER.regionLabel }),
-    ).toBeNull();
     expect(chip).toHaveFocus();
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("complementary", { name: SOURCE_VIEWER.regionLabel }),
+      ).toBeNull(),
+    );
     expect(chip).not.toHaveAttribute("aria-pressed", "true");
   });
 

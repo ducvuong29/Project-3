@@ -65,9 +65,10 @@ export function ConfirmDialog({
                 <p
                   title={preview}
                   aria-hidden="true"
-                  className="line-clamp-2 rounded-control bg-muted px-3 py-2 text-body-sm font-semibold break-words"
+                  className="rounded-control bg-muted px-3 py-2 text-body-sm font-semibold break-words"
                 >
-                  {preview}
+                  {/* Clamp on an inner box: padding on a clamped box shows a third line. */}
+                  <span className="line-clamp-2">{preview}</span>
                 </p>
               ) : null}
               <AlertDialog.Description className="text-body-sm text-muted-foreground">

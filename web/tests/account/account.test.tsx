@@ -308,7 +308,9 @@ describe("history section", () => {
     const dialog = await screen.findByRole("alertdialog", { name: "Xóa cuộc trò chuyện?" });
     const preview = dialog.querySelector("p[title]") as HTMLElement;
     expect(preview).toHaveAttribute("title", longTitle);
-    expect(preview).toHaveClass("line-clamp-2", "break-words");
+    expect(preview).toHaveClass("break-words");
+    // The clamp sits on an inner box: padding on a clamped box shows line 3.
+    expect(preview.firstElementChild).toHaveClass("line-clamp-2");
     expect(dialog).toHaveAccessibleDescription(new RegExp(ACCOUNT.deleteOneBody.slice(0, 20)));
     const cancel = within(dialog).getByRole("button", { name: ACCOUNT.cancel });
     await waitFor(() => expect(cancel).toHaveFocus());

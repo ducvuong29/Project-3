@@ -12,7 +12,8 @@ export const REGISTER = {
   showConfirm: "Hiện mật khẩu nhập lại",
   hideConfirm: "Ẩn mật khẩu nhập lại",
   submit: "Tạo tài khoản",
-  loginLink: "Đã có tài khoản? Đăng nhập",
+  hasAccount: "Đã có tài khoản?",
+  loginLink: "Đăng nhập",
 } as const;
 
 export const REGISTER_ERRORS = {

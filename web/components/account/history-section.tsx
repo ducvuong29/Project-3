@@ -197,7 +197,7 @@ export function HistorySection() {
                   href={`${ROUTES.home}?c=${item.conversation_id}`}
                   className="group -mx-2 min-h-touch-target min-w-0 flex-1 rounded-control px-2 py-2 transition-colors hover:bg-primary-tint motion-reduce:transition-none"
                 >
-                  <span className="line-clamp-2 block text-body-sm break-words text-primary group-hover:underline underline-offset-4">{item.title}</span>
+                  <span className="line-clamp-2 text-body-sm break-words text-primary group-hover:underline underline-offset-4">{item.title}</span>
                   <span className="flex flex-wrap gap-x-2 text-caption text-muted-foreground">
                     <span>{formatDateICT(item.updated_at)}</span>
                     {label ? <span>{label}</span> : null}
