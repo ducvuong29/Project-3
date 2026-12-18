@@ -29,6 +29,14 @@ vi.mock("@/lib/supabase/client", () => ({
 }));
 
 beforeEach(() => {
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
   getClaims.mockReset();
   redirect.mockClear();
   window.sessionStorage.clear();
@@ -53,6 +61,17 @@ describe("/account page", () => {
     expect(screen.getByText(ACCOUNT.privacy)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: ACCOUNT.back })).toHaveAttribute("href", "/");
     expect(screen.queryByText("Xóa tài khoản")).toBeNull();
+  });
+
+  it("has three sections in order, with sign-out still reachable", async () => {
+    getClaims.mockResolvedValue({ data: { claims: { email: "an@example.vn" } }, error: null });
+    render(await AccountPage());
+    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(headings).toEqual([ACCOUNT.loginInfoHeading, ACCOUNT.passwordHeading, ACCOUNT.historyHeading]);
+    const toggle = screen.getByRole("button", { name: ACCOUNT.changePassword });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls");
+    expect(screen.getByRole("button", { name: ACCOUNT.signOut })).toBeVisible();
   });
 
   it("takes the landing focus only when the post-login flag is set", async () => {

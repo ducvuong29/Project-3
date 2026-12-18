@@ -153,18 +153,43 @@ const deleteCalls = () =>
     ([, init]) => (init as RequestInit | undefined)?.method === "DELETE",
   );
 
+const rowMenuTrigger = (scope: HTMLElement, title: string) =>
+  within(scope).getByRole("button", {
+    name: ADMIN_DOCUMENTS.rowActions(title),
+  });
+
+// Opens the row overflow menu and returns its delete item.
+async function openRowMenu(
+  user: ReturnType<typeof userEvent.setup>,
+  scope: HTMLElement,
+  title: string,
+) {
+  const trigger = rowMenuTrigger(scope, title);
+  await user.click(trigger);
+  const item = await screen.findByRole("menuitem", {
+    name: ADMIN_DOCUMENTS.menuDelete,
+  });
+  return { trigger, item };
+}
+
 async function openDeleteDialog(title: string) {
   const user = userEvent.setup();
   const table = await screen.findByRole("table");
-  const trigger = within(table).getByRole("button", {
-    name: ADMIN_DOCUMENTS.deleteName(title),
-  });
-  await user.click(trigger);
+  const { trigger, item } = await openRowMenu(user, table, title);
+  await user.click(item);
   const dialog = await screen.findByRole("alertdialog");
   return { user, dialog, trigger };
 }
 
 beforeEach(() => {
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
   apiFetch.mockReset();
   toastSuccess.mockReset();
   window.sessionStorage.clear();
@@ -343,17 +368,15 @@ describe("DocumentsTable content", () => {
 
     const headers = within(table).getAllByRole("columnheader");
     expect(
-      headers.slice(0, 7).map((header) => header.textContent),
+      headers.slice(0, 5).map((header) => header.textContent),
     ).toEqual([
       ADMIN_DOCUMENTS.columns.document,
-      ADMIN_DOCUMENTS.columns.lawId,
-      ADMIN_DOCUMENTS.columns.domain,
-      ADMIN_DOCUMENTS.columns.effectiveFrom,
       ADMIN_DOCUMENTS.columns.effectiveStatus,
       ADMIN_DOCUMENTS.columns.processing,
+      ADMIN_DOCUMENTS.columns.domain,
       ADMIN_DOCUMENTS.columns.uploader,
     ]);
-    expect(headers[7]).toHaveTextContent(ADMIN_DOCUMENTS.columns.actions);
+    expect(headers[5]).toHaveTextContent(ADMIN_DOCUMENTS.columns.actions);
     for (const header of headers) {
       expect(header).toHaveAttribute("scope", "col");
     }
@@ -364,10 +387,14 @@ describe("DocumentsTable content", () => {
     expect(readyRow).not.toBeNull();
     expect(within(readyRow).getByText("Lao động")).toBeInTheDocument();
     expect(within(readyRow).queryByText("lao_dong")).toBeNull();
+    // The title carries the law number on its own, smaller line beneath it.
+    expect(within(readyRow).getByText(READY_DOC.law_id)).toBeInTheDocument();
+    expect(within(readyRow).getByText(READY_DOC.title_vi)).toHaveAttribute(
+      "title",
+      READY_DOC.title_vi,
+    );
     expect(
-      within(table).getByRole("button", {
-        name: ADMIN_DOCUMENTS.deleteName(READY_DOC.title_vi),
-      }),
+      rowMenuTrigger(table, READY_DOC.title_vi),
     ).toBeInTheDocument();
 
     const regions = screen.getAllByRole("region", {
@@ -410,13 +437,17 @@ describe("DocumentsTable content", () => {
     const replacedCells = within(replacedRow as HTMLElement).getAllByRole(
       "cell",
     );
-    expect(replacedCells[5].textContent).toBe("");
+    // A status with no processing badge shows a dash, not an empty cell.
+    expect(replacedCells[2]).toHaveTextContent(
+      `${ADMIN_DOCUMENTS.missing}${ADMIN_DOCUMENTS.missingSr}`,
+    );
 
-    const replacedDelete = within(
+    const replacedMenu = userEvent.setup();
+    const { item: replacedDelete } = await openRowMenu(
+      replacedMenu,
       replacedRow as HTMLElement,
-    ).getByRole("button", {
-      name: ADMIN_DOCUMENTS.deleteName(REPLACED_DOC.title_vi),
-    });
+      REPLACED_DOC.title_vi,
+    );
     expect(replacedDelete).not.toHaveAttribute("aria-disabled", "true");
 
     const processingRow = document.getElementById(
@@ -488,20 +519,21 @@ describe("DocumentsTable content", () => {
     const queuedRow = document.getElementById(
       `doc-${QUEUED_DOC.doc_id}`,
     ) as HTMLElement;
-    expect(
-      within(queuedRow).getByRole("button", {
-        name: ADMIN_DOCUMENTS.deleteName(QUEUED_DOC.title_vi),
-      }),
-    ).toHaveAttribute("aria-disabled", "true");
+    const user = userEvent.setup();
+    const queuedItem = (
+      await openRowMenu(user, queuedRow, QUEUED_DOC.title_vi)
+    ).item;
+    expect(queuedItem).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByText(ADMIN_DOCUMENTS.deleteDisabled)).toBeInTheDocument();
+    await user.keyboard("{Escape}");
 
     const failedRow = document.getElementById(
       `doc-${FAILED_DOC.doc_id}`,
     ) as HTMLElement;
-    expect(
-      within(failedRow).getByRole("button", {
-        name: ADMIN_DOCUMENTS.deleteName(FAILED_DOC.title_vi),
-      }),
-    ).not.toHaveAttribute("aria-disabled", "true");
+    const failedItem = (
+      await openRowMenu(user, failedRow, FAILED_DOC.title_vi)
+    ).item;
+    expect(failedItem).not.toHaveAttribute("aria-disabled", "true");
   });
 
   it("labels the search, counts matches and recovers from no results", async () => {
@@ -540,6 +572,99 @@ describe("DocumentsTable content", () => {
   });
 });
 
+describe("DocumentsTable filters and menu", () => {
+  it("filters client-side by legal effect, processing state and domain, and clears", async () => {
+    serve({ documents: [READY_DOC, PROCESSING_DOC, REPLACED_DOC] });
+    const user = userEvent.setup();
+    render(<DocumentsTable />);
+    const table = await screen.findByRole("table");
+
+    await user.selectOptions(
+      screen.getByLabelText(ADMIN_DOCUMENTS.filterEffective),
+      "in_force",
+    );
+    expect(within(table).getByText(READY_DOC.title_vi)).toBeInTheDocument();
+    expect(within(table).queryByText(PROCESSING_DOC.title_vi)).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      ADMIN_DOCUMENTS.matchCount(1),
+    );
+
+    await user.selectOptions(
+      screen.getByLabelText(ADMIN_DOCUMENTS.filterProcessing),
+      "failed",
+    );
+    expect(screen.getByText(ADMIN_DOCUMENTS.noResultsFiltered)).toBeInTheDocument();
+    await user.click(
+      screen.getAllByRole("button", { name: ADMIN_DOCUMENTS.clearFilters })[0],
+    );
+    expect(screen.getAllByText(PROCESSING_DOC.title_vi).length).toBeGreaterThan(0);
+
+    await user.selectOptions(
+      screen.getByLabelText(ADMIN_DOCUMENTS.filterDomain),
+      "hinh_su",
+    );
+    const rows = within(screen.getByRole("table")).getAllByRole("row");
+    expect(rows).toHaveLength(2); // header + one match
+    expect(
+      within(screen.getByLabelText(ADMIN_DOCUMENTS.filterDomain)).getAllByRole(
+        "option",
+      ).map((option) => option.textContent),
+    ).toEqual([ADMIN_DOCUMENTS.filterAll, "Hình sự", "Lao động", "trong_tai"]);
+  });
+
+  it("opens the row menu with the keyboard and returns focus to its trigger", async () => {
+    serve();
+    const user = userEvent.setup();
+    render(<DocumentsTable />);
+    const table = await screen.findByRole("table");
+    const trigger = rowMenuTrigger(table, READY_DOC.title_vi);
+
+    trigger.focus();
+    await user.keyboard("{Enter}");
+    expect(
+      await screen.findByRole("menuitem", { name: ADMIN_DOCUMENTS.menuDelete }),
+    ).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    expect(trigger).toHaveFocus();
+  });
+
+  it("offers a progress link in the menu for a live job", async () => {
+    serve({ documents: [PROCESSING_DOC] });
+    const user = userEvent.setup();
+    render(<DocumentsTable />);
+    const table = await screen.findByRole("table");
+    await user.click(rowMenuTrigger(table, PROCESSING_DOC.title_vi));
+    expect(
+      await screen.findByRole("menuitem", {
+        name: ADMIN_DOCUMENTS.menuViewProgress,
+      }),
+    ).toHaveAttribute("href", `/admin/upload?job=${PROCESSING_DOC.latest_job_id}`);
+  });
+
+  it("shows a dash with screen-reader text for a missing uploader", async () => {
+    serve({ documents: [PROCESSING_DOC] });
+    render(<DocumentsTable />);
+    const row = (await screen.findByRole("table")).querySelector(
+      `#doc-${PROCESSING_DOC.doc_id}`,
+    ) as HTMLElement;
+    expect(within(row).getAllByText(ADMIN_DOCUMENTS.missingSr).length).toBeGreaterThan(0);
+  });
+
+  it("keeps the secondary fields behind a disclosure on narrow screens", async () => {
+    serve();
+    const user = userEvent.setup();
+    render(<DocumentsTable />);
+    await screen.findByRole("table");
+    const toggle = screen.getByRole("button", { name: ADMIN_DOCUMENTS.details });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(toggle);
+    expect(
+      screen.getByRole("button", { name: ADMIN_DOCUMENTS.hideDetails }),
+    ).toHaveAttribute("aria-expanded", "true");
+  });
+});
+
 describe("DocumentsTable landing focus", () => {
   it("takes the post-login flag and focuses the documents heading", async () => {
     markLandingFocus();
@@ -563,9 +688,8 @@ describe("DocumentsTable delete", () => {
     const { user, dialog, trigger } = await openDeleteDialog(
       READY_DOC.title_vi,
     );
-    expect(dialog).toHaveAccessibleName(
-      ADMIN_DOCUMENTS.deleteTitle(READY_DOC.title_vi),
-    );
+    expect(dialog).toHaveAccessibleName(ADMIN_DOCUMENTS.deleteTitle);
+    expect(within(dialog).getByText(READY_DOC.title_vi)).toBeInTheDocument();
     expect(dialog).toHaveTextContent("Không thể hoàn tác");
 
     const cancel = within(dialog).getByRole("button", {
@@ -627,23 +751,18 @@ describe("DocumentsTable delete", () => {
     expect(toastSuccess).toHaveBeenCalledWith(ADMIN_DOCUMENTS.deleted);
   });
 
-  it("ignores clicks on a disabled delete button", async () => {
+  it("disables delete in the row menu with a stated reason while a job runs", async () => {
     serve({ documents: [PROCESSING_DOC] });
     render(<DocumentsTable />);
 
     const table = await screen.findByRole("table");
-    const button = within(table).getByRole("button", {
-      name: ADMIN_DOCUMENTS.deleteName(PROCESSING_DOC.title_vi),
-    });
-    expect(button).toHaveAttribute("aria-disabled", "true");
-    // Looks disabled, not only exposed as disabled, and explains itself.
-    expect(button.className).toContain("aria-disabled:border-dashed");
-    expect(button).toHaveAttribute("title", ADMIN_DOCUMENTS.deleteDisabled);
-    expect(button).toHaveAccessibleDescription(ADMIN_DOCUMENTS.deleteDisabled);
+    const user = userEvent.setup();
+    const { item } = await openRowMenu(user, table, PROCESSING_DOC.title_vi);
+    expect(item).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByText(ADMIN_DOCUMENTS.deleteDisabled)).toBeInTheDocument();
 
-    fireEvent.click(button);
-
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await user.click(item);
+    expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(deleteCalls()).toHaveLength(0);
   });
 
@@ -682,12 +801,13 @@ describe("DocumentsTable delete", () => {
     expect(await within(row).findByRole("alert")).toHaveTextContent(
       ADMIN_DOCUMENTS.deleteDisabled,
     );
-    const button = within(table).getByRole("button", {
-      name: ADMIN_DOCUMENTS.deleteName(READY_DOC.title_vi),
-    });
-    await waitFor(() =>
-      expect(button).not.toHaveAttribute("aria-disabled", "true"),
+    const user2 = userEvent.setup();
+    const { item: button } = await openRowMenu(
+      user2,
+      table,
+      READY_DOC.title_vi,
     );
+    expect(button).not.toHaveAttribute("aria-disabled", "true");
     expect(within(row).getByText(ADMIN_DOCUMENTS.processingFailed)).toBeInTheDocument();
   });
 
@@ -730,10 +850,13 @@ describe("DocumentsTable delete", () => {
     expect(within(row).getByRole("alert")).toHaveTextContent(
       ADMIN_DOCUMENTS.deleteDisabled,
     );
-    const button = within(table).getByRole("button", {
-      name: ADMIN_DOCUMENTS.deleteName(READY_DOC.title_vi),
-    });
+    const { item: button } = await openRowMenu(
+      userEvent.setup(),
+      table,
+      READY_DOC.title_vi,
+    );
     expect(button).toHaveAttribute("aria-disabled", "true");
+    await userEvent.keyboard("{Escape}");
     expect(within(table).getByText(READY_DOC.title_vi)).toBeInTheDocument();
     expect(deleteCalls()).toHaveLength(1);
     expect(toastSuccess).not.toHaveBeenCalled();
@@ -783,15 +906,15 @@ describe("DocumentsTable delete", () => {
         }),
       ).toBeInTheDocument(),
     );
-    const deleteButton = within(table).getByRole("button", {
-      name: ADMIN_DOCUMENTS.deleteName(READY_DOC.title_vi),
-    });
-    expect(deleteButton).toHaveAttribute("aria-disabled", "true");
-    const descriptionId = deleteButton.getAttribute("aria-describedby");
-    expect(descriptionId).not.toBeNull();
-    expect(document.getElementById(descriptionId as string)).toHaveTextContent(
-      ADMIN_DOCUMENTS.deleteDisabled,
+    const { item: deleteButton } = await openRowMenu(
+      userEvent.setup(),
+      table,
+      READY_DOC.title_vi,
     );
+    expect(deleteButton).toHaveAttribute("aria-disabled", "true");
+    expect(
+      screen.getAllByText(ADMIN_DOCUMENTS.deleteDisabled).length,
+    ).toBeGreaterThan(0);
     expect(deleteCalls()).toHaveLength(1);
     expect(
       apiFetch.mock.calls.filter(([path]) => path === "/v1/documents"),

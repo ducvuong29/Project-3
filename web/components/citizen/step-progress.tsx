@@ -1,4 +1,5 @@
 import { Check, Circle, Clock, LoaderCircle } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { Skeleton } from "@/components/ui/skeleton";
 import type { RetrievedArticle } from "@/lib/api-types";
@@ -43,6 +44,7 @@ function StepIcon({ state }: { state: StepState }) {
 // the wait block never repeats it. Retrieved chips and the neutral skeleton
 // announce nothing.
 export function StepProgress({ phase, retrieved }: StepProgressProps) {
+  const reduced = useReducedMotion() === true;
   const steps: { label: string; state: StepState }[] = [
     {
       label: CITIZEN_ASK.phases.research,
@@ -71,7 +73,17 @@ export function StepProgress({ phase, retrieved }: StepProgressProps) {
             className="flex items-center gap-2"
           >
             <StepIcon state={step.state} />
-            <span className={TEXT_CLASS[step.state]}>{step.label}</span>
+            {step.state === "active" && !reduced ? (
+              <motion.span
+                className={TEXT_CLASS[step.state]}
+                animate={{ opacity: [1, 0.55, 1] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              >
+                {step.label}
+              </motion.span>
+            ) : (
+              <span className={TEXT_CLASS[step.state]}>{step.label}</span>
+            )}
           </li>
         ))}
       </ol>

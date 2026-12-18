@@ -9,6 +9,8 @@ export const REGISTER = {
   confirm: "Nhập lại mật khẩu",
   showPassword: "Hiện mật khẩu",
   hidePassword: "Ẩn mật khẩu",
+  showConfirm: "Hiện mật khẩu nhập lại",
+  hideConfirm: "Ẩn mật khẩu nhập lại",
   submit: "Tạo tài khoản",
   loginLink: "Đã có tài khoản? Đăng nhập",
 } as const;
@@ -68,6 +70,21 @@ export const AUTH_CARD = {
   returnToQa: (brand: string) => `${brand}, về trang hỏi đáp`,
 } as const;
 
+// Illustration beside the auth forms (desktop only). The demo is an example,
+// not live data; only the caption is read by assistive technology.
+export const AUTH_SHOWCASE = {
+  caption: "Minh họa: câu trả lời kèm điều luật được trích và nhãn mức căn cứ. Nội dung chỉ là ví dụ.",
+  question: "Người lao động được nghỉ phép năm bao nhiêu ngày?",
+  answer:
+    "Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động thì được nghỉ hằng năm, hưởng nguyên lương. Người làm công việc trong điều kiện bình thường được nghỉ 12 ngày làm việc mỗi năm.",
+  trust: "Đủ căn cứ",
+  chip: "Điều 113",
+  sourceName: "Bộ luật Lao động 2019",
+  sourceArticle: "Điều 113. Nghỉ hằng năm",
+  excerpt:
+    "1. Người lao động làm việc đủ 12 tháng cho một người sử dụng lao động thì được nghỉ hằng năm, hưởng nguyên lương theo hợp đồng lao động như sau: a) 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường;",
+} as const;
+
 // Expired or used reset link (G3 and G5): the alert text and its action to G4.
 export const RESET_LINK = {
   message: "Link đặt lại mật khẩu đã hết hạn hoặc đã được dùng. Gửi link mới để tiếp tục.",
@@ -101,6 +118,8 @@ export const RESET = {
   title: "Đặt mật khẩu mới",
   password: "Mật khẩu mới",
   passwordHint: "Ít nhất 8 ký tự.",
+  showPassword: "Hiện mật khẩu mới",
+  hidePassword: "Ẩn mật khẩu mới",
   submit: "Đặt mật khẩu mới",
   toLogin: "Về trang đăng nhập",
 } as const;

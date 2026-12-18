@@ -54,13 +54,13 @@ describe("validateFile", () => {
 
   it("rejects a non-PDF type, a non-.pdf name and an oversized file", () => {
     expect(validateFile({ ...pdf, type: "text/plain" })).toBe(
-      FILE_ERRORS.rejected("a.pdf"),
+      FILE_ERRORS.wrongType("a.pdf"),
     );
     expect(validateFile({ ...pdf, name: "a.txt" })).toBe(
-      FILE_ERRORS.rejected("a.txt"),
+      FILE_ERRORS.wrongType("a.txt"),
     );
     expect(validateFile({ ...pdf, size: MAX_FILE_BYTES + 1 })).toBe(
-      FILE_ERRORS.rejected("a.pdf"),
+      FILE_ERRORS.tooLarge("a.pdf", formatFileSize(MAX_FILE_BYTES + 1), "50 MB"),
     );
   });
 });

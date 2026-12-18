@@ -1,386 +1,45 @@
 "use client";
 
-import { Check, Trash2, TriangleAlert } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { AdminPageHeader } from "@/components/admin/page-header";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
-import { StatusBadge } from "@/components/admin/status-badge";
-import { Input } from "@/components/ui/input";
-import { takeLandingFocus } from "@/lib/auth/focus";
-import { normalizeSearchText } from "@/lib/search-text";
-import { Skeleton } from "@/components/ui/skeleton";
+import {
+  DocumentsList,
+  type DeleteAlert,
+} from "@/components/admin/documents-list";
+import { DocumentsToolbar } from "@/components/admin/documents-toolbar";
 import { AlertMessage } from "@/components/auth/alert-message";
 import { Button } from "@/components/ui/button";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
-  deleteBlockedReason,
   domainLabel,
   domainLabelMap,
-  effectiveBadge,
+  filterDocuments,
   formatDateICT,
-  processingBadge,
-  processingJobHref,
-  searchCheckBadge,
+  hasActiveFilters,
+  NO_FILTERS,
+  type DocumentFilters,
 } from "@/lib/admin/documents";
 import { ApiEnvelopeError, apiFetch } from "@/lib/api";
 import type {
   DocumentListResponse,
   DocumentSummary,
   DomainsResponse,
-  SearchCheckSummary,
 } from "@/lib/api-types";
+import { takeLandingFocus } from "@/lib/auth/focus";
+import { normalizeSearchText } from "@/lib/search-text";
 import { ADMIN_DOCUMENTS, ADMIN_ROUTES } from "@/lib/strings";
 
 type LoadState = "loading" | "ready" | "error";
 
-type DeleteAlert = { docId: string; message: string };
-
-function SearchCheck({
-  check,
-}: {
-  check: SearchCheckSummary | null | undefined;
-}) {
-  const badge = searchCheckBadge(check);
-  if (!badge) return null;
-  const Icon = badge.tone === "stable" ? Check : TriangleAlert;
-  return (
-    <StatusBadge tone={badge.tone} className="mt-1">
-      <Icon aria-hidden="true" className="size-3.5 shrink-0" />
-      {badge.label}
-    </StatusBadge>
-  );
-}
-
-function ProcessingState({ doc }: { doc: DocumentSummary }) {
-  const badge = processingBadge(doc.status, doc.latest_job_status);
-  if (!badge) return null;
-  const content = (
-    <StatusBadge tone={badge.tone} className="whitespace-nowrap">
-      {badge.label}
-    </StatusBadge>
-  );
-  // Every open job state links to its progress card; a ready document has no
-  // job to inspect.
-  if (doc.latest_job_id && badge.tone !== "ready") {
-    return (
-      <Link
-        href={processingJobHref(doc.latest_job_id)}
-        aria-label={ADMIN_DOCUMENTS.processingLink(doc.title_vi, badge.label)}
-        className="rounded-full"
-      >
-        {content}
-      </Link>
-    );
-  }
-  return content;
-}
-
-function DeleteButton({
-  doc,
-  description,
-  idSuffix,
-  onRequest,
-}: {
-  doc: DocumentSummary;
-  description: string | null;
-  idSuffix: string;
-  onRequest: (doc: DocumentSummary, trigger: HTMLButtonElement) => void;
-}) {
-  const descriptionId = description
-    ? `delete-desc-${idSuffix}-${doc.doc_id}`
-    : undefined;
-  return (
-    <>
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        className="shrink-0 aria-disabled:border-dashed aria-disabled:text-muted-foreground aria-disabled:hover:bg-surface aria-disabled:active:bg-surface"
-        aria-label={ADMIN_DOCUMENTS.deleteName(doc.title_vi)}
-        title={description ?? undefined}
-        aria-disabled={description ? true : undefined}
-        aria-describedby={descriptionId}
-        onClick={(event) => {
-          if (!description) onRequest(doc, event.currentTarget);
-        }}
-      >
-        <Trash2 aria-hidden="true" className="size-5" />
-      </Button>
-      {description ? (
-        <span id={descriptionId} className="sr-only">
-          {description}
-        </span>
-      ) : null}
-    </>
-  );
-}
-
-function Unindexed({ pages }: { pages: number }) {
-  if (pages <= 0) return null;
-  return (
-    <p className="mt-1 text-caption text-warn">{ADMIN_DOCUMENTS.unindexed(pages)}</p>
-  );
-}
-
-function DocumentCell({ doc }: { doc: DocumentSummary }) {
-  return (
-    <div className="min-w-0">
-      <p className="text-body-sm font-semibold break-words">{doc.title_vi}</p>
-      <Unindexed pages={doc.pages_unindexed} />
-      <SearchCheck check={doc.search_check} />
-    </div>
-  );
-}
-
-function UploaderCell({ doc }: { doc: DocumentSummary }) {
-  return (
-    <>
-      <span className="block break-words">{doc.uploaded_by ?? ""}</span>
-      <span className="block text-caption text-muted-foreground">
-        {formatDateICT(doc.uploaded_at)}
-      </span>
-    </>
-  );
-}
-
-function DocumentsTableMarkup({
-  documents,
-  labels,
-  blocked,
-  alert,
-  onRequestDelete,
-}: {
-  documents: DocumentSummary[];
-  labels: Map<string, string>;
-  blocked: ReadonlySet<string>;
-  alert: DeleteAlert | null;
-  onRequestDelete: (doc: DocumentSummary, trigger: HTMLButtonElement) => void;
-}) {
-  return (
-    <div className="hidden lg:block">
-      <div
-        id="admin-documents-table-region"
-        role="region"
-        aria-label={ADMIN_DOCUMENTS.regionLabel}
-        tabIndex={0}
-        className="relative overflow-x-auto rounded-2xl border border-border bg-surface"
-      >
-        <table className="w-full min-w-[820px] border-collapse text-body-sm">
-          <caption className="sr-only">{ADMIN_DOCUMENTS.caption}</caption>
-          <thead className="border-b border-border bg-surface-muted text-caption font-semibold text-muted-foreground">
-            <tr>
-              <th scope="col" className="px-3 py-3 text-left">
-                {ADMIN_DOCUMENTS.columns.document}
-              </th>
-              <th scope="col" className="px-3 py-3 text-left">
-                {ADMIN_DOCUMENTS.columns.lawId}
-              </th>
-              <th scope="col" className="px-3 py-3 text-left">
-                {ADMIN_DOCUMENTS.columns.domain}
-              </th>
-              <th scope="col" className="px-3 py-3 text-left">
-                {ADMIN_DOCUMENTS.columns.effectiveFrom}
-              </th>
-              <th scope="col" className="px-3 py-3 text-left">
-                {ADMIN_DOCUMENTS.columns.effectiveStatus}
-              </th>
-              <th scope="col" className="px-3 py-3 text-left">
-                {ADMIN_DOCUMENTS.columns.processing}
-              </th>
-              <th scope="col" className="px-3 py-3 text-left">
-                {ADMIN_DOCUMENTS.columns.uploader}
-              </th>
-              <th scope="col" className="px-3 py-3 text-right">
-                <span className="sr-only">
-                  {ADMIN_DOCUMENTS.columns.actions}
-                </span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {documents.map((doc) => {
-              const effective = effectiveBadge(doc.effective_status);
-              const description = deleteBlockedReason(
-                doc,
-                blocked.has(doc.doc_id),
-              );
-              return (
-                <tr
-                  key={doc.doc_id}
-                  id={`doc-${doc.doc_id}`}
-                  className="border-t border-divider align-top"
-                >
-                  <td className="px-3 py-3">
-                    <DocumentCell doc={doc} />
-                  </td>
-                  <td className="px-3 py-3 break-words">{doc.law_id}</td>
-                  <td className="px-3 py-3">
-                    {domainLabel(labels, doc.domain)}
-                  </td>
-                  <td className="px-3 py-3 whitespace-nowrap">
-                    {formatDateICT(doc.effective_date)}
-                  </td>
-                  <td className="px-3 py-3">
-                    <StatusBadge tone={effective.tone} className="whitespace-nowrap">
-                      {effective.label}
-                    </StatusBadge>
-                  </td>
-                  <td className="px-3 py-3">
-                    <ProcessingState doc={doc} />
-                  </td>
-                  <td className="px-3 py-3">
-                    <UploaderCell doc={doc} />
-                  </td>
-                  <td className="px-3 py-3 text-right">
-                    <div className="flex flex-col items-end gap-1">
-                      <DeleteButton
-                        doc={doc}
-                        description={description}
-                        idSuffix="row"
-                        onRequest={onRequestDelete}
-                      />
-                      {alert?.docId === doc.doc_id ? (
-                        <p
-                          role="alert"
-                          className="max-w-56 text-left text-caption text-destructive"
-                        >
-                          {alert.message}
-                        </p>
-                      ) : null}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
-function DocumentCard({
-  doc,
-  labels,
-  blocked,
-  alert,
-  onRequestDelete,
-}: {
-  doc: DocumentSummary;
-  labels: Map<string, string>;
-  blocked: ReadonlySet<string>;
-  alert: DeleteAlert | null;
-  onRequestDelete: (doc: DocumentSummary, trigger: HTMLButtonElement) => void;
-}) {
-  const effective = effectiveBadge(doc.effective_status);
-  const description = deleteBlockedReason(doc, blocked.has(doc.doc_id));
-  return (
-    <div className="rounded-2xl border border-border bg-surface p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-body font-semibold break-words">{doc.title_vi}</p>
-          <Unindexed pages={doc.pages_unindexed} />
-          <SearchCheck check={doc.search_check} />
-          {description ? (
-            <p
-              aria-hidden="true"
-              className="mt-1 text-caption text-muted-foreground"
-            >
-              {ADMIN_DOCUMENTS.deleteBlockedHint}
-            </p>
-          ) : null}
-        </div>
-        <div className="flex flex-col items-end gap-1">
-          <DeleteButton
-            doc={doc}
-            description={description}
-            idSuffix="card"
-            onRequest={onRequestDelete}
-          />
-          {alert?.docId === doc.doc_id ? (
-            <p
-              role="alert"
-              className="text-right text-caption text-destructive"
-            >
-              {alert.message}
-            </p>
-          ) : null}
-        </div>
-      </div>
-      <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 text-body-sm">
-        <dt className="text-muted-foreground">
-          {ADMIN_DOCUMENTS.columns.lawId}
-        </dt>
-        <dd className="break-words">{doc.law_id}</dd>
-        <dt className="text-muted-foreground">
-          {ADMIN_DOCUMENTS.columns.domain}
-        </dt>
-        <dd>{domainLabel(labels, doc.domain)}</dd>
-        <dt className="text-muted-foreground">
-          {ADMIN_DOCUMENTS.columns.effectiveFrom}
-        </dt>
-        <dd>{formatDateICT(doc.effective_date)}</dd>
-        <dt className="text-muted-foreground">
-          {ADMIN_DOCUMENTS.columns.effectiveStatus}
-        </dt>
-        <dd>
-          <StatusBadge tone={effective.tone} className="whitespace-nowrap">{effective.label}</StatusBadge>
-        </dd>
-        <dt className="text-muted-foreground">
-          {ADMIN_DOCUMENTS.columns.processing}
-        </dt>
-        <dd>
-          <ProcessingState doc={doc} />
-        </dd>
-        <dt className="text-muted-foreground">
-          {ADMIN_DOCUMENTS.columns.uploader}
-        </dt>
-        <dd>
-          <UploaderCell doc={doc} />
-        </dd>
-      </dl>
-    </div>
-  );
-}
-
-function DocumentsCards({
-  documents,
-  labels,
-  blocked,
-  alert,
-  onRequestDelete,
-}: {
-  documents: DocumentSummary[];
-  labels: Map<string, string>;
-  blocked: ReadonlySet<string>;
-  alert: DeleteAlert | null;
-  onRequestDelete: (doc: DocumentSummary, trigger: HTMLButtonElement) => void;
-}) {
-  return (
-    <div
-      id="admin-documents-cards-region"
-      role="region"
-      aria-label={ADMIN_DOCUMENTS.regionLabel}
-      tabIndex={0}
-      className="flex flex-col gap-3 rounded-xl lg:hidden"
-    >
-      {documents.map((doc) => (
-        <DocumentCard
-          key={doc.doc_id}
-          doc={doc}
-          labels={labels}
-          blocked={blocked}
-          alert={alert}
-          onRequestDelete={onRequestDelete}
-        />
-      ))}
-    </div>
-  );
-}
-
 export function DocumentsTable() {
   const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<DocumentFilters>(NO_FILTERS);
+  const [intro, setIntro] = useState(true);
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
   const [state, setState] = useState<LoadState>("loading");
   const [labels, setLabels] = useState<Map<string, string>>(() => new Map());
@@ -392,7 +51,7 @@ export function DocumentsTable() {
   const [deleteAlert, setDeleteAlert] = useState<DeleteAlert | null>(null);
   const [deleting, setDeleting] = useState(false);
   const deletingRef = useRef(false);
-  const deleteTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const deleteTriggerRef = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const deletedIdsRef = useRef<Set<string>>(new Set());
@@ -457,12 +116,19 @@ export function DocumentsTable() {
     headingRef.current?.focus();
   }, []);
 
+  // Rows fade in staggered on the first reveal only; later renders are static.
+  useEffect(() => {
+    if (state !== "ready") return;
+    const timer = window.setTimeout(() => setIntro(false), 800);
+    return () => window.clearTimeout(timer);
+  }, [state]);
+
   function retry() {
     void loadDocuments();
     void loadDomains();
   }
 
-  function requestDelete(doc: DocumentSummary, trigger: HTMLButtonElement) {
+  function requestDelete(doc: DocumentSummary, trigger: HTMLElement) {
     deleteTriggerRef.current = trigger;
     setDeleteAlert(null);
     setDeleteTarget(doc);
@@ -535,9 +201,29 @@ export function DocumentsTable() {
   }
 
   const needle = normalizeSearchText(query);
-  const matches = needle ? documents.filter((doc) =>
-    normalizeSearchText(doc.title_vi).includes(needle) || normalizeSearchText(doc.law_id).includes(needle),
-  ) : documents;
+  const filtered = filterDocuments(documents, filters);
+  const matches = needle
+    ? filtered.filter(
+        (doc) =>
+          normalizeSearchText(doc.title_vi).includes(needle) ||
+          normalizeSearchText(doc.law_id).includes(needle),
+      )
+    : filtered;
+  const narrowed = Boolean(needle) || hasActiveFilters(filters);
+
+  const domainOptions = useMemo(
+    () =>
+      [...new Set(documents.map((doc) => doc.domain).filter(Boolean))]
+        .map((value) => ({ value, label: domainLabel(labels, value) }))
+        .sort((x, y) => x.label.localeCompare(y.label, "vi")),
+    [documents, labels],
+  );
+
+  function clearNarrowing() {
+    setQuery("");
+    setFilters(NO_FILTERS);
+    searchRef.current?.focus();
+  }
 
   const subline = ADMIN_DOCUMENTS.subline(
     corpusAsOf ? formatDateICT(corpusAsOf) : null,
@@ -545,19 +231,16 @@ export function DocumentsTable() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 ref={headingRef} tabIndex={-1} className="text-display">
-            {ADMIN_DOCUMENTS.title}
-          </h1>
+      <AdminPageHeader
+        title={ADMIN_DOCUMENTS.title}
+        description={subline}
+        headingRef={headingRef}
+        action={
           <Button asChild className="min-h-touch-target">
-            <Link href={ADMIN_ROUTES.upload}>
-              {ADMIN_DOCUMENTS.uploadAction}
-            </Link>
+            <Link href={ADMIN_ROUTES.upload}>{ADMIN_DOCUMENTS.uploadAction}</Link>
           </Button>
-        </div>
-        <p className="text-body text-muted-foreground">{subline}</p>
-      </div>
+        }
+      />
 
       {state === "loading" ? (
         <div
@@ -566,8 +249,16 @@ export function DocumentsTable() {
           className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4"
         >
           <span className="sr-only">{ADMIN_DOCUMENTS.loading}</span>
-          {[0, 1, 2].map((index) => (
-            <Skeleton key={index} className="h-14 rounded-lg" />
+          {[0, 1, 2, 3, 4].map((index) => (
+            <div key={index} className="flex items-center gap-4">
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-3 w-1/4" />
+              </div>
+              <Skeleton className="hidden h-6 w-24 rounded-full sm:block" />
+              <Skeleton className="hidden h-6 w-24 rounded-full sm:block" />
+              <Skeleton className="size-8" />
+            </div>
           ))}
         </div>
       ) : state === "error" ? (
@@ -599,77 +290,69 @@ export function DocumentsTable() {
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap items-end gap-3">
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <label
-                htmlFor="admin-documents-search"
-                className="text-label font-semibold"
-              >
-                {ADMIN_DOCUMENTS.searchLabel}
-              </label>
-              <Input
-                ref={searchRef}
-                id="admin-documents-search"
-                type="search"
-                placeholder={ADMIN_DOCUMENTS.search}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                className="min-h-touch-target w-full max-w-sm"
-              />
-            </div>
-            {needle && matches.length > 0 ? (
-              <p role="status" className="text-body-sm text-muted-foreground">
-                {ADMIN_DOCUMENTS.matchCount(matches.length)}
-              </p>
-            ) : null}
-          </div>
-          {needle && matches.length === 0 ? (
+          <DocumentsToolbar
+            query={query}
+            onQueryChange={setQuery}
+            searchRef={searchRef}
+            filters={filters}
+            onFiltersChange={setFilters}
+            domains={domainOptions}
+          />
+          {narrowed && matches.length > 0 ? (
+            <p role="status" className="text-body-sm text-muted-foreground">
+              {ADMIN_DOCUMENTS.matchCount(matches.length)}
+            </p>
+          ) : !narrowed ? (
+            <p className="text-body-sm text-muted-foreground">
+              <span className="sr-only">
+                {ADMIN_DOCUMENTS.totalCount(documents.length)}
+              </span>
+              <span aria-hidden="true">
+                <NumberTicker
+                  value={documents.length}
+                  className="font-semibold text-foreground"
+                />{" "}
+                {ADMIN_DOCUMENTS.totalSuffix}
+              </span>
+            </p>
+          ) : null}
+          {narrowed && matches.length === 0 ? (
             <div
               id="admin-documents-no-results"
               role="status"
               className="flex flex-col gap-4 rounded-2xl border border-dashed border-divider bg-surface p-6"
             >
               <p className="text-body text-muted-foreground">
-                {ADMIN_DOCUMENTS.noResults(query.trim())}
+                {needle
+                  ? ADMIN_DOCUMENTS.noResults(query.trim())
+                  : ADMIN_DOCUMENTS.noResultsFiltered}
               </p>
               <Button
                 type="button"
                 variant="outline"
                 className="min-h-touch-target self-start"
-                onClick={() => {
-                  setQuery("");
-                  searchRef.current?.focus();
-                }}
+                onClick={clearNarrowing}
               >
-                {ADMIN_DOCUMENTS.clearSearch}
+                {needle ? ADMIN_DOCUMENTS.clearSearch : ADMIN_DOCUMENTS.clearFilters}
               </Button>
             </div>
           ) : (
-            <>
-              <DocumentsTableMarkup
-                documents={matches}
-                labels={labels}
-                blocked={blocked}
-                alert={deleteAlert}
-                onRequestDelete={requestDelete}
-              />
-              <DocumentsCards
-                documents={matches}
-                labels={labels}
-                blocked={blocked}
-                alert={deleteAlert}
-                onRequestDelete={requestDelete}
-              />
-            </>
+            <DocumentsList
+              documents={matches}
+              labels={labels}
+              blocked={blocked}
+              alert={deleteAlert}
+              intro={intro}
+              onRequestDelete={requestDelete}
+            />
           )}
         </>
       )}
 
       <ConfirmDialog
         open={deleteTarget !== null}
-        title={
-          deleteTarget ? ADMIN_DOCUMENTS.deleteTitle(deleteTarget.title_vi) : ""
-        }
+        title={ADMIN_DOCUMENTS.deleteTitle}
+        preview={deleteTarget?.title_vi}
         body={ADMIN_DOCUMENTS.deleteBody}
         cancelLabel={ADMIN_DOCUMENTS.cancel}
         confirmLabel={ADMIN_DOCUMENTS.confirmDelete}

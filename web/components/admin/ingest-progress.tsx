@@ -2,6 +2,7 @@
 
 import { Check, CircleAlert } from "lucide-react";
 
+import { ProgressBar } from "@/components/admin/progress-bar";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { AlertMessage } from "@/components/auth/alert-message";
 import { Button } from "@/components/ui/button";
@@ -23,19 +24,6 @@ const STAGE_INDEX: Record<string, number> = {
   ready: 3,
 };
 
-const STAGE_PROGRESS: Record<string, number> = {
-  fetch: 25,
-  gate: 25,
-  parse: 50,
-  chunk: 50,
-  tokenize: 50,
-  embed: 75,
-  persist: 75,
-  index: 75,
-  verify: 100,
-  ready: 100,
-};
-
 export function stageIndexFor(
   state: JobStatusResponse["state"],
   stage: string | null | undefined,
@@ -46,16 +34,11 @@ export function stageIndexFor(
   return index ?? 0;
 }
 
-// Pinned mapping: queued 0; fetch/gate 25; parse/chunk/tokenize 50;
-// embed/persist/index 75; verify/ready 100.
-export function progressFor(
-  state: JobStatusResponse["state"],
-  stage: string | null | undefined,
-): number {
-  if (state === "done") return 100;
-  if (state === "queued") return 0;
-  const value = stage ? STAGE_PROGRESS[stage] : undefined;
-  return value ?? 0;
+// Real percentage only: the worker writes `progress` per stage. Without it the
+// bar stays indeterminate and the stage list names where the job is.
+export function reportedProgress(job: JobStatusResponse): number | null {
+  if (job.state === "done") return 100;
+  return typeof job.progress === "number" ? job.progress : null;
 }
 
 function detailValue(value: unknown): string {
@@ -90,12 +73,23 @@ export function IngestProgress({
   doneActions,
 }: IngestProgressProps) {
   const current = stageIndexFor(job.state, job.stage);
-  const value = progressFor(job.state, job.stage);
+  const value = reportedProgress(job);
   const currentLabel = UPLOAD.stages[current] ?? UPLOAD.stages[0];
   const failed = job.state === "failed";
   const done = job.state === "done";
   const name = fileName.trim() || UPLOAD.fileFallback;
   const detail = job.detail ? Object.entries(job.detail) : [];
+  // Real state only: a job exists, so the file is uploaded; ready means done.
+  const phases = [
+    { key: "uploaded", label: UPLOAD.phases.uploaded, done: true, current: false },
+    {
+      key: "processing",
+      label: UPLOAD.phases.processing,
+      done: done,
+      current: !done,
+    },
+    { key: "ready", label: UPLOAD.phases.ready, done: false, current: done },
+  ];
 
   return (
     <section
@@ -113,6 +107,29 @@ export function IngestProgress({
           </StatusBadge>
         ) : null}
       </div>
+
+      <ol
+        aria-label={UPLOAD.phasesLabel}
+        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm"
+      >
+        {phases.map((phase, index) => (
+          <li
+            key={phase.key}
+            aria-current={phase.current ? "step" : undefined}
+            className={cn(
+              "flex items-center gap-2",
+              phase.done ? "text-ok" : phase.current ? "font-semibold text-foreground" : "text-muted-foreground",
+              phase.current && failed && "text-destructive",
+            )}
+          >
+            {phase.done ? <Check aria-hidden="true" className="size-4" /> : null}
+            {phase.label}
+            {index < phases.length - 1 ? (
+              <span aria-hidden="true" className="text-border-strong">/</span>
+            ) : null}
+          </li>
+        ))}
+      </ol>
 
       <ol className="flex flex-col gap-2">
         {UPLOAD.stages.map((label, index) => {
@@ -150,17 +167,14 @@ export function IngestProgress({
         })}
       </ol>
 
-      <div
-        role="progressbar"
-        aria-label={UPLOAD.progressLabel}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={value}
-        aria-valuetext={currentLabel}
-        className="h-2 w-full overflow-hidden rounded-full bg-surface-muted"
-      >
-        <div className="h-full bg-primary" style={{ width: `${value}%` }} />
-      </div>
+      <ProgressBar
+        value={failed ? null : value}
+        label={UPLOAD.progressLabel}
+        valueText={currentLabel}
+      />
+      {!done && !failed && value === null ? (
+        <p className="text-caption text-muted-foreground">{UPLOAD.processingNote}</p>
+      ) : null}
 
       {done ? (
         <div className="flex flex-col gap-2">

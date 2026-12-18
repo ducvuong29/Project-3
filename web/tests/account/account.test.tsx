@@ -8,7 +8,6 @@ import { ChangePasswordForm } from "@/components/account/change-password-form";
 import { HistorySection } from "@/components/account/history-section";
 import { SignOutButton } from "@/components/account/sign-out-button";
 import { ApiEnvelopeError, ApiNetworkError } from "@/lib/api";
-import { REGISTER } from "@/lib/auth/strings";
 import { ACCOUNT } from "@/lib/strings";
 
 const { apiFetch, signInWithPassword, updateUser, signOut, replace, toastSuccess } =
@@ -101,15 +100,45 @@ describe("change password", () => {
     );
   });
 
-  it("shows and hides every password field with one labelled toggle", async () => {
+  it("each field has its own toggle with a per-field name and keeps the value", async () => {
     const user = await open();
-    expect(screen.getByLabelText(/^Mật khẩu hiện tại/)).toHaveAttribute("type", "password");
-    await user.click(screen.getByRole("button", { name: REGISTER.showPassword }));
-    for (const label of [/^Mật khẩu hiện tại/, /^Mật khẩu mới/, /^Nhập lại mật khẩu mới/]) {
+    const fields = [
+      [/^Mật khẩu hiện tại/, ACCOUNT.showCurrentPassword, ACCOUNT.hideCurrentPassword],
+      [/^Mật khẩu mới/, ACCOUNT.showNewPassword, ACCOUNT.hideNewPassword],
+      [/^Nhập lại mật khẩu mới/, ACCOUNT.showConfirmPassword, ACCOUNT.hideConfirmPassword],
+    ] as const;
+    expect(screen.queryByRole("button", { name: "Hiện mật khẩu" })).toBeNull();
+    await user.type(screen.getByLabelText(fields[1][0]), "secret123");
+    for (const [label, show, hide] of fields) {
+      expect(screen.getByLabelText(label)).toHaveAttribute("type", "password");
+      await user.click(screen.getByRole("button", { name: show }));
       expect(screen.getByLabelText(label)).toHaveAttribute("type", "text");
+      // Only the pressed field is revealed.
+      for (const [other] of fields) {
+        if (other !== label) expect(screen.getByLabelText(other)).toHaveAttribute("type", "password");
+      }
+      await user.click(screen.getByRole("button", { name: hide }));
+      expect(screen.getByLabelText(label)).toHaveAttribute("type", "password");
     }
-    await user.click(screen.getByRole("button", { name: REGISTER.hidePassword }));
-    expect(screen.getByLabelText(/^Mật khẩu hiện tại/)).toHaveAttribute("type", "password");
+    expect(screen.getByLabelText(fields[1][0])).toHaveValue("secret123");
+  });
+
+  it("the trigger reports expanded state and controls the panel", async () => {
+    const user = userEvent.setup();
+    render(<ChangePasswordForm email="a@b.vn" />);
+    const trigger = screen.getByRole("button", { name: ACCOUNT.changePassword });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByLabelText(/^Mật khẩu hiện tại/)).toBeNull();
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    const panel = document.getElementById(trigger.getAttribute("aria-controls") ?? "");
+    expect(panel).not.toBeNull();
+    expect(panel).toContainElement(screen.getByLabelText(/^Mật khẩu hiện tại/));
+    await waitFor(() => expect(screen.getByLabelText(/^Mật khẩu hiện tại/)).toHaveFocus());
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await waitFor(() => expect(screen.queryByLabelText(/^Mật khẩu hiện tại/)).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 
   it("short new password: field error, no network call", async () => {
@@ -119,10 +148,12 @@ describe("change password", () => {
     expect(signInWithPassword).not.toHaveBeenCalled();
   });
 
-  it("mismatch: error on the confirm field", async () => {
+  it("mismatch: error directly under the confirm field", async () => {
     const user = await open();
     await fill(user, "oldsecret", "newsecret1", "newsecret2");
-    expect(screen.getByText("Mật khẩu nhập lại không khớp.")).toBeInTheDocument();
+    const error = screen.getByText("Mật khẩu nhập lại không khớp.");
+    expect(error).toBeInTheDocument();
+    expect(screen.getByLabelText(/^Nhập lại mật khẩu mới/).getAttribute("aria-describedby")).toContain(error.id);
     expect(signInWithPassword).not.toHaveBeenCalled();
   });
 
@@ -147,7 +178,7 @@ describe("change password", () => {
     expect(signInWithPassword).toHaveBeenCalledWith({ email: "a@b.vn", password: "oldsecret" });
     expect(updateUser).toHaveBeenCalledWith({ password: "newsecret1" });
     expect(toastSuccess).toHaveBeenCalledWith(ACCOUNT.passwordChanged);
-    expect(screen.queryByLabelText(/^Mật khẩu mới/)).toBeNull();
+    await waitFor(() => expect(screen.queryByLabelText(/^Mật khẩu mới/)).toBeNull());
     await user.click(screen.getByRole("button", { name: ACCOUNT.changePassword }));
     expect(screen.getByLabelText(/^Mật khẩu hiện tại/)).toHaveValue("");
     expect(screen.getByLabelText(/^Mật khẩu mới/)).toHaveValue("");
@@ -266,6 +297,31 @@ describe("history section", () => {
     expect(trigger).toHaveFocus();
   });
 
+  it("delete-one dialog: fixed heading, clamped full-title preview, focus on Hủy, Esc returns focus", async () => {
+    const longTitle = "Tôi thuê nhà và chủ nhà tự ý tăng giá thuê giữa kỳ hợp đồng ".repeat(6).trim();
+    script(() => ({ items: [{ ...ROW_A, title: longTitle }] }));
+    const user = userEvent.setup();
+    render(<HistorySection />);
+    await flush();
+    const opener = screen.getByRole("button", { name: deleteName(longTitle) });
+    await user.click(opener);
+    const dialog = await screen.findByRole("alertdialog", { name: "Xóa cuộc trò chuyện?" });
+    const preview = dialog.querySelector("p[title]") as HTMLElement;
+    expect(preview).toHaveAttribute("title", longTitle);
+    expect(preview).toHaveClass("line-clamp-2", "break-words");
+    expect(dialog).toHaveAccessibleDescription(new RegExp(ACCOUNT.deleteOneBody.slice(0, 20)));
+    const cancel = within(dialog).getByRole("button", { name: ACCOUNT.cancel });
+    await waitFor(() => expect(cancel).toHaveFocus());
+    await user.tab();
+    expect(within(dialog).getByRole("button", { name: ACCOUNT.deleteOneConfirm })).toHaveFocus();
+    await user.tab();
+    expect(cancel).toHaveFocus(); // focus stays trapped
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(apiFetch).toHaveBeenCalledTimes(1);
+    expect(opener).toHaveFocus();
+  });
+
   it("delete all: DELETE, empty state, toast", async () => {
     script(
       () => ({ items: [ROW_A] }),
@@ -316,8 +372,9 @@ describe("history section", () => {
     await flush();
     await user.click(screen.getByRole("button", { name: deleteName(ROW_A.title) }));
     const dialog = await screen.findByRole("alertdialog", {
-      name: ACCOUNT.deleteOneTitle(ROW_A.title),
+      name: "Xóa cuộc trò chuyện?",
     });
+    expect(within(dialog).getByText(ROW_A.title)).toBeInTheDocument();
     await user.click(within(dialog).getByRole("button", { name: ACCOUNT.deleteOneConfirm }));
     await waitFor(() => expect(screen.queryByText(ROW_A.title)).toBeNull());
     expect(screen.getByText(ROW_B.title)).toBeInTheDocument();

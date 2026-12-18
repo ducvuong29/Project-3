@@ -10,9 +10,9 @@ import { AlertMessage } from "@/components/auth/alert-message";
 import { AuthCard } from "@/components/auth/auth-card";
 import { DraftPreview } from "@/components/auth/draft-preview";
 import { FormField } from "@/components/auth/form-field";
-import { PasswordToggle } from "@/components/auth/password-toggle";
 import { ResendButton } from "@/components/auth/resend-button";
 import { Button } from "@/components/ui/button";
+import { PasswordField } from "@/components/ui/password-field";
 import { clearDraft, readDraft, type Draft } from "@/lib/auth/draft";
 import { markLandingFocus } from "@/lib/auth/focus";
 import { landingFor, roleFromClaims } from "@/lib/auth/landing";
@@ -22,6 +22,7 @@ import {
   DRAFT_PREVIEW,
   LOGIN,
   LOGIN_ALERTS,
+  REGISTER,
   REGISTER_ERRORS,
   RESET_LINK,
   ROUTES,
@@ -47,7 +48,6 @@ export function LoginForm() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [visible, setVisible] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<LoginField, string>>>({});
   const [alert, setAlert] = useState<Alert | null>(null);
   const [session, setSession] = useState<Session>("unknown");
@@ -203,7 +203,7 @@ export function LoginForm() {
   if (session === "unknown") {
     return (
       <AuthCard>
-        <h1 className="text-display">{LOGIN.title}</h1>
+        <h1 className="text-heading">{LOGIN.title}</h1>
       </AuthCard>
     );
   }
@@ -222,7 +222,7 @@ export function LoginForm() {
 
   return (
     <AuthCard>
-      <h1 tabIndex={-1} className="text-display">
+      <h1 tabIndex={-1} className="text-heading">
         {LOGIN.title}
       </h1>
       <div
@@ -302,25 +302,25 @@ export function LoginForm() {
           onChange={(event) => setEmail(event.target.value)}
           error={errors.email}
         />
-        <FormField
+        <PasswordField
           id="password"
-          label={LOGIN.password}
+          label={`${LOGIN.password}${REGISTER.required}`}
           ref={passwordRef}
-          type={visible ? "text" : "password"}
           autoComplete="current-password"
+          showLabel={REGISTER.showPassword}
+          hideLabel={REGISTER.hidePassword}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           error={errors.password}
-          action={<PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />}
           labelAction={
-            <Button asChild variant="link" size="sm" className="min-h-touch-target -mr-3">
+            <Button asChild variant="link" size="sm" className="-mr-3">
               <Link href={ROUTES.forgotPassword}>{LOGIN.forgotPassword}</Link>
             </Button>
           }
         />
         <Button
           type="submit"
-          className="mt-2 w-full min-h-12"
+          size="lg" className="mt-2 w-full"
           aria-disabled={pending ? "true" : undefined}
         >
           {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}

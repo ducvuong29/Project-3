@@ -17,7 +17,7 @@ async function expectNoHorizontalScroll(page: Page) {
 async function gotoGuestHome(page: Page) {
   await page.goto("/");
   await expect(
-    page.getByRole("group", { name: "Lĩnh vực pháp luật" }),
+    page.getByRole("button", { name: /^Lĩnh vực · / }),
   ).toBeVisible();
 }
 
@@ -51,10 +51,9 @@ for (const width of [320, 1280]) {
     await expect(
       page.getByRole("region", { name: "Cách đọc nhãn ở đầu mỗi câu trả lời" }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Tất cả" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    await expect(
+      page.getByRole("button", { name: "Lĩnh vực · Tất cả" }),
+    ).toBeVisible();
     // Deferred auth: the real composer with one send control plus the header
     // sign-in link; no login control inside the input.
     await expect(
@@ -86,7 +85,8 @@ test("a guest send holds the question and domain; login returns prefilled withou
 
   const question = "Tôi muốn ly hôn thì cần làm gì?";
   await page.getByLabel("Câu hỏi của bạn").fill(question);
-  await page.getByRole("button", { name: "Lao động" }).click();
+  await page.getByRole("button", { name: /^Lĩnh vực · / }).click();
+  await page.getByRole("menuitemradio", { name: "Lao động" }).click();
   await page.getByRole("button", { name: "Đăng nhập để gửi câu hỏi" }).click();
 
   // G3 shows the held question, the chosen domain and the return note.
@@ -112,8 +112,8 @@ test("a guest send holds the question and domain; login returns prefilled withou
   await expect(page).toHaveURL("http://localhost:3000/");
   await expect(textarea).toHaveValue(question);
   await expect(
-    page.getByRole("button", { name: "Lao động" }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("button", { name: "Lĩnh vực · Lao động" }),
+  ).toBeVisible();
   await expect(textarea).toBeFocused();
   // The held question is never auto-sent.
   await expect(page.getByRole("article")).toHaveCount(0);
@@ -154,19 +154,19 @@ test("the help button opens the legend dialog; Escape and Đóng close it", asyn
   await expect(dialog).toBeHidden();
 });
 
-test("the header compacts below 480px and shares one row on desktop", async ({
+test("the guest header keeps brand, date and sign-in on one row without a tagline", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await gotoGuestHome(page);
   const tagline = page.getByText("Hỏi luật, biết rõ phần nào có căn cứ");
-  await expect(tagline).toBeHidden();
+  await expect(tagline).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Giải thích các nhãn tin cậy" }),
   ).toBeVisible();
 
   await page.setViewportSize({ width: 1280, height: 900 });
-  await expect(tagline).toBeVisible();
+  await expect(tagline).toHaveCount(0);
   const brand = await page.getByText("Căn Cứ", { exact: true }).boundingBox();
   const date = await page
     .getByText("Dữ liệu pháp luật cập nhật đến 01/10/2026")

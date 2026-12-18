@@ -1,8 +1,10 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
-import type { KeyboardEvent, ReactNode, RefObject } from "react";
+import { useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 
+import { BlurFade } from "@/components/ui/blur-fade";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { Button } from "@/components/ui/button";
 import {
   ASK_ENABLED,
@@ -15,7 +17,7 @@ import { CITIZEN_COMPOSER } from "@/lib/strings";
 
 type QuestionComposerProps = {
   signedIn: boolean;
-  // Scopes the next question from the composer toolbar.
+  // Scopes the next question; sits in the composer footer, left of send.
   filter: ReactNode;
   // FR-23a notice under the input; only before the first question.
   showDataNotice: boolean;
@@ -39,6 +41,7 @@ export function QuestionComposer({
   error = null,
   textareaRef,
 }: QuestionComposerProps) {
+  const [focused, setFocused] = useState(false);
   const length = questionLength(value);
   const showCounter = length >= COUNTER_FROM;
   const describedBy =
@@ -60,12 +63,18 @@ export function QuestionComposer({
   }
 
   return (
-    <div>
-      <div className="rounded-2xl border border-border-strong bg-surface px-3 py-2 focus-within:border-primary sm:px-4">
+    <BlurFade delay={0.16}>
+      <div
+        className="relative rounded-2xl border border-border-strong bg-surface px-3 py-2 transition-colors focus-within:border-primary sm:px-4"
+        onFocus={() => setFocused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+        }}
+      >
+        {focused ? <BorderBeam size={96} duration={6} borderWidth={2} /> : null}
         {error ? (
           <p id="citizen-question-error" role="status" className="py-2 text-body-sm text-foreground">{error}</p>
         ) : null}
-        <div className="min-w-0 pt-1">{filter}</div>
         <label htmlFor="citizen-question" className="sr-only">{CITIZEN_COMPOSER.label}</label>
         <textarea
           id="citizen-question"
@@ -84,8 +93,9 @@ export function QuestionComposer({
             {CITIZEN_COMPOSER.counter(length)}
           </p>
         ) : null}
-        {ASK_ENABLED ? (
-          <div className="flex justify-end">
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <div className="min-w-0">{filter}</div>
+          {ASK_ENABLED ? (
             <Button
               type="button"
               size="icon"
@@ -103,16 +113,14 @@ export function QuestionComposer({
             >
               <ArrowUp aria-hidden="true" className="size-5" />
             </Button>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
       </div>
-      {signedIn && showDataNotice ? (
-        <p className="mt-2 text-caption text-muted-foreground">{CITIZEN_COMPOSER.dataNotice}</p>
-      ) : null}
-      {!signedIn ? (
-        <p className="mt-2 text-caption text-muted-foreground">{CITIZEN_COMPOSER.guestHint}</p>
-      ) : null}
-      <p className="mt-1 text-center text-caption text-muted-foreground">{CITIZEN_COMPOSER.disclaimer}</p>
-    </div>
+      <div className="mt-2 flex flex-col gap-1 px-1 text-caption text-muted-foreground">
+        {signedIn && showDataNotice ? <p>{CITIZEN_COMPOSER.dataNotice}</p> : null}
+        {!signedIn ? <p>{CITIZEN_COMPOSER.guestHint}</p> : null}
+        <p>{CITIZEN_COMPOSER.disclaimer}</p>
+      </div>
+    </BlurFade>
   );
 }

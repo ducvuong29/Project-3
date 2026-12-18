@@ -83,7 +83,7 @@ describe("G5 arrival", () => {
     expect(pw()).toHaveAttribute("autocomplete", "new-password");
     expect(pw()).toHaveAttribute("type", "password");
     expect(screen.getByText("Ít nhất 8 ký tự.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Hiện mật khẩu" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hiện mật khẩu mới" })).toBeInTheDocument();
     expect(screen.queryByLabelText(/Nhập lại/)).toBeNull();
     expect(document.querySelectorAll("input")).toHaveLength(1);
     expect(submit()).toHaveClass("w-full", "min-h-12");
@@ -92,8 +92,6 @@ describe("G5 arrival", () => {
       "href",
       "/auth/login",
     );
-    const card = document.querySelector("main > div");
-    expect(card).toHaveClass("w-full", "max-w-[420px]", "rounded-2xl", "border", "bg-surface", "p-6");
   });
 
   it.each([

@@ -48,9 +48,6 @@ beforeEach(() => {
 describe("G1 render", () => {
   it("shows brand, heading, labelled fields, toggle, button, link and no disclaimer", () => {
     render(<RegisterForm />);
-    expect(
-      screen.getByRole("link", { name: "Căn Cứ, về trang hỏi đáp" }),
-    ).toHaveAttribute("href", "/");
     expect(screen.getByRole("heading", { level: 1, name: "Đăng ký" })).toBeInTheDocument();
     expect(screen.getByText("Tạo tài khoản để lưu lịch sử và hỏi tiếp.")).toBeInTheDocument();
 
@@ -70,6 +67,7 @@ describe("G1 render", () => {
     }
     expect(screen.getByText("Ít nhất 8 ký tự.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Hiện mật khẩu" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hiện mật khẩu nhập lại" })).toBeInTheDocument();
     expect(submit()).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Đã có tài khoản? Đăng nhập" })).toHaveAttribute(
       "href",
@@ -87,15 +85,17 @@ describe("G1 render", () => {
     expect(field(/^Email/)).toHaveValue("");
   });
 
-  it("one toggle reveals and hides both password fields", async () => {
+  it("each password field has its own toggle", async () => {
     const user = userEvent.setup();
     render(<RegisterForm />);
     await user.click(screen.getByRole("button", { name: "Hiện mật khẩu" }));
     expect(field(/^Mật khẩu/)).toHaveAttribute("type", "text");
+    expect(field(/^Nhập lại/)).toHaveAttribute("type", "password");
+    await user.click(screen.getByRole("button", { name: "Hiện mật khẩu nhập lại" }));
     expect(field(/^Nhập lại/)).toHaveAttribute("type", "text");
     await user.click(screen.getByRole("button", { name: "Ẩn mật khẩu" }));
     expect(field(/^Mật khẩu/)).toHaveAttribute("type", "password");
-    expect(field(/^Nhập lại/)).toHaveAttribute("type", "password");
+    expect(field(/^Nhập lại/)).toHaveAttribute("type", "text");
   });
 });
 

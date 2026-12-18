@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink, FileText, Upload } from "lucide-react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -8,6 +9,7 @@ import type { ReactNode } from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { Button } from "@/components/ui/button";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { transition } from "@/lib/motion";
 import { ADMIN_ROUTES, ADMIN_SHELL } from "@/lib/strings";
 import { cn } from "@/lib/utils";
 
@@ -59,14 +61,22 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-touch-target items-center gap-2 rounded-lg px-3 text-body-sm font-semibold transition-colors",
+                  "relative flex min-h-touch-target items-center gap-2 rounded-lg px-3 text-body-sm font-medium transition-colors",
                   active
-                    ? "bg-primary-tint text-primary"
-                    : "text-foreground hover:bg-surface-muted",
+                    ? "text-primary"
+                    : "text-muted-foreground hover:bg-surface hover:text-foreground",
                 )}
               >
-                <Icon aria-hidden="true" className="size-4" />
-                {label}
+                {active ? (
+                  <motion.span
+                    layoutId="admin-nav-active"
+                    transition={transition.base}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-lg bg-primary-tint"
+                  />
+                ) : null}
+                <Icon aria-hidden="true" className="relative size-4" />
+                <span className="relative">{label}</span>
               </Link>
             );
           })}
@@ -85,7 +95,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-admin px-gutter-mobile py-6 sm:px-gutter-tablet lg:px-gutter-desktop"
+          className="mx-auto flex w-full max-w-admin flex-col gap-6 px-gutter-mobile py-6 outline-none sm:px-gutter-tablet lg:px-gutter-desktop lg:py-12"
         >
           {children}
         </main>

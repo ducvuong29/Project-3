@@ -30,6 +30,7 @@ import {
 } from "@/lib/strings";
 
 import { DOMAINS, DRAFT_KEY, homeApi } from "./fixtures";
+import { pickDomain } from "./domain-helpers";
 
 const { apiFetch, accessToken, push, replace, refresh, router } = vi.hoisted(
   () => {
@@ -280,7 +281,7 @@ describe("signed-in ask", () => {
     const open = deferredFetch();
     const user = userEvent.setup();
     const { textarea } = await renderSignedIn();
-    await user.click(screen.getByRole("button", { name: "Lao động" }));
+    await pickDomain(user, "Lao động");
     textarea.focus();
     fireEvent.change(textarea, {
       target: { value: `  ${LABOR_QUESTION}  ` },
@@ -735,7 +736,7 @@ describe("signed-in ask", () => {
     );
     const user = userEvent.setup();
     const { textarea } = await renderSignedIn();
-    await user.click(screen.getByRole("button", { name: "Lao động" }));
+    await pickDomain(user, "Lao động");
     fireEvent.change(textarea, { target: { value: "Câu hỏi được giữ" } });
     submitWithKeyboard(textarea);
 
@@ -786,7 +787,7 @@ describe("signed-in ask", () => {
       .mockReturnValueOnce(Promise.resolve(second.response));
     const user = userEvent.setup();
     const { textarea } = await renderSignedIn();
-    await user.click(screen.getByRole("button", { name: "Lao động" }));
+    await pickDomain(user, "Lao động");
     fireEvent.change(textarea, { target: { value: "Câu hỏi một" } });
     submitWithKeyboard(textarea);
     await waitFor(() =>
@@ -801,14 +802,14 @@ describe("signed-in ask", () => {
     await screen.findByText(FINAL_TRUST.text);
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
-    await user.click(screen.getByRole("button", { name: "Đất đai" }));
+    await pickDomain(user, "Đất đai");
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(screen.getByText("Câu hỏi một", { selector: "span" })).toBeInTheDocument();
     expect(screen.getByText(FINAL_TRUST.text)).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Đất đai" }),
-    ).toHaveAttribute("aria-pressed", "true");
+      screen.getByRole("button", { name: "Lĩnh vực · Đất đai" }),
+    ).toBeInTheDocument();
 
     fireEvent.change(textarea, { target: { value: "Câu hỏi hai" } });
     submitWithKeyboard(textarea);
@@ -860,8 +861,8 @@ describe("signed-in ask", () => {
     });
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: CITIZEN_DOMAINS.all }),
-      ).toHaveAttribute("aria-pressed", "true"),
+        screen.getByRole("button", { name: CITIZEN_DOMAINS.trigger(CITIZEN_DOMAINS.all) }),
+      ).toBeInTheDocument(),
     );
   });
 

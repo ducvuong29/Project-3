@@ -5,6 +5,10 @@ import { FILE_ERRORS, UPLOAD_ERRORS } from "@/lib/strings";
 
 export const MAX_FILE_BYTES = 52_428_800;
 
+// The one accepted format; the picker, the gate and the shown limits read this.
+export const ACCEPTED_MIME = "application/pdf";
+export const ACCEPTED_LABEL = "PDF";
+
 export const DOC_TYPES = ["luat", "nghi_dinh", "thong_tu", "other"] as const;
 
 export type TestQuestionInput = {
@@ -85,12 +89,18 @@ export function validateFile(
   file: Pick<File, "name" | "size" | "type">,
 ): string | null {
   if (
-    file.type !== "application/pdf" ||
+    file.type !== ACCEPTED_MIME ||
     !file.name.toLowerCase().endsWith(".pdf")
   ) {
-    return FILE_ERRORS.rejected(file.name);
+    return FILE_ERRORS.wrongType(file.name);
   }
-  if (file.size > MAX_FILE_BYTES) return FILE_ERRORS.rejected(file.name);
+  if (file.size > MAX_FILE_BYTES) {
+    return FILE_ERRORS.tooLarge(
+      file.name,
+      formatFileSize(file.size),
+      formatFileSize(MAX_FILE_BYTES),
+    );
+  }
   return null;
 }
 

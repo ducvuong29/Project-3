@@ -12,6 +12,7 @@ import {
 } from "@/lib/strings";
 
 import { DOMAINS } from "./fixtures";
+import { DOMAIN_TRIGGER, pickDomain } from "./domain-helpers";
 
 const { apiFetch, askMock, router } = vi.hoisted(() => ({
   apiFetch: vi.fn(),
@@ -67,31 +68,27 @@ function composerRegion(textarea: HTMLElement): HTMLElement {
 }
 
 describe("composer chrome", () => {
-  it("puts the domain filter above the input and out of the header", async () => {
+  it("puts the domain filter in the composer footer, below the input and out of the header", async () => {
     const textarea = await renderSignedIn();
     const region = composerRegion(textarea);
-    const group = await within(region).findByRole("group", {
-      name: CITIZEN_DOMAINS.groupLabel,
-    });
+    const group = await within(region).findByRole("button", { name: DOMAIN_TRIGGER });
     expect(
-      group.compareDocumentPosition(textarea) & Node.DOCUMENT_POSITION_FOLLOWING,
+      group.compareDocumentPosition(textarea) & Node.DOCUMENT_POSITION_PRECEDING,
     ).toBeTruthy();
     expect(
-      within(screen.getByRole("banner")).queryByRole("group"),
+      within(screen.getByRole("banner")).queryByRole("button", { name: DOMAIN_TRIGGER }),
     ).toBeNull();
   });
 
-  it("gives guests the textarea, the filter above it and one send control", async () => {
+  it("gives guests the textarea, the filter below it and one send control", async () => {
     render(<CitizenHome signedIn={false} forbidden={false} />);
     const textarea = (await screen.findByLabelText(
       CITIZEN_COMPOSER.label,
     )) as HTMLTextAreaElement;
     const region = composerRegion(textarea);
-    const group = await within(region).findByRole("group", {
-      name: CITIZEN_DOMAINS.groupLabel,
-    });
+    const group = await within(region).findByRole("button", { name: DOMAIN_TRIGGER });
     expect(
-      group.compareDocumentPosition(textarea) & Node.DOCUMENT_POSITION_FOLLOWING,
+      group.compareDocumentPosition(textarea) & Node.DOCUMENT_POSITION_PRECEDING,
     ).toBeTruthy();
     expect(
       within(region).getByRole("button", {
@@ -115,9 +112,7 @@ describe("composer chrome", () => {
     askMock.mockImplementation(async (_request, { onOpen }) => onOpen());
     const textarea = await renderSignedIn();
     const region = composerRegion(textarea);
-    await userEvent.click(
-      await within(region).findByRole("button", { name: "Lao động" }),
-    );
+    await pickDomain(userEvent, "Lao động", region);
     fireEvent.change(textarea, { target: { value: "Nghỉ việc báo trước bao lâu?" } });
     fireEvent.keyDown(textarea, { key: "Enter" });
     await waitFor(() => expect(askMock).toHaveBeenCalledTimes(1));

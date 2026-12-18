@@ -15,6 +15,7 @@ import { detectSmallTalk } from "@/lib/citizen/small-talk";
 import { CITIZEN_ASK, CITIZEN_COMPOSER, SMALL_TALK } from "@/lib/strings";
 
 import { DOMAINS, homeApi } from "./fixtures";
+import { DOMAIN_TRIGGER } from "./domain-helpers";
 
 const { apiFetch, accessToken, push, replace, refresh, router } = vi.hoisted(
   () => {
@@ -122,7 +123,7 @@ describe("small talk in the thread", () => {
 
   it("lists the loaded domains", async () => {
     const textarea = await renderSignedIn();
-    await screen.findByRole("button", { name: "Lao động" });
+    await screen.findByRole("button", { name: DOMAIN_TRIGGER });
 
     send(textarea, "Bạn hiểu biết về những lĩnh vực nào?");
 

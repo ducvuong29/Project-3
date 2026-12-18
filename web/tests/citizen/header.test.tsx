@@ -6,6 +6,7 @@ import { CitizenHome } from "@/components/citizen/citizen-home";
 import { CITIZEN_DOMAINS, CITIZEN_HEADER } from "@/lib/strings";
 
 import { DOMAINS, homeApi } from "./fixtures";
+import { DOMAIN_TRIGGER } from "./domain-helpers";
 
 const { apiFetch, router } = vi.hoisted(() => ({
   apiFetch: vi.fn(),
@@ -29,12 +30,11 @@ beforeEach(() => {
 describe("citizen header", () => {
   it("shows brand, tagline, date, help and the filters", async () => {
     render(<CitizenHome signedIn={false} forbidden={false} />);
-    await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel });
+    await screen.findByRole("button", { name: DOMAIN_TRIGGER });
 
     expect(screen.getByText(CITIZEN_HEADER.brand)).toBeInTheDocument();
-    expect(screen.getByText(CITIZEN_HEADER.tagline)).toHaveClass(
-      "max-compact-header-max:hidden",
-    );
+    // The tagline lives in the signed-in rail only; the guest bar stays quiet.
+    expect(screen.queryByText(CITIZEN_HEADER.tagline)).toBeNull();
     expect(
       screen.getByText("Dữ liệu pháp luật cập nhật đến 15/09/2026"),
     ).toBeInTheDocument();
@@ -48,7 +48,7 @@ describe("citizen header", () => {
 
   it("gives guests a touch-sized sign-in link in a reading-width bar", async () => {
     render(<CitizenHome signedIn={false} forbidden={false} />);
-    await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel });
+    await screen.findByRole("button", { name: DOMAIN_TRIGGER });
 
     const signIn = screen.getByRole("link", { name: CITIZEN_HEADER.signIn });
     expect(signIn).toHaveAttribute("href", "/auth/login");
@@ -60,7 +60,7 @@ describe("citizen header", () => {
 
   it("shows the avatar only when signed in", async () => {
     render(<CitizenHome signedIn forbidden={false} />);
-    await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel });
+    await screen.findByRole("button", { name: DOMAIN_TRIGGER });
 
     const avatar = screen.getByRole("button", {
       name: CITIZEN_HEADER.accountMenu,

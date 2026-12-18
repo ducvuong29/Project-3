@@ -13,6 +13,9 @@ type ConfirmDialogProps = {
   title: string;
   // Must state the consequence and end with the irreversibility sentence.
   body: string;
+  // Optional quoted item (e.g. a conversation title), clamped to 2 lines; the
+  // full text stays in the title attribute and in the accessible description.
+  preview?: string;
   actionLabel: string;
   cancelLabel?: string;
   confirmVariant?: "destructive" | "default";
@@ -32,6 +35,7 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   body,
+  preview,
   actionLabel,
   cancelLabel = ACCOUNT.cancel,
   confirmVariant = "destructive",
@@ -46,51 +50,64 @@ export function ConfirmDialog({
         <AlertDialog.Trigger asChild>{trigger}</AlertDialog.Trigger>
       ) : null}
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="fixed inset-0 z-50 bg-scrim" />
-        <AlertDialog.Content
-          onCloseAutoFocus={(event) => {
-            if (!returnFocus) return;
-            event.preventDefault();
-            returnFocus.current?.focus();
-          }}
-          className="fixed top-1/2 left-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-2xl border border-border bg-surface p-6 shadow-overlay"
-        >
-          <AlertDialog.Title className="text-title">{title}</AlertDialog.Title>
-          <AlertDialog.Description className="text-body-sm text-muted-foreground">
-            {body}
-          </AlertDialog.Description>
-          <div className="flex flex-wrap justify-end gap-2">
-            <AlertDialog.Cancel
-              className={buttonVariants({
-                variant: "outline",
-                className: "min-h-touch-target",
-              })}
-            >
-              {cancelLabel}
-            </AlertDialog.Cancel>
-            <AlertDialog.Action
-              disabled={pending}
-              onClick={(event) => {
-                // Keep the dialog open while the request is in flight; the
-                // caller closes it when the request settles.
-                event.preventDefault();
-                onConfirm();
-              }}
-              className={buttonVariants({
-                variant: confirmVariant,
-                className: "min-h-touch-target",
-              })}
-            >
-              {pending ? (
-                <Loader2
+        <AlertDialog.Overlay className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-scrim p-4 motion-safe:animate-[cc-fade_var(--cc-duration-dialog)_var(--cc-ease-out)_both]">
+          <AlertDialog.Content
+            onCloseAutoFocus={(event) => {
+              if (!returnFocus) return;
+              event.preventDefault();
+              returnFocus.current?.focus();
+            }}
+            className="animate-dialog-in flex max-h-[calc(100dvh-2rem)] w-full max-w-[420px] flex-col gap-4 rounded-2xl border border-border bg-surface p-6 shadow-overlay"
+          >
+            <AlertDialog.Title className="text-title">{title}</AlertDialog.Title>
+            <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
+              {preview ? (
+                <p
+                  title={preview}
                   aria-hidden="true"
-                  className="animate-spin motion-reduce:animate-none"
-                />
+                  className="line-clamp-2 rounded-control bg-muted px-3 py-2 text-body-sm font-semibold break-words"
+                >
+                  {preview}
+                </p>
               ) : null}
-              {actionLabel}
-            </AlertDialog.Action>
-          </div>
-        </AlertDialog.Content>
+              <AlertDialog.Description className="text-body-sm text-muted-foreground">
+                {preview ? <span className="sr-only">{preview}. </span> : null}
+                {body}
+              </AlertDialog.Description>
+            </div>
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <AlertDialog.Cancel
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "min-h-touch-target w-full sm:w-auto",
+                })}
+              >
+                {cancelLabel}
+              </AlertDialog.Cancel>
+              <AlertDialog.Action
+                disabled={pending}
+                onClick={(event) => {
+                  // Keep the dialog open while the request is in flight; the
+                  // caller closes it when the request settles.
+                  event.preventDefault();
+                  onConfirm();
+                }}
+                className={buttonVariants({
+                  variant: confirmVariant,
+                  className: "min-h-touch-target w-full sm:w-auto",
+                })}
+              >
+                {pending ? (
+                  <Loader2
+                    aria-hidden="true"
+                    className="animate-spin motion-reduce:animate-none"
+                  />
+                ) : null}
+                {actionLabel}
+              </AlertDialog.Action>
+            </div>
+          </AlertDialog.Content>
+        </AlertDialog.Overlay>
       </AlertDialog.Portal>
     </AlertDialog.Root>
   );

@@ -46,6 +46,7 @@ const baseHandler: Handler = (path) => {
       doc_id: "doc-1",
       state: "running",
       stage: "parse",
+      progress: 50,
     };
   }
   if (path === "/v1/documents/doc-1") return { pages_unindexed: 2 };
@@ -135,7 +136,7 @@ describe("UploadForm validation", () => {
       document.querySelector('input[type="file"]') as HTMLInputElement,
       { target: { files: [bad] } },
     );
-    expect(screen.getByText(FILE_ERRORS.rejected("scan.txt"))).toBeInTheDocument();
+    expect(screen.getByText(FILE_ERRORS.wrongType("scan.txt"))).toBeInTheDocument();
     expect(screen.queryByLabelText("Tên văn bản")).toBeNull();
     expect(paths()).toEqual(["/v1/domains"]);
   });
@@ -554,7 +555,7 @@ describe("UploadForm feedback and locking", () => {
     expect(screen.queryByRole("progressbar")).toBeNull();
     expect(screen.queryByLabelText("Tên văn bản")).toBeNull();
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: UPLOAD.dropPrompt })).toHaveFocus(),
+      expect(screen.getByRole("button", { name: UPLOAD.pickFile })).toHaveFocus(),
     );
   });
 
@@ -595,7 +596,7 @@ describe("UploadForm locking", () => {
     expect(screen.getByLabelText("Tên văn bản")).toBeDisabled();
     expect(screen.getByLabelText("Lĩnh vực")).toBeDisabled();
     expect(screen.getByLabelText("Số hiệu")).toBeDisabled();
-    expect(screen.getByRole("button", { name: UPLOAD.dropPrompt })).toBeDisabled();
+    expect(screen.getByRole("button", { name: UPLOAD.pickFile })).toBeDisabled();
     expect(
       screen.getByRole("button", { name: UPLOAD.submitting }),
     ).toBeDisabled();
@@ -652,6 +653,7 @@ describe("UploadForm resume", () => {
           doc_id: "doc-1",
           state: "running",
           stage: "parse",
+          progress: 50,
         };
       }
       return baseHandler(path);

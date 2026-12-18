@@ -26,13 +26,22 @@ type PageHeaderProps = {
 };
 
 // Brand and tagline: inline in the header, stacked at the top of the rail.
-export function Brand({ className }: { className: string }) {
+export function Brand({
+  className,
+  tagline = false,
+}: {
+  className: string;
+  // Only the signed-in rail carries the tagline; the header stays quiet.
+  tagline?: boolean;
+}) {
   return (
     <div className={className}>
       <p className="inline-flex items-center gap-2 text-title tracking-tight text-foreground"><BrandMark className="size-6" />{CITIZEN_HEADER.brand}</p>
-      <p className="text-caption text-subtle-foreground max-compact-header-max:hidden">
-        {CITIZEN_HEADER.tagline}
-      </p>
+      {tagline ? (
+        <p className="text-caption text-subtle-foreground max-compact-header-max:hidden">
+          {CITIZEN_HEADER.tagline}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -127,7 +136,7 @@ export function PageHeader({
             {signedIn ? (
               <AvatarMenu />
             ) : (
-              <Button asChild variant="link" className="px-3">
+              <Button asChild variant="secondary" className="min-h-touch-target px-4">
                 <Link href={ROUTES.login}>{CITIZEN_HEADER.signIn}</Link>
               </Button>
             )}

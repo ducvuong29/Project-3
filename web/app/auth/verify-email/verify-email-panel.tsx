@@ -56,7 +56,7 @@ export function VerifyEmailPanel() {
   return (
     <AuthCard>
       <div className="flex flex-col gap-2">
-        <h1 ref={headingRef} tabIndex={-1} className="text-display">
+        <h1 ref={headingRef} tabIndex={-1} className="text-heading">
           {VERIFY.title}
         </h1>
         {email ? (
@@ -81,12 +81,12 @@ export function VerifyEmailPanel() {
         {email ? status : ""}
       </p>
       <div className="flex flex-col gap-3">
-        <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+        <Button asChild variant="link" size="sm" className="self-start -mx-3">
           <Link href={ROUTES.register} onClick={clearPendingEmail}>
             {VERIFY.changeEmail}
           </Link>
         </Button>
-        <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+        <Button asChild variant="link" size="sm" className="self-start -mx-3">
           <Link href={ROUTES.login}>{VERIFY.toLogin}</Link>
         </Button>
       </div>

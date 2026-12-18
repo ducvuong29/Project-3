@@ -261,7 +261,7 @@ test("opens a late cited clause inside the reading pane", async ({ context, page
   });
   await chip.click();
   const pane = page.getByRole("region", { name: "Nội dung điều luật" });
-  await expect(pane.locator(".bg-highlight")).toBeInViewport();
+  await expect(pane.locator("[data-cited-clause]")).toBeInViewport();
   await expect(chip).toBeFocused();
 });
 
@@ -277,16 +277,20 @@ for (const width of [360, 1024, 1280]) {
     expect(box!.height).toBeGreaterThanOrEqual(24);
     await chip.focus();
     await chip.click();
-    // Desktop select keeps focus on the chip (dialogs move it to the heading).
-    if (width >= 1280) await expect(chip).toBeFocused();
-
-    if (width < 1280) {
+    // Opening moves focus to the panel heading (column and drawer alike).
+    if (width >= 1280) {
+      await expect(
+        page
+          .getByRole("complementary", { name: "Nguồn được trích" })
+          .getByRole("heading", { level: 2 }),
+      ).toBeFocused();
+    } else {
       const opened = page.getByRole("dialog", { name: /Điều 36/ });
       await expect(opened.getByRole("heading", { level: 2 })).toBeFocused();
     }
     const region = page.getByRole("region", { name: "Nội dung điều luật" });
     await expect(region).toBeVisible();
-    await expect(region.locator(".bg-highlight")).toHaveCount(1);
+    await expect(region.locator("[data-cited-clause]")).toHaveCount(1);
     await expect(page.getByText("Còn hiệu lực")).toBeVisible();
 
     // Keyboard scrolling of the focusable region.
@@ -576,12 +580,13 @@ test("composer chrome: filter above the input, one disclaimer line, data notice 
   await page.goto("/");
 
   const textarea = page.getByLabel("Câu hỏi của bạn");
-  const group = page.getByRole("group", { name: "Lĩnh vực pháp luật" });
+  const group = page.getByRole("button", { name: /^Lĩnh vực · / });
   await expect(group).toBeVisible();
-  await expect(page.getByRole("banner").getByRole("group")).toHaveCount(0);
+  await expect(page.getByRole("banner").getByRole("button", { name: /^Lĩnh vực · / })).toHaveCount(0);
   const groupBox = (await group.boundingBox())!;
   const inputBox = (await textarea.boundingBox())!;
-  expect(groupBox.y + groupBox.height).toBeLessThanOrEqual(inputBox.y);
+  // The control sits in the composer footer, below the text field.
+  expect(groupBox.y).toBeGreaterThanOrEqual(inputBox.y + inputBox.height - 1);
 
   const notice = page.getByText(/^Câu hỏi được xử lý qua một số dịch vụ bên thứ ba/);
   const disclaimer = page.getByText("Thông tin pháp luật, không phải tư vấn pháp lý.");

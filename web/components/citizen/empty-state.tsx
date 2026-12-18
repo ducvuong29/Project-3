@@ -2,9 +2,9 @@
 
 import type { RefObject } from "react";
 
-import { BrandMark } from "@/components/ui/brand-mark";
 import { SampleQuestionButton } from "@/components/citizen/sample-question-button";
 import { TrustLegend } from "@/components/citizen/trust-legend";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { CITIZEN_HOME, SAMPLE_QUESTIONS } from "@/lib/strings";
 
 type EmptyStateProps = {
@@ -12,11 +12,11 @@ type EmptyStateProps = {
   headingRef: RefObject<HTMLHeadingElement | null>;
 };
 
+// Left-aligned on the column axis shared with the composer and the samples.
 export function EmptyState({ headingRef }: EmptyStateProps) {
   return (
-    <section className="flex flex-col items-center gap-5 pb-2 pt-8 text-center md:pt-16">
-      <BrandMark className="size-14" />
-      <div>
+    <section className="flex flex-col gap-3 pb-2 pt-8 md:pt-16">
+      <BlurFade>
         <h1
           ref={headingRef}
           tabIndex={-1}
@@ -24,33 +24,34 @@ export function EmptyState({ headingRef }: EmptyStateProps) {
         >
           {CITIZEN_HOME.heading}
         </h1>
-        <p className="mx-auto mt-3 max-w-lg text-body-sm text-muted-foreground">
+      </BlurFade>
+      <BlurFade delay={0.08}>
+        <p className="max-w-xl text-body text-muted-foreground">
           {CITIZEN_HOME.subline}
         </p>
-      </div>
+      </BlurFade>
     </section>
   );
 }
 
 export function QuestionSuggestions({ onSample }: { onSample: (question: string) => void }) {
   return (
-    <section className="mx-auto flex w-full max-w-xl flex-col gap-3 px-1 pb-6 sm:px-4">
-      <div>
-        <p className="mt-2 text-caption font-medium text-muted-foreground">
-          {CITIZEN_HOME.samplesLabel}
-        </p>
-        <p className="mt-1 text-caption text-muted-foreground">
-          {CITIZEN_HOME.samplesHint}
-        </p>
-        <ul className="mt-1 divide-y divide-border">
-          {SAMPLE_QUESTIONS.map((question) => (
-            <li key={question}>
-              <SampleQuestionButton question={question} onSelect={onSample} />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <TrustLegend />
-    </section>
+    <BlurFade delay={0.24}>
+      <section className="flex w-full flex-col gap-6 pb-6">
+        <div>
+          <p className="text-caption font-medium text-muted-foreground">
+            {CITIZEN_HOME.samplesLabel}
+          </p>
+          <ul className="mt-2 grid gap-3 sm:grid-cols-2">
+            {SAMPLE_QUESTIONS.map((question) => (
+              <li key={question} className="flex">
+                <SampleQuestionButton question={question} onSelect={onSample} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <TrustLegend />
+      </section>
+    </BlurFade>
   );
 }

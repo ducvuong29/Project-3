@@ -1,7 +1,7 @@
 "use client";
 
-import { Check } from "lucide-react";
-import type { KeyboardEvent } from "react";
+import { Check, ChevronDown } from "lucide-react";
+import { DropdownMenu } from "radix-ui";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,115 +14,83 @@ type DomainFilterProps = {
   onChange: (value: string | null) => void;
 };
 
-// Selected is never color-only: aria-pressed styles the chip and a check icon
-// joins the label.
-function FilterChip({
-  pressed,
-  label,
-  onClick,
-}: {
-  pressed: boolean;
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <Button
-      type="button"
-      variant="chip"
-      aria-pressed={pressed}
-      className="min-h-touch-target rounded-full border-transparent bg-surface px-3 text-caption aria-pressed:border-transparent aria-pressed:bg-primary-tint"
-      onClick={onClick}
-    >
-      {pressed ? <Check aria-hidden="true" className="size-4" /> : null}
-      {label}
-    </Button>
-  );
-}
+const ALL = "__all__";
 
-export function DomainFilter({
-  domains,
-  selected,
-  onChange,
-}: DomainFilterProps) {
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const handled = [
-      "ArrowRight",
-      "ArrowLeft",
-      "ArrowDown",
-      "ArrowUp",
-      "Home",
-      "End",
-    ];
-    if (!handled.includes(event.key)) return;
-    const buttons = Array.from(
-      event.currentTarget.querySelectorAll<HTMLButtonElement>("button"),
-    );
-    if (buttons.length === 0) return;
-    if (event.key === "Home") {
-      event.preventDefault();
-      buttons[0]?.focus();
-      return;
-    }
-    if (event.key === "End") {
-      event.preventDefault();
-      buttons[buttons.length - 1]?.focus();
-      return;
-    }
-    const forward = event.key === "ArrowRight" || event.key === "ArrowDown";
-    const current = buttons.indexOf(
-      document.activeElement as HTMLButtonElement,
-    );
-    const next =
-      (current + (forward ? 1 : -1) + buttons.length) % buttons.length;
-    event.preventDefault();
-    buttons[next]?.focus();
-  }
+const ITEM_CLASS =
+  "flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground";
 
-  // A compact row above the composer input: the filter scopes the next
-  // question. Mobile scrolls sideways; from md the chips wrap.
-  return (
-    <div className="flex items-baseline gap-2">
-      <p className="shrink-0 text-caption text-muted-foreground max-md:sr-only">
-        {CITIZEN_DOMAINS.overline}
-      </p>
-      {domains.status === "error" ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="text-body-sm text-muted-foreground">
-            {CITIZEN_HEADER.domainsError}
-          </p>
-          <Button
-            type="button"
-            variant="outline"
-            className="min-h-touch-target"
-            onClick={domains.retry}
-          >
-            {CITIZEN_HEADER.retry}
-          </Button>
-        </div>
-      ) : domains.status === "ready" ? (
-        <div
-          role="group"
-          aria-label={CITIZEN_DOMAINS.groupLabel}
-          className="flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 py-1 [scrollbar-width:thin] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:py-0"
-          onKeyDown={handleKeyDown}
+// One control in the composer footer ("<label> · <current domain>"). It opens a Radix
+// radio menu (arrows, Home/End, type-ahead, Enter, Esc; focus returns to the
+// trigger). The selected row carries a check icon, never color alone.
+export function DomainFilter({ domains, selected, onChange }: DomainFilterProps) {
+  if (domains.status === "error") {
+    return (
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="text-body-sm text-muted-foreground">
+          {CITIZEN_HEADER.domainsError}
+        </p>
+        <Button
+          type="button"
+          variant="outline"
+          className="min-h-touch-target"
+          onClick={domains.retry}
         >
-          <FilterChip
-            pressed={selected === null}
-            label={CITIZEN_DOMAINS.all}
-            onClick={() => onChange(null)}
+          {CITIZEN_HEADER.retry}
+        </Button>
+      </div>
+    );
+  }
+  if (domains.status !== "ready") return <Skeleton className="h-11 w-36" />;
+
+  const current =
+    domains.domains.find((option) => option.value === selected)?.label ??
+    CITIZEN_DOMAINS.all;
+
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          className="group/filter min-h-touch-target max-w-full gap-1 px-3 text-body-sm text-muted-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
+        >
+          <span className="truncate">{CITIZEN_DOMAINS.trigger(current)}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className="size-4 shrink-0 transition-transform duration-fast group-data-[state=open]/filter:rotate-180 motion-reduce:transition-none"
           />
-          {domains.domains.map((option) => (
-            <FilterChip
-              key={option.value}
-              pressed={selected === option.value}
-              label={option.label}
-              onClick={() => onChange(option.value)}
-            />
-          ))}
-        </div>
-      ) : (
-        <Skeleton className="h-11 w-24" />
-      )}
-    </div>
+        </Button>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          align="start"
+          side="top"
+          sideOffset={8}
+          collisionPadding={8}
+          className="z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-56 animate-dialog-in overflow-y-auto rounded-md border border-border bg-surface p-1 shadow-overlay"
+        >
+          <DropdownMenu.RadioGroup
+            value={selected ?? ALL}
+            onValueChange={(value) => onChange(value === ALL ? null : value)}
+          >
+            {[
+              { value: ALL, label: CITIZEN_DOMAINS.all },
+              ...domains.domains,
+            ].map((option) => (
+              <DropdownMenu.RadioItem
+                key={option.value}
+                value={option.value}
+                className={ITEM_CLASS}
+              >
+                <span className="flex-1">{option.label}</span>
+                <DropdownMenu.ItemIndicator>
+                  <Check aria-hidden="true" className="size-4 text-primary" />
+                </DropdownMenu.ItemIndicator>
+              </DropdownMenu.RadioItem>
+            ))}
+          </DropdownMenu.RadioGroup>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   );
 }

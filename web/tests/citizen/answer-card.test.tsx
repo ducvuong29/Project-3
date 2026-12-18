@@ -154,7 +154,7 @@ describe("answer card", () => {
     expect(chip).toHaveAttribute("data-variant", "citation");
     expect(chip).toHaveClass("min-h-7", "whitespace-normal", "flex-wrap");
     expect(chip).not.toHaveClass("m-1");
-    const row = chip.parentElement as HTMLElement;
+    const row = chip.parentElement!.parentElement as HTMLElement;
     expect(row).toHaveClass("flex", "flex-wrap", "gap-2");
   });
 

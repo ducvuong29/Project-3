@@ -369,7 +369,8 @@ describe("history rail", () => {
     expect(await within(rail()).findAllByRole("link")).toHaveLength(20);
     const search = within(rail()).getByRole("searchbox", { name: CITIZEN_HISTORY.searchTitles });
     await userEvent.type(search, "cau hoi 24");
-    expect(within(rail()).getAllByRole("link")).toHaveLength(1);
+    // Rows leave with a short exit animation.
+    await waitFor(() => expect(within(rail()).getAllByRole("link")).toHaveLength(1));
     expect(within(rail()).getByRole("link", { name: /Câu hỏi 24/ })).toBeVisible();
     await userEvent.type(search, "x");
     expect(within(rail()).getByRole("status")).toHaveTextContent(CITIZEN_HISTORY.matchCount(0));
@@ -462,7 +463,7 @@ describe("history rail", () => {
       await screen.findByRole("menuitem", { name: CITIZEN_HISTORY.deleteItem }),
     );
     const dialog = await screen.findByRole("alertdialog", {
-      name: ACCOUNT.deleteOneTitle("Nghỉ việc cần báo trước"),
+      name: ACCOUNT.deleteOneTitle(),
     });
     await userEvent.click(
       within(dialog).getByRole("button", { name: ACCOUNT.deleteOneConfirm }),

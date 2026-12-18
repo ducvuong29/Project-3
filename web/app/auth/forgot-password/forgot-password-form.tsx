@@ -85,7 +85,7 @@ export function ForgotPasswordForm() {
   return (
     <AuthCard>
       <div className="flex flex-col gap-2">
-        <h1 className="text-display">{FORGOT.title}</h1>
+        <h1 className="text-heading">{FORGOT.title}</h1>
         <p className="text-body text-muted-foreground">{FORGOT.subline}</p>
       </div>
       <div role="status" className="text-body text-muted-foreground">
@@ -113,14 +113,14 @@ export function ForgotPasswordForm() {
         />
         <Button
           type="submit"
-          className="mt-2 w-full min-h-12"
+          size="lg" className="mt-2 w-full"
           aria-disabled={pending || countdown.counting ? "true" : undefined}
         >
           {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
           {countdown.counting ? VERIFY.resendIn(countdown.remaining) : FORGOT.submit}
         </Button>
       </form>
-      <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+      <Button asChild variant="link" size="sm" className="self-start -mx-3">
         <Link href={ROUTES.login}>{FORGOT.toLogin}</Link>
       </Button>
     </AuthCard>

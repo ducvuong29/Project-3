@@ -116,10 +116,9 @@ describe("signed-in home", () => {
     expect(textarea).toHaveFocus();
     expect(window.sessionStorage.getItem(DRAFT_KEY)).toBeNull();
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Lao động" })).toHaveAttribute(
-        "aria-pressed",
-        "true",
-      ),
+      expect(
+        screen.getByRole("button", { name: "Lĩnh vực · Lao động" }),
+      ).toBeInTheDocument(),
     );
     expect(apiFetch.mock.calls.map(([path]) => path)).toEqual([
       "/v1/domains",

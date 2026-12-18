@@ -1,16 +1,17 @@
 "use client";
 
 import { isAuthRetryableFetchError } from "@supabase/supabase-js";
-import { Loader2 } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ChevronDown, Loader2 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { AlertMessage } from "@/components/auth/alert-message";
-import { FormField } from "@/components/auth/form-field";
-import { PasswordToggle } from "@/components/auth/password-toggle";
 import { Button } from "@/components/ui/button";
+import { PasswordField } from "@/components/ui/password-field";
 import { REGISTER_ERRORS, RESET_ERRORS } from "@/lib/auth/strings";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/validate";
+import { easeOut, duration, useMotionSafe } from "@/lib/motion";
 import { getSupabase } from "@/lib/supabase/client";
 import { ACCOUNT } from "@/lib/strings";
 
@@ -22,7 +23,6 @@ export function ChangePasswordForm({ email }: { email: string }) {
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [visible, setVisible] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [alert, setAlert] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -32,6 +32,8 @@ export function ChangePasswordForm({ email }: { email: string }) {
   const currentRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLInputElement>(null);
   const confirmRef = useRef<HTMLInputElement>(null);
+  const panelId = useId();
+  const { reduced } = useMotionSafe();
   const refs = { current: currentRef, next: nextRef, confirm: confirmRef };
 
   useEffect(() => {
@@ -46,7 +48,6 @@ export function ChangePasswordForm({ email }: { email: string }) {
     setCurrent("");
     setNext("");
     setConfirm("");
-    setVisible(false);
     setErrors({});
     setAlert(null);
     setOpen(false);
@@ -108,78 +109,106 @@ export function ChangePasswordForm({ email }: { email: string }) {
     }
   }
 
-  if (!open) {
-    return (
+  const panelMotion = reduced
+    ? { initial: false as const, transition: { duration: 0 } }
+    : {
+        initial: { height: 0, opacity: 0 },
+        animate: { height: "auto", opacity: 1 },
+        exit: { height: 0, opacity: 0 },
+        transition: { duration: duration.base, ease: easeOut },
+      };
+
+  return (
+    <div className="flex flex-col gap-4">
       <Button
         ref={triggerRef}
         type="button"
         variant="outline"
         className="min-h-touch-target self-start"
-        onClick={() => setOpen(true)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => {
+          if (!open) setOpen(true);
+          else if (!pending) reset();
+        }}
       >
         {ACCOUNT.changePassword}
+        <ChevronDown
+          aria-hidden="true"
+          className={`transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+        />
       </Button>
-    );
-  }
-
-  return (
-    <form
-      noValidate
-      onSubmit={onSubmit}
-      aria-busy={pending || undefined}
-      className="flex flex-col gap-4"
-    >
-      {alert ? <AlertMessage ref={alertRef} message={alert} /> : null}
-      <FormField
-        id="current-password"
-        label={ACCOUNT.currentPassword}
-        ref={currentRef}
-        type={visible ? "text" : "password"}
-        autoComplete="current-password"
-        value={current}
-        onChange={(event) => setCurrent(event.target.value)}
-        error={errors.current}
-      />
-      <FormField
-        id="new-password"
-        label={ACCOUNT.newPassword}
-        ref={nextRef}
-        type={visible ? "text" : "password"}
-        autoComplete="new-password"
-        value={next}
-        onChange={(event) => setNext(event.target.value)}
-        error={errors.next}
-      />
-      <FormField
-        id="confirm-password"
-        label={ACCOUNT.confirmPassword}
-        ref={confirmRef}
-        type={visible ? "text" : "password"}
-        autoComplete="new-password"
-        value={confirm}
-        onChange={(event) => setConfirm(event.target.value)}
-        error={errors.confirm}
-      />
-      <PasswordToggle labelled className="-ml-3 self-start" visible={visible} onToggle={() => setVisible((v) => !v)} />
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="submit"
-          className="min-h-touch-target"
-          aria-disabled={pending ? "true" : undefined}
-        >
-          {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
-          {ACCOUNT.savePassword}
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          className="min-h-touch-target"
-          disabled={pending}
-          onClick={reset}
-        >
-          {ACCOUNT.cancel}
-        </Button>
-      </div>
-    </form>
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            key="panel"
+            id={panelId}
+            {...panelMotion}
+            className="-mx-1 overflow-hidden px-1"
+          >
+            <form
+              noValidate
+              onSubmit={onSubmit}
+              aria-busy={pending || undefined}
+              className="flex flex-col gap-4 py-1"
+            >
+              {alert ? <AlertMessage ref={alertRef} message={alert} /> : null}
+              <PasswordField
+                id="current-password"
+                label={ACCOUNT.currentPassword}
+                ref={currentRef}
+                autoComplete="current-password"
+                value={current}
+                onChange={(event) => setCurrent(event.target.value)}
+                error={errors.current}
+                showLabel={ACCOUNT.showCurrentPassword}
+                hideLabel={ACCOUNT.hideCurrentPassword}
+              />
+              <PasswordField
+                id="new-password"
+                label={ACCOUNT.newPassword}
+                ref={nextRef}
+                autoComplete="new-password"
+                value={next}
+                onChange={(event) => setNext(event.target.value)}
+                error={errors.next}
+                showLabel={ACCOUNT.showNewPassword}
+                hideLabel={ACCOUNT.hideNewPassword}
+              />
+              <PasswordField
+                id="confirm-password"
+                label={ACCOUNT.confirmPassword}
+                ref={confirmRef}
+                autoComplete="new-password"
+                value={confirm}
+                onChange={(event) => setConfirm(event.target.value)}
+                error={errors.confirm}
+                showLabel={ACCOUNT.showConfirmPassword}
+                hideLabel={ACCOUNT.hideConfirmPassword}
+              />
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="submit"
+                  className="min-h-touch-target"
+                  aria-disabled={pending ? "true" : undefined}
+                >
+                  {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
+                  {ACCOUNT.savePassword}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="min-h-touch-target"
+                  disabled={pending}
+                  onClick={reset}
+                >
+                  {ACCOUNT.cancel}
+                </Button>
+              </div>
+            </form>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
   );
 }

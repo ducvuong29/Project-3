@@ -121,3 +121,52 @@ export function deleteBlockedReason(
   }
   return null;
 }
+
+// Client-side filters: GET /v1/documents takes no query parameters, so the
+// whole list is loaded once and narrowed here. DocumentSummary has no doc_type,
+// so there is no document-type filter.
+export type ProcessingFilter = "all" | "ready" | "processing" | "failed";
+
+export type DocumentFilters = {
+  effective: EffectiveStatus | "all";
+  processing: ProcessingFilter;
+  domain: string;
+};
+
+export const NO_FILTERS: DocumentFilters = {
+  effective: "all",
+  processing: "all",
+  domain: "all",
+};
+
+export function hasActiveFilters(filters: DocumentFilters): boolean {
+  return (
+    filters.effective !== "all" ||
+    filters.processing !== "all" ||
+    filters.domain !== "all"
+  );
+}
+
+export function filterDocuments(
+  documents: DocumentSummary[],
+  filters: DocumentFilters,
+): DocumentSummary[] {
+  return documents.filter((doc) => {
+    if (filters.effective !== "all" && doc.effective_status !== filters.effective)
+      return false;
+    if (filters.domain !== "all" && doc.domain !== filters.domain) return false;
+    if (filters.processing !== "all") {
+      const badge = processingBadge(doc.status, doc.latest_job_status);
+      const key =
+        badge?.tone === "ready"
+          ? "ready"
+          : badge?.tone === "failed"
+            ? "failed"
+            : badge?.tone === "processing"
+              ? "processing"
+              : null;
+      if (key !== filters.processing) return false;
+    }
+    return true;
+  });
+}

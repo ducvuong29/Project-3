@@ -30,6 +30,7 @@ export const SOURCE_VIEWER = {
   close: "Đóng",
   viewport: "Nội dung điều luật",
   leadIn: "Khoản được trích: ",
+  clauseLabel: (n: string) => `Khoản ${n}`,
   metadata: (docNumber: string, effectiveDate: string) =>
     `Số hiệu ${docNumber} · Hiệu lực từ ${effectiveDate}`,
   pdfAction: "Mở PDF gốc tại trang của điều này",
@@ -70,11 +71,33 @@ export const ADMIN_DOCUMENTS = {
     lawId: "Số hiệu",
     domain: "Lĩnh vực",
     effectiveFrom: "Hiệu lực từ",
-    effectiveStatus: "Trạng thái hiệu lực",
-    processing: "Xử lý",
+    effectiveStatus: "Hiệu lực pháp lý",
+    processing: "Trạng thái xử lý",
     uploader: "Người tải lên",
     actions: "Thao tác",
   },
+  filtersLabel: "Bộ lọc văn bản",
+  filterEffective: "Hiệu lực pháp lý",
+  filterProcessing: "Trạng thái xử lý",
+  filterDomain: "Lĩnh vực",
+  filterAll: "Tất cả",
+  processingFilter: {
+    ready: "Sẵn sàng",
+    processing: "Đang xử lý",
+    failed: "Xử lý thất bại",
+  },
+  clearFilters: "Xóa bộ lọc",
+  noResultsFiltered: "Chưa thấy văn bản phù hợp với bộ lọc đã chọn.",
+  totalCount: (count: number) => `${count} văn bản trong kho`,
+  totalSuffix: "văn bản trong kho",
+  missing: "—",
+  missingSr: "Chưa có dữ liệu",
+  details: "Xem chi tiết",
+  hideDetails: "Ẩn chi tiết",
+  effectiveSince: (date: string) => `Từ ${date}`,
+  rowActions: (title: string) => `Thao tác với ${title}`,
+  menuViewProgress: "Xem tiến trình xử lý",
+  menuDelete: "Xóa văn bản",
   effective: SOURCE_VIEWER.effective,
   processing: "Đang xử lý…",
   processingQueued: "Đang chờ xử lý",
@@ -95,10 +118,9 @@ export const ADMIN_DOCUMENTS = {
   emptyAction: "Tải văn bản lên",
   loadError: "Không tải được danh sách văn bản. Thử lại.",
   retry: "Thử lại",
-  deleteName: (title: string) => `Xóa văn bản ${title}`,
   deleteDisabled: "Văn bản đang được xử lý, chưa thể xóa.",
   deleteBlockedHint: "Chưa xóa được khi đang xử lý",
-  deleteTitle: (title: string) => `Xóa văn bản “${title}”?`,
+  deleteTitle: "Xóa văn bản?",
   deleteBody:
     "Văn bản sẽ bị xóa khỏi kho và không còn được dùng để trả lời. Không thể hoàn tác.",
   cancel: "Hủy",
@@ -113,8 +135,21 @@ export const UPLOAD = {
     "Bạn chịu trách nhiệm về thông tin khai báo. Văn bản chỉ được dùng để trả lời sau khi xử lý xong.",
   fileSection: "1. Chọn tệp",
   metaSection: "2. Thông tin văn bản (bắt buộc)",
-  dropPrompt: "Kéo thả PDF vào đây hoặc chọn tệp",
-  dropConstraint: "Chỉ nhận PDF có lớp chữ · tối đa 50 MB",
+  dropPrompt: "Kéo thả tệp PDF vào đây",
+  dropOr: "hoặc",
+  pickFile: "Chọn tệp",
+  dropOver: "Thả tệp để chọn",
+  constraint: (format: string, limit: string) =>
+    `Chỉ nhận ${format} có lớp chữ · tối đa ${limit}`,
+  fileReady: "Tệp hợp lệ. Điền thông tin văn bản rồi bấm “Lưu và xử lý”.",
+  backToStore: "Về kho văn bản",
+  phasesLabel: "Các bước",
+  phases: {
+    uploaded: "Đã tải lên",
+    processing: "Đang xử lý",
+    ready: "Sẵn sàng tra cứu",
+  },
+  processingNote: "Đang xử lý. Hệ thống chưa báo phần trăm cho bước này.",
   clearFile: "Bỏ chọn tệp",
   extraFiles: (count: number) => `Mỗi lần chỉ xử lý tệp đầu tiên. Còn ${count} tệp chưa được thêm.`,
   optional: "không bắt buộc",
@@ -197,6 +232,10 @@ export const UPLOAD_ERRORS = {
 export const FILE_ERRORS = {
   rejected: (name: string) =>
     `${name} không dùng được. Chỉ nhận PDF có lớp chữ, tối đa 50 MB.`,
+  wrongType: (name: string) =>
+    `${name} không phải tệp PDF. Chọn tệp có đuôi .pdf.`,
+  tooLarge: (name: string, size: string, limit: string) =>
+    `${name} nặng ${size}, vượt giới hạn ${limit}. Chọn tệp nhỏ hơn.`,
   scanned: (name: string) =>
     `${name} không dùng được. File là bản scan, không có lớp chữ. Hãy dùng bản PDF có chữ, ví dụ tải từ Công báo.`,
 } as const;
@@ -234,9 +273,8 @@ export const CITIZEN_HEADER = {
 export const CITIZEN_HOME = {
   heading: "Bạn muốn tra cứu điều gì?",
   subline:
-    "Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra.",
+    "Hỏi bằng lời của bạn. Xem điều luật được trích dẫn và phần nào chưa đủ căn cứ.",
   samplesLabel: "Câu hỏi thường gặp",
-  samplesHint: "Chọn một câu để điền vào ô hỏi, rồi gửi khi bạn sẵn sàng.",
   skipLink: "Bỏ qua điều hướng",
   // Tab title inside a conversation: the first question, then the brand.
   documentTitle: (title: string) => `${title} · ${CITIZEN_HEADER.brand}`,
@@ -278,6 +316,8 @@ export const CITIZEN_DOMAINS = {
   overline: "Lĩnh vực",
   groupLabel: "Lĩnh vực pháp luật",
   all: "Tất cả",
+  // The composer-footer trigger shows the current choice.
+  trigger: (label: string) => `Lĩnh vực · ${label}`,
 } as const;
 
 export const CITIZEN_COMPOSER = {
@@ -353,6 +393,11 @@ export const CITIZEN_HISTORY = {
   loadMore: "Xem thêm",
   itemMenu: (title: string) => `Tùy chọn cho cuộc trò chuyện ${title}`,
   deleteItem: "Xóa cuộc trò chuyện",
+  relative: {
+    today: "Hôm nay",
+    yesterday: "Hôm qua",
+    daysAgo: (days: number) => `${days} ngày trước`,
+  },
   // Story 3.15b: an answer loaded from history (EXPERIENCE "Opening an old
   // conversation"). `dataDate` is the answer's own corpus_as_of, when stored.
   replayLine: (answered: string, dataDate: string) =>
@@ -427,7 +472,15 @@ export const ANSWER_CARD = {
 export const ACCOUNT = {
   title: "Tài khoản",
   back: "Quay lại hỏi đáp",
+  loginInfoHeading: "Thông tin đăng nhập",
   emailHeading: "Email",
+  passwordHint: "Đổi mật khẩu đăng nhập của bạn. Cần nhập mật khẩu hiện tại.",
+  showCurrentPassword: "Hiện mật khẩu hiện tại",
+  hideCurrentPassword: "Ẩn mật khẩu hiện tại",
+  showNewPassword: "Hiện mật khẩu mới",
+  hideNewPassword: "Ẩn mật khẩu mới",
+  showConfirmPassword: "Hiện mật khẩu mới nhập lại",
+  hideConfirmPassword: "Ẩn mật khẩu mới nhập lại",
   emailHelper: "Email dùng để đăng nhập.",
   passwordHeading: "Mật khẩu",
   changePassword: "Đổi mật khẩu",
@@ -449,7 +502,8 @@ export const ACCOUNT = {
   deleteAllConfirm: "Xóa toàn bộ",
   deleteAllDone: "Đã xóa toàn bộ lịch sử trò chuyện.",
   deleteAllFailed: "Chưa xóa được lịch sử. Thử lại.",
-  deleteOneTitle: (title: string) => `Xóa cuộc trò chuyện “${title}”?`,
+  // Fixed heading; the conversation title is shown as a clamped preview in the body.
+  deleteOneTitle: (_title?: string) => "Xóa cuộc trò chuyện?",
   deleteOneBody: "Cuộc trò chuyện và các câu trả lời sẽ bị xóa. Không thể hoàn tác.",
   deleteOneConfirm: "Xóa cuộc trò chuyện",
   deleteOneDone: "Đã xóa cuộc trò chuyện.",

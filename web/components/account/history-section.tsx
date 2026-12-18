@@ -147,12 +147,12 @@ export function HistorySection() {
   }
 
   return (
-    <section aria-labelledby="history-heading" className="flex flex-col gap-4 border-t border-border pt-8">
+    <section aria-labelledby="history-heading" className="flex flex-col gap-4">
       <h2
         id="history-heading"
         ref={headingRef}
         tabIndex={-1}
-        className="text-body font-semibold"
+        className="text-title font-semibold outline-none"
       >
         {CITIZEN_HISTORY.railLabel}
       </h2>
@@ -249,9 +249,8 @@ export function HistorySection() {
         onOpenChange={(next) => {
           if (!next && !pending) setTarget(null);
         }}
-        title={
-          target ? ACCOUNT.deleteOneTitle(target.title) : ACCOUNT.deleteOneConfirm
-        }
+        title={ACCOUNT.deleteOneTitle()}
+        preview={target?.title}
         body={ACCOUNT.deleteOneBody}
         actionLabel={ACCOUNT.deleteOneConfirm}
         pending={pending}

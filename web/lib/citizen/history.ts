@@ -7,7 +7,8 @@ import type {
 } from "@/lib/api-types";
 import { trustVariant } from "@/lib/citizen/answer";
 import type { TurnDraft } from "@/lib/citizen/use-ask";
-import { TRUST_LEGEND } from "@/lib/strings";
+import { formatDateICT } from "@/lib/format";
+import { CITIZEN_HISTORY, TRUST_LEGEND } from "@/lib/strings";
 
 const STATUS_TONE = { fully: "ok", partial: "warn", refused: "refuse" } as const;
 
@@ -18,6 +19,21 @@ export function historyStatusLabel(
   if (!status) return null;
   const tone = STATUS_TONE[status];
   return TRUST_LEGEND.rows.find((row) => row.tone === tone)?.label ?? null;
+}
+
+const DAY_MS = 86_400_000;
+
+// "Hôm nay", "Hôm qua", "N ngày trước" (< 7 days), then dd/mm/yyyy. Calendar
+// days are compared in ICT so a late-evening chat is "today" for the citizen.
+export function formatRelativeDate(value: string, now: Date = new Date()): string {
+  const then = new Date(value);
+  if (Number.isNaN(then.getTime())) return "";
+  const ict = (date: Date) => Math.floor((date.getTime() + 7 * 3_600_000) / DAY_MS);
+  const days = ict(now) - ict(then);
+  if (days <= 0) return CITIZEN_HISTORY.relative.today;
+  if (days === 1) return CITIZEN_HISTORY.relative.yesterday;
+  if (days < 7) return CITIZEN_HISTORY.relative.daysAgo(days);
+  return formatDateICT(value);
 }
 
 // 50 messages a page (the API default); a conversation beyond the cap is

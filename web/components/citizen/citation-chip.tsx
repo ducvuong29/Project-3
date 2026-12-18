@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { motion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
 import type { Citation } from "@/lib/api-types";
@@ -26,6 +27,12 @@ export function CitationChip({
 }: CitationChipProps) {
   const pressed = mode === "column" && selected;
   return (
+    <motion.span
+      className="inline-flex max-w-full"
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 520, damping: 30 }}
+    >
     <Button
       type="button"
       variant="citation"
@@ -37,7 +44,7 @@ export function CitationChip({
       onClick={(event) => onOpen(event.currentTarget)}
       className="h-auto min-h-7 min-w-6 max-w-full flex-wrap rounded-sm whitespace-normal px-2 text-left break-words pointer-coarse:min-h-touch-target pointer-coarse:min-w-touch-target"
     >
-      {pressed ? <Check aria-hidden="true" className="size-3" /> : null}
+      {selected ? <Check aria-hidden="true" className="size-3" /> : null}
       <span>{citation.display}</span>
       {expired ? (
         <span className="font-normal text-muted-foreground">
@@ -45,5 +52,6 @@ export function CitationChip({
         </span>
       ) : null}
     </Button>
+    </motion.span>
   );
 }

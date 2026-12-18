@@ -14,6 +14,7 @@ import {
 } from "@/lib/strings";
 
 import { DOMAINS, DRAFT_KEY } from "./fixtures";
+import { DOMAIN_TRIGGER, pickDomain } from "./domain-helpers";
 
 const { apiFetch, router, push } = vi.hoisted(() => {
   const router = { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() };
@@ -38,7 +39,7 @@ beforeEach(() => {
 
 async function renderGuest() {
   render(<CitizenHome signedIn={false} forbidden={false} />);
-  await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel });
+  await screen.findByRole("button", { name: DOMAIN_TRIGGER });
   return userEvent.setup();
 }
 
@@ -47,12 +48,12 @@ describe("guest home", () => {
     await renderGuest();
 
     expect(screen.getByText(CITIZEN_HEADER.brand)).toBeInTheDocument();
-    expect(screen.getByText(CITIZEN_HEADER.tagline)).toBeInTheDocument();
+    expect(screen.queryByText(CITIZEN_HEADER.tagline)).toBeNull();
     expect(
       screen.getByRole("heading", { level: 1, name: CITIZEN_HOME.heading }),
     ).toBeInTheDocument();
     expect(screen.getByText(CITIZEN_HOME.subline)).toBeInTheDocument();
-    expect(screen.getByText(CITIZEN_HOME.samplesHint)).toBeInTheDocument();
+    expect(screen.getByText(CITIZEN_HOME.samplesLabel)).toBeInTheDocument();
     expect(
       screen.getByText("Dữ liệu pháp luật cập nhật đến 15/09/2026"),
     ).toBeInTheDocument();
@@ -109,7 +110,7 @@ describe("guest home", () => {
 
   it("holds the trimmed question and selected domain for login instead of sending", async () => {
     const user = await renderGuest();
-    await user.click(screen.getByRole("button", { name: "Lao động" }));
+    await pickDomain(user, "Lao động");
     const textarea = screen.getByLabelText(CITIZEN_COMPOSER.label);
     await user.type(textarea, `  ${SAMPLE_QUESTIONS[1]}  `);
     await user.click(

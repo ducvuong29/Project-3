@@ -11,6 +11,7 @@ import {
 
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { Dropzone } from "@/components/admin/dropzone";
+import { AdminPageHeader } from "@/components/admin/page-header";
 import { Field } from "@/components/admin/field";
 import { IngestProgress } from "@/components/admin/ingest-progress";
 import { UploadProgress } from "@/components/admin/upload-progress";
@@ -415,12 +416,15 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
   return (
     <>
       <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-display">{UPLOAD.title}</h1>
-          <p className="max-w-reading text-body text-muted-foreground">
-            {UPLOAD.subline}
-          </p>
-        </div>
+        <AdminPageHeader
+          title={UPLOAD.title}
+          description={UPLOAD.subline}
+          action={
+            <Button asChild variant="outline">
+              <Link href={ADMIN_ROUTES.home}>{UPLOAD.backToStore}</Link>
+            </Button>
+          }
+        />
 
         <form noValidate onSubmit={handleSubmit}>
           <fieldset
@@ -446,6 +450,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
                 file={file}
                 error={fileError}
                 disabled={busy || jobLive}
+                showNext={!job}
                 onSelect={selectFile}
                 onClear={clearFile}
               />

@@ -106,12 +106,13 @@ beforeEach(() => {
 async function openAt(width: number) {
   const viewport = mockViewport(width);
   const user = userEvent.setup();
-  const { container } = render(<CitizenHome signedIn forbidden={false} />);
+  render(<CitizenHome signedIn forbidden={false} />);
   const chip = await screen.findByRole("button", { name: /Mở nguồn\.$/ });
   await user.click(chip);
-  const dialog = container.querySelectorAll("dialog")[1] as HTMLDialogElement;
-  await waitFor(() => expect(dialog).toHaveAttribute("open"));
-  return { viewport, chip, dialog, container };
+  const dialog = await screen.findByRole("dialog", {
+    name: new RegExp(SOURCE_VIEWER.regionLabel),
+  });
+  return { viewport, chip, dialog };
 }
 
 describe("dialog and breakpoint changes", () => {
@@ -119,7 +120,7 @@ describe("dialog and breakpoint changes", () => {
     const { viewport, chip, dialog } = await openAt(1100);
     await screen.findByRole("region", { name: SOURCE_VIEWER.viewport });
     act(() => viewport.resize(900));
-    expect(dialog).toHaveAttribute("open");
+    expect(dialog).toBeInTheDocument();
     expect(
       within(dialog).getByRole("region", { name: SOURCE_VIEWER.viewport }),
     ).toBeInTheDocument();
@@ -129,7 +130,7 @@ describe("dialog and breakpoint changes", () => {
   it("closes without moving focus when crossing 1280 and shows the selection in the column", async () => {
     const { viewport, chip, dialog } = await openAt(1100);
     act(() => viewport.resize(1300));
-    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
     expect(document.activeElement).not.toBe(chip);
     const aside = await screen.findByRole("complementary", {
       name: SOURCE_VIEWER.regionLabel,
@@ -146,17 +147,18 @@ describe("dialog and breakpoint changes", () => {
   it("reopens the dialog when crossing back below 1280 with the source still open", async () => {
     const viewport = mockViewport(1300);
     const user = userEvent.setup();
-    const { container } = render(<CitizenHome signedIn forbidden={false} />);
+    render(<CitizenHome signedIn forbidden={false} />);
     const chip = await screen.findByRole("button", { name: /Mở nguồn\.$/ });
     await user.click(chip);
     await screen.findByRole("complementary", {
       name: SOURCE_VIEWER.regionLabel,
     });
-    const dialog = container.querySelectorAll("dialog")[1] as HTMLDialogElement;
-    expect(dialog).not.toHaveAttribute("open");
+    expect(screen.queryByRole("dialog")).toBeNull();
 
     act(() => viewport.resize(1100));
-    await waitFor(() => expect(dialog).toHaveAttribute("open"));
+    const dialog = await screen.findByRole("dialog", {
+      name: new RegExp(SOURCE_VIEWER.regionLabel),
+    });
     expect(
       screen.queryByRole("complementary", {
         name: SOURCE_VIEWER.regionLabel,
@@ -173,7 +175,7 @@ describe("dialog and breakpoint changes", () => {
     await user.click(
       await screen.findByRole("button", { name: SOURCE_VIEWER.close }),
     );
-    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
     expect(document.activeElement).toBe(chip);
   });
 });

@@ -1,7 +1,8 @@
+import { ProgressBar } from "@/components/admin/progress-bar";
 import { UPLOAD } from "@/lib/strings";
 
-// Determinate bar for the PUT to the signed upload URL. The fill width follows
-// the bytes sent and is never animated, so reduced motion needs no override.
+// Determinate bar for the PUT to the signed upload URL: the XHR upload events
+// give real bytes sent, so this is a true percentage.
 export function UploadProgress({ percent }: { percent: number }) {
   const value = Math.max(0, Math.min(100, Math.round(percent)));
   return (
@@ -10,17 +11,11 @@ export function UploadProgress({ percent }: { percent: number }) {
         <span>{UPLOAD.uploading}</span>
         <span className="tabular-nums text-muted-foreground">{value}%</span>
       </div>
-      <div
-        role="progressbar"
-        aria-label={UPLOAD.uploadingLabel}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={value}
-        aria-valuetext={`${value}%`}
-        className="h-2 w-full overflow-hidden rounded-full bg-surface-muted"
-      >
-        <div className="h-full bg-primary" style={{ width: `${value}%` }} />
-      </div>
+      <ProgressBar
+        value={value}
+        label={UPLOAD.uploadingLabel}
+        valueText={`${value}%`}
+      />
     </div>
   );
 }

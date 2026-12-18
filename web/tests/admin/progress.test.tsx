@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import {
   IngestProgress,
-  progressFor,
+  reportedProgress,
   stageIndexFor,
 } from "@/components/admin/ingest-progress";
 import type { JobStatusResponse } from "@/lib/api-types";
@@ -36,27 +36,13 @@ function renderProgress(
   );
 }
 
-describe("progressFor", () => {
-  it.each([
-    ["queued", null, 0],
-    ["running", "fetch", 25],
-    ["running", "gate", 25],
-    ["running", "parse", 50],
-    ["running", "chunk", 50],
-    ["running", "tokenize", 50],
-    ["running", "embed", 75],
-    ["running", "persist", 75],
-    ["running", "index", 75],
-    ["running", "verify", 100],
-    ["running", "ready", 100],
-  ] as const)("%s/%s maps to %i", (state, stage, expected) => {
-    expect(progressFor(state, stage)).toBe(expected);
-  });
-
-  it("queued is 0 without a stage and done is always 100", () => {
-    expect(progressFor("queued", null)).toBe(0);
-    expect(progressFor("done", "parse")).toBe(100);
-    expect(progressFor("running", "unknown")).toBe(0);
+describe("reportedProgress", () => {
+  it("uses only what the API reports", () => {
+    expect(reportedProgress(job({ progress: 40 }))).toBe(40);
+    expect(reportedProgress(job({ progress: null }))).toBeNull();
+    expect(reportedProgress(job({ stage: "parse" }))).toBeNull();
+    expect(reportedProgress(job({ state: "queued", progress: undefined }))).toBeNull();
+    expect(reportedProgress(job({ state: "done", progress: undefined }))).toBe(100);
   });
 });
 
@@ -73,7 +59,7 @@ describe("stageIndexFor", () => {
 
 describe("IngestProgress", () => {
   it("renders the four pinned stages and the mapped progressbar", () => {
-    renderProgress();
+    renderProgress({ progress: 50 });
     for (const label of UPLOAD.stages) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
@@ -84,6 +70,29 @@ describe("IngestProgress", () => {
     expect(bar).toHaveAttribute("aria-valuetext", "Phân tích và chia đoạn");
     expect(bar).toHaveAttribute("aria-valuemin", "0");
     expect(bar).toHaveAttribute("aria-valuemax", "100");
+  });
+
+  it("has no percentage when the API reports none, and says why", () => {
+    renderProgress({ progress: null });
+    const bar = screen.getByRole("progressbar", { name: UPLOAD.progressLabel });
+    expect(bar).not.toHaveAttribute("aria-valuenow");
+    expect(screen.getByText(UPLOAD.processingNote)).toBeInTheDocument();
+  });
+
+  it("separates uploaded, processing and ready phases from real state", () => {
+    const { unmount } = renderProgress();
+    const phases = screen.getByRole("list", { name: UPLOAD.phasesLabel });
+    expect(phases).toHaveTextContent(UPLOAD.phases.uploaded);
+    expect(screen.getByText(UPLOAD.phases.processing)).toHaveAttribute(
+      "aria-current",
+      "step",
+    );
+    unmount();
+    renderProgress({ state: "done", stage: "ready" });
+    expect(screen.getByText(UPLOAD.phases.ready)).toHaveAttribute(
+      "aria-current",
+      "step",
+    );
   });
 
   it("done shows Sẵn sàng, the completion note and the unindexed pages", () => {

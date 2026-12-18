@@ -12,10 +12,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { AlertMessage } from "@/components/auth/alert-message";
 import { AuthCard } from "@/components/auth/auth-card";
-import { FormField } from "@/components/auth/form-field";
-import { PasswordToggle } from "@/components/auth/password-toggle";
 import { Button } from "@/components/ui/button";
-import { RESET, RESET_ERRORS, RESET_LINK, ROUTES } from "@/lib/auth/strings";
+import { PasswordField } from "@/components/ui/password-field";
+import { REGISTER, RESET, RESET_ERRORS, RESET_LINK, ROUTES } from "@/lib/auth/strings";
 import { validateReset } from "@/lib/auth/validate";
 import { getSupabase, MissingSupabaseEnvError } from "@/lib/supabase/client";
 
@@ -39,7 +38,6 @@ export function ResetPasswordForm() {
   const router = useRouter();
   const [phase, setPhase] = useState<Phase>("checking");
   const [password, setPassword] = useState("");
-  const [visible, setVisible] = useState(false);
   const [fieldError, setFieldError] = useState<string | undefined>();
   const [alert, setAlert] = useState<FormAlert | null>(null);
   const [pending, setPending] = useState(false);
@@ -123,14 +121,14 @@ export function ResetPasswordForm() {
   }
 
   const heading = (
-    <h1 ref={headingRef} tabIndex={-1} className="text-display">
+    <h1 ref={headingRef} tabIndex={-1} className="text-heading">
       {RESET.title}
     </h1>
   );
 
   // Every phase, including the dead ends, keeps a way back to G3.
   const toLogin = (
-    <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+    <Button asChild variant="link" size="sm" className="self-start -mx-3">
       <Link href={ROUTES.login}>{RESET.toLogin}</Link>
     </Button>
   );
@@ -170,21 +168,21 @@ export function ResetPasswordForm() {
       {heading}
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
         {alert ? <AlertMessage ref={alertRef} message={RESET_ERRORS[alert]} /> : null}
-        <FormField
+        <PasswordField
           id="password"
-          label={RESET.password}
+          label={`${RESET.password}${REGISTER.required}`}
           ref={passwordRef}
-          type={visible ? "text" : "password"}
           autoComplete="new-password"
+          showLabel={RESET.showPassword}
+          hideLabel={RESET.hidePassword}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           error={fieldError}
           hint={RESET.passwordHint}
-          action={<PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />}
         />
         <Button
           type="submit"
-          className="mt-2 w-full min-h-12"
+          size="lg" className="mt-2 w-full"
           aria-disabled={pending ? "true" : undefined}
         >
           {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}

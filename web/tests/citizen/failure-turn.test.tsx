@@ -21,6 +21,7 @@ import {
 import { CitizenHome } from "@/components/citizen/citizen-home";
 import { CITIZEN_ASK, CITIZEN_COMPOSER } from "@/lib/strings";
 
+import { DOMAIN_TRIGGER, pickDomain } from "./domain-helpers";
 import { DOMAINS, DRAFT_KEY, homeApi } from "./fixtures";
 
 const { apiFetch, accessToken, push, replace, refresh } = vi.hoisted(() => ({
@@ -289,7 +290,7 @@ describe("retry", () => {
       .mockResolvedValueOnce(finalStream());
     const user = userEvent.setup();
     const textarea = await renderSignedIn();
-    await user.click(screen.getByRole("button", { name: "Lao động" }));
+    await pickDomain(user, "Lao động");
     send(textarea);
     await failureHeading();
 
@@ -436,7 +437,7 @@ describe("retry", () => {
     send(textarea);
     await failureHeading();
     fireEvent.change(textarea, { target: { value: "Đang gõ dở" } });
-    await user.click(screen.getByRole("button", { name: "Lao động" }));
+    await pickDomain(user, "Lao động");
 
     await user.click(retryButton());
 
@@ -461,7 +462,7 @@ describe("retry", () => {
     await failureHeading();
 
     await user.click(retryButton());
-    const chip = screen.getByRole("button", { name: "Lao động" });
+    const chip = screen.getByRole("button", { name: DOMAIN_TRIGGER });
     chip.focus();
     await act(async () => {
       open(finalStream());

@@ -24,6 +24,7 @@ import { SourceDialog } from "@/components/citizen/source-dialog";
 import { StepProgress } from "@/components/citizen/step-progress";
 import { UserBubble } from "@/components/citizen/user-bubble";
 import { Button } from "@/components/ui/button";
+import { DotPattern } from "@/components/ui/dot-pattern";
 import type { Citation } from "@/lib/api-types";
 import { modeOf, useSourceLayout } from "@/lib/citizen/use-media";
 import { useAsk } from "@/lib/citizen/use-ask";
@@ -460,14 +461,21 @@ export function CitizenHome({
       </a>
       <div className="flex flex-1 flex-col min-[1024px]:flex-row">
         {signedIn ? (
-          <div className="sticky top-0 hidden h-svh w-history-rail shrink-0 flex-col border-r border-border bg-surface-muted min-[1024px]:flex">
-            <Brand className="flex flex-col px-4 pt-5 pb-4" />
+          <div className="sticky top-0 hidden h-svh w-history-rail shrink-0 flex-col border-r border-border/60 bg-surface-muted min-[1024px]:flex">
+            <Brand tagline className="flex flex-col px-4 pt-5 pb-4" />
             <div className="flex min-h-0 flex-1 flex-col px-4 pb-4">
               <HistoryNav {...navProps} />
             </div>
           </div>
         ) : null}
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="relative isolate flex min-w-0 flex-1 flex-col">
+          {!inThread ? (
+            <DotPattern
+              width={20}
+              height={20}
+              className="-z-10 h-[32rem] mask-[radial-gradient(ellipse_55%_60%_at_50%_35%,black,transparent)]"
+            />
+          ) : null}
           <PageHeader
             signedIn={signedIn}
             domains={domains}
@@ -603,6 +611,7 @@ export function CitizenHome({
         citation={source?.citation ?? null}
         open={dialogVisible}
         selection={selection}
+        layout={layout === "panel" || layout === "sheet" ? layout : null}
         onClose={closeSourceDialog}
       />
     </div>

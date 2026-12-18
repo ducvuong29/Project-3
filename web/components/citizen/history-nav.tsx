@@ -1,6 +1,7 @@
 "use client";
 
 import { CircleAlert, Ellipsis, Search, SquarePen } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { DropdownMenu } from "radix-ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -10,9 +11,9 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ConversationSummary } from "@/lib/api-types";
 import { ROUTES } from "@/lib/auth/strings";
-import { historyStatusLabel } from "@/lib/citizen/history";
+import { formatRelativeDate, historyStatusLabel } from "@/lib/citizen/history";
 import type { ConversationListState } from "@/lib/citizen/use-conversation-list";
-import { formatDateICT } from "@/lib/format";
+import { transition } from "@/lib/motion";
 import { normalizeSearchText } from "@/lib/search-text";
 import { ACCOUNT, CITIZEN_ASK, CITIZEN_HISTORY } from "@/lib/strings";
 
@@ -123,10 +124,10 @@ export function HistoryNav({
       <Button
         ref={newRef}
         type="button"
-        variant="outline"
+        variant="ghost"
         aria-disabled={busy || undefined}
         aria-describedby={busy ? busyId : undefined}
-        className="min-h-touch-target w-full justify-start"
+        className="min-h-touch-target w-full justify-start text-foreground"
         onClick={() => {
           if (busy) return;
           onNew();
@@ -221,84 +222,101 @@ export function HistoryNav({
           </div>
         ) : null}
         {matches.length > 0 ? (
-          <ul className="flex flex-col gap-1">
-            {matches.slice(0, shown).map((item) => {
-              const active = item.conversation_id === activeId;
-              const label = historyStatusLabel(item.last_answer_status);
-              return (
-                <li key={item.conversation_id} className="relative">
-                  <a
-                    href={`${ROUTES.home}?c=${item.conversation_id}`}
-                    aria-current={active ? "page" : undefined}
-                    aria-disabled={busy || undefined}
-                    aria-describedby={busy ? busyId : undefined}
-                    onClick={(event) => {
-                      if (busy) {
-                        event.preventDefault();
-                        return;
-                      }
-                      // Let the browser handle new-tab clicks.
-                      if (
-                        event.button !== 0 ||
-                        event.metaKey ||
-                        event.ctrlKey ||
-                        event.shiftKey ||
-                        event.altKey
-                      ) {
-                        return;
-                      }
-                      event.preventDefault();
-                      onSelect(item.conversation_id);
-                      onNavigate?.();
-                    }}
-                    className="flex min-h-touch-target flex-col justify-center gap-0.5 rounded-control border-l-3 border-transparent py-2 pr-11 pl-3 transition-[background-color,border-color] hover:bg-surface motion-reduce:transition-none aria-[current=page]:border-primary aria-[current=page]:bg-primary-tint aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
+          <ul className="flex flex-col gap-0.5">
+            <AnimatePresence initial={false}>
+              {matches.slice(0, shown).map((item) => {
+                const active = item.conversation_id === activeId;
+                const label = historyStatusLabel(item.last_answer_status);
+                return (
+                  <motion.li
+                    key={item.conversation_id}
+                    layout="position"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1, transition: transition.base }}
+                    exit={{ opacity: 0, transition: transition.fast }}
+                    className="group/row relative"
                   >
-                    <span className="line-clamp-2 text-body-sm break-words text-foreground">
-                      {item.title}
-                    </span>
-                    <span className="flex flex-wrap gap-x-2 text-caption text-muted-foreground">
-                      <span>{formatDateICT(item.updated_at)}</span>
-                      {label ? <span>{label}</span> : null}
-                    </span>
-                  </a>
-                  <DropdownMenu.Root>
-                    <DropdownMenu.Trigger asChild>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        aria-label={CITIZEN_HISTORY.itemMenu(item.title)}
-                        ref={(node) => {
-                          if (node) menuButtons.current.set(item.conversation_id, node);
-                          else menuButtons.current.delete(item.conversation_id);
-                        }}
-                        className="absolute top-0 right-0"
-                      >
-                        <Ellipsis aria-hidden="true" />
-                      </Button>
-                    </DropdownMenu.Trigger>
-                    <DropdownMenu.Portal>
-                      <DropdownMenu.Content
-                        align="end"
-                        sideOffset={4}
-                        className="z-50 min-w-48 rounded-md border border-border bg-surface p-1 shadow-overlay"
-                      >
-                        <DropdownMenu.Item
-                          onSelect={() => {
-                            openerRef.current =
-                              menuButtons.current.get(item.conversation_id) ?? null;
-                            setTarget(item);
+                    {active ? (
+                      <motion.span
+                        layoutId="history-active"
+                        aria-hidden="true"
+                        transition={transition.base}
+                        className="absolute inset-0 rounded-control bg-primary-tint"
+                      />
+                    ) : null}
+                    <a
+                      href={`${ROUTES.home}?c=${item.conversation_id}`}
+                      aria-current={active ? "page" : undefined}
+                      aria-disabled={busy || undefined}
+                      aria-describedby={busy ? busyId : undefined}
+                      onClick={(event) => {
+                        if (busy) {
+                          event.preventDefault();
+                          return;
+                        }
+                        // Let the browser handle new-tab clicks.
+                        if (
+                          event.button !== 0 ||
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey ||
+                          event.altKey
+                        ) {
+                          return;
+                        }
+                        event.preventDefault();
+                        onSelect(item.conversation_id);
+                        onNavigate?.();
+                      }}
+                      className="relative flex min-h-touch-target flex-col justify-center gap-0.5 rounded-control py-2 pr-11 pl-3 transition-colors hover:bg-primary-tint/60 motion-reduce:transition-none aria-[current=page]:hover:bg-transparent aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
+                    >
+                      <span className="line-clamp-2 text-body-sm break-words text-foreground">
+                        {item.title}
+                      </span>
+                      <span className="flex flex-wrap gap-x-2 text-caption text-subtle-foreground">
+                        <span>{formatRelativeDate(item.updated_at)}</span>
+                        {label ? <span>{label}</span> : null}
+                      </span>
+                    </a>
+                    <DropdownMenu.Root>
+                      <DropdownMenu.Trigger asChild>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          aria-label={CITIZEN_HISTORY.itemMenu(item.title)}
+                          ref={(node) => {
+                            if (node) menuButtons.current.set(item.conversation_id, node);
+                            else menuButtons.current.delete(item.conversation_id);
                           }}
-                          className="flex min-h-touch-target cursor-pointer items-center rounded-sm px-2 text-body-sm text-destructive data-[highlighted]:bg-accent"
+                          className="absolute top-0 right-0 opacity-0 transition-opacity group-hover/row:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none"
                         >
-                          {CITIZEN_HISTORY.deleteItem}
-                        </DropdownMenu.Item>
-                      </DropdownMenu.Content>
-                    </DropdownMenu.Portal>
-                  </DropdownMenu.Root>
-                </li>
-              );
-            })}
+                          <Ellipsis aria-hidden="true" />
+                        </Button>
+                      </DropdownMenu.Trigger>
+                      <DropdownMenu.Portal>
+                        <DropdownMenu.Content
+                          align="end"
+                          sideOffset={4}
+                          className="z-50 min-w-48 animate-dialog-in rounded-md border border-border bg-surface p-1 shadow-overlay"
+                        >
+                          <DropdownMenu.Item
+                            onSelect={() => {
+                              openerRef.current =
+                                menuButtons.current.get(item.conversation_id) ?? null;
+                              setTarget(item);
+                            }}
+                            className="flex min-h-touch-target cursor-pointer items-center rounded-sm px-2 text-body-sm text-destructive data-[highlighted]:bg-accent"
+                          >
+                            {CITIZEN_HISTORY.deleteItem}
+                          </DropdownMenu.Item>
+                        </DropdownMenu.Content>
+                      </DropdownMenu.Portal>
+                    </DropdownMenu.Root>
+                  </motion.li>
+                );
+              })}
+            </AnimatePresence>
           </ul>
         ) : null}
         {matches.length > shown ? (
@@ -320,9 +338,8 @@ export function HistoryNav({
         onOpenChange={(next) => {
           if (!next && !pending) setTarget(null);
         }}
-        title={
-          target ? ACCOUNT.deleteOneTitle(target.title) : ACCOUNT.deleteOneConfirm
-        }
+        title={ACCOUNT.deleteOneTitle()}
+        preview={target?.title}
         body={ACCOUNT.deleteOneBody}
         actionLabel={ACCOUNT.deleteOneConfirm}
         pending={pending}

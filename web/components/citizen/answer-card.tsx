@@ -2,6 +2,7 @@ import {
   AnswerStatusLine,
   type StatusTone,
 } from "@/components/citizen/answer-status-line";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { ClaimText, type SourceBinding } from "@/components/citizen/claim-text";
 import { CorpusDisclosure } from "@/components/citizen/corpus-disclosure";
 import { ExceptionCallout } from "@/components/citizen/exception-callout";
@@ -40,6 +41,22 @@ type AnswerCardProps = {
   // Only used by answers loaded from history (data.replay).
   reask?: ReaskBinding;
 };
+
+// Each claim enters once (motion keeps the settled state across re-renders);
+// the stagger is capped so a long answer is never held back.
+function Reveal({
+  order,
+  children,
+}: {
+  order: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <BlurFade direction="up" blur="4px" duration={0.3} delay={Math.min(order, 5) * 0.06}>
+      {children}
+    </BlurFade>
+  );
+}
 
 export function AnswerCard({
   turnId,
@@ -92,24 +109,22 @@ export function AnswerCard({
                     </h3>
                   ) : null}
                   {run.claims.map((claim) => (
-                    <ClaimText
-                      key={claim.claim_id}
-                      claim={claim}
-                      source={source}
-                      turnId={turnId}
-                    />
+                    <Reveal key={claim.claim_id} order={index}>
+                      <ClaimText
+                        claim={claim}
+                        source={source}
+                        turnId={turnId}
+                      />
+                    </Reveal>
                   ))}
                 </li>
               ))}
             </ol>
           ) : (
-            answerClaims.map((claim) => (
-              <ClaimText
-                key={claim.claim_id}
-                claim={claim}
-                source={source}
-                turnId={turnId}
-              />
+            answerClaims.map((claim, index) => (
+              <Reveal key={claim.claim_id} order={index}>
+                <ClaimText claim={claim} source={source} turnId={turnId} />
+              </Reveal>
             ))
           )}
           {exceptionClaims.length > 0 ? (

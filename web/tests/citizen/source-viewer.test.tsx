@@ -132,9 +132,9 @@ describe("source viewer", () => {
     expect(region).toHaveAttribute("tabindex", "0");
     expect(region.className).toContain("overflow-x-hidden");
     expect(region.querySelector(".legal-body")).not.toBeNull();
-    const marks = region.querySelectorAll(".bg-highlight");
+    const marks = region.querySelectorAll("[data-cited-clause]");
     expect(marks).toHaveLength(1);
-    expect(marks[0].className).toContain("border-l-3");
+    expect(marks[0].className).toContain("legal-quote");
     expect(marks[0]).toHaveTextContent(SOURCE_VIEWER.leadIn);
     expect(marks[0]).toHaveTextContent("2. Khoản hai nội dung.");
     const link = screen.getByRole("link", { name: SOURCE_VIEWER.pdfAction });
@@ -522,24 +522,21 @@ describe("source column and dialog", () => {
     );
   }
 
-  it("opens as the labelled source-dialog modal, focuses the heading and locks scroll", async () => {
+  it("opens as the labelled source-dialog drawer, focuses the heading and locks scroll", async () => {
     apiFetch.mockResolvedValue(article());
     const user = userEvent.setup();
-    const { container } = render(<Harness />);
-    const dialog = container.querySelector("dialog") as HTMLDialogElement;
-    expect(dialog).toHaveAttribute("id", "source-dialog");
-    expect(dialog).not.toHaveAttribute("open");
+    render(<Harness />);
+    expect(screen.queryByRole("dialog")).toBeNull();
     await user.click(screen.getByRole("button", { name: "chip" }));
-    expect(dialog).toHaveAttribute("open");
-    expect(dialog).toHaveAttribute("aria-modal", "true");
+    const dialog = await screen.findByRole("dialog", {
+      name: new RegExp(SOURCE_VIEWER.regionLabel),
+    });
+    expect(dialog).toHaveAttribute("id", "source-dialog");
     expect(dialog.className).toContain("max-h-[90dvh]");
     expect(dialog.className).toContain("pb-[env(safe-area-inset-bottom)]");
-    // The fake drag handle is gone: no decorative grip element remains.
-    expect(dialog.querySelector(".rounded-full.bg-border-strong")).toBeNull();
     const heading = await screen.findByRole("heading", {
       name: "Điều 81. Tiêu đề",
     });
-    expect(dialog.getAttribute("aria-labelledby")).toBe(heading.id);
     await waitFor(() => expect(document.activeElement).toBe(heading));
     expect(within(dialog).queryByText(SOURCE_VIEWER.overline)).toBeNull();
     const close = within(dialog).getByRole("button", {
@@ -560,27 +557,26 @@ describe("source column and dialog", () => {
   it("closes on Escape and the close control, announces both states and restores scroll", async () => {
     apiFetch.mockResolvedValue(article());
     const user = userEvent.setup();
-    const { container } = render(<Harness />);
-    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    render(<Harness />);
     await user.click(screen.getByRole("button", { name: "chip" }));
     await screen.findByRole("heading", { name: "Điều 81. Tiêu đề" });
 
-    fireEvent(dialog, new Event("cancel", { cancelable: true }));
-    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(screen.getByText(SOURCE_VIEWER.announceClosed)).toBeInTheDocument();
     await waitFor(() =>
       expect(document.documentElement.style.overflow).toBe(""),
     );
 
     await user.click(screen.getByRole("button", { name: "chip" }));
-    await waitFor(() => expect(dialog).toHaveAttribute("open"));
+    const dialog = await screen.findByRole("dialog");
     await waitFor(() =>
       expect(document.documentElement.style.overflow).toBe("hidden"),
     );
     await user.click(
       within(dialog).getByRole("button", { name: SOURCE_VIEWER.close }),
     );
-    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() =>
       expect(document.documentElement.style.overflow).toBe(""),
     );

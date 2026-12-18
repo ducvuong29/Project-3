@@ -88,7 +88,7 @@ test("the dropzone opens the picker from the keyboard", async ({
   await page.goto("/admin/upload");
 
   const dropzone = page.getByRole("button", {
-    name: "Kéo thả PDF vào đây hoặc chọn tệp",
+    name: "Chọn tệp",
   });
   const enterChooser = page.waitForEvent("filechooser");
   await dropzone.press("Enter");

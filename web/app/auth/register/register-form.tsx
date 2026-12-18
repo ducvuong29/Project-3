@@ -9,8 +9,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertMessage } from "@/components/auth/alert-message";
 import { AuthCard } from "@/components/auth/auth-card";
 import { FormField } from "@/components/auth/form-field";
-import { PasswordToggle } from "@/components/auth/password-toggle";
 import { Button } from "@/components/ui/button";
+import { PasswordField } from "@/components/ui/password-field";
 import { readDraft } from "@/lib/auth/draft";
 import { markLandingFocus } from "@/lib/auth/focus";
 import { landingFor, roleFromClaims } from "@/lib/auth/landing";
@@ -27,7 +27,6 @@ export function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [visible, setVisible] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<SignUpField, string>>>({});
   const [alert, setAlert] = useState<FormAlert | null>(null);
   const [pending, setPending] = useState(false);
@@ -101,7 +100,7 @@ export function RegisterForm() {
   return (
     <AuthCard>
       <div className="flex flex-col gap-2">
-        <h1 className="text-display">{REGISTER.title}</h1>
+        <h1 className="text-heading">{REGISTER.title}</h1>
         <p className="text-body text-muted-foreground">{REGISTER.subline}</p>
       </div>
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
@@ -119,38 +118,39 @@ export function RegisterForm() {
           onChange={(event) => setEmail(event.target.value)}
           error={errors.email}
         />
-        <FormField
+        <PasswordField
           id="password"
-          label={REGISTER.password}
+          label={`${REGISTER.password}${REGISTER.required}`}
           ref={fieldRefs.password}
-          type={visible ? "text" : "password"}
           autoComplete="new-password"
+          showLabel={REGISTER.showPassword}
+          hideLabel={REGISTER.hidePassword}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           error={errors.password}
           hint={REGISTER.passwordHint}
-          action={<PasswordToggle visible={visible} onToggle={() => setVisible((v) => !v)} />}
         />
-        <FormField
+        <PasswordField
           id="confirm"
-          label={REGISTER.confirm}
+          label={`${REGISTER.confirm}${REGISTER.required}`}
           ref={fieldRefs.confirm}
-          type={visible ? "text" : "password"}
           autoComplete="new-password"
+          showLabel={REGISTER.showConfirm}
+          hideLabel={REGISTER.hideConfirm}
           value={confirm}
           onChange={(event) => setConfirm(event.target.value)}
           error={errors.confirm}
         />
         <Button
           type="submit"
-          className="mt-2 w-full min-h-12"
+          size="lg" className="mt-2 w-full"
           aria-disabled={pending ? "true" : undefined}
         >
           {pending ? <Loader2 aria-hidden="true" className="animate-spin motion-reduce:animate-none" /> : null}
           {REGISTER.submit}
         </Button>
       </form>
-      <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+      <Button asChild variant="link" size="sm" className="self-start -mx-3">
         <Link href={ROUTES.login}>{REGISTER.loginLink}</Link>
       </Button>
     </AuthCard>

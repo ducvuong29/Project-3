@@ -13,7 +13,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <AuthCard>
-          <h1 className="text-display">{LOGIN.title}</h1>
+          <h1 className="text-heading">{LOGIN.title}</h1>
         </AuthCard>
       }
     >

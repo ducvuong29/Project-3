@@ -67,8 +67,7 @@ describe("G4 render", () => {
       "href",
       "/auth/login",
     );
-    const card = document.querySelector("main > div");
-    expect(card).toHaveClass("w-full", "max-w-[420px]", "rounded-2xl", "border", "bg-surface", "p-6");
+    expect(screen.getByRole("heading", { level: 1 }).parentElement).toHaveClass("flex-col", "gap-2");
   });
 
   it("renders the polite status region at mount, empty", () => {

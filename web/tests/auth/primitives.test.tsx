@@ -18,17 +18,8 @@ describe("conformance classes (DESIGN Components)", () => {
     const { container } = render(<RegisterForm />);
     await user.click(screen.getByRole("button", { name: "Tạo tài khoản" }));
 
-    expect(container.querySelector('[data-slot="card"]')).toHaveClass(
-      "w-full",
-      "max-w-[420px]",
-      "rounded-2xl",
-      "border",
-      "border-border",
-      "bg-surface",
-      "p-6",
-    );
     expect(screen.getByLabelText(/^Email/)).toHaveClass(
-      "min-h-touch-target",
+      "h-field",
       "rounded-control",
       "border",
       "border-border-strong",
@@ -43,7 +34,7 @@ describe("conformance classes (DESIGN Components)", () => {
       "w-full",
       "min-h-12",
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveClass("text-display");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveClass("text-heading");
   });
 
   it("error-alert", async () => {

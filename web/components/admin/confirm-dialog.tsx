@@ -8,6 +8,8 @@ type ConfirmDialogProps = {
   open: boolean;
   title: string;
   body: string;
+  // Optional quoted item (the document title), clamped to 2 lines.
+  preview?: string;
   cancelLabel: string;
   confirmLabel: string;
   confirmVariant?: "destructive" | "default";
@@ -25,6 +27,7 @@ export function ConfirmDialog({
   open,
   title,
   body,
+  preview,
   cancelLabel,
   confirmLabel,
   confirmVariant,
@@ -41,6 +44,7 @@ export function ConfirmDialog({
       }}
       title={title}
       body={body}
+      preview={preview}
       cancelLabel={cancelLabel}
       actionLabel={confirmLabel}
       confirmVariant={confirmVariant}

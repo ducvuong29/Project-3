@@ -7,6 +7,7 @@ import { CitizenHome } from "@/components/citizen/citizen-home";
 import { CITIZEN_DOMAINS, CITIZEN_HEADER } from "@/lib/strings";
 
 import { DOMAINS } from "./fixtures";
+import { DOMAIN_TRIGGER } from "./domain-helpers";
 
 const { apiFetch, router } = vi.hoisted(() => ({
   apiFetch: vi.fn(),
@@ -37,7 +38,7 @@ describe("domains loading", () => {
       await screen.findByText(CITIZEN_HEADER.domainsError),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("group", { name: CITIZEN_DOMAINS.groupLabel }),
+      screen.queryByRole("button", { name: DOMAIN_TRIGGER }),
     ).toBeNull();
     expect(screen.queryByText(/Dữ liệu pháp luật cập nhật/)).toBeNull();
 
@@ -46,7 +47,7 @@ describe("domains loading", () => {
     );
 
     expect(
-      await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel }),
+      await screen.findByRole("button", { name: DOMAIN_TRIGGER }),
     ).toBeInTheDocument();
     expect(
       screen.getByText("Dữ liệu pháp luật cập nhật đến 15/09/2026"),
@@ -57,7 +58,7 @@ describe("domains loading", () => {
     apiFetch.mockResolvedValue({ ...DOMAINS, corpus_as_of: null });
     render(<CitizenHome signedIn={false} forbidden={false} />);
 
-    await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel });
+    await screen.findByRole("button", { name: DOMAIN_TRIGGER });
     expect(screen.queryByText(/Dữ liệu pháp luật cập nhật/)).toBeNull();
   });
 });

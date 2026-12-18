@@ -126,7 +126,7 @@ async function focusedZone(page: Page): Promise<Zone> {
     ) {
       return "composer";
     }
-    if (el.closest('[role="group"]')) return "filters";
+    if (el.closest('[role="menu"]')) return "filters";
     if (el.closest("header")) return "header";
     if (el.closest("nav")) return "rail";
     if (el.closest("main")) return "conversation";
@@ -146,39 +146,29 @@ for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 700 });
     await page.goto("/");
     await expect(
-      page.getByRole("group", { name: "Lĩnh vực pháp luật" }),
+      page.getByRole("button", { name: /^Lĩnh vực · / }),
     ).toBeVisible();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
 
     if (width === 320) {
-      // The filter row (in the composer toolbar) is one scrollable line, not
-      // a clipped or wrapped block.
+      // The domain control lives in the composer footer: nothing inside the
+      // composer wrapper may leave the viewport.
       const header = await page.evaluate(() => {
-        const group = document.querySelector('[role="group"]')!;
-        const node = group.closest<HTMLElement>("div.sticky")!;
-        const tops = new Set(
-          Array.from(group.children).map((child) =>
-            Math.round(child.getBoundingClientRect().top),
-          ),
-        );
-        // The chip row scrolls inside its own container on mobile; nothing
-        // else may leave the viewport.
+        const trigger = Array.from(
+          document.querySelectorAll<HTMLElement>("button"),
+        ).find((el) => /^Lĩnh vực · /.test(el.textContent ?? ""))!;
+        const node = trigger.closest<HTMLElement>("div.sticky")!;
         const outside = Array.from(node.querySelectorAll("*")).filter((el) => {
-          if (group.contains(el) && el !== group) return false;
           const r = el.getBoundingClientRect();
           return r.width > 0 && (r.left < -0.5 || r.right > innerWidth + 0.5);
         });
         return {
           outside: outside.length,
-          rows: tops.size,
-          groupScrolls: getComputedStyle(group).overflowX === "auto",
           scrolls: node.scrollWidth - node.clientWidth,
         };
       });
       expect(header.outside).toBe(0);
       expect(header.scrolls).toBeLessThanOrEqual(1);
-      expect(header.rows).toBe(1);
-      expect(header.groupScrolls).toBe(true);
     }
 
     await signInAs(context, "user");
@@ -260,7 +250,7 @@ test("axe: guest home", async ({ page, request }) => {
   await reset(request);
   await page.goto("/");
   await expect(
-    page.getByRole("group", { name: "Lĩnh vực pháp luật" }),
+    page.getByRole("button", { name: /^Lĩnh vực · / }),
   ).toBeVisible();
   await expectNoSeriousAxe(page);
 });
@@ -499,24 +489,25 @@ test("Enter submits, Shift+Enter inserts a newline, IME Enter never submits", as
   await expect(page.getByRole("article")).toBeVisible();
 });
 
-test("arrow keys move focus within the domain group", async ({
+test("arrow keys move focus within the domain menu", async ({
   page,
   request,
 }) => {
   await reset(request);
   await page.goto("/");
-  const group = page.getByRole("group", { name: "Lĩnh vực pháp luật" });
-  const buttons = group.getByRole("button");
-  await expect(buttons.first()).toBeVisible();
-  await buttons.first().focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(buttons.nth(1)).toBeFocused();
-  await page.keyboard.press("ArrowRight");
-  await expect(buttons.nth(2)).toBeFocused();
-  await page.keyboard.press("ArrowLeft");
-  await expect(buttons.nth(1)).toBeFocused();
-  await page.keyboard.press("ArrowLeft");
-  await expect(buttons.first()).toBeFocused();
+  const trigger = page.getByRole("button", { name: /^Lĩnh vực · / });
+  await expect(trigger).toBeVisible();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const items = page.getByRole("menuitemradio");
+  await expect(items.first()).toBeVisible();
+  await expect(items.first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(items.nth(1)).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(items.first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
 });
 
 // -------------------------------------------------------------------- focus

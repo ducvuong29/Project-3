@@ -17,3 +17,20 @@ if (typeof window !== "undefined" && !window.matchMedia) {
       removeEventListener: () => {},
     }) as unknown as MediaQueryList;
 }
+
+// jsdom has no IntersectionObserver (motion's useInView, used by BlurFade).
+// Plain assignment, so vi.unstubAllGlobals() in a test file cannot remove it.
+if (typeof window !== "undefined" && typeof window.IntersectionObserver === "undefined") {
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof IntersectionObserver;
+}
+
+// jsdom lacks pointer capture, which vaul's drag handling calls on pointerdown.
+if (typeof Element !== "undefined" && !Element.prototype.setPointerCapture) {
+  Element.prototype.setPointerCapture = () => {};
+  Element.prototype.releasePointerCapture = () => {};
+  Element.prototype.hasPointerCapture = () => false;
+}

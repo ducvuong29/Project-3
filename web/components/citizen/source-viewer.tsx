@@ -36,6 +36,7 @@ export function SourceViewer({
   const pdfPending = useRef<symbol | null>(null);
   const pdfErrorId = useId();
   const article = state.status === "ready" ? state.article : null;
+  const clauseNo = /\d+/.exec(citation.clause ?? "")?.[0];
   const loading = state.status === "loading" || state.status === "idle";
 
   useEffect(() => {
@@ -51,9 +52,16 @@ export function SourceViewer({
     const top = mark
       ? mark.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop
       : 0;
-    // Keep introductory context when the clause already fits on the first page.
-    const fits = top + (mark?.offsetHeight ?? 0) <= pane.clientHeight;
-    pane.scrollTo?.(0, fits ? 0 : Math.max(0, top - 16));
+    // Keep introductory context when the clause already fits on the first page;
+    // otherwise centre the cited clause in the pane. Smooth unless reduced.
+    const height = mark?.offsetHeight ?? 0;
+    const fits = top + height <= pane.clientHeight;
+    const target = fits
+      ? 0
+      : Math.max(0, top - (pane.clientHeight - height) / 2);
+    const reduce =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+    pane.scrollTo?.({ top: target, behavior: reduce ? "auto" : "smooth" });
   }, [article, selection]);
 
   // Heading falls back to the citation while loading or when the title is empty.
@@ -170,7 +178,16 @@ export function SourceViewer({
                 {metadata}
               </p>
             ) : null}
-            {article ? <SourceBadge status={article.effective_status} /> : null}
+            {article ? (
+              <div className="flex flex-wrap items-center gap-2">
+                {clauseNo ? (
+                  <span className="inline-flex w-fit rounded-full bg-primary-tint px-2 py-1 text-caption font-semibold text-primary">
+                    {SOURCE_VIEWER.clauseLabel(clauseNo)}
+                  </span>
+                ) : null}
+                <SourceBadge status={article.effective_status} />
+              </div>
+            ) : null}
           </div>
           {onClose ? (
             <Button
@@ -232,6 +249,7 @@ export function SourceViewer({
                     article.article_ids.length > 1 ? null : article.clause_span
                   }
                   clause={citation.clause}
+                  pulseKey={selection}
                 />
               </div>
               <Button

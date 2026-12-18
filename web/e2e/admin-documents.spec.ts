@@ -11,8 +11,8 @@ import { expectNoSeriousAxe } from "./axe";
 const DOC_1 = "10000000-0000-4000-8000-000000000001";
 const DOC_2 = "10000000-0000-4000-8000-000000000002";
 
-const DELETE_DOC_1 = "Xóa văn bản Bộ luật Lao động";
-const DELETE_TITLE = "Xóa văn bản “Bộ luật Lao động”?";
+const MENU_DOC_1 = "Thao tác với Bộ luật Lao động";
+const DELETE_TITLE = "Xóa văn bản?";
 
 async function reset(request: APIRequestContext, scenario = "success") {
   const response = await request.post(`${BACKEND_ORIGIN}/__reset`, {
@@ -45,10 +45,11 @@ test("the table renders its semantics, badges and header copy", async ({
   await expect(table.locator("caption")).toHaveText("Văn bản trong kho");
 
   const headers = table.locator('th[scope="col"]');
-  await expect(headers).toHaveCount(8);
+  await expect(headers).toHaveCount(6);
   await expect(headers.nth(0)).toHaveText("Văn bản");
-  await expect(headers.nth(4)).toHaveText("Trạng thái hiệu lực");
-  await expect(headers.nth(7)).toHaveText("Thao tác");
+  await expect(headers.nth(1)).toHaveText("Hiệu lực pháp lý");
+  await expect(headers.nth(2)).toHaveText("Trạng thái xử lý");
+  await expect(headers.nth(5)).toHaveText("Thao tác");
 
   const region = page.getByRole("region", { name: "Bảng văn bản" });
   await expect(region).toHaveAttribute("tabindex", "0");
@@ -78,7 +79,7 @@ test("the table renders its semantics, badges and header copy", async ({
   );
 
   const replacedRow = page.locator(`tr#doc-${DOC_2}`);
-  await expect(replacedRow.locator("td").nth(5)).toHaveText("");
+  await expect(replacedRow.locator("td").nth(2)).toHaveText("—Chưa có dữ liệu");
 
   await expect(
     table.getByText("Kiểm tra tìm kiếm: 2/2 đạt"),
@@ -93,7 +94,7 @@ test("the table renders its semantics, badges and header copy", async ({
   ).toBeVisible();
   await expect(table.getByText("admin@example.test").first()).toBeVisible();
   await expect(table.getByText("28/10/2026").first()).toBeVisible();
-  await expect(table.getByText("01/01/2020")).toBeVisible();
+  await expect(table.getByText("Từ 01/01/2020")).toBeVisible();
   await expect(page.getByText("Xử lý lỗi")).toHaveCount(0);
 
   await expectNoSeriousAxe(page);
@@ -134,7 +135,8 @@ test("delete cancels without a request, then removes the row and toasts", async 
   });
 
   const dialog = page.getByRole("alertdialog");
-  await page.getByRole("button", { name: DELETE_DOC_1 }).click();
+  await page.getByRole("button", { name: MENU_DOC_1 }).click();
+  await page.getByRole("menuitem", { name: "Xóa văn bản" }).click();
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveAccessibleName(DELETE_TITLE);
   await expect(dialog).toContainText("Không thể hoàn tác");
@@ -144,11 +146,12 @@ test("delete cancels without a request, then removes the row and toasts", async 
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(
-    page.getByRole("button", { name: DELETE_DOC_1 }),
+    page.getByRole("button", { name: MENU_DOC_1 }),
   ).toBeFocused();
   expect(deleteRequests).toHaveLength(0);
 
-  await page.getByRole("button", { name: DELETE_DOC_1 }).click();
+  await page.getByRole("button", { name: MENU_DOC_1 }).click();
+  await page.getByRole("menuitem", { name: "Xóa văn bản" }).click();
   await expect(dialog).toBeVisible();
   const deleted = page.waitForResponse(
     (response) =>
@@ -180,7 +183,8 @@ test("a 409 job_running refreshes, re-disables the row and alerts", async ({
   });
 
   const dialog = page.getByRole("alertdialog");
-  await page.getByRole("button", { name: DELETE_DOC_1 }).click();
+  await page.getByRole("button", { name: MENU_DOC_1 }).click();
+  await page.getByRole("menuitem", { name: "Xóa văn bản" }).click();
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Xóa văn bản" }).click();
 
@@ -195,9 +199,12 @@ test("a 409 job_running refreshes, re-disables the row and alerts", async ({
       name: "Xem tiến trình xử lý của Bộ luật Lao động",
     }),
   ).toBeVisible();
-  const button = page.getByRole("button", { name: DELETE_DOC_1 });
-  await expect(button).toHaveAttribute("aria-disabled", "true");
-  await expect(button).toHaveAttribute("aria-describedby", /.+/);
+  await page.getByRole("button", { name: MENU_DOC_1 }).click();
+  await expect(page.getByRole("menuitem", { name: "Xóa văn bản" })).toHaveAttribute(
+    "aria-disabled",
+    "true",
+  );
+  await page.keyboard.press("Escape");
   await expect(row).toBeVisible();
   expect(deleteCalls).toBe(1);
 });
@@ -229,7 +236,7 @@ test("below 1024 the cards keep content, badges, the 44x44 target and the region
     await expect(region).toBeVisible();
     await expect(region).toHaveAttribute("tabindex", "0");
 
-    const button = page.getByRole("button", { name: DELETE_DOC_1 });
+    const button = page.getByRole("button", { name: MENU_DOC_1 });
     await expect(button).toBeVisible();
     const box = await button.boundingBox();
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
@@ -248,11 +255,19 @@ test("below 1024 the cards keep content, badges, the 44x44 target and the region
       "href",
       "/admin/upload?job=20000000-0000-4000-8000-000000000900",
     );
-    await expect(region.getByText("22/2026/QH15")).toBeVisible();
-    await expect(region.getByText("01/12/2026")).toBeVisible();
+    await expect(region.getByText("22/2026/QH15").first()).toBeVisible();
+    // Secondary fields sit behind the per-card disclosure.
+    await region
+      .getByRole("button", { name: "Xem chi tiết" })
+      .evaluateAll((nodes) => nodes.forEach((node) => (node as HTMLElement).click()));
+    await expect(region.getByText("01/12/2026").first()).toBeVisible();
+    await region
+      .getByRole("button", { name: "Thao tác với Luật Trọng tài" })
+      .click();
     await expect(
-      region.getByRole("button", { name: "Xóa văn bản Luật Trọng tài" }),
+      page.getByRole("menuitem", { name: "Xóa văn bản" }),
     ).toHaveAttribute("aria-disabled", "true");
+    await page.keyboard.press("Escape");
   }
 
   await expectNoSeriousAxe(page);

@@ -20,9 +20,12 @@ describe("Dropzone", () => {
     render(
       <Dropzone file={null} error={null} onSelect={vi.fn()} onClear={vi.fn()} />,
     );
-    const button = screen.getByRole("button", { name: UPLOAD.dropPrompt });
+    const button = screen.getByRole("button", { name: UPLOAD.pickFile });
     expect(button).toBeInTheDocument();
-    expect(screen.getByText(UPLOAD.dropConstraint)).toBeInTheDocument();
+    expect(button).toHaveAccessibleDescription(
+      UPLOAD.constraint("PDF", "50 MB"),
+    );
+    expect(screen.getByText(UPLOAD.constraint("PDF", "50 MB"))).toBeInTheDocument();
     expect(inputOf(document.body)).toHaveAttribute("accept", "application/pdf");
   });
 
@@ -52,8 +55,7 @@ describe("Dropzone", () => {
     const { rerender } = render(
       <Dropzone file={null} error={null} onSelect={onSelect} onClear={vi.fn()} />,
     );
-    const button = screen.getByRole("button", { name: UPLOAD.dropPrompt });
-    const zone = button.parentElement as HTMLElement;
+    const zone = screen.getByText(UPLOAD.dropPrompt).parentElement as HTMLElement;
     fireEvent.drop(zone, {
       dataTransfer: { files: [pdf("first.pdf"), pdf("second.pdf")] },
     });
@@ -67,13 +69,13 @@ describe("Dropzone", () => {
     render(
       <Dropzone file={null} error={null} onSelect={vi.fn()} onClear={vi.fn()} />,
     );
-    const button = screen.getByRole("button", { name: UPLOAD.dropPrompt });
-    const zone = button.parentElement as HTMLElement;
+    const zone = screen.getByText(UPLOAD.dropPrompt).parentElement as HTMLElement;
 
     fireEvent.dragEnter(zone);
     expect(zone).toHaveAttribute("data-dragging", "true");
     expect(zone.className).toContain("border-primary");
     expect(zone.className).toContain("bg-primary-tint");
+    expect(screen.getByText(UPLOAD.dropOver)).toBeInTheDocument();
 
     fireEvent.dragLeave(zone);
     expect(zone).not.toHaveAttribute("data-dragging");
@@ -93,8 +95,22 @@ describe("Dropzone", () => {
     const clear = screen.getByRole("button", { name: UPLOAD.clearFile });
     expect(clear).toHaveClass("min-h-touch-target");
     expect(clear).toHaveClass("min-w-touch-target");
+    expect(screen.getByText(UPLOAD.fileReady)).toBeInTheDocument();
     await userEvent.click(clear);
     expect(onClear).toHaveBeenCalledTimes(1);
+  });
+
+  it("hides the next-step line once the form says a job exists", () => {
+    render(
+      <Dropzone
+        file={pdf()}
+        error={null}
+        showNext={false}
+        onSelect={vi.fn()}
+        onClear={vi.fn()}
+      />,
+    );
+    expect(screen.queryByText(UPLOAD.fileReady)).toBeNull();
   });
 
   it("renders the pinned error as an alert", () => {

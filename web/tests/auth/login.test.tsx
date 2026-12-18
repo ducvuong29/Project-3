@@ -118,6 +118,7 @@ describe("G3 render", () => {
     expect(label.parentElement).toBe(forgot.closest("div")?.parentElement);
     expect(forgot.closest("div")).toHaveClass("col-start-2", "row-start-1");
     expect(label).toHaveClass("col-start-1", "row-start-1");
+    expect(label.parentElement).toHaveAttribute("data-slot", "password-field");
     // Tab order: input, then forgot link, then submit.
     const tabbable = Array.from(
       document.querySelectorAll<HTMLElement>("input, button, a[href]"),
@@ -125,7 +126,7 @@ describe("G3 render", () => {
     const idx = (el: HTMLElement) => tabbable.indexOf(el);
     expect(idx(forgot)).toBeGreaterThan(idx(pw()));
     expect(idx(forgot)).toBeLessThan(idx(submit()));
-    expect(forgot).toHaveClass("min-h-touch-target");
+    expect(forgot).toHaveClass("pointer-coarse:min-h-touch-target");
 
     const register = screen.getByRole("link", { name: "Đăng ký" });
     expect(screen.getByText("Chưa có tài khoản?")).toBeInTheDocument();
@@ -134,8 +135,6 @@ describe("G3 render", () => {
     ).toBeTruthy();
     expect(document.querySelector("form")).not.toContainElement(register);
     expect(register).toHaveClass("min-h-touch-target");
-    const card = document.querySelector("main > div");
-    expect(card).toHaveClass("w-full", "max-w-[420px]", "rounded-2xl", "border", "bg-surface", "p-6");
     expect(screen.getByLabelText(/^Email/)).toHaveClass("min-h-touch-target", "border-border-strong");
   });
 
