@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro, Noto_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { MotionProvider } from "@/components/ui/motion-provider";
 import { CITIZEN_HEADER } from "@/lib/strings";
 
 import "./globals.css";
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi">
       <body className={`${beVietnamPro.variable} ${notoSerif.variable}`}>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

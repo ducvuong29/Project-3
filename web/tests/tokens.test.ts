@@ -70,14 +70,16 @@ const RADIUS: Record<string, number> = {
 };
 
 type Level = { size: number; line: string; weight: number; tracking?: string; family: "sans" | "law" };
-// Canonical UI scale 12 / 14 / 16 / 20 / 24 plus the documented hero steps
-// (30 / 48) and overline (12), weights 400-600.
+// UI scale 12 / 14 / 16 / 20 / 24, hero steps (32 / 48), heading 28, reading 17
+// and overline 12, weights 400-600.
 const TYPE: Record<string, Level> = {
-  hero: { size: 48, line: "1.1", weight: 600, tracking: "-0.02em", family: "sans" },
-  "hero-sm": { size: 30, line: "1.2", weight: 600, tracking: "-0.01em", family: "sans" },
+  hero: { size: 48, line: "1.2", weight: 600, tracking: "-0.02em", family: "sans" },
+  "hero-sm": { size: 32, line: "1.25", weight: 600, tracking: "-0.01em", family: "sans" },
+  heading: { size: 28, line: "1.3", weight: 600, tracking: "-0.01em", family: "sans" },
   display: { size: 24, line: "1.35", weight: 600, tracking: "-0.01em", family: "sans" },
   title: { size: 20, line: "1.4", weight: 600, family: "sans" },
   body: { size: 16, line: "1.6", weight: 400, family: "sans" },
+  reading: { size: 17, line: "1.65", weight: 400, family: "sans" },
   "body-sm": { size: 14, line: "1.55", weight: 400, family: "sans" },
   label: { size: 14, line: "1.45", weight: 500, family: "sans" },
   caption: { size: 12, line: "1.5", weight: 400, family: "sans" },
@@ -158,8 +160,8 @@ describe("typography", () => {
   const sansLevels = Object.entries(TYPE).filter(([, level]) => level.family === "sans");
   const lawLevels = Object.entries(TYPE).filter(([, level]) => level.family === "law");
 
-  it("has 9 Be Vietnam Pro levels and 2 legal levels", () => {
-    expect(sansLevels).toHaveLength(9);
+  it("has 11 Be Vietnam Pro levels and 2 legal levels", () => {
+    expect(sansLevels).toHaveLength(11);
     expect(lawLevels).toHaveLength(2);
   });
 
@@ -168,10 +170,10 @@ describe("typography", () => {
     for (const [key, level] of Object.entries(TYPE)) {
       sizes.add(level.size);
       expect(level.weight, key).toBeLessThanOrEqual(600);
-      const tracked = ["display", "hero", "hero-sm", "overline"].includes(key);
+      const tracked = ["display", "heading", "hero", "hero-sm", "overline"].includes(key);
       if (!tracked) expect(level.tracking, key).toBeUndefined();
     }
-    expect([...sizes].sort((x, y) => x - y)).toEqual([12, 14, 15, 16, 20, 24, 30, 48]);
+    expect([...sizes].sort((x, y) => x - y)).toEqual([12, 14, 15, 16, 17, 20, 24, 28, 32, 48]);
   });
 
   it.each(sansLevels)("--text-%s matches DESIGN.md", (key, level) => {
@@ -205,8 +207,67 @@ describe("typography", () => {
     expect(GLOBALS_CSS).not.toMatch(/\b\d*\.?\d+(vw|vh|vmin|vmax)\b|clamp\(/);
   });
 
+  it("keeps heading line-heights >= 1.2 so Vietnamese diacritics do not clip", () => {
+    for (const key of ["hero", "hero-sm", "heading", "display", "title"]) {
+      expect(Number(theme[`--text-${key}--line-height`]), key).toBeGreaterThanOrEqual(1.2);
+    }
+    expect(Number(theme["--text-reading--line-height"])).toBeGreaterThanOrEqual(1.6);
+  });
+
+  it("defines the legal-quote utility in Noto Serif with a primary rule", () => {
+    const body = GLOBALS_CSS.match(/@utility legal-quote\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(body).toMatch(/@apply font-law;/);
+    expect(body).toContain("border-left: 3px solid var(--cc-color-primary);");
+  });
+
   it("styles body with the body level, sans family and brand colors", () => {
     expect(GLOBALS_CSS).toMatch(/body\s*\{\s*@apply bg-background text-foreground font-sans text-body;/);
+  });
+});
+
+describe("layout widths", () => {
+  it("has the 48px field and the 384px auth form", () => {
+    expect(root["--cc-space-field"]).toBe("48px");
+    expect(themeInline["--spacing-field"]).toBe("var(--cc-space-field)");
+    expect(root["--cc-space-auth-form"]).toBe("384px");
+    expect(themeInline["--container-auth-form"]).toBe("var(--cc-space-auth-form)");
+  });
+});
+
+describe("motion", () => {
+  it.each([
+    ["fast", "120ms"],
+    ["base", "200ms"],
+    ["panel", "240ms"],
+    ["dialog", "160ms"],
+  ])("--cc-duration-%s is %s", (key, value) => {
+    expect(root[`--cc-duration-${key}`]).toBe(value);
+  });
+
+  it("has one easing set that Tailwind's ease-* and transition defaults use", () => {
+    expect(root["--cc-ease-out"]).toBe("cubic-bezier(0.23, 1, 0.32, 1)");
+    expect(root["--cc-ease-in-out"]).toBeDefined();
+    expect(theme["--ease-out"]).toBe("var(--cc-ease-out)");
+    expect(theme["--default-transition-duration"]).toBe("var(--cc-duration-fast)");
+    expect(theme["--default-transition-timing-function"]).toBe("var(--cc-ease-out)");
+  });
+
+  it.each(["enter", "panel-in", "sheet-in", "dialog-in", "cite-pulse"])("defines animate-%s", (name) => {
+    expect(GLOBALS_CSS).toMatch(new RegExp(`@utility animate-${name}\\s*\\{`));
+  });
+
+  it("animates only opacity and transform, plus the highlight tint", () => {
+    const frames = [...GLOBALS_CSS.matchAll(/@keyframes cc-[\w-]+\s*\{([\s\S]*?)\n\}/g)].map((m) => m[1]);
+    expect(frames.length).toBeGreaterThanOrEqual(6);
+    const props = new Set(frames.flatMap((f) => [...f.matchAll(/^\s*([a-z-]+)\s*:/gm)].map((m) => m[1])));
+    expect([...props].sort()).toEqual(["background-color", "opacity", "transform"]);
+  });
+
+  it("drops translate, scale and smooth scrolling under prefers-reduced-motion", () => {
+    const block = GLOBALS_CSS.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*$/)?.[0] ?? "";
+    expect(block).toContain("scroll-behavior: auto !important;");
+    expect(block).toContain("animation-name: cc-fade;");
+    expect(block).toContain("scale: none;");
   });
 });
 

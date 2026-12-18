@@ -17,6 +17,7 @@ const ALLOWED_DEPENDENCIES = [
   "class-variance-authority",
   "clsx",
   "lucide-react",
+  "motion",
   "next",
   "radix-ui",
   "react",
@@ -24,6 +25,7 @@ const ALLOWED_DEPENDENCIES = [
   "sonner",
   "tailwind-merge",
   "tw-animate-css",
+  "vaul",
 ];
 
 // UX-DR17: no PWA, push, analytics, session replay or ad packages.

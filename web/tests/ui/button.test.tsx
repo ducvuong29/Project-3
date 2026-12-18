@@ -14,7 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 const ui = (name: string) => readFileSync(join(import.meta.dirname, "../../components/ui", name), "utf8");
 
 describe("Button", () => {
-  it.each(["default", "destructive", "outline", "secondary", "ghost", "link", "chip", "citation"] as const)(
+  it.each(["default", "primary", "destructive", "outline", "secondary", "ghost", "link", "chip", "citation"] as const)(
     "%s shares the control radius and named transitions",
     (variant) => {
       render(<Button variant={variant}>x</Button>);
@@ -26,6 +26,12 @@ describe("Button", () => {
       expect(button.className).toContain("active:");
     },
   );
+
+  it("gives press feedback (scale 0.98, off under reduced motion) and 44px on coarse pointers", () => {
+    render(<Button size="sm">x</Button>);
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("active:scale-98", "motion-reduce:active:scale-100", "pointer-coarse:min-h-touch-target");
+  });
 
   it("chip reads its selected state from aria-pressed", () => {
     render(<Button variant="chip" aria-pressed="true">Lao động</Button>);
