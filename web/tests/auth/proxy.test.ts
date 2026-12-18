@@ -63,9 +63,16 @@ describe("proxy", () => {
       return NO_SESSION;
     });
     const res = await proxy(request("/", STALE));
-    expect(location(res)).toBe("http://localhost:3000/auth/login?reason=expired");
+    expect(location(res)).toBe("http://localhost:3000/auth/login?reason=expired&next=%2F");
     expect(res.cookies.get("sb-x-auth-token.0")?.value).toBe("");
     expect(res.headers.get("cache-control")).toBe(CACHE["Cache-Control"]);
+  });
+
+  it("the expired redirect carries the current same-origin path and search as next", async () => {
+    const res = await proxy(request("/account?tab=password", STALE));
+    expect(location(res)).toBe(
+      "http://localhost:3000/auth/login?reason=expired&next=%2Faccount%3Ftab%3Dpassword",
+    );
   });
 
   it("deletes stale cookies even when the client wrote none", async () => {

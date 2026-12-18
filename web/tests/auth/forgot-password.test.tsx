@@ -58,6 +58,7 @@ describe("G4 render", () => {
     ).toBeInTheDocument();
     expect(email()).toHaveAttribute("autocomplete", "email");
     expect(email()).toHaveAttribute("type", "email");
+    expect(email()).toHaveFocus();
     expect(email()).toHaveClass("min-h-touch-target", "border-border-strong");
     expect(submit()).toHaveTextContent("Gửi link đặt lại");
     expect(submit()).toHaveClass("w-full", "min-h-12");
@@ -85,8 +86,8 @@ describe("G4 outcomes", () => {
       redirectTo: `${window.location.origin}/auth/confirm`,
     });
     expect(status()).toHaveTextContent(SENT);
+    expect(screen.getByText(SENT)).toHaveFocus();
     expect(email()).toHaveValue("Lan@Mail.vn");
-    expect(submit()).toHaveFocus();
     expect(screen.queryByRole("alert")).toBeNull();
   });
 

@@ -318,6 +318,9 @@ class DocumentSummary(_Model):
     uploaded_at: AwareDatetime
     pages_unindexed: int
     latest_job_id: UUID | None = None
+    # The latest ingest job's state, so the admin table can tell a queued or
+    # failed job from a genuinely running one (delete is blocked only then).
+    latest_job_status: Literal["queued", "running", "done", "failed"] | None = None
     search_check: SearchCheckSummary | None = None
 
 

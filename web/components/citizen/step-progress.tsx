@@ -38,8 +38,10 @@ function StepIcon({ state }: { state: StepState }) {
   return <Circle aria-hidden="true" className="size-4 text-muted-foreground" />;
 }
 
-// The waiting state of surface A. Only the two phase strings live in the live
-// region; retrieved chips and the neutral skeleton announce nothing.
+// The waiting state of surface A. One polite channel announces the current
+// phase; the terminal status is announced by the persistent AskAnnouncer, so
+// the wait block never repeats it. Retrieved chips and the neutral skeleton
+// announce nothing.
 export function StepProgress({ phase, retrieved }: StepProgressProps) {
   const steps: { label: string; state: StepState }[] = [
     {
@@ -53,19 +55,26 @@ export function StepProgress({ phase, retrieved }: StepProgressProps) {
   ];
 
   return (
-    <div className="rounded-lg border border-border bg-surface px-4 py-3">
-      <div role="status" aria-live="polite" className="flex flex-col gap-2">
+    <div
+      data-slot="step-progress"
+      className="rounded-lg border border-border bg-surface px-4 py-3"
+    >
+      <p role="status" aria-live="polite" className="sr-only">
+        {steps[phase].label}
+      </p>
+      <ol aria-live="off" className="flex flex-col gap-2">
         {steps.map((step) => (
-          <p
+          <li
             key={step.label}
             data-state={step.state}
+            aria-current={step.state === "active" ? "step" : undefined}
             className="flex items-center gap-2"
           >
             <StepIcon state={step.state} />
             <span className={TEXT_CLASS[step.state]}>{step.label}</span>
-          </p>
+          </li>
         ))}
-      </div>
+      </ol>
       {retrieved.length > 0 ? (
         <div aria-live="off" className="mt-3">
           <p className="text-caption text-muted-foreground">

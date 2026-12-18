@@ -17,8 +17,9 @@ type TrustLabelProps = {
   onHelp: (trigger: HTMLElement) => void;
 };
 
-// Tinted header band: icon + label (h2) + backend sentence, the scope note for
-// labels that cite text, and the "?".
+// Tinted header band: icon + label (h2) + backend sentence, the scope note on
+// a fully grounded answer, and the "?". Partial and refused answers carry their
+// disclaimers at section level instead of repeating the note here.
 export function TrustLabel({
   variant,
   label,
@@ -40,7 +41,7 @@ export function TrustLabel({
         <p className="mt-1 text-body-sm break-words whitespace-pre-wrap text-foreground">
           {text}
         </p>
-        {variant !== "refused" ? (
+        {variant === "fully" ? (
           <p className="mt-1 text-caption text-muted-foreground">
             {ANSWER_CARD.scopeNote}
           </p>

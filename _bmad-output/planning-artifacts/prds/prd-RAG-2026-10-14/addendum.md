@@ -5,7 +5,7 @@ This file holds depth for downstream work: architecture, solution design, and ev
 ## A. Stack (decided 2026-10-16; replaces the Node/TS-backend decision)
 
 - **Frontend:** Next.js + TypeScript + Tailwind + shadcn, deployed on Vercel Hobby (4.5 MB request body: verified 2026-10-14). It is UI only and holds no RAG logic. It renders streamed events and never alters answer content, labels or Citations (PRD FR-32). The Hobby tier is allowed only because the project is non-commercial. Revisit before any commercial or broad public launch.
-- **Backend:** Python FastAPI on the Google Cloud Run free tier. It needs a billing account, and min-instances is set to 1 before the demo. Ingest runs as a job or background task. The backend holds **all** RAG logic:
+- **Backend:** Python FastAPI on the Google Cloud Run free tier. It needs a billing account. The demo itself runs on localhost against the `dev` Supabase project and Qdrant Cloud `dev__` collections, so min-instances is not needed (owner 2026-12-17). Ingest runs as a job or background task. The backend holds **all** RAG logic:
   - PDF parsing with PyMuPDF. Its AGPL licence is accepted because the project is private and non-commercial. Revisit before any commercial use.
   - Chunking by Điều/Khoản (PRD FR-2).
   - Vietnamese word segmentation with underthesea, through **one function** used at ingest and at query time, with NFC Unicode normalization everywhere.

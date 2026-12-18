@@ -63,7 +63,12 @@ export async function proxy(request: NextRequest) {
 
   if (!claims) {
     if (hadSessionCookie && !inAuth) {
-      const res = redirect(`${ROUTES.login}?reason=expired`);
+      // Carry the same-origin path (+ search) so login returns here; the login
+      // form re-validates it through safeReturnTo.
+      const returnTo = request.nextUrl.pathname + request.nextUrl.search;
+      const res = redirect(
+        `${ROUTES.login}?reason=expired&next=${encodeURIComponent(returnTo)}`,
+      );
       for (const { name } of request.cookies.getAll()) {
         if (SESSION_COOKIE.test(name)) res.cookies.set(name, "", { maxAge: 0, path: "/" });
       }

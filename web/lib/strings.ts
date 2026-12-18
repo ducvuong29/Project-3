@@ -16,6 +16,7 @@ export const ADMIN_SHELL = {
   documents: "Văn bản trong kho",
   upload: "Tải văn bản lên",
   openCitizen: "Mở trang hỏi đáp",
+  skipLink: "Bỏ qua điều hướng",
 } as const;
 
 export const ADMIN_PAGES = {
@@ -37,6 +38,11 @@ export const SOURCE_VIEWER = {
   retry: "Thử lại",
   deleted: "Tài liệu đã bị xóa",
   openSuffix: "Mở nguồn.",
+  announceOpened: "Đã mở nguồn.",
+  announceClosed: "Đã đóng nguồn.",
+  pdfFailed: "Không mở được PDF gốc. Thử lại.",
+  deletedNote:
+    "Văn bản này đã bị xóa khỏi kho. Nội dung bên dưới là bản đã lưu khi trả lời.",
   effective: {
     inForce: "Còn hiệu lực",
     expired: "Hết hiệu lực",
@@ -45,6 +51,12 @@ export const SOURCE_VIEWER = {
 } as const;
 
 export const ADMIN_DOCUMENTS = {
+  searchLabel: "Tìm văn bản",
+  search: "Tìm theo tên hoặc số hiệu văn bản",
+  clearSearch: "Xóa từ khóa",
+  noResults: (query: string) =>
+    `Chưa thấy văn bản phù hợp với “${query}”.`,
+  matchCount: (count: number) => count ? `Tìm thấy ${count} văn bản.` : "Chưa thấy văn bản phù hợp. Kiểm tra tên hoặc số hiệu.",
   title: "Văn bản trong kho",
   subline: (corpusAsOf: string | null) =>
     corpusAsOf
@@ -65,10 +77,14 @@ export const ADMIN_DOCUMENTS = {
   },
   effective: SOURCE_VIEWER.effective,
   processing: "Đang xử lý…",
+  processingQueued: "Đang chờ xử lý",
+  processingFailed: "Xử lý thất bại",
+  processingLink: (title: string, state: string) =>
+    `Xem tiến trình xử lý của ${title}: ${state}`,
   ready: "Sẵn sàng",
   searchCheck: {
     stable: (hits: number, total: number) =>
-      `Kiểm tra tìm kiếm: ${hits}/${total} đạt ✓ ổn định`,
+      `Kiểm tra tìm kiếm: ${hits}/${total} đạt`,
     warn: (hits: number, total: number) =>
       `Kiểm tra tìm kiếm: ${hits}/${total} cần kiểm tra`,
   },
@@ -100,6 +116,7 @@ export const UPLOAD = {
   dropPrompt: "Kéo thả PDF vào đây hoặc chọn tệp",
   dropConstraint: "Chỉ nhận PDF có lớp chữ · tối đa 50 MB",
   clearFile: "Bỏ chọn tệp",
+  extraFiles: (count: number) => `Mỗi lần chỉ xử lý tệp đầu tiên. Còn ${count} tệp chưa được thêm.`,
   optional: "không bắt buộc",
   effectiveNote: "Trạng thái hiệu lực được tính từ ngày, không nhập tay.",
   selectPlaceholder: "Chọn…",
@@ -107,6 +124,9 @@ export const UPLOAD = {
   domainError: "Chưa tải được danh sách lĩnh vực.",
   retry: "Thử lại",
   submit: "Lưu và xử lý",
+  submitting: "Đang gửi…",
+  expectedArticleHint: "Số điều trong văn bản gốc, ví dụ 15 hoặc 15a.",
+  expectedArticlePlaceholder: "Ví dụ: 15",
   labels: {
     title_vi: "Tên văn bản",
     law_id: "Số hiệu",
@@ -165,7 +185,7 @@ export const UPLOAD_ERRORS = {
     issued_date: "Nhập ngày ban hành.",
     effective_date: "Nhập ngày có hiệu lực.",
   },
-  invalidDate: "Ngày không hợp lệ; dùng định dạng YYYY-MM-DD.",
+  invalidDate: "Ngày không hợp lệ. Chọn ngày trong lịch.",
   expiryOrder: "Ngày hết hiệu lực phải sau ngày có hiệu lực.",
   successionPair:
     "Khai báo đủ số hiệu và ngày hết hiệu lực của văn bản cũ.",
@@ -206,17 +226,17 @@ export const CITIZEN_HEADER = {
   dataDatePlaceholder: "01/10/2026",
   domainsError: "Chưa tải được danh sách lĩnh vực.",
   retry: "Thử lại",
+  signIn: "Đăng nhập",
   accountMenu: "Tài khoản",
   signOut: "Đăng xuất",
 } as const;
 
 export const CITIZEN_HOME = {
-  heading: "Bạn đang gặp chuyện gì?",
+  heading: "Bạn muốn tra cứu điều gì?",
   subline:
     "Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra.",
-  scope:
-    "Mình chỉ tìm trong các văn bản thuộc những lĩnh vực ở hàng chọn phía trên ô nhập câu hỏi. Không chắc câu hỏi thuộc lĩnh vực nào thì để Tất cả. Muốn biết mình giúp được gì, cứ hỏi “Bạn giúp được gì?”.",
   samplesLabel: "Câu hỏi thường gặp",
+  samplesHint: "Chọn một câu để điền vào ô hỏi, rồi gửi khi bạn sẵn sàng.",
   skipLink: "Bỏ qua điều hướng",
   // Tab title inside a conversation: the first question, then the brand.
   documentTitle: (title: string) => `${title} · ${CITIZEN_HEADER.brand}`,
@@ -234,22 +254,22 @@ export const SAMPLE_QUESTIONS = [
 // browser without a legal search, so they state only stable facts about the
 // product and never legal content.
 const SMALL_TALK_DOMAINS_HINT =
-  "Chọn lĩnh vực ở hàng phía trên ô nhập câu hỏi để chỉ tìm trong lĩnh vực đó; không chắc thì để Tất cả.";
+  "Chọn lĩnh vực bên trên ô nhập câu hỏi để chỉ tìm trong lĩnh vực đó; không chắc thì để Tất cả.";
 
 export const SMALL_TALK = {
   greeting:
-    "Chào bạn. Mình là Căn Cứ, trợ lý tra cứu pháp luật Việt Nam. Bạn cứ kể chuyện đang gặp bằng lời của mình, ví dụ: “Cho bạn vay tiền không có giấy tờ thì có đòi được không?”",
+    "Chào bạn. Bạn cứ kể tình huống đang gặp bằng lời của mình, ví dụ: “Cho bạn vay tiền không có giấy tờ thì có đòi được không?”",
   thanks: "Không có gì. Khi cần tra cứu thêm, bạn cứ hỏi tiếp.",
   identity:
-    "Mình là Căn Cứ, một chương trình tra cứu văn bản pháp luật Việt Nam, không phải luật sư. Mình tìm điều luật liên quan đến câu hỏi của bạn, trả lời kèm trích dẫn và gắn nhãn cho biết phần nào có căn cứ trong văn bản.",
+    "Đây là Căn Cứ, công cụ tra cứu văn bản pháp luật Việt Nam, không phải luật sư. Công cụ tìm điều luật liên quan đến câu hỏi của bạn, trả lời kèm trích dẫn và gắn nhãn cho biết phần nào có căn cứ trong văn bản.",
   capabilities:
-    "Mình có thể:\n• tìm điều luật liên quan đến tình huống của bạn;\n• tóm tắt quy định bằng lời dễ hiểu, mỗi ý kèm trích dẫn để bạn tự kiểm tra;\n• nói rõ phần nào chưa tìm thấy căn cứ thay vì đoán.\n\nMình không thể:\n• tư vấn thay luật sư cho trường hợp cụ thể của bạn;\n• soạn hay rà soát hợp đồng, đơn từ;\n• trả lời ngoài các văn bản đang có trong kho.",
+    "Căn Cứ có thể:\n• tìm điều luật liên quan đến tình huống của bạn;\n• tóm tắt quy định bằng lời dễ hiểu, mỗi ý kèm trích dẫn để bạn tự kiểm tra;\n• nói rõ phần nào chưa tìm thấy căn cứ thay vì đoán.\n\nCăn Cứ không thể:\n• tư vấn thay luật sư cho trường hợp cụ thể của bạn;\n• soạn hay rà soát hợp đồng, đơn từ;\n• trả lời ngoài các văn bản đang có trong kho.",
   domains: (labels: readonly string[]) =>
     labels.length > 0
-      ? `Mình đang tra cứu được các lĩnh vực: ${labels.join(", ")}. ${SMALL_TALK_DOMAINS_HINT}`
-      : `Danh sách lĩnh vực mình tra cứu được nằm ở hàng phía trên ô nhập câu hỏi. ${SMALL_TALK_DOMAINS_HINT}`,
+      ? `Căn Cứ đang tra cứu được các lĩnh vực: ${labels.join(", ")}. ${SMALL_TALK_DOMAINS_HINT}`
+      : `Danh sách lĩnh vực Căn Cứ tra cứu được nằm bên trên ô nhập câu hỏi. ${SMALL_TALK_DOMAINS_HINT}`,
   advice:
-    "Câu trả lời của mình là thông tin pháp luật để tham khảo, không phải tư vấn pháp lý. Mỗi ý đều kèm điều luật và nhãn Đủ căn cứ, Một phần hoặc Không đủ căn cứ để bạn tự kiểm tra. Với việc quan trọng như kiện tụng, ký hợp đồng hay chia tài sản, hãy hỏi luật sư hoặc cơ quan có thẩm quyền.",
+    "Câu trả lời của Căn Cứ là thông tin pháp luật để tham khảo, không phải tư vấn pháp lý. Mỗi ý đều kèm điều luật và nhãn Đủ căn cứ, Một phần hoặc Không đủ căn cứ để bạn tự kiểm tra. Với việc quan trọng như kiện tụng, ký hợp đồng hay chia tài sản, hãy hỏi luật sư hoặc cơ quan có thẩm quyền.",
   howto:
     "Hãy kể tình huống cụ thể: ai, việc gì, xảy ra khi nào. Ví dụ:\n• “Ly hôn thì con 5 tuổi ở với ai?”\n• “Bố mất không để lại di chúc thì tài sản chia thế nào?”\nCâu hỏi càng rõ thì điều luật tìm được càng sát.",
 } as const;
@@ -263,7 +283,10 @@ export const CITIZEN_DOMAINS = {
 export const CITIZEN_COMPOSER = {
   label: "Câu hỏi của bạn",
   placeholder: "Nhập câu hỏi, ví dụ: Tôi muốn ly hôn thì cần làm gì?",
-  guestEntry: "Đăng nhập để đặt câu hỏi",
+  // Guest send is deferred auth: the draft is held, then restored after login.
+  guestHint:
+    "Câu hỏi và lĩnh vực bạn chọn sẽ được giữ lại sau khi đăng nhập.",
+  sendGuestLabel: "Đăng nhập để gửi câu hỏi",
   sendLabel: "Gửi câu hỏi",
   counter: (count: number) => `${count}/2000`,
   // FR-23a; shown under the composer on an empty conversation and always in
@@ -320,8 +343,12 @@ export const CITIZEN_HISTORY = {
   truncated: "Chỉ hiển thị phần đầu của cuộc trò chuyện dài này.",
   // History rail / drawer (story 3.15). Empty, loading, error, privacy and the
   // delete confirm reuse ACCOUNT so /account and the rail say the same thing.
-  railLabel: "Lịch sử hội thoại",
-  openRail: "Mở lịch sử hội thoại",
+  railLabel: "Lịch sử trò chuyện",
+  searchTitles: "Tìm theo tiêu đề",
+  clearSearch: "Xóa từ khóa",
+  empty: "Chưa có cuộc trò chuyện nào. Đặt câu hỏi đầu tiên để bắt đầu.",
+  matchCount: (count: number) => count ? `Tìm thấy ${count} cuộc trò chuyện.` : "Chưa thấy tiêu đề phù hợp. Thử từ khóa ngắn hơn.",
+  openRail: "Mở lịch sử trò chuyện",
   close: "Đóng",
   loadMore: "Xem thêm",
   itemMenu: (title: string) => `Tùy chọn cho cuộc trò chuyện ${title}`,
@@ -422,10 +449,11 @@ export const ACCOUNT = {
   deleteAllConfirm: "Xóa toàn bộ",
   deleteAllDone: "Đã xóa toàn bộ lịch sử trò chuyện.",
   deleteAllFailed: "Chưa xóa được lịch sử. Thử lại.",
-  deleteOneTitle: "Xóa cuộc trò chuyện này?",
+  deleteOneTitle: (title: string) => `Xóa cuộc trò chuyện “${title}”?`,
   deleteOneBody: "Cuộc trò chuyện và các câu trả lời sẽ bị xóa. Không thể hoàn tác.",
   deleteOneConfirm: "Xóa cuộc trò chuyện",
   deleteOneDone: "Đã xóa cuộc trò chuyện.",
+  deleteOneFailed: "Không xóa được cuộc trò chuyện. Thử lại.",
   deleteOneLabel: (title: string) => `Xóa cuộc trò chuyện ${title}`,
   empty: "Chưa có cuộc trò chuyện nào.",
   loadFailed: "Không tải được lịch sử. Thử lại.",
@@ -433,4 +461,19 @@ export const ACCOUNT = {
   retry: "Thử lại",
   cancel: "Hủy",
   signOut: "Đăng xuất",
+} as const;
+
+// Root route boundaries: unmatched URLs (not-found.tsx) and render errors
+// (error.tsx). Both live inside the root layout, so they can use the brand.
+export const APP_NOT_FOUND = {
+  title: "Không tìm thấy trang",
+  body: "Đường dẫn này không tồn tại hoặc đã được chuyển đi.",
+  action: "Về trang hỏi đáp",
+} as const;
+
+export const APP_ERROR = {
+  title: "Có lỗi xảy ra",
+  body: "Trang chưa tải được. Thử lại; nếu vẫn lỗi, quay về trang hỏi đáp.",
+  retry: "Thử lại",
+  home: "Về trang hỏi đáp",
 } as const;

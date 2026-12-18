@@ -18,7 +18,8 @@ export type BadgeTone =
   | "processing"
   | "ready"
   | "stable"
-  | "warn";
+  | "warn"
+  | "failed";
 
 export type Badge = {
   label: string;
@@ -43,8 +44,22 @@ export function effectiveBadge(status: EffectiveStatus): Badge {
   return EFFECTIVE_BADGES[status];
 }
 
-// processing / ready render a badge; replaced (and anything else) is blank.
-export function processingBadge(status: string): Badge | null {
+// The latest job state is the source of truth for the processing column: a
+// queued or failed job must not look like a running one. Fall back to the
+// document status when the API has no job (older rows).
+export function processingBadge(
+  status: string,
+  latestJobStatus: DocumentSummary["latest_job_status"] = null,
+): Badge | null {
+  if (latestJobStatus === "queued") {
+    return { label: ADMIN_DOCUMENTS.processingQueued, tone: "processing" };
+  }
+  if (latestJobStatus === "running") {
+    return { label: ADMIN_DOCUMENTS.processing, tone: "processing" };
+  }
+  if (latestJobStatus === "failed") {
+    return { label: ADMIN_DOCUMENTS.processingFailed, tone: "failed" };
+  }
   if (status === "processing") {
     return { label: ADMIN_DOCUMENTS.processing, tone: "processing" };
   }
@@ -93,12 +108,15 @@ export function processingJobHref(jobId: string): string {
 }
 
 // A 409 marks the row locally too, so it stays disabled even if the refresh
-// itself fails.
+// itself fails. Only a queued/running job blocks delete; a failed job leaves
+// the row deletable instead of wedging it forever.
 export function deleteBlockedReason(
   doc: DocumentSummary,
   blocked: boolean,
 ): string | null {
-  if (doc.status === "processing" || blocked) {
+  const running =
+    doc.latest_job_status === "queued" || doc.latest_job_status === "running";
+  if (running || blocked) {
     return ADMIN_DOCUMENTS.deleteDisabled;
   }
   return null;

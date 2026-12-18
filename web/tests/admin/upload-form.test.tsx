@@ -228,7 +228,7 @@ describe("UploadForm submit sequence", () => {
     await fillMeta(user);
     await user.click(submitButton());
 
-    const dialog = await screen.findByRole("dialog");
+    const dialog = await screen.findByRole("alertdialog");
     expect(dialog).toHaveAccessibleName(UPLOAD.confirmTitle);
     expect(within(dialog).getByText(/Luật cũ/)).toBeInTheDocument();
 
@@ -240,8 +240,9 @@ describe("UploadForm submit sequence", () => {
     );
     expect(mockPutFile).not.toHaveBeenCalled();
 
+    await waitFor(() => expect(submitButton()).toBeEnabled());
     await user.click(submitButton());
-    const again = await screen.findByRole("dialog");
+    const again = await screen.findByRole("alertdialog");
     await user.click(
       within(again).getByRole("button", { name: UPLOAD.confirmReplace }),
     );
@@ -507,7 +508,9 @@ describe("UploadForm feedback and locking", () => {
     act(() => report(0.42));
     const bar = screen.getByRole("progressbar", { name: UPLOAD.uploadingLabel });
     expect(bar).toHaveAttribute("aria-valuenow", "42");
-    expect(submitButton()).toHaveAttribute("aria-disabled", "true");
+    const sending = screen.getByRole("button", { name: UPLOAD.submitting });
+    expect(sending).toBeDisabled();
+    expect(sending).toHaveAttribute("aria-disabled", "true");
 
     act(() => finish());
     await waitFor(() =>
@@ -561,6 +564,7 @@ describe("UploadForm feedback and locking", () => {
     await user.click(submitButton());
     await screen.findByRole("progressbar");
 
+    expect(submitButton()).toBeDisabled();
     expect(submitButton()).toHaveAttribute("aria-disabled", "true");
     await user.click(submitButton());
     fireEvent.submit(document.querySelector("form") as HTMLFormElement);
@@ -570,6 +574,72 @@ describe("UploadForm feedback and locking", () => {
         (init as RequestInit | undefined)?.method === "POST",
     );
     expect(creates).toHaveLength(1);
+  });
+});
+
+describe("UploadForm locking", () => {
+  it("disables the whole form after submit until the outcome", async () => {
+    let release: (value: unknown) => void = () => {};
+    serve((path) => {
+      if (path.startsWith("/v1/documents/check")) {
+        return new Promise((resolve) => {
+          release = resolve;
+        });
+      }
+      return baseHandler(path);
+    });
+    const { user } = await setup();
+    await fillMeta(user);
+    await user.click(submitButton());
+
+    expect(screen.getByLabelText("Tên văn bản")).toBeDisabled();
+    expect(screen.getByLabelText("Lĩnh vực")).toBeDisabled();
+    expect(screen.getByLabelText("Số hiệu")).toBeDisabled();
+    expect(screen.getByRole("button", { name: UPLOAD.dropPrompt })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: UPLOAD.submitting }),
+    ).toBeDisabled();
+
+    await act(async () => {
+      release({ existing: null });
+    });
+    await waitFor(() => expect(paths()).toContain("/v1/documents"));
+  });
+
+  it("choosing a new file after a failed job starts a clean job card", async () => {
+    serve((path) => {
+      if (path.startsWith("/v1/jobs/")) {
+        return {
+          job_id: "job-1",
+          doc_id: "doc-1",
+          state: "failed",
+          stage: "gate",
+          failure_code: "no_text_layer",
+        };
+      }
+      return baseHandler(path);
+    });
+    const { user } = await setup();
+    await fillMeta(user);
+    await user.click(submitButton());
+
+    await screen.findByText(UPLOAD.failed);
+    choosePdf("van-ban-2.pdf");
+
+    await waitFor(() => expect(screen.queryByText(UPLOAD.failed)).toBeNull());
+    expect(screen.queryByRole("progressbar")).toBeNull();
+    expect(screen.getByText("van-ban-2.pdf")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: UPLOAD.submit }),
+    ).toBeEnabled();
+  });
+
+  it("shows the expected-article hint and placeholder on both rows", async () => {
+    await setup();
+    expect(
+      screen.getAllByPlaceholderText(UPLOAD.expectedArticlePlaceholder),
+    ).toHaveLength(2);
+    expect(screen.getAllByText(UPLOAD.expectedArticleHint)).toHaveLength(2);
   });
 });
 

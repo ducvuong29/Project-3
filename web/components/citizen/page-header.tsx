@@ -1,10 +1,13 @@
 "use client";
 
 import { Menu } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { AvatarMenu } from "@/components/citizen/avatar-menu";
+import { BrandMark } from "@/components/ui/brand-mark";
 import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/lib/auth/strings";
 import type { DomainsState } from "@/lib/citizen/domains";
 import {
   CITIZEN_HEADER,
@@ -26,7 +29,7 @@ type PageHeaderProps = {
 export function Brand({ className }: { className: string }) {
   return (
     <div className={className}>
-      <p className="text-title text-foreground">{CITIZEN_HEADER.brand}</p>
+      <p className="inline-flex items-center gap-2 text-title tracking-tight text-foreground"><BrandMark className="size-6" />{CITIZEN_HEADER.brand}</p>
       <p className="text-caption text-subtle-foreground max-compact-header-max:hidden">
         {CITIZEN_HEADER.tagline}
       </p>
@@ -72,8 +75,10 @@ export function PageHeader({
       className="border-b border-border bg-surface py-2 md:py-3"
     >
       <div
-        className={`mx-auto w-full max-w-reading px-4 md:px-6 ${
-          signedIn ? "min-[1024px]:max-w-content" : ""
+        className={`mx-auto w-full px-4 md:px-6 ${
+          signedIn
+            ? "max-w-reading min-[1024px]:max-w-content"
+            : "max-w-reading"
         }`}
       >
         <div className="flex items-center gap-x-4">
@@ -119,7 +124,13 @@ export function PageHeader({
             >
               {CITIZEN_HEADER.helpGlyph}
             </Button>
-            {signedIn ? <AvatarMenu /> : null}
+            {signedIn ? (
+              <AvatarMenu />
+            ) : (
+              <Button asChild variant="link" className="px-3">
+                <Link href={ROUTES.login}>{CITIZEN_HEADER.signIn}</Link>
+              </Button>
+            )}
           </div>
         </div>
       </div>

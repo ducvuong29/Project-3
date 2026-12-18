@@ -3,14 +3,16 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { AnswerCard } from "@/components/citizen/answer-card";
+import { StepProgress } from "@/components/citizen/step-progress";
 import type {
   AskEventClaim,
   AskEventFinal,
   AskEventGap,
   Citation,
+  RetrievedArticle,
 } from "@/lib/api-types";
 import type { AnswerData } from "@/lib/citizen/use-ask";
-import { ANSWER_CARD, CITIZEN_COMPOSER } from "@/lib/strings";
+import { ANSWER_CARD, CITIZEN_ASK, CITIZEN_COMPOSER } from "@/lib/strings";
 
 const CITATION = {
   article_id: "a",
@@ -100,6 +102,10 @@ describe("answer card", () => {
     expect(article.previousElementSibling?.textContent).toBe(
       ANSWER_CARD.statusLine(2, 1),
     );
+    // The status line is tone-aware and keeps a glyph beside its text.
+    const status = article.previousElementSibling as HTMLElement;
+    expect(status).toHaveAttribute("data-tone", "ok");
+    expect(status.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
     expect(within(article).getAllByText(CITATION.display)).toHaveLength(2);
     expect(article.querySelector("ol")).toBeNull();
     expect(article.querySelector("h3")).toBeNull();
@@ -143,6 +149,36 @@ describe("answer card", () => {
     const chip = within(article).getByRole("button", { name: accessible });
     expect(chip).toHaveTextContent(CITATION.display);
     expect(chip.getAttribute("aria-label")).toBe(accessible);
+    // Dedicated citation variant, 28px tall; long backend text wraps inside
+    // the chip so it never crosses the 320px viewport edge.
+    expect(chip).toHaveAttribute("data-variant", "citation");
+    expect(chip).toHaveClass("min-h-7", "whitespace-normal", "flex-wrap");
+    expect(chip).not.toHaveClass("m-1");
+    const row = chip.parentElement as HTMLElement;
+    expect(row).toHaveClass("flex", "flex-wrap", "gap-2");
+  });
+
+  it("does not count exception claims in the status line", () => {
+    const exceptionCitation = {
+      ...CITATION,
+      law_id: "L2",
+      article_id: "9",
+    } as Citation;
+    const { article } = renderCard(
+      data({
+        claims: [
+          claim("c1", "Chính."),
+          claim("c2", "Ngoại lệ.", {
+            kind: "exception",
+            citations: [exceptionCitation],
+          }),
+        ],
+        final: { status_counts: COUNTS },
+      }),
+    );
+    expect(article.previousElementSibling?.textContent).toBe(
+      ANSWER_CARD.statusLine(2, 1),
+    );
   });
 
   it("groups two or more parts into an ordered list with part titles", () => {
@@ -242,15 +278,21 @@ describe("answer card", () => {
       level: 3,
       name: ANSWER_CARD.gapHeading,
     });
-    const block = heading.closest("div.border-dashed") as HTMLElement;
-    const texts = Array.from(block.querySelectorAll("p")).map(
-      (p) => p.textContent,
+    const block = heading.closest("section") as HTMLElement;
+    const texts = Array.from(block.querySelectorAll("li")).map(
+      (item) => item.textContent,
     );
     expect(texts).toEqual(["Gap một", "Gap hai", "Nên hỏi: luật sư"]);
     expect(block.textContent).not.toContain("Ghi chú");
     const note = within(article).getByText("Ghi chú lĩnh vực");
     expect(block.contains(note)).toBe(false);
     expect(within(article).getByText("Ghi chú trang")).toBeInTheDocument();
+    // The scope note belongs to a fully grounded label only.
+    expect(within(article).queryByText(ANSWER_CARD.scopeNote)).toBeNull();
+    expect(article.previousElementSibling).toHaveAttribute(
+      "data-tone",
+      "warn",
+    );
     expect(article.textContent).not.toContain("❌");
   });
 
@@ -293,6 +335,11 @@ describe("answer card", () => {
     expect(article.previousElementSibling?.textContent).toBe(
       ANSWER_CARD.statusLineRefused(8, 4),
     );
+    expect(article.previousElementSibling).toHaveAttribute(
+      "data-tone",
+      "refuse",
+    );
+    expect(within(article).queryByText(ANSWER_CARD.scopeNote)).toBeNull();
     expect(
       within(article).queryByRole("heading", { name: ANSWER_CARD.gapHeading }),
     ).toBeNull();
@@ -388,11 +435,13 @@ describe("citation chip states", () => {
     expect(chips[0]).toHaveAttribute("aria-pressed", "false");
     expect(chips[1]).toHaveAttribute("aria-pressed", "true");
     expect(chips[0]).not.toHaveAttribute("aria-haspopup");
+    expect(chips[0]).not.toHaveAttribute("aria-controls");
   });
 
-  it("uses aria-haspopup and no pressed state below the column width", () => {
+  it("uses aria-haspopup, targets the dialog and has no pressed state below the column width", () => {
     const { chips } = renderMode("dialog", "1:c2:0");
     expect(chips[1]).toHaveAttribute("aria-haspopup", "dialog");
+    expect(chips[1]).toHaveAttribute("aria-controls", "source-dialog");
     expect(chips[1]).not.toHaveAttribute("aria-pressed");
   });
 
@@ -400,6 +449,7 @@ describe("citation chip states", () => {
     const { chips } = renderMode(null, null);
     expect(chips[0]).not.toHaveAttribute("aria-pressed");
     expect(chips[0]).not.toHaveAttribute("aria-haspopup");
+    expect(chips[0]).not.toHaveAttribute("aria-controls");
   });
 
   it("opens with the citation, a claim-scoped key and the trigger", async () => {
@@ -438,5 +488,42 @@ describe("citation chip states", () => {
     const chips = screen.getAllByRole("button", { name: /Mở nguồn/ });
     expect(chips[0]).toHaveAttribute("aria-pressed", "true");
     expect(chips[1]).toHaveAttribute("aria-pressed", "false");
+  });
+});
+
+describe("step progress", () => {
+  const ARTICLE = {
+    article_id: "36",
+    chunk_id: "00000000-0000-4000-8000-000000000036",
+    doc_number: "45/2019/QH14",
+    law_id: "45/2019/QH14",
+    title: "Điều 36",
+  } as RetrievedArticle;
+
+  it("announces one phase at a time and never the terminal status", () => {
+    const { rerender } = render(<StepProgress phase={0} retrieved={[]} />);
+    const live = screen.getByRole("status");
+    expect(live).toHaveTextContent(CITIZEN_ASK.phases.research);
+    expect(live).not.toHaveTextContent(CITIZEN_ASK.phases.check);
+    expect(live).not.toHaveTextContent("Đã có câu trả lời");
+    const items = screen.getAllByRole("listitem");
+    expect(items.map((item) => item.textContent)).toEqual([
+      CITIZEN_ASK.phases.research,
+      CITIZEN_ASK.phases.check,
+    ]);
+    expect(items[0]).toHaveAttribute("aria-current", "step");
+
+    rerender(<StepProgress phase={1} retrieved={[ARTICLE]} />);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      CITIZEN_ASK.phases.check,
+    );
+    expect(screen.getByRole("status")).not.toHaveTextContent(
+      CITIZEN_ASK.phases.research,
+    );
+    expect(screen.getAllByRole("listitem")[1]).toHaveAttribute(
+      "aria-current",
+      "step",
+    );
+    expect(screen.getByText(ARTICLE.title)).toBeInTheDocument();
   });
 });

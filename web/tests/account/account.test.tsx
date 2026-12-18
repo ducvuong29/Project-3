@@ -6,23 +6,31 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ChangePasswordForm } from "@/components/account/change-password-form";
 import { HistorySection } from "@/components/account/history-section";
+import { SignOutButton } from "@/components/account/sign-out-button";
 import { ApiEnvelopeError, ApiNetworkError } from "@/lib/api";
+import { REGISTER } from "@/lib/auth/strings";
 import { ACCOUNT } from "@/lib/strings";
 
-const { apiFetch, signInWithPassword, updateUser, toastSuccess } = vi.hoisted(() => ({
-  apiFetch: vi.fn(),
-  signInWithPassword: vi.fn(),
-  updateUser: vi.fn(),
-  toastSuccess: vi.fn(),
-}));
+const { apiFetch, signInWithPassword, updateUser, signOut, replace, toastSuccess } =
+  vi.hoisted(() => ({
+    apiFetch: vi.fn(),
+    signInWithPassword: vi.fn(),
+    updateUser: vi.fn(),
+    signOut: vi.fn(),
+    replace: vi.fn(),
+    toastSuccess: vi.fn(),
+  }));
 
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api")>()),
   apiFetch,
 }));
 vi.mock("@/lib/supabase/client", () => ({
-  getSupabase: () => ({ auth: { signInWithPassword, updateUser } }),
+  getSupabase: () => ({ auth: { signInWithPassword, updateUser, signOut } }),
   MissingSupabaseEnvError: class extends Error {},
+}));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: replace, replace, refresh: vi.fn() }),
 }));
 vi.mock("sonner", () => ({ toast: { success: toastSuccess } }));
 
@@ -44,9 +52,20 @@ const ROW_B = {
 const deleteName = (title: string) => ACCOUNT.deleteOneLabel(title);
 
 beforeEach(() => {
-  for (const fn of [apiFetch, signInWithPassword, updateUser, toastSuccess]) fn.mockReset();
+  for (const fn of [
+    apiFetch,
+    signInWithPassword,
+    updateUser,
+    signOut,
+    replace,
+    toastSuccess,
+  ]) {
+    fn.mockReset();
+  }
   signInWithPassword.mockResolvedValue({ data: {}, error: null });
   updateUser.mockResolvedValue({ data: {}, error: null });
+  signOut.mockResolvedValue({ error: null });
+  window.history.replaceState(null, "", "/account");
 });
 
 describe("change password", () => {
@@ -82,6 +101,17 @@ describe("change password", () => {
     );
   });
 
+  it("shows and hides every password field with one labelled toggle", async () => {
+    const user = await open();
+    expect(screen.getByLabelText(/^Mật khẩu hiện tại/)).toHaveAttribute("type", "password");
+    await user.click(screen.getByRole("button", { name: REGISTER.showPassword }));
+    for (const label of [/^Mật khẩu hiện tại/, /^Mật khẩu mới/, /^Nhập lại mật khẩu mới/]) {
+      expect(screen.getByLabelText(label)).toHaveAttribute("type", "text");
+    }
+    await user.click(screen.getByRole("button", { name: REGISTER.hidePassword }));
+    expect(screen.getByLabelText(/^Mật khẩu hiện tại/)).toHaveAttribute("type", "password");
+  });
+
   it("short new password: field error, no network call", async () => {
     const user = await open();
     await fill(user, "oldsecret", "1234567", "1234567");
@@ -111,14 +141,17 @@ describe("change password", () => {
     expect(updateUser).not.toHaveBeenCalled();
   });
 
-  it("success: re-auths, updates, toasts and collapses", async () => {
+  it("success: re-auths, updates, toasts, clears the fields and collapses", async () => {
     const user = await open();
     await fill(user, "oldsecret", "newsecret1", "newsecret1");
     expect(signInWithPassword).toHaveBeenCalledWith({ email: "a@b.vn", password: "oldsecret" });
     expect(updateUser).toHaveBeenCalledWith({ password: "newsecret1" });
     expect(toastSuccess).toHaveBeenCalledWith(ACCOUNT.passwordChanged);
     expect(screen.queryByLabelText(/^Mật khẩu mới/)).toBeNull();
-    expect(screen.getByRole("button", { name: ACCOUNT.changePassword })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: ACCOUNT.changePassword }));
+    expect(screen.getByLabelText(/^Mật khẩu hiện tại/)).toHaveValue("");
+    expect(screen.getByLabelText(/^Mật khẩu mới/)).toHaveValue("");
+    expect(screen.getByLabelText(/^Nhập lại mật khẩu mới/)).toHaveValue("");
   });
 
   it("Cancel is disabled while a change is in flight", async () => {
@@ -282,7 +315,10 @@ describe("history section", () => {
     render(<HistorySection />);
     await flush();
     await user.click(screen.getByRole("button", { name: deleteName(ROW_A.title) }));
-    await user.click(await screen.findByRole("button", { name: ACCOUNT.deleteOneConfirm }));
+    const dialog = await screen.findByRole("alertdialog", {
+      name: ACCOUNT.deleteOneTitle(ROW_A.title),
+    });
+    await user.click(within(dialog).getByRole("button", { name: ACCOUNT.deleteOneConfirm }));
     await waitFor(() => expect(screen.queryByText(ROW_A.title)).toBeNull());
     expect(screen.getByText(ROW_B.title)).toBeInTheDocument();
     expect(toastSuccess).toHaveBeenCalledWith(ACCOUNT.deleteOneDone);
@@ -355,7 +391,53 @@ describe("history section", () => {
     await flush();
     await user.click(screen.getByRole("button", { name: deleteName(ROW_A.title) }));
     await user.click(await screen.findByRole("button", { name: ACCOUNT.deleteOneConfirm }));
-    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(await screen.findByRole("alert")).toHaveTextContent(ACCOUNT.deleteOneFailed);
     expect(screen.getByText(ROW_A.title)).toBeInTheDocument();
+  });
+
+  it("load 401: sends an expired session to login with /account as next", async () => {
+    script(() => {
+      throw new ApiEnvelopeError(401, "unauthorized", "Hết hạn.");
+    });
+    render(<HistorySection />);
+    await waitFor(() =>
+      expect(replace).toHaveBeenCalledWith(
+        `/auth/login?reason=expired&next=${encodeURIComponent("/account")}`,
+      ),
+    );
+  });
+
+  it("delete 401: redirects to login and keeps the row", async () => {
+    script(
+      () => ({ items: [ROW_A] }),
+      () => {
+        throw new ApiEnvelopeError(401, "unauthorized", "Hết hạn.");
+      },
+    );
+    const user = userEvent.setup();
+    render(<HistorySection />);
+    await flush();
+    await user.click(screen.getByRole("button", { name: deleteName(ROW_A.title) }));
+    await user.click(await screen.findByRole("button", { name: ACCOUNT.deleteOneConfirm }));
+    await waitFor(() =>
+      expect(replace).toHaveBeenCalledWith(
+        `/auth/login?reason=expired&next=${encodeURIComponent("/account")}`,
+      ),
+    );
+    expect(screen.getByText(ROW_A.title)).toBeInTheDocument();
+  });
+});
+
+describe("sign out", () => {
+  it("keeps the button busy while the local session clears", async () => {
+    signOut.mockReturnValue(new Promise(() => {}));
+    const user = userEvent.setup();
+    render(<SignOutButton />);
+    const button = screen.getByRole("button", { name: ACCOUNT.signOut });
+    await user.click(button);
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).toHaveAttribute("aria-busy", "true");
+    await user.click(button);
+    expect(signOut).toHaveBeenCalledTimes(1);
   });
 });

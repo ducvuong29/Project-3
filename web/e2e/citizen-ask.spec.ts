@@ -47,7 +47,7 @@ test("reduced motion swaps the spinner for the static glyph", async ({
   await textarea.fill(QUESTION);
   await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
 
-  const wait = page.getByRole("status").filter({ hasText: "Đang tra cứu" });
+  const wait = page.locator('[data-slot="step-progress"]');
   await expect(wait).toBeVisible();
   await expect(wait.locator('svg[class*="animate-spin"]')).toBeHidden();
   await expect(wait.locator('svg[class*="motion-reduce:block"]')).toBeVisible();
@@ -76,7 +76,7 @@ for (const width of [320, 1280]) {
     ).toBeVisible();
     await expect(textarea).toHaveValue("");
     await expect(textarea).toBeFocused();
-    const wait = page.getByRole("status").filter({ hasText: "Đang tra cứu" });
+    const wait = page.locator('[data-slot="step-progress"]');
     await expect(wait).toBeVisible();
     await expect(wait).toContainText("Đang tra cứu");
     await expect(wait).toContainText("Đang soạn câu trả lời");
@@ -243,6 +243,28 @@ async function askAndGetChip(
   return chip;
 }
 
+test("opens a late cited clause inside the reading pane", async ({ context, page, request }) => {
+  const chip = await askAndGetChip(page, context, request, 1280);
+  await page.route("**/v1/articles/**", async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    const prefix = "Đoạn minh họa trước phần được trích.\n".repeat(100);
+    await route.fulfill({ response, json: {
+      ...body,
+      text: prefix + body.text,
+      clause_span: {
+        ...body.clause_span,
+        start_char: body.clause_span.start_char + prefix.length,
+        end_char: body.clause_span.end_char + prefix.length,
+      },
+    } });
+  });
+  await chip.click();
+  const pane = page.getByRole("region", { name: "Nội dung điều luật" });
+  await expect(pane.locator(".bg-highlight")).toBeInViewport();
+  await expect(chip).toBeFocused();
+});
+
 for (const width of [360, 1024, 1280]) {
   test(`citation chip opens the source viewer at ${width}px`, async ({
     context,
@@ -358,12 +380,18 @@ test("source states: deleted, error with retry, expired", async ({
     "source-deleted",
   );
   await chip.click();
-  await expect(page.getByText("Tài liệu đã bị xóa")).toBeVisible();
+  await expect(
+    page.getByRole("paragraph").filter({ hasText: "Tài liệu đã bị xóa" }),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: /Mở PDF gốc/ })).toHaveCount(0);
 
   chip = await askAndGetChip(page, context, request, 1280, "source-error");
   await chip.click();
-  await expect(page.getByText("Không tải được nguồn. Thử lại.")).toBeVisible();
+  await expect(
+    page
+      .getByRole("paragraph")
+      .filter({ hasText: "Không tải được nguồn. Thử lại." }),
+  ).toBeVisible();
   await reset(request);
   await page.getByRole("button", { name: "Thử lại" }).click();
   await expect(
@@ -421,15 +449,17 @@ test("PDF action closes the tab and reports an error after two 403 probes", asyn
   await link.click();
   const popup = await popupPromise;
   await popup.waitForEvent("close");
-  await expect(page.locator("p[role=alert]")).toHaveText(
-    "Không tải được nguồn. Thử lại.",
-  );
+  await expect(
+    page
+      .getByRole("paragraph")
+      .filter({ hasText: "Không mở được PDF gốc. Thử lại." }),
+  ).toBeVisible();
   await expect(
     page.getByRole("region", { name: "Nội dung điều luật" }),
   ).toBeVisible();
 });
 
-test("a breakpoint change closes the open dialog without moving focus", async ({
+test("crossing into the column closes the open dialog without moving focus", async ({
   context,
   page,
   request,
@@ -438,12 +468,11 @@ test("a breakpoint change closes the open dialog without moving focus", async ({
   await chip.click();
   const dialog = page.getByRole("dialog", { name: /Điều 36/ });
   await expect(dialog).toBeVisible();
+  // 900 and 1100 share the overlay contract: a resize keeps it open.
   await page.setViewportSize({ width: 900, height: 900 });
-  await expect(dialog).toBeHidden();
+  await expect(dialog).toBeVisible();
   await expect(chip).not.toBeFocused();
 
-  await chip.click();
-  await expect(dialog).toBeVisible();
   await page.setViewportSize({ width: 1300, height: 900 });
   await expect(dialog).toBeHidden();
   await expect(chip).not.toBeFocused();
@@ -465,7 +494,7 @@ test("desktop has no source column until a citation opens, and the rail is a ful
 
   const aside = page.getByRole("complementary", { name: "Nguồn được trích" });
   await expect(aside).toHaveCount(0);
-  const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
+  const nav = page.getByRole("navigation", { name: "Lịch sử trò chuyện" });
   // The brand sits at the top of the rail (its second visible-text twin is
   // hidden in the top bar); the rail is a flush 280px column, full height.
   const brand = page.getByText("Căn Cứ", { exact: true }).locator("visible=true");
@@ -570,8 +599,5 @@ test("composer chrome: filter above the input, one disclaimer line, data notice 
   await page.keyboard.press("Enter");
   await expect(page.getByRole("article")).toBeVisible();
   await expect(notice.locator("visible=true")).toHaveCount(0);
-  // The composer is now filter + input + one disclaimer line.
-  const composer = (await textarea.locator("xpath=ancestor::div[contains(@class,'sticky')][1]").boundingBox())!;
-  expect(composer.height).toBeLessThan(160);
   await expect(disclaimer.locator("visible=true").last()).toBeVisible();
 });

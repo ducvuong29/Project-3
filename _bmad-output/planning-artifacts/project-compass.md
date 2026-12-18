@@ -216,7 +216,7 @@ Chỉ số phụ: SM-7 (sót ngoại lệ), SM-8 (độ chính xác theo nhãn),
 | Người dùng thấy mọi ý có Citation, rủi ro chuyển từ hệ thống sang người dùng; tiêu đề luận án đổi sau khi thấy dữ liệu Dev | Citation bấm được, câu phạm vi ✅, báo cáo mọi cặp kèm khoảng tin cậy; đổi có ngày và lý do, làm trước Test | D3, D4, D8 |
 | BM25 client-side trên Qdrant không khớp `bm25s` | Kiểm chứng ở tuần 6; nếu lệch thì ghi nhận chênh lệch IDF trong báo cáo (IDF phía query tính từ Supabase từ 04/11/2026); lối thoát: pgvector qua giao diện `SearchIndex` | §7, addendum §A2, §A4 |
 | Qdrant free bị tạm ngưng (1 tuần không dùng) hoặc xóa (4 tuần) | Script dựng lại từ Supabase, script kiểm đồng bộ, đánh thức trước demo | NFR-7, NFR-8 |
-| Cloud Run cần tài khoản billing; cold start làm hỏng demo | Đặt min-instances=1 trước demo | NFR-3, NFR-7 |
+| Cloud Run cần tài khoản billing; cold start làm hỏng demo | Demo chạy trên localhost (API uvicorn + web Next.js trên máy), dùng Supabase dev và các collection `dev__` hiện có; không cần Cloud Run, min-instances hay GCP cho demo (chủ sở hữu 17/12/2026, Story 4.7a) | NFR-3, NFR-7 |
 | Upload 50 MB vượt giới hạn request | Upload thẳng lên Supabase Storage, FastAPI xử lý nền; kiến trúc quyết chi tiết | OQ7 |
 | Thiếu khoản ngoại lệ dù từng câu đều có căn cứ | Chunk theo Điều, lần dẫn chiếu, nhắc ngoại lệ; đo bằng SM-7 | §7 |
 | Retrieval sót làm báo thiếu nhầm | Đo SM-11 và nêu trong báo cáo | §7 |

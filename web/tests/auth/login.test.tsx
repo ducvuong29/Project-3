@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LoginForm } from "@/app/auth/login/login-form";
-import { LOGIN_ALERTS } from "@/lib/auth/strings";
+import { DRAFT_PREVIEW, LOGIN_ALERTS, RESET_LINK, VERIFY } from "@/lib/auth/strings";
 
 const { signInWithPassword, getClaims, resend, getSupabase, replace, push, refresh, query } =
   vi.hoisted(() => {
@@ -29,6 +29,10 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push, replace, refresh }),
   useSearchParams: () => new URLSearchParams(query.value),
 }));
+
+// The draft preview reads the public domain catalog for its label.
+const { useDomains } = vi.hoisted(() => ({ useDomains: vi.fn() }));
+vi.mock("@/lib/citizen/domains", () => ({ useDomains }));
 
 // Testing Library only advances fake timers when it sees a `jest` global.
 Object.assign(globalThis, { jest: { advanceTimersByTime: vi.advanceTimersByTime } });
@@ -71,6 +75,12 @@ beforeEach(() => {
   getClaims.mockResolvedValue(NO_SESSION);
   signInWithPassword.mockResolvedValue({ data: {}, error: null });
   getSupabase.mockImplementation(() => ({ auth: { signInWithPassword, getClaims, resend } }));
+  useDomains.mockReturnValue({
+    status: "ready",
+    domains: [{ value: "hon_nhan", label: "Hôn nhân và gia đình" }],
+    corpusAsOf: null,
+    retry: vi.fn(),
+  });
   window.sessionStorage.clear();
 });
 
@@ -83,6 +93,7 @@ describe("G3 render", () => {
   it("shows the shared auth-card, labelled fields, toggle, button and links", async () => {
     await setup();
     expect(screen.getByRole("heading", { level: 1, name: "Đăng nhập" })).toBeInTheDocument();
+    expect(email()).toHaveFocus();
     expect(email()).toHaveAttribute("autocomplete", "email");
     expect(email()).toHaveAttribute("type", "email");
     expect(pw()).toHaveAttribute("autocomplete", "current-password");
@@ -161,6 +172,8 @@ describe("G3 login outcomes", () => {
     expect(replace).toHaveBeenCalledTimes(1);
     expect(replace).toHaveBeenCalledWith("/");
     expect(window.sessionStorage.getItem("auth.pendingEmail")).toBeNull();
+    // The destination page takes focus from this one-shot flag.
+    expect(window.sessionStorage.getItem("auth.focusLanding")).toBe("1");
     expect(submit()).toHaveAttribute("aria-disabled", "true");
   });
 
@@ -309,10 +322,8 @@ describe("G3 unconfirmed email", () => {
     const { user } = await setup();
     await login(user);
 
-    expect(screen.getAllByRole("alert")[0]).toHaveTextContent(
-      "Email chưa được xác nhận, gửi lại link?",
-    );
-    expect(resendButton()).toHaveTextContent("Gửi lại link");
+    expect(screen.getAllByRole("alert")[0]).toHaveTextContent(LOGIN_ALERTS.unconfirmed);
+    expect(resendButton()).toHaveTextContent(VERIFY.resend);
     expect(resendButton()).not.toHaveAttribute("aria-disabled");
     expect(resendButton()).toHaveFocus();
 
@@ -336,7 +347,7 @@ describe("G3 unconfirmed email", () => {
     expect(status()).toHaveTextContent("Gửi lại sau 10s");
     await advance(10_000);
     expect(status()).toHaveTextContent("Có thể gửi lại");
-    expect(resendButton()).toHaveTextContent("Gửi lại link");
+    expect(resendButton()).toHaveTextContent(VERIFY.resend);
   });
 
   it("a failed resend shows the resend error", async () => {
@@ -351,23 +362,20 @@ describe("G3 unconfirmed email", () => {
 });
 
 describe("G3 arrival", () => {
-  it("confirmed with a session: status, then replace after 2 s", async () => {
+  it("confirmed with a session replaces at once and keeps the status readable", async () => {
     await setup("notice=confirmed", { signedIn: "user" });
-    expect(status()).toHaveTextContent("Email đã được xác nhận.");
-    expect(replace).not.toHaveBeenCalled();
-    await advance(1_900);
-    expect(replace).not.toHaveBeenCalled();
-    await advance(100);
     expect(replace).toHaveBeenCalledTimes(1);
     expect(replace).toHaveBeenCalledWith("/");
+    expect(status()).toHaveTextContent("Email đã được xác nhận.");
+    expect(window.sessionStorage.getItem("auth.focusLanding")).toBe("1");
   });
 
-  it("a session without a notice replaces at once and shows no return-to status", async () => {
+  it("a session without a notice replaces at once and shows no draft preview", async () => {
     window.sessionStorage.setItem("auth.draft", JSON.stringify(DRAFT));
     await setup("", { signedIn: "admin" });
     expect(replace).toHaveBeenCalledTimes(1);
     expect(replace).toHaveBeenCalledWith("/");
-    expect(status()).not.toHaveTextContent("Đăng nhập để tiếp tục câu hỏi của bạn.");
+    expect(screen.queryByText(DRAFT_PREVIEW.heading)).toBeNull();
   });
 
   it("an existing session with next=/account goes to /account", async () => {
@@ -380,7 +388,7 @@ describe("G3 arrival", () => {
     expect(replace).toHaveBeenCalledWith("/admin");
   });
 
-  it("race: submitting within 2 s allows only one replace and clears the timer", async () => {
+  it("race: the arrival and a login allow only one replace", async () => {
     const { user } = await setup("notice=confirmed", { signedIn: "user" });
     await login(user);
     expect(replace).toHaveBeenCalledTimes(1);
@@ -388,19 +396,10 @@ describe("G3 arrival", () => {
     expect(replace).toHaveBeenCalledTimes(1);
   });
 
-  it("race: unmounting within 2 s clears the timer", async () => {
-    const { view } = await setup("notice=confirmed", { signedIn: "user" });
-    view.unmount();
-    await advance(5_000);
-    expect(replace).not.toHaveBeenCalled();
-  });
-
   it("bad link: expired alert with resend focused; resend uses the typed email", async () => {
     resend.mockResolvedValue({ data: {}, error: null });
     const { user } = await setup("error=confirm_link");
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Link xác nhận đã hết hạn hoặc đã được dùng. Gửi lại link?",
-    );
+    expect(screen.getByRole("alert")).toHaveTextContent(LOGIN_ALERTS.confirmLink);
     expect(resendButton()).toHaveFocus();
 
     await user.click(resendButton());
@@ -415,14 +414,14 @@ describe("G3 arrival", () => {
     expect(resend.mock.calls[0][0].email).toBe("lan@mail.vn");
   });
 
-  it("expired with a draft: banner focused, return-to status, draft unchanged", async () => {
+  it("expired with a draft: banner focused, preview shown, draft unchanged", async () => {
     const raw = JSON.stringify(DRAFT);
     window.sessionStorage.setItem("auth.draft", raw);
     await setup("reason=expired");
     const banner = screen.getByRole("alert");
     expect(banner).toHaveTextContent("Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục.");
     expect(banner).toHaveFocus();
-    expect(status()).toHaveTextContent("Đăng nhập để tiếp tục câu hỏi của bạn.");
+    expect(screen.getByText(DRAFT_PREVIEW.heading)).toBeInTheDocument();
     expect(window.sessionStorage.getItem("auth.draft")).toBe(raw);
   });
 
@@ -441,15 +440,36 @@ describe("G3 arrival", () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
-  it("a held draft shows the return-to status without any query", async () => {
+  it("a held draft shows the question and domain preview without any query", async () => {
+    const draft = { question: "Ly hôn thì con ở với ai?", domain: "hon_nhan", returnTo: "/" };
+    window.sessionStorage.setItem("auth.draft", JSON.stringify(draft));
+    await setup();
+    expect(screen.getByRole("heading", { level: 2, name: DRAFT_PREVIEW.heading })).toBeInTheDocument();
+    expect(screen.getByText("Ly hôn thì con ở với ai?")).toBeInTheDocument();
+    expect(screen.getByText("Lĩnh vực: Hôn nhân và gia đình")).toBeInTheDocument();
+    expect(screen.getByText(DRAFT_PREVIEW.restoreNote)).toBeInTheDocument();
+  });
+
+  it("a null domain reads as all domains", async () => {
     window.sessionStorage.setItem("auth.draft", JSON.stringify(DRAFT));
     await setup();
-    expect(status()).toHaveTextContent("Đăng nhập để tiếp tục câu hỏi của bạn.");
+    expect(screen.getByText("Lĩnh vực: Tất cả")).toBeInTheDocument();
+  });
+
+  it("discard clears the held draft, announces it and focuses the email", async () => {
+    const raw = JSON.stringify(DRAFT);
+    window.sessionStorage.setItem("auth.draft", raw);
+    const { user } = await setup();
+    await user.click(screen.getByRole("button", { name: DRAFT_PREVIEW.discard }));
+    expect(window.sessionStorage.getItem("auth.draft")).toBeNull();
+    expect(screen.queryByText(DRAFT_PREVIEW.heading)).toBeNull();
+    expect(status()).toHaveTextContent(DRAFT_PREVIEW.discarded);
+    expect(email()).toHaveFocus();
   });
 });
 
 describe("G3 password reset (1.6b)", () => {
-  const RESET_ALERT = "Link đã hết hạn, yêu cầu link mới";
+  const RESET_ALERT = RESET_LINK.message;
 
   it("bad reset link: alert with the 'Gửi link mới' link to G4, link focused", async () => {
     await setup("error=reset_link");

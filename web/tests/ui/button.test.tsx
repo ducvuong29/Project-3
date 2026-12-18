@@ -14,7 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 const ui = (name: string) => readFileSync(join(import.meta.dirname, "../../components/ui", name), "utf8");
 
 describe("Button", () => {
-  it.each(["default", "destructive", "outline", "secondary", "ghost", "link", "chip"] as const)(
+  it.each(["default", "destructive", "outline", "secondary", "ghost", "link", "chip", "citation"] as const)(
     "%s shares the control radius and named transitions",
     (variant) => {
       render(<Button variant={variant}>x</Button>);
@@ -32,6 +32,14 @@ describe("Button", () => {
     const chip = screen.getByRole("button", { name: "Lao động" });
     expect(chip.className).toContain("aria-pressed:border-primary");
     expect(chip.className).toContain("data-[state=on]:bg-primary-tint-strong");
+  });
+
+  it("citation chip is bordered at rest and gets the 1.5px selected rule", () => {
+    render(<Button variant="citation">Điều 15</Button>);
+    const chip = screen.getByRole("button", { name: "Điều 15" });
+    expect(chip.className).toContain("border-border-strong");
+    expect(chip.className).toContain("bg-primary-tint");
+    expect(chip.className).toContain("aria-pressed:border-150");
   });
 
   it("text buttons carry no border-strong outline", () => {

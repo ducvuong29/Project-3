@@ -23,9 +23,15 @@ const buttonVariants = cva(
         ghost:
           "text-foreground hover:bg-primary-tint hover:text-primary active:bg-primary-tint-strong",
         link: "text-primary underline underline-offset-4 hover:bg-primary-tint active:bg-primary-tint-strong",
-        // Filter, sample-question and citation chips. Selected state comes from
+        // Filter and sample-question chips. Selected state comes from
         // aria-pressed, aria-current or data-state="on|open|active".
         chip: "border border-border bg-surface-muted text-foreground hover:bg-primary-tint active:bg-primary-tint-strong aria-pressed:border-primary aria-pressed:bg-primary-tint-strong aria-pressed:text-primary aria-[current=true]:border-primary aria-[current=true]:bg-primary-tint-strong aria-[current=true]:text-primary data-[state=on]:border-primary data-[state=on]:bg-primary-tint-strong data-[state=on]:text-primary data-[state=open]:border-primary data-[state=open]:bg-primary-tint-strong data-[state=open]:text-primary data-[state=active]:border-primary data-[state=active]:bg-primary-tint-strong data-[state=active]:text-primary",
+        // Evidence chips (DESIGN Components/Citation chip): the rest state is
+        // deliberately heavier than a text button so it reads as interactive
+        // beside body copy; selected adds the 1.5px primary rule, a stronger
+        // tint and the check icon the component renders.
+        citation:
+          "border border-border-strong bg-primary-tint text-primary font-semibold hover:bg-primary-tint-strong active:bg-primary-tint-strong aria-pressed:border-primary aria-pressed:border-150 aria-pressed:bg-primary-tint-strong",
       },
       size: {
         default: "min-h-touch-target px-4 py-2 has-[>svg]:px-3",

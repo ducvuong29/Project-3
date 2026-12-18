@@ -13,13 +13,19 @@ import {
 
 import { DOMAINS, DRAFT_KEY, homeApi } from "./fixtures";
 
-const { apiFetch, push, replace, refresh, signOut } = vi.hoisted(() => ({
-  apiFetch: vi.fn(),
-  push: vi.fn(),
-  replace: vi.fn(),
-  refresh: vi.fn(),
-  signOut: vi.fn(),
-}));
+const { apiFetch, push, replace, refresh, router, signOut } = vi.hoisted(
+  () => {
+    const router = { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() };
+    return {
+      apiFetch: vi.fn(),
+      push: router.push,
+      replace: router.replace,
+      refresh: router.refresh,
+      router,
+      signOut: vi.fn(),
+    };
+  },
+);
 
 vi.mock("@/lib/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api")>();
@@ -28,9 +34,9 @@ vi.mock("@/lib/api", async (importOriginal) => {
 vi.mock("@/lib/supabase/client", () => ({
   getSupabase: () => ({ auth: { signOut } }),
 }));
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push, replace, refresh }),
-}));
+// One stable router object: a fresh one per render would re-run effects that
+// depend on it (src: use-conversation-list's load callback).
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 beforeAll(() => {
   Object.defineProperty(globalThis, "ResizeObserver", {
@@ -70,7 +76,7 @@ describe("signed-in home", () => {
     const textarea = await renderSignedIn();
 
     expect(textarea.tagName).toBe("TEXTAREA");
-    expect(textarea.className).toContain("border-border-strong");
+    expect(textarea.closest(".border-border-strong")).toBeInTheDocument();
     expect(screen.getAllByText(CITIZEN_COMPOSER.dataNotice)[0]).toBeVisible();
     expect(screen.getByText(CITIZEN_COMPOSER.disclaimer)).toBeInTheDocument();
     expect(
@@ -148,6 +154,41 @@ describe("signed-in home", () => {
     window.sessionStorage.setItem(DRAFT_KEY, "{not json");
     const textarea = await renderSignedIn();
     expect(textarea).toHaveValue("");
+  });
+
+  it("focuses the empty-state heading after the login landing flag and clears it", async () => {
+    window.sessionStorage.setItem("auth.focusLanding", "1");
+    render(<CitizenHome signedIn forbidden={false} />);
+
+    const heading = await screen.findByRole("heading", {
+      level: 1,
+      name: CITIZEN_HOME.heading,
+    });
+    await waitFor(() => expect(heading).toHaveFocus());
+    expect(heading).toHaveAttribute("tabindex", "-1");
+    expect(window.sessionStorage.getItem("auth.focusLanding")).toBeNull();
+  });
+
+  it("focuses a restored draft instead of the heading and consumes the flag", async () => {
+    window.sessionStorage.setItem("auth.focusLanding", "1");
+    window.sessionStorage.setItem(
+      DRAFT_KEY,
+      JSON.stringify({
+        question: "Câu hỏi được giữ lại",
+        domain: null,
+        returnTo: "/",
+      }),
+    );
+    const textarea = await renderSignedIn();
+
+    await waitFor(() => expect(textarea).toHaveValue("Câu hỏi được giữ lại"));
+    expect(textarea).toHaveFocus();
+    expect(window.sessionStorage.getItem("auth.focusLanding")).toBeNull();
+    // Restoring a draft never sends it.
+    expect(apiFetch.mock.calls.map(([path]) => path)).toEqual([
+      "/v1/domains",
+      "/v1/conversations",
+    ]);
   });
 
   it("shows the counter only from 1800 and never exceeds 2000", async () => {

@@ -128,7 +128,14 @@ export function ResetPasswordForm() {
     </h1>
   );
 
-  if (phase === "checking") return <AuthCard>{heading}</AuthCard>;
+  // Every phase, including the dead ends, keeps a way back to G3.
+  const toLogin = (
+    <Button asChild variant="link" size="sm" className="min-h-touch-target self-start -mx-3">
+      <Link href={ROUTES.login}>{RESET.toLogin}</Link>
+    </Button>
+  );
+
+  if (phase === "checking") return <AuthCard>{heading}{toLogin}</AuthCard>;
 
   if (phase === "link" || phase === "network") {
     return (
@@ -138,7 +145,12 @@ export function ResetPasswordForm() {
           <AlertMessage
             message={RESET_LINK.message}
             action={
-              <Button asChild variant="link" size="sm" className="-mx-3 text-foreground">
+              <Button
+                asChild
+                variant="link"
+                size="sm"
+                className="min-h-touch-target -mx-3 text-foreground"
+              >
                 <Link ref={linkRef} href={ROUTES.forgotPassword}>
                   {RESET_LINK.action}
                 </Link>
@@ -148,6 +160,7 @@ export function ResetPasswordForm() {
         ) : (
           <AlertMessage ref={alertRef} message={RESET_ERRORS.network} />
         )}
+        {toLogin}
       </AuthCard>
     );
   }
@@ -178,6 +191,7 @@ export function ResetPasswordForm() {
           {RESET.submit}
         </Button>
       </form>
+      {toLogin}
     </AuthCard>
   );
 }

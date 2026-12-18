@@ -112,7 +112,7 @@ NFR-5: Reproducibility — every reported number can be regenerated from its log
 
 NFR-6: Model portability — every model provider sits behind an adapter port (generator, checker, embedder, reranker in `api/adapters/`), so models can be swapped by configuration alone; a CI check ensures no provider SDK is imported outside `api/adapters/`.
 
-NFR-7: Demo availability — before every demo: wake Supabase and the Qdrant cluster and run a pass/fail readiness checklist (`scripts/wake_services.py` + `GET /healthz` + one end-to-end ask + `sync_check`, with exit codes and T-24 h/T-0 evidence), set Cloud Run min-instances=1 for the demo window; a recorded demo and a local snapshot are kept as fallbacks; the demo is rehearsed 24 h before.
+NFR-7: Demo availability — the demo runs on localhost against the Supabase dev project and Qdrant Cloud `dev__` collections (owner 2026-12-17); before every demo run a pass/fail readiness checklist (`scripts/wake_services.py`: Supabase, Qdrant, local API `/healthz`, with a timestamped report; `--recover` runs `sync_check` and, if needed, `rebuild_index` on the same collections); a local snapshot with checksums and a restore drill on the local stack is the fallback; the demo is rehearsed 24 h before.
 
 NFR-8: Rebuildable index — the Qdrant index can be rebuilt from Supabase at any time without re-embedding; a rebuild script and a sync-check script are required; after a rebuild the sync check reports no difference between Supabase Chunks and index points (equality over ids, payload and counts); a `test__`-prefix CI rebuild proves rebuild-without-re-embedding (embedder stubbed to fail); all search goes through one `SearchIndex` interface (pgvector fallback, enforced by an import-boundary test).
 
@@ -4561,71 +4561,47 @@ So that luận văn có một lần chạy xác nhận duy nhất, không bị �
 
 **Story notes:** Đây là lần chạy Test duy nhất của Project 3; retrieval đi cùng run, không có retrieval Test nào trước đó (FR-29). 9 cấu hình (từ 2026-11-21; 7 từ 2026-10-30, trước đó 13 = 11 cấu hình của addendum §E5 cộng B_thr/B_prompt) = B0, V0, V3, V6, V5a, V5b, B_thr, B_prompt (row BL) và V6_shadow (V6_shadow dùng draft của V6, thêm một lượt checker); số trong addendum §E5 chưa được tính lại và được ước lượng lại ở mốc tuần 4. Gate, tier resolve và record thuộc 4.1; metrics 4.2; cache/cost 4.3; baselines 4.4; grading 4.5; corpus freeze 2.9b. Experiment corpus v2 của thesis phase không thuộc story này và không được chạy ở đây. Freeze gate không bao giờ bị cắt.
 
-### Story 4.7: Week-6 Capacity, Demo Readiness & Optional Eval Dashboard
+### Story 4.7a: Demo Readiness (localhost demo)
 
 As an **Operator (Vượng)**,
-I want đo lại capacity của corpus 49 Document ở tuần 6, một checklist demo readiness đầy đủ với recorded demo và local snapshot, và (tùy chọn) một trang `/eval` read-only trên các bảng eval,
-So that owner biết sớm corpus có vừa free tier không, buổi demo có fallback đã diễn tập, và kết quả eval đọc được mà không cần mở Supabase.
+I want một checklist demo readiness PASS/FAIL, một local snapshot có checksum kèm restore drill, và buổi diễn tập T-24h,
+So that buổi demo chạy trên localhost có fallback đã diễn tập.
 
-**FRs:** — · **NFRs:** NFR-4, NFR-7 · **UX-DRs:** UX-DR18 · **Estimate:** ~2 days (±50%) · **Slip:** capacity defer-to-week-6 (moved from Story 2.10); dashboard F optional, never blocks; demo rehearsal never cut · **Depends on:** Stories 1.2, 1.4, 1.7, 2.4, 2.9a, 3.9, 4.1
+**FRs:** — · **NFRs:** NFR-7 · **Estimate:** ~1 day (±50%) · **Slip:** rehearsal never cut · **Depends on:** Stories 1.2, 1.4, 2.4, 2.9a, 3.9, 4.1 · **Owner decisions:** 2026-12-09 (localhost demo, no Cloud Run/min-instances; capacity delivered by Story 2.10), 2026-12-17 (Story 4.7b not planned)
 
 **Acceptance Criteria:**
 
-**Given** corpus đã seed
-**When** đo Article
-**Then** script đọc `corpus/expectations/article_counts.csv` và report ghi tổng 4.885 cùng hai exception BLDS 2005 và 283/2026/NĐ-CP
-
-**Given** Supabase
-**When** đo DB
-**Then** script chạy đúng các query đã pin (`pg_total_relation_size` cho `chunks`, `chunk_terms`, `vocab`; `pg_column_size` cho text và dense; kích thước index/TOAST) và tổng ba bảng là con số PASS/FAIL so với 500 MB
-
-**Given** kết quả đo DB
-**When** report render
-**Then** có breakdown chunk text, dense, terms/vocab và indexes/TOAST, mỗi phần bằng đúng query tương ứng
-
-**Given** dense bytes đo được ở dimension đã pin
-**When** ước tính 3072-dim
-**Then** report ghi `3 × dense_bytes` và label rõ là estimate, không phải số đo
-
-**Given** Qdrant
-**When** đo tài nguyên
-**Then** RAM/disk lấy từ nguồn đã pin (console capture + API collection info), point count từng collection khớp Supabase, và nguồn được ghi trong report
-
-**Given** đo xong
-**When** kiểm collection
-**Then** không còn collection tạm `tmp__*` nào và test đếm đúng tập collection được phép
-
-**Given** mỗi lần chạy
-**When** report render
-**Then** có provenance gồm ngày, `git rev-parse HEAD`, corpus version/fingerprint, và headroom theo công thức `(limit − used) / limit × 100`
-
-**Given** chạy hai lần trên cùng commit và cùng corpus
-**When** so sánh
-**Then** các số cấu trúc (DB bytes, Article count, point count) giống hệt; chỉ số Qdrant live được phép dao động và được ghi riêng
-
-**Given** kết quả cuối
-**When** ghi report
-**Then** `reports/capacity-week6.md` có PASS/FAIL, limit, headroom và owner decision nếu vượt; script exit 0 khi PASS và exit 1 khi FAIL
-
-**Given** checklist demo
-**When** `scripts/wake_services.py` chạy
-**Then** mỗi dependency (Supabase, Qdrant cluster, Cloud Run `/healthz`) có đúng một dòng PASS/FAIL và script exit non-zero nếu bất kỳ dòng nào FAIL
+**Given** checklist demo (demo chạy trên localhost, Supabase dev và Qdrant Cloud `dev__`)
+**When** `scripts/wake_services.py --report <file>` chạy
+**Then** mỗi dependency (Supabase, Qdrant cluster, API local `/healthz`) có đúng một dòng PASS/FAIL, report ghi thời điểm UTC và `git rev-parse HEAD`, và script exit non-zero nếu bất kỳ dòng nào FAIL
 
 **Given** Qdrant cluster bị suspend
 **When** checklist chạy
-**Then** script recreate cluster, chạy `rebuild_index.py` và `sync_check.py`, và ghi cả ba bước vào report
-
-**Given** chuẩn bị demo
-**When** bật `min-instances=1` rồi tắt sau demo
-**Then** ngày bật/tắt và output `gcloud run services describe` được lưu làm evidence
+**Then** dòng `FAIL qdrant` kèm gợi ý owner resume cluster trong console; với `--recover` (Qdrant truy cập được), script chạy `sync_check --version dev`, nếu lệch hoặc thiếu thì chạy `rebuild_index --version dev` vào đúng các collection hiện có rồi `sync_check` lại, và ghi cả ba bước kèm exit code vào report; không bao giờ tạo cluster hoặc collection mới
 
 **Given** fallback
-**When** kiểm local snapshot
-**Then** snapshot gồm `pg_dump` metadata, Storage PDFs và `corpus/manifest.csv`, có checksum, và một restore drill vào project dev cùng collection `test__` cho `sync_check` exit 0 và trả lời được một câu smoke
+**When** `scripts/demo_snapshot.py snapshot` rồi `verify`
+**Then** snapshot (ngoài repo) gồm dump metadata, Storage PDFs, `corpus/manifest.csv`, `SHA256SUMS` và provenance; `verify` exit 0 chỉ khi mọi checksum khớp và nêu tên file sai; snapshot lỗi giữa chừng bị xóa
+
+**Given** một snapshot hợp lệ
+**When** `scripts/demo_snapshot.py drill` chạy
+**Then** dump được khôi phục vào Supabase local stack (từ chối DB không phải localhost), `sync_check --version test` exit 0 và một câu smoke trả về event kết thúc, tất cả ghi trong report
 
 **Given** T-24h trước demo
 **When** rehearsal chạy
-**Then** checklist được chạy lại, mọi mục PASS, timestamp được lưu, và mục FAIL được sửa rồi chạy lại
+**Then** checklist được chạy lại, mọi mục PASS, report có timestamp được lưu, và mục FAIL được sửa rồi chạy lại (xem `scripts/demo-runbook.md`)
+
+**Given** các tài liệu kế hoạch
+**When** tìm `min-instances`
+**Then** không còn yêu cầu demo nào phụ thuộc vào Cloud Run
+
+**Story notes:** Capacity (chín AC cũ) đã được Story 2.10 giao; không lặp lại ở đây. Recorded demo và Cloud Scheduler keep-alive ngoài phạm vi (owner 2026-12-09).
+
+### Story 4.7b: Read-only Eval Dashboard (optional, not planned)
+
+**Status:** optional and not planned (owner 2026-12-17); never blocks Epic 4. Giữ lại bên dưới làm tham chiếu nếu sau này được lên kế hoạch. **NFRs:** — · **UX-DRs:** UX-DR18 · Route guard dùng 1.7, token layer 1.4, bảng eval từ 4.1; cột đầy đủ là placeholder đến khi evaluation owner chốt report schema.
+
+**Acceptance Criteria:**
 
 **Given** route `/eval`
 **When** user role `user` truy cập
@@ -4659,9 +4635,7 @@ So that owner biết sớm corpus có vừa free tier không, buổi demo có fa
 **When** kiểm nguồn dữ liệu
 **Then** route không đọc `conversations`/`messages` và không hiển thị nội dung câu hỏi
 
-**Story notes:** Chín AC đầu là nguyên văn Story 2.10 (capacity), không đổi; report nằm dưới `work/reports/`. NFR-7 dùng `scripts/wake_services.py` đã có từ 1.2; story này hoàn thiện checklist, min-instances, recorded demo, local snapshot và rehearsal T-24h. F là optional/parallel workstream theo UX-DR18: không bao giờ chặn Epic 4, target trước week 3–4 khi có số V0 đầu tiên; cột đầy đủ là placeholder đến khi evaluation owner chốt report schema. Route guard dùng 1.7, token layer 1.4, bảng eval từ 4.1.
-
-**Coverage:** FR-24 → 4.1/4.2/4.3/4.6 (E3 portion: 3.3/3.9) · FR-25 → 4.4 (contract reserved ở 3.9) · FR-26 → 4.1/4.3/4.6 · FR-27 → 4.2/4.4/4.6 · FR-28 → 4.5/4.6 · FR-29 → 4.1 (gate)/4.6 (run) · FR-30 → 4.1 (consume frozen files + gate); CI verify đã ở 1.2 · FR-33 → 4.1/4.6 · FR-34 → 4.3 (seam 3.9) · FR-35 → 4.1 (record)/4.2 (exclusion); helper ở 3.1/3.7 · FR-36 → 4.1 (schema enforcement)/4.2 (gold fields) · FR-38 → 4.4/4.6 · FR-39 → 4.1 (scopes/override)/4.2 (SM-6 date)/4.6 · NFR-3 → 4.3/4.6 · NFR-4 → 4.7 (Story 2.10 moved) · NFR-5 → 4.1/4.2/4.3/4.6 · NFR-7 → 4.7 · UX-DR18 → 4.7 · SM-1 → 4.2/4.5/4.6 · SM-2 → 4.1/4.2/4.4/4.6 · SM-4 → 4.2/4.6 · SM-5 → 4.2/4.5/4.6 · SM-6 → 4.2/4.6 · SM-7 → 4.2/4.6 · SM-8 → 4.2/4.6 · SM-9 → 4.3/4.6 · SM-10 → 4.2 · SM-11 → 4.2/4.4/4.6 · SM-12 → 4.2/4.4/4.6 · SM-C1 → 4.2/4.4/4.6 · SM-C2 → 4.2 · SM-C3 → 4.2 · B0 → 4.1 (preset runs)/4.2/4.3 (comparisons)/4.6 · B1 → 4.2 (manual case study, descriptive only) · B_thr/B_prompt → 4.4/4.6 · UJ-3 → Epic 4 as a whole.
+**Coverage:** FR-24 → 4.1/4.2/4.3/4.6 (E3 portion: 3.3/3.9) · FR-25 → 4.4 (contract reserved ở 3.9) · FR-26 → 4.1/4.3/4.6 · FR-27 → 4.2/4.4/4.6 · FR-28 → 4.5/4.6 · FR-29 → 4.1 (gate)/4.6 (run) · FR-30 → 4.1 (consume frozen files + gate); CI verify đã ở 1.2 · FR-33 → 4.1/4.6 · FR-34 → 4.3 (seam 3.9) · FR-35 → 4.1 (record)/4.2 (exclusion); helper ở 3.1/3.7 · FR-36 → 4.1 (schema enforcement)/4.2 (gold fields) · FR-38 → 4.4/4.6 · FR-39 → 4.1 (scopes/override)/4.2 (SM-6 date)/4.6 · NFR-3 → 4.3/4.6 · NFR-4 → 2.10 · NFR-5 → 4.1/4.2/4.3/4.6 · NFR-7 → 4.7a · UX-DR18 → 4.7b (optional, not planned) · SM-1 → 4.2/4.5/4.6 · SM-2 → 4.1/4.2/4.4/4.6 · SM-4 → 4.2/4.6 · SM-5 → 4.2/4.5/4.6 · SM-6 → 4.2/4.6 · SM-7 → 4.2/4.6 · SM-8 → 4.2/4.6 · SM-9 → 4.3/4.6 · SM-10 → 4.2 · SM-11 → 4.2/4.4/4.6 · SM-12 → 4.2/4.4/4.6 · SM-C1 → 4.2/4.4/4.6 · SM-C2 → 4.2 · SM-C3 → 4.2 · B0 → 4.1 (preset runs)/4.2/4.3 (comparisons)/4.6 · B1 → 4.2 (manual case study, descriptive only) · B_thr/B_prompt → 4.4/4.6 · UJ-3 → Epic 4 as a whole.
 
 **Depends on:** 4.1 → 3.9, 2.9a, 1.2 · 4.2 → 4.1, 3.1, 3.3 · 4.3 → 4.1, 3.9, 3.2, 2.9a · 4.4 → 4.1, 4.2, 3.2, 3.6, 3.8, 3.9 · 4.5 → 4.1, 3.1, 3.2, 3.7, 3.9 · 4.6 → 4.1, 4.2, 4.3, 4.4, 4.5, 2.9b, 3.9 · 4.7 → 1.2, 1.4, 1.7, 2.4, 2.9a, 3.9, 4.1
 

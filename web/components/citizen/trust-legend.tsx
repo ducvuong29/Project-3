@@ -55,13 +55,19 @@ export function LegendRows() {
   );
 }
 
+// Static, always-visible card on the empty state (DESIGN trust-legend; the
+// guest legend is persistent, not dismissible). The label-help dialog reuses
+// LegendRows, so the three rows stay identical wherever they appear.
 export function TrustLegend() {
   return (
     <section
       aria-labelledby="trust-legend-heading"
-      className="rounded-lg border border-border bg-surface p-4"
+      className="rounded-lg border border-border bg-surface p-4 text-left"
     >
-      <h2 id="trust-legend-heading" className="text-body-sm font-semibold">
+      <h2
+        id="trust-legend-heading"
+        className="text-body-sm font-semibold text-muted-foreground"
+      >
         {TRUST_LEGEND.heading}
       </h2>
       <div className="mt-2">

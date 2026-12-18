@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CitizenHome } from "@/components/citizen/citizen-home";
 import type { MessageItem } from "@/lib/api-types";
 import { isStaleAnswer, messagesToDrafts } from "@/lib/citizen/history";
-import { CITIZEN_HISTORY } from "@/lib/strings";
+import { CITIZEN_ASK, CITIZEN_HISTORY } from "@/lib/strings";
 
 import { DOMAINS } from "./fixtures";
 
@@ -23,9 +23,12 @@ vi.mock("@/lib/sse", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/sse")>();
   return { ...actual, ask: askMock };
 });
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
-}));
+// Next returns a stable router; a fresh object each render would re-create the
+// history loader's callbacks and loop the signed-in tree.
+vi.mock("next/navigation", () => {
+  const router = { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() };
+  return { useRouter: () => router };
+});
 
 const CONVERSATION = "00000000-0000-4000-8000-0000000000c1";
 const QUESTION = "Nghỉ việc cần báo trước bao lâu?";
@@ -143,6 +146,13 @@ describe("replay line", () => {
     expect(footer).toContainElement(button);
     expect(footer).toHaveTextContent("không phải tư vấn pháp lý");
     expect(footer!.closest("article")).not.toBeNull();
+    // One sentence, and the action is a sibling rather than a nested control.
+    expect(line).toHaveTextContent(
+      "Trả lời ngày 02/08/2026 · dữ liệu đến 01/08/2026",
+    );
+    expect(line.querySelector("button")).toBeNull();
+    expect(line.closest("button")).toBeNull();
+    expect(button).toHaveClass("min-h-touch-target", "min-w-touch-target");
   });
 
   it("has no re-ask when the answer used the current corpus", async () => {
@@ -161,6 +171,30 @@ describe("replay line", () => {
     expect(
       screen.queryByRole("button", { name: CITIZEN_HISTORY.reask }),
     ).toBeNull();
+  });
+
+  it("announces busy instead of starting a second re-ask", async () => {
+    askMock.mockImplementationOnce(() => new Promise<never>(() => {}));
+    open("2026-08-01");
+    const button = await screen.findByRole("button", {
+      name: CITIZEN_HISTORY.reask,
+    });
+    await userEvent.click(button);
+    await waitFor(() => expect(askMock).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-slot="step-progress"]'),
+      ).not.toBeNull(),
+    );
+
+    await userEvent.click(button);
+
+    await waitFor(() =>
+      expect(
+        document.querySelector('div.sr-only[role="status"]'),
+      ).toHaveTextContent(CITIZEN_ASK.busy),
+    );
+    expect(askMock).toHaveBeenCalledTimes(1);
   });
 
   it("re-asks the same question in this conversation and keeps the old answer", async () => {

@@ -13,7 +13,7 @@ Supporting artifact for `DESIGN.md` and `EXPERIENCE.md`. Region-by-region layout
 **Global chrome**
 
 - Desktop `header`: brand mark + **"Căn Cứ"**; tagline **"Hỏi luật, biết rõ phần nào có căn cứ"**; clock icon + **"Dữ liệu pháp luật cập nhật đến 01/10/2026"**; "?" help button (`aria-label="Giải thích các nhãn tin cậy"`); account menu button 44×44. Second row: domain filters under a visible **"Lĩnh vực"** overline.
-- Mobile `header`: ☰ history button (`aria-label="Lịch sử hội thoại"`), brand **"Căn Cứ"**, compact date **"Dữ liệu đến 01/10/2026"**, "?" help, account menu 44×44. Second row: domain filters. Below ~480px only one compact row (brand, ☰, account) is sticky; the date and filters scroll away.
+- Mobile `header`: ☰ history button (`aria-label="Lịch sử trò chuyện"`), brand **"Căn Cứ"**, compact date **"Dữ liệu đến 01/10/2026"**, "?" help, account menu 44×44. Second row: domain filters. Below ~480px only one compact row (brand, ☰, account) is sticky; the date and filters scroll away.
 - Domain filters: group `role="group"` with `aria-label="Lĩnh vực pháp luật"`; **"Tất cả"** (default, active), **"Dân sự – Gia đình"**, **"Lao động"**, **"Hình sự"**, **"Cư trú"**. `aria-pressed` on each. Wraps to multiple rows below ~480px; no horizontal-scroll-only row.
 - Account menu: **"Tài khoản"**, **"Đăng xuất"**.
 - Guest header adds a **"Đăng nhập"** text link, underlined by default. `[ASSUMPTION]`
@@ -35,7 +35,7 @@ Route `/`; signed-in `user`, `editor`, `admin`. Guest sees variant A0. Reference
   - "?" help button: **"Giải thích các nhãn tin cậy"** (`aria-label`)
   - domain filters row under a visible **"Lĩnh vực"** overline (`role="group"` `aria-label="Lĩnh vực pháp luật"`)
 - `main` (centred, max 720px)
-  - H1 **"Bạn đang gặp chuyện gì?"**
+  - H1 **"Bạn muốn tra cứu điều gì?"**
   - subline **"Hỏi bằng lời của bạn. Mỗi ý trả lời đều kèm điều luật để bạn tự kiểm tra."**
   - overline **"CÂU HỎI THƯỜNG GẶP"**
   - four sample buttons:
@@ -48,13 +48,13 @@ Route `/`; signed-in `user`, `editor`, `admin`. Guest sees variant A0. Reference
     - row ✅ **"Đủ căn cứ — mọi ý đều có trong điều luật được trích."**
     - row ⚠️ **"Một phần — có phần chưa tìm thấy căn cứ, được nêu rõ."**
     - row ❌ **"Không đủ căn cứ — hệ thống không đoán, chỉ gợi ý nơi nên hỏi."**
-- `footer` composer affordance
-  - real `<button type="button">` styled as the composer, accessible name **"Đăng nhập để đặt câu hỏi"**; it is not a fake text field and has no placeholder-only label
-  - the send button is a second entry, 52×52, `aria-label="Gửi câu hỏi"`
+- `footer` composer
+  - the same real `<textarea>` as signed in, with the domain filter above it; no login button inside the input
+  - send button 52×52, `aria-label="Đăng nhập để gửi câu hỏi"`; pressing it (or Enter) writes the draft and opens G3 — no API call before auth
+  - hint under the input: **"Câu hỏi và lĩnh vực bạn chọn sẽ được giữ lại sau khi đăng nhập."**
   - disclaimer **"Thông tin pháp luật, không phải tư vấn pháp lý."**
-  - both entries stay in the tab order and carry the intended question through auth
   - after auth with a held question, return to A with the composer focused, caret at the end, prefilled text scrolled into view; with no question, focus the H1. `[ASSUMPTION]`
-  - tapping a sample opens G3 holding that question; after auth return to A with it prefilled, **not auto-sent**. `[ASSUMPTION]`
+  - tapping a sample fills and focuses the composer; sending it takes the same deferred-auth path; after auth it is prefilled, **not auto-sent**. `[ASSUMPTION]`
 
 **Mobile 320–767 (360 target)**
 - `header`
@@ -62,7 +62,7 @@ Route `/`; signed-in `user`, `editor`, `admin`. Guest sees variant A0. Reference
   - row 2: **"Dữ liệu pháp luật cập nhật đến 01/10/2026"** (can wrap)
   - row 3: domain filters, wrapping to multiple rows below ~480px
 - `main` same order: H1, subline, **"CÂU HỎI THƯỜNG GẶP"**, samples, legend.
-- `footer` pinned composer button + disclaimer.
+- `footer` pinned composer + disclaimer.
 - No ☰, no account menu, no history.
 - At 320px no horizontal page scroll; gutters may reduce to 12px.
 
@@ -73,7 +73,7 @@ Route `/`; signed-in `user`, `editor`, `admin`. Guest sees variant A0. Reference
   - brand + tagline + date; domain filters; "?" help; account menu
   - no ☰ on desktop
 - `left rail` 280px (`history-rail`, persistent)
-  - heading **"Lịch sử hội thoại"**
+  - heading **"Lịch sử trò chuyện"**
   - primary-outline button **"Cuộc trò chuyện mới"**
   - conversation list, newest first:
     - first question truncated to two lines
@@ -85,7 +85,7 @@ Route `/`; signed-in `user`, `editor`, `admin`. Guest sees variant A0. Reference
   - privacy line at foot: **"Lịch sử của bạn chỉ bạn xem được. Bạn có thể xóa bất cứ lúc nào."**
   - empty state **"Chưa có cuộc trò chuyện nào."** `[ASSUMPTION]`
 - `main` (min 512, reading max 720)
-  - empty conversation state: H1 **"Bạn đang gặp chuyện gì?"**, subline, **"CÂU HỎI THƯỜNG GẶP"**, four samples, legend
+  - empty conversation state: H1 **"Bạn muốn tra cứu điều gì?"**, subline, **"CÂU HỎI THƯỜNG GẶP"**, four samples, legend
   - active conversation:
     - stable H1 (screen or conversation title); trust label is H2; numbered answer sections are H3
     - user bubble (right, primary): question text
@@ -402,14 +402,14 @@ Route `/eval`; `editor`/`admin`; designed for desktop, reflows below 1024px; opt
 
 ---
 
-## Screen H — Lịch sử hội thoại
+## Screen H — Lịch sử trò chuyện
 
 Rail/drawer on A, no separate route. Reference: memlog only.
 
 ### H1 — Desktop left rail
 
 - width 280, white, 1px right border
-- header **"Lịch sử hội thoại"**
+- header **"Lịch sử trò chuyện"**
 - button **"Cuộc trò chuyện mới"**
 - item anatomy:
   - first question, max two lines, ellipsis
@@ -432,7 +432,7 @@ Rail/drawer on A, no separate route. Reference: memlog only.
 - `sheet` from the left, full height, max 320px wide, scrim
 - close button 44×44, `aria-label="Đóng lịch sử"` `[ASSUMPTION]`
 - same header, new-conversation button, items, privacy line
-- `role="dialog"`, `aria-modal="true"`, `aria-labelledby` the **"Lịch sử hội thoại"** heading; focus trapped; initial focus on the heading or the close button; Esc/scrim closes; selecting an item closes, returns to A, and moves focus to the conversation heading
+- `role="dialog"`, `aria-modal="true"`, `aria-labelledby` the **"Lịch sử trò chuyện"** heading; focus trapped; initial focus on the heading or the close button; Esc/scrim closes; selecting an item closes, returns to A, and moves focus to the conversation heading
 - no edge-swipe to open (avoids OS back-gesture conflict) `[ASSUMPTION]`
 - delete confirmation:
   - title **"Xóa cuộc trò chuyện này?"** `[ASSUMPTION]`
@@ -509,8 +509,8 @@ Route `/auth/login`; public. Centred card, max 420px.
   - **"Email chưa được xác nhận, gửi lại link?"** with action → G2
   - **"Link đã hết hạn, yêu cầu link mới"** as a `role="alert"` with a **"Gửi link mới"** action → G4; focus moves to the action
   - session-expired banner: **"Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục."** `[ASSUMPTION]` as `role="alert"`; focus moves to the H1 on arrival
-- return-to notice when a question is held: **"Đăng nhập để tiếp tục câu hỏi của bạn."** `[ASSUMPTION]`, announced in the persistent polite region
-- after success: `user` → A with focus in the composer (or on the held question); `editor`/`admin` → E with focus on the H1
+- return-to notice when a question is held: **"Đăng nhập để tiếp tục câu hỏi của bạn."** `[ASSUMPTION]`, announced in the persistent polite region; the card previews the held question and domain and offers **"Bỏ câu hỏi đã giữ"**
+- after success: `user` → A with focus in the composer (held question) or on the H1 (no draft); `editor`/`admin` → E with focus on the H1
 - no OAuth, no 2FA buttons
 
 ---

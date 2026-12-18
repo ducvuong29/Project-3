@@ -49,6 +49,7 @@ const SPACING: Record<string, number> = {
   "design-target": 360,
   "content-max": 1360,
   "reading-max": 720,
+  "admin-max": 1200,
   "history-rail": 280,
   "qa-min": 512,
   "source-panel-min": 380,
@@ -69,16 +70,20 @@ const RADIUS: Record<string, number> = {
 };
 
 type Level = { size: number; line: string; weight: number; tracking?: string; family: "sans" | "law" };
-// Canonical scale: 12 / 14 / 16 / 20 / 24, weights 400-600.
+// Canonical UI scale 12 / 14 / 16 / 20 / 24 plus the documented hero steps
+// (30 / 48) and overline (12), weights 400-600.
 const TYPE: Record<string, Level> = {
+  hero: { size: 48, line: "1.1", weight: 600, tracking: "-0.02em", family: "sans" },
+  "hero-sm": { size: 30, line: "1.2", weight: 600, tracking: "-0.01em", family: "sans" },
   display: { size: 24, line: "1.35", weight: 600, tracking: "-0.01em", family: "sans" },
   title: { size: 20, line: "1.4", weight: 600, family: "sans" },
   body: { size: 16, line: "1.6", weight: 400, family: "sans" },
   "body-sm": { size: 14, line: "1.55", weight: 400, family: "sans" },
   label: { size: 14, line: "1.45", weight: 500, family: "sans" },
   caption: { size: 12, line: "1.5", weight: 400, family: "sans" },
+  overline: { size: 12, line: "1.4", weight: 600, tracking: "0.04em", family: "sans" },
   "legal-title": { size: 16, line: "1.5", weight: 600, family: "law" },
-  "legal-body": { size: 16, line: "1.75", weight: 400, family: "law" },
+  "legal-body": { size: 15, line: "1.75", weight: 400, family: "law" },
 };
 const SHADCN: Record<string, string> = {
   "--background": "background",
@@ -133,9 +138,10 @@ describe("spacing and radius", () => {
     expect(root["--cc-space-source-panel-max"]).toBe("520px");
   });
 
-  it("exposes the content and reading containers", () => {
+  it("exposes the content, reading and admin containers", () => {
     expect(themeInline["--container-content"]).toBe("var(--cc-space-content-max)");
     expect(themeInline["--container-reading"]).toBe("var(--cc-space-reading-max)");
+    expect(themeInline["--container-admin"]).toBe("var(--cc-space-admin-max)");
   });
 
   it("pins the 480px compact-header breakpoint", () => {
@@ -152,19 +158,20 @@ describe("typography", () => {
   const sansLevels = Object.entries(TYPE).filter(([, level]) => level.family === "sans");
   const lawLevels = Object.entries(TYPE).filter(([, level]) => level.family === "law");
 
-  it("has 6 Be Vietnam Pro levels and 2 legal levels", () => {
-    expect(sansLevels).toHaveLength(6);
+  it("has 9 Be Vietnam Pro levels and 2 legal levels", () => {
+    expect(sansLevels).toHaveLength(9);
     expect(lawLevels).toHaveLength(2);
   });
 
-  it("uses five sizes and never a weight above 600 or negative tracking below display", () => {
+  it("uses the documented sizes and never a weight above 600", () => {
     const sizes = new Set<number>();
     for (const [key, level] of Object.entries(TYPE)) {
       sizes.add(level.size);
       expect(level.weight, key).toBeLessThanOrEqual(600);
-      if (key !== "display") expect(level.tracking, key).toBeUndefined();
+      const tracked = ["display", "hero", "hero-sm", "overline"].includes(key);
+      if (!tracked) expect(level.tracking, key).toBeUndefined();
     }
-    expect([...sizes].sort((x, y) => x - y)).toEqual([12, 14, 16, 20, 24]);
+    expect([...sizes].sort((x, y) => x - y)).toEqual([12, 14, 15, 16, 20, 24, 30, 48]);
   });
 
   it.each(sansLevels)("--text-%s matches DESIGN.md", (key, level) => {

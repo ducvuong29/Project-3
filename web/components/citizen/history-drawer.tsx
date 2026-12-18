@@ -16,6 +16,8 @@ type HistoryDrawerProps = {
   // The ☰ button. Radix has no Trigger here, so it cannot return focus itself.
   returnFocusTo: HTMLElement | null;
   nav: Omit<ComponentProps<typeof HistoryNav>, "onNavigate" | "showHeading">;
+  // An answer is streaming: the list inside is switched off.
+  busy?: boolean;
 };
 
 // Below 1024px the history is a left drawer: scrim, focus trap, Esc, 44px close.
@@ -25,6 +27,7 @@ export function HistoryDrawer({
   onCloseFocus,
   returnFocusTo,
   nav,
+  busy,
 }: HistoryDrawerProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -52,7 +55,12 @@ export function HistoryDrawer({
               </Button>
             </Dialog.Close>
           </div>
-          <HistoryNav {...nav} showHeading={false} onNavigate={() => onOpenChange(false)} />
+          <HistoryNav
+            {...nav}
+            busy={busy ?? nav.busy}
+            showHeading={false}
+            onNavigate={() => onOpenChange(false)}
+          />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

@@ -10,7 +10,7 @@ import { AskAnnouncer } from "@/components/citizen/ask-announcer";
 import { AnswerCard } from "@/components/citizen/answer-card";
 import { ConversationHeading } from "@/components/citizen/conversation-heading";
 import { DomainFilter } from "@/components/citizen/domain-filter";
-import { EmptyState } from "@/components/citizen/empty-state";
+import { EmptyState, QuestionSuggestions } from "@/components/citizen/empty-state";
 import { FailureTurn } from "@/components/citizen/failure-turn";
 import { HistoryDrawer } from "@/components/citizen/history-drawer";
 import { HistoryNav } from "@/components/citizen/history-nav";
@@ -34,6 +34,7 @@ import { useDomains } from "@/lib/citizen/domains";
 import { clampQuestion } from "@/lib/citizen/limits";
 import { detectSmallTalk, type SmallTalkIntent } from "@/lib/citizen/small-talk";
 import { clearDraft, readDraft, writeDraft } from "@/lib/auth/draft";
+import { takeLandingFocus } from "@/lib/auth/focus";
 import { ROUTES } from "@/lib/auth/strings";
 import { CITIZEN_HISTORY, CITIZEN_HOME, SMALL_TALK } from "@/lib/strings";
 
@@ -91,6 +92,7 @@ export function CitizenHome({
   const [drawerTrigger, setDrawerTrigger] = useState<HTMLElement | null>(null);
   const restoreSourceFocus = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const emptyHeadingRef = useRef<HTMLHeadingElement>(null);
   // Where focus goes once a rail selection or "new" has taken effect.
   const pendingFocus = useRef<"heading" | "composer" | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -187,16 +189,21 @@ export function CitizenHome({
   }, [reopenStatus]);
 
   // Returning from login restores the held question exactly once; nothing is
-  // sent automatically.
+  // sent automatically. Without a draft, the one-shot landing flag moves focus
+  // to the empty-state heading. PermissionNotice owns focus (main h1) when the
+  // notice is shown.
   useEffect(() => {
     if (!signedIn) return;
+    const landing = takeLandingFocus();
     const draft = readDraft();
-    if (!draft) return;
-    clearDraft();
-    setQuestion(clampQuestion(draft.question));
-    setDomain(draft.domain);
-    // PermissionNotice owns focus (main h1) when the notice is shown.
-    if (!forbidden) textareaRef.current?.focus();
+    if (draft) {
+      clearDraft();
+      setQuestion(clampQuestion(draft.question));
+      setDomain(draft.domain);
+      if (!forbidden) textareaRef.current?.focus();
+      return;
+    }
+    if (landing && !forbidden) emptyHeadingRef.current?.focus();
   }, [signedIn, forbidden]);
 
   // The pressed retry button unmounts when the retry opens; if focus was on
@@ -207,13 +214,14 @@ export function CitizenHome({
     if (!active || active === document.body) textareaRef.current?.focus();
   }, [retryOpened]);
 
-  // A new answer, failure or reply scrolls into view. Focus stays where it is
-  // (the composer); smooth scrolling is off under reduced motion.
+  // A new user bubble, answer, failure or reply scrolls into view (the wait
+  // block follows the bubble). Focus stays where it is (the composer); smooth
+  // scrolling is off under reduced motion.
   const lastTurn = ask.turns.at(-1);
   const lastTurnId = lastTurn?.id ?? null;
   const lastTurnKind = lastTurn?.kind ?? null;
   useEffect(() => {
-    if (lastTurnId === null || lastTurnKind === "user") return;
+    if (lastTurnId === null) return;
     const node = document.querySelector<HTMLElement>(
       `[data-turn-id="${lastTurnId}"]`,
     );
@@ -227,19 +235,16 @@ export function CitizenHome({
     });
   }, [lastTurnId, lastTurnKind]);
 
-  // Crossing 1024 or 1280 closes an open dialog without moving focus; the
-  // selection then shows in the column when it is visible. The first
-  // resolution from unknown (null) is not a crossing.
-  const previousLayout = useRef(layout);
+  // The drawer only closes when the rail takes over at >= 1024px. A citation
+  // stays open across the 1280px breakpoint: it shows in the column or the
+  // dialog, whichever the current layout offers.
   useEffect(() => {
-    if (previousLayout.current !== null && previousLayout.current !== layout) {
-      setDialogOpen(false);
-      setDrawerOpen(false);
-    }
-    previousLayout.current = layout;
-  }, [layout]);
+    if (layout === null) return;
+    if (layout !== "sheet") setDrawerOpen(false);
+    if (layout !== "column" && sourceOpen) setDialogOpen(true);
+  }, [layout, sourceOpen]);
 
-  const dialogVisible = dialogOpen && mode !== "column";
+  const dialogVisible = sourceOpen && dialogOpen && mode !== "column";
   useEffect(() => {
     if (dialogVisible || !restoreSourceFocus.current) return;
     restoreSourceFocus.current = false;
@@ -262,6 +267,7 @@ export function CitizenHome({
 
   function closeSourceColumn() {
     setSourceOpen(false);
+    setDialogOpen(false);
     sourceTrigger?.focus();
   }
 
@@ -279,20 +285,20 @@ export function CitizenHome({
     setHelpOpen(true);
   }
 
-  function startGuestIntent(questionText: string) {
+  // Guest send is deferred auth: hold the question and domain for the login
+  // card, then let the auth flow bring the visitor back. No API call here.
+  function holdForLogin(questionText: string) {
     writeDraft({
-      question: clampQuestion(questionText),
-      domain,
-      returnTo: ROUTES.home,
+      question: questionText,
+      domain: selectedDomain(),
+      returnTo: window.location.pathname + window.location.search,
     });
     router.push(ROUTES.login);
   }
 
+  // A sample fills the composer for guests and signed-in users alike; there is
+  // no auto-send in either case.
   function handleSample(questionText: string) {
-    if (!signedIn) {
-      startGuestIntent(questionText);
-      return;
-    }
     setQuestion(clampQuestion(questionText));
     textareaRef.current?.focus();
   }
@@ -312,6 +318,11 @@ export function CitizenHome({
   // The one way to change the open conversation: rail, drawer, "new", back/
   // forward and delete all come through here.
   function openConversation(id: string | null, url: UrlMode) {
+    if (ask.busy) {
+      // A streaming answer is never orphaned by history navigation.
+      ask.announceBusy();
+      return;
+    }
     if (id !== null && id === activeId) {
       // Already open: retry a failed load, otherwise land on its heading.
       if (reopen.state.status === "error") reopen.retry();
@@ -366,6 +377,10 @@ export function CitizenHome({
     const intent = detectSmallTalk(sent);
     if (intent) {
       if (ask.reply(sent, smallTalkReply(intent))) setQuestion("");
+      return;
+    }
+    if (!signedIn) {
+      holdForLogin(sent);
       return;
     }
     const domainValue = selectedDomain();
@@ -428,7 +443,6 @@ export function CitizenHome({
       showDataNotice={!inThread}
       value={question}
       onChange={setQuestion}
-      onGuestIntent={() => startGuestIntent("")}
       onSubmit={handleSubmit}
       busy={ask.busy || reopening}
       error={ask.status}
@@ -437,7 +451,7 @@ export function CitizenHome({
   );
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex min-h-svh flex-col bg-surface-muted">
       <a
         href="#main"
         className="sr-only rounded-md bg-surface text-label text-primary underline focus:not-sr-only focus:fixed focus:px-4 focus:top-2 focus:left-2 focus:z-50 focus:flex focus:min-h-touch-target focus:items-center focus:border focus:border-border-strong"
@@ -446,7 +460,7 @@ export function CitizenHome({
       </a>
       <div className="flex flex-1 flex-col min-[1024px]:flex-row">
         {signedIn ? (
-          <div className="sticky top-0 hidden h-svh w-history-rail shrink-0 flex-col border-r border-border bg-surface min-[1024px]:flex">
+          <div className="sticky top-0 hidden h-svh w-history-rail shrink-0 flex-col border-r border-border bg-surface-muted min-[1024px]:flex">
             <Brand className="flex flex-col px-4 pt-5 pb-4" />
             <div className="flex min-h-0 flex-1 flex-col px-4 pb-4">
               <HistoryNav {...navProps} />
@@ -484,7 +498,7 @@ export function CitizenHome({
               >
                 {forbidden ? <PermissionNotice /> : null}
                 {!inThread ? (
-                  <EmptyState forbidden={forbidden} onSample={handleSample} />
+                  <EmptyState headingRef={emptyHeadingRef} />
                 ) : (
                   <section className="flex flex-col gap-4">
                     {signedIn ? (
@@ -492,6 +506,7 @@ export function CitizenHome({
                         type="button"
                         variant="ghost"
                         // At >= 1024px the rail owns this action.
+                        aria-disabled={ask.busy ? "true" : undefined}
                         className="min-h-touch-target self-end min-[1024px]:hidden"
                         onClick={handleNewConversation}
                       >
@@ -549,8 +564,11 @@ export function CitizenHome({
                     </div>
                   </section>
                 )}
+                <div className={inThread ? "sticky bottom-0 z-10 mt-auto bg-surface-muted pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))]" : "sticky"}>
+                  {composer}
+                </div>
+                {!inThread ? <QuestionSuggestions onSample={handleSample} /> : null}
               </main>
-              {composer}
             </div>
             {showColumn ? (
               <SourceColumn
@@ -569,6 +587,7 @@ export function CitizenHome({
             onOpenChange={setDrawerOpen}
             onCloseFocus={drawerCloseFocus}
             returnFocusTo={drawerTrigger}
+            busy={ask.busy}
             nav={navProps}
           />
           <Toaster />
@@ -583,6 +602,7 @@ export function CitizenHome({
       <SourceDialog
         citation={source?.citation ?? null}
         open={dialogVisible}
+        selection={selection}
         onClose={closeSourceDialog}
       />
     </div>

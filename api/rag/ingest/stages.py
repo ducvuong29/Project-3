@@ -43,7 +43,7 @@ from rag.ports import (
     SparseVector,
     parse_collection_name,
 )
-from rag.text import tokenize
+from rag.text import norm_article_id, tokenize
 
 from .article_index import ArticleIndex
 from .chunk import Chunk, ChunkConfig, ChunkDocument, chunk
@@ -828,9 +828,17 @@ def _search_question(
 
 
 def _rank(hits: Sequence, law_id: str, expected_article: str) -> int | None:
-    """1-based position of the first top-5 hit carrying the article for this law."""
+    """1-based position of the first top-5 hit carrying the article for this law.
+
+    Both sides are canonicalized with ``norm_article_id``, so the admin may type
+    ``"Điều 15"`` and still match a stored/article payload id of ``"15"``.
+    """
+    wanted = norm_article_id(expected_article)
     for position, hit in enumerate(hits[:5], start=1):
-        if hit.payload.law_id == law_id and expected_article in hit.payload.article_ids:
+        if hit.payload.law_id == law_id and any(
+            norm_article_id(article_id) == wanted
+            for article_id in hit.payload.article_ids
+        ):
             return position
     return None
 

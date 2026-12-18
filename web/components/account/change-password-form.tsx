@@ -123,7 +123,12 @@ export function ChangePasswordForm({ email }: { email: string }) {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
+    <form
+      noValidate
+      onSubmit={onSubmit}
+      aria-busy={pending || undefined}
+      className="flex flex-col gap-4"
+    >
       {alert ? <AlertMessage ref={alertRef} message={alert} /> : null}
       <FormField
         id="current-password"

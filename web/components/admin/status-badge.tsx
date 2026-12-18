@@ -18,6 +18,7 @@ const statusBadgeVariants = cva(
         ready: "bg-ok-tint text-ok",
         stable: "bg-ok-tint text-ok",
         warn: "bg-warn-tint text-warn",
+        failed: "bg-refuse-tint text-refuse",
       },
     },
   },

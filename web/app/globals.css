@@ -63,6 +63,7 @@
   --cc-space-design-target: 360px;
   --cc-space-content-max: 1360px;
   --cc-space-reading-max: 720px;
+  --cc-space-admin-max: 1200px;
   --cc-space-history-rail: 280px;
   --cc-space-qa-min: 512px;
   --cc-space-source-panel-min: 380px;
@@ -116,10 +117,23 @@
   --color-current: currentColor;
 
   /*
-   * Type scale: five sizes (12 / 14 / 16 / 20 / 24), weights 400-600, no
-   * negative tracking below display. Canonical names: display, title, body,
-   * body-sm, caption (+ label 14/500 for field labels).
+   * Type scale: 12 / 14 / 16 / 20 / 24 for UI, plus the two empty-state hero
+   * steps (30 / 48) and the legal overline. Weights 400-600, tracking only on
+   * display, hero and overline. Canonical names: display, title, body,
+   * body-sm, label, caption, hero-sm, hero, overline.
    */
+  --text-hero: 48px;
+  --text-hero--line-height: 1.1;
+  --text-hero--font-weight: 600;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero-sm: 30px;
+  --text-hero-sm--line-height: 1.2;
+  --text-hero-sm--font-weight: 600;
+  --text-hero-sm--letter-spacing: -0.01em;
+  --text-overline: 12px;
+  --text-overline--line-height: 1.4;
+  --text-overline--font-weight: 600;
+  --text-overline--letter-spacing: 0.04em;
   --text-display: 24px;
   --text-display--line-height: 1.35;
   --text-display--font-weight: 600;
@@ -213,6 +227,7 @@
   --spacing-design-target: var(--cc-space-design-target);
   --spacing-content-max: var(--cc-space-content-max);
   --spacing-reading-max: var(--cc-space-reading-max);
+  --spacing-admin-max: var(--cc-space-admin-max);
   --spacing-history-rail: var(--cc-space-history-rail);
   --spacing-qa-min: var(--cc-space-qa-min);
   --spacing-source-panel-min: var(--cc-space-source-panel-min);
@@ -223,6 +238,7 @@
   /* Containers */
   --container-content: var(--cc-space-content-max);
   --container-reading: var(--cc-space-reading-max);
+  --container-admin: var(--cc-space-admin-max);
 
   /* Rounded */
   --radius-xs: var(--cc-radius-xs);
@@ -253,9 +269,15 @@
 
 @utility legal-body {
   @apply font-law;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.75;
   font-weight: 400;
+}
+
+/* DESIGN's selected citation border. Kept as a named utility so the tokens
+   lint never sees an arbitrary 1.5px value in a component. */
+@utility border-150 {
+  border-width: 1.5px;
 }
 
 @layer base {

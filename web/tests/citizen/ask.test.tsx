@@ -24,19 +24,26 @@ import {
   CITIZEN_ASK,
   CITIZEN_COMPOSER,
   CITIZEN_DOMAINS,
+  CITIZEN_HISTORY,
   CITIZEN_HOME,
   UPLOAD_ALERTS,
 } from "@/lib/strings";
 
 import { DOMAINS, DRAFT_KEY, homeApi } from "./fixtures";
 
-const { apiFetch, accessToken, push, replace, refresh } = vi.hoisted(() => ({
-  apiFetch: vi.fn(),
-  accessToken: vi.fn(),
-  push: vi.fn(),
-  replace: vi.fn(),
-  refresh: vi.fn(),
-}));
+const { apiFetch, accessToken, push, replace, refresh, router } = vi.hoisted(
+  () => {
+    const router = { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() };
+    return {
+      apiFetch: vi.fn(),
+      accessToken: vi.fn(),
+      push: router.push,
+      replace: router.replace,
+      refresh: router.refresh,
+      router,
+    };
+  },
+);
 
 vi.mock("@/lib/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api")>();
@@ -47,9 +54,9 @@ vi.mock("@/lib/api", async (importOriginal) => {
     apiBase: () => "http://api.test",
   };
 });
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push, replace, refresh }),
-}));
+// One stable router object: a fresh one per render would re-run effects that
+// depend on it (src: use-conversation-list's load callback).
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 const REQUEST_ID = "11111111-1111-4111-8111-111111111111";
 const OFFLINE = CITIZEN_ASK.offline;
@@ -206,16 +213,23 @@ function announcer(): HTMLElement {
   return node;
 }
 
+// The wait block holds the visible steps; its own sr-only live region repeats
+// the active phase for screen readers, so queries target the visible spans.
 function waitStatus(): HTMLElement {
   const node = screen
-    .getByText(CITIZEN_ASK.phases.research)
-    .closest('[role="status"]');
+    .getByText(CITIZEN_ASK.phases.research, { selector: "span" })
+    .closest('[data-slot="step-progress"]');
   if (!(node instanceof HTMLElement)) throw new Error("wait block not found");
   return node;
 }
 
 function phaseState(label: string): string | null {
-  return screen.getByText(label).closest("p")?.getAttribute("data-state") ?? null;
+  return (
+    screen
+      .getByText(label, { selector: "span" })
+      .closest("li")
+      ?.getAttribute("data-state") ?? null
+  );
 }
 
 function lastRequestBody(): Record<string, unknown> {
@@ -299,9 +313,10 @@ describe("signed-in ask", () => {
     expect(textarea).toHaveFocus();
 
     const status = waitStatus();
-    expect(status.textContent).toBe(
-      `${CITIZEN_ASK.phases.research}${CITIZEN_ASK.phases.check}`,
-    );
+    // Both steps are visible; the block's own live region announces only the
+    // active phase, and the persistent announcer lives outside the block.
+    expect(status).toHaveTextContent(CITIZEN_ASK.phases.research);
+    expect(status).toHaveTextContent(CITIZEN_ASK.phases.check);
     const persistent = announcer();
     expect(status.contains(persistent)).toBe(false);
     expect(status.parentElement?.parentElement?.contains(persistent)).toBe(
@@ -655,7 +670,7 @@ describe("signed-in ask", () => {
     expect(textarea.getAttribute("aria-describedby")).toContain(
       "citizen-question-error",
     );
-    expect(screen.getByText(OFFLINE).closest("main")).toBeNull();
+    expect(document.getElementById("citizen-question-error")).toBe(screen.getByText(OFFLINE));
   });
 
   it("replaces the wait block with a failure turn when the stream drops mid-turn", async () => {
@@ -848,6 +863,94 @@ describe("signed-in ask", () => {
         screen.getByRole("button", { name: CITIZEN_DOMAINS.all }),
       ).toHaveAttribute("aria-pressed", "true"),
     );
+  });
+
+  it("scrolls the new user bubble and the wait block into view on submit", async () => {
+    const stream = controlledStream();
+    const open = deferredFetch();
+    const scroll = vi.spyOn(HTMLElement.prototype, "scrollIntoView");
+    const { textarea } = await renderSignedIn();
+
+    fireEvent.change(textarea, { target: { value: "Câu hỏi" } });
+    submitWithKeyboard(textarea);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await open(stream.response);
+    await waitFor(() =>
+      expect(
+        screen.getByText("Câu hỏi", { selector: "span" }),
+      ).toBeInTheDocument(),
+    );
+
+    await waitFor(() =>
+      expect(scroll).toHaveBeenCalledWith({
+        block: "start",
+        behavior: "smooth",
+      }),
+    );
+
+    await stream.push(frame("final", 2, FINAL));
+    await stream.close();
+  });
+
+  it("jumps instead of scrolling when reduced motion is requested", async () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      ((query: string) => ({
+        matches: query.includes("prefers-reduced-motion"),
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      })) as unknown as typeof window.matchMedia,
+    );
+    const stream = controlledStream();
+    const open = deferredFetch();
+    const scroll = vi.spyOn(HTMLElement.prototype, "scrollIntoView");
+    const { textarea } = await renderSignedIn();
+
+    fireEvent.change(textarea, { target: { value: "Câu hỏi" } });
+    submitWithKeyboard(textarea);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await open(stream.response);
+    await waitFor(() =>
+      expect(scroll).toHaveBeenCalledWith({
+        block: "start",
+        behavior: "auto",
+      }),
+    );
+
+    await stream.push(frame("final", 2, FINAL));
+    await stream.close();
+  });
+
+  it("announces busy instead of resetting an in-flight conversation", async () => {
+    const stream = controlledStream();
+    const open = deferredFetch();
+    const { textarea } = await renderSignedIn();
+    fireEvent.change(textarea, { target: { value: "Câu hỏi" } });
+    submitWithKeyboard(textarea);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await open(stream.response);
+    await waitFor(() =>
+      expect(
+        screen.getByText("Câu hỏi", { selector: "span" }),
+      ).toBeInTheDocument(),
+    );
+
+    fireEvent.click(
+      within(screen.getByRole("main")).getByRole("button", {
+        name: CITIZEN_HISTORY.newConversation,
+      }),
+    );
+
+    // The thread and the stream stay put; the announcement explains why.
+    expect(
+      screen.getByText("Câu hỏi", { selector: "span" }),
+    ).toBeInTheDocument();
+    await waitFor(() => expect(announcer().textContent).toBe(CITIZEN_ASK.busy));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    await stream.push(frame("final", 2, FINAL));
+    await stream.close();
+    await screen.findByText(FINAL_TRUST.text);
   });
 
   it("matches the bubble and waiting-state design, including reduced motion", async () => {

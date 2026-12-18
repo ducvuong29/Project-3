@@ -28,13 +28,14 @@ export function CitationChip({
   return (
     <Button
       type="button"
-      variant="chip"
+      variant="citation"
       size="xs"
       aria-label={chipAccessibleName(citation, expired)}
       aria-pressed={mode === "column" ? pressed : undefined}
       aria-haspopup={mode === "dialog" ? "dialog" : undefined}
+      aria-controls={mode === "dialog" ? "source-dialog" : undefined}
       onClick={(event) => onOpen(event.currentTarget)}
-      className="m-1 h-auto min-h-7 min-w-6 flex-wrap whitespace-normal px-2 text-left font-medium break-words"
+      className="h-auto min-h-7 min-w-6 max-w-full flex-wrap rounded-sm whitespace-normal px-2 text-left break-words pointer-coarse:min-h-touch-target pointer-coarse:min-w-touch-target"
     >
       {pressed ? <Check aria-hidden="true" className="size-3" /> : null}
       <span>{citation.display}</span>

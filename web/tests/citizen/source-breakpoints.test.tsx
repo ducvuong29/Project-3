@@ -16,18 +16,19 @@ import { SOURCE_VIEWER } from "@/lib/strings";
 import { homeApi } from "./fixtures";
 import { mockViewport } from "../helpers/match-media";
 
-const { apiFetch, ask } = vi.hoisted(() => ({
+const { apiFetch, ask, router } = vi.hoisted(() => ({
   apiFetch: vi.fn(),
   ask: { current: null as unknown },
+  // Next.js returns one stable router instance. A fresh object per render made
+  // any effect that depends on useRouter callbacks re-run forever.
+  router: { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() },
 }));
 
 vi.mock("@/lib/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api")>();
   return { ...actual, apiFetch };
 });
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
-}));
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 vi.mock("@/lib/citizen/use-ask", () => ({ useAsk: () => ask.current }));
 
 const CITATION = {
@@ -54,6 +55,9 @@ const ARTICLE = {
 
 beforeEach(() => {
   apiFetch.mockReset();
+  router.push.mockReset();
+  router.replace.mockReset();
+  router.refresh.mockReset();
   apiFetch.mockImplementation(async (path: string) =>
     path.startsWith("/v1/articles/") ? ARTICLE : homeApi(path),
   );
@@ -107,15 +111,18 @@ async function openAt(width: number) {
   await user.click(chip);
   const dialog = container.querySelectorAll("dialog")[1] as HTMLDialogElement;
   await waitFor(() => expect(dialog).toHaveAttribute("open"));
-  return { viewport, chip, dialog };
+  return { viewport, chip, dialog, container };
 }
 
 describe("dialog and breakpoint changes", () => {
-  it("closes without moving focus when crossing 1024 (panel to sheet)", async () => {
+  it("keeps the dialog open when crossing 1024 (panel to sheet)", async () => {
     const { viewport, chip, dialog } = await openAt(1100);
     await screen.findByRole("region", { name: SOURCE_VIEWER.viewport });
     act(() => viewport.resize(900));
-    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    expect(dialog).toHaveAttribute("open");
+    expect(
+      within(dialog).getByRole("region", { name: SOURCE_VIEWER.viewport }),
+    ).toBeInTheDocument();
     expect(document.activeElement).not.toBe(chip);
   });
 
@@ -134,6 +141,30 @@ describe("dialog and breakpoint changes", () => {
       screen.getByRole("heading", { name: "Điều 81. Tiêu đề" }),
     );
     expect(chip).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("reopens the dialog when crossing back below 1280 with the source still open", async () => {
+    const viewport = mockViewport(1300);
+    const user = userEvent.setup();
+    const { container } = render(<CitizenHome signedIn forbidden={false} />);
+    const chip = await screen.findByRole("button", { name: /Mở nguồn\.$/ });
+    await user.click(chip);
+    await screen.findByRole("complementary", {
+      name: SOURCE_VIEWER.regionLabel,
+    });
+    const dialog = container.querySelectorAll("dialog")[1] as HTMLDialogElement;
+    expect(dialog).not.toHaveAttribute("open");
+
+    act(() => viewport.resize(1100));
+    await waitFor(() => expect(dialog).toHaveAttribute("open"));
+    expect(
+      screen.queryByRole("complementary", {
+        name: SOURCE_VIEWER.regionLabel,
+      }),
+    ).toBeNull();
+    expect(
+      within(dialog).getByRole("region", { name: SOURCE_VIEWER.viewport }),
+    ).toBeInTheDocument();
   });
 
   it("returns focus to the chip on a user dismissal", async () => {
@@ -172,5 +203,36 @@ describe("source column on demand", () => {
     ).toBeNull();
     expect(chip).toHaveFocus();
     expect(chip).not.toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("re-selecting the same chip scrolls the cited passage back into view", async () => {
+    const scrollTo = vi.fn();
+    const original = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "scrollTo",
+    );
+    Object.defineProperty(HTMLElement.prototype, "scrollTo", {
+      configurable: true,
+      writable: true,
+      value: scrollTo,
+    });
+    try {
+      mockViewport(1300);
+      const user = userEvent.setup();
+      render(<CitizenHome signedIn forbidden={false} />);
+      const chip = await screen.findByRole("button", { name: /Mở nguồn\.$/ });
+      await user.click(chip);
+      await screen.findByRole("region", { name: SOURCE_VIEWER.viewport });
+      await waitFor(() => expect(scrollTo).toHaveBeenCalled());
+      scrollTo.mockClear();
+      await user.click(chip);
+      await waitFor(() => expect(scrollTo).toHaveBeenCalled());
+    } finally {
+      if (original) {
+        Object.defineProperty(HTMLElement.prototype, "scrollTo", original);
+      } else {
+        delete (HTMLElement.prototype as { scrollTo?: unknown }).scrollTo;
+      }
+    }
   });
 });

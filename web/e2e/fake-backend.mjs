@@ -190,6 +190,7 @@ function makeDocuments() {
       uploaded_at: "2026-10-28T01:15:00Z",
       pages_unindexed: 0,
       latest_job_id: jobId(900),
+      latest_job_status: "running",
       search_check: null,
     },
     {
@@ -205,6 +206,7 @@ function makeDocuments() {
       uploaded_at: "2026-10-27T18:30:00Z",
       pages_unindexed: 2,
       latest_job_id: null,
+      latest_job_status: null,
       search_check: {
         summary_hits: 2,
         summary_total: 2,
@@ -225,6 +227,7 @@ function makeDocuments() {
       uploaded_at: "2026-10-26T03:00:00Z",
       pages_unindexed: 0,
       latest_job_id: null,
+      latest_job_status: null,
       search_check: {
         summary_hits: 0,
         summary_total: 2,
@@ -245,6 +248,7 @@ function makeDocuments() {
       uploaded_at: "2026-10-25T10:00:00Z",
       pages_unindexed: 0,
       latest_job_id: null,
+      latest_job_status: null,
       search_check: null,
     },
   ];
@@ -458,7 +462,7 @@ const server = createServer(async (req, res) => {
   );
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "authorization, apikey, accept, content-type, x-client-info, range",
+    "authorization, apikey, accept, content-type, x-client-info, range, x-supabase-api-version",
   );
   res.setHeader("Vary", "Origin");
 
@@ -668,7 +672,12 @@ const server = createServer(async (req, res) => {
       if (scenario === "job-running") {
         documents = documents.map((doc) =>
           doc.doc_id === id
-            ? { ...doc, status: "processing", latest_job_id: jobId(901) }
+            ? {
+                ...doc,
+                status: "processing",
+                latest_job_id: jobId(901),
+                latest_job_status: "running",
+              }
             : doc,
         );
         return send(res, 409, {

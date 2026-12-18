@@ -8,15 +8,18 @@ import { CITIZEN_DOMAINS, CITIZEN_HEADER } from "@/lib/strings";
 
 import { DOMAINS } from "./fixtures";
 
-const { apiFetch } = vi.hoisted(() => ({ apiFetch: vi.fn() }));
+const { apiFetch, router } = vi.hoisted(() => ({
+  apiFetch: vi.fn(),
+  router: { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() },
+}));
 
 vi.mock("@/lib/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api")>();
   return { ...actual, apiFetch };
 });
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
-}));
+// One stable router object: a fresh one per render would re-run effects that
+// depend on it (src: use-conversation-list's load callback).
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 beforeEach(() => {
   apiFetch.mockReset();

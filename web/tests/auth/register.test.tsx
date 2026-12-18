@@ -1,23 +1,26 @@
 // @vitest-environment jsdom
 import { AuthRetryableFetchError } from "@supabase/supabase-js";
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { RegisterForm } from "@/app/auth/register/register-form";
 import { REGISTER_ERRORS } from "@/lib/auth/strings";
 
-const { signUp, push, getSupabase } = vi.hoisted(() => {
+const { signUp, getClaims, push, replace, getSupabase } = vi.hoisted(() => {
   const signUp = vi.fn();
+  const getClaims = vi.fn();
   return {
     signUp,
+    getClaims,
     push: vi.fn(),
-    getSupabase: vi.fn(() => ({ auth: { signUp } })),
+    replace: vi.fn(),
+    getSupabase: vi.fn(() => ({ auth: { signUp, getClaims } })),
   };
 });
 
 vi.mock("@/lib/supabase/client", () => ({ getSupabase }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push, replace }) }));
 
 const field = (name: RegExp) => screen.getByLabelText(name);
 const submit = () => screen.getByRole("button", { name: "Tạo tài khoản" });
@@ -35,19 +38,24 @@ async function fill(
 
 beforeEach(() => {
   signUp.mockReset();
+  getClaims.mockReset();
   push.mockReset();
-  getSupabase.mockImplementation(() => ({ auth: { signUp } }));
+  replace.mockReset();
+  getSupabase.mockImplementation(() => ({ auth: { signUp, getClaims } }));
   window.sessionStorage.clear();
 });
 
 describe("G1 render", () => {
   it("shows brand, heading, labelled fields, toggle, button, link and no disclaimer", () => {
     render(<RegisterForm />);
-    expect(screen.getByRole("link", { name: "Căn Cứ" })).toHaveAttribute("href", "/");
+    expect(
+      screen.getByRole("link", { name: "Căn Cứ, về trang hỏi đáp" }),
+    ).toHaveAttribute("href", "/");
     expect(screen.getByRole("heading", { level: 1, name: "Đăng ký" })).toBeInTheDocument();
     expect(screen.getByText("Tạo tài khoản để lưu lịch sử và hỏi tiếp.")).toBeInTheDocument();
 
     const email = field(/^Email \(bắt buộc\)$/);
+    expect(email).toHaveFocus();
     expect(email).toHaveAttribute("type", "email");
     expect(email).toHaveAttribute("inputmode", "email");
     expect(email).toHaveAttribute("autocomplete", "email");
@@ -107,6 +115,30 @@ describe("G1 behaviour", () => {
     });
     expect(window.sessionStorage.getItem("auth.pendingEmail")).toBe("lan@mail.vn");
     expect(push).toHaveBeenCalledWith("/auth/verify-email");
+  });
+
+  it("with a session (confirmation off): mark the landing focus and replace there", async () => {
+    signUp.mockResolvedValue({
+      data: { user: { identities: [{}] }, session: { access_token: "t" } },
+      error: null,
+    });
+    getClaims.mockResolvedValue({
+      data: { claims: { sub: "u1", app_metadata: { user_role: "editor" } } },
+      error: null,
+    });
+    window.sessionStorage.setItem(
+      "auth.draft",
+      JSON.stringify({ question: "Q", domain: null, returnTo: "/conversation/42" }),
+    );
+    const user = userEvent.setup();
+    render(<RegisterForm />);
+    await fill(user, "lan@mail.vn", "12345678", "12345678");
+    await user.click(submit());
+    await act(async () => {});
+    // A held draft wins over the role landing.
+    expect(replace).toHaveBeenCalledWith("/conversation/42");
+    expect(window.sessionStorage.getItem("auth.focusLanding")).toBe("1");
+    expect(push).not.toHaveBeenCalled();
   });
 
   it("Existing email: DOM and push identical to a new email", async () => {

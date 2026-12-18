@@ -192,7 +192,7 @@ test("the rail opens an older conversation without asking, and back returns", as
   await signInAs(context, "user");
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`/?c=${STORED}`);
-  const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
+  const nav = page.getByRole("navigation", { name: "Lịch sử trò chuyện" });
   await expect(nav.getByRole("link", { name: /Nghỉ việc cần báo trước/ })).toHaveAttribute(
     "aria-current",
     "page",
@@ -242,7 +242,7 @@ test("a new conversation appears at the top of the rail after its first answer",
   await signInAs(context, "user");
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
+  const nav = page.getByRole("navigation", { name: "Lịch sử trò chuyện" });
   await expect(nav.getByRole("link")).toHaveCount(1);
   await ask(page);
   await expect(nav.getByRole("link")).toHaveCount(2);
@@ -259,7 +259,7 @@ test("deleting the open conversation from the rail leaves it", async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(`/?c=${STORED}`);
   await expect(page.getByRole("article")).toBeVisible();
-  const nav = page.getByRole("navigation", { name: "Lịch sử hội thoại" });
+  const nav = page.getByRole("navigation", { name: "Lịch sử trò chuyện" });
   await nav.getByRole("button", { name: /Tùy chọn cho cuộc trò chuyện Nghỉ việc/ }).click();
   await page.getByRole("menuitem", { name: "Xóa cuộc trò chuyện" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Xóa cuộc trò chuyện" }).click();
@@ -277,11 +277,11 @@ test("below 1024px the history is a drawer that closes on selection", async ({
   await signInAs(context, "user");
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
-  await expect(page.getByRole("navigation", { name: "Lịch sử hội thoại" })).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Lịch sử trò chuyện" })).toHaveCount(0);
 
-  const open = page.getByRole("button", { name: "Mở lịch sử hội thoại" });
+  const open = page.getByRole("button", { name: "Mở lịch sử trò chuyện" });
   await open.click();
-  const drawer = page.getByRole("dialog", { name: "Lịch sử hội thoại" });
+  const drawer = page.getByRole("dialog", { name: "Lịch sử trò chuyện" });
   await expect(drawer).toBeVisible();
   await expectNoSeriousAxe(page);
   await page.keyboard.press("Escape");

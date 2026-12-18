@@ -437,3 +437,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-4-6b-test-report-confirmatory-run.md`
   summary: Add a DB-backed test (CI `integration` job) for `PgStore.shadow_verdicts` (LEFT JOIN, `COLLATE "C"` order, NULL for a missing `pipeline_log` row).
   evidence: Code review 4.6b VG: only a fake store exercises the export; the 2026-11-21 byte check was a manual run on the local stack.
+
+- source_spec: none
+  summary: Story 4.7b — optional read-only `/eval` admin dashboard F (UX-DR18): 5 columns, empty/loading/error states, stacked cards <1024px, GET-only route inventory, server-side read under RLS, sidebar item "Kiểm tra tự động" only when shipped.
+  evidence: Split from Story 4.7 on 2026-12-09 (owner choice); independently shippable from 4.7a demo readiness, and optional per UX-DR18 (never blocks Epic 4). Capacity ACs of 4.7 were already delivered by Story 2.10. Owner 2026-12-17: not planned for Project 3 (won't do unless reopened).

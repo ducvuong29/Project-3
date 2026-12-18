@@ -1,4 +1,7 @@
-import { AnswerStatusLine } from "@/components/citizen/answer-status-line";
+import {
+  AnswerStatusLine,
+  type StatusTone,
+} from "@/components/citizen/answer-status-line";
 import { ClaimText, type SourceBinding } from "@/components/citizen/claim-text";
 import { CorpusDisclosure } from "@/components/citizen/corpus-disclosure";
 import { ExceptionCallout } from "@/components/citizen/exception-callout";
@@ -15,9 +18,19 @@ import {
   isCountingGap,
   isNoteGap,
   statusLine,
+  type TrustVariant,
 } from "@/lib/citizen/answer";
 import type { AnswerData } from "@/lib/citizen/use-ask";
 import { ANSWER_CARD, CITIZEN_COMPOSER } from "@/lib/strings";
+
+// The status line's glyph follows the label tone; the text lives in the copy
+// registry and the icon is decorative, so the line never encodes meaning by
+// color alone.
+const STATUS_TONE: Record<TrustVariant, StatusTone> = {
+  fully: "ok",
+  partial: "warn",
+  refused: "refuse",
+};
 
 type AnswerCardProps = {
   turnId: number;
@@ -48,7 +61,9 @@ export function AnswerCard({
 
   return (
     <div className="flex flex-col gap-2">
-      {line ? <AnswerStatusLine text={line} /> : null}
+      {line ? (
+        <AnswerStatusLine tone={STATUS_TONE[variant]} text={line} />
+      ) : null}
       <article
         aria-labelledby={headingId}
         className="overflow-hidden rounded-2xl border border-border bg-surface"
@@ -60,7 +75,7 @@ export function AnswerCard({
           headingId={headingId}
           onHelp={onHelp}
         />
-        <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-col gap-5 p-4 sm:p-6">
           {variant === "partial" && final.interpretation ? (
             <InterpretationBox interpretation={final.interpretation} />
           ) : null}
@@ -121,7 +136,7 @@ export function AnswerCard({
             <CorpusDisclosure documents={documents} />
           ) : null}
         </div>
-        <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-4 py-3 text-caption text-muted-foreground">
+        <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-surface-muted border-t border-border px-4 py-3 text-caption text-muted-foreground">
           <div className="flex min-w-0 flex-col gap-1">
             {replay ? <ReplayDate replay={replay} /> : null}
             <p>

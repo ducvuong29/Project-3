@@ -70,6 +70,20 @@ describe("statusLine", () => {
       "Dựa trên 2 điều luật được trích",
     );
   });
+
+  it("excludes exception claims from the cited total", () => {
+    const exception = {
+      ...cited("c3", ["L3", "9"]),
+      kind: "exception",
+    } as AskEventClaim;
+    expect(citedArticleCount([...CLAIMS, exception])).toBe(3);
+    expect(statusLine(COUNTS, "fully", [...CLAIMS, exception])).toBe(
+      ANSWER_CARD.statusLine(3, 2),
+    );
+    expect(statusLine(COUNTS, "partial", [...CLAIMS, exception])).toBe(
+      ANSWER_CARD.statusLine(3, 2),
+    );
+  });
 });
 
 describe("groupRuns", () => {

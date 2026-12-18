@@ -77,7 +77,7 @@ context:
 
 - OQ1: New registry strings approved as drafted: `invalid_question` "Câu hỏi cần có từ 1 đến 4.000 ký tự."; `eval_mode_unavailable` "Chế độ đánh giá chưa khả dụng.".
 - OQ2 A: `final.interpretation` is sent only when the question has ≥2 Parts: `intro` = "Hiểu câu hỏi là:" (UX-DR14 registry string), `items` = the Part texts in order. Otherwise it is null.
-- OQ3 A: `final.documents_searched` lists the distinct Documents in the final context (what the generator and checker read), in rank order, using the `citations.py` short name (e.g. "Luật HNGĐ 2014").
+- OQ3 A: `final.documents_searched` lists the distinct Documents of the retrieved pool, in rank order, using the `citations.py` short name (e.g. "Luật HNGĐ 2014"). (Amended 2026-12-12, owner-approved after manual QA: the refused status line counts the pool — `segments_retrieved`/`docs_retrieved` — so the corpus disclosure must list the same documents instead of only the final context; regression test in `api/tests/test_pipeline.py::test_documents_searched_covers_the_whole_retrieved_pool`.)
 - Split: the story is split into 3.9a (this spec) and 3.9b (`pipeline_log`, `conversation_id` + `conversation_busy` lock, disconnect and log-failure terminals).
 
 </frozen-after-approval>

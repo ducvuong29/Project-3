@@ -626,9 +626,10 @@ Two Baseline Arms, outside the cumulative ladder like B0, test whether the hones
 - **NFR-5 Reproducibility:** every reported number can be regenerated from its logged run record, including its code commit and corpus version.
 - **NFR-6 Model portability:** every model provider sits behind an adapter, so the generator can be swapped by configuration alone.
 - **NFR-7 Demo availability:**
-  - Before every demo, wake the Supabase project (the free tier auto-pauses after 7 idle days), check that the Qdrant Cloud cluster is active (it is suspended after 1 week of inactivity and deleted after 4 weeks), and set Cloud Run min-instances=1.
-  - A recorded demo and a local snapshot are kept as fallbacks.
-  - The demo is rehearsed 24 h before.
+  - The demo runs on localhost (API and web on the demo machine) against the Supabase `dev` project and the existing Qdrant Cloud `dev__` collections (owner 2026-12-17); no Cloud Run, min-instances or GCP setup is needed for it.
+  - Before every demo, run the pass/fail readiness checklist (`scripts/wake_services.py`): it wakes and checks Supabase, Qdrant and the local API, one PASS/FAIL line each. If Qdrant is suspended (after 1 week of inactivity; deleted after 4 weeks), the owner resumes the cluster in the console; `--recover` then checks sync and rebuilds the same collections from Supabase if needed.
+  - A local snapshot (metadata dump, Storage PDFs, `corpus/manifest.csv`, checksums) is the fallback, proven by a restore drill on the local Supabase stack; a recorded demo is not required.
+  - The demo is rehearsed 24 h before: the checklist is re-run, every line PASS, the timestamped report kept.
 - **NFR-8 Rebuildable index:** the Qdrant index can be rebuilt from Supabase at any time without re-embedding.
   - A rebuild script and a sync-check script are required. After a rebuild, the sync check reports no difference between Supabase Chunks and index points.
   - All search goes through one `SearchIndex` interface, so pgvector can serve as a fallback (addendum §A).

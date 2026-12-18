@@ -125,6 +125,11 @@ describe("chipAccessibleName", () => {
     );
     expect(result).toBe("Điều 81 k2, Luật. Hết hiệu lực. Mở nguồn.");
   });
+  it("puts the expired badge before the suffix in the display fallback", () => {
+    expect(
+      chipAccessibleName({ ...base, display_accessible: null }, true),
+    ).toBe("Điều 81 k2 · Luật HNGĐ 2014. Hết hiệu lực. Mở nguồn.");
+  });
 });
 
 describe("useSourceLayout", () => {

@@ -27,7 +27,7 @@ export const VERIFY = {
   metaTitle: "Kiểm tra email",
   sent: (email: string) => `Chúng tôi đã gửi link xác nhận đến ${email}.`,
   instruction: "Mở link trong email để hoàn tất đăng ký.",
-  resend: "Gửi lại link",
+  resend: "Gửi lại email",
   resendIn: (seconds: number) => `Gửi lại sau ${seconds}s`,
   statusStart: "Gửi lại sau 60s",
   status30: "Gửi lại sau 30s",
@@ -49,20 +49,35 @@ export const LOGIN = {
   registerLink: "Đăng ký",
   passwordRequired: "Nhập mật khẩu.",
   confirmed: "Email đã được xác nhận.",
-  returnTo: "Đăng nhập để tiếp tục câu hỏi của bạn.",
   passwordReset: "Đã đặt mật khẩu mới. Đăng nhập để tiếp tục.",
+} as const;
+
+// The question held in sessionStorage while the visitor signs in (auth.draft),
+// previewed on G3: it is restored on the citizen home, never sent by the form.
+export const DRAFT_PREVIEW = {
+  heading: "Câu hỏi đang giữ",
+  allDomains: "Tất cả",
+  domain: (label: string) => `Lĩnh vực: ${label}`,
+  restoreNote: "Câu hỏi sẽ được điền lại sau khi đăng nhập và không tự gửi.",
+  discard: "Bỏ câu hỏi đã giữ",
+  discarded: "Đã bỏ câu hỏi đã giữ.",
+} as const;
+
+// Brand link above every auth card: the accessible name says where it goes.
+export const AUTH_CARD = {
+  returnToQa: (brand: string) => `${brand}, về trang hỏi đáp`,
 } as const;
 
 // Expired or used reset link (G3 and G5): the alert text and its action to G4.
 export const RESET_LINK = {
-  message: "Link đã hết hạn, yêu cầu link mới",
+  message: "Link đặt lại mật khẩu đã hết hạn hoặc đã được dùng. Gửi link mới để tiếp tục.",
   action: "Gửi link mới",
 } as const;
 
 export const LOGIN_ALERTS = {
   credentials: "Email hoặc mật khẩu không đúng",
-  unconfirmed: "Email chưa được xác nhận, gửi lại link?",
-  confirmLink: "Link xác nhận đã hết hạn hoặc đã được dùng. Gửi lại link?",
+  unconfirmed: "Email chưa được xác nhận. Gửi lại link để nhận email mới.",
+  confirmLink: "Link xác nhận đã hết hạn hoặc đã được dùng. Gửi lại link để nhận email mới.",
   expired: "Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục.",
   resetLink: RESET_LINK.message,
   network: REGISTER_ERRORS.network,
@@ -87,6 +102,7 @@ export const RESET = {
   password: "Mật khẩu mới",
   passwordHint: "Ít nhất 8 ký tự.",
   submit: "Đặt mật khẩu mới",
+  toLogin: "Về trang đăng nhập",
 } as const;
 
 export const RESET_ERRORS = {

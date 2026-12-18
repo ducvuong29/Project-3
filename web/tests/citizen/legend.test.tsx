@@ -24,6 +24,31 @@ beforeEach(() => {
   window.sessionStorage.clear();
 });
 
+describe("empty-state legend", () => {
+  it("shows the compact three-row legend without expanding anything", () => {
+    const { container } = render(
+      <CitizenHome signedIn={false} forbidden={false} />,
+    );
+    const legend = container.querySelector(
+      'section[aria-labelledby="trust-legend-heading"]',
+    ) as HTMLElement;
+    expect(legend).not.toBeNull();
+    expect(
+      within(legend).getByRole("heading", { name: TRUST_LEGEND.heading }),
+    ).toBeInTheDocument();
+    // Persistent, not a disclosure: all three rows are present at rest.
+    expect(legend.querySelector("details")).toBeNull();
+    const rows = within(legend).getAllByRole("listitem");
+    expect(rows).toHaveLength(TRUST_LEGEND.rows.length);
+    for (const row of TRUST_LEGEND.rows) {
+      expect(within(legend).getByText(row.label)).toBeInTheDocument();
+      expect(
+        within(legend).getByText(row.text, { exact: false }),
+      ).toBeInTheDocument();
+    }
+  });
+});
+
 describe("help legend dialog", () => {
   it("opens the static legend from ? and closes again", async () => {
     const user = userEvent.setup();

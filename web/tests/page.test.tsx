@@ -2,17 +2,24 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import HomePage from "@/app/page";
-import { ADMIN_PAGES, CITIZEN_COMPOSER, CITIZEN_HOME } from "@/lib/strings";
+import { ROUTES } from "@/lib/auth/strings";
+import {
+  ADMIN_PAGES,
+  CITIZEN_COMPOSER,
+  CITIZEN_HEADER,
+  CITIZEN_HOME,
+} from "@/lib/strings";
 
-const { getServerSupabase } = vi.hoisted(() => ({
+const { getServerSupabase, router } = vi.hoisted(() => ({
   getServerSupabase: vi.fn(),
+  router: { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() },
 }));
 
 vi.mock("@/lib/supabase/server", () => ({ getServerSupabase }));
 
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
-}));
+// One stable router object: a fresh one per render would re-run effects that
+// depend on it (src: use-conversation-list's load callback).
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 beforeEach(() => {
   getServerSupabase.mockReset();
@@ -39,21 +46,27 @@ describe("home page", () => {
     });
     const html = await renderHome();
     expect(html).toContain('id="citizen-question"');
-    expect(html).not.toContain(CITIZEN_COMPOSER.guestEntry);
+    // The account menu replaces the guest sign-in link.
+    expect(html).not.toContain(`href="${ROUTES.login}"`);
+    expect(html).not.toContain(CITIZEN_COMPOSER.guestHint);
   });
 
   it("falls back to the guest shell when the auth check throws", async () => {
     getServerSupabase.mockRejectedValue(new Error("offline"));
     const html = await renderHome();
-    expect(html).toContain(CITIZEN_COMPOSER.guestEntry);
-    expect(html).not.toContain('id="citizen-question"');
+    // Guests get the real composer and the deferred-auth send control.
+    expect(html).toContain('id="citizen-question"');
+    expect(html).toContain(CITIZEN_COMPOSER.sendGuestLabel);
+    expect(html).toContain(CITIZEN_COMPOSER.guestHint);
+    expect(html).toContain(`href="${ROUTES.login}"`);
+    expect(html).toContain(CITIZEN_HEADER.signIn);
   });
 
-  it("without notice there is no alert or focus target", async () => {
+  it("without notice there is no alert; the heading is a focus target", async () => {
     const html = await renderHome();
     expect(html).not.toContain('role="alert"');
-    // main is the skip-link target; only the h1 would be a focus target.
-    expect(html).not.toMatch(/<h1[^>]*tabindex/);
+    // The empty-state h1 takes focus after the post-login landing.
+    expect(html).toMatch(/<h1[^>]*tabindex="-1"/);
   });
 
   it("notice=forbidden renders the alert and focuses the h1", async () => {

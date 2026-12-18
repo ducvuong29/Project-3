@@ -7,15 +7,18 @@ import { CITIZEN_DOMAINS, CITIZEN_HEADER } from "@/lib/strings";
 
 import { DOMAINS, homeApi } from "./fixtures";
 
-const { apiFetch } = vi.hoisted(() => ({ apiFetch: vi.fn() }));
+const { apiFetch, router } = vi.hoisted(() => ({
+  apiFetch: vi.fn(),
+  router: { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() },
+}));
 
 vi.mock("@/lib/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api")>();
   return { ...actual, apiFetch };
 });
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
-}));
+// One stable router object: a fresh one per render would re-run effects that
+// depend on it (src: use-conversation-list's load callback).
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 beforeEach(() => {
   apiFetch.mockReset();
@@ -43,6 +46,18 @@ describe("citizen header", () => {
     ).toBeNull();
   });
 
+  it("gives guests a touch-sized sign-in link in a reading-width bar", async () => {
+    render(<CitizenHome signedIn={false} forbidden={false} />);
+    await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel });
+
+    const signIn = screen.getByRole("link", { name: CITIZEN_HEADER.signIn });
+    expect(signIn).toHaveAttribute("href", "/auth/login");
+    expect(signIn).toHaveClass("min-h-touch-target");
+    const frame = screen.getByRole("banner").firstElementChild;
+    expect(frame).toHaveClass("max-w-reading");
+    expect(frame).not.toHaveClass("max-w-content");
+  });
+
   it("shows the avatar only when signed in", async () => {
     render(<CitizenHome signedIn forbidden={false} />);
     await screen.findByRole("group", { name: CITIZEN_DOMAINS.groupLabel });
@@ -53,5 +68,11 @@ describe("citizen header", () => {
     expect(avatar).toHaveClass("size-touch-target");
     expect(avatar).toHaveClass("min-h-touch-target");
     expect(avatar).toHaveClass("min-w-touch-target");
+    expect(
+      screen.queryByRole("link", { name: CITIZEN_HEADER.signIn }),
+    ).toBeNull();
+    expect(screen.getByRole("banner").firstElementChild).toHaveClass(
+      "min-[1024px]:max-w-content",
+    );
   });
 });

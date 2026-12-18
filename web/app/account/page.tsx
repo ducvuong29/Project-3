@@ -3,9 +3,10 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Toaster } from "sonner";
 
+import { AccountHeading } from "@/components/account/account-heading";
 import { ChangePasswordForm } from "@/components/account/change-password-form";
 import { HistorySection } from "@/components/account/history-section";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { SignOutButton } from "@/components/account/sign-out-button";
 import { Card } from "@/components/ui/card";
 import { ROUTES } from "@/lib/auth/strings";
 import { getServerSupabase } from "@/lib/supabase/server";
@@ -18,8 +19,9 @@ export const dynamic = "force-dynamic";
 
 // proxy.ts redirects guests first; this re-checks the session claims.
 export default async function AccountPage() {
+  const loginWithReturn = `${ROUTES.login}?next=${encodeURIComponent(ROUTES.account)}`;
   const supabase = await getServerSupabase();
-  if (!supabase) redirect(ROUTES.login);
+  if (!supabase) redirect(loginWithReturn);
 
   let claims: { email?: unknown } | null = null;
   try {
@@ -28,19 +30,19 @@ export default async function AccountPage() {
   } catch {
     claims = null;
   }
-  if (!claims) redirect(ROUTES.login);
+  if (!claims) redirect(loginWithReturn);
   const email = typeof claims.email === "string" ? claims.email : "";
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[640px] flex-col gap-4 p-4">
+    <main className="mx-auto flex min-h-dvh w-full max-w-reading flex-col gap-5 px-4 py-6 sm:py-10">
       <Link
         href={ROUTES.home}
         className="min-h-touch-target self-start py-2 text-body-sm underline underline-offset-4"
       >
         {ACCOUNT.back}
       </Link>
-      <h1 className="text-display">{ACCOUNT.title}</h1>
-      <Card data-testid="account-panel" className="gap-8 rounded-2xl border-border bg-surface p-6">
+      <AccountHeading>{ACCOUNT.title}</AccountHeading>
+      <Card data-testid="account-panel" className="gap-8 rounded-2xl border-border bg-surface p-5 sm:p-8">
         <section aria-labelledby="email-heading" className="flex flex-col gap-2">
           <h2 id="email-heading" className="text-body font-semibold">
             {ACCOUNT.emailHeading}

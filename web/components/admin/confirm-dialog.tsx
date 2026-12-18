@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ComponentProps } from "react";
+import type { RefObject } from "react";
 
-import { Button } from "@/components/ui/button";
+import { ConfirmDialog as SharedConfirmDialog } from "@/components/ui/confirm-dialog";
 
 type ConfirmDialogProps = {
   open: boolean;
@@ -10,13 +10,17 @@ type ConfirmDialogProps = {
   body: string;
   cancelLabel: string;
   confirmLabel: string;
-  confirmVariant?: ComponentProps<typeof Button>["variant"];
+  confirmVariant?: "destructive" | "default";
+  pending?: boolean;
   onCancel: () => void;
   onConfirm: () => void;
+  // Focus target when the dialog closes; the row's delete trigger is removed
+  // after a successful delete, so callers may point at another stable node.
+  returnFocus?: RefObject<HTMLElement | null>;
 };
 
-// Native <dialog> gives the focus trap and the top layer; showModal/close are
-// guarded because jsdom does not implement them.
+// Admin adapter over the one shared destructive confirmation. The path stays
+// so the component inventory and the upload/documents call sites stay stable.
 export function ConfirmDialog({
   open,
   title,
@@ -24,77 +28,25 @@ export function ConfirmDialog({
   cancelLabel,
   confirmLabel,
   confirmVariant,
+  pending = false,
   onCancel,
   onConfirm,
+  returnFocus,
 }: ConfirmDialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open) {
-      try {
-        dialog.showModal();
-      } catch {
-        dialog.setAttribute("open", "");
-      }
-      dialog.querySelector<HTMLButtonElement>("[data-autofocus]")?.focus();
-    } else {
-      try {
-        if (dialog.open) dialog.close();
-      } catch {
-        dialog.removeAttribute("open");
-      }
-    }
-  }, [open]);
-
   return (
-    <dialog
-      ref={ref}
-      aria-labelledby="confirm-title"
-      aria-describedby="confirm-body"
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-border-strong bg-surface p-6 text-foreground shadow-overlay backdrop:bg-scrim"
-      onCancel={(event) => {
-        event.preventDefault();
-        onCancel();
+    <SharedConfirmDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onCancel();
       }}
-      onClick={(event) => {
-        // The dialog element also receives clicks on its own padding; only a
-        // click outside its bounding box is a backdrop click.
-        const rect = event.currentTarget.getBoundingClientRect();
-        const outside =
-          event.clientX < rect.left ||
-          event.clientX > rect.right ||
-          event.clientY < rect.top ||
-          event.clientY > rect.bottom;
-        if (outside) onCancel();
-      }}
-    >
-      <h2 id="confirm-title" className="text-title">
-        {title}
-      </h2>
-      <p id="confirm-body" className="mt-2 text-body-sm text-muted-foreground">
-        {body}
-      </p>
-      <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-touch-target"
-          data-autofocus
-          onClick={onCancel}
-        >
-          {cancelLabel}
-        </Button>
-        <Button
-          type="button"
-          variant={confirmVariant}
-          className="min-h-touch-target"
-          onClick={onConfirm}
-        >
-          {confirmLabel}
-        </Button>
-      </div>
-    </dialog>
+      title={title}
+      body={body}
+      cancelLabel={cancelLabel}
+      actionLabel={confirmLabel}
+      confirmVariant={confirmVariant}
+      pending={pending}
+      onConfirm={onConfirm}
+      returnFocus={returnFocus}
+    />
   );
 }

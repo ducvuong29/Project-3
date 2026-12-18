@@ -1,3 +1,4 @@
+import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 import { BACKEND_ORIGIN } from "./admin-fixtures";
@@ -20,6 +21,17 @@ async function collectRequests(page: Page, route = "/"): Promise<string[]> {
   await page.goto(route, { waitUntil: "networkidle" });
   return urls;
 }
+
+test("auth entry pages keep their content inside accessible landmarks", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const route of ["/auth/login", "/auth/register", "/auth/forgot-password"]) {
+    await page.goto(route);
+    // The auth brand link's name states its destination ("Căn Cứ, về trang hỏi đáp").
+    await expect(page.getByRole("banner").getByRole("link", { name: /^Căn Cứ/ })).toBeVisible();
+    const result = await new AxeBuilder({ page }).withRules(["region"]).analyze();
+    expect(result.violations.map((issue) => issue.id), route).toEqual([]);
+  }
+});
 
 test("no request reaches Google Fonts", async ({ page }) => {
   const urls = await collectRequests(page);

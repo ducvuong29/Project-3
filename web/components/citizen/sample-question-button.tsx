@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 
 type SampleQuestionButtonProps = {
@@ -14,11 +16,12 @@ export function SampleQuestionButton({
   return (
     <Button
       type="button"
-      variant="outline"
-      className="h-auto min-h-12 w-full justify-start whitespace-normal px-4 py-3 text-left text-body font-normal"
+      variant="ghost"
+      className="group h-auto min-h-touch-target w-full justify-between gap-4 rounded-md px-1 py-2 text-left text-body-sm font-normal whitespace-normal"
       onClick={() => onSelect(question)}
     >
       {question}
+      <ArrowUpRight aria-hidden="true" className="shrink-0 text-subtle-foreground group-hover:text-primary" />
     </Button>
   );
 }

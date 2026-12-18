@@ -1,7 +1,24 @@
 import { apiFetch } from "@/lib/api";
-import type { ErrorCode, MessageItem, MessagePage } from "@/lib/api-types";
+import type {
+  ConversationSummary,
+  ErrorCode,
+  MessageItem,
+  MessagePage,
+} from "@/lib/api-types";
 import { trustVariant } from "@/lib/citizen/answer";
 import type { TurnDraft } from "@/lib/citizen/use-ask";
+import { TRUST_LEGEND } from "@/lib/strings";
+
+const STATUS_TONE = { fully: "ok", partial: "warn", refused: "refuse" } as const;
+
+// One label for the rail, the drawer and /account; null until an answer exists.
+export function historyStatusLabel(
+  status: ConversationSummary["last_answer_status"],
+): string | null {
+  if (!status) return null;
+  const tone = STATUS_TONE[status];
+  return TRUST_LEGEND.rows.find((row) => row.tone === tone)?.label ?? null;
+}
 
 // 50 messages a page (the API default); a conversation beyond the cap is
 // shown from its start with a note rather than fetched without bound.

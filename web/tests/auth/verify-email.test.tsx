@@ -71,7 +71,7 @@ describe("G2", () => {
     expect(status()).toHaveTextContent("Gửi lại sau 10s");
     await advance(10_000);
     expect(status()).toHaveTextContent("Có thể gửi lại");
-    expect(resendButton()).toHaveTextContent("Gửi lại link");
+    expect(resendButton()).toHaveTextContent("Gửi lại email");
     expect(resendButton()).not.toHaveAttribute("aria-disabled");
   });
 

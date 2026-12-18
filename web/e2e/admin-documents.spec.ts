@@ -61,8 +61,17 @@ test("the table renders its semantics, badges and header copy", async ({
   await expect(table.getByText("Hết hiệu lực")).toBeVisible();
   await expect(table.getByText("Chưa có hiệu lực")).toBeVisible();
   await expect(table.getByText("Sẵn sàng")).toHaveCount(2);
+  const search = page.getByRole("searchbox", { name: "Tìm văn bản" });
+  await search.fill("45/2019/qh14");
+  await expect(table.locator("tbody tr")).toHaveCount(1);
+  await search.fill("van ban khong khop");
+  await expect(page.getByRole("status").filter({ hasText: "Chưa thấy văn bản phù hợp" })).toBeVisible();
+  await page.getByRole("button", { name: "Xóa từ khóa" }).click();
+  await expect(search).toHaveValue("");
 
-  const processing = table.getByRole("link", { name: "Đang xử lý…" });
+  const processing = table.getByRole("link", {
+    name: "Xem tiến trình xử lý của Luật Trọng tài",
+  });
   await expect(processing).toHaveAttribute(
     "href",
     "/admin/upload?job=20000000-0000-4000-8000-000000000900",
@@ -72,7 +81,7 @@ test("the table renders its semantics, badges and header copy", async ({
   await expect(replacedRow.locator("td").nth(5)).toHaveText("");
 
   await expect(
-    table.getByText("Kiểm tra tìm kiếm: 2/2 đạt ✓ ổn định"),
+    table.getByText("Kiểm tra tìm kiếm: 2/2 đạt"),
   ).toBeVisible();
   await expect(
     table.getByText("Kiểm tra tìm kiếm: 0/2 cần kiểm tra"),
@@ -124,7 +133,7 @@ test("delete cancels without a request, then removes the row and toasts", async 
     if (req.method() === "DELETE") deleteRequests.push(req.url());
   });
 
-  const dialog = page.locator("dialog:modal");
+  const dialog = page.getByRole("alertdialog");
   await page.getByRole("button", { name: DELETE_DOC_1 }).click();
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveAccessibleName(DELETE_TITLE);
@@ -170,19 +179,22 @@ test("a 409 job_running refreshes, re-disables the row and alerts", async ({
     if (req.method() === "DELETE") deleteCalls += 1;
   });
 
-  const dialog = page.locator("dialog:modal");
+  const dialog = page.getByRole("alertdialog");
   await page.getByRole("button", { name: DELETE_DOC_1 }).click();
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Xóa văn bản" }).click();
 
-  await expect(
-    page
-      .getByRole("alert")
-      .filter({ hasText: "Văn bản đang được xử lý, chưa thể xóa." }),
-  ).toBeVisible();
-
   const row = page.locator(`tr#doc-${DOC_1}`);
-  await expect(row.getByRole("link", { name: "Đang xử lý…" })).toBeVisible();
+  await expect(
+    row.getByRole("alert").filter({
+      hasText: "Văn bản đang được xử lý, chưa thể xóa.",
+    }),
+  ).toBeVisible();
+  await expect(
+    row.getByRole("link", {
+      name: "Xem tiến trình xử lý của Bộ luật Lao động",
+    }),
+  ).toBeVisible();
   const button = page.getByRole("button", { name: DELETE_DOC_1 });
   await expect(button).toHaveAttribute("aria-disabled", "true");
   await expect(button).toHaveAttribute("aria-describedby", /.+/);
@@ -225,11 +237,13 @@ test("below 1024 the cards keep content, badges, the 44x44 target and the region
 
     await expect(region.getByText("Còn hiệu lực").first()).toBeVisible();
     await expect(
-      region.getByText("Kiểm tra tìm kiếm: 2/2 đạt ✓ ổn định"),
+      region.getByText("Kiểm tra tìm kiếm: 2/2 đạt"),
     ).toBeVisible();
 
     await expect(
-      region.getByRole("link", { name: "Đang xử lý…" }),
+      region.getByRole("link", {
+        name: "Xem tiến trình xử lý của Luật Trọng tài",
+      }),
     ).toHaveAttribute(
       "href",
       "/admin/upload?job=20000000-0000-4000-8000-000000000900",

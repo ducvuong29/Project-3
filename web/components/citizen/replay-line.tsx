@@ -24,7 +24,8 @@ export function ReplayDate({ replay }: { replay: AnswerReplay }) {
 }
 
 // Shown only when the corpus has moved on since the answer; it starts a new
-// turn and keeps the old answer.
+// turn and keeps the old answer. While another ask is in flight the thread's
+// handler announces CITIZEN_ASK.busy instead of starting a turn.
 export function ReaskButton({
   replay,
   reask,
@@ -37,7 +38,7 @@ export function ReaskButton({
     <Button
       type="button"
       variant="outline"
-      className="min-h-touch-target shrink-0"
+      className="min-h-touch-target min-w-touch-target shrink-0"
       onClick={() => reask.onReask(replay.question)}
     >
       {CITIZEN_HISTORY.reask}

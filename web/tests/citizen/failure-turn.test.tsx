@@ -40,9 +40,12 @@ vi.mock("@/lib/api", async (importOriginal) => {
     apiBase: () => "http://api.test",
   };
 });
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push, replace, refresh }),
-}));
+// Next returns a stable router; a fresh object each render would re-create the
+// history loader's callbacks and loop the signed-in tree.
+vi.mock("next/navigation", () => {
+  const router = { push, replace, refresh };
+  return { useRouter: () => router };
+});
 
 const REQUEST_ID = "11111111-1111-4111-8111-111111111111";
 const QUESTION = "Tôi muốn ly hôn thì cần làm gì?";

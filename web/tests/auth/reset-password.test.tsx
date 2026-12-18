@@ -9,6 +9,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ResetPasswordForm } from "@/app/auth/reset-password/reset-password-form";
+import { RESET_LINK } from "@/lib/auth/strings";
 
 const { getClaims, updateUser, signOut, getSupabase, replace, Missing } = vi.hoisted(() => {
   class Missing extends Error {}
@@ -33,7 +34,7 @@ vi.mock("next/navigation", () => ({
 const flush = () => act(async () => {});
 const pw = () => screen.getByLabelText(/^Mật khẩu mới/);
 const submit = () => screen.getByRole("button", { name: "Đặt mật khẩu mới" });
-const LINK_ALERT = "Link đã hết hạn, yêu cầu link mới";
+const LINK_ALERT = RESET_LINK.message;
 const CLAIMS = { data: { claims: { sub: "u1" } }, error: null };
 
 async function setup() {
@@ -61,11 +62,15 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe("G5 arrival", () => {
-  it("H1 only until the claims check settles", async () => {
+  it("H1 and the way back to login until the claims check settles", async () => {
     getClaims.mockReturnValue(new Promise(() => {}));
     render(<ResetPasswordForm />);
     await flush();
     expect(screen.getByRole("heading", { level: 1, name: "Đặt mật khẩu mới" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Về trang đăng nhập" })).toHaveAttribute(
+      "href",
+      "/auth/login",
+    );
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.queryByRole("alert")).toBeNull();
   });
@@ -83,6 +88,10 @@ describe("G5 arrival", () => {
     expect(document.querySelectorAll("input")).toHaveLength(1);
     expect(submit()).toHaveClass("w-full", "min-h-12");
     expect(document.querySelector("form")).toHaveAttribute("novalidate");
+    expect(screen.getByRole("link", { name: "Về trang đăng nhập" })).toHaveAttribute(
+      "href",
+      "/auth/login",
+    );
     const card = document.querySelector("main > div");
     expect(card).toHaveClass("w-full", "max-w-[420px]", "rounded-2xl", "border", "bg-surface", "p-6");
   });
@@ -98,6 +107,10 @@ describe("G5 arrival", () => {
     expect(link).toHaveAttribute("href", "/auth/forgot-password");
     expect(link).toHaveFocus();
     expect(screen.getByRole("alert")).toContainElement(link);
+    expect(screen.getByRole("link", { name: "Về trang đăng nhập" })).toHaveAttribute(
+      "href",
+      "/auth/login",
+    );
     expect(document.querySelector("input")).toBeNull();
   });
 

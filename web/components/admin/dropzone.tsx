@@ -25,6 +25,7 @@ export function Dropzone({
 }: DropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const [extraFiles, setExtraFiles] = useState(0);
 
   function pick(next: File | undefined) {
     if (next) onSelect(next);
@@ -34,6 +35,7 @@ export function Dropzone({
     const next = event.target.files?.[0];
     // Reset so choosing the same file again still fires a change event.
     event.target.value = "";
+    if (next) setExtraFiles(0);
     pick(next);
   }
 
@@ -41,16 +43,22 @@ export function Dropzone({
     event.preventDefault();
     setDragging(false);
     if (disabled) return;
+    setExtraFiles(Math.max(0, event.dataTransfer.files.length - 1));
     pick(event.dataTransfer.files?.[0]);
   }
 
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <div
+        data-dragging={dragging && !disabled ? "true" : undefined}
         className={cn(
           "rounded-2xl border-2 border-dashed border-border-strong bg-surface p-2 transition-colors hover:bg-primary-tint",
-          dragging && "bg-primary-tint",
+          dragging && !disabled && "border-primary bg-primary-tint",
         )}
+        onDragEnter={(event) => {
+          event.preventDefault();
+          if (!disabled) setDragging(true);
+        }}
         onDragOver={(event) => {
           event.preventDefault();
           if (!disabled) setDragging(true);
@@ -96,8 +104,11 @@ export function Dropzone({
           <Button
             type="button"
             variant="outline"
-            className="min-h-touch-target"
-            onClick={onClear}
+            className="min-h-touch-target min-w-touch-target"
+            onClick={() => {
+              setExtraFiles(0);
+              onClear();
+            }}
             disabled={disabled}
           >
             {UPLOAD.clearFile}
@@ -105,6 +116,9 @@ export function Dropzone({
         </div>
       ) : null}
 
+      {extraFiles > 0 && (file || error) ? (
+        <p role="status" className="text-body-sm text-muted-foreground">{UPLOAD.extraFiles(extraFiles)}</p>
+      ) : null}
       {error ? (
         <p
           role="alert"

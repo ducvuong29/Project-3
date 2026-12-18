@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CitizenHome } from "@/components/citizen/citizen-home";
+import { HistoryNav } from "@/components/citizen/history-nav";
 import type { ConversationSummary, MessageItem } from "@/lib/api-types";
 import { ApiEnvelopeError, ApiNetworkError } from "@/lib/api";
 import { messagesToDrafts } from "@/lib/citizen/history";
@@ -335,11 +336,11 @@ describe("history rail", () => {
     expect(within(rail()).getByText(ACCOUNT.privacy)).toBeInTheDocument();
   });
 
-  it("shows loading, then the empty state", async () => {
+  it("shows loading, then the invitation to start the first conversation", async () => {
     stubApi(bothConversations);
     renderHome();
     expect(within(rail()).getByText(ACCOUNT.loading)).toBeInTheDocument();
-    expect(await within(rail()).findByText(ACCOUNT.empty)).toBeInTheDocument();
+    expect(await within(rail()).findByText(CITIZEN_HISTORY.empty)).toBeInTheDocument();
   });
 
   it("shows an error with a retry that reloads the list", async () => {
@@ -366,11 +367,53 @@ describe("history rail", () => {
     stubApi(bothConversations, { items: many });
     renderHome();
     expect(await within(rail()).findAllByRole("link")).toHaveLength(20);
+    const search = within(rail()).getByRole("searchbox", { name: CITIZEN_HISTORY.searchTitles });
+    await userEvent.type(search, "cau hoi 24");
+    expect(within(rail()).getAllByRole("link")).toHaveLength(1);
+    expect(within(rail()).getByRole("link", { name: /Câu hỏi 24/ })).toBeVisible();
+    await userEvent.type(search, "x");
+    expect(within(rail()).getByRole("status")).toHaveTextContent(CITIZEN_HISTORY.matchCount(0));
+    await userEvent.click(
+      within(rail()).getByRole("button", { name: CITIZEN_HISTORY.clearSearch }),
+    );
+    expect(search).toHaveValue("");
+    expect(within(rail()).getAllByRole("link")).toHaveLength(20);
     await userEvent.click(
       within(rail()).getByRole("button", { name: CITIZEN_HISTORY.loadMore }),
     );
     expect(within(rail()).getAllByRole("link")).toHaveLength(25);
     expect(within(rail()).queryByRole("button", { name: CITIZEN_HISTORY.loadMore })).toBeNull();
+  });
+
+  it("shows search only when there are at least 8 conversations", async () => {
+    const few = Array.from({ length: 7 }, (_, index) =>
+      summary(
+        `00000000-0000-4000-8000-${String(index + 200).padStart(12, "0")}`,
+        `Câu hỏi ${index}`,
+      ),
+    );
+    stubApi(bothConversations, { items: few });
+    renderHome();
+    expect(await within(rail()).findAllByRole("link")).toHaveLength(7);
+    expect(within(rail()).queryByRole("searchbox")).toBeNull();
+  });
+
+  it("sends an expired session to login with the current URL as next", async () => {
+    apiFetch.mockImplementation(async (path: string) => {
+      if (path.startsWith("/v1/domains")) return DOMAINS;
+      if (path === "/v1/conversations") {
+        throw new ApiEnvelopeError(401, "unauthorized", "Hết hạn.");
+      }
+      return { items: [USER, ANSWER], has_more: false, next_cursor: null };
+    });
+    renderHome();
+    await waitFor(() =>
+      expect(push).toHaveBeenCalledWith(
+        `/auth/login?reason=expired&next=${encodeURIComponent(
+          `/?c=${CONVERSATION}`,
+        )}`,
+      ),
+    );
   });
 
   it("opens another conversation from stored messages without asking, and updates the URL", async () => {
@@ -418,7 +461,9 @@ describe("history rail", () => {
     await userEvent.click(
       await screen.findByRole("menuitem", { name: CITIZEN_HISTORY.deleteItem }),
     );
-    const dialog = await screen.findByRole("alertdialog");
+    const dialog = await screen.findByRole("alertdialog", {
+      name: ACCOUNT.deleteOneTitle("Nghỉ việc cần báo trước"),
+    });
     await userEvent.click(
       within(dialog).getByRole("button", { name: ACCOUNT.deleteOneConfirm }),
     );
@@ -442,5 +487,37 @@ describe("history rail", () => {
     render(<CitizenHome signedIn={false} forbidden={false} />);
     await waitFor(() => expect(apiFetch).toHaveBeenCalled());
     expect(screen.queryByRole("navigation", { name: CITIZEN_HISTORY.railLabel })).toBeNull();
+  });
+});
+
+describe("busy history", () => {
+  it("blocks switching and exposes the reason while an answer streams", async () => {
+    const onSelect = vi.fn();
+    const onNew = vi.fn();
+    render(
+      <HistoryNav
+        list={{ status: "ready", items: LIST.items }}
+        activeId={CONVERSATION}
+        onSelect={onSelect}
+        onNew={onNew}
+        onRetry={() => {}}
+        onDelete={async () => {}}
+        onDeleted={() => {}}
+        busy
+      />,
+    );
+
+    const newButton = screen.getByRole("button", {
+      name: CITIZEN_HISTORY.newConversation,
+    });
+    expect(newButton).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(newButton);
+    expect(onNew).not.toHaveBeenCalled();
+
+    const link = screen.getByRole("link", { name: /Đăng ký kết hôn/ });
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(link).toHaveAccessibleDescription(CITIZEN_ASK.busy);
+    await userEvent.click(link);
+    expect(onSelect).not.toHaveBeenCalled();
   });
 });

@@ -10,7 +10,7 @@ export function SourceColumn({
   onClose,
 }: {
   citation: Citation;
-  // Bumps on every chip click so re-selecting the same chip scrolls to top.
+  // Re-selecting the chip returns the reading pane to its cited passage.
   selection?: number;
   onClose: () => void;
 }) {
@@ -20,9 +20,9 @@ export function SourceColumn({
       onKeyDown={(event) => {
         if (event.key === "Escape") onClose();
       }}
-      className="min-[1280px]:flex"
+      className="min-w-0 min-[1280px]:flex"
     >
-      <div className="sticky top-0 flex h-full max-h-[calc(100svh-var(--header-h))] min-h-0 w-full flex-col py-6">
+      <div className="sticky top-0 flex h-[calc(100dvh-var(--header-h))] min-h-0 w-full min-w-0 flex-col overflow-x-hidden py-6">
         <SourceViewer
           citation={citation}
           selection={selection}

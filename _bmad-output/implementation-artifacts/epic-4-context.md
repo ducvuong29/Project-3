@@ -15,7 +15,7 @@ Give the Operator (the thesis author) a harness that runs any evaluation questio
 - Story 4.4d: V6 Preset, `prod` -> V6, Shadow Checker
 - Story 4.5: Blind Grading Tool & Agreement
 - Story 4.6: Confirmatory Test Run
-- Story 4.7: Week-6 Capacity, Demo Readiness & Optional Eval Dashboard
+- Story 4.7: Week-6 Capacity, Demo Readiness & Optional Eval Dashboard (current focus: 4.7a demo readiness, NFR-7)
 
 ## Requirements & Constraints
 
@@ -32,7 +32,9 @@ Give the Operator (the thesis author) a harness that runs any evaluation questio
 - Parse failures are never counted as "unsupported"; they are listed apart from SM-1/SM-2/SM-C1 and the rate is reported per run.
 - Cost: about 27-33 USD optimized (60-75 unoptimized). Batch APIs only for judge/RAGAS calls; RAGAS only at milestones with a model different from the Grounding Check model. Cadence: retrieval-only on every change, LLM smoke on generation/prompt changes, full Dev at comparison points, Test once.
 - Latency: p50/p95 over >= 30 sequential requests per arm on the deployed backend, stage cache off; cold start separate; failed/degraded excluded. Production now has no checker call per answer.
-- Demo availability: wake Supabase, check Qdrant, Cloud Run min-instances=1, recorded demo plus local snapshot, rehearsal 24 h before; capacity re-measured at week 6.
+- Demo availability (NFR-7, Story 4.7a focus): before every demo, wake the Supabase project (free tier auto-pauses after 7 idle days), confirm the Qdrant Cloud cluster is active (suspended after 1 week idle, deleted after 4 weeks), and set Cloud Run `min-instances=1`. Fallbacks are a recorded demo and a local snapshot. The whole checklist is rehearsed 24 h before the demo (T-24h): every item PASS, timestamp saved, any FAIL fixed and rerun. Demo rehearsal is never cut.
+- Rebuildable index (NFR-8) underpins recovery: Qdrant can be rebuilt from Supabase at any time without re-embedding; after a rebuild the sync check must report zero differences between Supabase Chunks and index points.
+- Capacity (NFR-4) is re-measured at week 6 on the 49-Document corpus (moved here from the old Story 2.10): Supabase DB total for chunks, chunk_terms and vocab against 500 MB, Qdrant RAM/disk and per-collection point counts matching Supabase, no leftover `tmp__*` collections, report with PASS/FAIL, headroom and provenance.
 - Slip order: RAGAS/calibration volume is slip #7; B_thr/B_prompt baselines slip #8 (only after 1-7); Eval dashboard optional. Freeze gate, Eval Mode, 4.4d and demo rehearsal are never cut.
 
 ## Technical Decisions
@@ -48,6 +50,15 @@ Give the Operator (the thesis author) a harness that runs any evaluation questio
 - Eval Mode (248 ALQAC true/false and multiple-choice items) changes only input framing and adds `final.eval.choice`; contract changes regenerate `openapi.json` and `web/lib/api-types.ts` in the same PR.
 - Models sit behind adapters (NFR-6); the judge model id and rubric hash are logged per verdict. Existing tooling is promoted into `eval/tools/`, not forked. Layout: `eval/` with runner.py, metrics.py, cost_latency.py, latency.py, prices.yaml, grading/, questions/, runs/.
 - Production UI/backend strings change (4.4d): progress step 2 becomes "Dang soan cau tra loi"; status line "Dua tren N dieu luat duoc trich"; the checked-claims wording is gone and a scope note states that the check mark means cited text was found, not that the legal conclusion is guaranteed (exact Vietnamese wording lives in the story, `web/lib/strings.ts`, `api/rag/messages_vi.py`).
+
+### Demo readiness, deploy and recovery (Story 4.7a)
+
+- Topology: Next.js on Vercel Hobby (UI only), FastAPI service plus ingest job on Cloud Run (one region near Singapore, assumption), one Supabase project (source of truth: Postgres, Storage, Auth), one Qdrant Cloud free cluster (derived, disposable search index). Dev uses a second free Supabase project and the same Qdrant cluster with `dev__` and `test__` collection prefixes, so dev work never touches live data. CORS allows only the Vercel origin and local dev.
+- `scripts/wake_services.py` (created in 1.2, completed in 4.7a) is the NFR-7 entry point. One PASS/FAIL line per dependency (Supabase, Qdrant cluster, Cloud Run `/healthz`); non-zero exit if any line fails. If the Qdrant cluster is suspended or gone it recreates the cluster, runs `rebuild_index.py`, then `sync_check.py`, and records all three steps in the report. `/healthz` is public liveness and also wakes the instance.
+- Recovery path: Supabase holds text, embeddings, term counts, vocabulary and metadata; Qdrant payload has filter fields and ids only. `rebuild_index.py` recreates any collection from Supabase with no embedding call; `sync_check.py` diffs ids and payload and also purges orphan Storage objects (`--purge-orphans`). Snapshots on the free cluster are manual via API and live on the cluster, so a deleted cluster takes them along; rebuild plus fingerprint match is the durable route, and a corpus-version snapshot file is also kept in Supabase Storage (50 MB per-file limit; compress or split).
+- Keep-alive vs min-instances: a Cloud Scheduler job pings `/healthz` about every 5 minutes at all times (near-zero cost, keeps the scale-to-zero instance warm in practice, not guaranteed). `min-instances=1` is reserved for the demo window (guaranteed warm, about 2 USD/day above free tier); the owner picks the switch-on date shortly before the demo and it is switched off afterwards. Evidence to save: on/off dates and `gcloud run services describe` output.
+- Local snapshot (Supabase Free has no point-in-time backup): `pg_dump` of metadata, Storage PDFs and `corpus/manifest.csv`, with checksums. Restore drill goes into the dev Supabase project plus a `test__` collection; pass = `sync_check` exit 0 and one smoke question answered. Git-held `manifest.csv` plus Storage PDFs form the recovery set.
+- Production answer path has no checker call (V6), so a Grounding Check outage cannot degrade the demo; a missing-corpus or empty-retrieval case yields the refusal text, not an error.
 
 ## UX & Interaction Patterns
 

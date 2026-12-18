@@ -67,9 +67,10 @@ export function statusLine(
           counts.docs_retrieved,
         );
   }
+  // Exception claims qualify the answer; they are not part of its cited basis.
   return ANSWER_CARD.statusLine(
     counts.articles_checked,
-    citedArticleCount(claims),
+    citedArticleCount(claims.filter((claim) => claim.kind !== "exception")),
   );
 }
 

@@ -79,4 +79,14 @@ describe("AdminShell", () => {
     expect(screen.queryByText(/Kiểm tra tự động/)).toBeNull();
     expect(document.querySelector('a[href="/eval"]')).toBeNull();
   });
+
+  it("offers a skip link to the main landmark", () => {
+    renderShell();
+    const skip = screen.getByRole("link", { name: ADMIN_SHELL.skipLink });
+    expect(skip).toHaveAttribute("href", "#main");
+    const main = screen.getByRole("main");
+    expect(main).toHaveAttribute("id", "main");
+    expect(main).toHaveAttribute("tabindex", "-1");
+    expect(main).toHaveClass("max-w-admin");
+  });
 });

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import AccountPage from "@/app/account/page";
@@ -31,12 +31,15 @@ vi.mock("@/lib/supabase/client", () => ({
 beforeEach(() => {
   getClaims.mockReset();
   redirect.mockClear();
+  window.sessionStorage.clear();
 });
 
 describe("/account page", () => {
-  it("guest: redirects to login", async () => {
+  it("guest: redirects to login with this page as next", async () => {
     getClaims.mockResolvedValue({ data: null, error: null });
-    await expect(AccountPage()).rejects.toThrow("REDIRECT:/auth/login");
+    await expect(AccountPage()).rejects.toThrow(
+      `REDIRECT:/auth/login?next=${encodeURIComponent("/account")}`,
+    );
   });
 
   it("signed in: email read-only, panel sections, no account deletion", async () => {
@@ -50,5 +53,21 @@ describe("/account page", () => {
     expect(screen.getByText(ACCOUNT.privacy)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: ACCOUNT.back })).toHaveAttribute("href", "/");
     expect(screen.queryByText("Xóa tài khoản")).toBeNull();
+  });
+
+  it("takes the landing focus only when the post-login flag is set", async () => {
+    getClaims.mockResolvedValue({ data: { claims: { email: "an@example.vn" } }, error: null });
+    window.sessionStorage.setItem("auth.focusLanding", "1");
+    render(await AccountPage());
+    const heading = screen.getByRole("heading", { level: 1, name: ACCOUNT.title });
+    await waitFor(() => expect(heading).toHaveFocus());
+    expect(window.sessionStorage.getItem("auth.focusLanding")).toBeNull();
+  });
+
+  it("does not steal focus on an ordinary visit", async () => {
+    getClaims.mockResolvedValue({ data: { claims: { email: "an@example.vn" } }, error: null });
+    render(await AccountPage());
+    expect(await screen.findByText("an@example.vn")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: ACCOUNT.title })).not.toHaveFocus();
   });
 });

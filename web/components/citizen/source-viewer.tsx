@@ -16,6 +16,8 @@ type SourceViewerProps = {
   variant: "column" | "dialog";
   headingId: string;
   onClose?: () => void;
+  // Bumps when the same chip is selected again, so the pane scrolls back to
+  // the cited passage. The column and the dialog both pass it.
   selection?: number;
 };
 
@@ -30,19 +32,61 @@ export function SourceViewer({
   const regionRef = useRef<HTMLDivElement>(null);
   const [pdfHref, setPdfHref] = useState<string | null>(null);
   const [pdfError, setPdfError] = useState(false);
-  const pdfPending = useRef(false);
+  const [announcement, setAnnouncement] = useState("");
+  const pdfPending = useRef<symbol | null>(null);
   const pdfErrorId = useId();
   const article = state.status === "ready" ? state.article : null;
+  const loading = state.status === "loading" || state.status === "idle";
 
-  // A new selection starts at the top of the text.
   useEffect(() => {
-    regionRef.current?.scrollTo?.(0, 0);
     setPdfHref(null);
     setPdfError(false);
+    pdfPending.current = null;
   }, [citation, selection]);
+
+  useEffect(() => {
+    const pane = regionRef.current;
+    if (!article || !pane) return;
+    const mark = pane.querySelector<HTMLElement>("[data-cited-clause]");
+    const top = mark
+      ? mark.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop
+      : 0;
+    // Keep introductory context when the clause already fits on the first page.
+    const fits = top + (mark?.offsetHeight ?? 0) <= pane.clientHeight;
+    pane.scrollTo?.(0, fits ? 0 : Math.max(0, top - 16));
+  }, [article, selection]);
 
   // Heading falls back to the citation while loading or when the title is empty.
   const heading = article?.article_title || citation.display;
+
+  // One polite live region: loading, loaded, error, deleted and PDF failure
+  // replace this text. The loaded state announces the article title, so a
+  // screen reader hears what arrived instead of a generic "loaded".
+  useEffect(() => {
+    if (loading) setAnnouncement(SOURCE_VIEWER.loading);
+    else if (state.status === "error") setAnnouncement(SOURCE_VIEWER.error);
+    else if (state.status === "deleted") setAnnouncement(SOURCE_VIEWER.deleted);
+    else if (article) setAnnouncement(article.article_title || citation.display);
+  }, [loading, state.status, article, citation.display, selection]);
+
+  useEffect(() => {
+    if (pdfError) setAnnouncement(SOURCE_VIEWER.pdfFailed);
+  }, [pdfError]);
+
+  // A deleted document still carries the stored citation header; the API
+  // returns no article text for it, so the citation display above the note is
+  // the saved excerpt the conversation kept.
+  const metadata = article
+    ? SOURCE_VIEWER.metadata(
+        article.doc_number,
+        formatDateICT(article.effective_date),
+      )
+    : state.status === "deleted"
+      ? SOURCE_VIEWER.metadata(
+          citation.doc_number,
+          formatDateICT(citation.effective_date),
+        )
+      : null;
 
   function handlePdfClick(event: React.MouseEvent<HTMLAnchorElement>) {
     if (
@@ -58,142 +102,163 @@ export function SourceViewer({
     event.preventDefault();
     // One probe at a time: a second plain click must not open another tab.
     if (pdfPending.current) return;
-    pdfPending.current = true;
+    const request = Symbol();
+    pdfPending.current = request;
     setPdfError(false);
     const win = window.open("about:blank");
     const url = pdfHref ?? article.pdf_url;
     void openPdf(win, url, async () => (await fetchArticle(citation)).pdf_url)
       .then((outcome) => {
+        if (pdfPending.current !== request) return;
         if (outcome.result === "failed") setPdfError(true);
         else if (outcome.result === "blocked") setPdfHref(outcome.url);
       })
-      .catch(() => setPdfError(true))
+      .catch(() => {
+        if (pdfPending.current === request) setPdfError(true);
+      })
       .finally(() => {
-        pdfPending.current = false;
+        if (pdfPending.current === request) pdfPending.current = null;
       });
   }
 
   return (
-    <div
-      className={`flex min-h-0 flex-1 flex-col ${
-        variant === "column"
-          ? "rounded-2xl border border-border bg-surface"
-          : ""
-      }`}
-    >
-      <div className="flex items-start gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          {variant === "column" ? (
-            <p className="text-caption font-semibold text-muted-foreground">
-              {SOURCE_VIEWER.overline}
-            </p>
-          ) : null}
-          <h2
-            id={headingId}
-            tabIndex={-1}
-            data-source-heading
-            className="text-title break-words text-foreground"
-          >
-            {heading}
-          </h2>
-          {article?.title_vi ? (
-            <p className="text-caption break-words text-muted-foreground">
-              {article.title_vi}
-            </p>
-          ) : null}
-          {article ? (
-            <>
-              <p className="text-caption break-words text-muted-foreground">
-                {SOURCE_VIEWER.metadata(
-                  article.doc_number,
-                  formatDateICT(article.effective_date),
-                )}
+    <>
+      {/* Outside the aria-busy panel so the loading message is announced
+          instead of being held until the fetch settles. */}
+      <p
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+      >
+        {announcement}
+      </p>
+      <div
+        aria-busy={loading}
+        className={`flex min-h-0 min-w-0 flex-1 flex-col ${
+          variant === "column"
+            ? "rounded-2xl border border-border bg-surface-muted"
+            : ""
+        }`}
+      >
+        <div
+          className={`flex shrink-0 items-start gap-3 px-4 pt-4 sm:px-5 sm:pt-5 ${
+            variant === "dialog" ? "sticky top-0 z-10 bg-surface" : ""
+          }`}
+        >
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            {variant === "column" ? (
+              <p className="text-overline text-muted-foreground">
+                {SOURCE_VIEWER.overline}
               </p>
-              <SourceBadge status={article.effective_status} />
-            </>
-          ) : null}
-        </div>
-        {onClose ? (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onClose}
-            className="min-h-touch-target min-w-touch-target"
-          >
-            {SOURCE_VIEWER.close}
-          </Button>
-        ) : null}
-      </div>
-
-      <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 py-4 sm:px-5">
-        {state.status === "loading" || state.status === "idle" ? (
-          <div aria-busy="true" className="flex flex-col gap-2">
-            <span className="sr-only">{SOURCE_VIEWER.loading}</span>
-            {["w-full", "w-11/12", "w-full", "w-3/4"].map((width, index) => (
-              <Skeleton key={index} className={`h-4 ${width}`} />
-            ))}
+            ) : null}
+            <h2
+              id={headingId}
+              tabIndex={-1}
+              data-source-heading
+              className="legal-title break-words text-foreground"
+            >
+              {heading}
+            </h2>
+            {article?.title_vi ? (
+              <p className="text-caption break-words text-muted-foreground">
+                {article.title_vi}
+              </p>
+            ) : null}
+            {metadata ? (
+              <p className="text-caption break-words text-muted-foreground">
+                {metadata}
+              </p>
+            ) : null}
+            {article ? <SourceBadge status={article.effective_status} /> : null}
           </div>
-        ) : null}
-        {state.status === "error" ? (
-          <div className="flex flex-col items-start gap-2">
-            <p className="text-body-sm text-foreground">
-              {SOURCE_VIEWER.error}
-            </p>
+          {onClose ? (
             <Button
               type="button"
               variant="outline"
-              onClick={retry}
-              className="min-h-touch-target"
+              onClick={onClose}
+              className="min-h-touch-target min-w-touch-target shrink-0"
             >
-              {SOURCE_VIEWER.retry}
+              {SOURCE_VIEWER.close}
             </Button>
-          </div>
-        ) : null}
-        {state.status === "deleted" ? (
-          <p className="text-body-sm text-foreground">
-            {SOURCE_VIEWER.deleted}
-          </p>
-        ) : null}
-        {article ? (
-          <>
-            <div
-              ref={regionRef}
-              role="region"
-              tabIndex={0}
-              aria-label={SOURCE_VIEWER.viewport}
-              className="min-h-0 flex-1 overflow-y-auto rounded-md border border-border p-3"
-            >
-              <ClauseHighlight
-                text={article.text}
-                span={
-                  article.article_ids.length > 1 ? null : article.clause_span
-                }
-                clause={citation.clause}
-              />
+          ) : null}
+        </div>
+
+        <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 py-4 sm:px-5">
+          {loading ? (
+            <div className="flex flex-col gap-2">
+              {["w-full", "w-11/12", "w-full", "w-3/4"].map((width, index) => (
+                <Skeleton key={index} className={`h-4 ${width}`} />
+              ))}
             </div>
-            <Button asChild variant="outline" size="lg" className="shrink-0 text-center whitespace-normal">
-              <a
-                href={pdfHref ?? article.pdf_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-describedby={pdfError ? pdfErrorId : undefined}
-                onClick={handlePdfClick}
-              >
-                {SOURCE_VIEWER.pdfAction}
-              </a>
-            </Button>
-            {pdfError ? (
-              <p
-                id={pdfErrorId}
-                role="alert"
-                className="text-body-sm text-foreground"
-              >
+          ) : null}
+          {state.status === "error" ? (
+            <div className="flex flex-col items-start gap-2">
+              <p className="text-body-sm text-foreground">
                 {SOURCE_VIEWER.error}
               </p>
-            ) : null}
-          </>
-        ) : null}
+              <Button
+                type="button"
+                variant="outline"
+                onClick={retry}
+                className="min-h-touch-target"
+              >
+                {SOURCE_VIEWER.retry}
+              </Button>
+            </div>
+          ) : null}
+          {state.status === "deleted" ? (
+            <div className="flex flex-col gap-1">
+              <p className="text-body-sm font-semibold text-foreground">
+                {SOURCE_VIEWER.deleted}
+              </p>
+              <p className="text-body-sm text-muted-foreground">
+                {SOURCE_VIEWER.deletedNote}
+              </p>
+            </div>
+          ) : null}
+          {article ? (
+            <>
+              <div
+                ref={regionRef}
+                role="region"
+                tabIndex={0}
+                aria-label={SOURCE_VIEWER.viewport}
+                className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto rounded-md border border-border bg-surface p-3 sm:p-4"
+              >
+                <ClauseHighlight
+                  text={article.text}
+                  span={
+                    article.article_ids.length > 1 ? null : article.clause_span
+                  }
+                  clause={citation.clause}
+                />
+              </div>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="min-h-touch-target shrink-0 text-center whitespace-normal"
+              >
+                <a
+                  href={pdfHref ?? article.pdf_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby={pdfError ? pdfErrorId : undefined}
+                  onClick={handlePdfClick}
+                >
+                  {SOURCE_VIEWER.pdfAction}
+                </a>
+              </Button>
+              {pdfError ? (
+                <p id={pdfErrorId} className="text-body-sm text-foreground">
+                  {SOURCE_VIEWER.pdfFailed}
+                </p>
+              ) : null}
+            </>
+          ) : null}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

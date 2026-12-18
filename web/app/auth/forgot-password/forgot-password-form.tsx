@@ -25,10 +25,22 @@ export function ForgotPasswordForm() {
   const pendingRef = useRef(false);
   const alertRef = useRef<HTMLDivElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const sentRef = useRef<HTMLParagraphElement>(null);
+
+  // The only field takes focus on first paint.
+  useEffect(() => {
+    emailRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     if (failed) alertRef.current?.focus();
   }, [failed]);
+
+  // "Sent" is a status, not a page: focus its text so a screen reader hears the
+  // outcome even without a live-region announcement.
+  useEffect(() => {
+    if (sent) sentRef.current?.focus();
+  }, [sent]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -77,7 +89,11 @@ export function ForgotPasswordForm() {
         <p className="text-body text-muted-foreground">{FORGOT.subline}</p>
       </div>
       <div role="status" className="text-body text-muted-foreground">
-        {sent ? <p>{FORGOT.sent}</p> : null}
+        {sent ? (
+          <p ref={sentRef} tabIndex={-1}>
+            {FORGOT.sent}
+          </p>
+        ) : null}
         <p className="sr-only">{countdown.status}</p>
       </div>
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">

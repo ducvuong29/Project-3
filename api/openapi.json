@@ -1432,6 +1432,23 @@
             ],
             "title": "Latest Job Id"
           },
+          "latest_job_status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "queued",
+                  "running",
+                  "done",
+                  "failed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Job Status"
+          },
           "law_id": {
             "title": "Law Id",
             "type": "string"
@@ -1584,6 +1601,23 @@
               }
             ],
             "title": "Latest Job Id"
+          },
+          "latest_job_status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "queued",
+                  "running",
+                  "done",
+                  "failed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Job Status"
           },
           "law_id": {
             "title": "Law Id",

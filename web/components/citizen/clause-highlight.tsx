@@ -15,7 +15,7 @@ export function ClauseHighlight({ text, span, clause }: ClauseHighlightProps) {
     <div className="legal-body break-words whitespace-pre-wrap text-foreground">
       {before}
       {mark !== null ? (
-        <span className="my-2 block rounded-md border-l-4 border-highlight-rule bg-highlight px-3 py-3">
+        <span data-cited-clause className="my-2 block rounded-md border-l-3 border-highlight-rule bg-highlight px-3 py-3">
           <span className="sr-only">{SOURCE_VIEWER.leadIn}</span>
           {mark}
         </span>

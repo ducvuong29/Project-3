@@ -241,11 +241,13 @@ def test_list_returns_the_documents_envelope():
         "uploaded_at",
         "pages_unindexed",
         "latest_job_id",
+        "latest_job_status",
         "search_check",
     }
     assert body["documents"][0]["doc_id"] == str(DOC_ID)
     assert body["documents"][0]["effective_status"] == "in_force"
     assert body["documents"][0]["latest_job_id"] is None
+    assert body["documents"][0]["latest_job_status"] is None
     assert body["documents"][0]["search_check"] is None
 
 

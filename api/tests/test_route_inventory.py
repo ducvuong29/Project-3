@@ -315,7 +315,7 @@ def _probes() -> list[Probe]:
         Probe("GET", "/v1/documents/check", _AuditConn([(check_row, [])]),
               params={"law_id": "45/2019/QH14"}),
         Probe("GET", "/v1/documents", _AuditConn(_read_rows(
-            documents=[_doc_row()], latest_jobs=[(DOC_ID, JOB_ID)],
+            documents=[_doc_row()], latest_jobs=[(DOC_ID, JOB_ID, "queued")],
             checks=[(DOC_ID, 3, 3, NOW, False)],
         ))),
         Probe("GET", "/v1/documents", _AuditConn(_read_rows())),

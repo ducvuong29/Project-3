@@ -1,10 +1,11 @@
 "use client";
 
-import { ExternalLink, FileText, Scale, Upload } from "lucide-react";
+import { ExternalLink, FileText, Upload } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { BrandMark } from "@/components/ui/brand-mark";
 import { Button } from "@/components/ui/button";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { ADMIN_ROUTES, ADMIN_SHELL } from "@/lib/strings";
@@ -35,9 +36,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
-      <aside className="flex flex-col gap-4 border-b border-border-strong bg-surface p-4 lg:border-r lg:border-b-0">
+      <a
+        href="#main"
+        className="sr-only rounded-md bg-surface text-label text-primary underline focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:flex focus:min-h-touch-target focus:items-center focus:border focus:border-border-strong focus:px-4"
+      >
+        {ADMIN_SHELL.skipLink}
+      </a>
+      <aside className="flex flex-col gap-6 border-b border-border bg-surface-muted p-4 lg:sticky lg:top-0 lg:h-dvh lg:py-6 lg:border-r lg:border-b-0">
         <div className="flex items-center gap-2">
-          <Scale aria-hidden="true" className="size-5 text-primary" />
+          <BrandMark className="size-7" />
           <span className="text-body font-semibold">{ADMIN_SHELL.brand}</span>
         </div>
         <nav
@@ -74,8 +81,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <SignOutButton />
         </div>
       </aside>
-      <div className="min-w-0">
-        <main className="mx-auto w-full max-w-content px-gutter-mobile py-6 sm:px-gutter-tablet lg:px-gutter-desktop">
+      <div className="min-w-0 bg-surface">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-admin px-gutter-mobile py-6 sm:px-gutter-tablet lg:px-gutter-desktop"
+        >
           {children}
         </main>
       </div>

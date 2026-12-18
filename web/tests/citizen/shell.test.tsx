@@ -13,9 +13,10 @@ import {
 
 import { DOMAINS } from "./fixtures";
 
-const { apiFetch, askMock } = vi.hoisted(() => ({
+const { apiFetch, askMock, router } = vi.hoisted(() => ({
   apiFetch: vi.fn(),
   askMock: vi.fn(),
+  router: { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() },
 }));
 
 vi.mock("@/lib/api", async (importOriginal) => {
@@ -26,9 +27,9 @@ vi.mock("@/lib/sse", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/sse")>();
   return { ...actual, ask: askMock };
 });
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
-}));
+// One stable router object: a fresh one per render would re-run effects that
+// depend on it (src: use-conversation-list's load callback).
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 beforeAll(() => {
   Object.defineProperty(globalThis, "ResizeObserver", {
@@ -77,6 +78,36 @@ describe("composer chrome", () => {
     ).toBeTruthy();
     expect(
       within(screen.getByRole("banner")).queryByRole("group"),
+    ).toBeNull();
+  });
+
+  it("gives guests the textarea, the filter above it and one send control", async () => {
+    render(<CitizenHome signedIn={false} forbidden={false} />);
+    const textarea = (await screen.findByLabelText(
+      CITIZEN_COMPOSER.label,
+    )) as HTMLTextAreaElement;
+    const region = composerRegion(textarea);
+    const group = await within(region).findByRole("group", {
+      name: CITIZEN_DOMAINS.groupLabel,
+    });
+    expect(
+      group.compareDocumentPosition(textarea) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      within(region).getByRole("button", {
+        name: CITIZEN_COMPOSER.sendGuestLabel,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(region).getByText(CITIZEN_COMPOSER.guestHint),
+    ).toBeInTheDocument();
+    expect(
+      within(region).queryByText(CITIZEN_COMPOSER.dataNotice),
+    ).toBeNull();
+    expect(
+      within(region).queryByRole("button", {
+        name: CITIZEN_COMPOSER.sendLabel,
+      }),
     ).toBeNull();
   });
 

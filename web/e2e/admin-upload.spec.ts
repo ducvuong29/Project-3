@@ -258,7 +258,7 @@ test("a same-number document asks before replacing and Escape sends nothing", as
   await fillMetadata(page);
   await page.getByRole("button", { name: "Lưu và xử lý" }).click();
 
-  const dialog = page.locator("dialog:modal");
+  const dialog = page.getByRole("alertdialog");
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveAccessibleName("Thay thế văn bản cũ?");
   await expect(

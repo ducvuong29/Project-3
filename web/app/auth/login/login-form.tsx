@@ -8,23 +8,31 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { AlertMessage } from "@/components/auth/alert-message";
 import { AuthCard } from "@/components/auth/auth-card";
+import { DraftPreview } from "@/components/auth/draft-preview";
 import { FormField } from "@/components/auth/form-field";
 import { PasswordToggle } from "@/components/auth/password-toggle";
 import { ResendButton } from "@/components/auth/resend-button";
 import { Button } from "@/components/ui/button";
-import { readDraft } from "@/lib/auth/draft";
+import { clearDraft, readDraft, type Draft } from "@/lib/auth/draft";
+import { markLandingFocus } from "@/lib/auth/focus";
 import { landingFor, roleFromClaims } from "@/lib/auth/landing";
 import { clearPendingEmail } from "@/lib/auth/pending-email";
 import { emailRedirectTo } from "@/lib/auth/redirect";
-import { LOGIN, LOGIN_ALERTS, REGISTER_ERRORS, RESET_LINK, ROUTES, VERIFY } from "@/lib/auth/strings";
+import {
+  DRAFT_PREVIEW,
+  LOGIN,
+  LOGIN_ALERTS,
+  REGISTER_ERRORS,
+  RESET_LINK,
+  ROUTES,
+  VERIFY,
+} from "@/lib/auth/strings";
 import { useResendCountdown } from "@/lib/auth/use-resend-countdown";
 import { isValidEmail, normalizeEmail, validateLogin, type LoginField } from "@/lib/auth/validate";
 import { getSupabase } from "@/lib/supabase/client";
 
 type Alert = keyof typeof LOGIN_ALERTS;
 type Session = "unknown" | "none" | "present";
-
-const CONFIRMED_REDIRECT_MS = 2000;
 
 export function LoginForm() {
   const router = useRouter();
@@ -43,7 +51,8 @@ export function LoginForm() {
   const [errors, setErrors] = useState<Partial<Record<LoginField, string>>>({});
   const [alert, setAlert] = useState<Alert | null>(null);
   const [session, setSession] = useState<Session>("unknown");
-  const [hasDraft, setHasDraft] = useState(false);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [draftDiscarded, setDraftDiscarded] = useState(false);
   const [pending, setPending] = useState(false);
   const [resendPending, setResendPending] = useState(false);
   const [resendFailed, setResendFailed] = useState(false);
@@ -52,8 +61,6 @@ export function LoginForm() {
   const pendingRef = useRef(false);
   const resendPendingRef = useRef(false);
   const navigatedRef = useRef(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   const resendRef = useRef<HTMLButtonElement>(null);
   const resetLinkRef = useRef<HTMLAnchorElement>(null);
@@ -61,11 +68,10 @@ export function LoginForm() {
   const passwordRef = useRef<HTMLInputElement>(null);
   const fieldRefs = { email: emailRef, password: passwordRef };
 
-  // At most one replace(), whether from the timer, the arrival or a login.
+  // At most one replace(), whether from the arrival or a login.
   function go(href: string) {
     if (navigatedRef.current) return;
     navigatedRef.current = true;
-    if (timerRef.current) clearTimeout(timerRef.current);
     router.replace(href);
   }
 
@@ -81,19 +87,17 @@ export function LoginForm() {
         // Missing env or a network failure: treat as signed out.
       }
       if (cancelled) return;
-      const draft = readDraft();
+      const held = readDraft();
       if (claims) {
+        // A session is already present: land immediately and let the
+        // destination take focus.
         setSession("present");
-        const landing = landingFor(roleFromClaims(claims), draft, next);
-        if (notices.includes("confirmed")) {
-          timerRef.current = setTimeout(() => go(landing), CONFIRMED_REDIRECT_MS);
-        } else {
-          go(landing);
-        }
+        markLandingFocus();
+        go(landingFor(roleFromClaims(claims), held, next));
         return;
       }
       setSession("none");
-      setHasDraft(draft !== null);
+      setDraft(held);
       if (reason === "expired") setAlert("expired");
       else if (error === "confirm_link") setAlert("confirmLink");
       else if (error === "reset_link") setAlert("resetLink");
@@ -101,13 +105,14 @@ export function LoginForm() {
     void arrive();
     return () => {
       cancelled = true;
-      if (timerRef.current) clearTimeout(timerRef.current);
     };
     // Once after mount: `go` only touches refs and the router.
   }, []);
 
+  // Signed out: the email field is the first thing to fill; an arrival alert
+  // owns focus instead (its own effect runs after this one).
   useEffect(() => {
-    if (session === "none" && !alert) headingRef.current?.focus();
+    if (session === "none" && !alert) emailRef.current?.focus();
   }, [session, alert]);
 
   useEffect(() => {
@@ -120,7 +125,6 @@ export function LoginForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pendingRef.current) return;
-    if (timerRef.current) clearTimeout(timerRef.current);
     setAlert(null);
     setResendFailed(false);
 
@@ -147,6 +151,7 @@ export function LoginForm() {
         } catch {
           // No readable claims: the role defaults to user.
         }
+        markLandingFocus();
         go(landingFor(roleFromClaims(claims), readDraft(), arrivalRef.current.next));
         return; // stay pending while navigating
       }
@@ -187,6 +192,14 @@ export function LoginForm() {
     countdown.start();
   }
 
+  function discardDraft() {
+    clearDraft();
+    setDraft(null);
+    setDraftDiscarded(true);
+    // The discard control disappears with the preview; stay on the first field.
+    emailRef.current?.focus();
+  }
+
   if (session === "unknown") {
     return (
       <AuthCard>
@@ -204,34 +217,42 @@ export function LoginForm() {
   const showConfirmed =
     notices.includes("confirmed") &&
     (session === "present" || (!arrivalAlert && !resetNotice));
-  const showReturnTo = session === "none" && hasDraft;
+  const showStatus = showPasswordReset || showConfirmed || draftDiscarded;
   const canResend = alert === "unconfirmed" || alert === "confirmLink";
 
   return (
     <AuthCard>
-      <h1 ref={headingRef} tabIndex={-1} className="text-display">
+      <h1 tabIndex={-1} className="text-display">
         {LOGIN.title}
       </h1>
       <div
         role="status"
         className={
-          showPasswordReset || showConfirmed || showReturnTo
+          showStatus
             ? "flex flex-col gap-1 text-body text-muted-foreground"
             : "sr-only"
         }
       >
         {showPasswordReset ? <p>{LOGIN.passwordReset}</p> : null}
         {showConfirmed ? <p>{LOGIN.confirmed}</p> : null}
-        {showReturnTo ? <p>{LOGIN.returnTo}</p> : null}
+        {draftDiscarded ? <p>{DRAFT_PREVIEW.discarded}</p> : null}
         {canResend ? <p className="sr-only">{countdown.status}</p> : null}
       </div>
+      {draft && draft.question.trim() ? (
+        <DraftPreview draft={draft} onDiscard={discardDraft} />
+      ) : null}
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4">
         {alert === "resetLink" ? (
           <AlertMessage
             ref={alertRef}
             message={LOGIN_ALERTS.resetLink}
             action={
-              <Button asChild variant="link" size="sm" className="-mx-3 text-foreground">
+              <Button
+                asChild
+                variant="link"
+                size="sm"
+                className="min-h-touch-target -mx-3 text-foreground"
+              >
                 <Link ref={resetLinkRef} href={ROUTES.forgotPassword}>
                   {RESET_LINK.action}
                 </Link>
@@ -243,7 +264,12 @@ export function LoginForm() {
             ref={alertRef}
             message={LOGIN_ALERTS.rateLimit}
             action={
-              <Button asChild variant="link" size="sm" className="-mx-3 text-foreground">
+              <Button
+                asChild
+                variant="link"
+                size="sm"
+                className="min-h-touch-target -mx-3 text-foreground"
+              >
                 <Link href={ROUTES.forgotPassword}>{LOGIN.forgotPassword}</Link>
               </Button>
             }

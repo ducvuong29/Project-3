@@ -56,6 +56,7 @@ EXPECTED_SUMMARY_FIELDS = {
     "uploaded_at",
     "pages_unindexed",
     "latest_job_id",
+    "latest_job_status",
     "search_check",
 }
 EXPECTED_DETAIL_FIELDS = EXPECTED_SUMMARY_FIELDS | {
@@ -282,15 +283,27 @@ def test_search_check_and_latest_job_are_attached_per_document():
     checked_at = NOW - timedelta(hours=1)
     conn = FakeAdminConn(
         documents=[doc_row()],
-        latest_jobs=[(DOC_ID, JOB_ID)],
+        latest_jobs=[(DOC_ID, JOB_ID, "running")],
         checks=[(DOC_ID, 2, 2, checked_at, True)],
     )
     (summary,) = documents_admin.list_documents(make_deps(conn))
     assert summary.latest_job_id == JOB_ID
+    assert summary.latest_job_status == "running"
     assert summary.search_check is not None
     assert summary.search_check.status == "warn"
     assert (summary.search_check.summary_hits, summary.search_check.summary_total) == (2, 2)
     assert summary.search_check.checked_at == checked_at
+
+
+@pytest.mark.parametrize("state", ["queued", "failed"])
+def test_latest_job_status_passes_the_latest_job_state_through(state):
+    conn = FakeAdminConn(
+        documents=[doc_row(status="processing")],
+        latest_jobs=[(DOC_ID, JOB_ID, state)],
+    )
+    (summary,) = documents_admin.list_documents(make_deps(conn))
+    assert summary.latest_job_id == JOB_ID
+    assert summary.latest_job_status == state
 
 
 def test_detail_has_the_detail_only_fields():

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import {
+  act,
   fireEvent,
   render,
   renderHook,
@@ -39,7 +40,13 @@ function citation(id: string, extra: Partial<Citation> = {}): Citation {
     clause: "khoản 2",
     display: `Hiển thị ${id}`,
     display_accessible: null,
+    doc_id: "d",
+    doc_number: "52/2014/QH13",
+    effective_date: "2015-01-01",
     expiry_date: null,
+    law_id: "52/2014/QH13",
+    source: "checker",
+    version_note: null,
     ...extra,
   } as Citation;
 }
@@ -87,38 +94,47 @@ afterEach(() => {
 });
 
 describe("source viewer", () => {
-  it("shows the citation heading and an aria-busy skeleton while loading", () => {
+  it("shows the citation heading and an aria-busy panel while loading", () => {
     apiFetch.mockReturnValue(new Promise(() => {}));
     const { container } = render(viewer(citation("c1")));
     expect(
       screen.getByRole("heading", { name: "Hiển thị c1" }),
     ).toBeInTheDocument();
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
-    expect(screen.getByText(SOURCE_VIEWER.loading)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(SOURCE_VIEWER.loading);
   });
 
-  it("requests the article with the clause and renders the ordered content", async () => {
+  it("uses the overline and legal type tokens and renders the ordered content", async () => {
     apiFetch.mockResolvedValue(article());
     render(viewer(citation("c1")));
-    await screen.findByRole("region", { name: SOURCE_VIEWER.viewport });
+    const region = await screen.findByRole("region", {
+      name: SOURCE_VIEWER.viewport,
+    });
     expect(apiFetch.mock.calls[0][0]).toBe(
       `/v1/articles/c1?clause=${encodeURIComponent("khoản 2")}`,
     );
-    expect(
-      screen.getByRole("heading", { name: "Điều 81. Tiêu đề" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(SOURCE_VIEWER.overline)).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { name: "Điều 81. Tiêu đề" });
+    expect(heading.className).toContain("legal-title");
+    const overline = screen.getByText(SOURCE_VIEWER.overline);
+    expect(overline.className).toContain("text-overline");
     expect(
       screen.getByText("Số hiệu 52/2014/QH13 · Hiệu lực từ 01/01/2015"),
     ).toBeInTheDocument();
     expect(
       screen.getByText(SOURCE_VIEWER.effective.inForce),
     ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Điều 81. Tiêu đề",
+      ),
+    );
 
-    const region = screen.getByRole("region", { name: SOURCE_VIEWER.viewport });
     expect(region).toHaveAttribute("tabindex", "0");
+    expect(region.className).toContain("overflow-x-hidden");
+    expect(region.querySelector(".legal-body")).not.toBeNull();
     const marks = region.querySelectorAll(".bg-highlight");
     expect(marks).toHaveLength(1);
+    expect(marks[0].className).toContain("border-l-3");
     expect(marks[0]).toHaveTextContent(SOURCE_VIEWER.leadIn);
     expect(marks[0]).toHaveTextContent("2. Khoản hai nội dung.");
     const link = screen.getByRole("link", { name: SOURCE_VIEWER.pdfAction });
@@ -184,12 +200,23 @@ describe("source viewer", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows the deleted state on 404 without a PDF action", async () => {
+  it("shows the deleted note and stored citation header without a PDF action", async () => {
     apiFetch.mockRejectedValue(
       new ApiEnvelopeError(404, "article_not_found", "x", false),
     );
     render(viewer(citation("c1")));
-    expect(await screen.findByText(SOURCE_VIEWER.deleted)).toBeInTheDocument();
+    expect(
+      (await screen.findAllByText(SOURCE_VIEWER.deleted)).length,
+    ).toBeGreaterThan(0);
+    expect(screen.getByText(SOURCE_VIEWER.deletedNote)).toBeInTheDocument();
+    expect(
+      screen.getByText("Số hiệu 52/2014/QH13 · Hiệu lực từ 01/01/2015"),
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(
+        SOURCE_VIEWER.deleted,
+      ),
+    );
     expect(screen.queryByRole("link")).toBeNull();
     expect(screen.queryByRole("region")).toBeNull();
   });
@@ -199,7 +226,14 @@ describe("source viewer", () => {
     apiFetch.mockResolvedValueOnce(article());
     const user = userEvent.setup();
     render(viewer(citation("c1")));
-    expect(await screen.findByText(SOURCE_VIEWER.error)).toBeInTheDocument();
+    expect(
+      (await screen.findAllByText(SOURCE_VIEWER.error)).length,
+    ).toBeGreaterThan(0);
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(
+        SOURCE_VIEWER.error,
+      ),
+    );
     await user.click(screen.getByRole("button", { name: SOURCE_VIEWER.retry }));
     await screen.findByRole("region");
     expect(apiFetch).toHaveBeenCalledTimes(2);
@@ -268,6 +302,49 @@ describe("source viewer", () => {
     expect(console.error).not.toHaveBeenCalled();
   });
 
+  it("scrolls back to the cited passage when the same chip is selected again", async () => {
+    apiFetch.mockResolvedValue(article());
+    const scrollTo = vi.fn();
+    const original = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "scrollTo",
+    );
+    Object.defineProperty(HTMLElement.prototype, "scrollTo", {
+      configurable: true,
+      writable: true,
+      value: scrollTo,
+    });
+    try {
+      const c = citation("c1");
+      const { rerender } = render(
+        <SourceViewer
+          citation={c}
+          variant="column"
+          headingId="source-heading"
+          selection={0}
+        />,
+      );
+      await screen.findByRole("region");
+      await waitFor(() => expect(scrollTo).toHaveBeenCalled());
+      scrollTo.mockClear();
+      rerender(
+        <SourceViewer
+          citation={c}
+          variant="column"
+          headingId="source-heading"
+          selection={1}
+        />,
+      );
+      await waitFor(() => expect(scrollTo).toHaveBeenCalled());
+    } finally {
+      if (original) {
+        Object.defineProperty(HTMLElement.prototype, "scrollTo", original);
+      } else {
+        delete (HTMLElement.prototype as { scrollTo?: unknown }).scrollTo;
+      }
+    }
+  });
+
   it("useArticle returns loading, never the old article, on the render after a reselection", async () => {
     apiFetch.mockResolvedValueOnce(article({ text: `${TEXT} VĂN BẢN CŨ` }));
     apiFetch.mockReturnValueOnce(new Promise(() => {}));
@@ -332,7 +409,7 @@ describe("PDF action clicks", () => {
     expect(fetchMock.mock.calls[0][0]).toBe("https://s.test/a.pdf");
   });
 
-  it("closes the tab and shows the error when both probes are denied", async () => {
+  it("closes the tab and shows pdfFailed when both probes are denied", async () => {
     const link = await ready();
     const win = { opener: "x", location: { href: "" }, close: vi.fn() };
     vi.spyOn(window, "open").mockReturnValue(win as unknown as Window);
@@ -344,9 +421,14 @@ describe("PDF action clicks", () => {
       article({ pdf_url: "https://s.test/b.pdf#page=4" }),
     );
     fireEvent.click(link);
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      SOURCE_VIEWER.error,
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(
+        SOURCE_VIEWER.pdfFailed,
+      ),
     );
+    expect(
+      screen.getAllByText(SOURCE_VIEWER.pdfFailed).length,
+    ).toBeGreaterThan(0);
     expect(win.close).toHaveBeenCalled();
     // initial load + exactly one refetch
     expect(apiFetch).toHaveBeenCalledTimes(2);
@@ -386,7 +468,22 @@ describe("PDF action clicks", () => {
     await waitFor(() =>
       expect(link).toHaveAttribute("href", "https://s.test/b.pdf#page=4"),
     );
-    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByText(SOURCE_VIEWER.pdfFailed)).toBeNull();
+  });
+
+  it("keeps the selected PDF when the previous source finishes probing", async () => {
+    apiFetch.mockResolvedValueOnce(article({ pdf_url: "https://s.test/first.pdf" }));
+    const { rerender } = render(viewer(citation("first")));
+    const link = await screen.findByRole("link", { name: SOURCE_VIEWER.pdfAction });
+    vi.spyOn(window, "open").mockReturnValue(null);
+    const probe = deferred<{ ok: boolean; status: number }>();
+    vi.stubGlobal("fetch", vi.fn().mockReturnValue(probe.promise));
+    fireEvent.click(link);
+    apiFetch.mockResolvedValueOnce(article({ pdf_url: "https://s.test/second.pdf" }));
+    rerender(viewer(citation("second")));
+    const nextLink = await screen.findByRole("link", { name: SOURCE_VIEWER.pdfAction });
+    await act(async () => probe.resolve({ ok: true, status: 206 }));
+    expect(nextLink).toHaveAttribute("href", "https://s.test/second.pdf");
   });
 });
 
@@ -398,6 +495,9 @@ describe("source column and dialog", () => {
     const aside = screen.getByRole("complementary", {
       name: SOURCE_VIEWER.regionLabel,
     });
+    const inner = aside.firstElementChild as HTMLElement;
+    expect(inner.className).toContain("h-[calc(100dvh-var(--header-h))]");
+    expect(inner.className).toContain("overflow-x-hidden");
     await userEvent.click(
       within(aside).getByRole("button", { name: SOURCE_VIEWER.close }),
     );
@@ -422,26 +522,68 @@ describe("source column and dialog", () => {
     );
   }
 
-  it("opens as a labelled modal dialog, focuses the heading and closes on Esc/close", async () => {
+  it("opens as the labelled source-dialog modal, focuses the heading and locks scroll", async () => {
     apiFetch.mockResolvedValue(article());
     const user = userEvent.setup();
     const { container } = render(<Harness />);
     const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    expect(dialog).toHaveAttribute("id", "source-dialog");
     expect(dialog).not.toHaveAttribute("open");
     await user.click(screen.getByRole("button", { name: "chip" }));
     expect(dialog).toHaveAttribute("open");
     expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(dialog.className).toContain("max-h-[90dvh]");
+    expect(dialog.className).toContain("pb-[env(safe-area-inset-bottom)]");
+    // The fake drag handle is gone: no decorative grip element remains.
+    expect(dialog.querySelector(".rounded-full.bg-border-strong")).toBeNull();
     const heading = await screen.findByRole("heading", {
       name: "Điều 81. Tiêu đề",
     });
     expect(dialog.getAttribute("aria-labelledby")).toBe(heading.id);
     await waitFor(() => expect(document.activeElement).toBe(heading));
     expect(within(dialog).queryByText(SOURCE_VIEWER.overline)).toBeNull();
+    const close = within(dialog).getByRole("button", {
+      name: SOURCE_VIEWER.close,
+    });
+    expect(close.className).toContain("min-h-touch-target");
+    expect(close.className).toContain("min-w-touch-target");
+    await waitFor(() =>
+      expect(
+        screen.getByText(SOURCE_VIEWER.announceOpened),
+      ).toBeInTheDocument(),
+    );
+    await waitFor(() =>
+      expect(document.documentElement.style.overflow).toBe("hidden"),
+    );
+  });
 
+  it("closes on Escape and the close control, announces both states and restores scroll", async () => {
+    apiFetch.mockResolvedValue(article());
+    const user = userEvent.setup();
+    const { container } = render(<Harness />);
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    await user.click(screen.getByRole("button", { name: "chip" }));
+    await screen.findByRole("heading", { name: "Điều 81. Tiêu đề" });
+
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    expect(screen.getByText(SOURCE_VIEWER.announceClosed)).toBeInTheDocument();
+    await waitFor(() =>
+      expect(document.documentElement.style.overflow).toBe(""),
+    );
+
+    await user.click(screen.getByRole("button", { name: "chip" }));
+    await waitFor(() => expect(dialog).toHaveAttribute("open"));
+    await waitFor(() =>
+      expect(document.documentElement.style.overflow).toBe("hidden"),
+    );
     await user.click(
       within(dialog).getByRole("button", { name: SOURCE_VIEWER.close }),
     );
-    expect(dialog).not.toHaveAttribute("open");
+    await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+    await waitFor(() =>
+      expect(document.documentElement.style.overflow).toBe(""),
+    );
   });
 
   it("does not treat keyboard clicks on inner controls as a scrim click", async () => {

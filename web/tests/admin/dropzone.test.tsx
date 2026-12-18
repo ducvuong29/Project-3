@@ -49,7 +49,7 @@ describe("Dropzone", () => {
 
   it("takes the first file when several are dropped", () => {
     const onSelect = vi.fn();
-    render(
+    const { rerender } = render(
       <Dropzone file={null} error={null} onSelect={onSelect} onClear={vi.fn()} />,
     );
     const button = screen.getByRole("button", { name: UPLOAD.dropPrompt });
@@ -59,9 +59,28 @@ describe("Dropzone", () => {
     });
     expect(onSelect).toHaveBeenCalledTimes(1);
     expect(onSelect.mock.calls[0][0].name).toBe("first.pdf");
+    rerender(<Dropzone file={onSelect.mock.calls[0][0]} error={null} onSelect={onSelect} onClear={vi.fn()} />);
+    expect(screen.getByRole("status")).toHaveTextContent(UPLOAD.extraFiles(1));
   });
 
-  it("shows the selected file with its size and clears without a request", async () => {
+  it("shows a visible drag-active state while a file is over the zone", () => {
+    render(
+      <Dropzone file={null} error={null} onSelect={vi.fn()} onClear={vi.fn()} />,
+    );
+    const button = screen.getByRole("button", { name: UPLOAD.dropPrompt });
+    const zone = button.parentElement as HTMLElement;
+
+    fireEvent.dragEnter(zone);
+    expect(zone).toHaveAttribute("data-dragging", "true");
+    expect(zone.className).toContain("border-primary");
+    expect(zone.className).toContain("bg-primary-tint");
+
+    fireEvent.dragLeave(zone);
+    expect(zone).not.toHaveAttribute("data-dragging");
+    expect(zone.className).not.toContain("border-primary");
+  });
+
+  it("shows the selected file with its size and a 44px clear control", async () => {
     const onClear = vi.fn();
     const file = new File(["x".repeat(2048)], "van-ban.pdf", {
       type: "application/pdf",
@@ -71,9 +90,10 @@ describe("Dropzone", () => {
     );
     expect(screen.getByText("van-ban.pdf")).toBeInTheDocument();
     expect(screen.getByText("2 KB")).toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole("button", { name: UPLOAD.clearFile }),
-    );
+    const clear = screen.getByRole("button", { name: UPLOAD.clearFile });
+    expect(clear).toHaveClass("min-h-touch-target");
+    expect(clear).toHaveClass("min-w-touch-target");
+    await userEvent.click(clear);
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 

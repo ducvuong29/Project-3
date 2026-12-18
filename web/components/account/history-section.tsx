@@ -1,8 +1,9 @@
 "use client";
 
 import { CircleAlert, Trash2 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { ConfirmDialog } from "@/components/account/confirm-dialog";
@@ -12,12 +13,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch, ApiEnvelopeError } from "@/lib/api";
 import type { ConversationList, ConversationSummary } from "@/lib/api-types";
 import { ROUTES } from "@/lib/auth/strings";
+import { historyStatusLabel } from "@/lib/citizen/history";
 import { formatDateICT } from "@/lib/format";
-import { ACCOUNT } from "@/lib/strings";
+import { ACCOUNT, CITIZEN_HISTORY } from "@/lib/strings";
 
 type Load = "loading" | "error" | "ready";
 
+function isUnauthorized(error: unknown): boolean {
+  return error instanceof ApiEnvelopeError && error.status === 401;
+}
+
 export function HistorySection() {
+  const router = useRouter();
   const [load, setLoad] = useState<Load>("loading");
   const [items, setItems] = useState<ConversationSummary[]>([]);
   const [alert, setAlert] = useState<string | null>(null);
@@ -29,6 +36,18 @@ export function HistorySection() {
   const alertRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const deleteAllTriggerRef = useRef<HTMLButtonElement>(null);
+  // Redirect-only lookup; the fetch callback must not follow router identity.
+  const routerRef = useRef(router);
+  useEffect(() => {
+    routerRef.current = router;
+  }, [router]);
+
+  const redirectToLogin = useCallback(() => {
+    const next = window.location.pathname + window.location.search;
+    routerRef.current.push(
+      `${ROUTES.login}?reason=expired&next=${encodeURIComponent(next)}`,
+    );
+  }, []);
 
   // The return target is unmounted once its row or the whole list is gone;
   // focus then goes to the section heading instead of dropping to body.
@@ -44,10 +63,14 @@ export function HistorySection() {
       const data = await apiFetch<ConversationList>("/v1/conversations");
       setItems(data.items);
       setLoad("ready");
-    } catch {
+    } catch (error) {
+      if (isUnauthorized(error)) {
+        redirectToLogin();
+        return;
+      }
       setLoad("error");
     }
-  }, []);
+  }, [redirectToLogin]);
 
   useEffect(() => {
     void fetchList();
@@ -67,7 +90,10 @@ export function HistorySection() {
       await request();
       return true;
     } catch (error) {
-      if (notFoundOk && error instanceof ApiEnvelopeError && error.status === 404) return true;
+      if (notFoundOk && error instanceof ApiEnvelopeError && error.status === 404) {
+        return true;
+      }
+      if (isUnauthorized(error)) redirectToLogin();
       throw error;
     } finally {
       pendingRef.current = false;
@@ -82,7 +108,11 @@ export function HistorySection() {
       setItems([]);
       toast.success(ACCOUNT.deleteAllDone);
       focusHeadingIfLost(deleteAllTriggerRef.current);
-    } catch {
+    } catch (error) {
+      if (isUnauthorized(error)) {
+        setDeleteAllOpen(false);
+        return;
+      }
       setAlert(ACCOUNT.deleteAllFailed);
     }
     setDeleteAllOpen(false);
@@ -92,17 +122,26 @@ export function HistorySection() {
     const row = target;
     if (!row) return;
     try {
-      const done = await run(() =>
-        apiFetch<void>(`/v1/conversations/${row.conversation_id}`, { method: "DELETE" }),
+      const done = await run(
+        () =>
+          apiFetch<void>(`/v1/conversations/${row.conversation_id}`, {
+            method: "DELETE",
+          }),
         true,
       );
       if (done) {
-        setItems((previous) => previous.filter((i) => i.conversation_id !== row.conversation_id));
+        setItems((previous) =>
+          previous.filter((i) => i.conversation_id !== row.conversation_id),
+        );
         toast.success(ACCOUNT.deleteOneDone);
         focusHeadingIfLost(openerRef.current);
       }
     } catch (error) {
-      setAlert(error instanceof ApiEnvelopeError ? error.message_vi : ACCOUNT.deleteAllFailed);
+      if (isUnauthorized(error)) {
+        setTarget(null);
+        return;
+      }
+      setAlert(ACCOUNT.deleteOneFailed);
     }
     setTarget(null);
   }
@@ -115,7 +154,7 @@ export function HistorySection() {
         tabIndex={-1}
         className="text-body font-semibold"
       >
-        {ACCOUNT.historyHeading}
+        {CITIZEN_HISTORY.railLabel}
       </h2>
       <p className="text-body-sm">{ACCOUNT.privacy}</p>
       <p className="text-caption text-muted-foreground">{ACCOUNT.logsNote}</p>
@@ -150,31 +189,35 @@ export function HistorySection() {
       ) : null}
       {load === "ready" && items.length > 0 ? (
         <ul className="flex flex-col divide-y divide-border">
-          {items.map((item) => (
-            <li key={item.conversation_id} className="flex items-center gap-2 py-1">
-              <Link
-                href={`${ROUTES.home}?c=${item.conversation_id}`}
-                className="group -mx-2 min-h-touch-target min-w-0 flex-1 rounded-control px-2 py-2 transition-colors hover:bg-primary-tint motion-reduce:transition-none"
-              >
-                <span className="line-clamp-2 block text-body-sm break-words text-primary group-hover:underline underline-offset-4">{item.title}</span>
-                <span className="block text-caption text-muted-foreground">
-                  {formatDateICT(item.updated_at)}
-                </span>
-              </Link>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label={ACCOUNT.deleteOneLabel(item.title)}
-                onClick={(event) => {
-                  openerRef.current = event.currentTarget;
-                  setTarget(item);
-                }}
-              >
-                <Trash2 aria-hidden="true" />
-              </Button>
-            </li>
-          ))}
+          {items.map((item) => {
+            const label = historyStatusLabel(item.last_answer_status);
+            return (
+              <li key={item.conversation_id} className="flex items-center gap-2 py-1">
+                <Link
+                  href={`${ROUTES.home}?c=${item.conversation_id}`}
+                  className="group -mx-2 min-h-touch-target min-w-0 flex-1 rounded-control px-2 py-2 transition-colors hover:bg-primary-tint motion-reduce:transition-none"
+                >
+                  <span className="line-clamp-2 block text-body-sm break-words text-primary group-hover:underline underline-offset-4">{item.title}</span>
+                  <span className="flex flex-wrap gap-x-2 text-caption text-muted-foreground">
+                    <span>{formatDateICT(item.updated_at)}</span>
+                    {label ? <span>{label}</span> : null}
+                  </span>
+                </Link>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={ACCOUNT.deleteOneLabel(item.title)}
+                  onClick={(event) => {
+                    openerRef.current = event.currentTarget;
+                    setTarget(item);
+                  }}
+                >
+                  <Trash2 aria-hidden="true" />
+                </Button>
+              </li>
+            );
+          })}
         </ul>
       ) : null}
 
@@ -206,7 +249,9 @@ export function HistorySection() {
         onOpenChange={(next) => {
           if (!next && !pending) setTarget(null);
         }}
-        title={ACCOUNT.deleteOneTitle}
+        title={
+          target ? ACCOUNT.deleteOneTitle(target.title) : ACCOUNT.deleteOneConfirm
+        }
         body={ACCOUNT.deleteOneBody}
         actionLabel={ACCOUNT.deleteOneConfirm}
         pending={pending}

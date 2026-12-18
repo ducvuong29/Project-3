@@ -20,32 +20,37 @@ export function ClaimText({
   turnId: number;
 }) {
   const now = new Date();
+  const citations = claim.citations.map((citation, index) => {
+    // claim ids restart per answer, so the turn id scopes the key.
+    const key = `${turnId}:${claim.claim_id}:${index}`;
+    // A chip without a chunk_id cannot open a source: plain text, logged.
+    if (!citation.chunk_id) {
+      console.error("claim contract: citation has no chunk_id", {
+        claim_id: claim.claim_id,
+      });
+      return <span key={`plain-${index}`}>{citation.display}</span>;
+    }
+    return (
+      <CitationChip
+        key={`${citation.chunk_id}-${index}`}
+        citation={citation}
+        selected={source.selectedKey === key}
+        mode={source.mode}
+        expired={isExpiredToday(citation.expiry_date, now)}
+        onOpen={(trigger) => source.onOpenSource(citation, key, trigger)}
+      />
+    );
+  });
   return (
     <p className="text-body break-words whitespace-pre-wrap text-foreground">
       {claim.text}
-      {claim.citations.map((citation, index) => {
-        // claim ids restart per answer, so the turn id scopes the key.
-        const key = `${turnId}:${claim.claim_id}:${index}`;
-        // A chip without a chunk_id cannot open a source: plain text, logged.
-        if (!citation.chunk_id) {
-          console.error("claim contract: citation has no chunk_id", {
-            claim_id: claim.claim_id,
-          });
-          return <span key={`plain-${index}`}> {citation.display}</span>;
-        }
-        return (
-          <span key={`${citation.chunk_id}-${index}`}>
-            {" "}
-            <CitationChip
-              citation={citation}
-              selected={source.selectedKey === key}
-              mode={source.mode}
-              expired={isExpiredToday(citation.expiry_date, now)}
-              onOpen={(trigger) => source.onOpenSource(citation, key, trigger)}
-            />
-          </span>
-        );
-      })}
+      {/* One wrapping row per claim: 8px gaps, no per-chip margins, each chip
+          stays a single unit (whitespace-nowrap on the chip). */}
+      {citations.length > 0 ? (
+        <span className="mt-2 flex flex-wrap items-center gap-2">
+          {citations}
+        </span>
+      ) : null}
     </p>
   );
 }

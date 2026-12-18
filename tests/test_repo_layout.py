@@ -112,6 +112,9 @@ REQUIRED_FILES = (
     "scripts/check_contract.py",
     "scripts/export_openapi.py",
     "scripts/wake_services.py",
+    "scripts/demo_snapshot.py",
+    "scripts/demo-runbook.md",
+    "api/tests/test_demo_snapshot.py",
     # web
     "web/package.json",
     "web/package-lock.json",
@@ -294,7 +297,7 @@ API_PINS = {
 }
 
 WEB_PINS = {
-    "next": "16.4.2",
+    "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sonner": "2.0.8",

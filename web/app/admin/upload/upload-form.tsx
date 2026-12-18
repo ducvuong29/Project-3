@@ -241,6 +241,16 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
       return;
     }
     setFileError(null);
+    // A file chosen after a finished job starts a clean card instead of
+    // attaching to the old outcome.
+    if (job && (job.state === "done" || job.state === "failed")) {
+      setJob(null);
+      setPagesUnindexed(null);
+      setJobParam(null);
+      setDuplicate(null);
+      setPollError(null);
+      setAlert(null);
+    }
     setFile(next);
   }
 
@@ -413,6 +423,10 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
         </div>
 
         <form noValidate onSubmit={handleSubmit}>
+          <fieldset
+            disabled={busy || jobLive}
+            className="m-0 min-w-0 border-0 p-0"
+          >
           <div
             className={cn(
               "flex flex-col gap-6",
@@ -423,7 +437,7 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
           >
             <section
               aria-labelledby="file-section"
-              className="flex min-w-0 flex-col gap-4"
+              className="flex min-w-0 flex-col gap-4 rounded-2xl bg-surface-muted p-4 sm:p-6"
             >
               <h2 id="file-section" className="text-body font-semibold">
                 {UPLOAD.fileSection}
@@ -748,17 +762,25 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
                           error={errors[fields.expected_article]}
                         >
                           {(control) => (
-                            <Input
-                              {...control}
-                              value={row.expected_article}
-                              onChange={(event) =>
-                                setQuestion(
-                                  index,
-                                  "expected_article",
-                                  event.target.value,
-                                )
-                              }
-                            />
+                            <>
+                              <Input
+                                {...control}
+                                value={row.expected_article}
+                                placeholder={
+                                  UPLOAD.expectedArticlePlaceholder
+                                }
+                                onChange={(event) =>
+                                  setQuestion(
+                                    index,
+                                    "expected_article",
+                                    event.target.value,
+                                  )
+                                }
+                              />
+                              <p className="text-caption text-muted-foreground">
+                                {UPLOAD.expectedArticleHint}
+                              </p>
+                            </>
                           )}
                         </Field>
                       </fieldset>
@@ -785,13 +807,14 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
                         if (busy || jobLive) event.preventDefault();
                       }}
                     >
-                      {UPLOAD.submit}
+                      {busy ? UPLOAD.submitting : UPLOAD.submit}
                     </Button>
                   </div>
                 </div>
               </section>
             ) : null}
           </div>
+          </fieldset>
         </form>
       </div>
 

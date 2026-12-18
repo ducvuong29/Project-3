@@ -239,6 +239,26 @@ def test_a_same_law_ready_hit_records_hit_before_and_rank(index, world, monkeypa
     assert (row["status"], row["summary_hits"], row["summary_total"]) == ("stable", 1, 1)
 
 
+def test_expected_article_accepts_dieu_prefix_and_bare_number(index, world, monkeypatch) -> None:
+    document, article_index = prepare_indexed(index, world, make_pdf_bytes("verify-article-alias"), monkeypatch)
+    question = {"question": "Quy định về hợp đồng lao động?", "expected_article": "Điều 1"}
+    vector = FakeEmbedder(DIMENSION).embed([question["question"]])[0]
+    seed_point(
+        index,
+        doc_id=uuid.uuid4(),
+        law_id=document.law_id,
+        article_ids=("1",),
+        dense=vector,
+    )
+
+    run_stage_verify(document, article_index, index, questions=[question])
+
+    row = search_checks(document.doc_id)[0]
+    assert (row["hit_before"], row["rank_before"]) == (True, 1)
+    assert row["hit_after"] is True
+    assert (row["status"], row["summary_hits"], row["summary_total"]) == ("stable", 1, 1)
+
+
 # --------------------------------------------------------------------------- #
 # Badges and empty question sets
 # --------------------------------------------------------------------------- #

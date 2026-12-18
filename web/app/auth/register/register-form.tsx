@@ -11,6 +11,9 @@ import { AuthCard } from "@/components/auth/auth-card";
 import { FormField } from "@/components/auth/form-field";
 import { PasswordToggle } from "@/components/auth/password-toggle";
 import { Button } from "@/components/ui/button";
+import { readDraft } from "@/lib/auth/draft";
+import { markLandingFocus } from "@/lib/auth/focus";
+import { landingFor, roleFromClaims } from "@/lib/auth/landing";
 import { writePendingEmail } from "@/lib/auth/pending-email";
 import { emailRedirectTo } from "@/lib/auth/redirect";
 import { REGISTER, REGISTER_ERRORS, ROUTES } from "@/lib/auth/strings";
@@ -30,11 +33,15 @@ export function RegisterForm() {
   const [pending, setPending] = useState(false);
   const pendingRef = useRef(false);
   const alertRef = useRef<HTMLDivElement>(null);
-  const fieldRefs = {
-    email: useRef<HTMLInputElement>(null),
-    password: useRef<HTMLInputElement>(null),
-    confirm: useRef<HTMLInputElement>(null),
-  };
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const confirmRef = useRef<HTMLInputElement>(null);
+  const fieldRefs = { email: emailRef, password: passwordRef, confirm: confirmRef };
+
+  // The first field takes focus so a keyboard visitor can start typing at once.
+  useEffect(() => {
+    emailRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     if (alert) alertRef.current?.focus();
@@ -56,7 +63,8 @@ export function RegisterForm() {
     setPending(true);
     const normalized = normalizeEmail(email);
     try {
-      const { error } = await getSupabase().auth.signUp({
+      const supabase = getSupabase();
+      const { data, error } = await supabase.auth.signUp({
         email: normalized,
         password,
         options: { emailRedirectTo: emailRedirectTo() },
@@ -67,6 +75,19 @@ export function RegisterForm() {
         );
       } else {
         writePendingEmail(normalized);
+        if (data.session) {
+          // Confirmation is off: the new account is signed in, so take the same
+          // landing as a login (a held question still wins).
+          let claims: unknown = null;
+          try {
+            claims = (await supabase.auth.getClaims()).data?.claims ?? null;
+          } catch {
+            // No readable claims: the role defaults to user.
+          }
+          markLandingFocus();
+          router.replace(landingFor(roleFromClaims(claims), readDraft()));
+          return; // stay pending while navigating
+        }
         router.push(ROUTES.verifyEmail);
         return; // stay pending while navigating
       }

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { signInAs } from "./admin-fixtures";
 import { expectNoSeriousAxe } from "./axe";
 
 // Story 3.10a surface A: the guest home must work at the 320px reflow floor
@@ -33,7 +34,7 @@ for (const width of [320, 1280]) {
     await expect(
       page.getByRole("heading", {
         level: 1,
-        name: "Bạn đang gặp chuyện gì?",
+        name: "Bạn muốn tra cứu điều gì?",
       }),
     ).toBeVisible();
     await expect(
@@ -54,12 +55,18 @@ for (const width of [320, 1280]) {
       "aria-pressed",
       "true",
     );
+    // Deferred auth: the real composer with one send control plus the header
+    // sign-in link; no login control inside the input.
     await expect(
-      page.getByRole("button", { name: "Đăng nhập để đặt câu hỏi" }),
+      page.getByRole("textbox", { name: "Câu hỏi của bạn" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Gửi câu hỏi" }),
+      page.getByRole("button", { name: "Đăng nhập để gửi câu hỏi" }),
     ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Đăng nhập" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Gửi câu hỏi", exact: true }),
+    ).toHaveCount(0);
     await expect(
       page.getByRole("button", { name: "Tài khoản" }),
     ).toHaveCount(0);
@@ -69,6 +76,52 @@ for (const width of [320, 1280]) {
     await expectNoSeriousAxe(page);
   });
 }
+
+test("a guest send holds the question and domain; login returns prefilled without auto-send", async ({
+  context,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoGuestHome(page);
+
+  const question = "Tôi muốn ly hôn thì cần làm gì?";
+  await page.getByLabel("Câu hỏi của bạn").fill(question);
+  await page.getByRole("button", { name: "Lao động" }).click();
+  await page.getByRole("button", { name: "Đăng nhập để gửi câu hỏi" }).click();
+
+  // G3 shows the held question, the chosen domain and the return note.
+  await expect(page).toHaveURL(/\/auth\/login$/);
+  await expect(
+    page.getByRole("heading", { name: "Câu hỏi đang giữ" }),
+  ).toBeVisible();
+  await expect(page.getByText(question)).toBeVisible();
+  await expect(page.getByText("Lĩnh vực: Lao động")).toBeVisible();
+
+  const draft = await page.evaluate(() =>
+    JSON.parse(window.sessionStorage.getItem("auth.draft") ?? "null"),
+  );
+  expect(draft).toMatchObject({ question, domain: "lao_dong", returnTo: "/" });
+
+  // The fake backend has no password endpoint, so the session cookie lands
+  // the way it would right after a real sign-in; loading G3 then routes the
+  // visitor back to the held question.
+  await signInAs(context, "user");
+  await page.goto("/auth/login");
+
+  const textarea = page.getByLabel("Câu hỏi của bạn");
+  await expect(page).toHaveURL("http://localhost:3000/");
+  await expect(textarea).toHaveValue(question);
+  await expect(
+    page.getByRole("button", { name: "Lao động" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(textarea).toBeFocused();
+  // The held question is never auto-sent.
+  await expect(page.getByRole("article")).toHaveCount(0);
+  // And the draft is consumed exactly once.
+  expect(
+    await page.evaluate(() => window.sessionStorage.getItem("auth.draft")),
+  ).toBeNull();
+});
 
 test("the help button opens the legend dialog; Escape and Đóng close it", async ({
   page,

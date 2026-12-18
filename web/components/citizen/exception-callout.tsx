@@ -23,16 +23,17 @@ export function ExceptionCallout({
         />
         {ANSWER_CARD.exceptionHeading}
       </h3>
-      <div className="mt-2 flex flex-col gap-2 rounded-md bg-surface p-3">
+      <ul className="mt-2 flex list-none flex-col gap-2 rounded-md bg-surface p-3">
         {claims.map((claim) => (
-          <ClaimText
-            key={claim.claim_id}
-            claim={claim}
-            source={source}
-            turnId={turnId}
-          />
+          <li key={claim.claim_id}>
+            <ClaimText
+              claim={claim}
+              source={source}
+              turnId={turnId}
+            />
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

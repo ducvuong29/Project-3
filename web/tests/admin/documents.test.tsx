@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -22,6 +23,7 @@ import {
 } from "@/lib/admin/documents";
 import { ApiEnvelopeError, ApiNetworkError } from "@/lib/api";
 import type { DocumentSummary, DomainsResponse } from "@/lib/api-types";
+import { markLandingFocus } from "@/lib/auth/focus";
 import { ADMIN_DOCUMENTS } from "@/lib/strings";
 
 const { apiFetch } = vi.hoisted(() => ({ apiFetch: vi.fn() }));
@@ -47,6 +49,7 @@ const READY_DOC: DocumentSummary = {
   uploaded_at: "2026-10-27T18:30:00Z",
   pages_unindexed: 2,
   latest_job_id: null,
+  latest_job_status: null,
   search_check: {
     summary_hits: 2,
     summary_total: 2,
@@ -67,6 +70,7 @@ const PROCESSING_DOC: DocumentSummary = {
   uploaded_by: null,
   pages_unindexed: 0,
   latest_job_id: "20000000-0000-4000-8000-000000000009",
+  latest_job_status: "running",
   search_check: null,
 };
 
@@ -74,6 +78,21 @@ const PROCESSING_NO_JOB: DocumentSummary = {
   ...PROCESSING_DOC,
   doc_id: "10000000-0000-4000-8000-000000000004",
   latest_job_id: null,
+  latest_job_status: null,
+};
+
+const QUEUED_DOC: DocumentSummary = {
+  ...PROCESSING_DOC,
+  doc_id: "10000000-0000-4000-8000-000000000005",
+  title_vi: "Luật Đất đai",
+  latest_job_status: "queued",
+};
+
+const FAILED_DOC: DocumentSummary = {
+  ...PROCESSING_DOC,
+  doc_id: "10000000-0000-4000-8000-000000000006",
+  title_vi: "Luật Nhà ở",
+  latest_job_status: "failed",
 };
 
 const REPLACED_DOC: DocumentSummary = {
@@ -141,13 +160,14 @@ async function openDeleteDialog(title: string) {
     name: ADMIN_DOCUMENTS.deleteName(title),
   });
   await user.click(trigger);
-  const dialog = screen.getByRole("dialog");
+  const dialog = await screen.findByRole("alertdialog");
   return { user, dialog, trigger };
 }
 
 beforeEach(() => {
   apiFetch.mockReset();
   toastSuccess.mockReset();
+  window.sessionStorage.clear();
 });
 
 describe("document helpers", () => {
@@ -159,17 +179,29 @@ describe("document helpers", () => {
     expect(effectiveBadge(status)).toEqual({ label, tone });
   });
 
-  it("maps only processing and ready statuses to a processing badge", () => {
-    expect(processingBadge("processing")).toEqual({
+  it("maps the latest job state before the document status", () => {
+    expect(processingBadge("processing", null)).toEqual({
       label: ADMIN_DOCUMENTS.processing,
       tone: "processing",
     });
-    expect(processingBadge("ready")).toEqual({
+    expect(processingBadge("ready", null)).toEqual({
       label: ADMIN_DOCUMENTS.ready,
       tone: "ready",
     });
-    expect(processingBadge("replaced")).toBeNull();
-    expect(processingBadge("unknown")).toBeNull();
+    expect(processingBadge("processing", "queued")).toEqual({
+      label: ADMIN_DOCUMENTS.processingQueued,
+      tone: "processing",
+    });
+    expect(processingBadge("processing", "running")).toEqual({
+      label: ADMIN_DOCUMENTS.processing,
+      tone: "processing",
+    });
+    expect(processingBadge("processing", "failed")).toEqual({
+      label: ADMIN_DOCUMENTS.processingFailed,
+      tone: "failed",
+    });
+    expect(processingBadge("replaced", null)).toBeNull();
+    expect(processingBadge("unknown", null)).toBeNull();
   });
 
   it("maps stable and warn search checks, and blanks absent ones", () => {
@@ -214,14 +246,19 @@ describe("document helpers", () => {
     expect(domainLabel(new Map(), "lao_dong")).toBe("lao_dong");
   });
 
-  it("builds the processing job link and the delete-blocked reason", () => {
+  it("builds the processing job link and blocks delete only for a live job", () => {
     expect(processingJobHref("job-1")).toBe("/admin/upload?job=job-1");
     expect(deleteBlockedReason(PROCESSING_DOC, false)).toBe(
+      ADMIN_DOCUMENTS.deleteDisabled,
+    );
+    expect(deleteBlockedReason(QUEUED_DOC, false)).toBe(
       ADMIN_DOCUMENTS.deleteDisabled,
     );
     expect(deleteBlockedReason(READY_DOC, true)).toBe(
       ADMIN_DOCUMENTS.deleteDisabled,
     );
+    // A failed job keeps its document deletable instead of wedging it.
+    expect(deleteBlockedReason(FAILED_DOC, false)).toBeNull();
     expect(deleteBlockedReason(READY_DOC, false)).toBeNull();
   });
 });
@@ -358,7 +395,7 @@ describe("DocumentsTable content", () => {
     }
 
     const processingLink = within(table).getByRole("link", {
-      name: ADMIN_DOCUMENTS.processing,
+      name: ADMIN_DOCUMENTS.processingLink(PROCESSING_DOC.title_vi, ADMIN_DOCUMENTS.processing),
     });
     expect(processingLink).toHaveAttribute(
       "href",
@@ -422,8 +459,99 @@ describe("DocumentsTable content", () => {
       within(table).getByText(ADMIN_DOCUMENTS.processing),
     ).toBeInTheDocument();
     expect(
-      within(table).queryByRole("link", { name: ADMIN_DOCUMENTS.processing }),
+      within(table).queryByRole("link", {
+        name: ADMIN_DOCUMENTS.processingLink(PROCESSING_NO_JOB.title_vi, ADMIN_DOCUMENTS.processing),
+      }),
     ).toBeNull();
+  });
+
+  it("shows queued and failed job states and keeps a failed row deletable", async () => {
+    serve({ documents: [QUEUED_DOC, FAILED_DOC] });
+    render(<DocumentsTable />);
+
+    const table = await screen.findByRole("table");
+    expect(
+      within(table).getByText(ADMIN_DOCUMENTS.processingQueued),
+    ).toBeInTheDocument();
+    expect(
+      within(table).getByText(ADMIN_DOCUMENTS.processingFailed),
+    ).toBeInTheDocument();
+    expect(
+      within(table).getByRole("link", {
+        name: ADMIN_DOCUMENTS.processingLink(QUEUED_DOC.title_vi, ADMIN_DOCUMENTS.processingQueued),
+      }),
+    ).toHaveAttribute(
+      "href",
+      `/admin/upload?job=${QUEUED_DOC.latest_job_id}`,
+    );
+
+    const queuedRow = document.getElementById(
+      `doc-${QUEUED_DOC.doc_id}`,
+    ) as HTMLElement;
+    expect(
+      within(queuedRow).getByRole("button", {
+        name: ADMIN_DOCUMENTS.deleteName(QUEUED_DOC.title_vi),
+      }),
+    ).toHaveAttribute("aria-disabled", "true");
+
+    const failedRow = document.getElementById(
+      `doc-${FAILED_DOC.doc_id}`,
+    ) as HTMLElement;
+    expect(
+      within(failedRow).getByRole("button", {
+        name: ADMIN_DOCUMENTS.deleteName(FAILED_DOC.title_vi),
+      }),
+    ).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("labels the search, counts matches and recovers from no results", async () => {
+    serve();
+    const user = userEvent.setup();
+    render(<DocumentsTable />);
+    await screen.findByRole("table");
+
+    expect(
+      screen.getByText(ADMIN_DOCUMENTS.searchLabel),
+    ).toBeInTheDocument();
+    const search = screen.getByRole("searchbox", {
+      name: ADMIN_DOCUMENTS.searchLabel,
+    });
+    await user.type(search, "lao dong");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      ADMIN_DOCUMENTS.matchCount(1),
+    );
+
+    await user.clear(search);
+    await user.type(search, "khong co van ban");
+    const noResults = await screen.findByRole("status");
+    expect(noResults).toHaveTextContent(
+      ADMIN_DOCUMENTS.noResults("khong co van ban"),
+    );
+    expect(screen.queryByRole("table")).toBeNull();
+
+    await user.click(
+      within(noResults).getByRole("button", {
+        name: ADMIN_DOCUMENTS.clearSearch,
+      }),
+    );
+    expect(search).toHaveValue("");
+    expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(search).toHaveFocus();
+  });
+});
+
+describe("DocumentsTable landing focus", () => {
+  it("takes the post-login flag and focuses the documents heading", async () => {
+    markLandingFocus();
+    serve();
+    render(<DocumentsTable />);
+
+    const heading = screen.getByRole("heading", {
+      level: 1,
+      name: ADMIN_DOCUMENTS.title,
+    });
+    await waitFor(() => expect(heading).toHaveFocus());
+    expect(window.sessionStorage.getItem("auth.focusLanding")).toBeNull();
   });
 });
 
@@ -447,7 +575,7 @@ describe("DocumentsTable delete", () => {
       within(dialog).getByRole("button", {
         name: ADMIN_DOCUMENTS.confirmDelete,
       }),
-    ).toHaveAttribute("data-variant", "destructive");
+    ).toHaveClass("bg-destructive");
     await waitFor(() => expect(cancel).toHaveFocus());
 
     await user.click(cancel);
@@ -456,20 +584,16 @@ describe("DocumentsTable delete", () => {
     expect(deleteCalls()).toHaveLength(0);
   });
 
-  it("cancels on Escape and on a scrim click", async () => {
+  it("cancels on Escape and returns focus to the row trigger", async () => {
     serve();
     render(<DocumentsTable />);
 
-    const first = await openDeleteDialog(READY_DOC.title_vi);
-    fireEvent(
-      first.dialog,
-      new Event("cancel", { bubbles: false, cancelable: true }),
+    const { user, trigger } = await openDeleteDialog(READY_DOC.title_vi);
+    await user.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(screen.queryByRole("alertdialog")).toBeNull(),
     );
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-
-    const second = await openDeleteDialog(READY_DOC.title_vi);
-    fireEvent.click(second.dialog, { clientX: 5, clientY: 5 });
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
 
     expect(deleteCalls()).toHaveLength(0);
   });
@@ -523,6 +647,50 @@ describe("DocumentsTable delete", () => {
     expect(deleteCalls()).toHaveLength(0);
   });
 
+  it("releases the local block when the refreshed latest job is failed", async () => {
+    const documents = [READY_DOC];
+    serve({
+      documents,
+      onDelete: async () => {
+        documents[0] = {
+          ...READY_DOC,
+          status: "processing",
+          latest_job_id: "20000000-0000-4000-8000-000000000009",
+          latest_job_status: "failed",
+        };
+        throw new ApiEnvelopeError(
+          409,
+          "job_running",
+          ADMIN_DOCUMENTS.deleteDisabled,
+          false,
+        );
+      },
+    });
+    render(<DocumentsTable />);
+
+    const { user, dialog } = await openDeleteDialog(READY_DOC.title_vi);
+    await user.click(
+      within(dialog).getByRole("button", {
+        name: ADMIN_DOCUMENTS.confirmDelete,
+      }),
+    );
+
+    const table = await screen.findByRole("table");
+    const row = document.getElementById(
+      `doc-${READY_DOC.doc_id}`,
+    ) as HTMLElement;
+    expect(await within(row).findByRole("alert")).toHaveTextContent(
+      ADMIN_DOCUMENTS.deleteDisabled,
+    );
+    const button = within(table).getByRole("button", {
+      name: ADMIN_DOCUMENTS.deleteName(READY_DOC.title_vi),
+    });
+    await waitFor(() =>
+      expect(button).not.toHaveAttribute("aria-disabled", "true"),
+    );
+    expect(within(row).getByText(ADMIN_DOCUMENTS.processingFailed)).toBeInTheDocument();
+  });
+
   it("keeps the row blocked when the 409 refresh fails", async () => {
     let documentCalls = 0;
     apiFetch.mockImplementation((path: string, init?: RequestInit) => {
@@ -555,10 +723,13 @@ describe("DocumentsTable delete", () => {
     );
 
     await waitFor(() => expect(documentCalls).toBe(2));
-    expect(await screen.findByRole("alert")).toHaveTextContent(
+    const table = screen.getByRole("table");
+    const row = document.getElementById(
+      `doc-${READY_DOC.doc_id}`,
+    ) as HTMLElement;
+    expect(within(row).getByRole("alert")).toHaveTextContent(
       ADMIN_DOCUMENTS.deleteDisabled,
     );
-    const table = screen.getByRole("table");
     const button = within(table).getByRole("button", {
       name: ADMIN_DOCUMENTS.deleteName(READY_DOC.title_vi),
     });
@@ -577,6 +748,7 @@ describe("DocumentsTable delete", () => {
           ...READY_DOC,
           status: "processing",
           latest_job_id: "20000000-0000-4000-8000-000000000009",
+          latest_job_status: "running",
         };
         throw new ApiEnvelopeError(
           409,
@@ -595,15 +767,19 @@ describe("DocumentsTable delete", () => {
       }),
     );
 
-    const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(ADMIN_DOCUMENTS.deleteDisabled);
+    const table = screen.getByRole("table");
+    const row = document.getElementById(
+      `doc-${READY_DOC.doc_id}`,
+    ) as HTMLElement;
+    expect(await within(row).findByRole("alert")).toHaveTextContent(
+      ADMIN_DOCUMENTS.deleteDisabled,
+    );
     expect(toastSuccess).not.toHaveBeenCalled();
 
-    const table = screen.getByRole("table");
     await waitFor(() =>
       expect(
         within(table).getByRole("link", {
-          name: ADMIN_DOCUMENTS.processing,
+          name: ADMIN_DOCUMENTS.processingLink(READY_DOC.title_vi, ADMIN_DOCUMENTS.processing),
         }),
       ).toBeInTheDocument(),
     );
@@ -646,9 +822,43 @@ describe("DocumentsTable delete", () => {
       }),
     );
 
-    const alert = await screen.findByRole("alert");
+    const row = document.getElementById(
+      `doc-${READY_DOC.doc_id}`,
+    ) as HTMLElement;
+    const alert = await within(row).findByRole("alert");
     expect(alert).toHaveTextContent(message);
     expect(screen.getAllByText(READY_DOC.title_vi).length).toBeGreaterThan(0);
     expect(deleteCalls()).toHaveLength(1);
+  });
+
+  it("keeps the dialog open with a pending action until the DELETE settles", async () => {
+    let release: () => void = () => {};
+    serve({
+      onDelete: () =>
+        new Promise<void>((resolve) => {
+          release = resolve;
+        }),
+    });
+    render(<DocumentsTable />);
+
+    const { user, dialog } = await openDeleteDialog(READY_DOC.title_vi);
+    const confirm = within(dialog).getByRole("button", {
+      name: ADMIN_DOCUMENTS.confirmDelete,
+    });
+    await user.click(confirm);
+
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    expect(confirm).toBeDisabled();
+
+    await act(async () => {
+      release();
+    });
+    await waitFor(() =>
+      expect(screen.queryByRole("alertdialog")).toBeNull(),
+    );
+    await waitFor(() =>
+      expect(screen.queryAllByText(READY_DOC.title_vi)).toHaveLength(0),
+    );
+    expect(toastSuccess).toHaveBeenCalledWith(ADMIN_DOCUMENTS.deleted);
   });
 });

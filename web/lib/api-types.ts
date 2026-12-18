@@ -859,6 +859,8 @@ export interface components {
             issued_date: string;
             /** Latest Job Id */
             latest_job_id?: string | null;
+            /** Latest Job Status */
+            latest_job_status?: ("queued" | "running" | "done" | "failed") | null;
             /** Law Id */
             law_id: string;
             /** Pages Unindexed */
@@ -909,6 +911,8 @@ export interface components {
             expiry_date: string | null;
             /** Latest Job Id */
             latest_job_id?: string | null;
+            /** Latest Job Status */
+            latest_job_status?: ("queued" | "running" | "done" | "failed") | null;
             /** Law Id */
             law_id: string;
             /** Pages Unindexed */

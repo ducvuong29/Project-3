@@ -151,7 +151,7 @@ for (const width of WIDTHS) {
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
 
     if (width === 320) {
-      // The filter row (above the composer input) is one scrollable line, not
+      // The filter row (in the composer toolbar) is one scrollable line, not
       // a clipped or wrapped block.
       const header = await page.evaluate(() => {
         const group = document.querySelector('[role="group"]')!;
@@ -360,13 +360,15 @@ test("stream status holds only the phases and focus stays in the composer", asyn
   const send = page.getByRole("button", { name: "Gửi câu hỏi" });
   await send.click();
 
-  const wait = page.getByRole("status").filter({ hasText: "Đang tra cứu" });
+  const wait = page.locator('[data-slot="step-progress"]');
   await expect(wait).toBeVisible();
-  const lines = (await wait.innerText())
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
-  expect(lines).toEqual(["Đang tra cứu", "Đang soạn câu trả lời"]);
+  await expect(wait).toContainText("Đang tra cứu");
+  await expect(wait).toContainText("Đang soạn câu trả lời");
+  // The polite status carries only the current phase; the visible block is
+  // aria-live="off" so each phase is announced once.
+  await expect(
+    page.getByRole("status").filter({ hasText: "Đang tra cứu" }),
+  ).toHaveText("Đang tra cứu");
   await expect(textarea).toBeFocused();
   // Busy keeps focus: aria-disabled, never the disabled attribute.
   await expect(send).toHaveAttribute("aria-disabled", "true");
@@ -434,7 +436,7 @@ test("skip link is the first stop and moves focus to main", async ({
   await expect(main).toHaveAttribute("tabindex", "-1");
 });
 
-test("tab order runs skip link, rail, header, conversation, filters, composer, source", async ({
+test("tab order runs skip link, rail, header, conversation, composer field, filters, send, source", async ({
   context,
   page,
   request,
@@ -475,9 +477,7 @@ test("Enter submits, Shift+Enter inserts a newline, IME Enter never submits", as
   await textarea.fill(QUESTION);
   await textarea.press("Shift+Enter");
   await expect(textarea).toHaveValue(`${QUESTION}\n`);
-  await expect(
-    page.getByRole("status").filter({ hasText: "Đang tra cứu" }),
-  ).toHaveCount(0);
+  await expect(page.locator('[data-slot="step-progress"]')).toHaveCount(0);
   await expect(page.getByRole("article")).toHaveCount(0);
 
   // An Enter that confirms an IME composition is not a send.
@@ -494,9 +494,7 @@ test("Enter submits, Shift+Enter inserts a newline, IME Enter never submits", as
   await expect(page.getByRole("article")).toHaveCount(0);
 
   await textarea.press("Enter");
-  await expect(
-    page.getByRole("status").filter({ hasText: "Đang tra cứu" }),
-  ).toBeVisible();
+  await expect(page.locator('[data-slot="step-progress"]')).toBeVisible();
   await expect(textarea).toHaveValue("");
   await expect(page.getByRole("article")).toBeVisible();
 });
@@ -629,9 +627,9 @@ test("inline links are underlined and chips keep a 1px border and a non-color se
   }
 
   const chip = await openAnswered({ context, page, request }, 360);
-  // Text buttons and chips carry the hairline border token, not border-strong
-  // (owner decision 2026-11-23); the chip text is the identifiable boundary.
-  const hairline = await tokenColor(page, "--cc-color-border");
+  // The citation chip carries the strong border token in its rest state
+  // (DESIGN Components/Citation chip), so the boundary is not color-only.
+  const hairline = await tokenColor(page, "--cc-color-border-strong");
   const border = await chip.evaluate((el) => {
     const style = getComputedStyle(el);
     return {
@@ -690,9 +688,7 @@ test("reduced motion leaves no infinite animation and no transition over 200ms",
 
   await page.getByLabel("Câu hỏi của bạn").fill(QUESTION);
   await page.getByRole("button", { name: "Gửi câu hỏi" }).click();
-  await expect(
-    page.getByRole("status").filter({ hasText: "Đang tra cứu" }),
-  ).toBeVisible();
+  await expect(page.locator('[data-slot="step-progress"]')).toBeVisible();
   expect(await audit()).toEqual({ looping: [], slow: [] });
 
   const chip = page.getByRole("button", { name: CHIP }).first();

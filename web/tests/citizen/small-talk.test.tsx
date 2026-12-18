@@ -16,21 +16,27 @@ import { CITIZEN_ASK, CITIZEN_COMPOSER, SMALL_TALK } from "@/lib/strings";
 
 import { DOMAINS, homeApi } from "./fixtures";
 
-const { apiFetch, accessToken, push, replace, refresh } = vi.hoisted(() => ({
-  apiFetch: vi.fn(),
-  accessToken: vi.fn(),
-  push: vi.fn(),
-  replace: vi.fn(),
-  refresh: vi.fn(),
-}));
+const { apiFetch, accessToken, push, replace, refresh, router } = vi.hoisted(
+  () => {
+    const router = { push: vi.fn(), replace: vi.fn(), refresh: vi.fn() };
+    return {
+      apiFetch: vi.fn(),
+      accessToken: vi.fn(),
+      push: router.push,
+      replace: router.replace,
+      refresh: router.refresh,
+      router,
+    };
+  },
+);
 
 vi.mock("@/lib/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/api")>();
   return { ...actual, apiFetch, accessToken, apiBase: () => "http://api.test" };
 });
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push, replace, refresh }),
-}));
+// One stable router object: a fresh one per render would re-run effects that
+// depend on it (src: use-conversation-list's load callback).
+vi.mock("next/navigation", () => ({ useRouter: () => router }));
 
 describe("detectSmallTalk", () => {
   it.each([

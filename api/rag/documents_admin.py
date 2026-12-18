@@ -55,7 +55,7 @@ _DETAIL_SQL = (
     "WHERE d.doc_id = %s AND d.deleted_at IS NULL"
 )
 _LATEST_JOBS_SQL = (
-    "SELECT DISTINCT ON (doc_id) doc_id, job_id FROM public.ingest_jobs "
+    "SELECT DISTINCT ON (doc_id) doc_id, job_id, state FROM public.ingest_jobs "
     "WHERE doc_id = ANY(%s) ORDER BY doc_id, created_at DESC, job_id DESC"
 )
 # One verify run shares a checked_at (one transaction); ``max`` picks the latest run and
@@ -117,11 +117,11 @@ def _now(deps: AdminDeps) -> datetime:
     return now if now.tzinfo is not None else now.replace(tzinfo=timezone.utc)
 
 
-def _latest_jobs(conn: Any, doc_ids: list[UUID]) -> dict[UUID, UUID]:
+def _latest_jobs(conn: Any, doc_ids: list[UUID]) -> dict[UUID, tuple[UUID, str]]:
     if not doc_ids:
         return {}
     rows = conn.execute(_LATEST_JOBS_SQL, (doc_ids,)).fetchall()
-    return {row[0]: row[1] for row in rows}
+    return {row[0]: (row[1], row[2]) for row in rows}
 
 
 def _latest_checks(conn: Any, doc_ids: list[UUID]) -> dict[UUID, SearchCheckSummary]:
@@ -140,7 +140,10 @@ def _latest_checks(conn: Any, doc_ids: list[UUID]) -> dict[UUID, SearchCheckSumm
 
 
 def _summary(
-    row: tuple, today, latest_job_id: UUID | None, search_check: SearchCheckSummary | None
+    row: tuple,
+    today,
+    latest_job: tuple[UUID, str] | None,
+    search_check: SearchCheckSummary | None,
 ) -> DocumentSummary:
     (
         doc_id,
@@ -159,6 +162,7 @@ def _summary(
         _replaced_by,
         _succeeds_law_id,
     ) = row
+    latest_job_id, latest_job_status = latest_job or (None, None)
     return DocumentSummary(
         doc_id=doc_id,
         law_id=law_id,
@@ -172,6 +176,7 @@ def _summary(
         uploaded_at=uploaded_at,
         pages_unindexed=pages_unindexed,
         latest_job_id=latest_job_id,
+        latest_job_status=latest_job_status,
         search_check=search_check,
     )
 
