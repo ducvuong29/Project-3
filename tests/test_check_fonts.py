@@ -54,7 +54,7 @@ def _build(
     skip_weight: int | None = None,
     serif_axis: tuple[int, int] | None = (400, 700),
 ) -> Path:
-    """Be Vietnam Pro as static 400/600/700 files (600 named like the real "SemiBold" family);
+    """Be Vietnam Pro as static 400/500/600 files (500/600 named like the real "Medium"/"SemiBold" families);
     Noto Serif as one variable file (the real build) or, with serif_axis=None, static 400/600."""
     next_dir = tmp_path / ".next"
     media = next_dir / "static" / "media"
@@ -64,7 +64,7 @@ def _build(
     files = [
         (sans, 400, None),
         (f"{sans} SemiBold", 600, None),
-        (sans, 700, None),
+        (f"{sans} Medium", 500, None),
     ]
     files += [("Noto Serif", 400, serif_axis)] if serif_axis else [("Noto Serif", 400, None), ("Noto Serif", 600, None)]
     for i, (family, weight, axis) in enumerate(files):

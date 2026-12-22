@@ -139,8 +139,9 @@ for (const width of [320, 1280]) {
     ).toBeVisible();
     await expect(textarea).toBeFocused();
 
-    // Real Esc closes the shared help dialog and returns focus to the card "?".
-    const help = card.getByRole("button", { name: "Nhãn này nghĩa là gì?" });
+    // Real Esc closes the shared help dialog and returns focus to the header "?"
+    // (the card no longer carries its own help button).
+    const help = page.getByRole("button", { name: "Giải thích các nhãn tin cậy" });
     await help.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();

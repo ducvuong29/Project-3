@@ -19,7 +19,7 @@ from fontTools.ttLib import TTFont
 
 NEXT_DIR = Path(__file__).resolve().parent.parent / ".next"
 EXPECTED_FAMILIES = ("Be Vietnam Pro", "Noto Serif")
-REQUIRED_WEIGHTS = {"Be Vietnam Pro": {400, 600, 700}, "Noto Serif": {400, 600}}
+REQUIRED_WEIGHTS = {"Be Vietnam Pro": {400, 500, 600}, "Noto Serif": {400, 600}}
 MEDIA_URL = re.compile(r"(?:/_next/static|\.\.)/media/[\w.-]+\.woff2")
 GOOGLE_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com")
 

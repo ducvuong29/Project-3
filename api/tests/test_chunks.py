@@ -166,8 +166,8 @@ def test_postgres_store_round_trips_against_a_real_database(migrated_database) -
                 """
                 INSERT INTO public.documents
                     (doc_id, law_id, source_file, title_vi, domain, doc_type,
-                     issued_date, effective_date, expiry_date, content_hash, pages_unindexed)
-                VALUES (%s, %s, %s, %s, 'dan_su', 'luat', %s, %s, %s, %s, 3)
+                     issued_date, effective_date, expiry_date, content_hash, pages_unindexed, pages_unindexed_pages)
+                VALUES (%s, %s, %s, %s, 'dan_su', 'luat', %s, %s, %s, %s, 3, '{1,2,3}')
                 """,
                 (
                     doc_id, inserted_law, "bo-luat-dan-su.pdf", "Bộ luật Dân sự",

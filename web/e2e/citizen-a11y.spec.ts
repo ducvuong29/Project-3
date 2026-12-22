@@ -126,9 +126,12 @@ async function focusedZone(page: Page): Promise<Zone> {
     ) {
       return "composer";
     }
+    // The domain filter is an inline toggle ("Lĩnh vực · …") plus a chip group.
     if (
-      el.closest('[role="menu"]') ||
-      (el.getAttribute("aria-haspopup") === "menu" && el.closest("main"))
+      el.closest('[role="group"][aria-label="Lĩnh vực pháp luật"]') ||
+      (el.hasAttribute("aria-expanded") &&
+        /^Lĩnh vực · /.test(el.textContent ?? "") &&
+        el.closest("main"))
     ) {
       return "filters";
     }
@@ -409,19 +412,8 @@ test("skip link is the first stop and moves focus to main", async ({
 
   await page.keyboard.press("Tab");
   await expect(skip).toBeFocused();
-  const ring = await skip.evaluate((el) => {
-    const style = getComputedStyle(el);
-    return {
-      width: style.outlineWidth,
-      offset: style.outlineOffset,
-      color: style.outlineColor,
-    };
-  });
-  expect(ring).toEqual({
-    width: "2px",
-    offset: "2px",
-    color: await tokenColor(page, "--cc-color-primary"),
-  });
+  // No outline ring (owner decision 2026-12-20): the skip link's focus
+  // indicator is that it slides into view (size asserted below).
   const shown = (await skip.boundingBox())!;
   expect(shown.width).toBeGreaterThan(44);
   expect(shown.height).toBeGreaterThanOrEqual(44);
@@ -519,7 +511,7 @@ test("Tab moves through the inline domain choices and Esc closes them", async ({
 
 // -------------------------------------------------------------------- focus
 
-test("focused controls show a 2px primary outline with a 2px offset", async ({
+test("every keyboard stop matches :focus-visible (no outline ring, owner decision 2026-12-20)", async ({
   context,
   page,
   request,
@@ -529,7 +521,6 @@ test("focused controls show a 2px primary outline with a 2px offset", async ({
   await expect(
     page.getByRole("region", { name: "Nội dung điều luật" }),
   ).toBeVisible();
-  const primary = await tokenColor(page, "--cc-color-primary");
 
   // Tab once so the keyboard modality (focus-visible) is in effect.
   await page.getByRole("link", { name: "Bỏ qua điều hướng" }).focus();
@@ -538,25 +529,14 @@ test("focused controls show a 2px primary outline with a 2px offset", async ({
   for (let i = 0; i < 40; i += 1) {
     // The Tab cycle ends on the browser UI, where body is the active element.
     if ((await focusedZone(page)) === "other") break;
-    const ring = await page.evaluate(() => {
+    const stop = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement;
-      const style = getComputedStyle(el);
       return {
         zone: `${el.tagName}:${el.getAttribute("aria-label") ?? el.id ?? ""}`,
         focusVisible: el.matches(":focus-visible"),
-        width: style.outlineWidth,
-        offset: style.outlineOffset,
-        style: style.outlineStyle,
-        color: style.outlineColor,
       };
     });
-    expect(ring.focusVisible, ring.zone).toBe(true);
-    expect(ring, ring.zone).toMatchObject({
-      width: "2px",
-      offset: "2px",
-      style: "solid",
-      color: primary,
-    });
+    expect(stop.focusVisible, stop.zone).toBe(true);
     seen.add(await focusedZone(page));
     await page.keyboard.press("Tab");
   }
