@@ -48,6 +48,9 @@ describe("AdminShell", () => {
     });
     expect(documents).toHaveAttribute("href", ADMIN_ROUTES.home);
     expect(upload).toHaveAttribute("href", ADMIN_ROUTES.upload);
+    expect(
+      within(nav).getByRole("link", { name: ADMIN_SHELL.review }),
+    ).toHaveAttribute("href", ADMIN_ROUTES.review);
     expect(screen.getByRole("button", { name: "Đăng xuất" })).toBeInTheDocument();
     expect(screen.getByText("nội dung")).toBeInTheDocument();
   });
@@ -75,7 +78,7 @@ describe("AdminShell", () => {
 
   it("has no auto-check nav item and no /eval link", () => {
     const nav = renderShell();
-    expect(within(nav).getAllByRole("link")).toHaveLength(2);
+    expect(within(nav).getAllByRole("link")).toHaveLength(3);
     expect(screen.queryByText(/Kiểm tra tự động/)).toBeNull();
     expect(document.querySelector('a[href="/eval"]')).toBeNull();
   });

@@ -208,6 +208,8 @@ REQUIRED_FILES = (
     "api/db/migrations/0013_stage_cache.sql",
     "api/db/migrations/0014_pipeline_log_shadow_verdicts.sql",
     "api/db/migrations/0015_eval_runs_frozen_files.sql",
+    "api/db/migrations/0016_crawl_candidates.sql",
+    "api/db/migrations/0017_crawl_bookkeeping.sql",
     "eval/runner/__init__.py",
     "eval/runner/runner.py",
     "eval/runner/errors.py",
@@ -452,7 +454,7 @@ def test_dockerfile_builds_the_frozen_api_environment() -> None:
     assert "uvicorn app.main:app" in dockerfile
     assert "PORT" in dockerfile and "8080" in dockerfile
     assert "PYTHONPATH=/app/api" in dockerfile, (
-        "api/Dockerfile must set PYTHONPATH so the ingest job can run python -m rag.ingest.worker"
+        "api/Dockerfile must set PYTHONPATH so the ingest job can run python -m app.ingest_deps"
     )
 
 
@@ -563,3 +565,10 @@ def test_secret_files_are_gitignored_and_none_are_tracked() -> None:
             name, _, value = stripped.partition("=")
             if name.endswith(("_KEY", "_TOKEN", "_SECRET", "_PASSWORD")):
                 assert value == "", f"{relative} assigns a value to {name}"
+
+
+def test_dev_launchers_report_a_dead_ingest_loop_and_keep_serving():
+    message = "dev: ingest worker loop failed to start (missing variable?)"
+    for name in ("dev.sh", "dev.ps1"):
+        text = (ROOT / "scripts" / name).read_text(encoding="utf-8")
+        assert message in text, name

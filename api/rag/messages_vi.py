@@ -70,6 +70,8 @@ MESSAGES_VI: dict[ApiErrorCode, str] = {
     ApiErrorCode.article_not_found: "Tài liệu đã bị xóa.",
     # Story 3.13a: owner-approved copy (2026-11-13); also the 404 for another user's id.
     ApiErrorCode.conversation_not_found: "Không tìm thấy cuộc trò chuyện.",
+    ApiErrorCode.candidate_not_found: "Không tìm thấy văn bản ứng viên.",
+    ApiErrorCode.invalid_domain: "Lĩnh vực không hợp lệ.",
 }
 
 

@@ -62,6 +62,8 @@ function article(extra: Partial<ArticleResponse> = {}): ArticleResponse {
     effective_status: "in_force",
     expiry_date: null,
     pdf_url: "https://s.test/a.pdf#page=4",
+    source_kind: "pdf",
+    source_url: null,
     text: TEXT,
     title_vi: "Luật Hôn nhân và gia đình",
     ...extra,
@@ -102,6 +104,40 @@ describe("source viewer", () => {
     ).toBeInTheDocument();
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
     expect(screen.getByRole("status")).toHaveTextContent(SOURCE_VIEWER.loading);
+  });
+
+  it("links html-sourced documents to the official page instead of a PDF", async () => {
+    apiFetch.mockResolvedValue(
+      article({
+        source_kind: "html",
+        source_url: "https://vbpl.vn/van-ban/52-2014-qh13",
+        pdf_url: null,
+      }),
+    );
+    render(viewer(citation("c1")));
+    const link = await screen.findByRole("link", {
+      name: SOURCE_VIEWER.officialAction,
+    });
+    expect(link).toHaveAttribute("href", "https://vbpl.vn/van-ban/52-2014-qh13");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(
+      screen.queryByRole("link", { name: SOURCE_VIEWER.pdfAction }),
+    ).toBeNull();
+  });
+
+  it("hides the original-document action for html sources without a url", async () => {
+    apiFetch.mockResolvedValue(
+      article({ source_kind: "html", source_url: null, pdf_url: null }),
+    );
+    render(viewer(citation("c1")));
+    await screen.findByRole("region", { name: SOURCE_VIEWER.viewport });
+    expect(
+      screen.queryByRole("link", { name: SOURCE_VIEWER.officialAction }),
+    ).toBeNull();
+    expect(
+      screen.queryByRole("link", { name: SOURCE_VIEWER.pdfAction }),
+    ).toBeNull();
   });
 
   it("uses the overline and legal type tokens and renders the ordered content", async () => {

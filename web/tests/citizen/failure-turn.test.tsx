@@ -76,7 +76,7 @@ const FINAL = {
 function frame(type: string, seq: number, body: Record<string, unknown> = {}) {
   return `event: ${type}\ndata: ${JSON.stringify({
     type,
-    schema_version: 5,
+    schema_version: 6,
     request_id: REQUEST_ID,
     seq,
     ...body,

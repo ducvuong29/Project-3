@@ -62,7 +62,7 @@ def test_main_without_deps_refuses_before_claiming(conn, world, capsys) -> None:
 
     row = job_row(job_id)
     assert (row["state"], row["attempts"]) == ("queued", 0)
-    assert "Story 3.1" in capsys.readouterr().err
+    assert "no deps factory" in capsys.readouterr().err
 
 
 def test_a_target_pair_absent_from_the_layouts_exits_one_before_the_claim(

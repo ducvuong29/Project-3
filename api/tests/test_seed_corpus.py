@@ -376,7 +376,8 @@ def test_real_promoted_manifest_passes_preflight(seed) -> None:
         pytest.skip("work/raw/pdfs is absent (gitignored); cannot preflight the real PDFs")
     rows, expectations = seed.preflight(REAL_MANIFEST, REAL_PDF_DIR)
     assert len(rows) == 49
-    assert {row.domain for row in rows} == set(seed.DOMAINS)
+    # The frozen manifest predates giao_thong (migration 0016), which has no documents yet.
+    assert {row.domain for row in rows} == set(seed.DOMAINS) - {"giao_thong"}
     assert len({row.law_id for row in rows}) == 49
 
     pin = next(row for row in rows if row.law_id == "01/VBHN-VPQH")
@@ -854,7 +855,7 @@ def test_domains_are_seeded_once_and_reruns_are_idempotent(
     rows = conn.execute("SELECT name FROM public.domains").fetchall()
     conn.commit()
     names = [row[0] for row in rows]
-    assert len(names) == 13
+    assert len(names) == 14
     assert set(names) == set(seed.DOMAINS)
 
 
@@ -996,7 +997,7 @@ def test_an_approved_exception_is_ready_and_the_report_records_it(
 
     report = run.report.read_text(encoding="utf-8")
     assert f"- Actor: `{OPERATOR_EMAIL}`" in report
-    assert "- Domains seeded: 13" in report
+    assert "- Domains seeded: 14" in report
     assert "- Documents ready: 2" in report and "- Documents failed: 0" in report
     assert "Article counts (actual / expected): 4 / 5" in report
     assert "| `02/2020/QH14` | 2 | 3 | source-PDF defect |" in report

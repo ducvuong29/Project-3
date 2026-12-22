@@ -170,6 +170,7 @@ function reset(nextScenario) {
   jobSeq = 0;
   jobs.clear();
   documents = makeDocuments();
+  candidates = makeCandidates();
 }
 
 const docId = (n) => `10000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -256,6 +257,34 @@ function makeDocuments() {
 
 documents = makeDocuments();
 
+// Crawl review queue: two pending candidates; the second is already in the
+// corpus, so approving it needs replace=true (else requires_replace).
+const CAND_1 = "30000000-0000-4000-8000-000000000001";
+const CAND_2 = "30000000-0000-4000-8000-000000000002";
+function makeCandidates() {
+  const base = {
+    doc_type_name: "Luật",
+    agency_name: "Quốc hội",
+    issue_date: "2024-06-01",
+    effective_date: "2025-01-01",
+    expiry_date: null,
+    eff_status: "Còn hiệu lực",
+    suggested_domain: "lao_dong",
+    status: "pending",
+    n_articles: 10,
+    doc_id: null,
+    reviewed_by: null,
+    reviewed_at: null,
+    portal_updated_at: null,
+    created_at: "2026-12-01T00:00:00Z",
+  };
+  return [
+    { ...base, failure_code: null, candidate_id: CAND_1, portal_id: "9001", law_id: "81/2024/QH15", title: "Luật Thử nghiệm Một", already_in_corpus: false },
+    { ...base, failure_code: null, candidate_id: CAND_2, portal_id: "9002", law_id: "82/2024/QH15", title: "Luật Thử nghiệm Hai", already_in_corpus: true },
+  ];
+}
+let candidates = makeCandidates();
+
 function send(res, status, payload) {
   const body = JSON.stringify(payload);
   res.writeHead(status, { "Content-Type": "application/json" });
@@ -275,7 +304,7 @@ async function readJson(req) {
 
 function askEvents() {
   const base = (seq, event) => ({
-    schema_version: 5,
+    schema_version: 6,
     request_id: ASK_REQUEST_ID,
     seq,
     ...event,
@@ -657,6 +686,54 @@ const server = createServer(async (req, res) => {
         }
         if (!items) return missing();
         return send(res, 200, { items, has_more: false, next_cursor: null });
+      }
+    }
+
+    if (path.startsWith("/v1/admin/crawl-candidates")) {
+      const sub = path.slice("/v1/admin/crawl-candidates".length);
+      const pending = candidates.filter((c) => c.status === "pending");
+      if (req.method === "GET" && sub === "/facets") {
+        return send(res, 200, {
+          status: [{ value: "pending", count: pending.length }],
+          suggested_domain: [{ value: "lao_dong", count: pending.length }],
+          doc_type_name: [{ value: "Luật", count: pending.length }],
+          agency_name: [{ value: "Quốc hội", count: pending.length }],
+        });
+      }
+      if (req.method === "GET" && sub === "") {
+        const status = new URL(req.url ?? "/", ORIGIN).searchParams.get("status") ?? "pending";
+        const items = candidates.filter((c) => status === "all" || c.status === status);
+        return send(res, 200, { items, total: items.length, limit: 25, offset: 0 });
+      }
+      if (req.method === "GET" && sub.startsWith("/")) {
+        const found = candidates.find((c) => c.candidate_id === sub.slice(1));
+        if (!found) return send(res, 404, { code: "not_found", message_vi: "Không tìm thấy." });
+        return send(res, 200, {
+          ...found,
+          portal_fields: [],
+          preview_available: true,
+          preview_lines: ["Điều 1. Phạm vi điều chỉnh"],
+          preview_total_lines: 1,
+          relations: { outgoing: [], incoming: [] },
+          source_url: `https://phapluat.gov.vn/legal-documents/${found.portal_id}`,
+        });
+      }
+      if (req.method === "POST" && (sub === "/approve" || sub === "/reject")) {
+        const payload = await readJson(req);
+        const results = (payload?.candidate_ids ?? []).map((id) => {
+          const found = candidates.find((c) => c.candidate_id === id);
+          // An in-corpus candidate needs replace=true, like the real API.
+          if (sub === "/approve" && found?.already_in_corpus && payload?.replace !== true) {
+            return { candidate_id: id, ok: false, error_code: "requires_replace" };
+          }
+          candidates = candidates.map((c) =>
+            c.candidate_id === id
+              ? { ...c, status: sub === "/approve" ? "approved" : "rejected", failure_code: null }
+              : c,
+          );
+          return { candidate_id: id, ok: true };
+        });
+        return send(res, 200, { results });
       }
     }
 

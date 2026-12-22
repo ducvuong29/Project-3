@@ -21,7 +21,7 @@
   "request_id": "00000000-0000-4000-8000-000000000001",
   "rerank_top_score": null,
   "retrieved": [],
-  "schema_version": 5,
+  "schema_version": 6,
   "split_fallback": false,
   "status_steps": [
     "split"

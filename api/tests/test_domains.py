@@ -29,6 +29,7 @@ EXPECTED_DOMAINS = [
     ("dien_anh", "Điện ảnh"),
     ("du_lich", "Du lịch"),
     ("trong_tai", "Trọng tài"),
+    ("giao_thong", "Giao thông"),
     ("khac", "Khác"),
 ]
 
@@ -63,18 +64,19 @@ def make_client(conn: FakeConn) -> TestClient:
     return TestClient(app)
 
 
-def test_registry_has_exactly_the_thirteen_pinned_values_and_labels():
+def test_registry_has_exactly_the_fourteen_pinned_values_and_labels():
     assert list(domains.DOMAIN_LABELS) == EXPECTED_DOMAINS
-    assert len(domains.DOMAIN_LABELS) == 13
+    assert len(domains.DOMAIN_LABELS) == 14
 
 
 def test_registry_keys_match_the_promoted_manifest_domains():
     manifest = Path(__file__).resolve().parents[2] / "corpus" / "manifest.csv"
     with open(manifest, newline="", encoding="utf-8-sig") as handle:
         rows = list(csv.DictReader(handle))
+    # The frozen manifest predates giao_thong (migration 0016); it is the only registry-only value.
     assert {row["domain"] for row in rows} == {
         value for value, _label in domains.DOMAIN_LABELS
-    }
+    } - {"giao_thong"}
 
 
 def test_list_domains_returns_the_registry_in_order():

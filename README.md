@@ -53,6 +53,24 @@ cd web && npm run build && npx playwright install chromium && npm run e2e
 
 CI (`.github/workflows/ci.yml`) có các job `unit`, `contract`, `data-gates`, `index-sync`, `retrieval-gate`, `integration` (migrate dev và chạy `api/integration_tests/`), cùng hai job deploy `deploy-api` / `deploy-web` chỉ chạy trên `main` khi có secret.
 
+## Crawler (hàng đợi duyệt văn bản)
+
+`scripts/crawl.py` quét phapluat.gov.vn (sitemap) và đưa văn bản trung ương mới vào hàng đợi `crawl_candidates` để admin duyệt. Cần `DATABASE_URL`; khi không `--dry-run` cần thêm `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (`STORAGE_BUCKET` mặc định `rag-corpus-store`). In một dòng JSON tóm tắt; exit 0 = ok, 2 = đầu vào/môi trường sai, 4 = DB/Storage không khả dụng, 5 = đã tải trang nhưng tất cả đều lỗi hoặc mọi shard sitemap đều lỗi (cổng không đọc được).
+
+```bash
+uv run --locked --project api python scripts/crawl.py --dry-run
+uv run --locked --project api python scripts/crawl.py [--max-new N] [--max-fetch N] [--lookback-days N] [--recheck N] [--ids ID ...]
+```
+
+Workflow `.github/workflows/crawl.yml` chạy hằng đêm (`0 19 * * *` UTC = 02:00 giờ Việt Nam) và qua `workflow_dispatch`, dùng secret `DEV_DATABASE_URL`, `SUPABASE_DEV_URL`, `SUPABASE_DEV_SERVICE_ROLE_KEY` (thiếu secret thì job fail, không skip). Chạy tay:
+
+```bash
+gh workflow run crawl.yml -f max_new=10
+gh workflow run crawl.yml -f ids="123 456"
+```
+
+Ingest worker cục bộ: `scripts/dev.sh` (và `dev.ps1`) khởi động thêm `scripts/ingest_loop.py` (~30 s một lần, mỗi job chạy `rag.ingest.worker` một lần); các adapter được dựng bởi entrypoint `app.ingest_deps` (cùng biến môi trường với API). Thiếu biến thì vòng lặp thoát và script in `dev: ingest worker loop failed to start (missing variable?)`, API và web vẫn chạy. Worker Cloud Run dùng cùng entrypoint `app.ingest_deps`.
+
 ## Đánh giá (eval)
 
 - Bộ câu hỏi đóng băng: `work/questions/eval_v2/` (hash trong `FREEZE.sha256`); số liệu cuối: `work/questions/README_eval_v2.md`. **Không sửa** file đã đóng băng, hãy sinh lại bằng `work/scripts/eval_v2/` rồi đóng băng lại.

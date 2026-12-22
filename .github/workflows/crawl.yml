@@ -1,0 +1,103 @@
+name: Crawl phapluat.gov.vn
+
+on:
+  schedule:
+    # 19:00 UTC = 02:00 Asia/Ho_Chi_Minh.
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: Max new candidates this run (integer; empty = config default)
+        required: false
+        type: string
+      max_fetch:
+        description: Max portal pages fetched this run (integer; empty = config default)
+        required: false
+        type: string
+      lookback_days:
+        description: Sitemap lastmod lookback in days (integer; empty = config default)
+        required: false
+        type: string
+      ids:
+        description: Portal ids to fetch exactly, space-separated (empty = normal discovery)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  crawl:
+    name: Crawl into the review queue
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: crawl
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: "Install uv (api: Python 3.12)"
+        uses: astral-sh/setup-uv@v10.3.2
+        with:
+          python-version: "3.12"
+      - name: Install api dependencies
+        uses: nick-fields/retry@v4
+        with:
+          max_attempts: 2
+          timeout_minutes: 5
+          command: uv sync --locked --project api
+      # Unlike ci.yml's deploy jobs there is no skip-when-absent pattern: this workflow does nothing
+      # useful without the dev secrets, and a silent green run would hide that the
+      # nightly queue is not being fed. Missing secrets therefore fail the run (exit 2,
+      # the crawler's "missing environment" code).
+      - name: Crawl
+        env:
+          DATABASE_URL: ${{ secrets.DEV_DATABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_DEV_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_DEV_SERVICE_ROLE_KEY }}
+          PYTHONUTF8: "1"
+          # Dispatch inputs go through env only (never interpolated into the script).
+          MAX_NEW: ${{ inputs.max_new }}
+          MAX_FETCH: ${{ inputs.max_fetch }}
+          LOOKBACK_DAYS: ${{ inputs.lookback_days }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          set -uo pipefail
+          for name in DATABASE_URL SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret for $name is not configured (DEV_DATABASE_URL / SUPABASE_DEV_URL / SUPABASE_DEV_SERVICE_ROLE_KEY); the crawler cannot run"
+              exit 2
+            fi
+          done
+          args=()
+          for pair in "max-new:$MAX_NEW" "max-fetch:$MAX_FETCH" "lookback-days:$LOOKBACK_DAYS"; do
+            flag="${pair%%:*}"; value="${pair#*:}"
+            [ -z "$value" ] && continue
+            if ! [[ "$value" =~ ^[0-9]+$ ]]; then
+              echo "::error::--$flag must be a non-negative integer"
+              exit 2
+            fi
+            args+=("--$flag" "$value")
+          done
+          if [ -n "$IDS" ]; then
+            read -r -a id_list <<< "$IDS"
+            for id in "${id_list[@]}"; do
+              if ! [[ "$id" =~ ^[A-Za-z0-9_-]+$ ]]; then
+                echo "::error::ids must be space-separated portal ids (letters, digits, - or _)"
+                exit 2
+              fi
+            done
+            args+=(--ids "${id_list[@]}")
+          fi
+          uv run --locked --project api python scripts/crawl.py "${args[@]}" | tee crawl-summary.json
+          status=${PIPESTATUS[0]}
+          {
+            echo "### Crawl phapluat.gov.vn (exit $status)"
+            echo '```json'
+            cat crawl-summary.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # The crawler's exit code is the job result: 2 bad input/secrets, 4 DB/Storage down,
+          # 5 the portal could not be read (all fetches failed or every sitemap shard failed).
+          exit "$status"

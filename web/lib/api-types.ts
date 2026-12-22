@@ -24,6 +24,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/crawl-candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Candidates
+         * @description Candidates (metadata only, no full text) matching the filters, plus the total.
+         */
+        get: operations["list_candidates_v1_admin_crawl_candidates_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/crawl-candidates/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve Candidates
+         * @description Approve pending candidates: document + ingest job each, then trigger the worker.
+         */
+        post: operations["approve_candidates_v1_admin_crawl_candidates_approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/crawl-candidates/facets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Candidate Facets
+         * @description Distinct values with counts for the filter dropdowns.
+         */
+        get: operations["candidate_facets_v1_admin_crawl_candidates_facets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/crawl-candidates/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject Candidates
+         * @description Reject pending candidates (they are not re-queued unless the portal updates them).
+         */
+        post: operations["reject_candidates_v1_admin_crawl_candidates_reject_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/crawl-candidates/{candidate_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Candidate
+         * @description One candidate with a relations summary and a plain-text preview (never HTML).
+         */
+        get: operations["get_candidate_v1_admin_crawl_candidates__candidate_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/articles/{chunk_id}": {
         parameters: {
             query?: never;
@@ -321,7 +421,14 @@ export interface components {
             /** Law Id */
             law_id: string;
             /** Pdf Url */
-            pdf_url: string;
+            pdf_url?: string | null;
+            /**
+             * Source Kind
+             * @enum {string}
+             */
+            source_kind: "pdf" | "html";
+            /** Source Url */
+            source_url?: string | null;
             /** Text */
             text: string;
             /** Title Vi */
@@ -351,7 +458,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /** Text */
@@ -379,7 +486,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /**
@@ -406,7 +513,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /**
@@ -431,7 +538,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /**
@@ -475,7 +582,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /** @default null */
@@ -509,7 +616,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /** Text */
@@ -556,7 +663,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /**
@@ -578,7 +685,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /**
@@ -605,7 +712,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             /**
@@ -625,7 +732,7 @@ export interface components {
              * Schema Version
              * @constant
              */
-            schema_version: 5;
+            schema_version: 6;
             /** Seq */
             seq: number;
             step: components["schemas"]["Step"];
@@ -668,6 +775,51 @@ export interface components {
              */
             stage_cache: boolean;
             stop_after?: components["schemas"]["StopAfter"] | null;
+        };
+        /** CandidateApproveRequest */
+        CandidateApproveRequest: {
+            /** Candidate Ids */
+            candidate_ids: string[];
+            /** Domain */
+            domain?: string | null;
+            /**
+             * Replace
+             * @default false
+             */
+            replace: boolean;
+        };
+        /** CandidateBatchResponse */
+        CandidateBatchResponse: {
+            /** Results */
+            results: components["schemas"]["CandidateResult"][];
+        };
+        /**
+         * CandidateItemError
+         * @description Per-item failure of a bulk approve/reject (the batch itself still answers 200).
+         * @enum {string}
+         */
+        CandidateItemError: "not_found" | "not_pending" | "invalid_domain" | "invalid_dates" | "missing_content" | "content_hash_mismatch" | "document_exists" | "duplicate_content" | "requires_replace" | "file_too_large" | "storage_unavailable" | "internal";
+        /** CandidateRejectRequest */
+        CandidateRejectRequest: {
+            /** Candidate Ids */
+            candidate_ids: string[];
+            /** Reason */
+            reason?: string | null;
+        };
+        /** CandidateResult */
+        CandidateResult: {
+            /**
+             * Candidate Id
+             * Format: uuid
+             */
+            candidate_id: string;
+            /** Doc Id */
+            doc_id?: string | null;
+            error_code?: components["schemas"]["CandidateItemError"] | null;
+            /** Job Id */
+            job_id?: string | null;
+            /** Ok */
+            ok: boolean;
         };
         /** Citation */
         Citation: {
@@ -767,6 +919,154 @@ export interface components {
              * Format: date-time
              */
             updated_at: string;
+        };
+        /** CrawlCandidateDetail */
+        CrawlCandidateDetail: {
+            /** Agency Name */
+            agency_name?: string | null;
+            /** Already In Corpus */
+            already_in_corpus: boolean;
+            /**
+             * Candidate Id
+             * Format: uuid
+             */
+            candidate_id: string;
+            /** Content Sha256 */
+            content_sha256?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Doc Id */
+            doc_id?: string | null;
+            /** Doc Type Name */
+            doc_type_name?: string | null;
+            /** Eff Status */
+            eff_status?: string | null;
+            /** Effective Date */
+            effective_date?: string | null;
+            /** Expected Source */
+            expected_source?: ("provision_tree" | "parsed") | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Failure Code */
+            failure_code?: string | null;
+            /** Issue Date */
+            issue_date?: string | null;
+            /** Law Id */
+            law_id: string;
+            /** N Articles */
+            n_articles?: number | null;
+            /** Portal Fields */
+            portal_fields: unknown[];
+            /** Portal Id */
+            portal_id: string;
+            /** Portal Updated At */
+            portal_updated_at?: string | null;
+            /** Preview Available */
+            preview_available: boolean;
+            /** Preview Lines */
+            preview_lines: string[];
+            /** Preview Total Lines */
+            preview_total_lines: number;
+            /** Reject Reason */
+            reject_reason?: string | null;
+            relations: components["schemas"]["RelationsSummary"];
+            /** Reviewed At */
+            reviewed_at?: string | null;
+            /** Reviewed By */
+            reviewed_by?: string | null;
+            /** Source Url */
+            source_url: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected" | "ingested" | "failed";
+            /** Suggested Domain */
+            suggested_domain: string;
+            /** Title */
+            title: string;
+        };
+        /** CrawlCandidateFacets */
+        CrawlCandidateFacets: {
+            /** Agency Name */
+            agency_name: components["schemas"]["FacetValue"][];
+            /** Doc Type Name */
+            doc_type_name: components["schemas"]["FacetValue"][];
+            /** Status */
+            status: components["schemas"]["FacetValue"][];
+            /** Suggested Domain */
+            suggested_domain: components["schemas"]["FacetValue"][];
+        };
+        /** CrawlCandidateListResponse */
+        CrawlCandidateListResponse: {
+            /** Items */
+            items: components["schemas"]["CrawlCandidateSummary"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /**
+         * CrawlCandidateSummary
+         * @description One row of the review queue; the full text is never part of a list item.
+         */
+        CrawlCandidateSummary: {
+            /** Agency Name */
+            agency_name?: string | null;
+            /** Already In Corpus */
+            already_in_corpus: boolean;
+            /**
+             * Candidate Id
+             * Format: uuid
+             */
+            candidate_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Doc Id */
+            doc_id?: string | null;
+            /** Doc Type Name */
+            doc_type_name?: string | null;
+            /** Eff Status */
+            eff_status?: string | null;
+            /** Effective Date */
+            effective_date?: string | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Failure Code */
+            failure_code?: string | null;
+            /** Issue Date */
+            issue_date?: string | null;
+            /** Law Id */
+            law_id: string;
+            /** N Articles */
+            n_articles?: number | null;
+            /** Portal Id */
+            portal_id: string;
+            /** Portal Updated At */
+            portal_updated_at?: string | null;
+            /** Reject Reason */
+            reject_reason?: string | null;
+            /** Reviewed At */
+            reviewed_at?: string | null;
+            /** Reviewed By */
+            reviewed_by?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "pending" | "approved" | "rejected" | "ingested" | "failed";
+            /** Suggested Domain */
+            suggested_domain: string;
+            /** Title */
+            title: string;
         };
         /** DebugChunk */
         DebugChunk: {
@@ -1013,6 +1313,13 @@ export interface components {
             /** Title Vi */
             title_vi: string;
         };
+        /** FacetValue */
+        FacetValue: {
+            /** Count */
+            count: number;
+            /** Value */
+            value: string | null;
+        };
         /**
          * GapKind
          * @enum {string}
@@ -1117,6 +1424,34 @@ export interface components {
          * @enum {string}
          */
         QuestionDateSource: "request" | "today";
+        /**
+         * RelationGroup
+         * @description Portal relation code (meaning unconfirmed) with its size and first few documents.
+         */
+        RelationGroup: {
+            /** Code */
+            code: string;
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["RelationItem"][];
+        };
+        /** RelationItem */
+        RelationItem: {
+            /** Id */
+            id?: string | null;
+            /** Issue Date */
+            issue_date?: string | null;
+            /** Name */
+            name?: string | null;
+        };
+        /** RelationsSummary */
+        RelationsSummary: {
+            /** Incoming */
+            incoming: components["schemas"]["RelationGroup"][];
+            /** Outgoing */
+            outgoing: components["schemas"]["RelationGroup"][];
+        };
         /** RetrievedArticle */
         RetrievedArticle: {
             /** Article Id */
@@ -1413,12 +1748,21 @@ export type AskEventParts = components['schemas']['AskEventParts'];
 export type AskEventRetrieved = components['schemas']['AskEventRetrieved'];
 export type AskEventStatus = components['schemas']['AskEventStatus'];
 export type AskRequest = components['schemas']['AskRequest'];
+export type CandidateApproveRequest = components['schemas']['CandidateApproveRequest'];
+export type CandidateBatchResponse = components['schemas']['CandidateBatchResponse'];
+export type CandidateItemError = components['schemas']['CandidateItemError'];
+export type CandidateRejectRequest = components['schemas']['CandidateRejectRequest'];
+export type CandidateResult = components['schemas']['CandidateResult'];
 export type Citation = components['schemas']['Citation'];
 export type CitationSource = components['schemas']['CitationSource'];
 export type ClaimKind = components['schemas']['ClaimKind'];
 export type ClauseSpan = components['schemas']['ClauseSpan'];
 export type ConversationList = components['schemas']['ConversationList'];
 export type ConversationSummary = components['schemas']['ConversationSummary'];
+export type CrawlCandidateDetail = components['schemas']['CrawlCandidateDetail'];
+export type CrawlCandidateFacets = components['schemas']['CrawlCandidateFacets'];
+export type CrawlCandidateListResponse = components['schemas']['CrawlCandidateListResponse'];
+export type CrawlCandidateSummary = components['schemas']['CrawlCandidateSummary'];
 export type DebugChunk = components['schemas']['DebugChunk'];
 export type DocumentCreateRequest = components['schemas']['DocumentCreateRequest'];
 export type DocumentCreateResponse = components['schemas']['DocumentCreateResponse'];
@@ -1433,6 +1777,7 @@ export type EvalMode = components['schemas']['EvalMode'];
 export type EvalOption = components['schemas']['EvalOption'];
 export type EvalResult = components['schemas']['EvalResult'];
 export type ExistingDocument = components['schemas']['ExistingDocument'];
+export type FacetValue = components['schemas']['FacetValue'];
 export type GapKind = components['schemas']['GapKind'];
 export type HttpValidationError = components['schemas']['HTTPValidationError'];
 export type Interpretation = components['schemas']['Interpretation'];
@@ -1443,6 +1788,9 @@ export type MessagePage = components['schemas']['MessagePage'];
 export type MessageRole = components['schemas']['MessageRole'];
 export type Part = components['schemas']['Part'];
 export type QuestionDateSource = components['schemas']['QuestionDateSource'];
+export type RelationGroup = components['schemas']['RelationGroup'];
+export type RelationItem = components['schemas']['RelationItem'];
+export type RelationsSummary = components['schemas']['RelationsSummary'];
 export type RetrievedArticle = components['schemas']['RetrievedArticle'];
 export type Rung = components['schemas']['Rung'];
 export type SearchCheckSummary = components['schemas']['SearchCheckSummary'];
@@ -1480,6 +1828,165 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+        };
+    };
+    list_candidates_v1_admin_crawl_candidates_get: {
+        parameters: {
+            query?: {
+                /** @description Search law_id / title */
+                q?: string | null;
+                status?: "pending" | "approved" | "rejected" | "ingested" | "failed" | "all";
+                domain?: string | null;
+                doc_type?: string | null;
+                agency?: string | null;
+                issued_from?: string | null;
+                issued_to?: string | null;
+                already_in_corpus?: boolean | null;
+                sort?: "issue_date_desc" | "issue_date_asc" | "title_asc" | "created_desc";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrawlCandidateListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    approve_candidates_v1_admin_crawl_candidates_approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CandidateApproveRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidateBatchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    candidate_facets_v1_admin_crawl_candidates_facets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrawlCandidateFacets"];
+                };
+            };
+        };
+    };
+    reject_candidates_v1_admin_crawl_candidates_reject_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CandidateRejectRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CandidateBatchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_candidate_v1_admin_crawl_candidates__candidate_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                candidate_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrawlCandidateDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

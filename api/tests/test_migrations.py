@@ -47,6 +47,8 @@ ALL_MIGRATIONS = ["0001_bootstrap.sql", "0002_alter_bootstrap.sql", "0003_profil
     "0013_stage_cache.sql",
     "0014_pipeline_log_shadow_verdicts.sql",
     "0015_eval_runs_frozen_files.sql",
+    "0016_crawl_candidates.sql",
+    "0017_crawl_bookkeeping.sql",
 ]
 
 
@@ -133,7 +135,9 @@ def test_migrations_apply_once_and_second_run_is_a_noop(schema: str) -> None:
     assert "applied 0013_stage_cache.sql" in first.stdout
     assert "applied 0014_pipeline_log_shadow_verdicts.sql" in first.stdout
     assert "applied 0015_eval_runs_frozen_files.sql" in first.stdout
-    assert "applied 15 migration(s)" in first.stdout
+    assert "applied 0016_crawl_candidates.sql" in first.stdout
+    assert "applied 0017_crawl_bookkeeping.sql" in first.stdout
+    assert "applied 17 migration(s)" in first.stdout
     assert _ledger_rows(schema) == ALL_MIGRATIONS
 
     second = _run_migrate(MIGRATIONS_DIR, schema)
@@ -640,23 +644,20 @@ def _new_conversation(
     return conversation_id
 
 
-def _columns(conn: psycopg.Connection, table: str) -> list[tuple]:
-    return conn.execute(
-        "SELECT column_name, data_type, is_nullable FROM information_schema.columns "
-        "WHERE table_schema = 'public' AND table_name = %s ORDER BY ordinal_position",
-        (table,),
-    ).fetchall()
+def _frozen_columns(conn: psycopg.Connection, table: str) -> list[tuple]:
+    """(name, type, nullable) only; _columns also returns the default."""
+    return [row[:3] for row in _columns(conn, table)]
 
 
 def test_history_tables_have_the_frozen_columns(migrated: str, conn: psycopg.Connection) -> None:
-    assert _columns(conn, "conversations") == [
+    assert _frozen_columns(conn, "conversations") == [
         ("conversation_id", "uuid", "NO"),
         ("user_id", "uuid", "NO"),
         ("title", "text", "NO"),
         ("created_at", "timestamp with time zone", "NO"),
         ("updated_at", "timestamp with time zone", "NO"),
     ]
-    assert _columns(conn, "messages") == [
+    assert _frozen_columns(conn, "messages") == [
         ("message_id", "uuid", "NO"),
         ("conversation_id", "uuid", "NO"),
         ("user_id", "uuid", "NO"),
@@ -965,3 +966,105 @@ def test_stage_cache_key_must_be_64_lowercase_hex(migrated: str, conn: psycopg.C
     for bad in ("abc", "A" * 64, "g" * 64):
         with pytest.raises(errors.CheckViolation):
             conn.execute(sql, (bad,))
+
+
+# --- 0016_crawl_candidates: crawler review queue + HTML source columns -------------------------
+
+
+CRAWL_CANDIDATES_COLUMNS = [
+    ("candidate_id", "uuid", "NO"),
+    ("portal_id", "text", "NO"),
+    ("law_id", "text", "NO"),
+    ("title", "text", "NO"),
+    ("doc_type_name", "text", "YES"),
+    ("agency_name", "text", "YES"),
+    ("issue_date", "date", "YES"),
+    ("effective_date", "date", "YES"),
+    ("expiry_date", "date", "YES"),
+    ("eff_status", "text", "YES"),
+    ("portal_fields", "jsonb", "NO"),
+    ("suggested_domain", "text", "NO"),
+    ("relations", "jsonb", "NO"),
+    ("portal_updated_at", "timestamp with time zone", "YES"),
+    ("content_storage_path", "text", "YES"),
+    ("content_sha256", "text", "YES"),
+    ("n_articles", "integer", "YES"),
+    ("expected_source", "text", "YES"),
+    ("status", "text", "NO"),
+    ("already_in_corpus", "boolean", "NO"),
+    ("doc_id", "uuid", "YES"),
+    ("reviewed_by", "text", "YES"),
+    ("reviewed_at", "timestamp with time zone", "YES"),
+    ("created_at", "timestamp with time zone", "NO"),
+    ("updated_at", "timestamp with time zone", "NO"),
+    ("last_checked_at", "timestamp with time zone", "YES"),  # 0017
+    ("reject_reason", "text", "YES"),  # 0017
+    ("failure_code", "text", "YES"),  # 0017
+]
+
+
+def test_crawl_candidates_columns_and_defaults(migrated: str, conn: psycopg.Connection) -> None:
+    rows = [row[:3] for row in _columns(conn, "crawl_candidates")]
+    assert rows == CRAWL_CANDIDATES_COLUMNS
+    defaults = {row[0]: row[3] for row in _columns(conn, "crawl_candidates")}
+    assert defaults["status"] == "'pending'::text"
+    assert defaults["already_in_corpus"] == "false"
+
+
+def test_crawl_candidates_status_check_and_unique_portal_id(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    insert = "INSERT INTO public.crawl_candidates (portal_id, law_id, title, status) VALUES (%s, 'x', 't', %s)"
+    conn.execute(insert, ("p1", "pending"))
+    with pytest.raises(psycopg.errors.CheckViolation):
+        with conn.transaction():
+            conn.execute(insert, ("p2", "bogus"))
+    with pytest.raises(psycopg.errors.UniqueViolation):
+        with conn.transaction():
+            conn.execute(insert, ("p1", "pending"))
+
+
+def test_documents_source_kind_defaults_to_pdf_and_rejects_other_values(
+    migrated: str, conn: psycopg.Connection
+) -> None:
+    columns = {row[0]: row for row in _columns(conn, "documents")}
+    assert columns["source_kind"][1:3] == ("text", "NO")
+    assert columns["source_kind"][3] == "'pdf'::text"
+    assert columns["source_url"][1:3] == ("text", "YES")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        with conn.transaction():
+            conn.execute(
+                "INSERT INTO public.documents (law_id, title_vi, domain, doc_type, issued_date, "
+                "effective_date, content_hash, source_kind) VALUES "
+                "('k', 't', 'dan_su', 'luat', '2020-01-01', '2020-01-01', 'h', 'docx')"
+            )
+
+
+def test_giao_thong_domain_is_seeded(migrated: str, conn: psycopg.Connection) -> None:
+    assert conn.execute("SELECT 1 FROM public.domains WHERE name = 'giao_thong'").fetchone() == (1,)
+
+
+# --- 0017_crawl_bookkeeping: crawl_seen + crawl_candidates.last_checked_at -----------------------
+
+
+def test_crawl_seen_columns_outcome_check_and_pk(migrated: str, conn: psycopg.Connection) -> None:
+    rows = [row[:3] for row in _columns(conn, "crawl_seen")]
+    assert rows == [
+        ("portal_id", "text", "NO"),
+        ("outcome", "text", "NO"),
+        ("sitemap_lastmod", "date", "YES"),
+        ("detail", "jsonb", "NO"),
+        ("first_seen_at", "timestamp with time zone", "NO"),
+        ("last_seen_at", "timestamp with time zone", "NO"),
+    ]
+    tag = uuid.uuid4().hex[:8]
+    insert = "INSERT INTO public.crawl_seen (portal_id, outcome) VALUES (%s, %s)"
+    for outcome in ("candidate", "skipped_local", "skipped_type", "error"):
+        conn.execute(insert, (f"{tag}-{outcome}", outcome))
+    with pytest.raises(errors.CheckViolation):
+        with conn.transaction():
+            conn.execute(insert, (f"{tag}-bad", "bogus"))
+    with pytest.raises(errors.UniqueViolation):
+        with conn.transaction():
+            conn.execute(insert, (f"{tag}-candidate", "candidate"))
+    conn.execute("DELETE FROM public.crawl_seen WHERE portal_id LIKE %s", (f"{tag}-%",))

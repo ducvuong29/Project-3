@@ -50,7 +50,7 @@ REBUILD_BATCH = 256
 LOOKUP_BATCH = 1000
 
 _EXPECTED_DOCS = "(d.deleted_at IS NOT NULL OR d.status = 'ready')"
-_STORAGE_KEY = re.compile(rf"^{STORAGE_PREFIX}/([0-9a-f-]{{36}})\.pdf$")
+_STORAGE_KEY = re.compile(rf"^{STORAGE_PREFIX}/([0-9a-f-]{{36}})\.(?:pdf|html)$")
 
 
 class SyncError(Exception):
@@ -273,7 +273,7 @@ def _uuid_or_none(raw: str) -> UUID | None:
 def purge_storage_orphans(
     conn: psycopg.Connection, store: ObjectStore, now: datetime, ttl: timedelta = STORAGE_TTL
 ) -> StoragePurge:
-    """Delete ``documents/{doc_id}.pdf`` objects older than ``ttl`` whose doc has no row.
+    """Delete ``documents/{doc_id}.(pdf|html)`` objects older than ``ttl`` whose doc has no row.
 
     Tombstones are rows, so their files stay. Unparseable names and anything outside the prefix
     are reported and never deleted."""

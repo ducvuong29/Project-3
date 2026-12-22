@@ -39,6 +39,12 @@ $env:GIT_COMMIT = (git rev-parse HEAD)
 $uv = (Get-Command uv.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 $api = Start-Process -FilePath $uv -ArgumentList 'run', '--locked', 'uvicorn', 'app.main:app', '--host', '127.0.0.1', '--port', '8000' `
     -WorkingDirectory (Join-Path $root 'api') -NoNewWindow -PassThru
+$loop = Start-Process -FilePath $uv -ArgumentList 'run', '--locked', '--project', 'api', 'python', 'scripts/ingest_loop.py' `
+    -WorkingDirectory $root -NoNewWindow -PassThru
+# The loop exits at once when a variable is missing; say so, but keep serving the API and web.
+Start-Sleep -Seconds 3
+if ($loop.HasExited) { Write-Warning 'dev: ingest worker loop failed to start (missing variable?)' }
+else { Write-Host 'dev: ingest worker loop running' }
 try {
     Write-Host 'dev: waiting for the API on http://127.0.0.1:8000/healthz ...'
     $ready = $false
@@ -55,5 +61,6 @@ try {
 }
 finally {
     # Kill the whole tree (uv -> python), not just uv.
+    if (-not $loop.HasExited) { taskkill /PID $loop.Id /T /F | Out-Null }
     if (-not $api.HasExited) { taskkill /PID $api.Id /T /F | Out-Null }
 }

@@ -1,9 +1,9 @@
 event: meta
-data: {"schema_version": 5, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "prod", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "corpus_as_of": "2026-10-01T00:00:00Z", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false, "conversation_id": "00000000-0000-4000-8000-000000000002"}
+data: {"schema_version": 6, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 1, "type": "meta", "rung": "prod", "config_hash": "cfg0", "git_commit": "nogit:0", "corpus_version": "live", "corpus_as_of": "2026-10-01T00:00:00Z", "question_date": "2025-06-01", "question_date_source": "today", "observe_only": false, "conversation_id": "00000000-0000-4000-8000-000000000002"}
 
 event: status
-data: {"schema_version": 5, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "status", "step": "split"}
+data: {"schema_version": 6, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 2, "type": "status", "step": "split"}
 
 event: clarify
-data: {"schema_version": 5, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 3, "type": "clarify", "question_vi": "Bạn muốn hỏi về lĩnh vực nào?"}
+data: {"schema_version": 6, "request_id": "00000000-0000-4000-8000-000000000001", "seq": 3, "type": "clarify", "question_vi": "Bạn muốn hỏi về lĩnh vực nào?"}
 

@@ -64,10 +64,13 @@ def make_row(
     effective_date: date = date(2015, 1, 1),
     expiry_date: date | None = None,
     start_page: int = 24,
+    source_kind: str = "pdf",
+    source_url: str | None = None,
 ) -> tuple:
     return (
         CHUNK_ID, DOC_ID, article_ids or ["81"], TITLE, text, start_page,
         "52/2014/QH13", "Luật Hôn nhân và gia đình", effective_date, expiry_date,
+        source_kind, source_url,
     )
 
 
@@ -191,7 +194,20 @@ def test_happy_path_returns_the_contract_without_a_token():
     assert body["text"] == unicodedata.normalize("NFC", TEXT)
     assert body["pdf_url"].endswith("#page=24")
     assert store.signed_downloads == [(f"documents/{DOC_ID}.pdf", 300)]
+    assert body["source_kind"] == "pdf" and body["source_url"] is None
     assert "d.deleted_at IS NULL" in conn.executed[0][0]
+    assert "d.source_kind" in conn.executed[0][0] and "d.source_url" in conn.executed[0][0]
+
+
+def test_html_document_returns_the_official_page_and_signs_no_pdf():
+    url = "https://vbpl.vn/van-ban/52-2014-qh13"
+    client, _, store = client_for(make_row(source_kind="html", source_url=url))
+    response = client.get(f"/v1/articles/{CHUNK_ID}")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["source_kind"] == "html" and body["source_url"] == url
+    assert body["pdf_url"] is None
+    assert store.signed_downloads == []
 
 
 def test_no_clause_param_gives_a_null_span():

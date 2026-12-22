@@ -37,10 +37,32 @@ stop_api() {
     kill "$api_pid" 2>/dev/null || true
   fi
 }
-trap stop_api EXIT
+loop_pid=""
+stop_loop() {
+  [ -n "$loop_pid" ] || return 0
+  if [ -r "/proc/$loop_pid/winpid" ] && command -v taskkill >/dev/null 2>&1; then
+    taskkill //PID "$(cat "/proc/$loop_pid/winpid")" //T //F >/dev/null 2>&1 || true
+  else
+    kill "$loop_pid" 2>/dev/null || true
+  fi
+}
+stop_all() { stop_loop; stop_api; }
+trap stop_all EXIT
 
 (cd api && exec uv run --locked uvicorn app.main:app --host 127.0.0.1 --port 8000) &
 api_pid=$!
+
+# Local ingest worker: approved crawler candidates become answerable without Cloud Run.
+(exec uv run --locked --project api python scripts/ingest_loop.py) &
+loop_pid=$!
+# The loop exits at once when a variable is missing; say so, but keep serving the API and web.
+sleep 3
+if kill -0 "$loop_pid" 2>/dev/null; then
+  echo "dev: ingest worker loop running"
+else
+  echo "dev: ingest worker loop failed to start (missing variable?)" >&2
+  loop_pid=""
+fi
 
 echo "dev: waiting for the API on http://127.0.0.1:8000/healthz ..."
 for _ in $(seq 1 60); do

@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, FileText, Upload } from "lucide-react";
+import { ExternalLink, FileText, Inbox, Upload } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -24,6 +24,12 @@ const NAV = [
     href: ADMIN_ROUTES.upload,
     label: ADMIN_SHELL.upload,
     icon: Upload,
+    exact: false,
+  },
+  {
+    href: ADMIN_ROUTES.review,
+    label: ADMIN_SHELL.review,
+    icon: Inbox,
     exact: false,
   },
 ] as const;

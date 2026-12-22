@@ -421,6 +421,17 @@ def test_storage_purge_deletes_only_old_unreferenced_document_files(conn, world)
     assert {f"documents/{orphan_new}.pdf", snapshot, upper, "documents/junk.txt"} <= set(store.objects)
 
 
+def test_storage_purge_accepts_html_objects_and_keeps_referenced_ones(conn, world):
+    orphan = uuid.uuid4()
+    store = FakeObjectStore({
+        f"documents/{orphan}.html": NOW - timedelta(hours=25),
+        f"documents/{world.docs['ready_a']}.html": NOW - timedelta(days=30),
+    })
+    result = index_sync.purge_storage_orphans(conn, store, NOW)
+    assert result.deleted == [f"documents/{orphan}.html"]
+    assert result.skipped == []
+
+
 def test_cli_purge_runs_the_storage_purge_in_full_mode(conn, index, world, capsys):
     rebuild(conn, index)
     old = f"documents/{uuid.uuid4()}.pdf"

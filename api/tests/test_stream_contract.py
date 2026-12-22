@@ -410,6 +410,11 @@ EXPECTED_COMPONENTS = {
     # Story 3.13a conversation routes.
     "MessageRole", "StoredClaim", "StoredGap", "AnswerPayload", "ConversationSummary",
     "ConversationList", "MessageItem", "MessagePage",
+    # Crawler review queue (B4).
+    "CandidateItemError", "CrawlCandidateSummary", "CrawlCandidateListResponse", "FacetValue",
+    "CrawlCandidateFacets", "RelationItem", "RelationGroup", "RelationsSummary",
+    "CrawlCandidateDetail", "CandidateApproveRequest", "CandidateRejectRequest",
+    "CandidateResult", "CandidateBatchResponse",
     "HTTPValidationError", "ValidationError",
 }
 
@@ -2136,7 +2141,7 @@ def test_a_completed_stream_writes_one_row_with_the_terminal_fields():
     assert row["degraded"] is False
     assert row["observe_only"] is False
     assert row["split_fallback"] == parts.split_fallback is False
-    assert row["schema_version"] == SCHEMA_VERSION == 5
+    assert row["schema_version"] == SCHEMA_VERSION == 6
     assert row["ignored_fields"] == []
     assert row["support_out_of_context"] == result.support_out_of_context == 0
     assert row["dropped_exceptions"] == result.dropped_exceptions == 0

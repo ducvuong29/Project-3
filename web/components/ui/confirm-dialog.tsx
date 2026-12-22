@@ -16,6 +16,8 @@ type ConfirmDialogProps = {
   // Optional quoted item (e.g. a conversation title), clamped to 2 lines; the
   // full text stays in the title attribute and in the accessible description.
   preview?: string;
+  // Optional controls shown under the body (e.g. an opt-in checkbox).
+  extra?: ReactNode;
   actionLabel: string;
   cancelLabel?: string;
   confirmVariant?: "destructive" | "default";
@@ -36,6 +38,7 @@ export function ConfirmDialog({
   title,
   body,
   preview,
+  extra,
   actionLabel,
   cancelLabel = ACCOUNT.cancel,
   confirmVariant = "destructive",
@@ -75,6 +78,7 @@ export function ConfirmDialog({
                 {preview ? <span className="sr-only">{preview}. </span> : null}
                 {body}
               </AlertDialog.Description>
+              {extra}
             </div>
             <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <AlertDialog.Cancel

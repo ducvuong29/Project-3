@@ -179,6 +179,19 @@ flowchart TD
   - **Cost:** the `refusal_gate` fields enter only the gate's own cache key (AD-16), so `B_thr` replays V3's cached drafts for the questions it lets through and costs about zero. `B_prompt` has a new prompt hash, so only generation is paid again.
   - The pre-registered comparisons (PRD FR-38, D8, changed 2026-11-21) are V6 vs `B_prompt`, V6 vs `B_thr`, V6 vs V5b and V5b vs V5a, plus the ladder pairs V0 → V3 → V6 each against B0; they use paired bootstrap 95% CIs in `eval/` (unadjusted). On Test each pair has one confirmatory test, in one Holm family of 8 at α = 0.05 (PRD §11, owner 2026-11-24): V6 vs `B_thr` SM-2, V6 vs V5b SM-12, V5b vs V5a SM-C1, V0 → V3 SM-12, V3 → V6 SM-2, V0/V3/V6 vs B0 SM-12; exact McNemar for SM-2/SM-C1, paired bootstrap p for SM-12 (`eval/metrics/compare.py`, `stats.py`). (Before 2026-11-21: V5b vs `B_thr` and V5b vs `B_prompt`.) `V6` has exactly `B_prompt`'s flags (same config hash), so V6 vs `B_prompt` is an identity check outside the Holm family, and `V6_shadow` and `V6` replay `B_prompt`'s cached generation where the prompt hash matches.
 
+### AD-20 — Crawler source + review queue (owner decision 2026-12-23; production corpus only)
+- **Binds:** FR-40, FR-41, FR-42, FR-43, FR-3, FR-6, FR-9, AD-5, AD-11, AD-12
+- **Prevents:** a crawled document entering the Corpus without human review; the eval corpus or frozen artifacts changing; a crawler inside the API process; a PDF-only ingest path blocking HTML sources
+- **Rule:**
+  - **Where it runs:** the crawler is `api/rag/crawl/` with CLI `scripts/crawl.py`, run by GitHub Actions `.github/workflows/crawl.yml` (nightly cron + `workflow_dispatch`, existing dev secrets, a cap on new candidates per run). Never in the API process.
+  - **State:** Supabase holds `crawl_candidates` (migration 0016; `portal_id` unique; status `pending|approved|rejected|ingested|failed`; metadata, `suggested_domain`, raw `relations` JSON, `already_in_corpus` (computed live from `documents` in the list/detail queries), `doc_id` after approve, `failure_code` of a failed ingest); RLS enabled with access revoked from `anon`/`authenticated`, API through the service connection (AD-12). The full HTML lives in the existing Storage bucket under `crawl/`; the DB keeps metadata and the SHA-256 only. Rejected and failed candidates re-queue only when the portal `updatedDate` or the content hash changes; a failed one can also be approved again. `suggested_domain` is keyword rules first, the relation to a corpus law only as fallback, else `khac`.
+  - **Source:** HTML from `phapluat.gov.vn` (Next.js flight data, not PDF). robots.txt is respected: 1 request/second, no call to `/api/legal-documents/download`. Local-authority documents excluded by default. Relations are stored, never auto-followed.
+  - **Approve:** bulk; for each candidate it inserts `documents(status='processing')` plus `ingest_jobs(queued)` exactly like the upload path (AD-11) and triggers best-effort. `documents` gains `source_kind` (`pdf|html`) and `source_url`; domain `giao_thong` is seeded (ON CONFLICT DO NOTHING).
+  - **Worker:** the unchanged pipeline (AD-11, Ingest Pipeline) with a new `parse_html` returning the same `ParseResult` as `parse_pdf` (page 1); `run_fetch` reads the HTML object; the expected article count for crawled Documents comes from the candidate (`expected_articles`), the frozen CSV path stays for PDFs. That count is made by the same `parse_html`, so the verify check is self-consistency (`expected_source=parsed`, `article_check=self_parsed`), not an independent completeness gate: human review of the candidate is the gate. Approving over a `ready` document with the same law number needs an explicit `replace`; one `processing` document per law number blocks a second approve (advisory lock on `law_id`). Locally, `scripts/dev.sh` also starts a background loop that polls queued jobs (~30 s) and runs the worker once per job.
+  - **Citation:** for `source_kind=html` the source link opens `source_url`, not a signed PDF URL.
+  - **Rejected:** Supabase Edge Functions for the crawler or ingest. Segmentation uses Python-only `underthesea` (AD-7) and the 2 s CPU limit does not fit parse and chunk; keeping one Python pipeline also keeps eval and production on the same code.
+  - **Guards:** no `corpus_versions` row is created or altered; the eval `manifest.csv` and `work/` are not read or written by the crawler.
+
 ## Ingest Pipeline (stages)
 
 `fetch → gate → parse → chunk → tokenize → embed → persist → index → verify → ready`
@@ -499,6 +512,7 @@ Result: the owner merged the pair into one Rung, later folded into V3. It is imp
 
 ## Changelog
 
+- **2026-12-23 — crawler source and review queue** (owner decision; PRD addendum §I, FR-40 to FR-43; `spec-crawler-review-queue.md`). **AD-20** added. No change to AD-1 to AD-19, the eval protocol or frozen artifacts. Earlier entries unchanged.
 - **2026-12-17 — demo runs on localhost** (owner decision, Story 4.7a; PRD NFR-7). **Deployment and environments:** demo readiness is the `wake_services.py` checklist plus `demo_snapshot.py`; the Cloud Scheduler keep-alive and `min-instances=1` demo requirement are dropped. Earlier entries unchanged.
 - **2026-12-01 — confirmatory tests for the Test run** (owner decisions 2026-11-24, Story 4.6b; PRD §14). **AD-19:** Holm family of 8 on Test with exact McNemar / paired bootstrap p; `V6` and `B_prompt` share flags and config hash, so their pair is an identity check and the `prod` guard is by preset name. Earlier entries unchanged.
 

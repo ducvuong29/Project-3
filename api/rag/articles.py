@@ -16,6 +16,7 @@ from rag.citations import normalize_clause
 from rag.contracts import ArticleResponse, ClauseSpan
 from rag.effective import effective_status_at
 from rag.ports import ObjectStore
+from rag.source_kind import SOURCE_KIND_HTML
 from rag.text import nfc
 from rag.upload import document_path
 
@@ -29,7 +30,7 @@ _PUNCT_BEFORE = re.compile(r"[:.;]\s+\Z")
 
 _SQL = """
 SELECT c.chunk_id, c.doc_id, c.article_ids, c.article_title, c.text, c.start_page,
-       d.law_id, d.title_vi, d.effective_date, d.expiry_date
+       d.law_id, d.title_vi, d.effective_date, d.expiry_date, d.source_kind, d.source_url
 FROM public.chunks AS c
 JOIN public.documents AS d ON d.doc_id = c.doc_id
 WHERE c.chunk_id = %s AND d.deleted_at IS NULL AND d.status <> 'processing'
@@ -88,13 +89,19 @@ def load_article(
 ) -> ArticleResponse | None:
     """The article for ``chunk_id``, or ``None`` when it is missing, deleted or still processing.
 
-    Raises :class:`rag.ports.ObjectStoreUnavailable` when the PDF URL cannot be signed."""
+    Raises :class:`rag.ports.ObjectStoreUnavailable` when a PDF URL cannot be signed (PDF documents only)."""
     row = conn.execute(_SQL, (chunk_id,)).fetchone()
     if row is None:
         return None
     (chunk, doc_id, article_ids, title, text, start_page,
-     law_id, title_vi, effective_date, expiry_date) = row
+     law_id, title_vi, effective_date, expiry_date, source_kind, source_url) = row
     article_ids = list(article_ids)
+    # HTML-sourced documents have no stored PDF: the citation opens the official page instead.
+    pdf_url = (
+        None
+        if source_kind == SOURCE_KIND_HTML
+        else f"{store.signed_download_url(document_path(doc_id), expires_seconds=PDF_URL_TTL_SECONDS)}#page={start_page}"
+    )
     response = ArticleResponse(
         chunk_id=chunk,
         doc_id=doc_id,
@@ -107,7 +114,9 @@ def load_article(
         expiry_date=expiry_date,
         effective_status=effective_status_at(effective_date, expiry_date, today),
         text=text,
-        pdf_url=f"{store.signed_download_url(document_path(doc_id), expires_seconds=PDF_URL_TTL_SECONDS)}#page={start_page}",
+        source_kind=source_kind,
+        source_url=source_url,
+        pdf_url=pdf_url,
     )
     span = locate_clause(response.text, clause, article_ids, response.article_title)
     if span is not None and span.end_char > len(response.text):

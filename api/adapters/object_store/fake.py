@@ -16,6 +16,7 @@ class FakeObjectStore:
         self.objects: dict[str, datetime] = dict(objects or {})
         self.contents: dict[str, bytes] = dict(contents or {})
         self.removed: list[str] = []
+        self.copies: list[tuple[str, str]] = []
         self.signed_urls: list[tuple[str, int]] = []
         self.signed_downloads: list[tuple[str, int]] = []
 
@@ -38,6 +39,11 @@ class FakeObjectStore:
             return self.contents[path]
         except KeyError:
             raise ObjectStoreUnavailable(f"object {path!r} not found") from None
+
+    def copy(self, source: str, destination: str) -> None:
+        data = self.download(source)
+        self.put(destination, data)
+        self.copies.append((source, destination))
 
     def remove(self, paths: Sequence[str]) -> None:
         for path in paths:

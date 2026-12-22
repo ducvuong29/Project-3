@@ -55,9 +55,11 @@ from pydantic import (
 )
 
 from .effective import EffectiveStatus
+from .source_kind import SourceKind
 from .text import nfc
 
-SCHEMA_VERSION: Final = 5
+# 6: ``ArticleResponse.source_kind`` is required and ``pdf_url`` is nullable (HTML-sourced documents).
+SCHEMA_VERSION: Final = 6
 
 MAX_HISTORY_TURNS: Final = 3
 MAX_QUESTION_CHARS: Final = 2000
@@ -204,6 +206,9 @@ class ApiErrorCode(StrEnum):
     article_not_found = "article_not_found"
     # Story 3.13a conversation routes (additive; SCHEMA_VERSION unchanged).
     conversation_not_found = "conversation_not_found"
+    # Crawler review queue detail route (additive; SCHEMA_VERSION unchanged).
+    candidate_not_found = "candidate_not_found"
+    invalid_domain = "invalid_domain"
 
 
 class ApiError(_Model):
@@ -346,6 +351,128 @@ class JobStatusResponse(_Model):
     detail: dict[str, Any] | None = None
 
 
+# ------------------------------------------------------- crawler review queue (B4)
+
+CandidateStatus = Literal["pending", "approved", "rejected", "ingested", "failed"]
+
+
+class CandidateItemError(StrEnum):
+    """Per-item failure of a bulk approve/reject (the batch itself still answers 200)."""
+
+    not_found = "not_found"
+    not_pending = "not_pending"
+    invalid_domain = "invalid_domain"
+    invalid_dates = "invalid_dates"
+    missing_content = "missing_content"
+    content_hash_mismatch = "content_hash_mismatch"
+    document_exists = "document_exists"
+    duplicate_content = "duplicate_content"
+    requires_replace = "requires_replace"  # a ready document has this law_id; approve needs replace=true
+    file_too_large = "file_too_large"
+    storage_unavailable = "storage_unavailable"
+    internal = "internal"
+
+
+class CrawlCandidateSummary(_Model):
+    """One row of the review queue; the full text is never part of a list item."""
+
+    candidate_id: UUID
+    portal_id: NfcStr
+    law_id: NfcStr
+    title: NfcStr
+    doc_type_name: NfcStr | None = None
+    agency_name: NfcStr | None = None
+    issue_date: date | None = None
+    effective_date: date | None = None
+    expiry_date: date | None = None
+    eff_status: NfcStr | None = None
+    suggested_domain: NfcStr
+    n_articles: int | None = None
+    status: CandidateStatus
+    already_in_corpus: bool
+    doc_id: UUID | None = None
+    failure_code: NfcStr | None = None  # the ingest worker's failure code while status is "failed"
+    portal_updated_at: AwareDatetime | None = None
+    reviewed_by: NfcStr | None = None
+    reviewed_at: AwareDatetime | None = None
+    created_at: AwareDatetime
+    reject_reason: NfcStr | None = None
+
+
+class CrawlCandidateListResponse(_Model):
+    items: list[CrawlCandidateSummary]
+    total: int
+    limit: int
+    offset: int
+
+
+class FacetValue(_Model):
+    value: NfcStr | None
+    count: int
+
+
+class CrawlCandidateFacets(_Model):
+    status: list[FacetValue]
+    suggested_domain: list[FacetValue]
+    doc_type_name: list[FacetValue]
+    agency_name: list[FacetValue]
+
+
+class RelationItem(_Model):
+    id: NfcStr | None = None
+    name: NfcStr | None = None
+    issue_date: NfcStr | None = None
+
+
+class RelationGroup(_Model):
+    """Portal relation code (meaning unconfirmed) with its size and first few documents."""
+
+    code: NfcStr
+    count: int
+    items: list[RelationItem]
+
+
+class RelationsSummary(_Model):
+    outgoing: list[RelationGroup]
+    incoming: list[RelationGroup]
+
+
+class CrawlCandidateDetail(CrawlCandidateSummary):
+    portal_fields: list[Any]
+    expected_source: Literal["provision_tree", "parsed"] | None = None
+    content_sha256: NfcStr | None = None
+    relations: RelationsSummary
+    source_url: NfcStr
+    # Plain text only (never raw HTML): the first ``preview_limit`` lines of the full text.
+    preview_lines: list[NfcStr]
+    preview_total_lines: int
+    preview_available: bool
+
+
+class CandidateApproveRequest(_Model):
+    candidate_ids: list[UUID] = Field(min_length=1, max_length=50)
+    domain: NfcStr | None = None
+    # Replace the ready document that already has the candidate's law_id (else requires_replace).
+    replace: bool = False
+
+
+class CandidateRejectRequest(_Model):
+    candidate_ids: list[UUID] = Field(min_length=1, max_length=50)
+    reason: NfcStr | None = Field(default=None, max_length=500)
+
+
+class CandidateResult(_Model):
+    candidate_id: UUID
+    ok: bool
+    doc_id: UUID | None = None
+    job_id: UUID | None = None
+    error_code: CandidateItemError | None = None
+
+
+class CandidateBatchResponse(_Model):
+    results: list[CandidateResult]
+
+
 class DomainOption(_Model):
     value: NfcStr
     label: NfcStr
@@ -486,7 +613,10 @@ class ArticleResponse(_Model):
     effective_status: EffectiveStatus
     text: NfcStr
     clause_span: ClauseSpan | None = None
-    pdf_url: str
+    source_kind: SourceKind
+    source_url: str | None = None
+    # Null for html documents (no stored PDF); open ``source_url`` instead.
+    pdf_url: str | None = None
 
 
 class TrustSummary(_Model):

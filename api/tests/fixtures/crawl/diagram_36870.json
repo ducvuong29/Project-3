@@ -1,0 +1,109 @@
+{
+ "success": true,
+ "statusCode": 200,
+ "message": "OK",
+ "messageCode": "ok",
+ "debugMessage": "",
+ "data": {
+  "documentNamesByType": {
+   "3": [
+    {
+     "id": "32801",
+     "name": "Hiến pháp năm 2013",
+     "docTypeId": "58bf04c0-a197-4d6e-96e9-2e51066209b5",
+     "docTypeOrder": 1,
+     "issueDate": "2013-11-28T00:00:00"
+    }
+   ],
+   "4": [
+    {
+     "id": "18128",
+     "name": "Bộ luật Dân sự số 33/2005/QH11",
+     "docTypeId": "404b68a7-8e71-4ee5-a6c0-07e59f35f824",
+     "docTypeOrder": 2,
+     "issueDate": "2005-06-14T00:00:00"
+    }
+   ],
+   "9": [
+    {
+     "id": "32801",
+     "name": "Hiến pháp năm 2013",
+     "docTypeId": "58bf04c0-a197-4d6e-96e9-2e51066209b5",
+     "docTypeOrder": 1,
+     "issueDate": "2013-11-28T00:00:00"
+    }
+   ],
+   "12": [
+    {
+     "id": "6117",
+     "name": "Luật Hôn nhân và gia đình số 22/2000/QH10",
+     "effectAllType": 1,
+     "docTypeId": "11025e19-2dd6-4165-85ad-ab6241186a1a",
+     "docTypeOrder": 3,
+     "issueDate": "2000-06-09T00:00:00"
+    }
+   ]
+  },
+  "documentNamesBySource": {
+   "3": [
+    {
+     "id": "179714",
+     "name": "Nghị định số 207/2025/NĐ-CP quy định về sinh con bằng kỹ thuật hỗ trợ sinh sản và điều kiện mang thai hộ vì mục đích nhân đạo",
+     "docTypeId": "0d08b84c-7de7-4800-8760-2a68265e7890",
+     "docTypeOrder": 5,
+     "issueDate": "2025-07-15T00:00:00"
+    },
+    {
+     "id": "143024",
+     "name": "Nghị định số 82/2020/NĐ-CP Quy định xử phạt vi phạm hành chính trong lĩnh vực bổ trợ tư pháp; hành chính tư pháp; hôn nhân và gia đình; thi hành án dân sự; phá sản doanh nghiệp, hợp tác xã",
+     "docTypeId": "0d08b84c-7de7-4800-8760-2a68265e7890",
+     "docTypeOrder": 5,
+     "issueDate": "2020-07-15T00:00:00"
+    }
+   ],
+   "4": [
+    {
+     "id": "96115",
+     "name": "Bộ luật Tố tụng dân sự số 92/2015/QH13",
+     "docTypeId": "404b68a7-8e71-4ee5-a6c0-07e59f35f824",
+     "docTypeOrder": 2,
+     "issueDate": "2015-11-25T00:00:00"
+    },
+    {
+     "id": "95942",
+     "name": "Bộ luật Dân sự số 91/2015/QH13",
+     "docTypeId": "404b68a7-8e71-4ee5-a6c0-07e59f35f824",
+     "docTypeOrder": 2,
+     "issueDate": "2015-11-24T00:00:00"
+    }
+   ],
+   "9": [
+    {
+     "id": "96115",
+     "name": "Bộ luật Tố tụng dân sự số 92/2015/QH13",
+     "docTypeId": "404b68a7-8e71-4ee5-a6c0-07e59f35f824",
+     "docTypeOrder": 2,
+     "issueDate": "2015-11-25T00:00:00"
+    },
+    {
+     "id": "179714",
+     "name": "Nghị định số 207/2025/NĐ-CP quy định về sinh con bằng kỹ thuật hỗ trợ sinh sản và điều kiện mang thai hộ vì mục đích nhân đạo",
+     "docTypeId": "0d08b84c-7de7-4800-8760-2a68265e7890",
+     "docTypeOrder": 5,
+     "issueDate": "2025-07-15T00:00:00"
+    }
+   ],
+   "10": [
+    {
+     "id": "179416",
+     "name": "Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Tòa án nhân dân số 81/2025/QH15",
+     "effectAllType": 0,
+     "docTypeId": "11025e19-2dd6-4165-85ad-ab6241186a1a",
+     "docTypeOrder": 3,
+     "issueDate": "2025-06-24T00:00:00"
+    }
+   ]
+  }
+ },
+ "total": 1
+}

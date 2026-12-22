@@ -109,6 +109,25 @@ def test_put_leaves_content_type_to_storage_for_unknown_extensions():
     assert bucket.uploads == [("snapshots/x.gz.part-001", b"bytes", {"upsert": "true"})]
 
 
+def test_copy_forwards_both_keys_and_maps_errors():
+    calls = []
+
+    class Bucket:
+        def copy(self, from_path, to_path):
+            calls.append((from_path, to_path))
+            return {"message": "Successfully copied"}
+
+    SupabaseObjectStore(Bucket()).copy("crawl/1/a.html", "documents/b.html")
+    assert calls == [("crawl/1/a.html", "documents/b.html")]
+
+    class Boom:
+        def copy(self, *args):
+            raise StorageApiError("down", "Unavailable", 503)
+
+    with pytest.raises(ObjectStoreUnavailable):
+        SupabaseObjectStore(Boom()).copy("a", "b")
+
+
 def test_signed_upload_url_returns_the_signed_url_for_the_path():
     bucket = StubBucket([])
     url = SupabaseObjectStore(bucket).signed_upload_url("documents/a.pdf", expires_seconds=7200)

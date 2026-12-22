@@ -49,6 +49,7 @@
       "Bộ luật Dân sự 2015"
     ],
     "eval": null,
+    "follow_ups": [],
     "interpretation": null,
     "message_vi": null,
     "status_counts": {
@@ -134,7 +135,7 @@
       "title": "Thời hiệu khởi kiện"
     }
   ],
-  "schema_version": 5,
+  "schema_version": 6,
   "split_fallback": false,
   "status_steps": [
     "split",

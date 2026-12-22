@@ -450,7 +450,7 @@ def _check_existing_law_ids(conn: psycopg.Connection, rows: list[SeedRow]) -> No
 
 
 def seed_domains(conn: psycopg.Connection) -> None:
-    """Insert the 13 domain names; a re-run inserts nothing and raises nothing."""
+    """Insert the 14 domain names; a re-run inserts nothing and raises nothing."""
     conn.cursor().executemany(
         "INSERT INTO public.domains (name) VALUES (%s) ON CONFLICT (name) DO NOTHING",
         [(name,) for name in DOMAINS],
@@ -731,7 +731,7 @@ def _render_report(
         f"- Documents in the manifest: {len(outcomes)}",
         f"- Documents ready: {ready}",
         f"- Documents failed: {failed}",
-        f"- Domains seeded: {len(DOMAINS)} (12 legal domains + `khac`)",
+        f"- Domains seeded: {len(DOMAINS)} (13 legal domains + `khac`)",
         f"- Article counts (actual / expected): {actual_total:,} / {expected_total:,} "
         f"across {with_counts}/{len(outcomes)} documents with an article-count check",
         "",

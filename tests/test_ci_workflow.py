@@ -374,7 +374,7 @@ def test_deploy_api_migrates_builds_smokes_and_promotes_in_order():
 def test_deploy_ingest_job_runs_the_worker_with_env_secrets_and_no_retries():
     step = {step_name(step): step for step in _deploy_api_steps()}["Deploy ingest job"]
     assert "--command=python" in step
-    assert "--args=-m,rag.ingest.worker" in step
+    assert "--args=-m,app.ingest_deps" in step
     assert (
         'ENV_VARS="APP_ENV=prod~DATABASE_URL=${PROD_DATABASE_URL}'
         '~SUPABASE_URL=${PROD_SUPABASE_URL}~STORAGE_BUCKET=rag-corpus-store"'

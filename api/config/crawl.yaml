@@ -1,0 +1,138 @@
+# Crawler settings for phapluat.gov.vn (spec-crawler-review-queue). Strict-loaded by config/crawl.py.
+# Central-vs-local is decided in code (rag/crawl/filters.py) from organization.orgType and the
+# issuing agency; include_local only switches that exclusion off.
+crawl:
+  base_url: https://phapluat.gov.vn
+  user_agent: "Mozilla/5.0 (compatible; legal-rag-crawler/0.1)"
+  min_interval_seconds: 1.0   # robots.txt politeness: at most one request per second
+  max_attempts: 4             # per request, on 429 / 5xx / timeouts
+  backoff_seconds: 2.0        # first retry delay, doubled each attempt
+  timeout_seconds: 60
+  lookback_days: 30           # discovery: sitemap lastmod >= today - lookback_days
+  max_fetch: 120              # page fetches per run (discovery)
+  max_new: 50                 # new candidates per run
+  recheck: 20                 # pending/rejected/failed candidates re-checked per run
+  title_weight: 3             # suggested_domain: a keyword hit in the title counts this much (abstract: 1)
+  include_local: false
+
+# docType.name values the portal uses; matched case-insensitively after NFC.
+allowed_doc_types:
+  - Luật
+  - Bộ luật
+  - Nghị định
+  - Thông tư
+  - Thông tư liên tịch
+  - Nghị quyết
+  - Pháp lệnh
+  - Văn bản hợp nhất
+  - Quyết định
+
+# A type listed here is allowed only when the issuing agency matches the regex
+# ("Quyết định" is wanted only from the Prime Minister, not from ministers or provinces).
+doc_type_agency_rules:
+  Quyết định: "Thủ tướng"
+
+# suggested_domain keyword rules: substring match on the lower-cased title (weight 3) and
+# abstract (weight 1); highest score wins, ties go to the earlier domain, no hit -> khac.
+domain_keywords:
+  dan_su:
+    - bộ luật dân sự
+    - dân sự
+    - tài sản
+    - hợp đồng
+    - thừa kế
+    - bồi thường thiệt hại
+    - quyền sở hữu
+    - đất đai
+    - nhà ở
+    - công chứng
+    - thi hành án dân sự
+  hon_nhan_gia_dinh:
+    - hôn nhân
+    - gia đình
+    - kết hôn
+    - ly hôn
+    - nuôi con nuôi
+    - bạo lực gia đình
+    - trẻ em
+    - hộ tịch
+  hinh_su:
+    - bộ luật hình sự
+    - hình sự
+    - tội phạm
+    - tố tụng hình sự
+    - thi hành án hình sự
+    - xử lý vi phạm hành chính
+    - đặc xá
+    - phòng, chống tham nhũng
+  lao_dong:
+    - lao động
+    - tiền lương
+    - bảo hiểm xã hội
+    - bảo hiểm thất nghiệp
+    - việc làm
+    - an toàn, vệ sinh lao động
+    - công đoàn
+    - hợp đồng lao động
+  an_ninh_mang:
+    - an ninh mạng
+    - an toàn thông tin
+    - công nghệ thông tin
+    - dữ liệu cá nhân
+    - giao dịch điện tử
+    - chuyển đổi số
+    - viễn thông
+  ma_tuy:
+    - ma túy
+    - chất gây nghiện
+    - chất hướng thần
+    - tiền chất
+    - cai nghiện
+  vien_chuc:
+    - viên chức
+    - công chức
+    - cán bộ, công chức
+    - tuyển dụng
+    - đơn vị sự nghiệp công lập
+  cu_tru:
+    - cư trú
+    - căn cước
+    - hộ khẩu
+    - thường trú
+    - tạm trú
+    - xuất cảnh, nhập cảnh
+    - quốc tịch
+  giao_duc:
+    - giáo dục
+    - nhà giáo
+    - học sinh
+    - sinh viên
+    - đại học
+    - trường học
+    - học phí
+    - đào tạo
+  dien_anh:
+    - điện ảnh
+    - phim
+    - chiếu phim
+  du_lich:
+    - du lịch
+    - lữ hành
+    - hướng dẫn viên
+    - khách sạn
+    - lưu trú
+  trong_tai:
+    - trọng tài
+    - hòa giải thương mại
+    - giải quyết tranh chấp thương mại
+  giao_thong:
+    - giao thông
+    - trật tự, an toàn giao thông
+    - đường bộ
+    - đường sắt
+    - đường thủy
+    - hàng không
+    - phương tiện giao thông
+    - giấy phép lái xe
+    - đăng kiểm
+    - xe cơ giới

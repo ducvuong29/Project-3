@@ -308,6 +308,10 @@ class ObjectStore(Protocol):
     def download(self, path: str) -> bytes:
         """The object's bytes; raises :class:`ObjectStoreUnavailable` when missing or on a store error."""
 
+    def copy(self, source: str, destination: str) -> None:
+        """Server-side copy inside the bucket (the destination must not exist);
+        raises :class:`ObjectStoreUnavailable` when the source is missing or on a store error."""
+
     def remove(self, paths: Sequence[str]) -> None:
         """Delete by full path; raises :class:`ObjectStoreUnavailable` on a store error."""
 

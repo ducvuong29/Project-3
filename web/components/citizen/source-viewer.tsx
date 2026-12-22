@@ -98,7 +98,7 @@ export function SourceViewer({
 
   function handlePdfClick(event: React.MouseEvent<HTMLAnchorElement>) {
     if (
-      !article ||
+      !article?.pdf_url ||
       event.button !== 0 ||
       event.metaKey ||
       event.ctrlKey ||
@@ -115,7 +115,11 @@ export function SourceViewer({
     setPdfError(false);
     const win = window.open("about:blank");
     const url = pdfHref ?? article.pdf_url;
-    void openPdf(win, url, async () => (await fetchArticle(citation)).pdf_url)
+    void openPdf(win, url, async () => {
+      const fresh = (await fetchArticle(citation)).pdf_url;
+      if (!fresh) throw new Error("article has no pdf_url");
+      return fresh;
+    })
       .then((outcome) => {
         if (pdfPending.current !== request) return;
         if (outcome.result === "failed") setPdfError(true);
@@ -252,22 +256,36 @@ export function SourceViewer({
                   pulseKey={selection}
                 />
               </div>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="min-h-touch-target shrink-0 text-center whitespace-normal"
-              >
-                <a
-                  href={pdfHref ?? article.pdf_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-describedby={pdfError ? pdfErrorId : undefined}
-                  onClick={handlePdfClick}
+              {/* An html source without a url has no original to open: show
+                  no action instead of a dead link or a PDF fallback. */}
+              {article.source_kind === "html" && !article.source_url ? null : (
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="min-h-touch-target shrink-0 text-center whitespace-normal"
                 >
-                  {SOURCE_VIEWER.pdfAction}
-                </a>
-              </Button>
+                  {article.source_kind === "html" ? (
+                    <a
+                      href={article.source_url ?? undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {SOURCE_VIEWER.officialAction}
+                    </a>
+                  ) : (
+                    <a
+                      href={pdfHref ?? article.pdf_url ?? undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-describedby={pdfError ? pdfErrorId : undefined}
+                      onClick={handlePdfClick}
+                    >
+                      {SOURCE_VIEWER.pdfAction}
+                    </a>
+                  )}
+                </Button>
+              )}
               {pdfError ? (
                 <p id={pdfErrorId} className="text-body-sm text-foreground">
                   {SOURCE_VIEWER.pdfFailed}

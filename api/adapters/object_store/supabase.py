@@ -83,6 +83,10 @@ class SupabaseObjectStore:
         with _mapped_errors():
             return self._bucket.download(path)
 
+    def copy(self, source: str, destination: str) -> None:
+        with _mapped_errors():
+            self._bucket.copy(source, destination)
+
     def remove(self, paths: Sequence[str]) -> None:
         with _mapped_errors():
             for start in range(0, len(paths), REMOVE_BATCH):

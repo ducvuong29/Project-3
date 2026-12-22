@@ -50,6 +50,7 @@ from test_pipeline import (
     RecordingIndex,
     ScriptedGenerator,
 )
+from test_crawl_review import CID, HTML, SHA, SRC, approve_row, summary_row
 from test_upload import DATA, DOC_ID, HASH, JOB_ID, NOW, PATH, SIZE, make_row
 
 EVAL_KEY = "route-inventory-eval-key"
@@ -67,6 +68,11 @@ EXPECTED_ROUTES = {
     ("GET", "/v1/documents/{doc_id}"),
     ("GET", "/v1/jobs/{job_id}"),
     ("DELETE", "/v1/documents/{doc_id}"),
+    ("GET", "/v1/admin/crawl-candidates"),
+    ("GET", "/v1/admin/crawl-candidates/facets"),
+    ("GET", "/v1/admin/crawl-candidates/{candidate_id}"),
+    ("POST", "/v1/admin/crawl-candidates/approve"),
+    ("POST", "/v1/admin/crawl-candidates/reject"),
     ("POST", "/v1/ask"),
     ("GET", "/v1/conversations"),
     ("DELETE", "/v1/conversations"),
@@ -74,7 +80,11 @@ EXPECTED_ROUTES = {
     ("GET", "/v1/conversations/{conversation_id}/messages"),
     ("DELETE", "/v1/conversations/{conversation_id}"),
 }
-ALLOWED_CORPUS_WRITERS = {("POST", "/v1/documents"), ("DELETE", "/v1/documents/{doc_id}")}
+ALLOWED_CORPUS_WRITERS = {
+    ("POST", "/v1/documents"),
+    ("DELETE", "/v1/documents/{doc_id}"),
+    ("POST", "/v1/admin/crawl-candidates/approve"),
+}
 
 _IDENT = r'"?[A-Za-z_][A-Za-z0-9_]*"?'
 _TARGET = rf'(?:{_IDENT}\s*\.\s*)?"?(?:documents|chunks)"?(?![A-Za-z0-9_$])'
@@ -207,6 +217,7 @@ class Probe:
     index: Any = None
     headers: dict[str, str] | None = None
     ask: AskServices | None = None
+    store: FakeObjectStore | None = None
 
 
 def _create_rows(
@@ -290,6 +301,32 @@ def _conversation_probes() -> list[Probe]:
     ]
 
 
+def _crawl_probes() -> list[Probe]:
+    base = "/v1/admin/crawl-candidates"
+    cid = str(CID)
+    one = f"{base}/{cid}"
+    summary = summary_row()
+    detail_row = summary + ([], "parsed", SHA, {}, SRC)
+    approve_select = "SELECT candidate_id, portal_id, law_id, title, doc_type_name, issue_date"
+    return [
+        Probe("GET", base, _AuditConn([("SELECT count(*)", [(1,)]),
+                                       ("SELECT candidate_id, portal_id", [summary])])),
+        Probe("GET", f"{base}/facets", _AuditConn([("SELECT status AS value", [("pending", 1)])])),
+        Probe("GET", f"{base}/{{candidate_id}}",
+              _AuditConn([("SELECT candidate_id, portal_id", [detail_row])]), url=one,
+              store=FakeObjectStore(contents={SRC: HTML})),
+        Probe("GET", f"{base}/{{candidate_id}}", _AuditConn(), url=one),
+        Probe("POST", f"{base}/approve", _AuditConn([(approve_select, [approve_row()])]),
+              body={"candidate_ids": [cid]}, store=FakeObjectStore(contents={SRC: HTML})),
+        Probe("POST", f"{base}/approve",
+              _AuditConn([(approve_select, [approve_row(status="rejected")])]),
+              body={"candidate_ids": [cid]}),
+        Probe("POST", f"{base}/reject", _AuditConn([
+            ("UPDATE public.crawl_candidates SET status = 'rejected'", [(CID,)])]),
+              body={"candidate_ids": [cid]}),
+    ]
+
+
 def _probes() -> list[Probe]:
     upload_row = make_row()
     mismatch_row = make_row(content_hash="0" * 64)
@@ -335,6 +372,7 @@ def _probes() -> list[Probe]:
               url=f"/v1/documents/{DOC_ID}", index=_Index()),
         Probe("DELETE", "/v1/documents/{doc_id}", _AuditConn(frozen=True),
               url=f"/v1/documents/{DOC_ID}", index=_Index()),
+        *_crawl_probes(),
         _ask_probe(),
         *_conversation_probes(),
     ]
@@ -397,7 +435,7 @@ def audit() -> dict[tuple[str, str], list[str]]:
             holder["services"] = Services(
                 deps=upload.UploadDeps(
                     conn=probe.conn,
-                    store=FakeObjectStore(contents={PATH: DATA}),
+                    store=probe.store or FakeObjectStore(contents={PATH: DATA}),
                     quota=probe.quota or FakeStorageQuota(),
                     clock=lambda: NOW,
                 ),

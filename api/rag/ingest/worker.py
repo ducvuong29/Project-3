@@ -54,6 +54,7 @@ from rag.ingest.stages import (
     LayoutSpec,
     distinct_layouts,
     load_document,
+    mark_candidate,
     run_chunk,
     run_cleanup,
     run_embed,
@@ -128,7 +129,7 @@ WHERE job_id = (
     FOR UPDATE SKIP LOCKED
 )
 RETURNING job_id, doc_id, attempts, test_questions, replaces_doc_id, succeeds_law_id,
-          succeeds_expiry_date
+          succeeds_expiry_date, detail
 """
 
 _HEARTBEAT = """
@@ -171,6 +172,19 @@ class Job:
     replaces_doc_id: UUID | None = None
     succeeds_law_id: str | None = None
     succeeds_expiry_date: date | None = None
+    # ``ingest_jobs.detail`` as claimed. The crawler approve endpoint stores
+    # ``{"source": "crawler", "candidate_id": ..., "expected_articles": n}``; stage progress
+    # never writes ``detail`` (only the terminal failed mark does), and it is read here at claim
+    # time, before any stage runs.
+    detail: dict | None = None
+
+    @property
+    def expected_articles(self) -> int | None:
+        """``expected_articles`` of a crawler job, or None (uploads, absent or invalid)."""
+        value = self.detail.get("expected_articles") if isinstance(self.detail, dict) else None
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+            return value
+        return None
 
 
 # --------------------------------------------------------------------------- #
@@ -268,8 +282,13 @@ def _mark(
     fields: Mapping[str, object],
     attempts: int,
     events: Sequence[dict] = (),
+    candidate_status: tuple[UUID, str] | tuple[UUID, str, str | None] | None = None,
 ) -> bool:
-    """Update job fields (same-attempts row only) and commit; append new ``chunk_merge`` events."""
+    """Update job fields (same-attempts row only) and commit; append new ``chunk_merge`` events.
+
+    ``candidate_status=(doc_id, status)`` moves the crawl candidate of that document in the same
+    transaction (a no-op for upload-sourced documents).
+    """
     unknown = sorted(set(fields) - _MARK_FIELDS)
     if unknown:
         raise ValueError(f"unknown ingest_jobs field(s): {', '.join(unknown)}")
@@ -299,6 +318,8 @@ def _mark(
                     payload["chunk_id"],
                 ),
             )
+        if candidate_status is not None:
+            mark_candidate(conn, *candidate_status)
         conn.commit()
     except Exception:
         conn.rollback()
@@ -343,7 +364,7 @@ def run_job(
             _mark(conn, job.job_id, {"stage": "fetch", "progress": _progress("fetch")}, job.attempts)
             document = load_document(conn, job.doc_id)
             data = run_fetch(deps.store, document)
-            parsed = run_parse(conn, job.doc_id, data)
+            parsed = run_parse(conn, job.doc_id, data, document.source_kind)
             _mark(conn, job.job_id, {"stage": "gate", "progress": _progress("gate")}, job.attempts)
             _mark(conn, job.job_id, {"stage": "parse", "progress": _progress("parse")}, job.attempts)
             chunks_by_layout = run_chunk(document, parsed.index, layouts, deps.chunk_config)
@@ -393,6 +414,7 @@ def run_job(
                 succeeds_law_id=job.succeeds_law_id,
                 succeeds_expiry_date=job.succeeds_expiry_date,
                 query_prefix=deps.models_config.query_prefix,
+                expected_articles=job.expected_articles,
             )
             run_ready(
                 conn,
@@ -419,10 +441,12 @@ def run_job(
                 {"state": "done", "stage": "ready", "progress": 100},
                 job.attempts,
                 events,
+                (job.doc_id, "ingested"),
             )
     except IngestFailure as failure:
         run_cleanup(
-            deps.open_db, dsn, job.job_id, job.attempts, deps.index, deps.store, target
+            deps.open_db, dsn, job.job_id, job.attempts, deps.index, deps.store, target,
+            failure_code=failure.failure_code,
         )
         with deps.open_db(dsn) as conn:
             _mark(
@@ -435,6 +459,7 @@ def run_job(
                     "detail": Jsonb({"reason": failure.reason, **failure.detail}),
                 },
                 job.attempts,
+                candidate_status=(job.doc_id, "failed", failure.failure_code),
             )
     except Exception:
         run_cleanup(
@@ -481,23 +506,19 @@ def _validate_layouts(layouts: Sequence[LayoutSpec], entry: CollectionName) -> N
         )
 
 
-def _default_deps() -> WorkerDeps:
-    """The deployed job's adapters.
-
-    Every port has an adapter except :class:`Embedder`, which lands in Story 3.1. Until then
-    the deployed entrypoint refuses to start rather than claim a job it cannot finish; the
-    deployed-job smoke is deferred to the demo phase (deferred-work.md). Tests and the seed
-    path inject ``WorkerDeps``.
-    """
-    raise RuntimeError(
-        "no Embedder adapter exists yet (Story 3.1); run the worker with injected deps"
-    )
+def _build(
+    factory: Callable[[Mapping[str, str]], WorkerDeps] | None, source: Mapping[str, str]
+) -> WorkerDeps:
+    if factory is None:
+        raise RuntimeError("no deps factory; run `python -m app.ingest_deps` or inject WorkerDeps")  # noqa: E501
+    return factory(source)
 
 
 def main(
     argv: Sequence[str] | None = None,
     environ: Mapping[str, str] | None = None,
     deps: WorkerDeps | None = None,
+    deps_factory: Callable[[Mapping[str, str]], WorkerDeps] | None = None,
 ) -> int:
     """Claim and run at most one row; 0 also covers an empty queue."""
     parser = argparse.ArgumentParser(
@@ -512,7 +533,7 @@ def main(
         return 1
     try:
         settings = load_settings(env)
-        active = deps if deps is not None else _default_deps()
+        active = deps if deps is not None else _build(deps_factory, env)
         target = active.index_target or _production_collection(settings.app_env)
         settings.validate_collection(target)
         entry = parse_collection_name(target, settings.app_env)

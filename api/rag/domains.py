@@ -1,6 +1,6 @@
 """The public domain catalogue (Story 2.6b).
 
-One registry owns the 13 seeded values and their Vietnamese labels (owner decision
+One registry owns the 14 seeded values and their Vietnamese labels (owner decision
 2026-10-27); ``GET /v1/domains`` is the shape Epic 3's header and filter consume.
 ``corpus_as_of`` is the ICT date of the latest ``live`` build, ``None`` before any seed.
 """
@@ -26,6 +26,7 @@ DOMAIN_LABELS: tuple[tuple[str, str], ...] = (
     ("dien_anh", "Điện ảnh"),
     ("du_lich", "Du lịch"),
     ("trong_tai", "Trọng tài"),
+    ("giao_thong", "Giao thông"),
     ("khac", "Khác"),
 )
 

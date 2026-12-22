@@ -1,6 +1,6 @@
 "use client";
 
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 
 import { ConfirmDialog as SharedConfirmDialog } from "@/components/ui/confirm-dialog";
 
@@ -10,6 +10,7 @@ type ConfirmDialogProps = {
   body: string;
   // Optional quoted item (the document title), clamped to 2 lines.
   preview?: string;
+  extra?: ReactNode;
   cancelLabel: string;
   confirmLabel: string;
   confirmVariant?: "destructive" | "default";
@@ -28,6 +29,7 @@ export function ConfirmDialog({
   title,
   body,
   preview,
+  extra,
   cancelLabel,
   confirmLabel,
   confirmVariant,
@@ -45,6 +47,7 @@ export function ConfirmDialog({
       title={title}
       body={body}
       preview={preview}
+      extra={extra}
       cancelLabel={cancelLabel}
       actionLabel={confirmLabel}
       confirmVariant={confirmVariant}

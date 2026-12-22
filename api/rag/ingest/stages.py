@@ -45,10 +45,13 @@ from rag.ports import (
 )
 from rag.text import norm_article_id, tokenize
 
+from rag.source_kind import SOURCE_KIND_HTML, SOURCE_KIND_PDF
+
 from .article_index import ArticleIndex
 from .chunk import Chunk, ChunkConfig, ChunkDocument, chunk
 from .expectations import ArticleCount
 from .parse import IngestFailure, ParseResult, parse_pdf
+from .parse_html import parse_html
 from .sparse import Bm25Params, document_vector
 from .vocab import term_ids
 
@@ -137,6 +140,8 @@ class IngestDocument:
     effective_date: date
     expiry_date: date | None
     content_hash: str
+    # 'pdf' (upload) or 'html' (crawler approve); selects the stored object and the parser.
+    source_kind: str = SOURCE_KIND_PDF
 
 
 @dataclass(frozen=True)
@@ -155,7 +160,8 @@ class ChunkTerms:
 def load_document(conn: psycopg.Connection, doc_id: UUID) -> IngestDocument:
     """Read the document row a queued job refers to (no creation, no status change)."""
     row = conn.execute(
-        "SELECT doc_id, title_vi, law_id, domain, effective_date, expiry_date, content_hash "
+        "SELECT doc_id, title_vi, law_id, domain, effective_date, expiry_date, content_hash, "
+        "source_kind "
         "FROM public.documents WHERE doc_id = %s",
         (doc_id,),
     ).fetchone()
@@ -169,6 +175,7 @@ def load_document(conn: psycopg.Connection, doc_id: UUID) -> IngestDocument:
         effective_date=row[4],
         expiry_date=row[5],
         content_hash=row[6],
+        source_kind=row[7],
     )
 
 
@@ -180,9 +187,14 @@ def distinct_layouts(specs: Iterable[LayoutSpec]) -> tuple[str, ...]:
     return tuple(seen)
 
 
+def storage_key(doc_id: UUID, source_kind: str) -> str:
+    """``documents/{doc_id}.pdf`` for uploads, ``.html`` for crawler documents."""
+    return f"{STORAGE_PREFIX}/{doc_id}.{SOURCE_KIND_HTML if source_kind == SOURCE_KIND_HTML else SOURCE_KIND_PDF}"
+
+
 def run_fetch(store: ObjectStore, document: IngestDocument) -> bytes:
-    """Download ``documents/{doc_id}.pdf`` and verify the upload's SHA-256."""
-    path = f"{STORAGE_PREFIX}/{document.doc_id}.pdf"
+    """Download the document's stored object and verify its SHA-256."""
+    path = storage_key(document.doc_id, document.source_kind)
     try:
         data = store.download(path)
     except ObjectStoreUnavailable as exc:
@@ -205,25 +217,42 @@ def run_fetch(store: ObjectStore, document: IngestDocument) -> bytes:
 # --------------------------------------------------------------------------- #
 # Gate + parse
 # --------------------------------------------------------------------------- #
-def run_parse(conn: psycopg.Connection, doc_id: UUID, data: bytes) -> ParseResult:
-    """Run the pinned ``parse_pdf``; map unreadable/internal to ``parse_error``.
+def _parse_html_bytes(data: bytes) -> ParseResult:
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise IngestFailure(
+            PARSE_ERROR, PARSE_ERROR_REASON, {"cause": "html_decode", "error": _describe(exc)}
+        ) from exc
+    return parse_html(text)
+
+
+def run_parse(
+    conn: psycopg.Connection, doc_id: UUID, data: bytes, source_kind: str = SOURCE_KIND_PDF
+) -> ParseResult:
+    """Run the pinned ``parse_pdf`` (or ``parse_html`` for crawler documents).
+
+    Maps unreadable/internal to ``parse_error``.
 
     Gate codes (``file_too_large``, ``no_text_layer``) and the remaining
     ``no_articles_found`` causes (encrypted/zero_pages/no_headings) pass through. On success
     the pages without a text layer are recorded on the document.
     """
-    with tempfile.TemporaryDirectory(prefix="ingest-", ignore_cleanup_errors=True) as tmp:
-        path = Path(tmp) / f"{doc_id}.pdf"
-        path.write_bytes(data)
-        try:
-            result = parse_pdf(path)
-        except IngestFailure as exc:
-            cause = exc.detail.get("cause")
-            if cause in _PARSE_ERROR_CAUSES:
-                detail = dict(exc.detail)
-                detail["parse_failure_code"] = exc.failure_code
-                raise IngestFailure(PARSE_ERROR, PARSE_ERROR_REASON, detail) from exc
-            raise
+    if source_kind == SOURCE_KIND_HTML:
+        result = _parse_html_bytes(data)
+    else:
+        with tempfile.TemporaryDirectory(prefix="ingest-", ignore_cleanup_errors=True) as tmp:
+            path = Path(tmp) / f"{doc_id}.pdf"
+            path.write_bytes(data)
+            try:
+                result = parse_pdf(path)
+            except IngestFailure as exc:
+                cause = exc.detail.get("cause")
+                if cause in _PARSE_ERROR_CAUSES:
+                    detail = dict(exc.detail)
+                    detail["parse_failure_code"] = exc.failure_code
+                    raise IngestFailure(PARSE_ERROR, PARSE_ERROR_REASON, detail) from exc
+                raise
     pages = list(result.pages_without_text)
     try:
         conn.execute(
@@ -950,8 +979,16 @@ def run_verify(
     succeeds_law_id: str | None = None,
     succeeds_expiry_date: date | None = None,
     query_prefix: str = "",
+    expected_articles: int | None = None,
 ) -> None:
     """Article-count + per-question search checks; write the event and check rows last.
+
+    HTML (crawler) documents skip the frozen CSV. Their expectation is ``expected_articles``
+    (the approve endpoint's value) or, when absent, the parsed count itself. Both come from
+    parsing the same HTML (the crawler counted articles with ``parse_html``), so this is a
+    self-consistency check, not an independent completeness gate: the human review of the
+    candidate is the gate (AD-20). The event records ``expected_source: "parsed"`` and
+    ``article_check: "self_parsed"``.
 
     Skipped entirely when the document is already ``ready`` (a reclaimed job whose ready
     commit landed): the committed checks and events are preserved. The article-count check
@@ -973,7 +1010,12 @@ def run_verify(
     questions = validate_test_questions(test_questions)
     _validate_succession(document, succeeds_law_id, succeeds_expiry_date)
 
-    expectation = expectations.get(document.law_id)
+    self_parsed = document.source_kind == SOURCE_KIND_HTML
+    if self_parsed:
+        count = len(article_index.articles) if expected_articles is None else expected_articles
+        expectation = ArticleCount(count, count, None)
+    else:
+        expectation = expectations.get(document.law_id)
     if expectation is None:
         raise IngestFailure(
             EXPECTATION_MISSING,
@@ -1008,20 +1050,19 @@ def run_verify(
     check_rows = _search_checks(
         index, embedder, cache, collection, document, questions, query_prefix
     )
-    _write_verify(
-        conn,
-        document.doc_id,
-        {
-            "law_id": document.law_id,
-            "expected": expected,
-            "actual": actual,
-            "missing": missing,
-            "extra": extra,
-            "exception_reason": expectation.exception_reason,
-            "result": result,
-        },
-        check_rows,
-    )
+    payload = {
+        "law_id": document.law_id,
+        "expected": expected,
+        "actual": actual,
+        "missing": missing,
+        "extra": extra,
+        "exception_reason": expectation.exception_reason,
+        "result": result,
+    }
+    if self_parsed:
+        payload["expected_source"] = "parsed"
+        payload["article_check"] = "self_parsed"
+    _write_verify(conn, document.doc_id, payload, check_rows)
 
 
 # --------------------------------------------------------------------------- #
@@ -1296,6 +1337,21 @@ def run_ready(
 # --------------------------------------------------------------------------- #
 # Failure cleanup
 # --------------------------------------------------------------------------- #
+def mark_candidate(
+    conn: psycopg.Connection, doc_id: UUID, status: str, failure_code: str | None = None
+) -> None:
+    """Move the crawl candidate ingested from ``doc_id`` to ``status`` (0 rows for uploads).
+
+    ``failure_code`` (the job's failure code) is stored for ``failed`` and cleared otherwise.
+    Executes on the caller's transaction; the caller commits.
+    """
+    conn.execute(
+        "UPDATE public.crawl_candidates SET status = %s, failure_code = %s, updated_at = now() "
+        "WHERE doc_id = %s",
+        (status, failure_code if status == "failed" else None, doc_id),
+    )
+
+
 def _cleanup_log(message: str) -> None:
     print(f"cleanup: {message}", file=sys.stderr)
 
@@ -1308,6 +1364,7 @@ def run_cleanup(
     index: SearchIndex,
     store: ObjectStore,
     collection: str,
+    failure_code: str | None = None,
 ) -> None:
     """Best-effort removal of a failed job's points, rows and stored object.
 
@@ -1326,11 +1383,12 @@ def run_cleanup(
                 return
             doc_id = job[0]
             document = conn.execute(
-                "SELECT status FROM public.documents WHERE doc_id = %s", (doc_id,)
+                "SELECT status, source_kind FROM public.documents WHERE doc_id = %s", (doc_id,)
             ).fetchone()
             conn.commit()
             if document is None or document[0] == "ready":
                 return
+            source_kind = document[1]
     except Exception as exc:
         _cleanup_log(f"cannot read job/document state: {_describe(exc)}")
         return
@@ -1352,6 +1410,8 @@ def run_cleanup(
                 (doc_id,),
             )
             conn.execute("DELETE FROM public.chunks WHERE doc_id = %s", (doc_id,))
+            # Before the delete: crawl_candidates.doc_id is SET NULL once the row is gone.
+            mark_candidate(conn, doc_id, "failed", failure_code)
             conn.execute("DELETE FROM public.documents WHERE doc_id = %s", (doc_id,))
             conn.commit()
     except Exception as exc:
@@ -1360,6 +1420,6 @@ def run_cleanup(
         return
 
     try:
-        store.remove([f"{STORAGE_PREFIX}/{doc_id}.pdf"])
+        store.remove([storage_key(doc_id, source_kind)])
     except Exception as exc:
         _cleanup_log(f"cannot remove stored object for {doc_id}: {_describe(exc)}")

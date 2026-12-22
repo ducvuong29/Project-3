@@ -406,7 +406,40 @@ Savings, largest first: stage cache (≈ 11.7 USD), DeepSeek off-peak (≈ 10.6)
 
 - Set a spending alert on the provider dashboards. This is a runbook note only, not a product requirement and not a cost cap.
 
+## I. Crawler source and review queue (owner decision 2026-12-23; post-evaluation, production corpus only)
+
+Scope addition after the evaluation phase, for production corpus freshness. The eval corpus, `manifest.csv` and every frozen artifact stay untouched. Design: ARCHITECTURE-SPINE AD-20; detail: `implementation-artifacts/spec-crawler-review-queue.md`. FR numbers continue the PRD list (FR-39 was the last).
+
+#### FR-40: Automatic crawl of phapluat.gov.vn into a review queue
+A scheduled job (nightly, also manually triggerable) discovers legal documents not yet known and stores each as a *pending* candidate; nothing enters the Corpus by itself.
+**Consequences (testable):**
+- **Discovery and change:** new ids come from the portal sitemap; a changed document is detected by the portal's `updatedDate`, not by the sitemap `lastmod`. A rejected candidate returns to *pending* only when `updatedDate` changes.
+- **Politeness:** robots.txt is respected (1 request per second, generic User-Agent, backoff on 429/5xx); `/api/legal-documents/download` is never called; a cap limits new candidates per run (default 50).
+- **Scope:** local-authority documents (HĐND/UBND) are excluded by a config switch (`include_local=false`).
+- **Stored per candidate:** metadata, dates, effective status, portal fields, a `suggested_domain` (keyword rules over title and abstract first, else inherited from a related known law, else `khac`; a law often cites documents of another domain, so relations are only the fallback), raw relation JSON, and the full HTML in Storage with its SHA-256. Relations are recorded and never auto-followed.
+
+#### FR-41: Admin review queue with search, filter and bulk actions
+An Admin or Editor reviews candidates on an admin screen.
+**Consequences (testable):**
+- **Search and filter:** by free text over title and document number, and by status, domain, document type and issue date; candidates whose document number already has a live Document are flagged `already_in_corpus`.
+- **Preview** of the candidate's content before a decision.
+- **Bulk approve and bulk reject** over the selection; the reviewer and time are recorded. The domain defaults to `suggested_domain` and the reviewer may override it.
+- Only `admin` and `editor` roles reach the queue (FR-5); anonymous and `user` callers are rejected.
+
+#### FR-42: Approve starts ingest from the HTML source
+Approving a candidate creates a Document and an ingest job exactly as an upload does (FR-6), with an HTML source instead of a PDF.
+**Consequences (testable):**
+- **Source kind:** the Document records `source_kind` (`pdf` or `html`) and `source_url`; the PDF path is unchanged.
+- **Same pipeline:** the worker parses the HTML into the same parse result as a PDF (page number 1), then runs the unchanged chunk, embed and index stages; a failure follows FR-6 (no leftovers; the candidate is marked `failed`).
+- **Article-count check** for a crawled Document uses the candidate's article count (portal tree, else the parsed count with its source recorded), not the frozen CSV.
+- **Trigger:** best-effort after approve; a failed trigger leaves the job queued. For the localhost demo the local worker loop (`scripts/dev.sh`) picks queued jobs up.
+
+#### FR-43: Citation links to the HTML source
+For a Document with `source_kind=html`, the "xem văn bản gốc" link in a Citation opens `source_url` on phapluat.gov.vn instead of a signed PDF URL. Citations of PDF Documents are unchanged. Effective status, the refusal text and every other FR-14/FR-17 behaviour are unchanged.
+
 ## Changelog
+
+- **2026-12-23 — crawler source and review queue** (owner decision; compass 2026-12-23; spec-crawler-review-queue.md). New §I with FR-40 to FR-43; ARCHITECTURE-SPINE AD-20. Frozen eval artifacts and the eval corpus are untouched. Earlier entries unchanged.
 
 - **2026-12-01 — confirmatory tests for the Test run** (owner decisions 2026-11-24, Story 4.6b; PRD §14). §C: V6 vs B-prompt is an identity check (same flags and config hash); pointer to the Holm family. §E2: new rule "Confirmatory pairwise tests on Test"; SM-1 not claimed below 100 calibration Claims; Test SM-1 sample from the V6_shadow Test run. §E5: pre-run Test estimate F + BL = 6.3 / 11.0 USD. Earlier entries are unchanged.
 
