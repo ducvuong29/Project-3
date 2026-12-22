@@ -496,7 +496,7 @@ test("Enter submits, Shift+Enter inserts a newline, IME Enter never submits", as
   await expect(page.getByRole("article")).toBeVisible();
 });
 
-test("arrow keys move focus within the domain menu", async ({
+test("Tab moves through the inline domain choices and Esc closes them", async ({
   page,
   request,
 }) => {
@@ -506,14 +506,14 @@ test("arrow keys move focus within the domain menu", async ({
   await expect(trigger).toBeVisible();
   await trigger.focus();
   await page.keyboard.press("Enter");
-  const items = page.getByRole("menuitemradio");
-  await expect(items.first()).toBeVisible();
-  await expect(items.first()).toBeFocused();
-  await page.keyboard.press("ArrowDown");
-  await expect(items.nth(1)).toBeFocused();
-  await page.keyboard.press("ArrowUp");
-  await expect(items.first()).toBeFocused();
+  const group = page.getByRole("group", { name: "Lĩnh vực pháp luật" });
+  await expect(group).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(group.getByRole("button").first()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(group.getByRole("button").nth(1)).toBeFocused();
   await page.keyboard.press("Escape");
+  await expect(group).toBeHidden();
   await expect(trigger).toBeFocused();
 });
 

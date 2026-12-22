@@ -142,7 +142,6 @@ export const UPLOAD = {
   constraint: (format: string, limit: string) =>
     `Chỉ nhận ${format} có lớp chữ · tối đa ${limit}`,
   fileReady: "Tệp hợp lệ. Điền thông tin văn bản rồi bấm “Lưu và xử lý”.",
-  backToStore: "Về kho văn bản",
   phasesLabel: "Các bước",
   phases: {
     uploaded: "Đã tải lên",
@@ -267,6 +266,7 @@ export const CITIZEN_HEADER = {
   retry: "Thử lại",
   signIn: "Đăng nhập",
   accountMenu: "Tài khoản",
+  adminLink: "Trang quản trị",
   signOut: "Đăng xuất",
 } as const;
 
@@ -446,7 +446,7 @@ export function formatDataDate(value: string): string {
 // Story 3.11a answer card chrome (registry batch 3). Backend text is rendered
 // verbatim elsewhere; only these fixed strings live in the UI.
 export const ANSWER_CARD = {
-  helpLabel: "Nhãn này nghĩa là gì?",
+  followUpsLabel: "Câu hỏi gợi ý tiếp theo",
   // EXPERIENCE.md scope note, placed beside the label (grounded and partial).
   scopeNote:
     "Nhãn nghĩa là tìm thấy văn bản được trích dẫn, không bảo đảm kết luận pháp lý đúng cho trường hợp của bạn.",

@@ -17,6 +17,7 @@ import {
 
 type PageHeaderProps = {
   signedIn: boolean;
+  viewer?: { initial: string; isStaff: boolean } | null;
   domains: DomainsState;
   onHelp: (trigger: HTMLElement) => void;
   // Opens the history drawer (signed in, below 1024px).
@@ -52,6 +53,7 @@ export function Brand({
 // data date, help and the account menu.
 export function PageHeader({
   signedIn,
+  viewer = null,
   domains,
   onHelp,
   onOpenHistory,
@@ -85,9 +87,11 @@ export function PageHeader({
     >
       <div
         className={`mx-auto w-full px-4 md:px-6 ${
-          signedIn
-            ? "max-w-reading min-[1024px]:max-w-content"
-            : "max-w-reading"
+          heading
+            ? "max-w-none"
+            : signedIn
+              ? "max-w-reading min-[1024px]:max-w-content"
+              : "max-w-reading"
         }`}
       >
         <div className="flex items-center gap-x-4">
@@ -134,7 +138,7 @@ export function PageHeader({
               {CITIZEN_HEADER.helpGlyph}
             </Button>
             {signedIn ? (
-              <AvatarMenu />
+              <AvatarMenu initial={viewer?.initial ?? "?"} isStaff={viewer?.isStaff ?? false} />
             ) : (
               <Button asChild variant="secondary" className="min-h-touch-target px-4">
                 <Link href={ROUTES.login}>{CITIZEN_HEADER.signIn}</Link>

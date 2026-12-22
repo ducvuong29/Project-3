@@ -546,6 +546,7 @@ class PipelineRun:
         cache = self._stage_cache()
         options = eval_options(ask.eval_mode)
         generated_choice: list[str | None] = []  # one entry once the generate stage returned drafts
+        generated_follow_ups: list[tuple[str, ...]] = []  # likewise: the primary call's next-question ideas
         observe_legs = (
             ask.eval_privileged and (ask.stage_cache or ask.debug) and config.layout != "none"
         )
@@ -630,6 +631,11 @@ class PipelineRun:
                         answer_status, closed_book=config.layout == "none"
                     )),
                     suggestions=composed.suggestions if composed is not None else [],
+                    # Next-question ideas only on an answer that cites something.
+                    follow_ups=list(generated_follow_ups[0])
+                    if generated_follow_ups
+                    and answer_status in (AnswerStatus.fully, AnswerStatus.partial)
+                    else [],
                     message_vi=message_vi,
                     status_counts=StatusCounts(
                         articles_checked=len({
@@ -812,6 +818,7 @@ class PipelineRun:
             generate_start = clock()
             drafts: list[ClaimDraft] = []
             choice: str | None = None
+            follow_ups: tuple[str, ...] = ()
             for index, (name, forced_kind) in enumerate(calls):
                 template = load_prompt(name).body
                 framed = options is not None and index == 0
@@ -845,6 +852,8 @@ class PipelineRun:
                     return None
                 if framed:
                     choice = outcome.value.choice
+                if index == 0:
+                    follow_ups = tuple(outcome.value.follow_ups)
                 if config.abstain_prompt:
                     sufficiency.update(part.part_id for part in outcome.value.parts if part.insufficient)
                 drafts.extend(
@@ -855,7 +864,7 @@ class PipelineRun:
                 )
             marks["generate"] = _ms(clock() - generate_start)
             marks["generate_ttft"] = int(round(first_ttft)) if first_ttft is not None else 0
-            return GeneratedDrafts(drafts, frozenset(sufficiency), choice)
+            return GeneratedDrafts(drafts, frozenset(sufficiency), choice, follow_ups)
 
         def cached_drafts(documents: list[PromptDocument]) -> list[ClaimDraft] | None:
             """``generate`` through the stage cache; ``None`` means the stage failed."""
@@ -869,6 +878,7 @@ class PipelineRun:
                 marks["generate"] = _ms(clock() - generate_start)
             insufficient.update(generated.insufficient)
             generated_choice.append(generated.choice)
+            generated_follow_ups.append(generated.follow_ups)
             return generated.drafts
 
         first_ttft: float | None = None

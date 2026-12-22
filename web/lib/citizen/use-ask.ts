@@ -41,7 +41,7 @@ export type AnswerData = {
   // The terminal fields the card reads; a stored message has no more than this.
   final: Pick<
     AskEventFinal,
-    "status_counts" | "suggestions" | "interpretation" | "documents_searched"
+    "status_counts" | "suggestions" | "interpretation" | "documents_searched" | "follow_ups"
   >;
 };
 

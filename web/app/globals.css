@@ -426,9 +426,18 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--cc-focus-ring);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--cc-focus-gap);
+  /* Owner decision 2026-12-20: no focus ring on any control. */
+  outline: none;
+  box-shadow: none;
+}
+
+/* Owner decision 2026-12-20 (option B): text fields drop the outline and gap ring;
+   focus shows as a soft border-colour change set on the field (Input, composer,
+   search). A menu trigger keeps no ring while its menu is open (focus is in the menu). */
+:is(input, textarea):not([type="checkbox"], [type="radio"], [type="file"]):focus-visible,
+[aria-haspopup="menu"][data-state="open"]:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 :where(.bg-primary, [data-surface="primary"]) :focus-visible {

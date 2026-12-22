@@ -72,9 +72,9 @@ const SOURCE = {
   onOpenSource: vi.fn(),
 };
 
-function renderCard(d: AnswerData, onHelp = vi.fn()) {
+function renderCard(d: AnswerData) {
   const view = render(
-    <AnswerCard turnId={7} data={d} onHelp={onHelp} source={SOURCE} />,
+    <AnswerCard turnId={7} data={d} source={SOURCE} />,
   );
   return { ...view, article: screen.getByRole("article") };
 }
@@ -394,14 +394,6 @@ describe("answer card", () => {
     expect(container.querySelectorAll("img")).toHaveLength(0);
     expect(container.textContent).toContain(hostile);
   });
-
-  it("calls onHelp with the card question-mark trigger", () => {
-    const onHelp = vi.fn();
-    renderCard(data({}), onHelp);
-    const button = screen.getByRole("button", { name: ANSWER_CARD.helpLabel });
-    button.click();
-    expect(onHelp).toHaveBeenCalledWith(button);
-  });
 });
 
 describe("citation chip states", () => {
@@ -420,7 +412,6 @@ describe("citation chip states", () => {
             claim("c2", "Ý hai.", { citations: [citation] }),
           ],
         })}
-        onHelp={vi.fn()}
         source={{ mode, selectedKey, onOpenSource }}
       />,
     );
@@ -476,7 +467,6 @@ describe("citation chip states", () => {
         key={turnId}
         turnId={turnId}
         data={data({ claims: [claim("c1", `Ý ${turnId}.`)] })}
-        onHelp={vi.fn()}
         source={{
           mode: "column",
           selectedKey: "1:c1:0",

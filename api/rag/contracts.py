@@ -540,6 +540,7 @@ class AnswerPayload(_Model):
     gaps: list[StoredGap]
     trust_summary: TrustSummary
     suggestions: list[NfcStr]
+    follow_ups: list[NfcStr] = Field(default_factory=list)
     status_counts: StatusCounts | None = None
     interpretation: Interpretation | None = None
     reminders: list[NfcStr]
@@ -703,6 +704,7 @@ class AskEventFinal(_Event):
     answer_status: AnswerStatus | None
     trust_summary: TrustSummary
     suggestions: list[NfcStr]
+    follow_ups: list[NfcStr] = Field(default_factory=list)
     message_vi: NfcStr | None = None
     status_counts: StatusCounts | None = None
     interpretation: Interpretation | None = None

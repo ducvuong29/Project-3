@@ -12,6 +12,13 @@
             "title": "Claims",
             "type": "array"
           },
+          "follow_ups": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Follow Ups",
+            "type": "array"
+          },
           "gaps": {
             "items": {
               "$ref": "#/components/schemas/StoredGap"
@@ -475,6 +482,13 @@
               }
             ],
             "default": null
+          },
+          "follow_ups": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Follow Ups",
+            "type": "array"
           },
           "interpretation": {
             "anyOf": [

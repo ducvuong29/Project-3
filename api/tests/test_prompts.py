@@ -47,7 +47,7 @@ def _write_prompt(
 
 
 def test_every_prompt_loads_with_its_version():
-    versions = {"claims": 2, "exceptions": 2, "ground": 4, "split": 2}
+    versions = {"claims": 2, "exceptions": 2, "ground": 4, "split": 2, "abstain": 2}
     for name in PROMPT_NAMES:
         prompt = load_prompt(name)
         assert prompt.name == name

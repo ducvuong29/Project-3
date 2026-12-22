@@ -290,8 +290,10 @@ describe("shadcn mapping", () => {
 });
 
 describe("focus ring", () => {
-  it("is a 2px outline with a gap fill, inverted inside primary surfaces", () => {
-    expect(GLOBALS_CSS).toMatch(/:focus-visible\s*\{[^}]*outline: 2px solid var\(--cc-focus-ring\);[^}]*outline-offset: 2px;[^}]*box-shadow: 0 0 0 2px var\(--cc-focus-gap\);/);
+  // Owner decision 2026-12-20: no focus ring on any control (a known WCAG 2.4.7 trade-off).
+  it("draws no outline or ring on :focus-visible; the colour tokens stay for later", () => {
+    expect(GLOBALS_CSS).toMatch(/:focus-visible\s*\{[^}]*outline: none;[^}]*box-shadow: none;/);
+    expect(GLOBALS_CSS).not.toMatch(/outline: 2px solid var\(--cc-focus-ring\)/);
     expect(resolve("--cc-focus-ring")).toBe(resolve("--cc-color-primary"));
     expect(GLOBALS_CSS).toMatch(/\.bg-primary[^{]*\) :focus-visible\s*\{[^}]*--cc-focus-ring: var\(--cc-color-primary-foreground\);[^}]*--cc-focus-gap: var\(--cc-color-primary\);/);
   });

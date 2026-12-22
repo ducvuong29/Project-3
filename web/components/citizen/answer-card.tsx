@@ -6,6 +6,7 @@ import { BlurFade } from "@/components/ui/blur-fade";
 import { ClaimText, type SourceBinding } from "@/components/citizen/claim-text";
 import { CorpusDisclosure } from "@/components/citizen/corpus-disclosure";
 import { ExceptionCallout } from "@/components/citizen/exception-callout";
+import { FollowUpQuestions } from "@/components/citizen/follow-up-questions";
 import { GapBlock } from "@/components/citizen/gap-block";
 import { InterpretationBox } from "@/components/citizen/interpretation-box";
 import {
@@ -36,10 +37,11 @@ const STATUS_TONE: Record<TrustVariant, StatusTone> = {
 type AnswerCardProps = {
   turnId: number;
   data: AnswerData;
-  onHelp: (trigger: HTMLElement) => void;
   source: SourceBinding;
   // Only used by answers loaded from history (data.replay).
   reask?: ReaskBinding;
+  // Set only on the newest answer while idle: its next-question ideas become chips.
+  onFollowUp?: (question: string) => void;
 };
 
 // Each claim enters once (motion keeps the settled state across re-renders);
@@ -61,9 +63,9 @@ function Reveal({
 export function AnswerCard({
   turnId,
   data,
-  onHelp,
   source,
   reask,
+  onFollowUp,
 }: AnswerCardProps) {
   const { variant, label, text, claims, gaps, parts, final, replay } = data;
   const headingId = `answer-${turnId}-label`;
@@ -90,7 +92,6 @@ export function AnswerCard({
           label={label}
           text={text}
           headingId={headingId}
-          onHelp={onHelp}
         />
         <div className="flex flex-col gap-5 p-4 sm:p-6">
           {variant === "partial" && final.interpretation ? (
@@ -163,6 +164,9 @@ export function AnswerCard({
           {replay && reask ? <ReaskButton replay={replay} reask={reask} /> : null}
         </footer>
       </article>
+      {onFollowUp ? (
+        <FollowUpQuestions questions={final.follow_ups ?? []} onAsk={onFollowUp} />
+      ) : null}
     </div>
   );
 }

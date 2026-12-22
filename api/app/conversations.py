@@ -119,6 +119,7 @@ def build_assistant_turn(
         gaps=[{key: gap[key] for key in _GAP_KEYS} for gap in gaps],
         trust_summary=terminal["trust_summary"],
         suggestions=terminal["suggestions"],
+        follow_ups=terminal.get("follow_ups", []),
         status_counts=terminal.get("status_counts"),
         interpretation=terminal.get("interpretation"),
         reminders=list(FR15_REMINDERS),

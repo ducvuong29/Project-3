@@ -86,7 +86,7 @@ test("a guest send holds the question and domain; login returns prefilled withou
   const question = "Tôi muốn ly hôn thì cần làm gì?";
   await page.getByLabel("Câu hỏi của bạn").fill(question);
   await page.getByRole("button", { name: /^Lĩnh vực · / }).click();
-  await page.getByRole("menuitemradio", { name: "Lao động" }).click();
+  await page.getByRole("button", { name: "Lao động", exact: true }).click();
   await page.getByRole("button", { name: "Đăng nhập để gửi câu hỏi" }).click();
 
   // G3 shows the held question, the chosen domain and the return note.

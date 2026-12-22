@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
-import { DropdownMenu } from "radix-ui";
+import { ChevronDown } from "lucide-react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -16,13 +16,19 @@ type DomainFilterProps = {
 
 const ALL = "__all__";
 
-const ITEM_CLASS =
-  "flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground";
+// One control in the composer footer ("<label> · <current domain>"). Opening it
+// expands the choices inline, inside the composer, as a row of toggle chips
+// (no popup). Choosing one applies it and collapses the row; Esc collapses it.
+// The selected chip is also marked aria-pressed, never color alone.
+export function DomainFilter({
+  domains,
+  selected,
+  onChange,
+}: DomainFilterProps) {
+  const [open, setOpen] = useState(false);
+  const listId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
-// One control in the composer footer ("<label> · <current domain>"). It opens a Radix
-// radio menu (arrows, Home/End, type-ahead, Enter, Esc; focus returns to the
-// trigger). The selected row carries a check icon, never color alone.
-export function DomainFilter({ domains, selected, onChange }: DomainFilterProps) {
   if (domains.status === "error") {
     return (
       <div className="flex flex-wrap items-center gap-2">
@@ -42,55 +48,72 @@ export function DomainFilter({ domains, selected, onChange }: DomainFilterProps)
   }
   if (domains.status !== "ready") return <Skeleton className="h-11 w-36" />;
 
+  const options = [
+    { value: ALL, label: CITIZEN_DOMAINS.all },
+    ...domains.domains,
+  ];
   const current =
     domains.domains.find((option) => option.value === selected)?.label ??
     CITIZEN_DOMAINS.all;
 
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape" && open) {
+      event.stopPropagation();
+      setOpen(false);
+      triggerRef.current?.focus();
+    }
+  }
+
   return (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger asChild>
-        <Button
-          type="button"
-          variant="ghost"
-          className="group/filter min-h-touch-target max-w-full gap-1 px-3 text-body-sm text-muted-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
+    <div
+      className="flex flex-wrap items-center gap-1"
+      onKeyDown={handleKeyDown}
+    >
+      <Button
+        ref={triggerRef}
+        type="button"
+        variant="ghost"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        data-state={open ? "open" : "closed"}
+        className="group/filter min-h-touch-target max-w-full gap-1 px-3 text-body-sm text-muted-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground"
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span className="truncate">{CITIZEN_DOMAINS.trigger(current)}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className="size-4 shrink-0 transition-transform duration-fast group-data-[state=open]/filter:rotate-180 motion-reduce:transition-none"
+        />
+      </Button>
+      {open ? (
+        <div
+          id={listId}
+          role="group"
+          aria-label={CITIZEN_DOMAINS.groupLabel}
+          className="flex flex-wrap items-center gap-1"
         >
-          <span className="truncate">{CITIZEN_DOMAINS.trigger(current)}</span>
-          <ChevronDown
-            aria-hidden="true"
-            className="size-4 shrink-0 transition-transform duration-fast group-data-[state=open]/filter:rotate-180 motion-reduce:transition-none"
-          />
-        </Button>
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content
-          align="start"
-          side="top"
-          sideOffset={8}
-          collisionPadding={8}
-          className="z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-56 animate-dialog-in overflow-y-auto rounded-md border border-border bg-surface p-1 shadow-overlay"
-        >
-          <DropdownMenu.RadioGroup
-            value={selected ?? ALL}
-            onValueChange={(value) => onChange(value === ALL ? null : value)}
-          >
-            {[
-              { value: ALL, label: CITIZEN_DOMAINS.all },
-              ...domains.domains,
-            ].map((option) => (
-              <DropdownMenu.RadioItem
+          {options.map((option) => {
+            const active = (selected ?? ALL) === option.value;
+            return (
+              <Button
                 key={option.value}
-                value={option.value}
-                className={ITEM_CLASS}
+                type="button"
+                variant="chip"
+                size="sm"
+                aria-pressed={active}
+                className="min-h-touch-target"
+                onClick={() => {
+                  onChange(option.value === ALL ? null : option.value);
+                  setOpen(false);
+                  triggerRef.current?.focus();
+                }}
               >
-                <span className="flex-1">{option.label}</span>
-                <DropdownMenu.ItemIndicator>
-                  <Check aria-hidden="true" className="size-4 text-primary" />
-                </DropdownMenu.ItemIndicator>
-              </DropdownMenu.RadioItem>
-            ))}
-          </DropdownMenu.RadioGroup>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
+                {option.label}
+              </Button>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
   );
 }

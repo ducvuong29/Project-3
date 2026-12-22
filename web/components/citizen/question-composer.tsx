@@ -1,10 +1,9 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
-import { useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { type KeyboardEvent, type ReactNode, type RefObject } from "react";
 
 import { BlurFade } from "@/components/ui/blur-fade";
-import { BorderBeam } from "@/components/ui/border-beam";
 import { Button } from "@/components/ui/button";
 import {
   ASK_ENABLED,
@@ -41,7 +40,6 @@ export function QuestionComposer({
   error = null,
   textareaRef,
 }: QuestionComposerProps) {
-  const [focused, setFocused] = useState(false);
   const length = questionLength(value);
   const showCounter = length >= COUNTER_FROM;
   const describedBy =
@@ -65,13 +63,8 @@ export function QuestionComposer({
   return (
     <BlurFade delay={0.16}>
       <div
-        className="relative rounded-2xl border border-border-strong bg-surface px-3 py-2 transition-colors focus-within:border-primary sm:px-4"
-        onFocus={() => setFocused(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-        }}
+        className="relative rounded-2xl border border-border-strong bg-surface px-3 py-2 transition-colors focus-within:border-primary/60 sm:px-4"
       >
-        {focused ? <BorderBeam size={96} duration={6} borderWidth={2} /> : null}
         {error ? (
           <p id="citizen-question-error" role="status" className="py-2 text-body-sm text-foreground">{error}</p>
         ) : null}
@@ -93,8 +86,8 @@ export function QuestionComposer({
             {CITIZEN_COMPOSER.counter(length)}
           </p>
         ) : null}
-        <div className="flex items-center justify-between gap-2 pt-1">
-          <div className="min-w-0">{filter}</div>
+        <div className="flex items-end justify-between gap-2 pt-1">
+          <div className="min-w-0 flex-1">{filter}</div>
           {ASK_ENABLED ? (
             <Button
               type="button"

@@ -1,7 +1,6 @@
 import { TrustIcon } from "@/components/citizen/trust-legend";
-import { Button } from "@/components/ui/button";
 import type { TrustVariant } from "@/lib/citizen/answer";
-import { ANSWER_CARD, CITIZEN_HEADER } from "@/lib/strings";
+import { ANSWER_CARD } from "@/lib/strings";
 
 const TONE: Record<TrustVariant, { band: string; tone: "ok" | "warn" | "refuse" }> = {
   fully: { band: "bg-ok-tint text-ok border-ok/30", tone: "ok" },
@@ -14,18 +13,16 @@ type TrustLabelProps = {
   label: string;
   text: string;
   headingId: string;
-  onHelp: (trigger: HTMLElement) => void;
 };
 
 // Tinted header band: icon + label (h2) + backend sentence, the scope note on
-// a fully grounded answer, and the "?". Partial and refused answers carry their
+// a fully grounded answer. Partial and refused answers carry their
 // disclaimers at section level instead of repeating the note here.
 export function TrustLabel({
   variant,
   label,
   text,
   headingId,
-  onHelp,
 }: TrustLabelProps) {
   const tone = TONE[variant];
   return (
@@ -47,17 +44,6 @@ export function TrustLabel({
           </p>
         ) : null}
       </div>
-      <Button
-        type="button"
-        variant="outline"
-        size="icon"
-        aria-label={ANSWER_CARD.helpLabel}
-        aria-haspopup="dialog"
-        className="min-h-touch-target min-w-touch-target text-body font-semibold"
-        onClick={(event) => onHelp(event.currentTarget)}
-      >
-        {CITIZEN_HEADER.helpGlyph}
-      </Button>
     </div>
   );
 }

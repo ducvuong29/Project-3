@@ -25,8 +25,8 @@ describe("domain filter", () => {
     );
     expect(
       screen.getByRole("button", trigger(CITIZEN_DOMAINS.all)),
-    ).toHaveAttribute("aria-haspopup", "menu");
-    expect(screen.queryByRole("menuitemradio")).toBeNull();
+    ).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("group")).toBeNull();
 
     rerender(
       <DomainFilter domains={STATE} selected="lao_dong" onChange={vi.fn()} />,
@@ -34,22 +34,23 @@ describe("domain filter", () => {
     expect(screen.getByRole("button", trigger("Lao động"))).toBeInTheDocument();
   });
 
-  it("opens a labelled radio menu with Tất cả checked and reports a pick", async () => {
+  it("expands the choices inline with Tất cả pressed and reports a pick", async () => {
     const onChange = vi.fn();
     render(<DomainFilter domains={STATE} selected={null} onChange={onChange} />);
 
     await userEvent.click(screen.getByRole("button", trigger(CITIZEN_DOMAINS.all)));
-    expect(screen.getByRole("menu")).toBeInTheDocument();
-    expect(
-      screen.getByRole("menuitemradio", { name: CITIZEN_DOMAINS.all }),
-    ).toHaveAttribute("aria-checked", "true");
-    expect(
-      screen.getByRole("menuitemradio", { name: "Lao động" }),
-    ).toHaveAttribute("aria-checked", "false");
-
-    await userEvent.click(screen.getByRole("menuitemradio", { name: "Lao động" }));
-    expect(onChange).toHaveBeenCalledWith("lao_dong");
+    expect(screen.getByRole("group", { name: CITIZEN_DOMAINS.groupLabel })).toBeInTheDocument();
     expect(screen.queryByRole("menu")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: CITIZEN_DOMAINS.all, pressed: true }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Lao động", pressed: false }),
+    ).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Lao động" }));
+    expect(onChange).toHaveBeenCalledWith("lao_dong");
+    expect(screen.queryByRole("group")).toBeNull();
   });
 
   it("reports null for Tất cả", async () => {
@@ -57,9 +58,9 @@ describe("domain filter", () => {
     render(<DomainFilter domains={STATE} selected="lao_dong" onChange={onChange} />);
     await userEvent.click(screen.getByRole("button", trigger("Lao động")));
     expect(
-      screen.getByRole("menuitemradio", { name: "Lao động" }),
-    ).toHaveAttribute("aria-checked", "true");
-    await userEvent.click(screen.getByRole("menuitemradio", { name: CITIZEN_DOMAINS.all }));
+      screen.getByRole("button", { name: "Lao động", pressed: true }),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: CITIZEN_DOMAINS.all }));
     expect(onChange).toHaveBeenCalledWith(null);
   });
 
@@ -70,15 +71,15 @@ describe("domain filter", () => {
     const button = screen.getByRole("button", trigger(CITIZEN_DOMAINS.all));
     button.focus();
     await userEvent.keyboard("{Enter}");
-    expect(screen.getByRole("menu")).toBeInTheDocument();
-    await userEvent.keyboard("{ArrowDown}{Enter}");
+    expect(screen.getByRole("group")).toBeInTheDocument();
+    await userEvent.keyboard("{Tab}{Tab}{Enter}");
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange.mock.calls[0]![0]).not.toBeNull();
     expect(button).toHaveFocus();
 
     await userEvent.keyboard("{Enter}");
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.queryByRole("group")).toBeNull();
     expect(button).toHaveFocus();
     expect(onChange).toHaveBeenCalledTimes(1);
   });

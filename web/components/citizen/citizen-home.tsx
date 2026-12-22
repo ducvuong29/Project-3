@@ -46,6 +46,8 @@ type UrlMode = "push" | "replace" | "none";
 
 type CitizenHomeProps = {
   signedIn: boolean;
+  // Avatar initial and staff flag for the account menu; null for guests.
+  viewer?: { initial: string; isStaff: boolean } | null;
   forbidden: boolean;
   // `?c=<id>` from the URL: the stored conversation to reopen.
   initialConversationId?: string | null;
@@ -68,6 +70,7 @@ function bodyClass(signedIn: boolean, withSource: boolean): string {
 
 export function CitizenHome({
   signedIn,
+  viewer = null,
   forbidden,
   initialConversationId = null,
 }: CitizenHomeProps) {
@@ -419,6 +422,18 @@ export function CitizenHome({
     ask.submit(questionText, null, () => {});
   }
 
+  // A next-question chip sends like a typed question: same conversation, the
+  // domain currently selected in the composer.
+  function handleFollowUp(questionText: string) {
+    if (reopening) return;
+    if (ask.busy) {
+      ask.announceBusy();
+      return;
+    }
+    if (loadId !== null) setLoadId(null);
+    ask.submit(clampQuestion(questionText).trim(), selectedDomain(), () => {});
+  }
+
   const navProps = {
     list: list.state,
     activeId,
@@ -479,6 +494,7 @@ export function CitizenHome({
           ) : null}
           <PageHeader
             signedIn={signedIn}
+            viewer={viewer}
             domains={domains}
             onHelp={openHelp}
             heading={
@@ -501,7 +517,7 @@ export function CitizenHome({
               <main
                 id="main"
                 tabIndex={-1}
-                className={`mx-auto flex w-full max-w-reading flex-1 flex-col gap-4 px-4 py-6 md:px-6 ${
+                className={`mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 px-4 py-6 md:px-6 ${
                   signedIn ? "min-[1024px]:px-0" : ""
                 }`}
               >
@@ -544,8 +560,12 @@ export function CitizenHome({
                             <AnswerCard
                               turnId={turn.id}
                               data={turn}
-                              onHelp={openHelp}
                               source={sourceBinding}
+                              onFollowUp={
+                                index === ask.turns.length - 1 && !ask.busy
+                                  ? handleFollowUp
+                                  : undefined
+                              }
                               reask={{
                                 currentCorpusAsOf: domains.corpusAsOf,
                                 onReask: handleReask,

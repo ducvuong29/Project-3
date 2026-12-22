@@ -42,7 +42,7 @@ export function ClaimText({
     );
   });
   return (
-    <p className="max-w-reading text-reading break-words whitespace-pre-wrap text-foreground">
+    <p className="text-reading break-words whitespace-pre-wrap text-foreground">
       {claim.text}
       {/* One wrapping row per claim: 8px gaps, no per-chip margins, each chip
           stays a single unit (whitespace-nowrap on the chip). */}

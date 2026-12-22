@@ -12,7 +12,7 @@ import { ADMIN_DOCUMENTS } from "@/lib/strings";
 import { cn } from "@/lib/utils";
 
 const ITEM =
-  "flex min-h-touch-target cursor-pointer items-center gap-2 rounded-md px-3 text-body-sm outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:text-muted-foreground data-[highlighted]:bg-surface-muted";
+  "flex min-h-touch-target cursor-pointer items-center gap-2 px-3 text-body-sm outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:text-muted-foreground data-[highlighted]:bg-surface-muted";
 
 // Row overflow menu (Carbon pattern): one trigger at the row end. Delete lives
 // here; it is disabled with a stated reason while a job is live. After a delete
@@ -50,14 +50,16 @@ export function RowMenu({
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
-          align="end"
+          side="right"
+          align="start"
           sideOffset={4}
+          collisionPadding={8}
           onCloseAutoFocus={(event) => {
             if (!deleteChosen.current) return;
             deleteChosen.current = false;
             event.preventDefault();
           }}
-          className="animate-dialog-in z-50 min-w-56 max-w-72 rounded-xl border border-border bg-surface p-1 shadow-overlay"
+          className="animate-dialog-in z-50 min-w-56 max-w-72 overflow-hidden rounded-xl border border-border bg-surface p-0 shadow-overlay"
         >
           {showProgress && doc.latest_job_id ? (
             <DropdownMenu.Item asChild className={ITEM}>
@@ -69,7 +71,7 @@ export function RowMenu({
           ) : null}
           <DropdownMenu.Item
             disabled={blockedReason !== null}
-            className={cn(ITEM, blockedReason === null && "text-destructive")}
+            className={cn(ITEM, blockedReason === null && "text-destructive data-[highlighted]:bg-destructive-tint")}
             onSelect={() => {
               if (!triggerRef.current) return;
               deleteChosen.current = true;

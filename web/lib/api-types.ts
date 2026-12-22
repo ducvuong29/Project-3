@@ -265,6 +265,8 @@ export interface components {
         AnswerPayload: {
             /** Claims */
             claims: components["schemas"]["StoredClaim"][];
+            /** Follow Ups */
+            follow_ups?: string[];
             /** Gaps */
             gaps: components["schemas"]["StoredGap"][];
             interpretation?: components["schemas"]["Interpretation"] | null;
@@ -455,6 +457,8 @@ export interface components {
             documents_searched: string[] | null;
             /** @default null */
             eval: components["schemas"]["EvalResult"] | null;
+            /** Follow Ups */
+            follow_ups?: string[];
             /** @default null */
             interpretation: components["schemas"]["Interpretation"] | null;
             /**

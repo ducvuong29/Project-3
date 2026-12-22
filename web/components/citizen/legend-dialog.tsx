@@ -54,7 +54,8 @@ export function LegendDialog({
       ref={ref}
       aria-modal="true"
       aria-labelledby="legend-dialog-title"
-      className="w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-6 text-foreground shadow-overlay backdrop:bg-scrim"
+      // Preflight zeroes the UA's `margin: auto`; m-auto restores centring.
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-hidden rounded-2xl border border-border bg-surface p-0 text-foreground shadow-overlay backdrop:bg-scrim open:animate-dialog-in"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -69,39 +70,47 @@ export function LegendDialog({
         if (outside) onClose();
       }}
     >
-      <h2 id="legend-dialog-title" className="text-title">
-        {TRUST_LEGEND.heading}
-      </h2>
-      <div className="mt-3">
-        <LegendRows />
-      </div>
-      <p className="mt-3 text-body-sm">{TRUST_LEGEND.meaning}</p>
-      <details className="mt-3 text-body-sm text-muted-foreground">
-        <summary className="min-h-touch-target cursor-pointer py-2 font-medium text-foreground">
-          {TRUST_LEGEND.moreHeading}
-        </summary>
-        <ul className="list-disc pl-4">
-          {ANSWER_CARD.reminders.map((reminder) => (
-            <li key={reminder}>{reminder}</li>
-          ))}
-        </ul>
-      </details>
-      <h3 className="mt-3 text-label text-foreground">
-        {TRUST_LEGEND.dataHeading}
-      </h3>
-      <p className="mt-1 text-body-sm text-muted-foreground">
-        {CITIZEN_COMPOSER.dataNotice}
-      </p>
-      <div className="mt-5 flex justify-end">
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-touch-target"
-          data-autofocus
-          onClick={onClose}
-        >
-          {TRUST_LEGEND.close}
-        </Button>
+      <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
+        <div className="border-b border-border px-6 py-4">
+          <h2 id="legend-dialog-title" className="text-title">
+            {TRUST_LEGEND.heading}
+          </h2>
+        </div>
+        <div className="flex min-h-0 flex-col gap-4 overflow-y-auto px-6 py-5">
+          <div className="rounded-xl bg-surface-muted p-4">
+            <LegendRows />
+          </div>
+          <p className="text-body-sm">{TRUST_LEGEND.meaning}</p>
+          <details className="text-body-sm text-muted-foreground">
+            <summary className="min-h-touch-target cursor-pointer py-2 font-medium text-foreground">
+              {TRUST_LEGEND.moreHeading}
+            </summary>
+            <ul className="list-disc pl-4">
+              {ANSWER_CARD.reminders.map((reminder) => (
+                <li key={reminder}>{reminder}</li>
+              ))}
+            </ul>
+          </details>
+          <div>
+            <h3 className="text-label text-foreground">
+              {TRUST_LEGEND.dataHeading}
+            </h3>
+            <p className="mt-1 text-body-sm text-muted-foreground">
+              {CITIZEN_COMPOSER.dataNotice}
+            </p>
+          </div>
+        </div>
+        <div className="flex justify-end border-t border-border px-6 py-4">
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-touch-target"
+            data-autofocus
+            onClick={onClose}
+          >
+            {TRUST_LEGEND.close}
+          </Button>
+        </div>
       </div>
     </dialog>
   );

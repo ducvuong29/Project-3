@@ -419,11 +419,6 @@ export function UploadForm({ resumeJobId }: { resumeJobId: string | null }) {
         <AdminPageHeader
           title={UPLOAD.title}
           description={UPLOAD.subline}
-          action={
-            <Button asChild variant="outline">
-              <Link href={ADMIN_ROUTES.home}>{UPLOAD.backToStore}</Link>
-            </Button>
-          }
         />
 
         <form noValidate onSubmit={handleSubmit}>

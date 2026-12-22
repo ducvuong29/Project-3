@@ -8,10 +8,13 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, ValidationInfo, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 
 from rag.contracts import ClaimKind
 from rag.text import nfc
+
+FOLLOW_UP_MAX = 3
+FOLLOW_UP_MAX_CHARS = 200
 
 NfcStr = Annotated[str, BeforeValidator(lambda value: nfc(value) if isinstance(value, str) else value)]
 
@@ -55,6 +58,21 @@ class ClaimsOutput(_Model):
     # Story 4.4a: filled only when the prompt carries the eval framing; the pipeline
     # validates it against the request's option keys.
     choice: NfcStr | None = None
+    # Up to FOLLOW_UP_MAX suggested next questions (abstain prompt v2). Best effort: a
+    # malformed or oversized list is trimmed, never a parse failure of the answer.
+    follow_ups: list[NfcStr] = Field(default_factory=list)
+
+    @field_validator("follow_ups", mode="before")
+    @classmethod
+    def _lenient_follow_ups(cls, value: object) -> list[str]:
+        if not isinstance(value, list):
+            return []
+        cleaned: list[str] = []
+        for item in value:
+            text = nfc(item).strip() if isinstance(item, str) else ""
+            if text and len(text) <= FOLLOW_UP_MAX_CHARS and text not in cleaned:
+                cleaned.append(text)
+        return cleaned[:FOLLOW_UP_MAX]
 
     @model_validator(mode="after")
     def _unique_sufficiency_part_ids(self) -> ClaimsOutput:

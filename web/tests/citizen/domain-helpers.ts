@@ -7,12 +7,12 @@ export const DOMAIN_TRIGGER = /^Lĩnh vực · /;
 
 type User = ReturnType<typeof userEvent.setup> | typeof userEvent;
 
-// Opens the domain menu and chooses one radio row by its label.
+// Expands the inline domain choices and presses one chip by its label.
 export async function pickDomain(
   user: User,
   label: string,
   scope: HTMLElement = document.body,
 ) {
   await user.click(await within(scope).findByRole("button", { name: DOMAIN_TRIGGER }));
-  await user.click(await screen.findByRole("menuitemradio", { name: label }));
+  await user.click(await screen.findByRole("button", { name: label }));
 }

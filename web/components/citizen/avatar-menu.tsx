@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, UserRound } from "lucide-react";
+import { LayoutDashboard, LogOut, UserRound } from "lucide-react";
 import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
 
@@ -9,7 +9,13 @@ import { ROUTES } from "@/lib/auth/strings";
 import { useSignOut } from "@/lib/auth/use-sign-out";
 import { CITIZEN_HEADER } from "@/lib/strings";
 
-export function AvatarMenu() {
+export function AvatarMenu({
+  initial,
+  isStaff,
+}: {
+  initial: string;
+  isStaff: boolean;
+}) {
   const signOut = useSignOut();
 
   return (
@@ -17,12 +23,12 @@ export function AvatarMenu() {
       <DropdownMenu.Trigger asChild>
         <Button
           type="button"
-          variant="outline"
+          variant="ghost"
           size="icon"
           aria-label={CITIZEN_HEADER.accountMenu}
-          className="min-h-touch-target min-w-touch-target"
+          className="min-h-touch-target min-w-touch-target rounded-full bg-primary-tint-strong text-body font-semibold text-primary hover:bg-primary-tint-strong"
         >
-          <UserRound aria-hidden="true" className="size-5" />
+          <span aria-hidden="true">{initial}</span>
         </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
@@ -40,6 +46,17 @@ export function AvatarMenu() {
               {CITIZEN_HEADER.accountMenu}
             </Link>
           </DropdownMenu.Item>
+          {isStaff ? (
+            <DropdownMenu.Item
+              asChild
+              className="flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
+            >
+              <Link href={ROUTES.admin}>
+                <LayoutDashboard aria-hidden="true" className="size-4" />
+                {CITIZEN_HEADER.adminLink}
+              </Link>
+            </DropdownMenu.Item>
+          ) : null}
           <DropdownMenu.Item
             onSelect={() => void signOut()}
             className="flex min-h-touch-target cursor-pointer items-center gap-2 rounded-sm px-2 text-body-sm text-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"

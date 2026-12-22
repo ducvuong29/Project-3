@@ -72,7 +72,7 @@ function PasswordField({
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => setVisible((value) => !value)}
           disabled={inputProps.disabled}
-          className="absolute top-0.5 right-0.5"
+          className="absolute top-0.5 right-0.5 hover:bg-transparent active:bg-transparent"
         >
           <Icon aria-hidden="true" className="size-5" />
         </Button>

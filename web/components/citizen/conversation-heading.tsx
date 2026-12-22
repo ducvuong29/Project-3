@@ -17,7 +17,7 @@ export function ConversationHeading({
       tabIndex={-1}
       data-focus-ring
       title={children}
-      className="min-w-0 truncate rounded-sm text-label text-foreground"
+      className="min-w-0 truncate rounded-sm text-title text-foreground"
     >
       {children}
     </h1>

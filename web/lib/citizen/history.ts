@@ -94,6 +94,7 @@ export function messagesToDrafts(items: MessageItem[]): TurnDraft[] {
         final: {
           status_counts: payload.status_counts ?? null,
           suggestions: payload.suggestions,
+          follow_ups: payload.follow_ups ?? [],
           interpretation: payload.interpretation ?? null,
           documents_searched: null,
         },

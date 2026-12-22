@@ -116,7 +116,7 @@ export function HistoryNav({
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="text-label text-muted-foreground"
+          className="px-3 text-label text-muted-foreground"
         >
           {CITIZEN_HISTORY.railLabel}
         </h2>
@@ -148,7 +148,7 @@ export function HistoryNav({
           <label htmlFor={searchId} className="text-caption text-muted-foreground">
             {CITIZEN_HISTORY.searchTitles}
           </label>
-          <div className="flex min-h-touch-target items-center gap-2 rounded-control border border-border bg-surface px-3 focus-within:border-primary">
+          <div className="flex min-h-touch-target items-center gap-2 rounded-control border border-border bg-surface px-3 focus-within:border-primary/60">
             <Search
               className="size-4 shrink-0 text-subtle-foreground"
               aria-hidden="true"
@@ -162,7 +162,7 @@ export function HistoryNav({
                 setQuery(event.target.value);
                 setShown(PAGE);
               }}
-              className="min-h-touch-target min-w-0 flex-1 rounded-sm bg-surface text-body-sm"
+              className="min-h-touch-target min-w-0 flex-1 rounded-sm bg-surface text-body-sm placeholder:text-subtle-foreground"
             />
           </div>
         </div>
@@ -296,9 +296,11 @@ export function HistoryNav({
                       </DropdownMenu.Trigger>
                       <DropdownMenu.Portal>
                         <DropdownMenu.Content
-                          align="end"
+                          side="right"
+                          align="start"
                           sideOffset={4}
-                          className="z-50 min-w-48 animate-dialog-in rounded-md border border-border bg-surface p-1 shadow-overlay"
+                          collisionPadding={8}
+                          className="z-50 min-w-48 animate-dialog-in overflow-hidden rounded-md border border-border bg-surface p-0 shadow-overlay"
                         >
                           <DropdownMenu.Item
                             onSelect={() => {
@@ -306,7 +308,7 @@ export function HistoryNav({
                                 menuButtons.current.get(item.conversation_id) ?? null;
                               setTarget(item);
                             }}
-                            className="flex min-h-touch-target cursor-pointer items-center rounded-sm px-2 text-body-sm text-destructive data-[highlighted]:bg-accent"
+                            className="flex min-h-touch-target cursor-pointer items-center px-3 text-body-sm text-destructive outline-none data-[highlighted]:bg-destructive-tint"
                           >
                             {CITIZEN_HISTORY.deleteItem}
                           </DropdownMenu.Item>
