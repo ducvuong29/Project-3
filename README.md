@@ -62,7 +62,18 @@ uv run --locked --project api python scripts/crawl.py --dry-run
 uv run --locked --project api python scripts/crawl.py [--max-new N] [--max-fetch N] [--lookback-days N] [--recheck N] [--ids ID ...]
 ```
 
-Workflow `.github/workflows/crawl.yml` chạy hằng đêm (`0 19 * * *` UTC = 02:00 giờ Việt Nam) và qua `workflow_dispatch`, dùng secret `DEV_DATABASE_URL`, `SUPABASE_DEV_URL`, `SUPABASE_DEV_SERVICE_ROLE_KEY` (thiếu secret thì job fail, không skip). Chạy tay:
+Workflow `.github/workflows/crawl.yml` chạy hằng đêm (`0 19 * * *` UTC = 02:00 giờ Việt Nam) và qua `workflow_dispatch`, dùng secret `DEV_DATABASE_URL`, `SUPABASE_DEV_URL`, `SUPABASE_DEV_SERVICE_ROLE_KEY` (thiếu secret thì job fail, không skip).
+
+**Giới hạn IP:** phapluat.gov.vn trả HTTP 403 cho mọi request từ runner GitHub-hosted (IP datacenter/nước ngoài), nên crawl chỉ chạy được từ máy có IP Việt Nam; khi bị chặn crawler thoát với exit 5. Vì vậy cron hằng đêm **bị bỏ qua** cho đến khi đặt biến repo `CRAWL_RUNNER`; `workflow_dispatch` vẫn luôn chạy. Hai cách chạy hằng đêm được hỗ trợ:
+
+1. Runner tự host trên máy ở Việt Nam: GitHub → Settings → Actions → Runners → New self-hosted runner (làm theo hướng dẫn), rồi đặt biến repo `CRAWL_RUNNER=self-hosted` (Settings → Secrets and variables → Actions → Variables).
+2. Windows Task Scheduler chạy `scripts/crawl_local.sh` (nạp file env ở gốc repo, kết nối thẳng project cloud) mỗi ngày:
+
+```bat
+schtasks /Create /TN "RAG crawl" /SC DAILY /ST 02:00 /TR "\"C:\Program Files\Git\bin\bash.exe\" -lc 'cd /f/RAG && bash scripts/crawl_local.sh'"
+```
+
+Chạy tay từ máy Việt Nam: `bash scripts/crawl_local.sh --max-new 20` (PowerShell: `scripts/crawl_local.ps1`). Chạy tay qua workflow:
 
 ```bash
 gh workflow run crawl.yml -f max_new=10

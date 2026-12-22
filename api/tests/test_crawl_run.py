@@ -377,6 +377,12 @@ def test_recheck_refreshes_when_only_the_content_hash_differs() -> None:
     assert repo.touched == [] and summary["recheck_refreshed"] == 1
 
 
+def test_a_failing_sitemap_index_is_reported_not_raised() -> None:
+    client = PortalClient(CONFIG, transport=httpx.MockTransport(lambda r: httpx.Response(403)), sleep=lambda s: None)
+    summary = run_crawl(client=client, repo=FakeRepo(), store=FakeObjectStore(), config=CONFIG, today=TODAY)
+    assert summary["sitemap_failed"] == 1 and summary["discovered"] == 0 and summary["fetched"] == 0
+
+
 def test_all_sitemap_shards_failing_is_reported_not_silent() -> None:
     portal = Portal(SITEMAP)
     original = portal.handler

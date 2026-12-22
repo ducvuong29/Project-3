@@ -205,6 +205,14 @@ def test_all_shards_failing_raises_sitemap_unavailable() -> None:
         list(iter_sitemap(client))
 
 
+def test_a_failing_sitemap_index_raises_sitemap_unavailable() -> None:
+    from rag.crawl.sitemap import SitemapUnavailable
+
+    client, _ = make_client(lambda r: httpx.Response(403))
+    with pytest.raises(SitemapUnavailable):
+        list(iter_sitemap(client))
+
+
 def test_response_byte_caps_apply_per_kind_and_are_not_retried(monkeypatch) -> None:
     import adapters.portal.client as client_module
 

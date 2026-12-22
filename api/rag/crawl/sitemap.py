@@ -46,15 +46,19 @@ def parse_shard(xml: str) -> list[tuple[str, date | None]]:
 
 
 class SitemapUnavailable(Exception):
-    """Every legal shard failed: the run found nothing because it could not look, not because
+    """The sitemap index or every legal shard failed: the run found nothing because it could not look, not because
     there is nothing new."""
 
 
 def iter_sitemap(client: PortalClient) -> Iterator[tuple[str, date | None]]:
     """Every legal document in the sitemap. A shard that fails is logged and skipped; when
-    all of them fail (and there were some) :class:`SitemapUnavailable` is raised at the end.
+    all of them fail (and there were some), or the index itself cannot be read,
+    :class:`SitemapUnavailable` is raised.
     A shard URL off the portal host or not https is refused by the client (``ForbiddenUrl``)."""
-    shards = parse_index(client.get_text(client.sitemap_url(), accept="application/xml"))
+    try:
+        shards = parse_index(client.get_text(client.sitemap_url(), accept="application/xml"))
+    except (PortalHttpError, ForbiddenUrl, ET.ParseError) as exc:
+        raise SitemapUnavailable(f"sitemap index unreadable: {exc}") from exc
     failed = 0
     for shard in shards:
         try:

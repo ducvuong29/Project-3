@@ -57,7 +57,7 @@ def test_single_job_with_timeout_serialized_and_least_privilege():
     assert re.findall(r"^  ([A-Za-z0-9_-]+):\s*$", text.split("\njobs:\n", 1)[1], re.MULTILINE).__len__() >= 1
     jobs = re.findall(r"^  ([A-Za-z0-9_-]+):\s*$", text.split("\njobs:\n", 1)[1], re.MULTILINE)
     assert len(jobs) == 1, jobs
-    assert "    runs-on: ubuntu-latest" in text
+    assert "    runs-on: ${{ vars.CRAWL_RUNNER || 'ubuntu-latest' }}" in text
     assert "    timeout-minutes: 30" in text
     assert re.search(r"concurrency:\n      group: crawl\n      cancel-in-progress: false", text)
     assert re.search(r"^permissions:\n  contents: read\n", text, re.MULTILINE)
@@ -118,3 +118,11 @@ def test_summary_is_written_to_step_summary_and_crawler_exit_code_propagates():
     assert "scripts/crawl.py" in text
     assert "$GITHUB_STEP_SUMMARY" in text
     assert "pipefail" in text or "status=$?" in text or "rc=$?" in text
+
+
+def test_runner_is_configurable_and_the_nightly_cron_waits_for_one():
+    """phapluat.gov.vn answers 403 to GitHub-hosted runners (datacenter IPs): until the owner sets
+    CRAWL_RUNNER (a self-hosted runner in Vietnam) the schedule must do nothing, not fail."""
+    header = crawl_text().split("\njobs:\n", 1)[1].split("    steps:", 1)[0]
+    assert "    if: github.event_name != 'schedule' || vars.CRAWL_RUNNER != ''" in header
+    assert "403" in header, "explain the IP block next to the runner choice"

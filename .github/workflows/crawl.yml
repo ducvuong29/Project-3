@@ -29,7 +29,12 @@ permissions:
 jobs:
   crawl:
     name: Crawl into the review queue
-    runs-on: ubuntu-latest
+    # phapluat.gov.vn answers HTTP 403 to every request from GitHub-hosted runners (datacenter /
+    # foreign IPs), so the crawl only works from a Vietnamese IP. Set the repo variable
+    # CRAWL_RUNNER (e.g. "self-hosted") to a runner there; until then the nightly cron is
+    # skipped (no failure emails) and a manual dispatch still runs on ubuntu-latest.
+    if: github.event_name != 'schedule' || vars.CRAWL_RUNNER != ''
+    runs-on: ${{ vars.CRAWL_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     concurrency:
       group: crawl

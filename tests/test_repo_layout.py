@@ -572,3 +572,18 @@ def test_dev_launchers_report_a_dead_ingest_loop_and_keep_serving():
     for name in ("dev.sh", "dev.ps1"):
         text = (ROOT / "scripts" / name).read_text(encoding="utf-8")
         assert message in text, name
+
+
+def test_crawl_local_launchers_load_the_env_quietly_and_exec_the_crawler():
+    """The crawler must run from a Vietnamese IP (the portal blocks datacenters): the launchers
+    load the repo env file like dev.sh/dev.ps1, never print a value, and hand over to crawl.py."""
+    sh = (ROOT / "scripts" / "crawl_local.sh").read_text(encoding="utf-8")
+    assert "set -a" in sh and "set +a" in sh and "export PYTHONUTF8=1" in sh
+    assert 'exec uv run --locked --project api python scripts/crawl.py "$@"' in sh
+    assert "[ -n \"${" in sh, "required names are checked for emptiness, not echoed"
+    for name in ("crawl_local.sh", "crawl_local.ps1"):
+        text = (ROOT / "scripts" / name).read_text(encoding="utf-8")
+        assert "crawl.py" in text, name
+        for line in text.splitlines():
+            if re.search(r"(echo|printf|Write-Host|Write-Output|Write-Error)", line):
+                assert not re.search(r"\$\{?(DATABASE_URL|SUPABASE_\w+|STORAGE_BUCKET)|\$env:", line), line
