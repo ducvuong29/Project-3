@@ -324,7 +324,9 @@ jobs:
           SUPABASE_DEV_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_DEV_SERVICE_ROLE_KEY }}
           DEV_QDRANT_URL: ${{ secrets.DEV_QDRANT_URL }}
           DEV_QDRANT_API_KEY: ${{ secrets.DEV_QDRANT_API_KEY }}
-        run: uv run --locked --project api pytest -q api/integration_tests
+          PYTHONUNBUFFERED: "1"
+          PGCONNECT_TIMEOUT: "20"
+        run: uv run --locked --project api pytest -v -o faulthandler_timeout=120 api/integration_tests
 
   deploy-api:
     name: Deploy API (Cloud Run)

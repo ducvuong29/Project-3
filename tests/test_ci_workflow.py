@@ -467,7 +467,8 @@ def test_integration_job_migrates_dev_before_testing_with_step_scoped_secrets():
     assert "group: integration-dev" in header and "cancel-in-progress: false" in header
     assert "scripts/migrate.py --dir api/db/migrations" in steps[migrate]
     assert "DATABASE_URL: ${{ secrets.DEV_DATABASE_URL }}" in steps[migrate]
-    assert "pytest -q api/integration_tests" in steps[tests]
+    assert "pytest -v -o faulthandler_timeout=120 api/integration_tests" in steps[tests]
+    assert 'PGCONNECT_TIMEOUT: "20"' in steps[tests]
     for secret in (
         "DEV_DATABASE_URL",
         "SUPABASE_DEV_URL",

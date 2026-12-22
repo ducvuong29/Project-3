@@ -12,7 +12,7 @@ EXPECTED_COLUMNS = {
     "effective_date", "expiry_date", "eff_status", "portal_fields", "suggested_domain", "relations",
     "portal_updated_at", "content_storage_path", "content_sha256", "n_articles", "expected_source",
     "status", "already_in_corpus", "doc_id", "reviewed_by", "reviewed_at", "created_at", "updated_at", "last_checked_at",
-    "reject_reason",
+    "reject_reason", "failure_code",
 }
 
 

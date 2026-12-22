@@ -44,6 +44,7 @@ def qdrant_env(dev_env: DevEnv) -> dict[str, str]:
 def fixture_prefix(dev_env: DevEnv) -> Iterator[str]:
     prefix = f"it{uuid.uuid4().hex[:8]}"
     with psycopg.connect(dev_env.database_url, autocommit=True) as lock:
+        lock.execute("SET lock_timeout = '120s'")  # fail with a clear error instead of waiting forever
         lock.execute("SELECT pg_advisory_lock(%s)", (INDEX_LOCK_KEY,))
         try:
             with psycopg.connect(dev_env.database_url) as conn:

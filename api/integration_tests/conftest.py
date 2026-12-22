@@ -122,6 +122,7 @@ def seed_fixture_users(dev_env: DevEnv) -> dict[str, FixtureUser]:
     """
     users: dict[str, FixtureUser] = {}
     with psycopg.connect(dev_env.database_url, autocommit=True) as conn:
+        conn.execute("SET lock_timeout = '120s'")  # fail with a clear error instead of waiting forever
         conn.execute("SELECT pg_advisory_lock(%s)", (FIXTURE_LOCK_KEY,))
         try:
             for name, role in FIXTURE_ROLES.items():
