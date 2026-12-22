@@ -31,7 +31,13 @@ from adapters.embed.fake import FakeEmbedder
 from app.ask_gate import Privilege, resolve_ask
 from app.ask_log import AskLogWriter, _user_uuid, logged_frames
 from app.deps import ask as ask_deps
-from app.deps.ask import AskServices, build_ask_services, build_env, get_ask_services
+from app.deps.ask import (
+    AskServices,
+    build_ask_services,
+    build_env,
+    get_ask_services,
+    get_ownership_conn_factory,
+)
 from app.deps.auth import JwtVerifier
 from app.errors import ApiErrorResponse
 from app.main import create_app
@@ -621,6 +627,19 @@ def _pipeline_settings() -> Settings:
     )
 
 
+class _OwnershipConn:
+    """The ownership-check connection: reads through ``conn`` and leaves it open."""
+
+    def __init__(self, conn: Any) -> None:
+        self._conn = conn
+
+    def execute(self, sql: str, params: tuple = ()) -> Any:
+        return self._conn.execute(sql, params)
+
+    def close(self) -> None:
+        pass
+
+
 def _provider(services: AskServices) -> Any:
     def factory() -> AskServices:
         return services
@@ -676,6 +695,9 @@ def _harness(
             checker=checker,
         )
         app.dependency_overrides[get_ask_services] = lambda: _provider(services)
+        app.dependency_overrides[get_ownership_conn_factory] = lambda: (
+            lambda: _OwnershipConn(corpus_conn)
+        )
     return app, corpus_conn
 
 
@@ -2292,6 +2314,9 @@ def _app_with_factory(factory: Any) -> FastAPI:
     app = create_app(_settings())
     app.state.verifier = JwtVerifier(ISSUER, "authenticated", StubKeys())
     app.dependency_overrides[get_ask_services] = lambda: factory
+    app.dependency_overrides[get_ownership_conn_factory] = lambda: (
+        lambda: _OwnershipConn(_CorpusConn())
+    )
     return app
 
 
@@ -2715,7 +2740,25 @@ def test_a_conversation_the_caller_does_not_own_is_404_with_no_stream_and_no_log
         "message_vi": "Không tìm thấy cuộc trò chuyện.",
         "retryable": False,
     }
-    assert conn.writes == [] and conn.appends == [] and conn.closed is True
+    assert conn.writes == [] and conn.appends == []
+
+
+def test_a_foreign_conversation_is_404_even_when_the_pipeline_is_not_configured():
+    """Authorization runs before the pipeline is built, so a 500 cannot mask it."""
+    conn = _CorpusConn(owned=False)
+    app, _ = _harness(conn=conn, install=False)  # real get_ask_services; no QDRANT_URL
+    app.dependency_overrides[get_ownership_conn_factory] = lambda: (
+        lambda: _OwnershipConn(conn)
+    )
+    with TestClient(app) as client:
+        response = client.post(
+            "/v1/ask",
+            json=_body(rung="V0", conversation_id=str(uuid4())),
+            headers=_eval_headers(),
+        )
+    assert response.status_code == 404
+    assert response.json()["code"] == "conversation_not_found"
+    assert conn.writes == [] and conn.appends == []
 
 
 def test_a_conversation_deleted_mid_ask_still_streams_the_terminal_and_writes_no_messages():

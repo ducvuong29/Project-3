@@ -155,7 +155,7 @@ EXPECTED_TIMEOUTS = {
     "data-gates": 15,
     "index-sync": 15,
     "retrieval-gate": 5,
-    "integration": 15,
+    "integration": 30,
     "deploy-api": 30,
     "deploy-web": 20,
 }

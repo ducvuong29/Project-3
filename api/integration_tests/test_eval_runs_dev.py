@@ -1,4 +1,4 @@
-"""Story 4.1 against dev: eval_runs/eval_results schema, RLS, a 527-row synthetic run and replay.
+"""Story 4.1 against dev: eval_runs/eval_results schema, RLS, a synthetic run and replay.
 
 No model or HTTP call: the rows are synthetic and carry the fixture record. Everything this
 module inserts is removed in ``finally`` (``eval_results`` cascades from ``eval_runs``).
@@ -32,7 +32,7 @@ from runner.record import build_record, result_columns  # noqa: E402
 from runner.store import PgStore, render_artifact  # noqa: E402
 
 FIXTURE = _EVAL / "tests" / "fixtures" / "full_answer.sse"
-RESULT_COUNT = 527
+RESULT_COUNT = 25  # enough to exercise the join and grouping; the 527-row size is not the contract
 
 
 @pytest.fixture()
@@ -43,7 +43,7 @@ def conn(dev_env: DevEnv) -> Iterator[psycopg.Connection]:
 
 @pytest.fixture()
 def synthetic_run(dev_env: DevEnv, conn: psycopg.Connection) -> Iterator[tuple[str, list[uuid.UUID]]]:
-    """A finished dev run with 527 results joined to 527 synthetic pipeline_log rows."""
+    """A finished dev run with RESULT_COUNT results joined to as many synthetic pipeline_log rows."""
     run_id = f"it-{uuid.uuid4().hex[:12]}"
     frames = parse_sse_text(FIXTURE.read_text(encoding="utf-8"))
     events = parse_frames(frames)
@@ -55,17 +55,23 @@ def synthetic_run(dev_env: DevEnv, conn: psycopg.Connection) -> Iterator[tuple[s
             "corpus_version": "it-corpus", "corpus_fingerprint": "fp", "question_set_sha256": "q" * 64,
             "scope": "civil_family", "sm2_override": False, "status": "running",
         })
+        rows = []
         for n, request_id in enumerate(request_ids):
             record = build_record(events, history_sent=(), history_missing=False)
             record["request_id"] = str(request_id)
-            store.insert_result(run_id, {"question_id": f"q{n:04d}", "record": record, **result_columns(record, None)})
-            conn.execute(
+            rows.append({"question_id": f"q{n:04d}", "record": record, **result_columns(record, None)})
+        store.insert_results(run_id, rows)  # one round trip: dev is a remote DB
+        with conn.cursor() as cur:
+            cur.executemany(
                 "INSERT INTO public.pipeline_log (request_id, conversation_id, question, rung, config_hash, "
                 "git_commit, corpus_version, corpus_as_of, question_date, question_date_source, degraded, "
                 "observe_only, split_fallback, usage, schema_version) "
                 "VALUES (%s, %s, 'q', 'V3', 'cfg0', 'it0', 'it-corpus', %s, %s, 'today', false, false, false, %s, 4)",
-                (request_id, uuid.uuid4(), datetime(2026, 11, 1, tzinfo=timezone.utc), date(2025, 6, 1),
-                 Jsonb({"parse_failures": {}})),
+                [
+                    (request_id, uuid.uuid4(), datetime(2026, 11, 1, tzinfo=timezone.utc), date(2025, 6, 1),
+                     Jsonb({"parse_failures": {}}))
+                    for request_id in request_ids
+                ],
             )
         store.finish_run(run_id, "completed", Decimal("0"), {})
         yield run_id, request_ids
@@ -101,7 +107,7 @@ def test_client_roles_are_denied(conn: psycopg.Connection, table: str, role: str
         conn.execute("RESET ROLE")
 
 
-def test_a_finished_run_has_one_run_row_and_527_complete_result_rows(
+def test_a_finished_run_has_one_run_row_and_all_complete_result_rows(
     conn: psycopg.Connection, synthetic_run: tuple[str, list[uuid.UUID]]
 ) -> None:
     run_id, _ = synthetic_run

@@ -82,14 +82,25 @@ class PgStore:
     def set_config_hash(self, run_id: str, config_hash: str) -> None:
         self._conn.execute("UPDATE public.eval_runs SET config_hash = %s WHERE run_id = %s", (config_hash, run_id))
 
-    def insert_result(self, run_id: str, row: dict[str, Any]) -> None:
+    _INSERT_RESULT_SQL = (
+        f"INSERT INTO public.eval_results (run_id, {', '.join(RESULT_COLUMNS)}) "
+        f"VALUES (%s, {', '.join(['%s'] * len(RESULT_COLUMNS))})"
+    )
+
+    @staticmethod
+    def _result_params(run_id: str, row: dict[str, Any]) -> list[Any]:
         row = {**row, "request_id": UUID(str(row["request_id"]))}
         values = [Jsonb(row[c]) if c in ("parse_failures", "record") else row[c] for c in RESULT_COLUMNS]
-        self._conn.execute(
-            f"INSERT INTO public.eval_results (run_id, {', '.join(RESULT_COLUMNS)}) "
-            f"VALUES (%s, {', '.join(['%s'] * len(RESULT_COLUMNS))})",
-            [run_id, *values],
-        )
+        return [run_id, *values]
+
+    def insert_result(self, run_id: str, row: dict[str, Any]) -> None:
+        self._conn.execute(self._INSERT_RESULT_SQL, self._result_params(run_id, row))
+
+    def insert_results(self, run_id: str, rows: list[dict[str, Any]]) -> None:
+        """Insert many rows in one transaction and one pipelined round trip (all or none)."""
+        params = [self._result_params(run_id, row) for row in rows]
+        with self._conn.transaction(), self._conn.cursor() as cur:
+            cur.executemany(self._INSERT_RESULT_SQL, params)
 
     def finish_run(self, run_id: str, status: str, cost_usd: Decimal, cache_hits: dict[str, int]) -> None:
         self._conn.execute(

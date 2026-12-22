@@ -36,6 +36,7 @@ from app.deps.ask import (
     AskServicesFactory,
     build_env,
     get_ask_services,
+    get_ownership_conn_factory,
     verify_eval_key,
 )
 from app.deps.auth import Caller, require_user
@@ -144,6 +145,7 @@ async def ask(
     request: Request,
     caller: Caller = Depends(require_user),
     services_factory: AskServicesFactory = Depends(get_ask_services),
+    ownership_conn_factory: Callable[[], Any] = Depends(get_ownership_conn_factory),
 ) -> StreamingResponse:
     """Stream the pipeline's events; the gate runs before any port is built."""
     settings = request.app.state.settings
@@ -161,10 +163,17 @@ async def ask(
     except ValidationError as exc:
         raise RequestValidationError(exc.errors(), body=body) from exc
 
+    if not resolved.conversation_is_new:
+        # Authorization first: a misconfigured pipeline must not mask a 404, and the
+        # existence of another user's conversation must not leak through a 500.
+        owner_conn = await run_in_threadpool(ownership_conn_factory)
+        try:
+            await _require_owned(owner_conn, caller, resolved.conversation_id)
+        finally:
+            owner_conn.close()
+
     services = await run_in_threadpool(services_factory)
     try:
-        if not resolved.conversation_is_new:
-            await _require_owned(services.conn, caller, resolved.conversation_id)
         try:
             locked = await run_in_threadpool(
                 _lock_conversation, services.conn, resolved.conversation_id

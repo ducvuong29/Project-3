@@ -122,6 +122,27 @@ def build_ask_services(
     return AskServices(ports=ports, conn=conn)
 
 
+def open_ownership_conn(settings: Settings) -> Any:
+    """A short-lived autocommit connection for the conversation ownership check.
+
+    Needs only ``DATABASE_URL``, so the check can run before the pipeline ports are
+    built and a misconfigured pipeline cannot mask a 404.
+    """
+    if not settings.database_url:
+        logger.error("ask ownership check is not configured: DATABASE_URL is unset")
+        raise misconfigured()
+    try:
+        return psycopg.connect(settings.database_url, connect_timeout=5, autocommit=True)
+    except Exception:
+        logger.exception("ask ownership check: database connect failed")
+        raise misconfigured() from None
+
+
+def get_ownership_conn_factory(request: Request) -> Callable[[], Any]:
+    """Return a factory; the handler calls it only for a supplied conversation id."""
+    return partial(open_ownership_conn, request.app.state.settings)
+
+
 def get_ask_services(request: Request) -> AskServicesFactory:
     """Return a factory; the handler calls it only after the gate passes."""
     return partial(
